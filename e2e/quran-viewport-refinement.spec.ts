@@ -111,7 +111,7 @@ for (const { width, language } of [
       };
     });
     expect(readingFit.paper).toBeGreaterThanOrEqual(readingFit.viewport - 12);
-    await expect(player.locator(".audio-expanded-transport > button")).toHaveCount(3);
+    await expect(player.locator(".audio-expanded-transport > button")).toHaveCount(5);
     await expect(
       player.getByRole("button", { name: t(language, "audioPlayer.previousSurah"), exact: true }),
     ).toHaveCount(0);
@@ -125,16 +125,10 @@ for (const { width, language } of [
       return {
         height: bounds.height,
         sameRow: Math.abs((names.top + names.bottom - stop.top - stop.bottom) / 2) < 1,
-        stacked: names.top >= stop.bottom,
       };
     });
-    if (width === 390 && language === "en") {
-      expect(headerFit.stacked).toBe(true);
-      expect(headerFit.height).toBeLessThanOrEqual(120);
-    } else {
-      expect(headerFit.sameRow).toBe(true);
-      expect(headerFit.height).toBeLessThanOrEqual(76);
-    }
+    expect(headerFit.sameRow).toBe(true);
+    expect(headerFit.height).toBeLessThanOrEqual(76);
     await expect
       .poll(
         () =>
@@ -143,23 +137,24 @@ for (const { width, language } of [
               .map((button) => button.getBoundingClientRect())
               .sort((a, b) => a.x - b.x);
             const play = node.querySelector(".audio-primary-play")!.getBoundingClientRect();
-            const bar = node.querySelector(".audio-seek-control")!.getBoundingClientRect();
+            const dock = node.querySelector(".audio-reference-dock")!.getBoundingClientRect();
             const middle = play.x + play.width / 2;
             return Math.max(
-              Math.abs(middle - bar.x - bar.width / 2),
-              Math.abs(play.left - buttons[0]!.right - (buttons[2]!.left - play.right)),
-              Math.abs(buttons[0]!.width - buttons[2]!.width),
-              Math.abs(buttons[0]!.height - buttons[2]!.height),
+              Math.abs(middle - dock.x - dock.width / 2),
+              Math.abs(play.left - buttons[1]!.right - (buttons[3]!.left - play.right)),
+              Math.abs(buttons[1]!.width - buttons[3]!.width),
+              Math.abs(buttons[1]!.height - buttons[3]!.height),
             );
           }),
-        { message: "Play and seek track share a center; rewind/forward have equal size and spacing" },
+        { message: "Play is centered in the dock; rewind/forward have equal size and spacing" },
       )
       .toBeLessThanOrEqual(1);
 
     if (language === "en") {
       const meaning = player.getByTestId("quran-page-translation");
       if (width === 390) {
-        const view = player.getByRole("button", { name: "Reading view", exact: true });
+        await player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
+        const view = page.getByRole("button", { name: "Reading view", exact: true });
         await expect(view).toBeVisible();
         await expect(meaning).toBeHidden();
         const playback = () =>
@@ -188,6 +183,7 @@ for (const { width, language } of [
         await expect(meaning).toBeHidden();
         await expect(player.locator(".audio-listening-page")).toBeVisible();
         expect(await playback()).toEqual(before);
+        await page.keyboard.press("Escape");
       } else {
         await expect(meaning).toHaveAttribute("open");
         await expect(player.getByRole("button", { name: "Reading view" })).toHaveCount(0);
@@ -256,21 +252,21 @@ for (const { width, language } of [
     await revealAudioReadingOptions(page);
     const picker = page.getByRole("combobox", { name: t(language, "quranListening.browsePage"), exact: true });
     await expect(picker).toBeVisible();
-    await picker.click();
+    await picker.press("Enter");
     const options = page.getByRole("listbox").getByRole("option");
     const pageChoices = await options.count();
     expect(pageChoices).toBeGreaterThan(1);
     const secondPage = await options.nth(1).innerText();
-    await options.nth(1).click();
+    await options.nth(1).press("Enter");
     await expect(picker).toContainText(secondPage);
-    await picker.click();
-    await options.first().click();
+    await picker.press("Enter");
+    await options.first().press("Enter");
     await page.keyboard.press("Escape");
     await expect(player).toHaveAttribute("data-variant", "expanded");
   });
 }
 
-test("mobile Reading view sits before Options and supports keyboard selection @cross-browser", async ({
+test("mobile Reading view opens from Options and supports keyboard selection @cross-browser", async ({
   page,
 }, info) => {
   const player = await openListeningPage(
@@ -280,13 +276,12 @@ test("mobile Reading view sits before Options and supports keyboard selection @c
     { themeMode: "midnight" },
     { width: 390, height: 844 },
   );
-  const header = player.locator(".audio-expanded-header");
-  const view = header.getByRole("button", { name: "Reading view" });
-  const options = header.getByRole("button", { name: t("en", "audioPlayer.options"), exact: true });
+  await player.getByRole("button", { name: t("en", "audioPlayer.options"), exact: true }).click();
+  const view = page.getByRole("button", { name: "Reading view", exact: true });
   const bounds = (await view.boundingBox())!;
-  expect(bounds.height).toBeGreaterThanOrEqual(44);
-  expect(bounds.width).toBeGreaterThanOrEqual(44);
-  expect(bounds.x + bounds.width).toBeLessThanOrEqual((await options.boundingBox())!.x);
+  expect(Math.round(bounds.height * 1000) / 1000).toBeGreaterThanOrEqual(44);
+  expect(Math.round(bounds.width * 1000) / 1000).toBeGreaterThanOrEqual(44);
+
   await view.press("Enter");
   const menu = page.getByRole("menu", { name: "Reading view" });
   await expect(menu).toHaveAttribute("data-dropdown-surface", "");
@@ -295,8 +290,8 @@ test("mobile Reading view sits before Options and supports keyboard selection @c
   await expect(arabic).toBeChecked();
   for (const item of [arabic, english]) {
     const box = (await item.boundingBox())!;
-    expect(box.width).toBeGreaterThanOrEqual(44);
-    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(Math.round(box.width * 1000) / 1000).toBeGreaterThanOrEqual(44);
+    expect(Math.round(box.height * 1000) / 1000).toBeGreaterThanOrEqual(44);
     expect(
       await item.evaluate((node) => {
         const r = node.getBoundingClientRect();
@@ -332,17 +327,17 @@ test("mobile translation choice reflows at 320px and 200% text @cross-browser", 
   await page.evaluate(() => {
     document.documentElement.style.fontSize = "200%";
   });
-  const view = player.getByRole("button", { name: "Reading view" });
-  const actions = player.locator(".audio-expanded-end-actions button");
-  await expect(actions).toHaveCount(3);
+  const actions = player.locator(".audio-expanded-header button:visible");
+  await expect(actions).toHaveCount(4);
   const centers = await actions.evaluateAll((buttons) =>
     buttons.map((button) => {
       const bounds = button.getBoundingClientRect();
       return bounds.top + bounds.height / 2;
     }),
   );
-  expect(centers).toHaveLength(3);
-  expect(Math.abs(centers[1]! - centers[2]!)).toBeLessThanOrEqual(1);
+  expect(Math.max(...centers) - Math.min(...centers)).toBeLessThanOrEqual(1);
+  await player.getByRole("button", { name: t("en", "audioPlayer.options"), exact: true }).click();
+  const view = page.getByRole("button", { name: "Reading view", exact: true });
   await view.click();
   const menu = page.getByRole("menu", { name: "Reading view" });
   const box = (await menu.boundingBox())!;

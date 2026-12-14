@@ -8,6 +8,7 @@ import { LearningOfflineActions } from "../components/LearningOfflineActions";
 import { LearningLanguageChoices } from "../components/LearningLanguageChoices";
 import { LearningBookDetailsModal } from "../components/LearningBookDetailsModal";
 import { learningCatalogue, learningEditions, learningDescription, learningEditionNotice } from "../learning/catalogue";
+import { readableOfflineLabel } from "../learning/learningAssets";
 import { updateLearningState } from "../learning/learningState";
 import { cancelLearningDownload, startLearningDownload } from "../learning/learningDownloads";
 import {
@@ -138,7 +139,8 @@ export function LearnScreen({
               const idKey = learningEditionId(resource);
               const savedPos = state[idKey]?.position?.unitId;
               const pageNum = savedPos?.startsWith("p-") ? Number(savedPos.slice(2)) : undefined;
-              const isOffline = Boolean(statuses[idKey]?.complete);
+              const offlineLabel =
+                job?.phase === "saving" && job.resourceId === idKey ? undefined : readableOfflineLabel(statuses[idKey]);
               return (
                 <article key={resource.id} className="learn-book-card" aria-labelledby={`title-${resource.id}`}>
                   <div className="learn-book-summary">
@@ -155,8 +157,8 @@ export function LearnScreen({
                         <span className="learn-book-lang-pill">
                           {learningT(language, resource.language === "ar" ? "arabicContent" : "englishContent")}
                         </span>
-                        {isOffline && (
-                          <span className="learn-book-offline-pill">{learningT(language, "savedOffline")}</span>
+                        {offlineLabel && (
+                          <span className="learn-book-offline-pill">{learningT(language, offlineLabel)}</span>
                         )}
                       </div>
                       <h3

@@ -1,3 +1,4 @@
+import { chooseLearnOption, expectLearnOptions } from "./helpers/learn-options";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
@@ -46,12 +47,12 @@ for (const config of [
         : ["Start", "Back", "Return", "Wipe the ears", "Ear detail"];
     const ids = ["head-start", "head-back", "head-return", "ears", "ears-detail"];
     const picker = choices.getByRole("combobox");
-    await expect(picker.locator("option")).toHaveCount(5);
+    await expectLearnOptions(picker, 5);
     for (let i = 0; i < names.length; i++) {
       await picker.focus();
-      await picker.selectOption({ label: names[i] });
+      await chooseLearnOption(picker, { label: names[i]! });
       await expect(picker).toBeFocused();
-      await expect(picker).toHaveValue(ids[i]!);
+      await expect(picker).toHaveAttribute("data-selected-value", ids[i]!);
       const image = page.getByTestId("worship-artwork");
       await expect(image).toHaveAttribute(
         "alt",
@@ -103,7 +104,7 @@ for (const config of [
       );
     expect(targets).toEqual([]);
     if (info.project.name === "desktop-chromium") {
-      await picker.selectOption("head-return");
+      await chooseLearnOption(picker, "head-return");
       const image = page.getByTestId("worship-artwork");
       await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
       await image.scrollIntoViewIfNeeded();
@@ -123,14 +124,16 @@ test("@cross-browser new prayer details use exact assets and preserve saved inst
     await enter(page, "guides/prayer/lesson-P-00", "en", "light", origin.url);
     const next = page.getByRole("button", { name: "Next step", exact: true });
     for (let i = 0; i < 3; i++) await next.click();
-    await page.locator(".worship-view-choices select:visible").selectOption({ label: "Prostration: feet" });
+    await chooseLearnOption(page.locator(".worship-view-choices [role='combobox']:visible"), {
+      label: "Prostration: feet",
+    });
     let image = page.getByTestId("worship-artwork");
     await expect(image).toHaveAttribute("alt", additions.images["prostration-feet-detail"].alt.en);
     await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
     for (let i = 0; i < 3; i++) await next.click();
     await expect(image).toHaveAttribute("alt", additions.images["sitting-feet-detail"].alt.en);
     await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
-    await page.locator(".worship-view-choices select:visible").selectOption({ label: "Hand" });
+    await chooseLearnOption(page.locator(".worship-view-choices [role='combobox']:visible"), { label: "Hand" });
     await expect(image).toHaveAttribute("alt", additions.images["tashahhud-pointing"].alt.en);
     await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
     await expect(page.locator(".worship-image-caption")).toContainText("does not establish a particular");
@@ -141,7 +144,7 @@ test("@cross-browser new prayer details use exact assets and preserve saved inst
     await page.evaluate(async () => navigator.serviceWorker.ready);
     await page.reload();
     await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
-    await page.locator(".worship-view-choices select:visible").selectOption({ label: "Hand" });
+    await chooseLearnOption(page.locator(".worship-view-choices [role='combobox']:visible"), { label: "Hand" });
     await expect
       .poll(() => page.getByTestId("worship-artwork").evaluate((el: HTMLImageElement) => el.naturalWidth))
       .toBe(1376);
@@ -157,7 +160,7 @@ test("@cross-browser new prayer details use exact assets and preserve saved inst
     await expect(page.getByRole("heading", { name: /Step 7 of 8/ })).toBeVisible();
     image = page.getByTestId("worship-artwork");
     await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
-    await page.locator(".worship-view-choices select:visible").selectOption({ label: "Hand" });
+    await chooseLearnOption(page.locator(".worship-view-choices [role='combobox']:visible"), { label: "Hand" });
     await expect(image).toHaveAttribute("alt", additions.images["tashahhud-pointing"].alt.en);
     await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
   } finally {
@@ -172,7 +175,7 @@ test("@cross-browser basic-guide sitting details retain native scrolling and sou
   await pane.focus();
   await page.keyboard.press("End");
   await expect.poll(() => pane.evaluate((el) => el.scrollTop)).toBeGreaterThan(100);
-  await page.locator(".worship-view-choices select:visible").selectOption({ label: "Hand" });
+  await chooseLearnOption(page.locator(".worship-view-choices [role='combobox']:visible"), { label: "Hand" });
   await expect(page.getByTestId("worship-artwork")).toHaveAttribute(
     "alt",
     additions.images["tashahhud-pointing"].alt.en,
@@ -195,9 +198,11 @@ test("@cross-browser selected views verify, preserve anatomy direction and survi
     let image = page.getByTestId("worship-artwork");
     await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(1376);
     await expect(image).toHaveAttribute("alt", artwork.images["nose-intake"].alt.en);
-    const alternate = page.locator(".worship-view-choices select:visible");
+    const alternate = page.locator(".worship-view-choices [role='combobox']:visible");
     await alternate.focus();
-    await alternate.press("ArrowDown");
+    await alternate.press("Enter");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
     await expect(image).toHaveAttribute("alt", artwork.images["nose-expel"].alt.en);
     await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(1376);
     expect(await image.evaluate((node) => getComputedStyle(node).transform)).toBe("none");
@@ -222,7 +227,9 @@ test("@cross-browser selected views verify, preserve anatomy direction and survi
     await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
     image = page.getByTestId("worship-artwork");
     await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(1376);
-    await page.locator(".worship-view-choices select:visible").selectOption({ label: "Expel nose water" });
+    await chooseLearnOption(page.locator(".worship-view-choices [role='combobox']:visible"), {
+      label: "Expel nose water",
+    });
     await expect(image).toHaveAttribute("alt", artwork.images["nose-expel"].alt.en);
     await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(1376);
   } finally {
@@ -248,7 +255,9 @@ test("@cross-browser corrupt bytes are rejected; retry and alternate views retai
   await expect
     .poll(() => page.getByTestId("worship-artwork").evaluate((node: HTMLImageElement) => node.naturalWidth))
     .toBe(1376);
-  await page.locator(".worship-view-choices select:visible").selectOption({ label: "Fingers and wrist" });
+  await chooseLearnOption(page.locator(".worship-view-choices [role='combobox']:visible"), {
+    label: "Fingers and wrist",
+  });
   await expect(page.getByTestId("worship-artwork")).toHaveAttribute("alt", artwork.images["hands-detail"].alt.en);
 });
 
@@ -270,7 +279,7 @@ test("@cross-browser narrow enlarged Arabic views reflow, keep keyboard controls
     expect(bounds!.width).toBeGreaterThanOrEqual(44);
     expect(bounds!.height).toBeGreaterThanOrEqual(44);
   }
-  await page.locator(".worship-view-choices select:visible").selectOption({ label: "الأصابع والرسغ" });
+  await chooseLearnOption(page.locator(".worship-view-choices [role='combobox']:visible"), { label: "الأصابع والرسغ" });
   await expect(page.getByTestId("worship-artwork")).toHaveAttribute("alt", artwork.images["hands-detail"].alt.ar);
   expect(
     (

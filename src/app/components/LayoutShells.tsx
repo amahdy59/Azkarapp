@@ -13,7 +13,7 @@ import {
   Home,
   Moon,
   Settings,
-  Sparkles,
+  Tasbih,
   Sun,
 } from "./icons";
 import { CrescentMark } from "./CrescentMark";
@@ -46,7 +46,7 @@ interface UtilityNavProps {
 function getUtilityTabs(language: AppLanguage) {
   return [
     { id: "qibla" as const, label: t(language, "qibla.title"), Icon: Compass },
-    { id: "masbaha" as const, label: t(language, "counter.tasbeehTitle"), Icon: Sparkles },
+    { id: "masbaha" as const, label: t(language, "counter.tasbeehTitle"), Icon: Tasbih },
   ];
 }
 function activateNavigation(id: NavTab | UtilityTab, onChange: NavProps["onChange"], utilities: UtilityNavProps) {
@@ -239,7 +239,7 @@ export function BottomNav({ active, onChange, isArabic = false, ...utilities }: 
               onClick={(event) => followInAppLink(event, () => activateNavigation(id, onChange, utilities))}
               aria-label={label}
               aria-current={on ? "page" : undefined}
-              data-navigation-optional={id === "masbaha" || undefined}
+              data-navigation-optional={id === "qibla" || undefined}
               className="relative flex h-full min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg no-underline transition-[opacity,transform] duration-fast active:opacity-70 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
             >
               {/* Persistent non-color active cue. The selected state must not be

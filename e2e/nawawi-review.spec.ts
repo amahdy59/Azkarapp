@@ -742,3 +742,43 @@ test("card controls stay inside their surface and copy the active language", asy
     "On the authority",
   );
 });
+test("Hadith player exposes both forms at every screen width and retains playback when opening options @cross-browser", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+    localStorage.setItem(
+      "azkarapp.state.v1",
+      JSON.stringify({ settings: { language: "en", reduceMotion: true }, profile: { isGuest: true } }),
+    );
+  });
+  await page.goto("/#/learn/nawawi");
+  await page.locator(".nawawi-index-row").first().click();
+  await page.locator(".nawawi-inline-listen").first().click();
+  const dock = page.locator(".nawawi-dock");
+  await dock.locator(".nawawi-player-disclosure").click();
+  for (const width of [1440, 834, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(dock).toHaveAttribute("data-player-form", "collapsed");
+    const disclosure = dock.locator(".nawawi-player-disclosure");
+    await disclosure.click();
+    await expect(dock).toHaveAttribute("data-player-form", "expanded");
+    const names = await dock
+      .getByRole("button")
+      .evaluateAll((nodes) =>
+        nodes.filter((node) => node.getClientRects().length).map((node) => node.getAttribute("aria-label")),
+      );
+    const options = dock.getByRole("button", { name: "Listening controls", exact: true });
+    await options.click();
+    expect(
+      await dock
+        .getByRole("button")
+        .evaluateAll((nodes) =>
+          nodes.filter((node) => node.getClientRects().length).map((node) => node.getAttribute("aria-label")),
+        ),
+    ).toEqual(names);
+    await page.keyboard.press("Escape");
+    await expect(options).toBeFocused();
+    await disclosure.click();
+  }
+});

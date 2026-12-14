@@ -5,6 +5,9 @@
   aspect-ratio: 1;
   margin: 0 auto;
 }
+.masbaha-screen[data-reading-focus="false"] .masbaha-counter-frame {
+  width: min(100%, 20rem, max(160px, calc(100cqh - 29rem)));
+}
 .masbaha-look-beads .masbaha-counter-frame {
   margin-bottom: 44px;
 }
@@ -13,6 +16,7 @@
   position: absolute;
   inset: 7%;
   border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--foreground) 20%, var(--card));
   background-color: var(--card);
   background-image: linear-gradient(155deg, color-mix(in srgb, var(--foreground) 3%, transparent), transparent 65%);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--foreground) 8%, transparent);
@@ -79,7 +83,7 @@
 }
 .masbaha-bead {
   position: absolute;
-  width: 7.1%;
+  width: var(--bead-size, 7.1%);
   aspect-ratio: 1;
   border-radius: 50%;
   border: 1px solid color-mix(in srgb, var(--foreground) 24%, var(--card));
@@ -106,10 +110,6 @@
     color-mix(in srgb, var(--primary) 55%, var(--background)) 85%
   );
 }
-.masbaha-bead[data-state="current"] {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-}
 .masbaha-bead-mark {
   position: absolute;
   inset: 38%;
@@ -118,12 +118,24 @@
 }
 .masbaha-tassel {
   position: absolute;
-  top: calc(100% - 6px);
+  top: calc(100% + 1px);
+  transform-origin: 50% 0;
   left: 50%;
-  transform: translateX(-50%);
-  height: 44px;
+  translate: -50% 0;
+  height: 38px;
   width: auto;
   pointer-events: none;
+}
+.masbaha-screen[data-reading-focus="true"] .masbaha-tassel {
+  display: none;
+}
+.reduce-motion .masbaha-tassel {
+  rotate: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .masbaha-tassel {
+    rotate: none !important;
+  }
 }
 .masbaha-scenery {
   position: absolute;
@@ -203,5 +215,17 @@
   .masbaha-screen .masbaha-ring::before {
     background: Canvas;
     box-shadow: none;
+  }
+}
+
+.masbaha-bead-fill {
+  transition: clip-path 160ms var(--motion-ease-standard);
+}
+.reduce-motion .masbaha-bead-fill {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .masbaha-bead-fill {
+    transition: none;
   }
 }

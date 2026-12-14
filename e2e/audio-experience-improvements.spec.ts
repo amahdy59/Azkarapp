@@ -317,7 +317,7 @@ for (const scenario of scenarios) {
         }),
       ).toBe(true);
     }
-    const titleBounds = (await player.locator(".audio-header-names").boundingBox())!;
+    const titleBounds = (await player.getByTestId("audio-reference-dock").boundingBox())!;
     const primaryBounds = (await transport.locator(".audio-primary-play").boundingBox())!;
     expect(
       Math.abs(titleBounds.x + titleBounds.width / 2 - primaryBounds.x - primaryBounds.width / 2),
@@ -424,5 +424,72 @@ test("compact surah failure keeps current recording and offers recovery without 
     await expect(player.getByRole("button", { name: t("ar", "audioPlayer.pause"), exact: true })).toBeVisible();
   } finally {
     await page.context().setOffline(false);
+  }
+});
+
+test("Mushaf library playback keeps the localized surah picker and one dock row through rotation", async ({
+  page,
+}, info) => {
+  const player = await openPlayer(page, scenarios[0]);
+  await player.getByTestId("reader-audio-expand").click();
+  for (const [width, height] of [
+    [1440, 900],
+    [768, 1024],
+    [390, 844],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    const dock = player.getByTestId("audio-reference-dock");
+    await expect.poll(async () => (await dock.boundingBox())!.height).toBeLessThanOrEqual(76);
+    const reading = player.locator(".audio-expanded-text");
+    expect((await reading.boundingBox())!.height).toBeGreaterThan(height * 0.45);
+    if (width === 1440)
+      await expect(dock.getByRole("button", { name: t("ar", "mushafDestinations.surah"), exact: true })).toBeVisible();
+    await page.screenshot({ path: info.outputPath("library-mushaf-" + width + ".png") });
+  }
+});
+
+test("Surah popup follows its trigger and keeps player controls stable @cross-browser", async ({ page }, info) => {
+  const player = await openPlayer(page, scenarios[0]);
+  await player.getByTestId("reader-audio-expand").click();
+  for (const width of [1440, 1280, 834, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dock = player.getByTestId("audio-reference-dock");
+    const queue = dock.getByRole("button", { name: t("ar", "mushafDestinations.surah"), exact: true });
+    const geometry = () =>
+      player.locator(".audio-reference-dock button, .audio-reading-header button").evaluateAll((nodes) =>
+        nodes
+          .filter((node) => node.getClientRects().length)
+          .map((node) => {
+            const r = node.getBoundingClientRect();
+            return {
+              name: node.getAttribute("aria-label") ?? node.textContent,
+              x: r.x,
+              y: r.y,
+              width: r.width,
+              height: r.height,
+            };
+          }),
+      );
+    const opener =
+      width >= 1280 ? queue : player.getByRole("button", { name: t("ar", "audioPlayer.options"), exact: true });
+    const before = await geometry();
+    await opener.click();
+    const panel = page.getByRole("dialog", { name: t("ar", "audioPlayer.options"), exact: true });
+    await expect(panel).toBeVisible();
+    expect(await geometry()).toEqual(before);
+    const popup = await panel.boundingBox();
+    const trigger = await opener.boundingBox();
+    expect(popup!.x).toBeGreaterThanOrEqual(0);
+    expect(popup!.x + popup!.width).toBeLessThanOrEqual(width);
+    expect(
+      Math.min(Math.abs(popup!.y + popup!.height - trigger!.y), Math.abs(trigger!.y + trigger!.height - popup!.y)),
+    ).toBeLessThanOrEqual(16);
+    expect(
+      Math.min(popup!.x + popup!.width, trigger!.x + trigger!.width) - Math.max(popup!.x, trigger!.x),
+    ).toBeGreaterThan(0);
+    await page.screenshot({ path: info.outputPath("surah-anchor-" + width + ".png") });
+    await page.keyboard.press("Escape");
+    await expect(opener).toBeFocused();
+    expect(await geometry()).toEqual(before);
   }
 });

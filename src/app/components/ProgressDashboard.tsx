@@ -158,7 +158,13 @@ export function ProgressDashboard({
                 key === "quranGoals"
                   ? text(language, value.possible ? "knownGoalDays" : "noGoals")
                   : value.count === 0
-                    ? text(language, "noMetricRecords")
+                    ? key === "prayers" &&
+                      records.some(
+                        (row) =>
+                          row.hasPrayerRecord && row.dayKey >= value.range.startKey && row.dayKey <= value.range.endKey,
+                      )
+                      ? text(language, "recordedPrayersZero")
+                      : text(language, `empty_${key}`)
                     : key === "pages"
                       ? text(language, "pagesUnit")
                       : value.possible

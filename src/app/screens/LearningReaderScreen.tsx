@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/no-noninteractive-tabindex -- The named reading scroll region must be keyboard reachable. */
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { ArrowPrevious, ChevronDown, ChevronNext, ChevronPrevious, Download, Undo, X } from "../components/icons";
+import { ArrowPrevious, ChevronNext, ChevronPrevious, Download, Undo, X } from "../components/icons";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { progressFillStyle } from "../components/progressFillStyle";
 import { Button } from "../components/ui/button";
@@ -161,7 +161,6 @@ function AvailableLearningReader({
   const [images, setImages] = useState<Record<string, string>>({});
   const [imageError, setImageError] = useState(false);
   const [imageAttempt, setImageAttempt] = useState(0);
-  const [chromeCollapsed, setChromeCollapsed] = useState(false);
   const [scrubberOpen, setScrubberOpen] = useState(false);
   const [counterPassage, setCounterPassage] = useState<LearningPassageActionItem | null>(null);
   const [turnDirection, setTurnDirection] = useState<"forward" | "backward" | null>(null);
@@ -169,13 +168,13 @@ function AvailableLearningReader({
   const [matchCount, setMatchCount] = useState(0);
   const [activeMatchIndex, setActiveMatchIndex] = useState(0);
   const [resumeBannerPage, setResumeBannerPage] = useState<number | null>(null);
+  // Capture the entry position before the flow hook records this visit.
+  const entryUnitId = useMemo(() => readLearningState()[identity]?.position?.unitId, [identity]);
   const resumeInitializedFor = useRef<string | null>(null);
 
   const scroll = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLDivElement>(null);
   const panelPalette = useLearningPanelPalette(canvas, panel !== null, `${prefs.readerTheme}:${themeMode}`);
-  const lastScrollTop = useRef(0);
-  const userScrollIntent = useRef(false);
   const endnoteReturn = useRef<HTMLElement | null>(null);
   const panelSavedScroll = useRef<{ top: number; page?: string; mode: boolean; unit?: string } | null>(null);
 
@@ -273,13 +272,12 @@ function AvailableLearningReader({
     if (!pack || !pagePlan || !unit) return;
     if (resumeInitializedFor.current === identity) return;
     resumeInitializedFor.current = identity;
-    const saved = readLearningState()[identity]?.position?.unitId;
-    if (saved && saved === unit.id && findReadingPageIndex(pagePlan, saved) > 0 && unit.sourcePage > 1) {
+    if (entryUnitId === unit.id && findReadingPageIndex(pagePlan, entryUnitId) > 0 && unit.sourcePage > 1) {
       setResumeBannerPage(unit.sourcePage);
     } else {
       setResumeBannerPage(null);
     }
-  }, [pack, pagePlan, unit, identity]);
+  }, [pack, pagePlan, unit, identity, entryUnitId]);
 
   useEffect(() => {
     if (resource.language !== contentLanguage) {
@@ -461,7 +459,6 @@ function AvailableLearningReader({
   const go = useCallback(
     (id: string, target?: LearningReadingTarget, element?: HTMLElement) => {
       setNotice(null);
-      setChromeCollapsed(false);
       setResumeBannerPage(null);
       panelSavedScroll.current = null;
       if (pagePlan) setPageSelection({ identity, unitId: id, index: learningTargetPage(pagePlan, id, target) });
@@ -525,33 +522,6 @@ function AvailableLearningReader({
     reduceMotion: shouldReduceMotion(reduceMotion) || continuous,
   });
 
-  // Reset vertical scroll collapse cleanly when switching pages/modes.
-  useEffect(() => {
-    lastScrollTop.current = 0;
-    userScrollIntent.current = false;
-    setChromeCollapsed(false);
-  }, [activePage?.id, continuous]);
-
-  const handleScroll = useCallback(() => {
-    const region = scroll.current;
-    if (!region || panel !== null || scrubberOpen || counterPassage !== null) return;
-    const currentTop = region.scrollTop;
-    const delta = currentTop - lastScrollTop.current;
-    if (!userScrollIntent.current) {
-      lastScrollTop.current = currentTop;
-      return;
-    }
-    const atBottom = currentTop + region.clientHeight >= region.scrollHeight - 48;
-    if (currentTop > 72 && delta > 12 && !atBottom) {
-      const active = document.activeElement;
-      const inChrome = Boolean(active?.closest(".learn-reader-header,.learn-reader-footer"));
-      if (!inChrome) setChromeCollapsed(true);
-    } else if (currentTop <= 36 || delta < -12 || atBottom) {
-      setChromeCollapsed(false);
-    }
-    lastScrollTop.current = currentTop;
-  }, [panel, scrubberOpen, counterPassage]);
-
   // C1: Direction-aware keyboard navigation in paged mode.
   const handleReaderKeyDown = useCallback(
     (event: React.KeyboardEvent<HTMLElement>) => {
@@ -560,11 +530,6 @@ function AvailableLearningReader({
       if (target && /^(?:INPUT|TEXTAREA|SELECT|OPTION)$/i.test(target.tagName)) return;
       if (target?.isContentEditable || target?.closest("a,button,[role='slider']")) return;
       if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (["ArrowDown", "ArrowUp", " "].includes(event.key)) userScrollIntent.current = true;
-      if (event.key === "Home" || event.key === "End") {
-        userScrollIntent.current = false;
-        setChromeCollapsed(false);
-      }
       if (event.key === "ArrowLeft") {
         event.preventDefault();
         adjacentReading(bookDirection === "rtl" ? 1 : -1);
@@ -607,7 +572,6 @@ function AvailableLearningReader({
       ? { top: scroll.current.scrollTop, page: activePage?.id, mode: continuous, unit: unit?.id ?? unitId }
       : null;
     opener.focus({ preventScroll: true });
-    setChromeCollapsed(false);
     setPanelContent(name);
     setPanel(name);
   };
@@ -744,15 +708,16 @@ function AvailableLearningReader({
   const totalLogicalPages = pagePlan?.pages.length || 1;
   const activeSourcePage = activePage?.sourcePage ?? visibleUnit?.sourcePage ?? unit?.sourcePage ?? 1;
   const activeEndSourcePage = activePage?.endSourcePage ?? activeSourcePage;
-  const sourcePageLabel =
-    !continuous && activeEndSourcePage > activeSourcePage
-      ? learningT(language, "sourcePageRange", {
-          from: formatNumerals(activeSourcePage, language),
-          to: formatNumerals(activeEndSourcePage, language),
-        })
-      : learningT(language, "sourcePageShort", {
-          page: formatNumerals(visibleUnit?.sourcePage || activeSourcePage, language),
-        });
+  const displayedSourcePage = formatNumerals(visibleUnit?.sourcePage || activeSourcePage, language);
+  const hasSourceRange = !continuous && activeEndSourcePage > activeSourcePage;
+  const sourcePageLabel = hasSourceRange
+    ? learningT(language, "sourcePageRange", {
+        from: formatNumerals(activeSourcePage, language),
+        to: formatNumerals(activeEndSourcePage, language),
+      })
+    : learningT(language, "sourcePageShort", {
+        page: displayedSourcePage,
+      });
   const readerProgressPct = Math.max(0, Math.min(100, Math.round(((visiblePageIndex + 1) / totalLogicalPages) * 100)));
 
   // Collect deduplicated editorial source notes across the active page's coalesced units (A5).
@@ -788,7 +753,6 @@ function AvailableLearningReader({
       screenName={resource.title}
       data-reader-theme={prefs.readerTheme === "app" ? undefined : prefs.readerTheme}
       data-line-spacing={prefs.lineSpacing}
-      data-chrome-collapsed={chromeCollapsed || undefined}
       onKeyDown={handleReaderKeyDown}
     >
       <div className="learn-skip-links">
@@ -809,7 +773,6 @@ function AvailableLearningReader({
             className="learn-skip-link"
             onClick={(event) => {
               event.preventDefault();
-              setChromeCollapsed(false);
               setPanelContent("contents");
               setPanel("contents");
             }}
@@ -825,7 +788,6 @@ function AvailableLearningReader({
         title={resource.title}
         ready={Boolean(pack)}
         bookmarked={isBookmarked}
-        chromeCollapsed={chromeCollapsed}
         onBack={onBack}
         onBookmark={bookmark}
         onOptions={(opener) => openPanel("options", opener)}
@@ -841,20 +803,6 @@ function AvailableLearningReader({
                 linkFor={linkFor}
                 onNavigate={go}
               />
-            </div>
-          )}
-          {chromeCollapsed && (
-            <div className="learn-chrome-restore-bar">
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                onClick={() => setChromeCollapsed(false)}
-                aria-label={learningT(language, "scrollFocusShowControls")}
-              >
-                <ChevronDown size={16} aria-hidden="true" />
-                <span>{learningT(language, "scrollFocusShowControls")}</span>
-              </Button>
             </div>
           )}
 
@@ -881,23 +829,10 @@ function AvailableLearningReader({
               aria-label={resource.title}
               className="learn-reading-scroll"
               data-testid="learning-reading-scroll"
-              onScroll={handleScroll}
-              onWheel={() => {
-                userScrollIntent.current = true;
-              }}
               onTouchStart={swipe.onTouchStart}
-              onTouchMove={(event) => {
-                userScrollIntent.current = true;
-                swipe.onTouchMove(event);
-              }}
+              onTouchMove={swipe.onTouchMove}
               onTouchEnd={swipe.onTouchEnd}
               {...swipe.pointerProps}
-              onPointerUp={(event) => {
-                swipe.pointerProps.onPointerUp(event);
-                if (chromeCollapsed && !(event.target as HTMLElement)?.closest("a,button,summary")) {
-                  setChromeCollapsed(false);
-                }
-              }}
             >
               <div
                 className="learn-reading-measure"
@@ -1130,7 +1065,7 @@ function AvailableLearningReader({
           )}
 
           {unit && pack && pagePlan && (
-            <footer className="learn-reader-footer" data-chrome-collapsed={chromeCollapsed || undefined}>
+            <footer className="learn-reader-footer">
               <LearningContentsToggle
                 language={language}
                 ready={Boolean(pack)}
@@ -1161,7 +1096,16 @@ function AvailableLearningReader({
                       })}`}
                       onClick={() => setScrubberOpen(true)}
                     >
-                      {sourcePageLabel}
+                      {hasSourceRange ? (
+                        sourcePageLabel
+                      ) : (
+                        <>
+                          <span className="learn-source-page-full">{sourcePageLabel}</span>
+                          <span className="learn-source-page-compact">
+                            {learningT(language, "sourcePageCompact", { page: displayedSourcePage })}
+                          </span>
+                        </>
+                      )}
                     </button>
                     <div className="learn-source-notes-slot">
                       <LearningSourceNotes key={activePageUnitIds.join(",")} notes={activeNotes} language={language}>

@@ -64,11 +64,50 @@ export function syntheticTajweedPage(page = 42, text = "Fixture word") {
   };
 }
 export async function installTajweedFixture(page: Page) {
-  const control = { offline: false, withdrawn: false, corrupt: false, forged: false, version: 1, requests: 0 };
-  const data = () =>
-    JSON.stringify(syntheticTajweedPage(42, control.version === 1 ? "Fixture word" : "Corrected fixture word"));
+  const control = {
+    mismatch: false,
+    printedVersion: 1,
+    differentFont: false,
+    offline: false,
+    withdrawn: false,
+    corrupt: false,
+    forged: false,
+    version: 1,
+    requests: 0,
+    manifests: 0,
+  };
+  const source = (version: number, pageNumber = 42) =>
+    syntheticTajweedPage(pageNumber, version === 1 ? "Fixture word" : "Corrected fixture word");
+  // The success fixture binds both editions to the same synthetic glyph metrics.
+  await page.route("**/fonts/qcf-v2/*/p42.woff2", async (route) => {
+    if (control.offline) return route.abort("internetdisconnected");
+    if (control.differentFont) return route.continue();
+    await route.fulfill({ body: font, contentType: "font/woff2" });
+  });
+  await page.route(/\/data\/mushaf\/4[12]\.json(?:\?|$)/, async (route) => {
+    if (control.offline) return route.abort("internetdisconnected");
+    const printed = source(
+      control.printedVersion,
+      Number(new URL(route.request().url()).pathname.split("/").pop()!.split(".")[0]),
+    );
+    await route.fulfill({
+      json: [
+        {
+          k: "2:255",
+          w: printed.words.map((word) => [word.position, word.line, Number(word.end), word.text, word.code]),
+        },
+      ],
+    });
+  });
+  const data = (pageNumber = 42) => {
+    const candidate = source(control.version, pageNumber);
+    if (control.mismatch && pageNumber === 42) candidate.words[2]!.line = 2;
+    return JSON.stringify(candidate);
+  };
   const descriptor = () => {
-    const body = data();
+    const identity = (body: string) => ({ sha256: sha(body), bytes: Buffer.byteLength(body) });
+    const current = identity(data());
+    const facing = identity(data(41));
     const payload = {
       schema: 1,
       unavailable: control.withdrawn,
@@ -76,7 +115,7 @@ export async function installTajweedFixture(page: Page) {
       generation: sha(`edition-${control.version}`),
       pages: control.withdrawn
         ? []
-        : Array.from({ length: 604 }, (_, i) => ({ page: i + 1, sha256: sha(body), bytes: Buffer.byteLength(body) })),
+        : Array.from({ length: 604 }, (_, i) => ({ page: i + 1, ...(i === 40 ? facing : current) })),
     };
     const signature = sign("sha256", Buffer.from(tajweedManifestPayload(payload)), {
       key: createPrivateKey({ key: Buffer.from(fixtureKey.privateKeyB64, "base64"), format: "der", type: "pkcs8" }),
@@ -91,12 +130,17 @@ export async function installTajweedFixture(page: Page) {
       return;
     }
     const path = new URL(route.request().url()).pathname;
+    const manifest = path.endsWith("/__tajweed-pages__");
+    if (manifest) control.manifests++;
     await route.fulfill({
       contentType: "application/json",
-      body: path.endsWith("/__tajweed-pages__") ? JSON.stringify(descriptor()) : control.corrupt ? "{}" : data(),
+      body: manifest ? JSON.stringify(descriptor()) : control.corrupt ? "{}" : data(Number(path.split("/").pop())),
     });
   });
-  await page.route("**/fonts/quran/hafs/v4/colrv1/woff2/p42.woff2", async (route) => {
+  await page.route("**/fonts/quran/hafs/v2/woff2/p41.woff2", (route) =>
+    route.fulfill({ body: font, contentType: "font/woff2", headers: { "access-control-allow-origin": "*" } }),
+  );
+  await page.route("**/fonts/quran/hafs/v4/colrv1/woff2/p4{1,2}.woff2", async (route) => {
     if (control.offline) await route.abort("internetdisconnected");
     else
       await route.fulfill({ body: font, contentType: "font/woff2", headers: { "access-control-allow-origin": "*" } });

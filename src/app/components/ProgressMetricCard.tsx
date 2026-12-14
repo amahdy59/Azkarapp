@@ -67,7 +67,7 @@ export function ProgressMetricCard({
           <ProgressBar
             value={Math.min(value.count, value.possible!)}
             max={value.possible!}
-            height={4}
+            height={8}
             trackColor="var(--border-subtle)"
             fillColor="var(--primary)"
             aria-label={text(language, metric)}

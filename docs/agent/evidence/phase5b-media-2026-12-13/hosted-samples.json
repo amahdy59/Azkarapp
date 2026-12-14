@@ -1,0 +1,1482 @@
+{
+  "observedAt": "2026-12-13T11:24:54.573Z",
+  "scope": "Shortest registered recording per voice; not full-catalogue checksums, decoding or listening",
+  "deployment": {
+    "status": 200,
+    "script": "/assets/index-CsldeC3U.js",
+    "mainScriptSha256": "8a63cdd1409918189b15d0be87348c856af1f3dda790264ed388d044e3927504",
+    "embeddedR2Origins": [],
+    "embedsCustomMediaDomain": false
+  },
+  "records": [
+    {
+      "voiceId": "abdullah-muhammad",
+      "variantId": "s-hm-105-abdullah-muhammad-v1",
+      "kind": "sample-full-byte-identity",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/azkar/before_sleep/abdullah-muhammad/v1/s-hm-105.mp3",
+        "method": "GET",
+        "requestHeaders": {},
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "content-length": "216000",
+          "content-type": "audio/mpeg",
+          "etag": "\"a709c1a3720227fa1b01df98d13ef31b\""
+        },
+        "receivedBytes": 216000,
+        "sha256": "ff0272420787eaeb13a4ce909120a78f83c87a2efb5809ff22a2c8138aeab038",
+        "matchesExpectedHash": true,
+        "matchesExpectedSize": true
+      }
+    },
+    {
+      "voiceId": "abdullah-muhammad",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/azkar/before_sleep/abdullah-muhammad/v1/s-hm-105.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://wa-zaker.com",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://wa-zaker.com",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "content-length": "1",
+          "content-range": "bytes 0-0/216000",
+          "content-type": "audio/mpeg",
+          "etag": "\"a709c1a3720227fa1b01df98d13ef31b\""
+        }
+      }
+    },
+    {
+      "voiceId": "abdullah-muhammad",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/azkar/before_sleep/abdullah-muhammad/v1/s-hm-105.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://localhost",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://localhost",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "content-length": "1",
+          "content-range": "bytes 0-0/216000",
+          "content-type": "audio/mpeg",
+          "etag": "\"a709c1a3720227fa1b01df98d13ef31b\""
+        }
+      }
+    },
+    {
+      "voiceId": "abdullah-muhammad",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/azkar/before_sleep/abdullah-muhammad/v1/s-hm-105.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://amahdy59.github.io",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://amahdy59.github.io",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "content-length": "1",
+          "content-range": "bytes 0-0/216000",
+          "content-type": "audio/mpeg",
+          "etag": "\"a709c1a3720227fa1b01df98d13ef31b\""
+        }
+      }
+    },
+    {
+      "voiceId": "english-george",
+      "variantId": "clo-ref-4-english-george-v1",
+      "kind": "sample-full-byte-identity",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/dua/clo-ref-4/english-george/v1/clo-ref-4.mp3",
+        "method": "GET",
+        "requestHeaders": {},
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "20524",
+          "content-type": "audio/mpeg",
+          "etag": "\"2ae4f425f52cc987e84e89a91a18ed7b\""
+        },
+        "receivedBytes": 20524,
+        "sha256": "245bfdfa2e182406ea051e684ad912e489ba90d032b40a0e915491b4e55220e6",
+        "matchesExpectedHash": true,
+        "matchesExpectedSize": true
+      }
+    },
+    {
+      "voiceId": "english-george",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/dua/clo-ref-4/english-george/v1/clo-ref-4.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://wa-zaker.com",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://wa-zaker.com",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/20524",
+          "content-type": "audio/mpeg",
+          "etag": "\"2ae4f425f52cc987e84e89a91a18ed7b\""
+        }
+      }
+    },
+    {
+      "voiceId": "english-george",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/dua/clo-ref-4/english-george/v1/clo-ref-4.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://localhost",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://localhost",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/20524",
+          "content-type": "audio/mpeg",
+          "etag": "\"2ae4f425f52cc987e84e89a91a18ed7b\""
+        }
+      }
+    },
+    {
+      "voiceId": "english-george",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/dua/clo-ref-4/english-george/v1/clo-ref-4.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://amahdy59.github.io",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://amahdy59.github.io",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/20524",
+          "content-type": "audio/mpeg",
+          "etag": "\"2ae4f425f52cc987e84e89a91a18ed7b\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-abdullah-al-juhani",
+      "variantId": "mushaf-108-mp3quran-abdullah-al-juhani-ae6c9ffa39db",
+      "kind": "sample-full-byte-identity",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/mp3quran-abdullah-al-juhani/ae6c9ffa39db9d66ce167a6ae51c3762418075008c7f72e664a416ceb39e76b5.mp3",
+        "method": "GET",
+        "requestHeaders": {},
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "215461",
+          "content-type": "audio/mpeg",
+          "etag": "\"67986b76a1ce536a1ac7695b70f7c8b9\""
+        },
+        "receivedBytes": 215461,
+        "sha256": "ae6c9ffa39db9d66ce167a6ae51c3762418075008c7f72e664a416ceb39e76b5",
+        "matchesExpectedHash": true,
+        "matchesExpectedSize": true
+      }
+    },
+    {
+      "voiceId": "mp3quran-abdullah-al-juhani",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/mp3quran-abdullah-al-juhani/ae6c9ffa39db9d66ce167a6ae51c3762418075008c7f72e664a416ceb39e76b5.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://wa-zaker.com",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://wa-zaker.com",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/215461",
+          "content-type": "audio/mpeg",
+          "etag": "\"67986b76a1ce536a1ac7695b70f7c8b9\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-abdullah-al-juhani",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/mp3quran-abdullah-al-juhani/ae6c9ffa39db9d66ce167a6ae51c3762418075008c7f72e664a416ceb39e76b5.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://localhost",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://localhost",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/215461",
+          "content-type": "audio/mpeg",
+          "etag": "\"67986b76a1ce536a1ac7695b70f7c8b9\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-abdullah-al-juhani",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/mp3quran-abdullah-al-juhani/ae6c9ffa39db9d66ce167a6ae51c3762418075008c7f72e664a416ceb39e76b5.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://amahdy59.github.io",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://amahdy59.github.io",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/215461",
+          "content-type": "audio/mpeg",
+          "etag": "\"67986b76a1ce536a1ac7695b70f7c8b9\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-al-hussary",
+      "variantId": "mushaf-108-mp3quran-al-hussary-26a645609a72",
+      "kind": "sample-full-byte-identity",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/118/r1/108.mp3",
+        "method": "GET",
+        "requestHeaders": {},
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "546372",
+          "content-type": "audio/mpeg",
+          "etag": "\"e6a7a83c9f368931277b3749850dc442\""
+        },
+        "receivedBytes": 546372,
+        "sha256": "26a645609a72ab1a283177b5f93e59b627eaee930719a006a1b7f84a3dfeae82",
+        "matchesExpectedHash": true,
+        "matchesExpectedSize": true
+      }
+    },
+    {
+      "voiceId": "mp3quran-al-hussary",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/118/r1/108.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://wa-zaker.com",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://wa-zaker.com",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/546372",
+          "content-type": "audio/mpeg",
+          "etag": "\"e6a7a83c9f368931277b3749850dc442\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-al-hussary",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/118/r1/108.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://localhost",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://localhost",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/546372",
+          "content-type": "audio/mpeg",
+          "etag": "\"e6a7a83c9f368931277b3749850dc442\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-al-hussary",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/118/r1/108.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://amahdy59.github.io",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://amahdy59.github.io",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/546372",
+          "content-type": "audio/mpeg",
+          "etag": "\"e6a7a83c9f368931277b3749850dc442\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-al-minshawi",
+      "variantId": "mushaf-112-mp3quran-al-minshawi-91781f5be9fd",
+      "kind": "sample-full-byte-identity",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/112/r1/112.mp3",
+        "method": "GET",
+        "requestHeaders": {},
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "311705",
+          "content-type": "audio/mpeg",
+          "etag": "\"5a503a7d6f003cc7994a76a15a5470d7\""
+        },
+        "receivedBytes": 311705,
+        "sha256": "91781f5be9fd72199603eb5ee99617b9233be6a8a2bb5318b57309a3bafc3a31",
+        "matchesExpectedHash": true,
+        "matchesExpectedSize": true
+      }
+    },
+    {
+      "voiceId": "mp3quran-al-minshawi",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/112/r1/112.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://wa-zaker.com",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://wa-zaker.com",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/311705",
+          "content-type": "audio/mpeg",
+          "etag": "\"5a503a7d6f003cc7994a76a15a5470d7\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-al-minshawi",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/112/r1/112.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://localhost",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://localhost",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/311705",
+          "content-type": "audio/mpeg",
+          "etag": "\"5a503a7d6f003cc7994a76a15a5470d7\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-al-minshawi",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/112/r1/112.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://amahdy59.github.io",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://amahdy59.github.io",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/311705",
+          "content-type": "audio/mpeg",
+          "etag": "\"5a503a7d6f003cc7994a76a15a5470d7\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-ali-jaber",
+      "variantId": "mushaf-112-mp3quran-ali-jaber-d4f0c332175d",
+      "kind": "sample-full-byte-identity",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/mp3quran-ali-jaber/d4f0c332175d26845be08fb7c9b952723b05386859227812b053df70a4e71922.mp3",
+        "method": "GET",
+        "requestHeaders": {},
+        "error": "fetch failed"
+      }
+    },
+    {
+      "voiceId": "mp3quran-ali-jaber",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/mp3quran-ali-jaber/d4f0c332175d26845be08fb7c9b952723b05386859227812b053df70a4e71922.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://wa-zaker.com",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://wa-zaker.com",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/390837",
+          "content-type": "audio/mpeg",
+          "etag": "\"082eb6c92deb88e77385264f8a811123\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-ali-jaber",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/mp3quran-ali-jaber/d4f0c332175d26845be08fb7c9b952723b05386859227812b053df70a4e71922.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://localhost",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://localhost",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/390837",
+          "content-type": "audio/mpeg",
+          "etag": "\"082eb6c92deb88e77385264f8a811123\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-ali-jaber",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/mp3quran-ali-jaber/d4f0c332175d26845be08fb7c9b952723b05386859227812b053df70a4e71922.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://amahdy59.github.io",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://amahdy59.github.io",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/390837",
+          "content-type": "audio/mpeg",
+          "etag": "\"082eb6c92deb88e77385264f8a811123\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-bandar-baleela",
+      "variantId": "mushaf-112-mp3quran-bandar-baleela-e48fc4bec0fc",
+      "kind": "sample-full-byte-identity",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/mp3quran-bandar-baleela/e48fc4bec0fce8fbf81aa3ed4dace633feabc474fd4a368db8d803f2d5aca77b.mp3",
+        "method": "GET",
+        "requestHeaders": {},
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "326603",
+          "content-type": "audio/mpeg",
+          "etag": "\"8e15b50157ad77bfefd994cea46ed56e\""
+        },
+        "receivedBytes": 326603,
+        "sha256": "e48fc4bec0fce8fbf81aa3ed4dace633feabc474fd4a368db8d803f2d5aca77b",
+        "matchesExpectedHash": true,
+        "matchesExpectedSize": true
+      }
+    },
+    {
+      "voiceId": "mp3quran-bandar-baleela",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/mp3quran-bandar-baleela/e48fc4bec0fce8fbf81aa3ed4dace633feabc474fd4a368db8d803f2d5aca77b.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://wa-zaker.com",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://wa-zaker.com",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/326603",
+          "content-type": "audio/mpeg",
+          "etag": "\"8e15b50157ad77bfefd994cea46ed56e\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-bandar-baleela",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/mp3quran-bandar-baleela/e48fc4bec0fce8fbf81aa3ed4dace633feabc474fd4a368db8d803f2d5aca77b.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://localhost",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://localhost",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/326603",
+          "content-type": "audio/mpeg",
+          "etag": "\"8e15b50157ad77bfefd994cea46ed56e\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-bandar-baleela",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/mp3quran-bandar-baleela/e48fc4bec0fce8fbf81aa3ed4dace633feabc474fd4a368db8d803f2d5aca77b.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://amahdy59.github.io",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://amahdy59.github.io",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/326603",
+          "content-type": "audio/mpeg",
+          "etag": "\"8e15b50157ad77bfefd994cea46ed56e\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-yasser-al-dosari",
+      "variantId": "mushaf-112-mp3quran-yasser-al-dosari-34888ed50399",
+      "kind": "sample-full-byte-identity",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/92/r1/112.mp3",
+        "method": "GET",
+        "requestHeaders": {},
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "189334",
+          "content-type": "audio/mpeg",
+          "etag": "\"434a582625bf9209aabdfee0e1e9b8b4\""
+        },
+        "receivedBytes": 189334,
+        "sha256": "34888ed503996c7a6d97a95f3c35e793aaf3e856f482682e66bd98c7b661eddd",
+        "matchesExpectedHash": true,
+        "matchesExpectedSize": true
+      }
+    },
+    {
+      "voiceId": "mp3quran-yasser-al-dosari",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/92/r1/112.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://wa-zaker.com",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://wa-zaker.com",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/189334",
+          "content-type": "audio/mpeg",
+          "etag": "\"434a582625bf9209aabdfee0e1e9b8b4\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-yasser-al-dosari",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/92/r1/112.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://localhost",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://localhost",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/189334",
+          "content-type": "audio/mpeg",
+          "etag": "\"434a582625bf9209aabdfee0e1e9b8b4\""
+        }
+      }
+    },
+    {
+      "voiceId": "mp3quran-yasser-al-dosari",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/mp3quran/92/r1/112.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://amahdy59.github.io",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://amahdy59.github.io",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/189334",
+          "content-type": "audio/mpeg",
+          "etag": "\"434a582625bf9209aabdfee0e1e9b8b4\""
+        }
+      }
+    },
+    {
+      "voiceId": "muhammad-alshara",
+      "variantId": "quran-018-voice-muhammad-alshara-v1",
+      "kind": "sample-full-byte-identity",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/friday-kahf/muhammad-alshara/v1/friday-kahf.mp3",
+        "method": "GET",
+        "requestHeaders": {},
+        "error": "The operation was aborted due to timeout"
+      }
+    },
+    {
+      "voiceId": "muhammad-alshara",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/friday-kahf/muhammad-alshara/v1/friday-kahf.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://wa-zaker.com",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://wa-zaker.com",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/77256100",
+          "content-type": "audio/mpeg",
+          "etag": "\"8c9e3f74fdcc7a2434d0e353f135fd08\""
+        }
+      }
+    },
+    {
+      "voiceId": "muhammad-alshara",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/friday-kahf/muhammad-alshara/v1/friday-kahf.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://localhost",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://localhost",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/77256100",
+          "content-type": "audio/mpeg",
+          "etag": "\"8c9e3f74fdcc7a2434d0e353f135fd08\""
+        }
+      }
+    },
+    {
+      "voiceId": "muhammad-alshara",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/friday-kahf/muhammad-alshara/v1/friday-kahf.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://amahdy59.github.io",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://amahdy59.github.io",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/77256100",
+          "content-type": "audio/mpeg",
+          "etag": "\"8c9e3f74fdcc7a2434d0e353f135fd08\""
+        }
+      }
+    },
+    {
+      "voiceId": "nawawi:ar",
+      "variantId": "hadith-11:ar",
+      "kind": "sample-full-byte-identity",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/nawawi40/v1/hadith-11/ar-7f7c57108efbee48b872646739cfdf24156b87d88eb4bffd72aee22345a66a31.mp3",
+        "method": "GET",
+        "requestHeaders": {},
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "45601",
+          "content-type": "audio/mpeg",
+          "etag": "\"e4a7b5c74beb4a93c00ba91d8eb89aa4\""
+        },
+        "receivedBytes": 45601,
+        "sha256": "7f7c57108efbee48b872646739cfdf24156b87d88eb4bffd72aee22345a66a31",
+        "matchesExpectedHash": true,
+        "matchesExpectedSize": true
+      }
+    },
+    {
+      "voiceId": "nawawi:ar",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/nawawi40/v1/hadith-11/ar-7f7c57108efbee48b872646739cfdf24156b87d88eb4bffd72aee22345a66a31.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://wa-zaker.com",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://wa-zaker.com",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/45601",
+          "content-type": "audio/mpeg",
+          "etag": "\"e4a7b5c74beb4a93c00ba91d8eb89aa4\""
+        }
+      }
+    },
+    {
+      "voiceId": "nawawi:ar",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/nawawi40/v1/hadith-11/ar-7f7c57108efbee48b872646739cfdf24156b87d88eb4bffd72aee22345a66a31.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://localhost",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://localhost",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/45601",
+          "content-type": "audio/mpeg",
+          "etag": "\"e4a7b5c74beb4a93c00ba91d8eb89aa4\""
+        }
+      }
+    },
+    {
+      "voiceId": "nawawi:ar",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/nawawi40/v1/hadith-11/ar-7f7c57108efbee48b872646739cfdf24156b87d88eb4bffd72aee22345a66a31.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://amahdy59.github.io",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://amahdy59.github.io",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/45601",
+          "content-type": "audio/mpeg",
+          "etag": "\"e4a7b5c74beb4a93c00ba91d8eb89aa4\""
+        }
+      }
+    },
+    {
+      "voiceId": "nawawi:en",
+      "variantId": "hadith-32:en",
+      "kind": "sample-full-byte-identity",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/nawawi40/v1/hadith-32/en-36345fb3fb51b67c055ba254d3af5e4917d0f79e0ed685e668394d9e87e052e9.mp3",
+        "method": "GET",
+        "requestHeaders": {},
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "57304",
+          "content-type": "audio/mpeg",
+          "etag": "\"b33c342828a37efb7b5f2e43c1f1e3d4\""
+        },
+        "receivedBytes": 57304,
+        "sha256": "36345fb3fb51b67c055ba254d3af5e4917d0f79e0ed685e668394d9e87e052e9",
+        "matchesExpectedHash": true,
+        "matchesExpectedSize": true
+      }
+    },
+    {
+      "voiceId": "nawawi:en",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/nawawi40/v1/hadith-32/en-36345fb3fb51b67c055ba254d3af5e4917d0f79e0ed685e668394d9e87e052e9.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://wa-zaker.com",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://wa-zaker.com",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/57304",
+          "content-type": "audio/mpeg",
+          "etag": "\"b33c342828a37efb7b5f2e43c1f1e3d4\""
+        }
+      }
+    },
+    {
+      "voiceId": "nawawi:en",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/nawawi40/v1/hadith-32/en-36345fb3fb51b67c055ba254d3af5e4917d0f79e0ed685e668394d9e87e052e9.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://localhost",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://localhost",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/57304",
+          "content-type": "audio/mpeg",
+          "etag": "\"b33c342828a37efb7b5f2e43c1f1e3d4\""
+        }
+      }
+    },
+    {
+      "voiceId": "nawawi:en",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/nawawi40/v1/hadith-32/en-36345fb3fb51b67c055ba254d3af5e4917d0f79e0ed685e668394d9e87e052e9.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://amahdy59.github.io",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://amahdy59.github.io",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/57304",
+          "content-type": "audio/mpeg",
+          "etag": "\"b33c342828a37efb7b5f2e43c1f1e3d4\""
+        }
+      }
+    },
+    {
+      "voiceId": "nawawi:en-nadine",
+      "variantId": "hadith-32:en-nadine",
+      "kind": "sample-full-byte-identity",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/nawawi40/v1/hadith-32/en-nadine-7922d01eadb42f6e9a75d6b6e75033568ff7489a838ae368c7a7ffd397abedc4.mp3",
+        "method": "GET",
+        "requestHeaders": {},
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "21228",
+          "content-type": "audio/mpeg",
+          "etag": "\"72130c58406c04aabd528532dd30c0d7\""
+        },
+        "receivedBytes": 21228,
+        "sha256": "7922d01eadb42f6e9a75d6b6e75033568ff7489a838ae368c7a7ffd397abedc4",
+        "matchesExpectedHash": true,
+        "matchesExpectedSize": true
+      }
+    },
+    {
+      "voiceId": "nawawi:en-nadine",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/nawawi40/v1/hadith-32/en-nadine-7922d01eadb42f6e9a75d6b6e75033568ff7489a838ae368c7a7ffd397abedc4.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://wa-zaker.com",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://wa-zaker.com",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/21228",
+          "content-type": "audio/mpeg",
+          "etag": "\"72130c58406c04aabd528532dd30c0d7\""
+        }
+      }
+    },
+    {
+      "voiceId": "nawawi:en-nadine",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/nawawi40/v1/hadith-32/en-nadine-7922d01eadb42f6e9a75d6b6e75033568ff7489a838ae368c7a7ffd397abedc4.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://localhost",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://localhost",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/21228",
+          "content-type": "audio/mpeg",
+          "etag": "\"72130c58406c04aabd528532dd30c0d7\""
+        }
+      }
+    },
+    {
+      "voiceId": "nawawi:en-nadine",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/nawawi40/v1/hadith-32/en-nadine-7922d01eadb42f6e9a75d6b6e75033568ff7489a838ae368c7a7ffd397abedc4.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://amahdy59.github.io",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://amahdy59.github.io",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/21228",
+          "content-type": "audio/mpeg",
+          "etag": "\"72130c58406c04aabd528532dd30c0d7\""
+        }
+      }
+    },
+    {
+      "voiceId": "opendua-muhammad-jumah",
+      "variantId": "pur-ref-4-seg-1-en-opendua-recording-000011",
+      "kind": "sample-full-byte-identity",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/dua/opendua/muhammad-jumah/v0.0.2/OD-011.mp3",
+        "method": "GET",
+        "requestHeaders": {},
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "17432",
+          "content-type": "audio/mpeg",
+          "etag": "\"501876b67990d310fff7337c9dd72f64\""
+        },
+        "receivedBytes": 17432,
+        "sha256": "f4c32bf530de8ee45599cbfe9de32a6b46015c946f684d8e952b3bc35735624d",
+        "matchesExpectedHash": true,
+        "matchesExpectedSize": true
+      }
+    },
+    {
+      "voiceId": "opendua-muhammad-jumah",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/dua/opendua/muhammad-jumah/v0.0.2/OD-011.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://wa-zaker.com",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://wa-zaker.com",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/17432",
+          "content-type": "audio/mpeg",
+          "etag": "\"501876b67990d310fff7337c9dd72f64\""
+        }
+      }
+    },
+    {
+      "voiceId": "opendua-muhammad-jumah",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/dua/opendua/muhammad-jumah/v0.0.2/OD-011.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://localhost",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://localhost",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/17432",
+          "content-type": "audio/mpeg",
+          "etag": "\"501876b67990d310fff7337c9dd72f64\""
+        }
+      }
+    },
+    {
+      "voiceId": "opendua-muhammad-jumah",
+      "kind": "sample-range",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/dua/opendua/muhammad-jumah/v0.0.2/OD-011.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://amahdy59.github.io",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://amahdy59.github.io",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/17432",
+          "content-type": "audio/mpeg",
+          "etag": "\"501876b67990d310fff7337c9dd72f64\""
+        }
+      }
+    },
+    {
+      "kind": "preflight",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+        "method": "OPTIONS",
+        "requestHeaders": {
+          "Origin": "https://wa-zaker.com",
+          "Access-Control-Request-Method": "GET",
+          "Access-Control-Request-Headers": "range"
+        },
+        "status": 204,
+        "headers": {
+          "access-control-allow-headers": "range",
+          "access-control-allow-methods": "GET, HEAD",
+          "access-control-allow-origin": "https://wa-zaker.com",
+          "access-control-max-age": "3600"
+        }
+      }
+    },
+    {
+      "kind": "preflight",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+        "method": "OPTIONS",
+        "requestHeaders": {
+          "Origin": "https://localhost",
+          "Access-Control-Request-Method": "GET",
+          "Access-Control-Request-Headers": "range"
+        },
+        "status": 403,
+        "headers": {
+          "content-length": "16791",
+          "content-type": "text/html"
+        }
+      }
+    },
+    {
+      "kind": "preflight",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/quran/002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+        "method": "OPTIONS",
+        "requestHeaders": {
+          "Origin": "https://amahdy59.github.io",
+          "Access-Control-Request-Method": "GET",
+          "Access-Control-Request-Headers": "range"
+        },
+        "status": 204,
+        "headers": {
+          "access-control-allow-headers": "range",
+          "access-control-allow-methods": "GET, HEAD",
+          "access-control-allow-origin": "https://amahdy59.github.io",
+          "access-control-max-age": "3600"
+        }
+      }
+    },
+    {
+      "kind": "preflight",
+      "result": {
+        "url": "https://media.wa-zaker.com/quran/002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+        "method": "OPTIONS",
+        "requestHeaders": {
+          "Origin": "https://wa-zaker.com",
+          "Access-Control-Request-Method": "GET",
+          "Access-Control-Request-Headers": "range"
+        },
+        "status": 204,
+        "headers": {
+          "access-control-allow-headers": "range",
+          "access-control-allow-methods": "GET, HEAD",
+          "access-control-allow-origin": "https://wa-zaker.com",
+          "access-control-max-age": "3600"
+        }
+      }
+    },
+    {
+      "kind": "preflight",
+      "result": {
+        "url": "https://media.wa-zaker.com/quran/002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+        "method": "OPTIONS",
+        "requestHeaders": {
+          "Origin": "https://localhost",
+          "Access-Control-Request-Method": "GET",
+          "Access-Control-Request-Headers": "range"
+        },
+        "status": 403,
+        "headers": {
+          "content-encoding": "br",
+          "content-type": "text/html"
+        }
+      }
+    },
+    {
+      "kind": "preflight",
+      "result": {
+        "url": "https://media.wa-zaker.com/quran/002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+        "method": "OPTIONS",
+        "requestHeaders": {
+          "Origin": "https://amahdy59.github.io",
+          "Access-Control-Request-Method": "GET",
+          "Access-Control-Request-Headers": "range"
+        },
+        "status": 204,
+        "headers": {
+          "access-control-allow-headers": "range",
+          "access-control-allow-methods": "GET, HEAD",
+          "access-control-allow-origin": "https://amahdy59.github.io",
+          "access-control-max-age": "3600"
+        }
+      }
+    },
+    {
+      "kind": "image-r2-head",
+      "id": "owner-standing",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/reader-images/d3cf32b0f9ea6d140a391aa9fa146f44ad1ade67ba5a59eeae16e80e1947b28a.webp",
+        "method": "HEAD",
+        "requestHeaders": {},
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        }
+      }
+    },
+    {
+      "kind": "image-original-host",
+      "id": "owner-standing",
+      "result": {
+        "url": "https://raw.githubusercontent.com/amahdy59/Azkarapp/main/docs/learning/assets/d3cf32b0f9ea6d140a391aa9fa146f44ad1ade67ba5a59eeae16e80e1947b28a.webp",
+        "method": "GET",
+        "requestHeaders": {},
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "*",
+          "cache-control": "max-age=300",
+          "content-length": "98490",
+          "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+          "content-type": "image/webp",
+          "etag": "W/\"2c2f3f770664b28be8fbde46258789a64cea0cbed886bbf8f317e011c51a9d7f\""
+        },
+        "receivedBytes": 98490,
+        "sha256": "d3cf32b0f9ea6d140a391aa9fa146f44ad1ade67ba5a59eeae16e80e1947b28a",
+        "matchesExpectedHash": true,
+        "matchesExpectedSize": true
+      }
+    },
+    {
+      "kind": "image-r2-head",
+      "id": "owner-raised-hands",
+      "result": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/reader-images/5f6d595212e3fb35b2bfc770b4510b7b494a8a910fb2e87445ef45cdf99af204.webp",
+        "method": "HEAD",
+        "requestHeaders": {},
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        }
+      }
+    },
+    {
+      "kind": "image-original-host",
+      "id": "owner-raised-hands",
+      "result": {
+        "url": "https://raw.githubusercontent.com/amahdy59/Azkarapp/main/docs/learning/assets/5f6d595212e3fb35b2bfc770b4510b7b494a8a910fb2e87445ef45cdf99af204.webp",
+        "method": "GET",
+        "requestHeaders": {},
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "*",
+          "cache-control": "max-age=300",
+          "content-length": "92272",
+          "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+          "content-type": "image/webp",
+          "etag": "W/\"204586a7adf6698c8d632222ec02d5fb49f0156e93a351e7a46995587d3c5a6a\""
+        },
+        "receivedBytes": 92272,
+        "sha256": "5f6d595212e3fb35b2bfc770b4510b7b494a8a910fb2e87445ef45cdf99af204",
+        "matchesExpectedHash": true,
+        "matchesExpectedSize": true
+      }
+    },
+    {
+      "kind": "legacy-quran-bucket-range",
+      "key": "002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+      "result": {
+        "url": "https://pub-63e4ad346ca24dfb9eb2cbcf75ac952f.r2.dev/002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://wa-zaker.com",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/273038727",
+          "content-type": "audio/mpeg",
+          "etag": "\"ab0b463d23197b18bb22e4e730adf260\""
+        }
+      }
+    },
+    {
+      "kind": "legacy-quran-bucket-range",
+      "key": "002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+      "result": {
+        "url": "https://pub-63e4ad346ca24dfb9eb2cbcf75ac952f.r2.dev/002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://localhost",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/273038727",
+          "content-type": "audio/mpeg",
+          "etag": "\"ab0b463d23197b18bb22e4e730adf260\""
+        }
+      }
+    },
+    {
+      "kind": "legacy-quran-bucket-range",
+      "key": "002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+      "result": {
+        "url": "https://pub-63e4ad346ca24dfb9eb2cbcf75ac952f.r2.dev/002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://amahdy59.github.io",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://amahdy59.github.io",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/273038727",
+          "content-type": "audio/mpeg",
+          "etag": "\"ab0b463d23197b18bb22e4e730adf260\""
+        }
+      }
+    },
+    {
+      "kind": "legacy-quran-bucket-range",
+      "key": "quran/002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+      "result": {
+        "url": "https://pub-63e4ad346ca24dfb9eb2cbcf75ac952f.r2.dev/quran/002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://wa-zaker.com",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/273038727",
+          "content-type": "audio/mpeg",
+          "etag": "\"ab0b463d23197b18bb22e4e730adf260\""
+        }
+      }
+    },
+    {
+      "kind": "legacy-quran-bucket-range",
+      "key": "quran/002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+      "result": {
+        "url": "https://pub-63e4ad346ca24dfb9eb2cbcf75ac952f.r2.dev/quran/002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://localhost",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/273038727",
+          "content-type": "audio/mpeg",
+          "etag": "\"ab0b463d23197b18bb22e4e730adf260\""
+        }
+      }
+    },
+    {
+      "kind": "legacy-quran-bucket-range",
+      "key": "quran/002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+      "result": {
+        "url": "https://pub-63e4ad346ca24dfb9eb2cbcf75ac952f.r2.dev/quran/002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+        "method": "GET",
+        "requestHeaders": {
+          "Origin": "https://amahdy59.github.io",
+          "Range": "bytes=0-0"
+        },
+        "status": 206,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "https://amahdy59.github.io",
+          "access-control-expose-headers": "Accept-Ranges,Content-Length,Content-Range,ETag",
+          "cache-control": "public, max-age=31536000, immutable",
+          "content-length": "1",
+          "content-range": "bytes 0-0/273038727",
+          "content-type": "audio/mpeg",
+          "etag": "\"ab0b463d23197b18bb22e4e730adf260\""
+        }
+      }
+    }
+  ]
+}

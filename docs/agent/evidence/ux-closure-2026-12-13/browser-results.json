@@ -1,0 +1,93 @@
+[
+  {
+    "name": "browser-replacements-final",
+    "path": "output/browser-runs/20140-660b1ea5/report.json",
+    "stats": {
+      "startTime": "2026-12-13T20:27:02.386Z",
+      "duration": 1239426.023,
+      "expected": 55,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "browser-home-final",
+    "path": "output/browser-runs/39988-6d533ece/report.json",
+    "stats": {
+      "startTime": "2026-12-13T21:02:47.320Z",
+      "duration": 308973.042,
+      "expected": 24,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "browser-recovery-final",
+    "path": "output/browser-runs/9000-00318beb/report.json",
+    "stats": {
+      "startTime": "2026-12-13T21:06:01.541Z",
+      "duration": 96407.576,
+      "expected": 12,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "browser-webkit-final",
+    "path": "output/browser-runs/51024-69378747/report.json",
+    "stats": {
+      "startTime": "2026-12-13T20:47:45.363Z",
+      "duration": 356546.652,
+      "expected": 12,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "browser-fast",
+    "path": "output/browser-runs/40264-568d2555/report.json",
+    "stats": {
+      "startTime": "2026-12-13T20:53:46.127Z",
+      "duration": 133966.764,
+      "expected": 28,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "browser-performance",
+    "path": "output/browser-runs/37240-46430ed2/report.json",
+    "stats": {
+      "startTime": "2026-12-13T20:56:04.860Z",
+      "duration": 97416.68699999999,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "errors": []
+  },
+  {
+    "name": "browser-integrated",
+    "path": "output/browser-runs/31052-df4ef2c5/report.json",
+    "stats": {
+      "startTime": "2026-12-13T20:21:52.637Z",
+      "duration": 2616956.0439999998,
+      "expected": 177,
+      "skipped": 0,
+      "unexpected": 3,
+      "flaky": 0
+    },
+    "errors": []
+  }
+]

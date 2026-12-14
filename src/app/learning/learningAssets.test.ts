@@ -289,4 +289,85 @@ describe("verified learning downloads", () => {
     expect(initial?.completed).toBe(0);
     expect(getLearningDownload()).toMatchObject({ phase: "ready", completed: 1, total: 1 });
   });
+
+  it("checks space only for missing files and begins resumed progress at the verified count", async () => {
+    const image = { ...asset, path: `${digest}.jpeg`, mime: "image/jpeg" };
+    const illustrated = { ...resource, images: [image] };
+    await fetchLearningAsset(asset);
+    network.mockClear();
+    // Enough space for the remaining image, but not another complete copy.
+    vi.stubGlobal("navigator", { storage: { estimate: async () => ({ quota: bytes.length * 1.2, usage: 0 }) } });
+    let finish!: (response: Response) => void;
+    network.mockImplementationOnce(
+      () =>
+        new Promise<Response>((resolve) => {
+          finish = resolve;
+        }),
+    );
+    const request = startLearningDownload(illustrated);
+    await waitFor(() => expect(network).toHaveBeenCalledOnce());
+    expect(getLearningDownload()).toMatchObject({ phase: "saving", checking: false, completed: 1, total: 2 });
+    expect(network.mock.calls[0][0]).toBe(learningAssetUrl(image));
+    finish(new Response(bytes));
+    await request;
+    expect(getLearningDownload()).toMatchObject({ phase: "ready", completed: 2 });
+  });
+
+  it("can verify a fully saved book with no free space and no network", async () => {
+    await fetchLearningAsset(asset);
+    vi.stubGlobal("navigator", { storage: { estimate: async () => ({ quota: 0, usage: 0 }) } });
+    network.mockClear();
+    network.mockRejectedValue(new Error("Offline"));
+    await startLearningDownload(resource);
+    expect(getLearningDownload()).toMatchObject({ phase: "ready", completed: 1 });
+    expect(network).not.toHaveBeenCalled();
+  });
+
+  it("keeps retained files when remaining space is insufficient, then resumes after recovery", async () => {
+    const illustrated = { ...resource, images: [{ ...asset, path: `${digest}.jpeg`, mime: "image/jpeg" }] };
+    await fetchLearningAsset(asset);
+    const estimate = vi.fn().mockResolvedValue({ quota: 0, usage: 0 });
+    vi.stubGlobal("navigator", { storage: { estimate } });
+    network.mockClear();
+    await startLearningDownload(illustrated);
+    expect(getLearningDownload()).toMatchObject({ phase: "failed", failure: "space", completed: 1 });
+    expect(network).not.toHaveBeenCalled();
+    expect((await learningOfflineStatus(illustrated)).savedFiles).toBe(1);
+    estimate.mockResolvedValue({ quota: bytes.length * 2, usage: 0 });
+    await startLearningDownload(illustrated);
+    expect(getLearningDownload()).toMatchObject({ phase: "ready", completed: 2 });
+    expect(network).toHaveBeenCalledOnce();
+  });
+
+  it("reports storage failure without claiming uncached transfers were saved", async () => {
+    cache.put.mockRejectedValue(new DOMException("Quota", "QuotaExceededError"));
+    await startLearningDownload(resource);
+    expect(getLearningDownload()).toMatchObject({ phase: "failed", failure: "storage", completed: 0 });
+    cache.put.mockImplementation(async (url: string, response: Response) => {
+      stored.set(url, response.clone());
+    });
+    await startLearningDownload(resource);
+    expect(getLearningDownload()).toMatchObject({ phase: "ready", completed: 1 });
+  });
+
+  it("cancels during the initial cache check without starting a transfer", async () => {
+    const request = startLearningDownload(resource);
+    expect(getLearningDownload()).toMatchObject({ phase: "saving", checking: true });
+    cancelLearningDownload();
+    await request;
+    expect(getLearningDownload()).toMatchObject({ phase: "cancelled", checking: false });
+    expect(network).not.toHaveBeenCalled();
+  });
+
+  it("keeps verified text after a network failure and fetches only the missing image on retry", async () => {
+    const illustrated = { ...resource, images: [{ ...asset, path: `${digest}.jpeg`, mime: "image/jpeg" }] };
+    network.mockResolvedValueOnce(new Response(bytes)).mockRejectedValueOnce(new Error("Offline"));
+    await startLearningDownload(illustrated);
+    expect(getLearningDownload()).toMatchObject({ phase: "failed", completed: 1 });
+    expect((await learningOfflineStatus(illustrated)).textSaved).toBe(true);
+    network.mockResolvedValue(new Response(bytes));
+    await startLearningDownload(illustrated);
+    expect(getLearningDownload()).toMatchObject({ phase: "ready", completed: 2 });
+    expect(network).toHaveBeenCalledTimes(3);
+  });
 });

@@ -1,3 +1,7 @@
+## 2026-12-14 — Media catalogue and additive R2 organization
+
+The owner approves applying all media organization recommendations in order while retaining the no-media-download instruction. Use stable byte identities and source-backed recording sets, preserve all existing public URLs and private delivery, and retain the four recordings with incomplete fresh verification. Execute eligible copies within Cloudflare with pinned source ETags, create-only destinations, enforced SHA-256 and preserved metadata. Record lifecycle, shared uses and copy receipts in an authoring catalogue outside app installation assets. The narrowly scoped Android Range CORS correction is included. Keep the existing release checks intact. Application publication is pending because mandatory hosted CI downloads every registered recording, which conflicts with the current no-download instruction. See [phase](phases/MEDIA_ORGANIZATION_2026_12_14.md).
+
 ## 2026-12-10 — Reading view in the expanded player toolbar
 
 The owner approved replacing the in-canvas language switch below with a labelled Reading view menu immediately before Options. Keep the selected reading visible in the menu, preserve playback and retain the paired presentation on wide screens.
@@ -6381,3 +6385,19 @@ The owner removes the misleading location dropdown arrow and requests centered Q
 ## 2026-12-13 — Owner approval of public Forty Hadith activation
 
 After reviewing the Phase 4B closeout and its retained content and audible-timing review requirements, the owner states “I reviewed it. everything is fine. activate publicly.” This authorizes public activation and release of the accepted Forty Hadith reader. Record acceptance as owner-reported review. Enable the ordinary Learn entry and direct route in production, retaining source attribution and the estimated timing descriptions. Release from a focused current-main checkout and verify the deployed feature.
+
+## 2026-12-12 — Masbaha reference composition
+
+The owner reiterated the supplied Masbaha image during the isolated UX implementation. Place the selected reviewed dhikr inside the gold-outlined selector above the bead counter. Group Information, Listen, Share and Expand in a labeled circular utility row. Place Undo and Reset in a separate row. Use the real count and target. Beads is the default for new installations while explicit saved appearance preferences and legacy mappings are retained. Listen explains missing verified coverage until a recording is assigned. Preserve confirmation, source attribution, counting, focus recovery and enlarged-text scrolling. This supersedes the earlier three-action Masbaha footer composition.
+
+## 2026-12-12 — Immediate Masbaha selection and centered modal
+
+The owner requests a centered modal, immediate selection without Continue, and search only above thirteen items. Use native action rows. Arrow keys explore without choosing, Enter or a click selects, and dismissal keeps the active item. Preserve each item’s saved tally and return focus to the selector. Align the count, target and completion icon on the bead ring center. Start the odd bead at the tassel axis so both sides mirror.
+
+## 2026-12-12 — Masbaha completion, daily progress and grouped beads
+
+The owner requests completion feedback in a modal, daily accomplishments in a progress modal, a recent bar chart and Resume for unfinished rounds. Implement saved completed-round history for Masbaha in this phase. Keep the broader situational-collection occasion design in Phase 7. The owner also requests larger grouped beads with intelligent partial filling for larger targets. Use a stable centered ring, exact numeric count and visible scale, with immediate updates under Reduce Motion. Goals through 33 use one bead per count, 34–100 use 25 beads and larger targets use 20. Preserve the existing explicit New round action.
+
+## 2026-12-14 — Phase 8 integration and one-line playback controls
+
+The owner requests review of both local previews and one combined release candidate based on refreshed current main, preserving the released Forty Hadith work. Hold merge until combined checks pass. Coordinate active source chats to avoid duplicate heavy testing. The owner additionally requires the sleep-timer and similar utility buttons to remain on one line; use concise visible labels with complete accessible names and preserve target sizes and enlarged-text recovery. Physical listening, interruption, upgrade retention and TalkBack/VoiceOver remain exact-candidate acceptance.

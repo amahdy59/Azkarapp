@@ -1,0 +1,1952 @@
+{
+  "version": 1,
+  "date": "2026-12-13",
+  "prefix": "images/category-photography/2026-12-13",
+  "encoder": {
+    "aom": "3.15.1",
+    "archive": "3.8.9",
+    "cairo": "1.18.6",
+    "cgif": "0.5.4",
+    "exif": "0.6.26",
+    "expat": "2.8.5",
+    "ffi": "3.8.0",
+    "fontconfig": "2.18.3",
+    "freetype": "2.14.3",
+    "fribidi": "1.0.17",
+    "glib": "2.90.0",
+    "harfbuzz": "14.5.0",
+    "heif": "1.23.5",
+    "highway": "1.4.0",
+    "imagequant": "2.4.1",
+    "lcms": "2.19.1",
+    "mozjpeg": "0826579",
+    "pango": "1.58.2",
+    "pixman": "0.46.4",
+    "png": "1.6.58",
+    "proxy-libintl": "0.5",
+    "rsvg": "2.63.2",
+    "tiff": "4.7.2",
+    "uhdr": "2.0.2",
+    "vips": "8.18.7",
+    "webp": "1.6.0",
+    "xml2": "2.15.4",
+    "zlib-ng": "2.3.3",
+    "sharp": "0.35.5"
+  },
+  "assets": [
+    {
+      "id": "al-aqsa-mosque-architectural-pho-0119852dd7ff",
+      "source": "Al-Aqsa_Mosque_architectural_pho…_88b0ee80.jpg",
+      "sourceSha256": "0119852dd7ff6ab7cf86fb4008db11e3206807d07040f931978fae1e75794fe9",
+      "sourceBytes": 3357237,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-architectural-pho-0119852dd7ff-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-240.avif",
+          "bytes": 5162,
+          "sha256": "2a08a145966dd4fc9161defa12a8e6a29b726d2c96a79677978ded54e21c9d11"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-architectural-pho-0119852dd7ff-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-240.webp",
+          "bytes": 8218,
+          "sha256": "e68de4644f117d53ec3a15e44dee309732af639704b82a3bfb542a489315419e"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-architectural-pho-0119852dd7ff-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-480.avif",
+          "bytes": 18315,
+          "sha256": "79d00853cffded68d2da31c7ad9261ced43d5a959acd3b3a11021e48735fbca3"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-architectural-pho-0119852dd7ff-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-480.webp",
+          "bytes": 29730,
+          "sha256": "c7c5fbb0e2d64bc30d9d33db6833b596fbd6c5ced66fba6e4afe8d1c910a23b3"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-architectural-pho-0119852dd7ff-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-960.avif",
+          "bytes": 78242,
+          "sha256": "5ead466234af25387e5dcd6eb08ffef31a31f80a182bae2246490073480e91ef"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-architectural-pho-0119852dd7ff-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-960.webp",
+          "bytes": 127174,
+          "sha256": "4d51c35cadcaf637d5bc87faad5fbe22b5dafb4fa7f90bfe293d8cf4ce19e9ae"
+        }
+      ]
+    },
+    {
+      "id": "al-aqsa-mosque-architectural-pho-298a67496010",
+      "source": "Al-Aqsa_Mosque_architectural_pho…_e434b57c.jpg",
+      "sourceSha256": "298a67496010defcea4171342c720e1554b9a6de6d065ca858f56d4bd7e29f44",
+      "sourceBytes": 3213714,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-architectural-pho-298a67496010-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-298a67496010-240.avif",
+          "bytes": 5670,
+          "sha256": "e9e63f45a131d8923db9e6e9cc71e3c84c03e90dd85d1bdc08bb54a790bb6f88"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-architectural-pho-298a67496010-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-298a67496010-240.webp",
+          "bytes": 8736,
+          "sha256": "d1c1033e2e765002caf3919136c6b8a85cb6651b0fc1326fe9e22285f6b62525"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-architectural-pho-298a67496010-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-298a67496010-480.avif",
+          "bytes": 19355,
+          "sha256": "c76e876435b3949c937ad2ae89526e2dcf725448afab5eab4e8b2fb0d5b69e4f"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-architectural-pho-298a67496010-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-298a67496010-480.webp",
+          "bytes": 30032,
+          "sha256": "4d863d119b9df1be160cdc5195c210293edca40495c8a486657af688b383eb3b"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-architectural-pho-298a67496010-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-298a67496010-960.avif",
+          "bytes": 77681,
+          "sha256": "892214419e472119a015711ba173cbb24c803325d298543958e5982f9bbaae52"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-architectural-pho-298a67496010-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-298a67496010-960.webp",
+          "bytes": 120576,
+          "sha256": "affb8683e9cacea2dbe267e6c7f14886ce4da579a7e00fd10a5851cc2c3dbf10"
+        }
+      ]
+    },
+    {
+      "id": "al-aqsa-mosque-at-night-2615d8021c60",
+      "source": "Al-Aqsa_Mosque_at_night_181946ce.jpg",
+      "sourceSha256": "2615d8021c607bac84e0065102a35449d2a1d9591675a7e7895998a05de75f8c",
+      "sourceBytes": 2836478,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-at-night-2615d8021c60-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-at-night-2615d8021c60-240.avif",
+          "bytes": 4052,
+          "sha256": "8131959330af5667f13f9a3e7a557f852d34636048a2351a2e75d7b1a3df8b36"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-at-night-2615d8021c60-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-at-night-2615d8021c60-240.webp",
+          "bytes": 5642,
+          "sha256": "368cad981d868619cc2b74f01690fa63c1dcaa08862b7b9019c463bdada88644"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-at-night-2615d8021c60-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-at-night-2615d8021c60-480.avif",
+          "bytes": 13075,
+          "sha256": "a667aa5bf625c6c89563334a4c0d106e503379b4017408b4327e83ef25d4e2e1"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-at-night-2615d8021c60-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-at-night-2615d8021c60-480.webp",
+          "bytes": 19690,
+          "sha256": "ea24efad9d273ed65ccd92673df778b56690743e34e13e54c0675ab0c23f6e54"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-at-night-2615d8021c60-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-at-night-2615d8021c60-960.avif",
+          "bytes": 48933,
+          "sha256": "66e283c7c4f2389601d53003a1bd870422371cde57705593065d21d154d2c439"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-at-night-2615d8021c60-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-at-night-2615d8021c60-960.webp",
+          "bytes": 77396,
+          "sha256": "d280de1789016471608cf5740b07708c7f24fdb50919df51724ddf884e10e5c2"
+        }
+      ]
+    },
+    {
+      "id": "al-aqsa-mosque-viewed-from-terrace-c24c9ce60822",
+      "source": "Al-Aqsa_Mosque_viewed_from_terrace_57ec29dd.jpg",
+      "sourceSha256": "c24c9ce608228fd7667206f54b192a42d619de2d317c61c3a2136f4078c49854",
+      "sourceBytes": 3839622,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-240.avif",
+          "bytes": 5905,
+          "sha256": "8ad250066a9188ca3704fedfc78f9c39094214b045598feed5aa954c9c3c1a82"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-240.webp",
+          "bytes": 9708,
+          "sha256": "d4bfd5e6cc67f2f27d689d5080b9ccc9278d836389d4da67742153cabf2dc3f0"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-480.avif",
+          "bytes": 22421,
+          "sha256": "3c0367322b5d349f55aefb32ddfbb19a10d75ff354f9dd078662d9487e7da940"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-480.webp",
+          "bytes": 36248,
+          "sha256": "578ef430fe6facd37ea7ffbd59727900b0344e03ddd9d5298a41cbfee249f3e1"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-960.avif",
+          "bytes": 94226,
+          "sha256": "4cacc7dd531fde923e2b5643f002a289b1c94afffafd9be94dbce0f50a40a540"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-960.webp",
+          "bytes": 155960,
+          "sha256": "9ba7b5cdf4dc48a3b64a4ba84def58c5deb4896ec9f4a9feb1b930b51f86913b"
+        }
+      ]
+    },
+    {
+      "id": "al-masjid-an-nabawi-at-night-26785da5bf1e",
+      "source": "Al-Masjid_an-Nabawi_at_night_a7d07783.jpg",
+      "sourceSha256": "26785da5bf1ea134fde20e82cb78ef45f0faf9c5cba75eaddc68ea9a4c7b9d3b",
+      "sourceBytes": 2817773,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-masjid-an-nabawi-at-night-26785da5bf1e-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-240.avif",
+          "bytes": 4233,
+          "sha256": "76897583fd5749a99c067816befef865b5489794b178394306ed8feb782e018e"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-masjid-an-nabawi-at-night-26785da5bf1e-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-240.webp",
+          "bytes": 6218,
+          "sha256": "d3a6870293288e21092ccf42aa970155d6169c20b60f156bc539b93fe68c2eca"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-masjid-an-nabawi-at-night-26785da5bf1e-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-480.avif",
+          "bytes": 12579,
+          "sha256": "c5f67b7d53c4322c08276500ba38b92c0f1e2d908e145bbd306dca9f8ff6e0ae"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-masjid-an-nabawi-at-night-26785da5bf1e-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-480.webp",
+          "bytes": 18904,
+          "sha256": "a98169c09c7c9a23c54f5fe4817e7ce81089b64cfabd3bc3ce4c9ca3efd3aee7"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-masjid-an-nabawi-at-night-26785da5bf1e-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-960.avif",
+          "bytes": 43714,
+          "sha256": "0c8308077f6c3c0e9d567d113122d99d73e084a0aee0d772c8427747e6d3386f"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-masjid-an-nabawi-at-night-26785da5bf1e-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-960.webp",
+          "bytes": 68070,
+          "sha256": "9df4a12968d5a0163dd879570199543f3f3bfc37af590e2613e220bdeb546d67"
+        }
+      ]
+    },
+    {
+      "id": "al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6",
+      "source": "Al-Masjid_an-Nabawi_courtyard_view_9320c0ba.jpg",
+      "sourceSha256": "09a58ca6b6c6234fd2404f01ed013f2dab1dd6ace6526fdb0880182ea0beb70c",
+      "sourceBytes": 2460151,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-240.avif",
+          "bytes": 4260,
+          "sha256": "4f4edf43e4af18de9baa059de67dd1b2cb84e7f42ae6aa54a9f638c0ee0d529d"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-240.webp",
+          "bytes": 5896,
+          "sha256": "d8bf3c0376370589a763e4d255f33042ebb32efc0facc1650f795281f36c7820"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-480.avif",
+          "bytes": 12549,
+          "sha256": "186b6af7f4f1ded4d26f3caf3972b43cec853cdcf03c767667ad695aad4a8fc4"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-480.webp",
+          "bytes": 18072,
+          "sha256": "c769249a40e1416f07607d068334ca7229b06cb5e235d673c804ab2b50c18474"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-960.avif",
+          "bytes": 41949,
+          "sha256": "aed6f85d68fa092fb7780ed5c5ac4bbc7aa68370c9cdc2dfa122e3b11564e0ed"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-960.webp",
+          "bytes": 63510,
+          "sha256": "5472faa4cd8e9ceb639788b20e5bd34772e8032e2f1950a0c79fa68a2048d1a5"
+        }
+      ]
+    },
+    {
+      "id": "architectural-photography-of-mos-d0840891abb5",
+      "source": "Architectural_photography_of_mos…_77ab5865.jpg",
+      "sourceSha256": "d0840891abb582468f5342f3c60a06be19a6bf9f1b96c3cc8c1954cf4db0493d",
+      "sourceBytes": 2725293,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\architectural-photography-of-mos-d0840891abb5-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/architectural-photography-of-mos-d0840891abb5-240.avif",
+          "bytes": 5102,
+          "sha256": "fe16fd6cec69996803bccf3c204dd7ab31f87436cf6390579e5ac8a982e499b7"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\architectural-photography-of-mos-d0840891abb5-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/architectural-photography-of-mos-d0840891abb5-240.webp",
+          "bytes": 7468,
+          "sha256": "9984bfbe9b565956762a3dd72d81ec809fd4cdb946003c0a60997c1aacbf7638"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\architectural-photography-of-mos-d0840891abb5-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/architectural-photography-of-mos-d0840891abb5-480.avif",
+          "bytes": 15715,
+          "sha256": "874ae8315a2d96b182d5aa8dcdd4b40135221cadba5a7f0de06697647132598f"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\architectural-photography-of-mos-d0840891abb5-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/architectural-photography-of-mos-d0840891abb5-480.webp",
+          "bytes": 23114,
+          "sha256": "8b95d5bab31950b4ec632e1719d974f16f1402eebea175f841d1efaab3670561"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\architectural-photography-of-mos-d0840891abb5-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/architectural-photography-of-mos-d0840891abb5-960.avif",
+          "bytes": 53734,
+          "sha256": "24897a05263b828208d3cda0631f589d2aee5bbd73194e912877300e59fd523e"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\architectural-photography-of-mos-d0840891abb5-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/architectural-photography-of-mos-d0840891abb5-960.webp",
+          "bytes": 77540,
+          "sha256": "3f0ad5b852ec7ddbc808e4d0550bc67cc876cbab834804b5304ddb6db4ff2564"
+        }
+      ]
+    },
+    {
+      "id": "closed-book-on-wooden-stand-86c9f56460cb",
+      "source": "Closed_book_on_wooden_stand_8457fc01.jpg",
+      "sourceSha256": "86c9f56460cbc6a76a91fd2538aae7b9cb3deb9cfde828612c99f76eee348dfb",
+      "sourceBytes": 2900308,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\closed-book-on-wooden-stand-86c9f56460cb-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/closed-book-on-wooden-stand-86c9f56460cb-240.avif",
+          "bytes": 5598,
+          "sha256": "c512350df5881ff2595a4a1d45aedd608c7cf057c0fd0431c6fc34e0cf7cfb7f"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\closed-book-on-wooden-stand-86c9f56460cb-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/closed-book-on-wooden-stand-86c9f56460cb-240.webp",
+          "bytes": 7714,
+          "sha256": "24ac45048e36261b3fa20a9defe1d06fbb9c62816e978abacd1c3629c5e2e31f"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\closed-book-on-wooden-stand-86c9f56460cb-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/closed-book-on-wooden-stand-86c9f56460cb-480.avif",
+          "bytes": 19286,
+          "sha256": "2e38cc995e42d41b35b9724bf8a932bfc07906509854775da8104f5829156fdb"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\closed-book-on-wooden-stand-86c9f56460cb-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/closed-book-on-wooden-stand-86c9f56460cb-480.webp",
+          "bytes": 28816,
+          "sha256": "99baffa759dd8c6ace895889a55965e7be27a147bd3c15ebd1d041c083703bfa"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\closed-book-on-wooden-stand-86c9f56460cb-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/closed-book-on-wooden-stand-86c9f56460cb-960.avif",
+          "bytes": 76593,
+          "sha256": "ad968c6d0b25e07646446132faf62431b5f3b4d5dda9e9a64de67798271d1321"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\closed-book-on-wooden-stand-86c9f56460cb-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/closed-book-on-wooden-stand-86c9f56460cb-960.webp",
+          "bytes": 116698,
+          "sha256": "4d80af1b24e68f16bb464e48c12aca9fe1eb9ce4c97fadb2c103daaadb6e6fe5"
+        }
+      ]
+    },
+    {
+      "id": "closed-journal-on-oak-desk-adc6eb05a38d",
+      "source": "Closed_journal_on_oak_desk_f02e8d47.jpg",
+      "sourceSha256": "adc6eb05a38d3421641d57ddc6c92c0de2b896950f2fcb3048e94e99f1f85d82",
+      "sourceBytes": 2641912,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\closed-journal-on-oak-desk-adc6eb05a38d-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/closed-journal-on-oak-desk-adc6eb05a38d-240.avif",
+          "bytes": 4947,
+          "sha256": "042d083fe5b7d20df9d9d18b777e51c1b73213616d1040f39d887135d2588008"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\closed-journal-on-oak-desk-adc6eb05a38d-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/closed-journal-on-oak-desk-adc6eb05a38d-240.webp",
+          "bytes": 7526,
+          "sha256": "cdafcb98405a4f46b9c0ecc898fd0e9b897fde094bf4601f4aa05d36345c5bee"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\closed-journal-on-oak-desk-adc6eb05a38d-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/closed-journal-on-oak-desk-adc6eb05a38d-480.avif",
+          "bytes": 16703,
+          "sha256": "a30548577c6ba147094f8908f4159362ffec1cae0194df9ebce21e8fd7e93227"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\closed-journal-on-oak-desk-adc6eb05a38d-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/closed-journal-on-oak-desk-adc6eb05a38d-480.webp",
+          "bytes": 25846,
+          "sha256": "49e15c27317154dc646e1acf950b2da094354934ec943c2aeda144704ef0f15f"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\closed-journal-on-oak-desk-adc6eb05a38d-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/closed-journal-on-oak-desk-adc6eb05a38d-960.avif",
+          "bytes": 62950,
+          "sha256": "5475cf2ce02441328a7c35511a3b186d66e796328b39a3e3b45e868ade98456c"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\closed-journal-on-oak-desk-adc6eb05a38d-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/closed-journal-on-oak-desk-adc6eb05a38d-960.webp",
+          "bytes": 94106,
+          "sha256": "5e4282214a6434af5dc5bd11c1bdf868d95e1e036c5c32c4b057371cbb7a5888"
+        }
+      ]
+    },
+    {
+      "id": "empty-desert-road-through-hills-8bcea4bcf592",
+      "source": "Empty_desert_road_through_hills_5e9841b0.jpg",
+      "sourceSha256": "8bcea4bcf59207baae2afd8c0fca306eb3bc177dd18b26173d66da5c156d7ea0",
+      "sourceBytes": 3201212,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\empty-desert-road-through-hills-8bcea4bcf592-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/empty-desert-road-through-hills-8bcea4bcf592-240.avif",
+          "bytes": 4109,
+          "sha256": "2022130cf93b59db82113cd403fdf365191c68f63f1202060dd70fd18217e18a"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\empty-desert-road-through-hills-8bcea4bcf592-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/empty-desert-road-through-hills-8bcea4bcf592-240.webp",
+          "bytes": 5936,
+          "sha256": "7419d30305437184610aa4167a6954a3039607699d89b178f7dd879008f9d025"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\empty-desert-road-through-hills-8bcea4bcf592-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/empty-desert-road-through-hills-8bcea4bcf592-480.avif",
+          "bytes": 15837,
+          "sha256": "5aa26adf0cc96e6d1803bc08316a50dd68ace9b27ac7cb582da2f6cec78974e0"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\empty-desert-road-through-hills-8bcea4bcf592-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/empty-desert-road-through-hills-8bcea4bcf592-480.webp",
+          "bytes": 25008,
+          "sha256": "21809e30a0b0f8c39c6de64a1d0a004fd85db591f49e1862eff613429a26067d"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\empty-desert-road-through-hills-8bcea4bcf592-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/empty-desert-road-through-hills-8bcea4bcf592-960.avif",
+          "bytes": 72585,
+          "sha256": "c8035c48add63886d8a1b99f8d8598325e2e6acc22277e70e316854b8c3dd875"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\empty-desert-road-through-hills-8bcea4bcf592-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/empty-desert-road-through-hills-8bcea4bcf592-960.webp",
+          "bytes": 116718,
+          "sha256": "56daef080236b613a7624a050ab926650b9ac81e863abb1240877277bd28c98c"
+        }
+      ]
+    },
+    {
+      "id": "empty-mosque-courtyard-with-pool-a600c883d510",
+      "source": "Empty_mosque_courtyard_with_pool_10e13b11.jpg",
+      "sourceSha256": "a600c883d5109c154a1cfb9978a41c1d76226af887d56fed86c48b783b4d7cc3",
+      "sourceBytes": 3351460,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\empty-mosque-courtyard-with-pool-a600c883d510-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/empty-mosque-courtyard-with-pool-a600c883d510-240.avif",
+          "bytes": 6317,
+          "sha256": "09c3ce3dabbd352d718132e647d9ced24dd1f4f7a221636ea2eeee4c08a5c8da"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\empty-mosque-courtyard-with-pool-a600c883d510-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/empty-mosque-courtyard-with-pool-a600c883d510-240.webp",
+          "bytes": 9746,
+          "sha256": "1cd79d502963c667499117127a01a540c6aa9e35f7c10732f35bc8d443bae55c"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\empty-mosque-courtyard-with-pool-a600c883d510-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/empty-mosque-courtyard-with-pool-a600c883d510-480.avif",
+          "bytes": 22604,
+          "sha256": "6025413bce0dd217640962d9537a04870fc53dbd048249b8d153b9632f7d1581"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\empty-mosque-courtyard-with-pool-a600c883d510-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/empty-mosque-courtyard-with-pool-a600c883d510-480.webp",
+          "bytes": 36436,
+          "sha256": "14794aae5e3e0b01fa70203a4823c48350d6bf8fab0b8aafee12f8b3207fd5ab"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\empty-mosque-courtyard-with-pool-a600c883d510-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/empty-mosque-courtyard-with-pool-a600c883d510-960.avif",
+          "bytes": 90833,
+          "sha256": "67303625c0140180aaa666d331726bad0ba5db2910327bd4c64dc68d9279d86d"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\empty-mosque-courtyard-with-pool-a600c883d510-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/empty-mosque-courtyard-with-pool-a600c883d510-960.webp",
+          "bytes": 149836,
+          "sha256": "74d969b19c2aeb5b01ae5fbfd80967acd66274645811b8caeb11b2950146b77d"
+        }
+      ]
+    },
+    {
+      "id": "folded-garments-on-oak-bench-dbf5c249b4e2",
+      "source": "Folded_garments_on_oak_bench_9d608462.jpg",
+      "sourceSha256": "dbf5c249b4e21dda2f50c9fed12be8f4b2b2635c8c6ee71581ecb9e87982b6b8",
+      "sourceBytes": 2784885,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\folded-garments-on-oak-bench-dbf5c249b4e2-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/folded-garments-on-oak-bench-dbf5c249b4e2-240.avif",
+          "bytes": 5513,
+          "sha256": "b0283fe8f455702a5ca56f40666d932b0a219b9cb5c8647b26a4e60bb997df2b"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\folded-garments-on-oak-bench-dbf5c249b4e2-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/folded-garments-on-oak-bench-dbf5c249b4e2-240.webp",
+          "bytes": 8440,
+          "sha256": "e5d2e5392757ef065767cac0726abaad13e3435c85a00953c69ab8c5da5b616f"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\folded-garments-on-oak-bench-dbf5c249b4e2-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/folded-garments-on-oak-bench-dbf5c249b4e2-480.avif",
+          "bytes": 19282,
+          "sha256": "29a0da9ffc838a4f7fa7fd2cfdf4c8f9e7020b87c0cf38cb6daddddee623996e"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\folded-garments-on-oak-bench-dbf5c249b4e2-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/folded-garments-on-oak-bench-dbf5c249b4e2-480.webp",
+          "bytes": 30520,
+          "sha256": "621dc830b492434c252f145ac29a95a6fb7235d52a4aabe71c533706170310e1"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\folded-garments-on-oak-bench-dbf5c249b4e2-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/folded-garments-on-oak-bench-dbf5c249b4e2-960.avif",
+          "bytes": 71770,
+          "sha256": "71c47d3d998bfa1b9f8f7c11f3a39642c72d26f4ca157cd2c507669d1e6ad830"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\folded-garments-on-oak-bench-dbf5c249b4e2-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/folded-garments-on-oak-bench-dbf5c249b4e2-960.webp",
+          "bytes": 113066,
+          "sha256": "687af25943748b605c8b5dec9cebb23e633ce892d8e0d0cf9bf6acdbdb812c74"
+        }
+      ]
+    },
+    {
+      "id": "historic-mosque-interior-colonna-27144f914cb2",
+      "source": "Historic_mosque_interior_colonna…_dbed938b.jpg",
+      "sourceSha256": "27144f914cb231a19127fa785083478b9535d02dba24da88f2fa41bd695804c6",
+      "sourceBytes": 3287931,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\historic-mosque-interior-colonna-27144f914cb2-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/historic-mosque-interior-colonna-27144f914cb2-240.avif",
+          "bytes": 4697,
+          "sha256": "81d1cce480b066d30317583170f0a3859a431714ef4c6550a1131a3ee9190314"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\historic-mosque-interior-colonna-27144f914cb2-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/historic-mosque-interior-colonna-27144f914cb2-240.webp",
+          "bytes": 7180,
+          "sha256": "981589a039a9d476beec019a614fbed935429a514d8f84cd42088585809d640e"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\historic-mosque-interior-colonna-27144f914cb2-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/historic-mosque-interior-colonna-27144f914cb2-480.avif",
+          "bytes": 16728,
+          "sha256": "11a6eb1e75ac5c5fa8327647a7b55ef44a8d5136d3b64419d946dd5af02b12c7"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\historic-mosque-interior-colonna-27144f914cb2-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/historic-mosque-interior-colonna-27144f914cb2-480.webp",
+          "bytes": 25276,
+          "sha256": "48438978473a539cae72d11cdead1f50bf89b58784f6bd59a12c693c161aa045"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\historic-mosque-interior-colonna-27144f914cb2-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/historic-mosque-interior-colonna-27144f914cb2-960.avif",
+          "bytes": 67336,
+          "sha256": "6340a0f1790c2a0f25bc0a7c81cb94576b50c00156b864933d83c58a4f13d582"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\historic-mosque-interior-colonna-27144f914cb2-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/historic-mosque-interior-colonna-27144f914cb2-960.webp",
+          "bytes": 105954,
+          "sha256": "c9c75578b880fb3d07755d25794f6f75dfc67a94302f0e540a6438cf24c847b1"
+        }
+      ]
+    },
+    {
+      "id": "iftar-still-life-with-dates-e693ad3d9abb",
+      "source": "Iftar_still_life_with_dates_73077640.jpg",
+      "sourceSha256": "e693ad3d9abb65c69b46ce1f98258de3020fd031b514f892e905ab5b301ed19b",
+      "sourceBytes": 2400609,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\iftar-still-life-with-dates-e693ad3d9abb-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/iftar-still-life-with-dates-e693ad3d9abb-240.avif",
+          "bytes": 4614,
+          "sha256": "ac4dd68edb26977b2fcacb0021192957770cd30005d93db145529e6446c5d2b5"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\iftar-still-life-with-dates-e693ad3d9abb-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/iftar-still-life-with-dates-e693ad3d9abb-240.webp",
+          "bytes": 6564,
+          "sha256": "590e393836c5964856e59aa854ba65e88a88e513964f19ff24c49366ebedd5bd"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\iftar-still-life-with-dates-e693ad3d9abb-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/iftar-still-life-with-dates-e693ad3d9abb-480.avif",
+          "bytes": 14356,
+          "sha256": "9b626a204b316ca45954de3857e3213ed7fc844b3ce5b4fb92b87e14b9dcfb82"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\iftar-still-life-with-dates-e693ad3d9abb-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/iftar-still-life-with-dates-e693ad3d9abb-480.webp",
+          "bytes": 21450,
+          "sha256": "30a2b10d17a3e46664be6c982ef541b3a264561fdfe7f459fd3b85cf0aa935e2"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\iftar-still-life-with-dates-e693ad3d9abb-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/iftar-still-life-with-dates-e693ad3d9abb-960.avif",
+          "bytes": 49558,
+          "sha256": "6b685acf091f2d4ca9049fc65dda55fe8f3c2540f06647f6f012a9c1b62d3b0e"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\iftar-still-life-with-dates-e693ad3d9abb-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/iftar-still-life-with-dates-e693ad3d9abb-960.webp",
+          "bytes": 71500,
+          "sha256": "abe4e5fb9c1fd884f89393cc234971702d957e4fdd5f43bd91f53e494a017559"
+        }
+      ]
+    },
+    {
+      "id": "kaaba-architecture-in-morning-light-30dad99dba8a",
+      "source": "Kaaba_architecture_in_morning_light_2b75c436.jpg",
+      "sourceSha256": "30dad99dba8a1a7dfe33b688df3427a27815024ba92608410c372ac0599965c2",
+      "sourceBytes": 2652028,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\kaaba-architecture-in-morning-light-30dad99dba8a-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-240.avif",
+          "bytes": 4806,
+          "sha256": "4b5712d6b9d8f8f8ea7226052f6bb698b68c204639a5f7fc0e77f1115262c98f"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\kaaba-architecture-in-morning-light-30dad99dba8a-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-240.webp",
+          "bytes": 7646,
+          "sha256": "a1fd855dd8cba429078e37b11308f1fb3d90b4334ec8a40c5b4bdfc8cde6a7ea"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\kaaba-architecture-in-morning-light-30dad99dba8a-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-480.avif",
+          "bytes": 15577,
+          "sha256": "08c9d5e40dd63aa55831bcea45e9ae3ae39f4f76b8225fd97d11e02aebe131b6"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\kaaba-architecture-in-morning-light-30dad99dba8a-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-480.webp",
+          "bytes": 24434,
+          "sha256": "3e5f7a8655d1fbacccf1e013fca2688360bea4a86beef22fe534be42351d98d7"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\kaaba-architecture-in-morning-light-30dad99dba8a-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-960.avif",
+          "bytes": 51274,
+          "sha256": "db9a51a2e07d00bc51cdcba5c8430b5adf1dd8487d4e088d33ec878e690ac6ff"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\kaaba-architecture-in-morning-light-30dad99dba8a-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-960.webp",
+          "bytes": 82794,
+          "sha256": "741a0f8bcf8811b58a91d19d1083215960ca5bcd37d97ede8cb1722c9f0bda30"
+        }
+      ]
+    },
+    {
+      "id": "kaaba-courtyard-architectural-ph-cbc25fda8eee",
+      "source": "Kaaba_courtyard_architectural_ph…_bcedb631.jpg",
+      "sourceSha256": "cbc25fda8eee601ad42b58be350e818c1efd6e023ca39436eef5f54389e813ce",
+      "sourceBytes": 2768116,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\kaaba-courtyard-architectural-ph-cbc25fda8eee-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-240.avif",
+          "bytes": 5147,
+          "sha256": "8a4a44ad0f7134cbcb930f2cfeb89a348e6dfc30cd78e3a3480707ba7dfcdbcb"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\kaaba-courtyard-architectural-ph-cbc25fda8eee-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-240.webp",
+          "bytes": 7898,
+          "sha256": "de6c714fc27391d7ae600410a6ffc27a126144fbd97f1fe0c6044972a3170f43"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\kaaba-courtyard-architectural-ph-cbc25fda8eee-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-480.avif",
+          "bytes": 16236,
+          "sha256": "5388aec4ebf997fbf554a4e561dbc886ec1e6748142b24d4746c5c2722a5c5a4"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\kaaba-courtyard-architectural-ph-cbc25fda8eee-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-480.webp",
+          "bytes": 25214,
+          "sha256": "6a21c3c71b3c1aefd1838b4f4881f03c74713ed6eca341c53cf17c7caf03d946"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\kaaba-courtyard-architectural-ph-cbc25fda8eee-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-960.avif",
+          "bytes": 55962,
+          "sha256": "1d984b9c4cf3f3d5b201e826aa18f10be4008553e7207c9dc54e32c5a0c85ec0"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\kaaba-courtyard-architectural-ph-cbc25fda8eee-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-960.webp",
+          "bytes": 87554,
+          "sha256": "4f39301148284bbd15301f1a7622c62f337d86cf149b56a463cb8461a6ea2ef3"
+        }
+      ]
+    },
+    {
+      "id": "kaaba-in-masjid-al-haram-54139aa50a06",
+      "source": "Kaaba_in_Masjid_al-Haram_c5b81145.jpg",
+      "sourceSha256": "54139aa50a0622970c22d5aed7b9ac55a2db6e0edb02b1463c3f27e7ad14df49",
+      "sourceBytes": 2583694,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\kaaba-in-masjid-al-haram-54139aa50a06-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-in-masjid-al-haram-54139aa50a06-240.avif",
+          "bytes": 4427,
+          "sha256": "01a01adf10059a0a2985b7b0aae79fc2f9249f7e172a66038ef667d7ad2d3385"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\kaaba-in-masjid-al-haram-54139aa50a06-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-in-masjid-al-haram-54139aa50a06-240.webp",
+          "bytes": 6812,
+          "sha256": "779822fcf5136e33b37717884d6ffba9c5fedc8cc90a19b92274851f7c586d5b"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\kaaba-in-masjid-al-haram-54139aa50a06-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-in-masjid-al-haram-54139aa50a06-480.avif",
+          "bytes": 14372,
+          "sha256": "c8faccb56e13c8f4bfa8933e595b220d180b9da5916d967c5e1d9c82f2add40c"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\kaaba-in-masjid-al-haram-54139aa50a06-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-in-masjid-al-haram-54139aa50a06-480.webp",
+          "bytes": 22052,
+          "sha256": "c628a69cb55bc17658fef80434394bf51a15dfb0e6539f681dc5b63732857e70"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\kaaba-in-masjid-al-haram-54139aa50a06-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-in-masjid-al-haram-54139aa50a06-960.avif",
+          "bytes": 47736,
+          "sha256": "a6e312058940e1736ed920a567f7f197fa27ead436995fb7da7c7e843d080677"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\kaaba-in-masjid-al-haram-54139aa50a06-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/kaaba-in-masjid-al-haram-54139aa50a06-960.webp",
+          "bytes": 75684,
+          "sha256": "10dd692ac9fa502c48f2cd6c0d391458ca0e2da1df4cfc7fc7d1af88d384ef47"
+        }
+      ]
+    },
+    {
+      "id": "limestone-arch-and-olive-tree-170acbc444fe",
+      "source": "Limestone_arch_and_olive_tree_be833090.jpg",
+      "sourceSha256": "170acbc444fe9ceab9a034133878d922b6fad0b3e0e6abab5913421b78c344b4",
+      "sourceBytes": 2940532,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\limestone-arch-and-olive-tree-170acbc444fe-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/limestone-arch-and-olive-tree-170acbc444fe-240.avif",
+          "bytes": 5130,
+          "sha256": "f9beeb29d36cb9f1dfb79220113efe4705e401be5cfb472b57221278bbc3df88"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\limestone-arch-and-olive-tree-170acbc444fe-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/limestone-arch-and-olive-tree-170acbc444fe-240.webp",
+          "bytes": 7454,
+          "sha256": "d18f987558278b81f75a955340d7706d940594eba2472c1cc1d52922b1f3bcf9"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\limestone-arch-and-olive-tree-170acbc444fe-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/limestone-arch-and-olive-tree-170acbc444fe-480.avif",
+          "bytes": 17911,
+          "sha256": "13dfb916c090c8e196de4c7ffe08fc7e0737808c5fc0768dae4402730cf42a7a"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\limestone-arch-and-olive-tree-170acbc444fe-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/limestone-arch-and-olive-tree-170acbc444fe-480.webp",
+          "bytes": 27034,
+          "sha256": "437cff8b7d0036a12c0f51af944cdb9f718b40966c134fab7e70f3b3a53e7ee3"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\limestone-arch-and-olive-tree-170acbc444fe-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/limestone-arch-and-olive-tree-170acbc444fe-960.avif",
+          "bytes": 71799,
+          "sha256": "c2117601283d6070bfc25ea27ce58e04a08b1e0ba6a92fcb0667c4dc4a955b2c"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\limestone-arch-and-olive-tree-170acbc444fe-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/limestone-arch-and-olive-tree-170acbc444fe-960.webp",
+          "bytes": 108060,
+          "sha256": "70c9c38a72440d6fb9c1ac93c50c37963bef26ed8114cbf8a4c1bff41bda8083"
+        }
+      ]
+    },
+    {
+      "id": "limestone-arches-inside-serene-m-f7e19412597f",
+      "source": "Limestone_arches_inside_serene_m…_7de0b6b1.jpg",
+      "sourceSha256": "f7e19412597f960649c88bde9be72cd2d231b6380399ddb0a82dbd4abc8daab7",
+      "sourceBytes": 2875163,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\limestone-arches-inside-serene-m-f7e19412597f-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/limestone-arches-inside-serene-m-f7e19412597f-240.avif",
+          "bytes": 4640,
+          "sha256": "3e2d9fe070f471476b527031df917958da1056080be24a68a201eaab423b4ac1"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\limestone-arches-inside-serene-m-f7e19412597f-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/limestone-arches-inside-serene-m-f7e19412597f-240.webp",
+          "bytes": 6616,
+          "sha256": "73e501d8fdeca5db19735ce8340c5b37bbaf31994abbfb9b4ece2c44c118adc8"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\limestone-arches-inside-serene-m-f7e19412597f-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/limestone-arches-inside-serene-m-f7e19412597f-480.avif",
+          "bytes": 15127,
+          "sha256": "d02d3fd56da399e4b31f4750c1b1a861e3e7346036da264dae29fa239c72a1bb"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\limestone-arches-inside-serene-m-f7e19412597f-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/limestone-arches-inside-serene-m-f7e19412597f-480.webp",
+          "bytes": 21180,
+          "sha256": "397a0f48f2dcd84b402458f50534ed5228589d96917e9e6de2c4a253210ff2f0"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\limestone-arches-inside-serene-m-f7e19412597f-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/limestone-arches-inside-serene-m-f7e19412597f-960.avif",
+          "bytes": 54524,
+          "sha256": "bef43265157cca53895e978488e3d24e9f58faa41210686cc4de52a06de150a0"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\limestone-arches-inside-serene-m-f7e19412597f-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/limestone-arches-inside-serene-m-f7e19412597f-960.webp",
+          "bytes": 80556,
+          "sha256": "6b873c4b2a2b9e74c44aedc34579e2132214bde7ad90c52ff3035293aab596e7"
+        }
+      ]
+    },
+    {
+      "id": "mosque-dome-and-tall-minarets-9ee6d5abb494",
+      "source": "Mosque_dome_and_tall_minarets_3166312d.jpg",
+      "sourceSha256": "9ee6d5abb494f4e3e84fb7073b2bcb18e7a505290f5eb795f4c90b1a8aa5cc9e",
+      "sourceBytes": 2193982,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\mosque-dome-and-tall-minarets-9ee6d5abb494-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-240.avif",
+          "bytes": 3623,
+          "sha256": "546393ea172ee713ff84c2ec8ce527ea42b88243f79c37b578eeebe1746c4d46"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\mosque-dome-and-tall-minarets-9ee6d5abb494-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-240.webp",
+          "bytes": 4796,
+          "sha256": "42b5239ab994611d3c384a44c7013dba6cfa52f8a60e2c26e39fb096b748ce33"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\mosque-dome-and-tall-minarets-9ee6d5abb494-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-480.avif",
+          "bytes": 10962,
+          "sha256": "24a4130dd06e1c93bd92c64dff7babf18cdd32195f9d548291ac1d377757ddb6"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\mosque-dome-and-tall-minarets-9ee6d5abb494-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-480.webp",
+          "bytes": 15438,
+          "sha256": "1da321c9f5f308339450a618de92735e3647be87310b3b9bdf423206a58cb72e"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\mosque-dome-and-tall-minarets-9ee6d5abb494-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-960.avif",
+          "bytes": 34345,
+          "sha256": "942c2941a09f15355740a560feb24ed1036594743ad889fd47a4422a5f6090ae"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\mosque-dome-and-tall-minarets-9ee6d5abb494-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-960.webp",
+          "bytes": 53532,
+          "sha256": "494c5c18e125429c90d23b86e738da75acb3664eeb39d8faa49a148125930be1"
+        }
+      ]
+    },
+    {
+      "id": "mosque-interior-at-night-8938e9205ef1",
+      "source": "Mosque_interior_at_night_74267ae4.jpg",
+      "sourceSha256": "8938e9205ef1e9b0b9f06d5311319992bb71a9f24ae981931df750d13795fd1f",
+      "sourceBytes": 2808723,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\mosque-interior-at-night-8938e9205ef1-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/mosque-interior-at-night-8938e9205ef1-240.avif",
+          "bytes": 3680,
+          "sha256": "a30d4c14c9c7b6e2cfcac993a14c564020277e5e5bd2759c18b9ded5bd296532"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\mosque-interior-at-night-8938e9205ef1-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/mosque-interior-at-night-8938e9205ef1-240.webp",
+          "bytes": 4684,
+          "sha256": "d6cdd337bf3872524386cd76c0600466f1a830d5afc173d17601f96074fe8196"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\mosque-interior-at-night-8938e9205ef1-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/mosque-interior-at-night-8938e9205ef1-480.avif",
+          "bytes": 10949,
+          "sha256": "9a3be885cd3e45692ee3208cb348e2cdf7cad524ba2c3641efb69a1cdcb45cbd"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\mosque-interior-at-night-8938e9205ef1-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/mosque-interior-at-night-8938e9205ef1-480.webp",
+          "bytes": 14282,
+          "sha256": "441331d36dfda35417c5836dd3bc887db95160f9ac224e283f67506665c4416a"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\mosque-interior-at-night-8938e9205ef1-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/mosque-interior-at-night-8938e9205ef1-960.avif",
+          "bytes": 41854,
+          "sha256": "ce8443459c71300b0875b7e50159c476ec77e07a92d5e991d73f6a8e8b91a627"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\mosque-interior-at-night-8938e9205ef1-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/mosque-interior-at-night-8938e9205ef1-960.webp",
+          "bytes": 57066,
+          "sha256": "74c08210240e3ea9e86ea6eaf575cca00cdb4bac4f23587726d8d63d19effd47"
+        }
+      ]
+    },
+    {
+      "id": "peaceful-landscape-after-light-rain-8f53bfff3f19",
+      "source": "Peaceful_landscape_after_light_rain_7d89d22c.jpg",
+      "sourceSha256": "8f53bfff3f1988ae82d262951d88fef4e5ed1f3b49359710caf838a6c816cb81",
+      "sourceBytes": 3162476,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\peaceful-landscape-after-light-rain-8f53bfff3f19-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-240.avif",
+          "bytes": 7493,
+          "sha256": "877f154a750eb2689dd3cb7d6fcbe5705f5b17551d52d2429738756b16417dbf"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\peaceful-landscape-after-light-rain-8f53bfff3f19-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-240.webp",
+          "bytes": 12838,
+          "sha256": "41ef86e29dd2eac78b411530bbf942e9fc286a618d2cf35db7b8e115c4f775fc"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\peaceful-landscape-after-light-rain-8f53bfff3f19-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-480.avif",
+          "bytes": 26626,
+          "sha256": "76ece750c445b94308eaa3396b3bc7990164a57eabb08d0f6ef7b81c5717448f"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\peaceful-landscape-after-light-rain-8f53bfff3f19-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-480.webp",
+          "bytes": 46048,
+          "sha256": "10dab08d7942fb0e7aeeeae7d4354e597bc302241f25c24b51957111f87f661b"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\peaceful-landscape-after-light-rain-8f53bfff3f19-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-960.avif",
+          "bytes": 96852,
+          "sha256": "3402b266b9de809353dbb64ec73eef7c8232b59f4f24d8705b7f1c64ff99291a"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\peaceful-landscape-after-light-rain-8f53bfff3f19-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-960.webp",
+          "bytes": 161116,
+          "sha256": "76b5b6ce71d51417ecd752de4e72669ecc5613e34f424becef2a131f85f4c0dd"
+        }
+      ]
+    },
+    {
+      "id": "room-with-chair-and-plant-6b13e6086f4e",
+      "source": "Room_with_chair_and_plant_f1777b40.jpg",
+      "sourceSha256": "6b13e6086f4ea7f8edb2d732b5fc744834811cfb4fd5e897ece3b52d9deae1c0",
+      "sourceBytes": 2585329,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\room-with-chair-and-plant-6b13e6086f4e-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/room-with-chair-and-plant-6b13e6086f4e-240.avif",
+          "bytes": 4005,
+          "sha256": "905078a2b88d5bde3a04cd40d5b3515a027a03c9b7c7662c1292771f030961a5"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\room-with-chair-and-plant-6b13e6086f4e-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/room-with-chair-and-plant-6b13e6086f4e-240.webp",
+          "bytes": 6260,
+          "sha256": "27bf175f8925091f2f2b3bd30dda2254fc2bf4520b2f48cba2fe38e0eb66dc83"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\room-with-chair-and-plant-6b13e6086f4e-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/room-with-chair-and-plant-6b13e6086f4e-480.avif",
+          "bytes": 11895,
+          "sha256": "384e430b30a7727bf48e062856ba3f115e47a39c72d0d015045ef28b8c41d890"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\room-with-chair-and-plant-6b13e6086f4e-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/room-with-chair-and-plant-6b13e6086f4e-480.webp",
+          "bytes": 19338,
+          "sha256": "6ac8751cfd820216d8af0635ab46123737fcddf1f32bc348a24b5d4cc02aeff6"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\room-with-chair-and-plant-6b13e6086f4e-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/room-with-chair-and-plant-6b13e6086f4e-960.avif",
+          "bytes": 43805,
+          "sha256": "04c39449b728637e907b478399fa6a919112a78c6a74a6e5b6a101eaefc0de7d"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\room-with-chair-and-plant-6b13e6086f4e-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/room-with-chair-and-plant-6b13e6086f4e-960.webp",
+          "bytes": 70922,
+          "sha256": "81991a0d53956279a28c5164a71e09fe2f23eea4ca4a309dc5718ddf8dcffb04"
+        }
+      ]
+    },
+    {
+      "id": "simple-everyday-meal-on-linen-c5eab8ae474b",
+      "source": "Simple_everyday_meal_on_linen_8af42b9d.jpg",
+      "sourceSha256": "c5eab8ae474b92330271d8658282f9d6775eeeba40d006c4611aeafd9b72cd09",
+      "sourceBytes": 2800966,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\simple-everyday-meal-on-linen-c5eab8ae474b-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/simple-everyday-meal-on-linen-c5eab8ae474b-240.avif",
+          "bytes": 6187,
+          "sha256": "7d79557223e02dd65d2205f12ea6bae923169514767527e5fecbbadc274058ca"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\simple-everyday-meal-on-linen-c5eab8ae474b-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/simple-everyday-meal-on-linen-c5eab8ae474b-240.webp",
+          "bytes": 10062,
+          "sha256": "9b7d5d791d3fa570202e4675e68a6395cd6648b4ac5e7afe67dcb2b5855ba4d2"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\simple-everyday-meal-on-linen-c5eab8ae474b-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/simple-everyday-meal-on-linen-c5eab8ae474b-480.avif",
+          "bytes": 19836,
+          "sha256": "06f669e5cd08903acce346e35978b48db409d556b5f531991de5a7166682569a"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\simple-everyday-meal-on-linen-c5eab8ae474b-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/simple-everyday-meal-on-linen-c5eab8ae474b-480.webp",
+          "bytes": 32584,
+          "sha256": "7a86cc71c2c84625a9806b3e0fa4422bf8884246531755d8e25405e612e49d55"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\simple-everyday-meal-on-linen-c5eab8ae474b-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/simple-everyday-meal-on-linen-c5eab8ae474b-960.avif",
+          "bytes": 71072,
+          "sha256": "97a28b593d799b056975b2d920441e36df3e900c4f1cc5587d5c2833479164be"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\simple-everyday-meal-on-linen-c5eab8ae474b-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/simple-everyday-meal-on-linen-c5eab8ae474b-960.webp",
+          "bytes": 114374,
+          "sha256": "990625c45f9c7ca1cab3600ec089751938ddd91bb2e839cd793563591081c4b7"
+        }
+      ]
+    },
+    {
+      "id": "stone-garden-path-emerging-clearing-2936459ad6b2",
+      "source": "Stone_garden_path_emerging_clearing_f169a991.jpg",
+      "sourceSha256": "2936459ad6b23d9a52b77c5917673f269301f7aa4d9580607be4d24fbd7e44e4",
+      "sourceBytes": 4213781,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\stone-garden-path-emerging-clearing-2936459ad6b2-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/stone-garden-path-emerging-clearing-2936459ad6b2-240.avif",
+          "bytes": 8601,
+          "sha256": "c3531a4a8d1f1b05753f9941ab7cc2d89372c234e51ceb52abf9a17cfe2089e9"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\stone-garden-path-emerging-clearing-2936459ad6b2-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/stone-garden-path-emerging-clearing-2936459ad6b2-240.webp",
+          "bytes": 13764,
+          "sha256": "914555d1d263d06c2b29a5775ca6ae78f7da469c09e7dc5215d79ed3e9adbd99"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\stone-garden-path-emerging-clearing-2936459ad6b2-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/stone-garden-path-emerging-clearing-2936459ad6b2-480.avif",
+          "bytes": 33974,
+          "sha256": "ce9c06863f18f7ece853043eb51d360e68067b83cee59bcfeb9b14b166c7a4cb"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\stone-garden-path-emerging-clearing-2936459ad6b2-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/stone-garden-path-emerging-clearing-2936459ad6b2-480.webp",
+          "bytes": 56740,
+          "sha256": "9c3bed71f0709494fadf84497261d52c687334953dcb0627bd95d5cb06133663"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\stone-garden-path-emerging-clearing-2936459ad6b2-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/stone-garden-path-emerging-clearing-2936459ad6b2-960.avif",
+          "bytes": 142343,
+          "sha256": "a31949e1ae48f2230ea4aef5a13d5b7f391a0626b9b8e822ca7f07c95d9e14e3"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\stone-garden-path-emerging-clearing-2936459ad6b2-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/stone-garden-path-emerging-clearing-2936459ad6b2-960.webp",
+          "bytes": 237638,
+          "sha256": "248a13734cb5a418fd5250f24f8a5088cdb4d3565ca486649df7ada2ebb80eb6"
+        }
+      ]
+    },
+    {
+      "id": "the-kaaba-at-night-834c05ce23fa",
+      "source": "The_Kaaba_at_night_8a80bcfd.jpg",
+      "sourceSha256": "834c05ce23fa7441ef4a739e9a21576cc3383b074fd18fc807bf17aebf45f970",
+      "sourceBytes": 2769934,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\the-kaaba-at-night-834c05ce23fa-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/the-kaaba-at-night-834c05ce23fa-240.avif",
+          "bytes": 4990,
+          "sha256": "16231b7fd2ea62f19de239b8b4d1ec27b30a5a0c3052150bf1c64d6a5dbac8f1"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\the-kaaba-at-night-834c05ce23fa-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/the-kaaba-at-night-834c05ce23fa-240.webp",
+          "bytes": 7696,
+          "sha256": "9f6a9c3edd7a6c9572099390129bba80989f9063cf17bd2e78d9f56ff491e5fe"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\the-kaaba-at-night-834c05ce23fa-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/the-kaaba-at-night-834c05ce23fa-480.avif",
+          "bytes": 16118,
+          "sha256": "a34b5c491f926e91a7039b290b4a86239360151f86802b12d0ef896c724d3ac8"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\the-kaaba-at-night-834c05ce23fa-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/the-kaaba-at-night-834c05ce23fa-480.webp",
+          "bytes": 25338,
+          "sha256": "a63e9f5047643e403cd01d591c068f26af3a648a6a6c57025e724adb9088ebcf"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\the-kaaba-at-night-834c05ce23fa-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/the-kaaba-at-night-834c05ce23fa-960.avif",
+          "bytes": 54096,
+          "sha256": "0575229efd374b7d095a85adea2ca0b5105c5c427462839ac126d2968685e738"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\the-kaaba-at-night-834c05ce23fa-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/the-kaaba-at-night-834c05ce23fa-960.webp",
+          "bytes": 86130,
+          "sha256": "6f24b159a11e3d33d4998c0733d5aa157f3243c440432fb1f906f108f9607cca"
+        }
+      ]
+    },
+    {
+      "id": "two-chairs-and-table-in-77c2eecf4602",
+      "source": "Two_chairs_and_table_in_aa01157e.jpg",
+      "sourceSha256": "77c2eecf46023ac413af3ec2b57d95c3237f27b666fc05ef0c2d271ed6f49396",
+      "sourceBytes": 3486778,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\two-chairs-and-table-in-77c2eecf4602-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/two-chairs-and-table-in-77c2eecf4602-240.avif",
+          "bytes": 7332,
+          "sha256": "317f3229fbcfff3c1be8b67f70534e45e841a56ca64f710091cd36e560107ac5"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\two-chairs-and-table-in-77c2eecf4602-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/two-chairs-and-table-in-77c2eecf4602-240.webp",
+          "bytes": 11594,
+          "sha256": "6515c12dad23d57ad786dcd2d66b2cf70b7e56a0aa458d1ec784b6a9be7a9933"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\two-chairs-and-table-in-77c2eecf4602-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/two-chairs-and-table-in-77c2eecf4602-480.avif",
+          "bytes": 26644,
+          "sha256": "346455a949fed0e2752a873876b9fcb205b6a4f572c0e7bcdba47d20d324153f"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\two-chairs-and-table-in-77c2eecf4602-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/two-chairs-and-table-in-77c2eecf4602-480.webp",
+          "bytes": 44350,
+          "sha256": "eaebb7277391d3d83de2fff81e043a3ee8fb149e60a1cfb55509839be6a81015"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\two-chairs-and-table-in-77c2eecf4602-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/two-chairs-and-table-in-77c2eecf4602-960.avif",
+          "bytes": 106881,
+          "sha256": "567fe6b851fb9f2ca11ee35818a69bb34996a8f623ff0d332f70262d1f39bd34"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\two-chairs-and-table-in-77c2eecf4602-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/two-chairs-and-table-in-77c2eecf4602-960.webp",
+          "bytes": 178210,
+          "sha256": "41ef6e87d7023ced172247381a7a663266634da350f89850bc98ae16a81d3ef1"
+        }
+      ]
+    },
+    {
+      "id": "worshippers-at-al-aqsa-mosque-co-37cdaea98b79",
+      "source": "Worshippers_at_Al-Aqsa_Mosque_co…_042b6b3a.jpg",
+      "sourceSha256": "37cdaea98b79122898d332ddf2c87e2bdd8183e6496b07b74e09a875713a6393",
+      "sourceBytes": 3247540,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-at-al-aqsa-mosque-co-37cdaea98b79-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-240.avif",
+          "bytes": 5180,
+          "sha256": "e6aebccd028b0a9628e98dda1cb0c8ea4d3418e8ea123bb63a4f3e502d7421bd"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-at-al-aqsa-mosque-co-37cdaea98b79-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-240.webp",
+          "bytes": 8008,
+          "sha256": "7c757aeeb8e936f3a9f57edbd928cabe193250dd40ca9b432a734b83e37317d5"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-at-al-aqsa-mosque-co-37cdaea98b79-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-480.avif",
+          "bytes": 17481,
+          "sha256": "df023338b59d006e109f3b15f36b503fc96cf6bf5a666c3d3d85e3f342c3d781"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-at-al-aqsa-mosque-co-37cdaea98b79-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-480.webp",
+          "bytes": 28506,
+          "sha256": "9af7acc8db73ba83279ee48ea81c1bc43a35e038c6e68cb34f216d9d7009c3fc"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-at-al-aqsa-mosque-co-37cdaea98b79-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-960.avif",
+          "bytes": 69402,
+          "sha256": "9b65b4835070ea81492c9ef038ae48eaa4ac1cb3123cd5a357d552cdd193a8bb"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-at-al-aqsa-mosque-co-37cdaea98b79-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-960.webp",
+          "bytes": 113350,
+          "sha256": "3a744a3367d8a51ab1108d4e693b786485888fd461bbf89733f5768225e81efb"
+        }
+      ]
+    },
+    {
+      "id": "worshippers-at-madina-mosque-a6c3a0f3aeb5",
+      "source": "Worshippers_at_Madina_Mosque_29e40b7b.jpg",
+      "sourceSha256": "a6c3a0f3aeb5974e106df872d1510ef9303a559c4aca49e2b595bb5f9bc267a7",
+      "sourceBytes": 2942621,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-at-madina-mosque-a6c3a0f3aeb5-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-240.avif",
+          "bytes": 5240,
+          "sha256": "3f75137dee4ec4e78eda3b9747155a73dd6a35dbf9ba26f178d786a73b5960aa"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-at-madina-mosque-a6c3a0f3aeb5-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-240.webp",
+          "bytes": 7754,
+          "sha256": "4e6f45122b18b0deac36d4c075c43e0f666f68aec6cb14e68cc0f1827809b96f"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-at-madina-mosque-a6c3a0f3aeb5-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-480.avif",
+          "bytes": 16831,
+          "sha256": "8a210172074dce03068839b68fbf450a40942569dafd9bed70ed9531a2b99ed4"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-at-madina-mosque-a6c3a0f3aeb5-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-480.webp",
+          "bytes": 24542,
+          "sha256": "a01c3c3fe820764b2d458527099d93d668b0b1fde6a2d2304f1b2fd3f9879ee4"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-at-madina-mosque-a6c3a0f3aeb5-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-960.avif",
+          "bytes": 53511,
+          "sha256": "810460e20d330bb79cff512de367337b5d18a4be1cc81535d5c0874accfc2498"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-at-madina-mosque-a6c3a0f3aeb5-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-960.webp",
+          "bytes": 81784,
+          "sha256": "319c713dec9575bf22407a7030bfb3d7b18b96e2bb9f2ec5e011908f2ccc4294"
+        }
+      ]
+    },
+    {
+      "id": "worshippers-at-mosque-at-night-1d1296562305",
+      "source": "Worshippers_at_mosque_at_night_77d88a4e.jpg",
+      "sourceSha256": "1d12965623055a514409d566727c66384148ecf310e3afef4a3e78b2c83acb0f",
+      "sourceBytes": 3405830,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-at-mosque-at-night-1d1296562305-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-mosque-at-night-1d1296562305-240.avif",
+          "bytes": 4292,
+          "sha256": "7bf97e44eeb7e33e779c4516ddaa82727d1df5b42c3902e1006f2597f0dab79f"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-at-mosque-at-night-1d1296562305-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-mosque-at-night-1d1296562305-240.webp",
+          "bytes": 6212,
+          "sha256": "35f4d116cff60b30b4a429ff17711977d177006fde5cd6741820bf2a235cb303"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-at-mosque-at-night-1d1296562305-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-mosque-at-night-1d1296562305-480.avif",
+          "bytes": 14532,
+          "sha256": "82a775ccd4515b23f7eebdc505186558abce216a38b6c6b5d366e6f4efad1ff4"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-at-mosque-at-night-1d1296562305-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-mosque-at-night-1d1296562305-480.webp",
+          "bytes": 21562,
+          "sha256": "1e0042944d1aa9fd0778842211f51fee9db1f9e6207b1c623d7fa6bf8e149d73"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-at-mosque-at-night-1d1296562305-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-mosque-at-night-1d1296562305-960.avif",
+          "bytes": 55123,
+          "sha256": "70a9b008e4b85347276c855593e3f6023f37f2414e915c7bff4e74dd5334f630"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-at-mosque-at-night-1d1296562305-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-mosque-at-night-1d1296562305-960.webp",
+          "bytes": 84394,
+          "sha256": "0fb9bd162ec875546398b79fcd01725355213a2181619821055c90f4634d35f5"
+        }
+      ]
+    },
+    {
+      "id": "worshippers-at-the-kaaba-858956d340bc",
+      "source": "Worshippers_at_the_Kaaba_5e341c9e.jpg",
+      "sourceSha256": "858956d340bc37d213ef116d6353d0ea755b53f3abfd6d4132e6b43e058d96b2",
+      "sourceBytes": 3331468,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-at-the-kaaba-858956d340bc-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-858956d340bc-240.avif",
+          "bytes": 6953,
+          "sha256": "473b610a1b7e0ed788f09832c7570061cc02795af22be1bfb986cbce2d757022"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-at-the-kaaba-858956d340bc-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-858956d340bc-240.webp",
+          "bytes": 11594,
+          "sha256": "c5be579418543489a02856eaa7bcbadc493186e37a5a31c19138e894948c2c26"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-at-the-kaaba-858956d340bc-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-858956d340bc-480.avif",
+          "bytes": 24015,
+          "sha256": "c2ab4f48003ac94e88d74171ea60ddaabb1397c1b18fbb4dda5686228242adeb"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-at-the-kaaba-858956d340bc-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-858956d340bc-480.webp",
+          "bytes": 39440,
+          "sha256": "bc18103124ef6f25bc37f844f26f39b9b9d2acef360d63c7ab097db82fce9626"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-at-the-kaaba-858956d340bc-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-858956d340bc-960.avif",
+          "bytes": 83738,
+          "sha256": "2ae82dc4666b2bd4960185d1f4291a5156e0fb0d9a4b5b5d029d4672aba01f3d"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-at-the-kaaba-858956d340bc-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-858956d340bc-960.webp",
+          "bytes": 134518,
+          "sha256": "8616fd1c3239971f972bc0a97178f4304fe8e77eb14f31f44a156a64c0c1afeb"
+        }
+      ]
+    },
+    {
+      "id": "worshippers-at-the-kaaba-courtyard-632e1562d948",
+      "source": "Worshippers_at_the_Kaaba_courtyard_9fa06400.jpg",
+      "sourceSha256": "632e1562d948817be439cc69e98003efbb46d31d7089924d167919ddadd183e5",
+      "sourceBytes": 3050973,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-at-the-kaaba-courtyard-632e1562d948-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-240.avif",
+          "bytes": 7673,
+          "sha256": "0327a4fd9b0aee1a5a5a4e4a02b7f447683250786901359dabdce727d72bf832"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-at-the-kaaba-courtyard-632e1562d948-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-240.webp",
+          "bytes": 11984,
+          "sha256": "bd9f4e36f091d57aa90f8b8a54cad692ed45e6d7bdb3d14f420dbb50cf23b45a"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-at-the-kaaba-courtyard-632e1562d948-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-480.avif",
+          "bytes": 23857,
+          "sha256": "717b587bd5024e1a76ca2db6971ae26ceb6a1e51819a90aca63964bb1cbd2808"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-at-the-kaaba-courtyard-632e1562d948-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-480.webp",
+          "bytes": 38732,
+          "sha256": "e9e8dcd127e6493c5f2a2212ced26561def92481d552c91ce1615fa575390e2e"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-at-the-kaaba-courtyard-632e1562d948-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-960.avif",
+          "bytes": 77989,
+          "sha256": "facc66deac4ab7f5d4a6d5a083706bf75f5d40ea2fef7d92dfe646091c23fae2"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-at-the-kaaba-courtyard-632e1562d948-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-960.webp",
+          "bytes": 126678,
+          "sha256": "c6cd916cfe2e3ee37c628957e379058d1c7c7cf61ca6944b190ecf0872aac629"
+        }
+      ]
+    },
+    {
+      "id": "worshippers-walking-near-mosque-98e1216f16cf",
+      "source": "Worshippers_walking_near_mosque_…_a1c06cb3.jpg",
+      "sourceSha256": "98e1216f16cf1fcfc7bcc57474e51b68344b1565e73b4178ab425b067ae35e7e",
+      "sourceBytes": 2576120,
+      "width": 2496,
+      "height": 1664,
+      "variants": [
+        {
+          "width": 240,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-walking-near-mosque-98e1216f16cf-240.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-walking-near-mosque-98e1216f16cf-240.avif",
+          "bytes": 5032,
+          "sha256": "4724a8e91d4a36594bb0b6507f26f112cdd1f725ea44a019a9d2306376acfba9"
+        },
+        {
+          "width": 240,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-walking-near-mosque-98e1216f16cf-240.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-walking-near-mosque-98e1216f16cf-240.webp",
+          "bytes": 7382,
+          "sha256": "01b5f365e8e2406c537aded3be16146efafd2bdbefceb36ecc864e7c49b2780b"
+        },
+        {
+          "width": 480,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-walking-near-mosque-98e1216f16cf-480.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-walking-near-mosque-98e1216f16cf-480.avif",
+          "bytes": 15443,
+          "sha256": "58a4bbb9e563241d45db1c3e57142922aad2e09dd23c12b4839748a63d9065e0"
+        },
+        {
+          "width": 480,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-walking-near-mosque-98e1216f16cf-480.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-walking-near-mosque-98e1216f16cf-480.webp",
+          "bytes": 23162,
+          "sha256": "a79458cc2c0ea52a8ae02b56bae976fde440bb5c988a66461e92c3ebb5c74d57"
+        },
+        {
+          "width": 960,
+          "format": "avif",
+          "file": "output\\category-photos\\optimized\\worshippers-walking-near-mosque-98e1216f16cf-960.avif",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-walking-near-mosque-98e1216f16cf-960.avif",
+          "bytes": 51805,
+          "sha256": "590d046e2c4d52c6ce1a9dc3795a262a75fdb7b63454afd29ff7e55103bbfc8b"
+        },
+        {
+          "width": 960,
+          "format": "webp",
+          "file": "output\\category-photos\\optimized\\worshippers-walking-near-mosque-98e1216f16cf-960.webp",
+          "key": "images/category-photography/2026-12-13/responsive/worshippers-walking-near-mosque-98e1216f16cf-960.webp",
+          "bytes": 78798,
+          "sha256": "5a07b9730f26b753e774ff3b1b3a736aaa2db3f4927f5efadd0f57ec75f79ad9"
+        }
+      ]
+    }
+  ]
+}

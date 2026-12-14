@@ -1,0 +1,109 @@
+{
+  "friday_kahf": {
+    "source": "Closed_book_on_wooden_stand_8457fc01.jpg",
+    "sha256": "86c9f56460cbc6a76a91fd2538aae7b9cb3deb9cfde828612c99f76eee348dfb"
+  },
+  "miscellaneous": {
+    "source": "Closed_journal_on_oak_desk_f02e8d47.jpg",
+    "sha256": "adc6eb05a38d3421641d57ddc6c92c0de2b896950f2fcb3048e94e99f1f85d82"
+  },
+  "travel": {
+    "source": "Empty_desert_road_through_hills_5e9841b0.jpg",
+    "sha256": "8bcea4bcf59207baae2afd8c0fca306eb3bc177dd18b26173d66da5c156d7ea0"
+  },
+  "mosque": {
+    "source": "C:/Users/AhmedMahdy/Downloads/New Images/mosque (2).jpg",
+    "sha256": "5505e85a03c4832b44156df1a23867357e74bac1c22861060fccf534d41a8868",
+    "darkSource": "C:/Users/AhmedMahdy/Downloads/New Images/mosque (1).jpg",
+    "darkSha256": "6f3edf02857a01ac74a61eea28114c4411abb3ead07deeb86f5f4348b78f8c4b"
+  },
+  "clothing": {
+    "source": "Folded_garments_on_oak_bench_9d608462.jpg",
+    "sha256": "dbf5c249b4e21dda2f50c9fed12be8f4b2b2635c8c6ee71581ecb9e87982b6b8"
+  },
+  "fasting_ramadan": {
+    "source": "Iftar_still_life_with_dates_73077640.jpg",
+    "sha256": "e693ad3d9abb65c69b46ce1f98258de3020fd031b514f892e905ab5b301ed19b"
+  },
+  "comprehensive_duas": {
+    "source": "Limestone_arch_and_olive_tree_be833090.jpg",
+    "sha256": "170acbc444fe9ceab9a034133878d922b6fad0b3e0e6abab5913421b78c344b4"
+  },
+  "in_prayer": {
+    "source": "C:/Users/AhmedMahdy/.codex/generated_images/01a26ffb-c768-7612-a0ef-f384a5d8b890/exec-ab85a127-9efc-4dc7-abc6-1bb58ca99047.png",
+    "sha256": "7dc5de017726169ebab42fa6f6af2c6e0ff3ce380e40110a351fc42c68141071"
+  },
+  "natural_events": {
+    "source": "C:/Users/AhmedMahdy/Downloads/New Images/natural events (1).jpg",
+    "sha256": "31daaf74c6fed3f07b8796b0b693e4383f331322951e1b7b4bb690c509966eba",
+    "darkSource": "C:/Users/AhmedMahdy/Downloads/New Images/natural events (2).jpg",
+    "darkSha256": "58ed63844970a8bdcb035e2b0cf0b8f0392bd019f2279139d7a23b7969f294da"
+  },
+  "illness_ruqyah": {
+    "source": "Room_with_chair_and_plant_f1777b40.jpg",
+    "sha256": "6b13e6086f4ea7f8edb2d732b5fc744834811cfb4fd5e897ece3b52d9deae1c0"
+  },
+  "food_drink": {
+    "source": "Simple_everyday_meal_on_linen_8af42b9d.jpg",
+    "sha256": "c5eab8ae474b92330271d8658282f9d6775eeeba40d006c4611aeafd9b72cd09"
+  },
+  "distress_anxiety": {
+    "source": "Stone_garden_path_emerging_clearing_f169a991.jpg",
+    "sha256": "2936459ad6b23d9a52b77c5917673f269301f7aa4d9580607be4d24fbd7e44e4"
+  },
+  "social_community": {
+    "source": "C:/Users/AhmedMahdy/Downloads/New Images/community (1).jpg",
+    "sha256": "c95df20e7a6671058f5a88cb418386336337c65c4e39f74ed836b0b26d94794e",
+    "darkSource": "C:/Users/AhmedMahdy/Downloads/New Images/community (2).jpg",
+    "darkSha256": "81ecdafad509789cce8b8064c080807134d8506fe051e5f57b2cb57c51de3a89"
+  },
+  "home": {
+    "source": "C:/Users/AhmedMahdy/Downloads/New Images/home (1).jpg",
+    "sha256": "2bd180e110a423ef2d7d04a16f9cb750199119c9ee5c433ec06b4d9edeab13ff",
+    "darkSource": "C:/Users/AhmedMahdy/Downloads/New Images/home (2).jpg",
+    "darkSha256": "c6c53774c08904c3e714a81e3879a2e72f19b625642c8d8f0a8c2abd36d26e8f"
+  },
+  "morning": {
+    "source": "C:\\Users\\AhmedMahdy\\.codex\\generated_images\\01a26ffb-c768-7612-a0ef-f384a5d8b890\\exec-6546abeb-40fe-4b76-8a0e-34ebbb2b7600.png",
+    "sha256": "67bfba983ddf72409a33882afd75b17c2204be3e18fdd779bb167f2cb4dd4a23"
+  },
+  "evening": {
+    "source": "C:/Users/AhmedMahdy/.codex/generated_images/01a26ffb-c768-7612-a0ef-f384a5d8b890/exec-c909864b-0748-4108-ab21-5989caa81a42.png",
+    "sha256": "1fc8674cece0637846c841d881382a1cc55be5a4ae28868b9c396f8802fe9424"
+  },
+  "before_sleep": {
+    "source": "C:/Users/AhmedMahdy/Downloads/Bedside_lamp_in_quiet_bedroom_bc53dbfd.jpg",
+    "sha256": "06711fddeeb66565bb107b4be5d41258bf772ff39d91415f1b561da23326277c"
+  },
+  "waking_up": {
+    "source": "C:\\Users\\AhmedMahdy\\Downloads\\Azkar photorealistic Images - Entire App\\Room_with_chair_and_plant_f1777b40.jpg",
+    "sha256": "6b13e6086f4ea7f8edb2d732b5fc744834811cfb4fd5e897ece3b52d9deae1c0"
+  },
+  "after_prayer": {
+    "source": "Architectural_photography_of_mos…_77ab5865.jpg",
+    "sha256": "d0840891abb582468f5342f3c60a06be19a6bf9f1b96c3cc8c1954cf4db0493d"
+  },
+  "restroom": {
+    "source": "Empty_mosque_courtyard_with_pool_10e13b11.jpg",
+    "sha256": "a600c883d5109c154a1cfb9978a41c1d76226af887d56fed86c48b783b4d7cc3",
+    "crop": {
+      "left": 900,
+      "top": 1024,
+      "width": 960,
+      "height": 640
+    }
+  },
+  "zikr_importance": {
+    "source": "C:/Users/AhmedMahdy/Downloads/Walnut_chest_on_stone_terrace_8e5948f1_2K.jpg",
+    "sha256": "dd32275458cb7b8c9ea6b53bbfe24d890d5efa6543ce89310fbf299a44aa15f6",
+    "crop": {
+      "left": 340,
+      "top": 340,
+      "width": 1920,
+      "height": 1280
+    },
+    "darkBrightness": 0.9,
+    "darkSaturation": 0.98,
+    "widths": [240, 480, 960, 1600]
+  }
+}

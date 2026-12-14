@@ -1,10 +1,16 @@
+import { CategoryDiscoveryImage } from "./CategoryDiscoveryImage";
+import { CATEGORY_IDS, type CategoryId, type ThemeMode } from "../types";
 import "./card-action.css";
+import "./category-card.css";
 import { CatIcon } from "./CatIcon";
-import { Check } from "./icons";
+import { Check, ChevronNext } from "./icons";
 import { ProgressBar } from "./ProgressBar";
 import type { MouseEvent } from "react";
 
 export interface CategoryCardProps {
+  preview?: boolean;
+  showImage?: boolean;
+  themeMode?: ThemeMode;
   id: string;
   title: string;
   icon: string;
@@ -22,6 +28,9 @@ export interface CategoryCardProps {
 }
 
 export function CategoryCard({
+  preview = false,
+  showImage = false,
+  themeMode = "light",
   id,
   title,
   icon,
@@ -40,18 +49,23 @@ export function CategoryCard({
   const isComplete = completedCount >= totalCount && totalCount > 0;
   const isStarted = completedCount > 0;
 
-  const className = `surface-card-finish card-hover-surface interactive-elem flex min-h-[82px] w-full items-center gap-[16px] rounded-3xl border border-border/40 bg-card p-[18px] text-start no-underline shadow-raised focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${index !== undefined ? "stagger-enter" : ""}`;
+  const className = `category-tile ${showImage ? "category-tile-images" : ""} surface-card-finish card-hover-surface interactive-elem flex min-h-[82px] w-full items-center gap-[16px] rounded-3xl border border-border/40 bg-card p-[18px] text-start no-underline shadow-raised focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${index !== undefined ? "stagger-enter" : ""}`;
   const style = index !== undefined ? { animationDelay: `${Math.min(Math.max(0, index), 5) * 40}ms` } : undefined;
   const content = (
     <>
-      <span
-        data-slot="category-icon"
-        className="surface-control-finish control-cue flex size-[44px] shrink-0 items-center justify-center rounded-full border border-primary/20 bg-primary/10"
-        aria-hidden="true"
-      >
-        <CatIcon type={icon} size={24} color="var(--primary)" />
-      </span>
-      <span data-slot="category-copy" className="min-w-0 flex-1">
+      {showImage && (CATEGORY_IDS as readonly string[]).includes(id) && (
+        <CategoryDiscoveryImage category={id as CategoryId} themeMode={themeMode} />
+      )}
+      {
+        <span
+          data-slot="category-icon"
+          className="surface-control-finish control-cue flex size-[44px] shrink-0 items-center justify-center rounded-full border border-primary/20 bg-primary/10"
+          aria-hidden="true"
+        >
+          <CatIcon type={icon} size={24} color="var(--primary)" />
+        </span>
+      }
+      <span data-slot="category-copy" className="min-w-0 flex-1 [overflow-wrap:anywhere]">
         <span className="block text-base font-bold text-foreground">{title}</span>
         {isOccasional ? (
           <div className="mt-1 flex items-center gap-1.5">
@@ -64,8 +78,8 @@ export function CategoryCard({
                 value={completedCount}
                 max={totalCount}
                 height={5}
-                trackColor="var(--muted)"
-                fillColor="var(--primary)"
+                trackColor="var(--category-progress-track, var(--muted))"
+                fillColor="var(--category-progress-fill, var(--primary))"
                 direction={direction}
                 aria-label={progressText || ""}
               />
@@ -97,8 +111,16 @@ export function CategoryCard({
           </div>
         )}
       </span>
+      <ChevronNext aria-hidden="true" className="category-chevron size-5 shrink-0" />
     </>
   );
+
+  if (preview)
+    return (
+      <div className={className} dir={direction}>
+        {content}
+      </div>
+    );
 
   if (href) {
     const handleLinkClick = (event: MouseEvent<HTMLAnchorElement>) => {

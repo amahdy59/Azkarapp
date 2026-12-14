@@ -66,6 +66,11 @@ it("restores every worship, artwork and source field through the production tran
     "src/app/content/quranWordMeanings.data.json",
     "src/app/content/reviewedCollectionCitations.json",
     "src/app/content/homeReminderFallbacks.json",
+    "src/app/learning/nawawi.review.json",
+    "src/app/learning/nawawi-benefits.review.json",
+    "src/app/learning/nawawi-commentary.review.json",
+    "src/app/learning/nawawi-glossary.review.json",
+    "src/app/learning/nawawi-vocabulary.review.json",
   ]) {
     const original = JSON.parse(fs.readFileSync(file, "utf8"));
     const result = compactRecordingMetadata().transform("export default {}", path.resolve(file));

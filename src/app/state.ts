@@ -1,3 +1,5 @@
+import { normalizeOccasions, mergeOccasions, emptyOccasions } from "./occasions";
+import { cardImagePreference } from "./cardImagePreference";
 import type {
   AppLanguage,
   AppStateSnapshot,
@@ -126,6 +128,7 @@ export function mergeDailyHabits(
 }
 
 export const DEFAULT_APP_STATE: AppStateSnapshot = {
+  occasions: emptyOccasions(),
   settings: {
     language: "ar",
     darkMode: true,
@@ -141,10 +144,11 @@ export const DEFAULT_APP_STATE: AppStateSnapshot = {
     readerMeaningOnly: false,
     reduceTransparency: false,
     paperTexture: true,
-    masbahaAppearance: "landscape",
+    masbahaAppearance: "beads",
     appMaterial: "solid",
     homeMaterial: "inherit",
     homeWirdImages: false,
+    categoryImages: false,
     wirdProgressStyle: "ring",
     hapticFeedback: true,
     forceRtl: false,
@@ -343,7 +347,8 @@ export function resetDailyPartialCounts(counts: Record<string, number>): Record<
 function normalizeMasbahaAppearance(value: unknown): NonNullable<AppStateSnapshot["settings"]["masbahaAppearance"]> {
   if (value === "minimal" || value === "emerald") return "minimal";
   if (value === "beads" || value === "ivory") return "beads";
-  return "landscape";
+  if (value === "landscape" || value === "midnight") return "landscape";
+  return "beads";
 }
 
 export function normalizeMasbahaState(value: unknown): AppStateSnapshot["masbahaState"] {
@@ -356,9 +361,14 @@ export function normalizeMasbahaState(value: unknown): AppStateSnapshot["masbaha
     typeof v.selectedZikrId === "string" && v.selectedZikrId.length > 0 ? v.selectedZikrId : undefined;
   const dayKey = typeof v.dayKey === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.dayKey) ? v.dayKey : undefined;
 
-  let items: Record<string, { count: number; target: number; laps: number; dayKey?: string }> | undefined = undefined;
+  let items:
+    Record<string, { count: number; target: number; laps: number; dayKey?: string; roundId?: string }> | undefined =
+    undefined;
   if (v.items && typeof v.items === "object" && !Array.isArray(v.items)) {
-    const parsedItems: Record<string, { count: number; target: number; laps: number; dayKey?: string }> = {};
+    const parsedItems: Record<
+      string,
+      { count: number; target: number; laps: number; dayKey?: string; roundId?: string }
+    > = {};
     for (const [id, item] of Object.entries(v.items)) {
       if (id.length > 0 && item && typeof item === "object") {
         const itemObj = item as Record<string, unknown>;
@@ -381,6 +391,9 @@ export function normalizeMasbahaState(value: unknown): AppStateSnapshot["masbaha
           target: itemTarget,
           laps: itemLaps,
           ...(itemDayKey ? { dayKey: itemDayKey } : {}),
+          ...(typeof itemObj.roundId === "string" && /^[a-zA-Z0-9-]{1,80}$/.test(itemObj.roundId)
+            ? { roundId: itemObj.roundId }
+            : {}),
         };
       }
     }
@@ -389,7 +402,32 @@ export function normalizeMasbahaState(value: unknown): AppStateSnapshot["masbaha
     }
   }
 
+  const completions = Object.fromEntries(
+    Object.entries(v.completions && typeof v.completions === "object" ? v.completions : {})
+      .filter(
+        ([id, item]) =>
+          id.length > 0 &&
+          id.length <= 80 &&
+          item &&
+          typeof item === "object" &&
+          isProgressDayKey(item.dayKey) &&
+          typeof item.zikrId === "string" &&
+          item.zikrId.length <= 120 &&
+          Number.isSafeInteger(item.repetitions) &&
+          item.repetitions > 0,
+      )
+      .map(([id, item]) => [
+        id,
+        {
+          dayKey: item.dayKey,
+          zikrId: item.zikrId,
+          repetitions: item.repetitions,
+          ...(item.undone === true ? { undone: true } : {}),
+        },
+      ]),
+  );
   return {
+    ...(Object.keys(completions).length ? { completions } : {}),
     count,
     target,
     laps,
@@ -397,6 +435,7 @@ export function normalizeMasbahaState(value: unknown): AppStateSnapshot["masbaha
       ? { nativeSessionId: v.nativeSessionId }
       : {}),
     ...(selectedZikrId ? { selectedZikrId } : {}),
+    ...(typeof v.roundId === "string" && /^[a-zA-Z0-9-]{1,80}$/.test(v.roundId) ? { roundId: v.roundId } : {}),
     ...(dayKey ? { dayKey } : {}),
     ...(items ? { items } : {}),
   };
@@ -407,7 +446,8 @@ export function resetDailyMasbahaState(
   currentDayKey: string,
 ): AppStateSnapshot["masbahaState"] {
   const isDifferentDay = Boolean(state.dayKey && state.dayKey !== currentDayKey);
-  const nextItems: Record<string, { count: number; target: number; laps: number; dayKey?: string }> = {};
+  const nextItems: Record<string, { count: number; target: number; laps: number; dayKey?: string; roundId?: string }> =
+    {};
   for (const [id, item] of Object.entries(state.items ?? {})) {
     if (item.dayKey === currentDayKey) {
       nextItems[id] = item;
@@ -415,6 +455,7 @@ export function resetDailyMasbahaState(
   }
   return {
     ...state,
+    roundId: isDifferentDay ? undefined : state.roundId,
     count: isDifferentDay ? 0 : state.count,
     laps: isDifferentDay ? 0 : state.laps,
     dayKey: currentDayKey,
@@ -997,10 +1038,8 @@ export function normalizeAppState(value: unknown, fallbackSavedZikrIds: string[]
       paperTexture: typeof settings?.paperTexture === "boolean" ? settings.paperTexture : true,
       masbahaAppearance: normalizeMasbahaAppearance(settings?.masbahaAppearance),
       wirdProgressStyle: settings?.wirdProgressStyle === "line" ? "line" : "ring",
-      homeWirdImages:
-        typeof settings?.homeWirdImages === "boolean"
-          ? settings.homeWirdImages
-          : DEFAULT_APP_STATE.settings.homeWirdImages,
+      categoryImages: cardImagePreference(settings),
+      homeWirdImages: cardImagePreference(settings),
       appMaterial:
         settings?.appMaterial === "glass" || settings?.appMaterial === "system" ? settings.appMaterial : "solid",
       homeMaterial:
@@ -1075,6 +1114,7 @@ export function normalizeAppState(value: unknown, fallbackSavedZikrIds: string[]
     completed,
     sessions,
     zikrHistory: normalizeZikrHistory(parsed.zikrHistory),
+    occasions: normalizeOccasions(parsed.occasions),
     dailyCompletions,
     prayerTracking,
     dailyHabits: normalizeDailyHabits(parsed.dailyHabits),
@@ -1513,10 +1553,8 @@ export function mergeAppStates(base: AppStateSnapshot, incoming: Partial<AppStat
         typeof incoming.settings?.readerToolLabels === "boolean"
           ? incoming.settings.readerToolLabels
           : safeBase.settings.readerToolLabels,
-      homeWirdImages:
-        typeof incoming.settings?.homeWirdImages === "boolean"
-          ? incoming.settings.homeWirdImages
-          : safeBase.settings.homeWirdImages,
+      categoryImages: cardImagePreference(incoming.settings, safeBase.settings.categoryImages),
+      homeWirdImages: cardImagePreference(incoming.settings, safeBase.settings.categoryImages),
       appMaterial:
         incoming.settings?.appMaterial === "glass" ||
         incoming.settings?.appMaterial === "solid" ||
@@ -1589,6 +1627,7 @@ export function mergeAppStates(base: AppStateSnapshot, incoming: Partial<AppStat
     completed,
     sessions: newestSessions([...sessions.values()]),
     zikrHistory: mergeZikrHistory(safeBase.zikrHistory, incoming.zikrHistory),
+    occasions: mergeOccasions(safeBase.occasions, incoming.occasions),
     dailyCompletions: mergeDailyCompletions(
       safeBase.dailyCompletions,
       Array.isArray(incoming.dailyCompletions)
@@ -1660,6 +1699,15 @@ export function mergeAppStates(base: AppStateSnapshot, incoming: Partial<AppStat
       return normalizeMasbahaState({
         ...active,
         nativeSessionId: baseM?.nativeSessionId,
+        completions: Object.fromEntries(
+          [...new Set([...Object.keys(baseM?.completions ?? {}), ...Object.keys(incM?.completions ?? {})])].map(
+            (id) => {
+              const base = baseM?.completions?.[id],
+                incoming = incM?.completions?.[id];
+              return [id, { ...(base ?? incoming!), ...(base?.undone || incoming?.undone ? { undone: true } : {}) }];
+            },
+          ),
+        ),
         items: { ...baseItems, ...incItems },
       });
     })(),
@@ -1675,6 +1723,7 @@ export function clearPrivateAppData(state: AppStateSnapshot): AppStateSnapshot {
     completed: Object.fromEntries(CATEGORY_IDS.map((id) => [id, []])) as unknown as Record<CategoryId, string[]>,
     sessions: [],
     zikrHistory: [],
+    occasions: emptyOccasions(),
     dailyCompletions: [],
     prayerTracking: [],
     dailyHabits: [],

@@ -147,7 +147,7 @@ for (const theme of ["light", "dark", "midnight"] as const) {
 }
 
 for (const mushafTheme of ["light", "dark", "midnight", "oled"] as const) {
-  test(`Mushaf ${mushafTheme} paper retains quiet shared grain @cross-browser`, async ({ page }, info) => {
+  test(`Mushaf ${mushafTheme} paper matches the shared theme grain @cross-browser`, async ({ page }, info) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.addInitScript((mushafTheme) => {
       localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
@@ -165,17 +165,18 @@ for (const mushafTheme of ["light", "dark", "midnight", "oled"] as const) {
     await page.getByRole("button", { name: "متابعة القراءة", exact: true }).click();
     const paper = page.locator(".mushaf-page-canvas").first();
     await expect(paper).toBeVisible();
-    // The text canvas is transparent structure, not a second paper sheet.
-    await expect(paper).toHaveCSS("background-image", "none");
+    // Every painted reading surface uses the shared tile at its native scale;
+    // a separate low-opacity overlay must not wash it away or double it.
+    await expect(paper).toHaveCSS("background-image", /paper-grain/);
     await expect
       .poll(() => paper.evaluate((node) => getComputedStyle(node).getPropertyValue("--paper-grain")))
       .toMatch(new RegExp(`paper-grain-${mushafTheme === "light" ? "light" : "dark"}`));
     const viewer = page.locator(".mushaf-reader-viewer");
-    await expect
-      .poll(() => viewer.evaluate((node) => getComputedStyle(node, "::before").backgroundImage))
-      .toMatch(/paper-grain/);
-    await expect.poll(() => viewer.evaluate((node) => getComputedStyle(node, "::before").opacity)).toBe("0.2");
-    await expect(viewer).toHaveCSS("background-image", "none");
+    await expect(viewer).toHaveCSS("background-image", /paper-grain/);
+    await expect.poll(() => viewer.evaluate((node) => getComputedStyle(node, "::before").backgroundImage)).toBe("none");
+    expect(await paper.evaluate((node) => getComputedStyle(node).backgroundSize)).toBe(
+      await viewer.evaluate((node) => getComputedStyle(node).backgroundSize),
+    );
     await page.screenshot({ path: info.outputPath(`mushaf-grain-${mushafTheme}.png`) });
     const bounds = await paper.boundingBox();
     for (const fallback of ["off", "high-contrast", "reduce-transparency"]) {
@@ -183,9 +184,8 @@ for (const mushafTheme of ["light", "dark", "midnight", "oled"] as const) {
         if (fallback === "off") node.dataset.paperTexture = "off";
         else node.classList.add(fallback);
       }, fallback);
-      await expect
-        .poll(() => viewer.evaluate((node) => getComputedStyle(node, "::before").backgroundImage))
-        .toBe("none");
+      await expect(viewer).toHaveCSS("background-image", "none");
+      await expect(paper).toHaveCSS("background-image", "none");
       expect(await paper.boundingBox()).toEqual(bounds);
       await page.locator("html").evaluate((node, fallback) => {
         node.dataset.paperTexture = "on";

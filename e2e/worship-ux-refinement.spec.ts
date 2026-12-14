@@ -1,3 +1,4 @@
+import { chooseLearnOption } from "./helpers/learn-options";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -99,8 +100,8 @@ for (const config of [
         const before = await scroll();
         const frameBefore = await page.locator(".worship-image-frame").boundingBox();
         await choice.focus();
-        await choice.selectOption({ index: 1 });
-        await expect(choice).toHaveValue("hands-detail");
+        await chooseLearnOption(choice, { index: 1 });
+        await expect(choice).toHaveAttribute("data-selected-value", "hands-detail");
         await expect(choice).toBeFocused();
         expect(Math.abs((await scroll()).pane - before.pane)).toBeLessThanOrEqual(1);
         expect((await scroll()).document).toBe(before.document);

@@ -21,9 +21,35 @@ const configuration = {
 };
 
 describe("immutable accepted-audio uploads", () => {
+  it("requires source and rights metadata for a new canonical audio key before any request", async () => {
+    const fetchImpl = vi.fn();
+    await expect(
+      uploadImmutableAudio({
+        variant: { ...variant, relativePath: "audio/devotional/test/voice/" + variant.sha256 + ".mp3" },
+        bytes,
+        configuration,
+        fetchImpl,
+      }),
+    ).rejects.toThrow("metadata");
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
   it("reuses matching remote bytes without a write", async () => {
     const fetchImpl = vi.fn().mockResolvedValue(new Response(bytes));
     await expect(uploadImmutableAudio({ variant, bytes, configuration, fetchImpl })).resolves.toBe("reused");
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it("accepts an immutable canonical key with explicit publication provenance", async () => {
+    const fetchImpl = vi.fn().mockResolvedValue(new Response(bytes));
+    await expect(
+      uploadImmutableAudio({
+        variant: { ...variant, relativePath: "audio/devotional/test/voice/" + variant.sha256 + ".mp3" },
+        bytes,
+        configuration,
+        fetchImpl,
+        publicationMetadata: { source: "test-source", reviewStatus: "approved", rights: { status: "test-authorized" } },
+      }),
+    ).resolves.toBe("reused");
     expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
   it("rejects damaged local bytes before any network call", async () => {

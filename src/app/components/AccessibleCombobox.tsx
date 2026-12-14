@@ -233,6 +233,14 @@ export function AccessibleCombobox({
               event.preventDefault();
               (touchOpen.current ? popupRef.current : searchInputRef.current)?.focus({ preventScroll: true });
             }}
+            onKeyDown={(event) => {
+              // Touch opening keeps search unfocused. A later keyboard gesture
+              // joins the existing search/active-option owner exactly once.
+              if (event.target !== event.currentTarget || !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key))
+                return;
+              searchInputRef.current?.focus({ preventScroll: true });
+              handleKeyDown(event);
+            }}
             onCloseAutoFocus={(event) => {
               event.preventDefault();
               // Unmount autofocus runs after selection. A subsequent Tab or

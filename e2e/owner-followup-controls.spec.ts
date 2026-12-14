@@ -120,7 +120,7 @@ test("Masbaha owns navigation and separates controls, progress and keyboard help
   await expect(page.getByTestId("nav-masbaha")).toHaveAttribute("aria-current", "page");
   await expect(page.getByRole("progressbar")).toHaveCount(0);
   const controls = page.getByTestId("masbaha-support-actions");
-  await expect(controls.getByRole("button")).toHaveCount(3);
+  await expect(controls.getByRole("button")).toHaveCount(4);
   const widths = [];
   for (const action of await controls.getByRole("button").all()) {
     const box = (await action.boundingBox())!;

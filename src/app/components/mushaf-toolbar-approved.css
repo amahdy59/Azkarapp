@@ -5,27 +5,25 @@
   --toolbar-selected-bg: color-mix(in srgb, var(--toolbar-button-surface) 88%, var(--toolbar-ink));
   --toolbar-play: var(--toolbar-button-surface, var(--mushaf-control-fill));
   --toolbar-play-ink: var(--toolbar-ink, var(--mushaf-ink));
-  --toolbar-button-surface: color-mix(in srgb, var(--toolbar-surface) 80%, #000);
-  --toolbar-hover: #353840;
-  --toolbar-focus: #8cc8ff;
+  --toolbar-button-surface: var(--mushaf-paper);
+  --toolbar-hover: color-mix(in srgb, var(--primary) 9%, var(--mushaf-paper));
+  --toolbar-focus: var(--ring);
   --toolbar-action-gap: 8px;
 }
 .theme-light [data-mushaf-chrome="rail"] {
   --toolbar-surface: var(--mushaf-chrome-surface);
   --toolbar-ink: var(--mushaf-ink);
-  --toolbar-hover: #f2eee9;
-  --toolbar-button-surface: color-mix(in srgb, var(--toolbar-surface) 93%, var(--toolbar-ink));
-  --toolbar-focus: #6d4800;
 }
 .mushaf-reader-viewer [data-mushaf-chrome="rail"] {
   color: var(--toolbar-ink) !important;
-  background: var(--toolbar-surface) !important;
+  background-color: var(--toolbar-surface) !important;
+  background-image: var(--paper-grain, none) !important;
   border-radius: var(--mushaf-control-radius, 14px);
   gap: var(--toolbar-action-gap);
 }
 /* A visible surface makes the docked column recognizable as a tools panel. */
 .mushaf-reader-viewer[data-desktop-chrome="true"] > [data-mushaf-chrome="rail"][data-rail-docked="true"] {
-  background: var(--toolbar-surface) !important;
+  background-color: var(--toolbar-surface) !important;
   box-shadow: inset 0 0 0 1px var(--mushaf-chrome-divider) !important;
   backdrop-filter: none !important;
 }
@@ -124,8 +122,9 @@
     .mushaf-rail-settings > button > .mushaf-furniture-pill,
     .mushaf-rail-enlarge > button > .mushaf-furniture-pill
   ) {
-  border: 1px solid color-mix(in srgb, var(--toolbar-ink) 28%, transparent);
+  border: 1px solid var(--mushaf-control-border);
   background: var(--toolbar-button-surface);
+  background-image: var(--paper-grain, none);
 }
 @media (hover: hover) and (pointer: fine) {
   .mushaf-reader-viewer
@@ -338,14 +337,6 @@
   --toolbar-surface: var(--mushaf-paper);
   --toolbar-ink: var(--mushaf-ink);
   --toolbar-focus: var(--ring);
-}
-
-.theme-oled [data-mushaf-chrome="rail"] {
-  --toolbar-surface: color-mix(in srgb, var(--mushaf-paper) 96%, var(--mushaf-ink) 4%);
-  --toolbar-hover: #18181b;
-}
-.theme-midnight [data-mushaf-chrome="rail"] {
-  --toolbar-surface: color-mix(in srgb, var(--mushaf-paper) 92%, var(--mushaf-ink) 8%);
 }
 
 /* Native targets stay still; state layers and glyphs carry finite feedback. */

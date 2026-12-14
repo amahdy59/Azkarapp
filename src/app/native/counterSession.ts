@@ -65,10 +65,15 @@ export function applyNativeCounterSession(
     0,
     Math.min(session.target, (item?.count ?? session.initialCount) + session.count - session.initialCount),
   );
-  const result = { count, target: session.target, laps: session.laps, dayKey: session.dayKey };
+  const roundId = item?.roundId ?? session.sessionId;
+  const completions = { ...base.completions };
+  if (count === session.target && session.initialCount < session.target && session.count === session.target)
+    completions[roundId] = { dayKey: session.dayKey, zikrId: session.selectedZikrId, repetitions: session.target };
+  const result = { count, target: session.target, laps: session.laps, dayKey: session.dayKey, roundId };
   return normalizeMasbahaState({
     ...base,
     ...(selected ? result : {}),
+    completions,
     items: { ...base.items, [session.selectedZikrId]: result },
     nativeSessionId: session.sessionId,
   })!;

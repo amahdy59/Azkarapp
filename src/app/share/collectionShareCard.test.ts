@@ -602,6 +602,41 @@ describe("collectionShareCard", () => {
     expect(context.fillText).toHaveBeenCalledWith("English Translation", 540, expect.any(Number));
   });
 
+  it.each(["arabic", "translation"] as const)(
+    "centers multiline English devotional %s without centering sources",
+    (key) => {
+      const { canvas, context } = createMockCanvas();
+      const original = document.createElement.bind(document);
+      vi.spyOn(document, "createElement").mockImplementation(((tag: string) =>
+        tag === "canvas" ? canvas : original(tag)) as typeof document.createElement);
+      const lines = ["First devotional line.", "Second devotional line.", "Third devotional line."];
+      const painted: { text: string; alignment: CanvasTextAlign; x: number }[] = [];
+      vi.mocked(context.fillText).mockImplementation((text, x) => {
+        painted.push({ text: String(text), alignment: context.textAlign, x });
+      });
+      renderCollectionStoryPage({
+        ...SAMPLE_PAGE,
+        language: "en",
+        single: true,
+        content: { meaning: true, source: true },
+        items: [
+          {
+            id: "english-multiline",
+            arabicText: key === "arabic" ? lines.join("\n") : "سبحان الله",
+            textDirection: key === "arabic" ? "ltr" : "rtl",
+            translation: key === "translation" ? lines.join("\n") : undefined,
+            sourceReference: "Source information and attribution for this passage. ".repeat(12),
+            hideRepetition: true,
+          },
+        ],
+      });
+      for (const text of lines) expect(painted).toContainEqual({ text, alignment: "center", x: 540 });
+      expect(painted.some(({ text, alignment }) => text.startsWith("Source information") && alignment === "left")).toBe(
+        true,
+      );
+    },
+  );
+
   it("reuses precomputed layouts across appearance changes without repeating glyph prep or pagination", async () => {
     const { canvas } = createMockCanvas();
     const original = document.createElement.bind(document);

@@ -163,12 +163,17 @@ export function getQuranPlaybackCue(annotation: QuranTimingAnnotation | null, cu
   const ms = currentTime * 1000; // Media time already accounts for playback speed.
   const started = annotation && Number.isFinite(ms) ? findStartedInterval(annotation.verses, ms) : undefined;
   const verse = started && ms < started.endMs ? started : undefined;
-  const word = verse?.words && findStartedInterval(verse.words, ms);
   const followingWord = started?.words && findStartedInterval(started.words, ms);
+  const word = verse && followingWord;
   const occurrence =
     annotation?.wordOccurrences && Number.isFinite(ms) ? occurrenceCue(annotation.wordOccurrences, ms) : null;
   const verseKey = occurrence?.active?.verseKey ?? verse?.verseKey ?? null;
   return {
+    wordEndMs: annotation?.wordOccurrences
+      ? occurrence?.active?.endMs
+      : word && ms < word.endMs
+        ? word.endMs
+        : undefined,
     followVerseKey: occurrence?.started?.verseKey ?? started?.verseKey ?? null,
     followWord: occurrence?.started
       ? { verseKey: occurrence.started.verseKey, position: occurrence.started.position }

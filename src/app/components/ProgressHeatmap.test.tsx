@@ -28,6 +28,18 @@ const props = {
 };
 
 describe("ProgressHeatmap", () => {
+  it("distinguishes a missing prayer entry from a saved zero and shows targets only for known counts", () => {
+    const row = records.find((r) => r.dayKey === "2026-10-19")!;
+    const { rerender } = render(<ProgressHeatmap {...props} records={[row]} />);
+    const date = document.querySelector<HTMLButtonElement>('[data-day="2026-10-19"]')!;
+    fireEvent.click(date);
+    const prayerRow = () => within(screen.getByTestId("progress-date-details")).getByText("Prayers").closest("div")!;
+    expect(prayerRow()).toHaveTextContent("No record");
+    expect(prayerRow().querySelector("progress")).toBeNull();
+    rerender(<ProgressHeatmap {...props} records={[{ ...row, hasPrayerRecord: true }]} />);
+    expect(prayerRow()).toHaveTextContent("0 of 5");
+    expect(prayerRow().querySelector("progress")).toHaveAttribute("max", "5");
+  });
   it("moves by the rendered date columns when a narrow calendar reflows", () => {
     render(<ProgressHeatmap {...props} />);
     const grid = screen.getByRole("group", { name: "Recording dates" });

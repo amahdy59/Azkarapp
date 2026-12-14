@@ -1,0 +1,142 @@
+{
+  "observedAt": "2026-12-13T11:19:04.016Z",
+  "buckets": [
+    {
+      "name": "azkar-audio",
+      "domains/managed": {
+        "success": true,
+        "errors": [],
+        "messages": [],
+        "result": {
+          "enabled": true,
+          "bucketId": "6e537fd865454e599c23a2bcfc22136e",
+          "domain": "pub-6e537fd865454e599c23a2bcfc22136e.r2.dev"
+        }
+      },
+      "domains/custom": {
+        "success": true,
+        "errors": [],
+        "messages": [],
+        "result": {
+          "domains": [
+            {
+              "domain": "media.wa-zaker.com",
+              "status": {
+                "ssl": "active",
+                "ownership": "active"
+              },
+              "zoneId": "6a87b12b75290b5c56f53ef63f9cb740",
+              "zoneName": "wa-zaker.com",
+              "minTLS": "1.2",
+              "enabled": true
+            }
+          ]
+        }
+      },
+      "cors": {
+        "success": true,
+        "errors": [],
+        "messages": [],
+        "result": {
+          "rules": [
+            {
+              "allowed": {
+                "origins": [
+                  "https://amahdy59.github.io",
+                  "http://localhost:3000",
+                  "http://localhost:5173",
+                  "http://127.0.0.1:5173",
+                  "http://127.0.0.1:4173",
+                  "https://wa-zaker.com",
+                  "http://127.0.0.1:4897"
+                ],
+                "methods": ["GET", "HEAD"],
+                "headers": ["Range"]
+              },
+              "exposeHeaders": ["Accept-Ranges", "Content-Length", "Content-Range", "ETag"],
+              "maxAgeSeconds": 3600
+            },
+            {
+              "id": "Azkar Android read-only resources",
+              "allowed": {
+                "origins": ["https://localhost"],
+                "methods": ["GET", "HEAD"]
+              },
+              "exposeHeaders": ["Accept-Ranges", "Content-Length", "Content-Range", "ETag"],
+              "maxAgeSeconds": 3600
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "azkar-quran",
+      "domains/managed": {
+        "success": true,
+        "errors": [],
+        "messages": [],
+        "result": {
+          "enabled": true,
+          "bucketId": "63e4ad346ca24dfb9eb2cbcf75ac952f",
+          "domain": "pub-63e4ad346ca24dfb9eb2cbcf75ac952f.r2.dev"
+        }
+      },
+      "domains/custom": {
+        "success": true,
+        "errors": [],
+        "messages": [],
+        "result": {
+          "domains": []
+        }
+      },
+      "cors": {
+        "success": true,
+        "errors": [],
+        "messages": [],
+        "result": {
+          "rules": [
+            {
+              "allowed": {
+                "origins": [
+                  "https://amahdy59.github.io",
+                  "http://localhost:3000",
+                  "http://localhost:5173",
+                  "http://127.0.0.1:5173",
+                  "http://127.0.0.1:4173"
+                ],
+                "methods": ["GET", "HEAD"],
+                "headers": ["Range"]
+              },
+              "exposeHeaders": ["Accept-Ranges", "Content-Length", "Content-Range", "ETag"],
+              "maxAgeSeconds": 3600
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "azkar-quran-content",
+      "domains/managed": {
+        "success": true,
+        "errors": [],
+        "messages": [],
+        "result": {
+          "enabled": false,
+          "bucketId": "26d569263ea24be4a0b924e94ea647c4",
+          "domain": "pub-26d569263ea24be4a0b924e94ea647c4.r2.dev"
+        }
+      },
+      "domains/custom": {
+        "success": true,
+        "errors": [],
+        "messages": [],
+        "result": {
+          "domains": []
+        }
+      },
+      "cors": {
+        "error": "Cloudflare API error: GET /accounts/6afd7942d94b35e0de2336b58eab93a8/r2/buckets/azkar-quran-content/cors returned HTTP 404 (Ray ID a694919e8c75defa-MRS).\n\n{\n  \"success\": false,\n  \"errors\": [\n    {\n      \"code\": 10059,\n      \"message\": \"The CORS configuration does not exist.\"\n    }\n  ],\n  \"messages\": [],\n  \"result\": null\n}"
+      }
+    }
+  ]
+}

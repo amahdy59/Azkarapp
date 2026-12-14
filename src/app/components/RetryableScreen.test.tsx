@@ -1,8 +1,27 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { retryableScreen } from "./RetryableScreen";
 
 describe("retryableScreen", () => {
+  let previousRoute: string;
+  beforeEach(() => {
+    previousRoute = window.location.hash;
+    window.history.replaceState(null, "", "#/home");
+  });
+  afterEach(() => window.history.replaceState(null, "", previousRoute || "/"));
+  it("offers a different destination when the Library itself cannot load", async () => {
+    const previous = window.location.hash;
+    window.history.replaceState(null, "", "#/azkar");
+    const TestScreen = retryableScreen(vi.fn().mockRejectedValue(new Error("Library chunk unavailable")));
+    try {
+      render(<TestScreen language="en" />);
+      fireEvent.click(await screen.findByRole("button", { name: "Home", exact: true }));
+      expect(window.location.hash).toBe("#/home");
+    } finally {
+      window.history.replaceState(null, "", previous || "/");
+    }
+  });
+
   it("renders a successfully loaded module immediately on return without a loading flash", async () => {
     const loader = vi.fn().mockResolvedValue({ default: () => <h1>Ready screen</h1> });
     const TestScreen = retryableScreen(loader);

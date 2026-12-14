@@ -27,7 +27,7 @@ export const PROGRESS_METRICS: readonly ProgressMetric[] = [
   "evening",
   "sleep",
 ];
-export const DEFAULT_PROGRESS_METRICS: readonly ProgressMetric[] = ["prayers", "routines", "pages", "quranGoals"];
+export const DEFAULT_PROGRESS_METRICS = ["prayers", "routines", "pages", "quranGoals"] as const;
 const DAY = 86400000;
 export function progressRangeDays(range: ProgressRange) {
   return Math.max(0, Math.round((Date.parse(range.endKey) - Date.parse(range.startKey)) / DAY) + 1);
@@ -67,6 +67,7 @@ export interface ProgressDashboardInput {
   quranWirdPlan?: QuranWirdPlan;
 }
 export interface ProgressDailyRecord {
+  hasPrayerRecord?: boolean;
   dayKey: string;
   prayers: number;
   mosque: number;
@@ -152,6 +153,7 @@ export function indexProgressDashboard(input: ProgressDashboardInput, devotional
       const read = todayProgress && input.quranWirdPlan?.kind === "repeating" ? todayProgress.read : pages;
       return {
         dayKey,
+        hasPrayerRecord: prayers.has(dayKey),
         prayers: totals.fard,
         mosque: totals.mosque,
         rawatib: totals.rawatib,

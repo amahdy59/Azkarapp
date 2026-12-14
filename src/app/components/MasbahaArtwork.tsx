@@ -1,3 +1,4 @@
+import { getMasbahaBeadCount } from "./masbahaControls";
 import { createContext, useContext, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import packed from "./masbahaArtworkPack";
 
@@ -74,10 +75,7 @@ function Artwork({ name, className, style }: { name: string; className?: string;
   return <img className={className} src={sources[name]} style={style} alt="" aria-hidden="true" />;
 }
 
-export function MasbahaScenery({ tassel = false }: { tassel?: boolean }) {
-  if (tassel) {
-    return <Artwork className="masbaha-tassel" name="ivory-tasbih-tassel" />;
-  }
+export function MasbahaScenery() {
   return (
     <div className="masbaha-scenery" aria-hidden="true">
       <Artwork className="masbaha-hills" name="midnight-layered-hills" />
@@ -108,7 +106,7 @@ export function recolorMasbahaSvg(
   return svg.replace(/#[\da-f]{6}/giu, (color) => colors[color.toUpperCase()] ?? color);
 }
 
-/** Thirty-three visual segments describe the selected goal, not a second tally. */
+/** The selected goal determines the number of legible proportional segments. */
 export function MasbahaBeads({
   count,
   total,
@@ -120,13 +118,18 @@ export function MasbahaBeads({
   tapSequence?: number;
   calm?: boolean;
 }) {
-  const progress = Math.max(0, Math.min(1, total > 0 ? count / total : 0)) * 33;
+  const beadCount = getMasbahaBeadCount(total);
+  const progress = total > 0 ? (Math.max(0, Math.min(total, count)) * beadCount) / total : 0;
   return (
-    <span className="masbaha-beads" aria-hidden="true">
-      {Array.from({ length: 33 }, (_, index) => {
-        const angle = (index / 33) * Math.PI * 2 - Math.PI / 2;
+    <span
+      className="masbaha-beads"
+      aria-hidden="true"
+      style={{ "--bead-size": Math.min(10, 235 / beadCount) + "%" } as CSSProperties}
+    >
+      {Array.from({ length: beadCount }, (_, index) => {
+        const angle = (index / beadCount) * Math.PI * 2 + Math.PI / 2;
         const filled = index < Math.floor(progress);
-        const current = !filled && index === Math.floor(progress) && progress > 0;
+        const current = !filled && index === Math.floor(progress) && progress > index;
         return (
           <span
             key={index}
@@ -140,6 +143,7 @@ export function MasbahaBeads({
               } as CSSProperties
             }
           >
+            {index === 0 && <Artwork className="masbaha-tassel" name="ivory-tasbih-tassel" />}
             <span className="masbaha-bead-fill" />
             {filled && <span className="masbaha-bead-mark" />}
             {!calm && tapSequence > 0 && index === Math.max(0, Math.ceil(progress) - 1) && (

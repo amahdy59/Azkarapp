@@ -141,43 +141,6 @@ function WorshipGuide({
       }
     >
       <div className="worship-page">
-        <header className="worship-heading">
-          <fieldset className="worship-audience">
-            <legend className="sr-only">{worshipT(language, "audience")}</legend>
-            {(["adult", "child"] as const).map((audience) => (
-              <label key={audience}>
-                <input
-                  type="radio"
-                  name="worship-audience"
-                  checked={(saved?.audience ?? "adult") === audience}
-                  onChange={() =>
-                    setStorageFailure(
-                      !updateLearningState(guideStateId(guide), (previous) => ({ ...previous, audience })),
-                    )
-                  }
-                />
-                <span>{worshipT(language, audience)}</span>
-              </label>
-            ))}
-          </fieldset>
-        </header>
-        <p className="worship-review-notice">{worshipT(language, "preview")}</p>
-        <nav className="worship-tabs" data-lesson-keyboard="ignore" aria-label={worshipT(language, guide)}>
-          {(["watch", "practice", "review"] as const).map((view) => (
-            <Button
-              key={view}
-              ref={view === "review" ? reviewControl : undefined}
-              variant="ghost"
-              aria-current={tab === view ? "page" : undefined}
-              onClick={() => {
-                audio.cancel();
-                setTab(view);
-              }}
-            >
-              {worshipT(language, view)}
-            </Button>
-          ))}
-        </nav>
         {tab === "watch" && (
           <>
             <div className="worship-progress">
@@ -234,6 +197,7 @@ function WorshipGuide({
                     {worshipT(language, "pause")}
                   </Button>
                 )}
+                <p className="worship-review-notice">{worshipT(language, "preview")}</p>
                 <p role="status" className="text-sm">
                   {audio.notice ? worshipT(language, audio.notice) : ""}
                 </p>
@@ -252,6 +216,44 @@ function WorshipGuide({
             </div>
           </>
         )}
+        <div className="worship-heading">
+          <fieldset className="worship-audience">
+            <legend className="sr-only">{worshipT(language, "audience")}</legend>
+            {(["adult", "child"] as const).map((audience) => (
+              <label key={audience}>
+                <input
+                  type="radio"
+                  name="worship-audience"
+                  checked={(saved?.audience ?? "adult") === audience}
+                  onChange={() =>
+                    setStorageFailure(
+                      !updateLearningState(guideStateId(guide), (previous) => ({ ...previous, audience })),
+                    )
+                  }
+                />
+                <span>{worshipT(language, audience)}</span>
+              </label>
+            ))}
+          </fieldset>
+        </div>
+        {tab !== "watch" && <p className="worship-review-notice">{worshipT(language, "preview")}</p>}
+        <nav className="worship-tabs" data-lesson-keyboard="ignore" aria-label={worshipT(language, guide)}>
+          {(["watch", "practice", "review"] as const).map((view) => (
+            <Button
+              key={view}
+              ref={view === "review" ? reviewControl : undefined}
+              variant="ghost"
+              aria-current={tab === view ? "page" : undefined}
+              onClick={() => {
+                audio.cancel();
+                if (view === "watch" && tab !== "watch") instructionNavigation.current = true;
+                setTab(view);
+              }}
+            >
+              {worshipT(language, view)}
+            </Button>
+          ))}
+        </nav>
         {tab === "practice" && <WorshipPractice guide={guide} language={language} />}
         {tab === "review" && (
           <ol className="worship-step-list">

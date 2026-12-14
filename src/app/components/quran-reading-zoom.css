@@ -160,15 +160,8 @@
 .mushaf-reader-viewer[data-reading-enlarged="true"] > .mushaf-paper {
   min-block-size: 0;
 }
-.mushaf-reader-viewer::before,
-.quran-enlarged-inline::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
+.quran-enlarged-inline {
   background-image: var(--paper-grain, none);
-  opacity: 0.2;
 }
 .mushaf-reader-viewer[data-reading-enlarged="true"]:has(> .mushaf-zoom-tools--rail) {
   display: grid;

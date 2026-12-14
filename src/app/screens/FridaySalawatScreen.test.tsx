@@ -29,7 +29,13 @@ describe("FridaySalawatScreen", () => {
 
     // Open More Options Menu
     await user.click(screen.getByRole("button", { name: "More options" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: "Reset counter" }));
+    await user.click(screen.getByRole("menuitem", { name: "Reset counter" }));
+    expect(readFridaySalawatProgress().count).toBe(10);
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(readFridaySalawatProgress().count).toBe(10);
+    await user.click(screen.getByRole("button", { name: "More options" }));
+    await user.click(screen.getByRole("menuitem", { name: "Reset counter" }));
+    await user.click(screen.getByRole("button", { name: "Reset counter" }));
     expect(readFridaySalawatProgress()).toEqual({ count: 0, target: 10 });
   });
 

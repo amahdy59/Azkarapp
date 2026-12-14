@@ -293,7 +293,12 @@ export function NawawiPlayer({
         );
       })}{" "}
       {visible && (
-        <section className="nawawi-player nawawi-dock" data-expanded={expanded} aria-label={t("hadithListen")}>
+        <section
+          className="nawawi-player nawawi-dock"
+          data-expanded={expanded}
+          data-player-form={expanded ? "expanded" : "collapsed"}
+          aria-label={t("hadithListen")}
+        >
           <AudioTimeline
             language={language}
             direction={language === "ar" ? "rtl" : "ltr"}

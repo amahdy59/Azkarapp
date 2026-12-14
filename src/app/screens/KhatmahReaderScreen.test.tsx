@@ -287,6 +287,54 @@ describe("KhatmahReaderScreen wird progress", () => {
     expect(within(dialog).queryByText("Add a page read today")).not.toBeInTheDocument();
   });
 
+  it.each([
+    { page: 5, missing: 6, shown: [5], next: 6 },
+    { page: 108, missing: 107, shown: [108], next: 109 },
+    { page: 115, missing: null, shown: [115, 116], next: 117 },
+  ])("credits only the presented pages when turning from $page", async ({ page, missing, shown, next }) => {
+    setViewport(1440, 900);
+    const original = fetch;
+    vi.stubGlobal("fetch", (url: string) =>
+      missing && String(url).includes("/" + missing + ".json")
+        ? Promise.resolve(new Response(null, { status: 503 }))
+        : original(url),
+    );
+    const onRecordPages = vi.fn();
+    const { setKhatmahPage } = renderReader({
+      khatmahPage: page,
+      mushafLayout: "spread",
+      quranWirdPlan: { kind: "daily", dailyPages: 4 },
+      onRecordPages,
+    });
+    const article = await screen.findByRole("article");
+    expect(article.querySelectorAll("[data-mushaf-rendering]")).toHaveLength(shown.length);
+    await userEvent.setup().keyboard("{PageDown}");
+    expect(setKhatmahPage).toHaveBeenCalledWith(next);
+    expect(onRecordPages).toHaveBeenCalledWith(getProgressDayKey(new Date(), 4), shown, 4);
+  });
+
+  it("records the last spread only by request and excludes already read pages", async () => {
+    setViewport(1440, 900);
+    const onRecordPages = vi.fn();
+    const today = getProgressDayKey(new Date(), 4);
+    const user = userEvent.setup();
+    renderReader({
+      language: "en",
+      direction: "ltr",
+      khatmahPage: 603,
+      mushafLayout: "spread",
+      wirdHistory: { [today]: [603] },
+      quranWirdPlan: { kind: "daily", dailyPages: 4 },
+      onRecordPages,
+    });
+    await screen.findByRole("article");
+    await user.keyboard("{PageDown}");
+    expect(onRecordPages).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: /View reading plan/ }));
+    await user.click(screen.getByRole("button", { name: "Mark as read · 604" }));
+    expect(onRecordPages).toHaveBeenCalledExactlyOnceWith(today, [604], 4);
+  });
+
   it("records the complete forward page event against the supplied devotional day", async () => {
     const user = userEvent.setup();
     const onRecordPages = vi.fn();
@@ -905,6 +953,27 @@ describe("KhatmahReaderScreen wird completion notice", () => {
     // Mushaf page should be restored
     await screen.findByRole("article", { name: "Page 42" });
     expect(screen.queryByTestId("bilingual-stream-view")).not.toBeInTheDocument();
+  });
+
+  it("advances and credits a single bilingual page even after expanding to desktop", async () => {
+    setViewport(390, 844);
+    const onRecordPages = vi.fn();
+    const { setKhatmahPage } = renderReader({
+      language: "en",
+      direction: "ltr",
+      khatmahPage: 41,
+      mushafLayout: "spread",
+      quranWirdPlan: { kind: "daily", dailyPages: 4 },
+      onRecordPages,
+    });
+    await screen.findByRole("article");
+    await userEvent.setup().click(screen.getByTestId("mushaf-more-actions"));
+    fireEvent.click(await screen.findByTestId("quick-mode-bilingual"));
+    await screen.findByTestId("bilingual-stream-view");
+    setViewport(1440, 900);
+    fireEvent.click(screen.getByTestId("bilingual-next-page"));
+    expect(setKhatmahPage).toHaveBeenCalledWith(42);
+    expect(onRecordPages).toHaveBeenCalledExactlyOnceWith(getProgressDayKey(new Date(), 4), [41], 4);
   });
 
   it("toggles paired page translation beside the mushaf page on desktop", async () => {

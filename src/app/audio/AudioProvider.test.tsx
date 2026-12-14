@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { Capacitor } from "@capacitor/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FloatingAudioPlayer } from "../components/FloatingAudioPlayer";
@@ -538,19 +538,27 @@ describe("AudioProvider integration", () => {
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
 
     // Select a rate directly and verify the real controller updates the displayed value.
-    const speed = screen.getByRole("combobox", { name: /Speed/ });
+    const speed = within(screen.getByRole("dialog", { name: "Audio options" })).getByRole("combobox", {
+      name: /Speed/,
+    });
     expect(speed).toHaveTextContent("1×");
     fireEvent.click(speed);
     fireEvent.click(screen.getByRole("option", { name: "1.25×" }));
-    expect(screen.getByRole("combobox", { name: /Speed/ })).toHaveTextContent("1.25×");
+    expect(
+      within(screen.getByRole("dialog", { name: "Audio options" })).getByRole("combobox", { name: /Speed/ }),
+    ).toHaveTextContent("1.25×");
 
     fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
     fireEvent.click(screen.getByTestId("audio-repetition-progress"));
-    const repeat = screen.getByRole("switch", { name: "Repeat 3 times" });
+    const repeat = within(screen.getByRole("dialog", { name: "Audio options" })).getByRole("switch", {
+      name: "Repeat 3 times",
+    });
     expect(repeat).toHaveAttribute("aria-checked", "true");
     fireEvent.click(repeat);
-    expect(screen.getByRole("switch", { name: "Repeat 3 times" })).toHaveAttribute("aria-checked", "false");
+    expect(
+      within(screen.getByRole("dialog", { name: "Audio options" })).getByRole("switch", { name: "Repeat 3 times" }),
+    ).toHaveAttribute("aria-checked", "false");
 
     expect(screen.queryByRole("button", { name: /Replay/ })).not.toBeInTheDocument();
   });
@@ -566,7 +574,9 @@ describe("AudioProvider integration", () => {
     fireEvent.click(screen.getByTestId("reader-audio-expand"));
 
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
-    fireEvent.click(screen.getByRole("button", { name: "Volume" }));
+    fireEvent.click(
+      within(screen.getByRole("dialog", { name: "Audio options" })).getByRole("button", { name: "Volume" }),
+    );
     const volume = screen.getByRole("slider", { name: "Volume" });
     expect(volume).toHaveAttribute("aria-orientation", "vertical");
     fireEvent.change(volume, { target: { value: "0.4" } });

@@ -23,13 +23,14 @@
 .mushaf-page-canvas [data-playback-word="true"] {
   background-color: color-mix(in srgb, var(--primary) 19%, transparent);
   border-radius: 0.14em;
-  animation: mushaf-word-arrive 90ms ease-out;
+  animation: mushaf-word-arrive var(--cue-arrival, 0ms) ease-out;
 }
 @keyframes mushaf-word-arrive {
   from {
-    background-color: transparent;
+    box-shadow: 0 0 0 0.1em color-mix(in srgb, var(--primary) 18%, transparent);
   }
 }
+[data-qcf-edition="v4-tajweed"] [data-playback-word="true"],
 .reduce-motion .mushaf-page-canvas [data-playback-word="true"] {
   animation: none;
 }

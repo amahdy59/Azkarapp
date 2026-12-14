@@ -1,0 +1,27 @@
+{
+  "base": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/images/category-photography/2026-12-13/categories",
+  "widths": [240, 480, 960],
+  "categories": {
+    "friday_kahf": "86c9f56460cb",
+    "miscellaneous": "adc6eb05a38d",
+    "travel": "8bcea4bcf592",
+    "mosque": "a50888181763",
+    "clothing": "dbf5c249b4e2",
+    "fasting_ramadan": "e693ad3d9abb",
+    "comprehensive_duas": "170acbc444fe",
+    "in_prayer": "7dc5de017726",
+    "natural_events": "63a7d264d265",
+    "illness_ruqyah": "6b13e6086f4e",
+    "food_drink": "c5eab8ae474b",
+    "distress_anxiety": "2936459ad6b2",
+    "social_community": "0b35e0427c34",
+    "home": "eeeb18515669",
+    "morning": "67bfba983ddf",
+    "evening": "1fc8674cece0",
+    "before_sleep": "06711fddeeb6",
+    "waking_up": "6b13e6086f4e",
+    "after_prayer": "d0840891abb5",
+    "restroom": "a600c883d510",
+    "zikr_importance": "dd32275458cb"
+  }
+}

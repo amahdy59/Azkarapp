@@ -1,3 +1,4 @@
+import { chooseLearnOption } from "./helpers/learn-options";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdirSync } from "node:fs";
@@ -117,7 +118,7 @@ for (const variant of variants) {
       "aria-selected",
       "true",
     );
-    await dialog.getByRole("combobox", { name: label("readerTextSize") }).selectOption("3");
+    await chooseLearnOption(dialog.getByRole("combobox", { name: label("readerTextSize") }), "3");
     await dialog.getByRole("radio", { name: label("themePaper"), exact: true }).check();
     await expect(reader).toHaveAttribute("data-reader-theme", "paper");
     await expect(dialog).toHaveClass(/learn-reader-theme-paper/);
@@ -145,7 +146,7 @@ for (const variant of variants) {
     await expect(reader).toHaveAttribute("data-reader-theme", "paper");
     await expect(reader.locator("header")).toBeVisible();
     await options.click();
-    await expect(dialog.getByRole("combobox")).toHaveValue("3");
+    await expect(dialog.getByRole("combobox")).toHaveAttribute("data-selected-value", "3");
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(options).toBeFocused();

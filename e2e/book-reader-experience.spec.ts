@@ -1,3 +1,4 @@
+import { chooseLearnOption } from "./helpers/learn-options";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdirSync } from "node:fs";
@@ -82,7 +83,7 @@ test.describe("reader experience, themes, non-splitting passages, and interactiv
     const optsDialog = page.getByRole("dialog");
     await optsDialog.getByRole("radio", { name: "Warm paper", exact: true }).check();
     await optsDialog.getByRole("radio", { name: "Spacious", exact: true }).check();
-    await optsDialog.getByRole("combobox", { name: "Book text size" }).selectOption("3");
+    await chooseLearnOption(optsDialog.getByRole("combobox", { name: "Book text size" }), "3");
     await expect(reader).toHaveAttribute("data-reader-theme", "paper");
     await expect(reader).toHaveAttribute("data-line-spacing", "relaxed");
     await expect((await new AxeBuilder({ page }).include('[role="dialog"]').analyze()).violations).toEqual([]);

@@ -185,9 +185,11 @@ export function useAuthHandlers({
       setAuthError("");
       setIsResendingOtp(true);
       await resendEmailOtp(email);
+      return true;
     } catch (error) {
       reportError(error, "auth-resend-otp");
       setAuthError(getSafeAuthErrorMessage(error, selectedLang, "auth.resendCodeError"));
+      return false;
     } finally {
       setIsResendingOtp(false);
     }

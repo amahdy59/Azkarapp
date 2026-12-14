@@ -1,3 +1,4 @@
+import { SelectField } from "./SelectField";
 import { useCallback, useId, useLayoutEffect, useRef, useState } from "react";
 import { lessonArrowDelta } from "./lessonKeyboard";
 import { ChevronNext, ChevronPrevious, Maximize } from "./icons";
@@ -200,7 +201,7 @@ function useMediaKeyTarget(handleKey: (event: KeyboardEvent) => void) {
   );
 }
 
-/** One native named picker/arrow strip in both inline and enlarged views. */
+/** The inline and enlarged views share the same picker and arrow controls. */
 function ViewControls({
   ids,
   selected,
@@ -222,7 +223,7 @@ function ViewControls({
   useLayoutEffect(() => {
     const active = document.activeElement;
     if (active instanceof HTMLButtonElement && active.disabled && root.current?.contains(active))
-      root.current.querySelector("select")?.focus({ preventScroll: true });
+      root.current.querySelector<HTMLButtonElement>("[role=combobox]")?.focus({ preventScroll: true });
   }, [selected]);
   return (
     <div
@@ -235,18 +236,14 @@ function ViewControls({
       <div className="worship-view-identity">
         {ids.length > 1 ? (
           <>
-            <select
-              value={ids[selected]}
-              aria-label={worshipT(language, "otherViews")}
-              title={label(ids[selected]!)}
-              onChange={(event) => onSelect(ids.indexOf(event.target.value))}
-            >
-              {ids.map((id) => (
-                <option key={id} value={id}>
-                  {label(id)}
-                </option>
-              ))}
-            </select>
+            <SelectField
+              hideLabel
+              label={worshipT(language, "otherViews")}
+              direction={direction}
+              value={ids[selected]!}
+              options={ids.map((value) => ({ value, label: label(value) }))}
+              onChange={(value) => onSelect(ids.indexOf(value))}
+            />
             <span className="worship-view-count">
               {worshipT(language, "imageNumber", {
                 current: format.format(selected + 1),

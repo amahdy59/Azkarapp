@@ -34,28 +34,49 @@ export function ControlTooltip<T extends HTMLElement = HTMLButtonElement>({
   const anchor = useRef<HTMLElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const focused = useRef(false);
+  const pointerFocus = useRef(false);
   const hovered = useRef(false);
   const padding = useSafeAreaCollisionPadding();
   const [readingPalette, setReadingPalette] = useState<CSSProperties>();
   const [headerClearance, setHeaderClearance] = useState<number | null>(null);
+  const [headerRailPadding, setHeaderRailPadding] = useState<{ left?: number; right?: number }>();
   useLayoutEffect(() => {
     if (!open || !anchor.current) return;
     const trigger = anchor.current;
-    const header = trigger.closest<HTMLElement>(".mushaf-study-header, .mushaf-control-band--top");
+    const header = trigger.closest<HTMLElement>(
+      ".mushaf-study-header, .mushaf-control-band--top, .mushaf-desktop-header",
+    );
     if (!header) {
       setHeaderClearance(null);
+      setHeaderRailPadding(undefined);
       return;
     }
     // Text enlargement or selection can reflow the header while help is open.
     // Re-measure the whole header so help never covers a newly placed action.
-    const update = () =>
+    const reader = trigger.closest<HTMLElement>('.mushaf-reader-viewer[data-desktop-chrome="true"]');
+    const rail = reader?.querySelector<HTMLElement>('[data-mushaf-chrome="rail"]');
+    const update = () => {
       setHeaderClearance(
-        Math.max(8, header.getBoundingClientRect().bottom - trigger.getBoundingClientRect().bottom + 8),
+        Math.max(4, header.getBoundingClientRect().bottom - trigger.getBoundingClientRect().bottom + 4),
       );
+      const control = trigger.getBoundingClientRect();
+      const tools = rail?.getBoundingClientRect();
+      const boundary = trigger.closest<HTMLElement>('[role="dialog"]')?.getBoundingClientRect();
+      // Enlarged corner labels must not cover the rail actions directly below
+      // the header. Keep the existing gap while shifting help into the canvas.
+      setHeaderRailPadding(
+        tools && tools.width > 0 && control.right > tools.left && control.left < tools.right
+          ? reader?.dataset.railSide === "left"
+            ? { left: tools.right - (boundary?.left ?? 0) + 8 }
+            : { right: (boundary?.right ?? window.innerWidth) - tools.left + 8 }
+          : undefined,
+      );
+    };
     update();
     const observer = new ResizeObserver(update);
     observer.observe(header);
     observer.observe(trigger);
+    if (rail) observer.observe(rail);
     header.addEventListener("scroll", update, { passive: true });
     return () => {
       observer.disconnect();
@@ -80,6 +101,7 @@ export function ControlTooltip<T extends HTMLElement = HTMLButtonElement>({
       "--ring",
       "--muted",
       "--muted-foreground",
+      "--paper-grain",
     ];
     const values = Object.fromEntries(keys.map((key) => [key, computed.getPropertyValue(key).trim()]));
     values["--popover"] = computed.getPropertyValue("--mushaf-paper").trim() || values["--popover"]!;
@@ -112,6 +134,25 @@ export function ControlTooltip<T extends HTMLElement = HTMLButtonElement>({
     if (!focused.current) timer.current = setTimeout(() => setOpen(false), 120);
   };
   useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: Event) => {
+      if (event.type === "scroll" && event.target instanceof Element && event.target.closest('[role="tooltip"]'))
+        return;
+      clearTimeout(timer.current);
+      setOpen(false);
+    };
+    window.addEventListener("blur", close);
+    window.addEventListener("resize", close);
+    document.addEventListener("visibilitychange", close);
+    document.addEventListener("scroll", close, true);
+    return () => {
+      window.removeEventListener("blur", close);
+      window.removeEventListener("resize", close);
+      document.removeEventListener("visibilitychange", close);
+      document.removeEventListener("scroll", close, true);
+    };
+  }, [open]);
   const owner =
     anchor.current?.closest<HTMLElement>('[role="dialog"]') ??
     (typeof document === "undefined" ? null : document.fullscreenElement);
@@ -119,16 +160,6 @@ export function ControlTooltip<T extends HTMLElement = HTMLButtonElement>({
   const resolvedSide =
     side ??
     (rail ? (rail.closest<HTMLElement>("[data-rail-side]")?.dataset.railSide === "left" ? "right" : "left") : "top");
-  const railBounds = rail?.getBoundingClientRect();
-  const triggerBounds = anchor.current?.getBoundingClientRect();
-  // Help for either utility button clears the whole rail, including its neighbour.
-  const railClearance =
-    railBounds && triggerBounds && (resolvedSide === "left" || resolvedSide === "right")
-      ? Math.max(
-          8,
-          (resolvedSide === "left" ? triggerBounds.left - railBounds.left : railBounds.right - triggerBounds.right) + 8,
-        )
-      : 8;
   return (
     <Popover.Root open={open && Boolean(label)} onOpenChange={setOpen}>
       <Popover.Anchor asChild>
@@ -136,9 +167,9 @@ export function ControlTooltip<T extends HTMLElement = HTMLButtonElement>({
           "aria-describedby": open && label ? id : undefined,
           onFocus: (event) => {
             anchor.current = event.currentTarget;
-            focused.current = true;
+            focused.current = !pointerFocus.current;
             clearTimer();
-            if (label) show();
+            if (label && focused.current) show();
           },
           onBlur: () => {
             focused.current = false;
@@ -156,6 +187,11 @@ export function ControlTooltip<T extends HTMLElement = HTMLButtonElement>({
             leave();
           },
           onPointerDown: () => {
+            pointerFocus.current = true;
+            queueMicrotask(() => {
+              pointerFocus.current = false;
+            });
+            focused.current = false;
             dismiss();
           },
           onClick: dismiss,
@@ -167,8 +203,9 @@ export function ControlTooltip<T extends HTMLElement = HTMLButtonElement>({
           role="tooltip"
           dir={direction}
           side={headerClearance === null ? resolvedSide : "bottom"}
-          sideOffset={headerClearance ?? railClearance}
-          collisionPadding={owner ? 8 : padding}
+          sideOffset={headerClearance ?? 4}
+          sticky={headerRailPadding ? "always" : "partial"}
+          collisionPadding={headerRailPadding ? { ...padding, ...headerRailPadding } : owner ? 8 : padding}
           collisionBoundary={owner ?? undefined}
           data-dropdown-surface=""
           className="control-tooltip"
@@ -186,7 +223,19 @@ export function ControlTooltip<T extends HTMLElement = HTMLButtonElement>({
             leave();
           }}
         >
-          {label}
+          <span className="control-tooltip-label">{label}</span>
+          <Popover.Arrow asChild>
+            <svg
+              className="control-tooltip-arrow"
+              data-testid="control-tooltip-arrow"
+              width="12"
+              height="6"
+              viewBox="0 0 12 6"
+              aria-hidden="true"
+            >
+              <path d="M0 0L6 6L12 0" />
+            </svg>
+          </Popover.Arrow>
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>

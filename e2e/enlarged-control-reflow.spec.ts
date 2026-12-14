@@ -83,6 +83,11 @@ for (const language of ["ar", "en"] as const) {
     );
     await page.screenshot({ path: info.outputPath("library-card-200.png") });
     await page.goto("/#/settings/account-data");
+    const guest = page.getByRole("heading", { name: t(language, "accountData.guestTitle") });
+    await expect(guest).toBeVisible();
+    expect((await guest.boundingBox())!.width).toBeGreaterThan(140);
+    await expectTextInside(guest, guest);
+    await page.screenshot({ path: info.outputPath("guest-200.png") });
     const downloads = page.getByRole("button", { name: t(language, "dataSafety.downloads"), exact: true });
     await downloads.scrollIntoViewIfNeeded();
     await expectTextInside(downloads, downloads);
@@ -90,6 +95,11 @@ for (const language of ["ar", "en"] as const) {
     expect(bounds!.x).toBeGreaterThanOrEqual(0);
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(320);
     await page.screenshot({ path: info.outputPath("account-actions-200.png") });
+    await page.goto("/#/prayer/dhuhr");
+    const heading = page.locator("#prayer-actions-heading-dhuhr");
+    await expect(heading).toBeVisible();
+    expect((await heading.boundingBox())!.width).toBeGreaterThan(120);
+    await page.screenshot({ path: info.outputPath("dhuhr-200.png") });
     await page.goto("/#/settings/notifications");
     const toggle = page.getByRole("switch").first();
     await toggle.scrollIntoViewIfNeeded();

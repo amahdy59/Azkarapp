@@ -1,6 +1,6 @@
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { ReferenceCard } from "../components/ReferenceCard";
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, useMemo } from "react";
 import { MasbahaDhikrSheet } from "../components/MasbahaDhikrSheet";
 import { MasbahaArtwork, MasbahaScenery } from "../components/MasbahaArtwork";
 import { IconButton } from "../components/LayoutShells";
@@ -13,10 +13,13 @@ import { CounterKeyboardHelp } from "../components/CounterKeyboardHelp";
 import { useCounterAnnouncement } from "../hooks/useCounterAnnouncement";
 import {
   ArrowPrevious,
+  BarChart3,
   BookOpen,
   Check,
   Keyboard,
-  List,
+  ChevronDown,
+  Headphones,
+  Lightbulb,
   Lock,
   Maximize,
   Minimize,
@@ -27,7 +30,7 @@ import {
 } from "../components/icons";
 import { useSwipeGestures } from "../hooks/useSwipeGestures";
 import { ReadingHeaderSurface, READING_HEADER_ACTION_CLASS } from "../components/ReadingHeaderSurface";
-import { ResponsiveSheet, SheetHeader } from "../components/ResponsiveSheet";
+import { Modal, ResponsiveSheet, SheetHeader } from "../components/ResponsiveSheet";
 import { useCountingSurface } from "../components/countingSurface";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { Button } from "../components/ui/button";
@@ -36,11 +39,11 @@ import { AUTHENTIC_AZKAR_COLLECTION, type AuthenticZikrItem } from "../content/a
 import { formatNumerals } from "../formatting";
 import { useCounterClickFeedback } from "../hooks/useCounterClickFeedback";
 import { t } from "../i18n";
-import { vibrateIfEnabled } from "../motionPreferences";
-import { getProgressDayKey } from "../progress";
+import { shouldReduceMotion, vibrateIfEnabled } from "../motionPreferences";
+import { getMasbahaBeadCount } from "../components/masbahaControls";
+import { getProgressDayKey, shiftProgressDayKey } from "../progress";
 import { useWakeLock } from "../hooks/useWakeLock";
 import { COMPACT_TOUCH_KEYBOARD_HELP_QUERY, isCounterShortcutBlocked } from "../keyboardShortcuts";
-import { getReadingFontSize } from "./readingTypography";
 import type { AppLanguage, MasbahaAppearance, TextSizeOption, Zikr } from "../types";
 
 const SharingPreview = lazy(() =>
@@ -72,6 +75,7 @@ export interface MasbahaZikrItemState {
   count: number;
   target: number;
   laps: number;
+  roundId?: string;
   dayKey?: string;
 }
 
@@ -80,6 +84,8 @@ export interface MasbahaSavedState {
   target: number;
   laps: number;
   selectedZikrId?: string;
+  completions?: NonNullable<import("../types").AppStateSnapshot["masbahaState"]>["completions"];
+  roundId?: string;
   dayKey?: string;
   items?: Record<string, MasbahaZikrItemState>;
 }
@@ -92,7 +98,7 @@ export function CustomCounterScreen({
   reduceMotion = false,
   textSize = "medium",
   onTextSizeChange,
-  appearance = "landscape",
+  appearance = "beads",
   onAppearanceChange,
   initialMasbahaState,
   onSaveMasbahaState,
@@ -138,6 +144,9 @@ export function CustomCounterScreen({
   const [panel, setPanel] = useState<"settings" | "dhikr" | "reference" | "reset" | "keyboard" | "share" | null>(null);
   const keyboardHelpOpen = panel === "keyboard";
   const setKeyboardHelpOpen = (open: boolean) => setPanel(open ? "keyboard" : null);
+  const dhikrSelectorRef = useRef<HTMLButtonElement>(null);
+  const [audioNotice, setAudioNotice] = useState(false);
+  const utilityTriggerRef = useRef<HTMLButtonElement | null>(null);
   const moreTriggerRef = useRef<HTMLButtonElement>(null);
 
   const [savedItems, setSavedItems] = useState<Record<string, MasbahaZikrItemState>>(() => {
@@ -164,6 +173,25 @@ export function CustomCounterScreen({
       ? initialZikrSaved.target
       : initialSelectedAuthentic.recommendedTarget,
   );
+  const [completions, setCompletions] = useState(initialMasbahaState?.completions ?? {});
+  const roundId = useRef("");
+  if (!roundId.current) roundId.current = initialZikrSaved?.roundId ?? crypto.randomUUID();
+  const [progressOpen, setProgressOpen] = useState(false);
+  const progressTrigger = useRef<HTMLButtonElement>(null);
+  const recordedRounds = useMemo(() => Object.values(completions).filter((item) => !item.undone), [completions]);
+  const todaysRounds = useMemo(
+    () => recordedRounds.filter((item) => item.dayKey === currentDayKey),
+    [recordedRounds, currentDayKey],
+  );
+  const recentDays = useMemo(
+    () =>
+      Array.from({ length: 7 }, (_, index) => {
+        const dayKey = shiftProgressDayKey(currentDayKey, index - 6);
+        return { dayKey, count: recordedRounds.filter((item) => item.dayKey === dayKey).length };
+      }),
+    [recordedRounds, currentDayKey],
+  );
+  const resumeAfterProgress = useRef(false);
   const [count, setCount] = useState(() => (isDifferentDay ? 0 : (initialZikrSaved?.count ?? 0)));
   const [laps, setLaps] = useState(() => (isDifferentDay ? 0 : (initialZikrSaved?.laps ?? 0)));
   const showReference = panel === "reference";
@@ -199,6 +227,7 @@ export function CustomCounterScreen({
             target,
             laps,
             dayKey: currentDayKey,
+            roundId: roundId.current,
           }
         : undefined;
 
@@ -216,16 +245,20 @@ export function CustomCounterScreen({
       laps,
       selectedZikrId: selectedAuthentic.id,
       dayKey: currentDayKey,
+      roundId: roundId.current,
+      completions,
       items: Object.keys(currentItems).length > 0 ? currentItems : undefined,
     });
-  }, [count, target, laps, selectedAuthentic.id, savedItems, currentDayKey, onSaveMasbahaState]);
+  }, [count, target, laps, selectedAuthentic.id, savedItems, currentDayKey, onSaveMasbahaState, completions]);
 
   const activeText = selectedAuthentic.textAr;
+  const beadCount = getMasbahaBeadCount(target);
   const isTargetComplete = count >= target;
   const counterAnnouncement = useCounterAnnouncement(count, target, language, selectedAuthentic.id);
   const [sessionHaptics, setSessionHaptics] = useState(hapticFeedback);
   useEffect(() => setSessionHaptics(hapticFeedback), [hapticFeedback]);
 
+  const counterFrameRef = useRef<HTMLDivElement>(null);
   const suppressTapRef = useRef(false);
   const touchGesture = useRef<{ x: number; y: number; cancelled: boolean } | null>(null);
   const handleTap = useCallback(() => {
@@ -238,8 +271,28 @@ export function CustomCounterScreen({
     const nextCount = count + 1;
     setCount(nextCount);
     playClickFeedback();
+    const tassel = counterFrameRef.current?.querySelector<HTMLImageElement>(".masbaha-tassel");
+    if (
+      tassel?.animate &&
+      !shouldReduceMotion(reduceMotion) &&
+      tassel.checkVisibility?.({ visibilityProperty: true })
+    ) {
+      const start = getComputedStyle(tassel).rotate;
+      for (const animation of tassel.getAnimations()) animation.cancel();
+      tassel.animate(
+        [start === "none" ? "0deg" : start, "2.25deg", "0deg"].map((rotate) => ({
+          rotate,
+          easing: "ease-in-out",
+        })),
+        { duration: 260 },
+      );
+    }
 
     if (nextCount >= target) {
+      setCompletions((previous) => ({
+        ...previous,
+        [roundId.current]: { dayKey: currentDayKey, zikrId: selectedAuthentic.id, repetitions: target },
+      }));
       setShowCompletionDialog(true);
       vibrateIfEnabled(sessionHaptics, [30, 50, 30, 50, 50]);
     } else if (nextCount > 0 && nextCount % 33 === 0) {
@@ -250,20 +303,29 @@ export function CustomCounterScreen({
   }, [
     count,
     sessionHaptics,
+    reduceMotion,
     isTargetComplete,
     playClickFeedback,
     target,
+    currentDayKey,
+    selectedAuthentic.id,
     nativeCounter?.active,
     nativeCounter?.busy,
     nativeCounter?.error,
   ]);
 
   const undoCount = () => {
+    const completionId = roundId.current;
+    if (count >= target && completions[completionId]) {
+      setCompletions((previous) => ({ ...previous, [completionId]: { ...previous[completionId]!, undone: true } }));
+      roundId.current = crypto.randomUUID();
+    }
     setCount((value) => Math.max(0, value - 1));
     setShowCompletionDialog(false);
   };
 
   const handleReset = useCallback(() => {
+    roundId.current = crypto.randomUUID();
     setCount(0);
     setLaps(0);
     setShowCompletionDialog(false);
@@ -284,6 +346,7 @@ export function CustomCounterScreen({
           target,
           laps,
           dayKey: currentDayKey,
+          roundId: roundId.current,
         };
       } else {
         delete nextSavedItems[selectedAuthentic.id];
@@ -302,6 +365,7 @@ export function CustomCounterScreen({
         setLaps(0);
       }
 
+      roundId.current = savedForNew?.roundId ?? crypto.randomUUID();
       setSelectedAuthentic(item);
       setShowCompletionDialog(false);
     },
@@ -408,6 +472,7 @@ export function CustomCounterScreen({
         handleTap();
       } else if (event.key === "r" || event.key === "R" || event.key === "ق") {
         event.preventDefault();
+        utilityTriggerRef.current = null;
         requestReset();
       }
     };
@@ -462,7 +527,10 @@ export function CustomCounterScreen({
                 aria-label={t(language, "counter.settings")}
                 aria-haspopup="dialog"
                 aria-expanded={settingsOpen}
-                onClick={() => setPanel("settings")}
+                onClick={() => {
+                  utilityTriggerRef.current = null;
+                  setPanel("settings");
+                }}
               >
                 <SlidersHorizontal size={20} aria-hidden="true" />
               </button>
@@ -541,32 +609,44 @@ export function CustomCounterScreen({
                 suppressTapRef.current = true;
               }}
             >
-              <div className="masbaha-dhikr" data-testid="custom-counter-content">
-                <div style={pressStyle} className="w-full">
-                  <p
-                    className="zikr-text text-center font-medium leading-[2.1] text-foreground"
-                    dir="rtl"
-                    lang="ar"
-                    style={{
-                      fontFamily: "var(--font-zikr)",
-                      fontSize: getReadingFontSize({
-                        textSize: currentTextSize,
-                        arabicLength: activeText.length,
-                        longSurah: false,
-                      }),
+              <div className="masbaha-dhikr" data-testid="custom-counter-content" style={pressStyle}>
+                {!focusMode ? (
+                  <button
+                    type="button"
+                    ref={dhikrSelectorRef}
+                    className="masbaha-dhikr-selector"
+                    title={activeText}
+                    data-testid="counter-zikr-filter"
+                    data-prevent-count="true"
+                    aria-label={t(language, "counter.chooseDhikr")}
+                    aria-haspopup="dialog"
+                    aria-expanded={panel === "dhikr"}
+                    onClick={(event) => {
+                      event.currentTarget.focus();
+                      setPanel("dhikr");
                     }}
                   >
+                    <span>
+                      <span
+                        lang="ar"
+                        dir="rtl"
+                        className="masbaha-selected-text zikr-text font-medium"
+                        style={{ fontFamily: "var(--font-zikr)" }}
+                      >
+                        {activeText}
+                      </span>
+                      {!isArabic && <span className="masbaha-selected-translation">{selectedAuthentic.textEn}</span>}
+                    </span>
+                    <ChevronDown aria-hidden="true" size={22} />
+                  </button>
+                ) : (
+                  <p className="zikr-text text-center" lang="ar" dir="rtl">
                     {activeText}
                   </p>
-                  {!isArabic && (
-                    <p className="mt-3 text-center text-sm leading-relaxed text-muted-foreground" dir="ltr">
-                      {selectedAuthentic.textEn}
-                    </p>
-                  )}
-                </div>
+                )}
               </div>
               <div className="masbaha-counter-area">
-                <div className="masbaha-counter-frame">
+                <div ref={counterFrameRef} className="masbaha-counter-frame">
                   <ZikrCounterSurface
                     presentation="masbaha"
                     masbahaProgress={activeAppearance === "beads" ? "beads" : "ring"}
@@ -580,51 +660,73 @@ export function CustomCounterScreen({
                     testId="custom-counter-surface"
                     reduceMotion={reduceMotion}
                   />
-                  {activeAppearance === "beads" && !focusMode && <MasbahaScenery tassel />}
                 </div>
-                {showCompletionDialog && isTargetComplete && (
-                  <section className="masbaha-completion" data-testid="masbaha-completion" data-prevent-count="true">
-                    <p className="text-sm font-semibold" role="status">
-                      <Check size={18} aria-hidden="true" className="inline-block me-2" />
-                      {t(language, "counter.completeQuiet")}
-                    </p>
-                    <Button
-                      onClick={() => {
-                        setLaps((value) => value + 1);
-                        setCount(0);
-                        setShowCompletionDialog(false);
+              </div>
+              {!focusMode && activeAppearance === "beads" && (
+                <p className="masbaha-bead-scale">
+                  {target > beadCount &&
+                    (target % beadCount === 0
+                      ? t(language, "counter.repetitionsPerBead", {
+                          count: formatNumerals(target / beadCount, language),
+                        })
+                      : t(language, "counter.beadScale", {
+                          beads: formatNumerals(beadCount, language),
+                          target: formatNumerals(target, language),
+                        }))}
+                </p>
+              )}
+
+              {!focusMode && (
+                <button
+                  ref={progressTrigger}
+                  type="button"
+                  className="masbaha-daily-summary"
+                  onClick={() => setProgressOpen(true)}
+                  aria-haspopup="dialog"
+                  data-prevent-count="true"
+                >
+                  <BarChart3 size={20} aria-hidden="true" />
+                  <span>
+                    {t(language, "counter.todayRounds", { count: formatNumerals(todaysRounds.length, language) })}
+                  </span>
+                </button>
+              )}
+              <div className="masbaha-utilities" data-prevent-count="true" data-testid="masbaha-support-actions">
+                {!focusMode && (
+                  <>
+                    <DevotionalAction
+                      data-testid="masbaha-reference-direct"
+                      aria-haspopup="dialog"
+                      onClick={(event) => {
+                        event.currentTarget.focus();
+                        utilityTriggerRef.current = event.currentTarget;
+                        setPanel("reference");
                       }}
                     >
-                      {t(language, "counter.newRoundShort")}
-                    </Button>
-                    <Button variant="outline" data-testid="custom-counter-return-btn" onClick={onBack}>
-                      {t(language, "counter.finish")}
-                    </Button>
-                  </section>
-                )}
-              </div>
-              <div className="masbaha-actions" data-prevent-count="true" data-testid="masbaha-support-actions">
-                {!focusMode && (
-                  <DevotionalAction
-                    onClick={undoCount}
-                    disabled={count === 0}
-                    aria-label={t(language, "counter.undoCount")}
-                  >
-                    <Undo size={20} aria-hidden="true" />
-                    <span>{t(language, "common.undo")}</span>
-                  </DevotionalAction>
-                )}
-                {!focusMode && (
-                  <DevotionalAction
-                    data-testid="counter-zikr-filter"
-                    aria-label={t(language, "counter.chooseDhikr")}
-                    aria-haspopup="dialog"
-                    aria-expanded={panel === "dhikr"}
-                    onClick={() => setPanel("dhikr")}
-                  >
-                    <List size={20} aria-hidden="true" />
-                    <span>{t(language, "counter.dhikrShort")}</span>
-                  </DevotionalAction>
+                      <Lightbulb aria-hidden="true" size={24} />
+                      <span>{t(language, "counter.informationShort")}</span>
+                    </DevotionalAction>
+                    <DevotionalAction
+                      aria-disabled="true"
+                      aria-describedby="masbaha-audio-availability"
+                      onClick={() => setAudioNotice((value) => !value)}
+                    >
+                      <Headphones aria-hidden="true" size={24} />
+                      <span>{t(language, "counter.listenShort")}</span>
+                    </DevotionalAction>
+                    <DevotionalAction
+                      data-testid="masbaha-share-direct"
+                      aria-haspopup="dialog"
+                      onClick={(event) => {
+                        event.currentTarget.focus();
+                        utilityTriggerRef.current = event.currentTarget;
+                        setPanel("share");
+                      }}
+                    >
+                      <Share2 aria-hidden="true" size={24} />
+                      <span>{t(language, "reader.shareAction")}</span>
+                    </DevotionalAction>
+                  </>
                 )}
                 <DevotionalAction
                   ref={focusToggleRef}
@@ -633,14 +735,217 @@ export function CustomCounterScreen({
                   aria-pressed={focusMode}
                   onClick={() => setFocusMode((value) => !value)}
                 >
-                  {focusMode ? <Minimize size={20} aria-hidden="true" /> : <Maximize size={20} aria-hidden="true" />}
-                  <span>{t(language, focusMode ? "reader.exitFocusShort" : "reader.focusShort")}</span>
+                  {focusMode ? <Minimize size={24} aria-hidden="true" /> : <Maximize size={24} aria-hidden="true" />}
+                  <span>{t(language, focusMode ? "reader.exitFocusShort" : "counter.expandShort")}</span>
                 </DevotionalAction>
               </div>
+              {!focusMode && (
+                <>
+                  <p
+                    id="masbaha-audio-availability"
+                    className={audioNotice ? "masbaha-audio-notice" : "sr-only"}
+                    role={audioNotice ? "status" : undefined}
+                  >
+                    {t(language, "counter.noVerifiedRecording")}
+                  </p>
+                  <div className="masbaha-actions" data-prevent-count="true">
+                    <DevotionalAction
+                      onClick={undoCount}
+                      disabled={count === 0}
+                      aria-label={t(language, "counter.undoCount")}
+                    >
+                      <Undo size={24} aria-hidden="true" />
+                      <span>{t(language, "common.undo")}</span>
+                    </DevotionalAction>
+                    <DevotionalAction
+                      disabled={count === 0 && laps === 0}
+                      data-testid="masbaha-reset-direct"
+                      aria-label={t(language, "reader.resetCounter")}
+                      onClick={(event) => {
+                        event.currentTarget.focus();
+                        utilityTriggerRef.current = event.currentTarget;
+                        requestReset();
+                      }}
+                    >
+                      <RotateCcw size={24} aria-hidden="true" />
+                      <span>{t(language, "counter.reset")}</span>
+                    </DevotionalAction>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>
 
+        {showCompletionDialog && (
+          <Modal
+            open
+            protectedSurface
+            onClose={() => setShowCompletionDialog(false)}
+            title={t(language, "counter.completeQuiet")}
+            language={language}
+            direction={direction}
+            showCloseButton={false}
+            testId="masbaha-completion"
+            className="masbaha-feedback-modal"
+          >
+            <SheetHeader
+              title={t(language, "counter.completeQuiet")}
+              onClose={() => setShowCompletionDialog(false)}
+              language={language}
+              direction={direction}
+            />
+            <div className="masbaha-feedback-body">
+              <Check size={36} aria-hidden="true" className="text-primary mx-auto" />
+              <p>{selectedAuthentic.shortNameAr}</p>
+              <p className="text-muted-foreground">
+                {t(language, "counter.completedRepetitions", { count: formatNumerals(count, language) })}
+              </p>
+              <p>{t(language, "counter.todayRounds", { count: formatNumerals(todaysRounds.length, language) })}</p>
+              <div className="masbaha-feedback-actions">
+                <Button
+                  onClick={() => {
+                    roundId.current = crypto.randomUUID();
+                    setLaps((value) => value + 1);
+                    setCount(0);
+                    setShowCompletionDialog(false);
+                  }}
+                >
+                  {t(language, "counter.newRoundShort")}
+                </Button>
+                <Button
+                  variant="outline"
+                  data-testid="custom-counter-return-btn"
+                  onClick={() => {
+                    setShowCompletionDialog(false);
+                    onBack();
+                  }}
+                >
+                  {t(language, "counter.finish")}
+                </Button>
+              </div>
+            </div>
+          </Modal>
+        )}
+        {progressOpen && (
+          <Modal
+            open
+            protectedSurface
+            onClose={() => setProgressOpen(false)}
+            title={t(language, "counter.dailyProgress")}
+            language={language}
+            direction={direction}
+            showCloseButton={false}
+            onCloseAutoFocus={(event) => {
+              if (resumeAfterProgress.current) {
+                event.preventDefault();
+                resumeAfterProgress.current = false;
+                dhikrSelectorRef.current?.focus();
+              }
+            }}
+            testId="masbaha-daily-progress"
+            className="masbaha-feedback-modal"
+          >
+            <SheetHeader
+              title={t(language, "counter.dailyProgress")}
+              onClose={() => setProgressOpen(false)}
+              language={language}
+              direction={direction}
+            />
+            <div className="masbaha-feedback-body">
+              <div className="masbaha-daily-totals">
+                <div>
+                  <strong>{formatNumerals(todaysRounds.length, language)}</strong>
+                  <span>{t(language, "counter.completedRounds")}</span>
+                </div>
+                <div>
+                  <strong>
+                    {formatNumerals(
+                      todaysRounds.reduce((sum, item) => sum + item.repetitions, 0),
+                      language,
+                    )}
+                  </strong>
+                  <span>{t(language, "counter.recordedRepetitions")}</span>
+                </div>
+              </div>
+              {todaysRounds.length ? (
+                <dl className="masbaha-daily-breakdown">
+                  {AUTHENTIC_AZKAR_COLLECTION.map((item) => {
+                    const rounds = todaysRounds.filter((round) => round.zikrId === item.id);
+                    return rounds.length ? (
+                      <div key={item.id}>
+                        <dt>{isArabic ? item.shortNameAr : item.shortNameEn}</dt>
+                        <dd>
+                          {t(language, "counter.todayRounds", { count: formatNumerals(rounds.length, language) })}
+                          <span>
+                            {t(language, "counter.completedRepetitions", {
+                              count: formatNumerals(
+                                rounds.reduce((sum, round) => sum + round.repetitions, 0),
+                                language,
+                              ),
+                            })}
+                          </span>
+                        </dd>
+                      </div>
+                    ) : null;
+                  })}
+                </dl>
+              ) : (
+                <p>{t(language, "counter.noRoundsToday")}</p>
+              )}
+              <section className="masbaha-weekly" aria-labelledby="masbaha-weekly-heading">
+                <h3 id="masbaha-weekly-heading">{t(language, "counter.lastSevenDays")}</h3>
+                <dl className="masbaha-weekly-bars">
+                  {recentDays.map((day) => (
+                    <div key={day.dayKey}>
+                      <dt>
+                        <time dateTime={day.dayKey}>{formatNumerals(Number(day.dayKey.slice(-2)), language)}</time>
+                      </dt>
+                      <dd>
+                        <span>{formatNumerals(day.count, language)}</span>
+                        <i
+                          aria-hidden="true"
+                          style={{
+                            height: (day.count / Math.max(1, ...recentDays.map((item) => item.count))) * 64 + "px",
+                          }}
+                        />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+              <section aria-labelledby="masbaha-unfinished-heading">
+                <h3 id="masbaha-unfinished-heading">{t(language, "counter.unfinishedRounds")}</h3>
+                <div className="masbaha-unfinished">
+                  {AUTHENTIC_AZKAR_COLLECTION.map((item) => {
+                    const saved = liveSavedItems[item.id];
+                    return saved && saved.count > 0 && saved.count < saved.target ? (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => {
+                          if (item.id !== selectedAuthentic.id) switchToZikr(item, true);
+                          resumeAfterProgress.current = true;
+                          setProgressOpen(false);
+                        }}
+                      >
+                        <span title={isArabic ? item.textAr : item.textEn}>{isArabic ? item.textAr : item.textEn}</span>
+                        <bdi dir="ltr">
+                          {formatNumerals(saved.count, language)} / {formatNumerals(saved.target, language)}
+                        </bdi>
+                        <span className="text-primary">{t(language, "counter.resumeRound")}</span>
+                      </button>
+                    ) : null;
+                  })}
+                  {!Object.values(liveSavedItems).some((item) => item.count > 0 && item.count < item.target) && (
+                    <p>{t(language, "counter.noUnfinishedRounds")}</p>
+                  )}
+                </div>
+              </section>
+              <p className="text-xs text-muted-foreground">{t(language, "counter.progressScope")}</p>
+            </div>
+          </Modal>
+        )}
         {settingsOpen && (
           <MasbahaSettingsSheet
             appearance={activeAppearance}
@@ -677,6 +982,8 @@ export function CustomCounterScreen({
                             count,
                             target,
                             laps,
+                            completions,
+                            roundId: roundId.current,
                             selectedZikrId: selectedAuthentic.id,
                             dayKey: currentDayKey,
                             items: {
@@ -745,7 +1052,7 @@ export function CustomCounterScreen({
           showTrigger={false}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
-            moreTriggerRef.current?.focus();
+            (utilityTriggerRef.current ?? moreTriggerRef.current)?.focus();
           }}
           shortcuts={[
             { keys: ["Space"], label: t(language, "reader.shortcutCount") },
@@ -759,7 +1066,7 @@ export function CustomCounterScreen({
             onClose={() => setShowResetDialog(false)}
             onCloseAutoFocus={(event) => {
               event.preventDefault();
-              moreTriggerRef.current?.focus();
+              (utilityTriggerRef.current ?? moreTriggerRef.current)?.focus();
             }}
             title={t(language, "counter.resetConfirmTitle")}
             direction={direction}
@@ -787,6 +1094,7 @@ export function CustomCounterScreen({
                   <Button
                     variant="destructive"
                     onClick={() => {
+                      if (utilityTriggerRef.current) utilityTriggerRef.current = dhikrSelectorRef.current;
                       handleReset();
                       setShowResetDialog(false);
                     }}
@@ -851,7 +1159,7 @@ export function CustomCounterScreen({
             onClose={() => setShowReference(false)}
             onCloseAutoFocus={(event) => {
               event.preventDefault();
-              moreTriggerRef.current?.focus();
+              (utilityTriggerRef.current ?? moreTriggerRef.current)?.focus();
             }}
             title={t(language, "counter.virtueReference")}
             direction={direction}

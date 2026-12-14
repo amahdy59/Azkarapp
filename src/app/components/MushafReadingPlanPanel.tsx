@@ -28,6 +28,7 @@ export function MushafReadingPlanPanel({
   progressDayStartHour,
   lastReadingEvent,
   onUndo,
+  finalPages,
   onRecordPages,
   onPlanChange,
   onClose,
@@ -44,10 +45,12 @@ export function MushafReadingPlanPanel({
   progressDayStartHour: number;
   lastReadingEvent?: QuranReadingEvent;
   onUndo?: () => void;
+  finalPages?: readonly number[];
   onRecordPages?: (dayKey: string, pages: number[], goal: number) => void;
   onPlanChange?: (plan: QuranWirdPlan) => void;
   onClose: () => void;
 }) {
+  const remainingFinalPages = finalPages?.filter((page) => !history[todayKey]?.includes(page)) ?? [];
   const [editing, setEditing] = useState(false);
   const [pageInput, setPageInput] = useState("");
   const [notice, setNotice] = useState("");
@@ -258,6 +261,18 @@ export function MushafReadingPlanPanel({
 
         {!free && (onRecordPages || canUndo) && (
           <div className="mushaf-plan-recording">
+            {onRecordPages && remainingFinalPages.length > 0 && (
+              <Button
+                variant="outline"
+                onClick={() => {
+                  onRecordPages(todayKey, remainingFinalPages, progress.goal);
+                  setNotice(text("finished", { pages: remainingFinalPages.map(number).join("–") }));
+                  requestAnimationFrame(() => resumeButton.current?.focus({ preventScroll: true }));
+                }}
+              >
+                {text("finish", { pages: remainingFinalPages.map(number).join("–") })}
+              </Button>
+            )}
             {onRecordPages && (
               <details>
                 <summary>{readerOptionsText(language, "addPage")}</summary>

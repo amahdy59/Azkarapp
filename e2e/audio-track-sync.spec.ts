@@ -217,7 +217,14 @@ for (const scenario of scenarios) {
     test(`@cross-browser each Baqarah voice uses its own word timings ${identity}`, async ({ page }) => {
       const { language, reader, optionsTrigger } = await openSurahScenario(page, scenario);
       if (scenario.width === 390) {
-        for (const voice of ["mp3quran-al-minshawi", "mp3quran-al-hussary", "mp3quran-yasser-al-dosari"]) {
+        for (const voice of [
+          "mp3quran-al-minshawi",
+          "mp3quran-al-hussary",
+          "mp3quran-yasser-al-dosari",
+          "mp3quran-abdullah-al-juhani",
+          "mp3quran-bandar-baleela",
+          "mp3quran-ali-jaber",
+        ]) {
           await optionsTrigger.click();
           await page.getByRole("tab", { name: t(language, "audioPlayer.playbackTab"), exact: true }).click();
           await page.locator("#audio-reciter-select-trigger").click();
@@ -241,6 +248,26 @@ for (const scenario of scenarios) {
           );
           await setClock(page, (event.startMs + 1) / 1000);
           await expect(reader.locator('[data-playback-word="true"][data-listening-verse="2:6"]')).toHaveCount(1);
+          const gap = annotation.wordOccurrences.find(
+            (word: { endMs: number }, index: number, words: { startMs: number }[]) =>
+              words[index + 1] && words[index + 1]!.startMs - word.endMs > 40,
+          );
+          expect(gap, `${voice} has a measurable inter-word gap`).toBeTruthy();
+          await setClock(page, (gap.endMs + 10) / 1000);
+          await expect(reader.locator('[data-playback-word="true"]')).toHaveCount(0);
+          await page.evaluate(() => {
+            const audio = (window as unknown as { __trackAudio: HTMLAudioElement }).__trackAudio;
+            audio.pause();
+            audio.playbackRate = 1.5;
+            audio.dispatchEvent(new Event("ratechange"));
+          });
+          await setClock(page, (event.startMs + 1) / 1000);
+          await expect(reader.locator('[data-playback-word="true"][data-listening-verse="2:6"]')).toHaveCount(1);
+          await expect
+            .poll(() =>
+              page.evaluate(() => (window as unknown as { __trackAudio: HTMLAudioElement }).__trackAudio.paused),
+            )
+            .toBe(true);
         }
       }
     });
@@ -283,7 +310,7 @@ for (const scenario of scenarios) {
         return { x: rect.x, right: rect.right, width: rect.width, height: rect.height };
       }),
     );
-    expect(geometry).toHaveLength(3);
+    expect(geometry).toHaveLength(5);
     for (const rect of geometry) {
       expect(rect.width).toBeGreaterThanOrEqual(44);
       expect(rect.height).toBeGreaterThanOrEqual(44);
@@ -292,7 +319,7 @@ for (const scenario of scenarios) {
     }
     const centerOffset = await transport.evaluate((element) => {
       const buttons = element.querySelectorAll("button");
-      const play = buttons[1]!.getBoundingClientRect();
+      const play = buttons[2]!.getBoundingClientRect();
       const controls = element.closest(".audio-expanded-controls")!.getBoundingClientRect();
       return Math.abs(play.x + play.width / 2 - (controls.x + controls.width / 2));
     });

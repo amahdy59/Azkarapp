@@ -2272,3 +2272,7 @@ Keep Page view, browser fullscreen and playback outside the enlarged text scroll
 ## Compact Mushaf face alignment — 9 December 2026
 
 The compact header/footer center their row groups consistently, with no center-only bottom inset. Their button faces share a 40px minimum height and existing 14px corners within minimum 44px targets. Natural enlarged-text growth remains available. This supersedes the earlier mixed 36px text/40px icon faces for compact bars only; source-page fitting and desktop rail controls retain their owners. See [scope](agent/phases/MUSHAF_COMPACT_ALIGNMENT_2026_12_09.md).
+
+## Phase 8 player utility labels — 14 December 2026
+
+Playback dock utility labels remain on one line with normal text sizes and at least 44px targets. Use existing localized Timer / المؤقت for the concise trigger, retain the full Sleep timer accessible name, and show an active deadline in the same trigger. Similar dock controls share nonshrinking single-line labels; compact/enlarged layouts retain access through Options rather than compressing text. The shared protected picker owns the complete choices and keyboard recovery. This is a local candidate pending combined and physical acceptance.

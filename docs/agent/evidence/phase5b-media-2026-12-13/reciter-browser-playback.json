@@ -1,0 +1,206 @@
+{
+  "generatedAt": "2026-12-13T12:00:09.915Z",
+  "scope": "smallest recording per MP3Quran voice; no human listening",
+  "samples": [
+    {
+      "voiceId": "mp3quran-al-minshawi",
+      "variantId": "mushaf-112-mp3quran-al-minshawi-91781f5be9fd",
+      "url": "https://media.wa-zaker.com/quran/mp3quran/112/r1/112.mp3?sha256=91781f5be9fd72199603eb5ee99617b9233be6a8a2bb5318b57309a3bafc3a31",
+      "sha256": "91781f5be9fd72199603eb5ee99617b9233be6a8a2bb5318b57309a3bafc3a31",
+      "byteSize": 311705,
+      "expectedDurationMs": 18921
+    },
+    {
+      "voiceId": "mp3quran-yasser-al-dosari",
+      "variantId": "mushaf-112-mp3quran-yasser-al-dosari-34888ed50399",
+      "url": "https://media.wa-zaker.com/quran/mp3quran/92/r1/112.mp3?sha256=34888ed503996c7a6d97a95f3c35e793aaf3e856f482682e66bd98c7b661eddd",
+      "sha256": "34888ed503996c7a6d97a95f3c35e793aaf3e856f482682e66bd98c7b661eddd",
+      "byteSize": 189334,
+      "expectedDurationMs": 11416
+    },
+    {
+      "voiceId": "mp3quran-bandar-baleela",
+      "variantId": "mushaf-112-mp3quran-bandar-baleela-e48fc4bec0fc",
+      "url": "https://media.wa-zaker.com/quran/mp3quran/mp3quran-bandar-baleela/e48fc4bec0fce8fbf81aa3ed4dace633feabc474fd4a368db8d803f2d5aca77b.mp3?sha256=e48fc4bec0fce8fbf81aa3ed4dace633feabc474fd4a368db8d803f2d5aca77b",
+      "sha256": "e48fc4bec0fce8fbf81aa3ed4dace633feabc474fd4a368db8d803f2d5aca77b",
+      "byteSize": 326603,
+      "expectedDurationMs": 19984
+    },
+    {
+      "voiceId": "mp3quran-abdullah-al-juhani",
+      "variantId": "mushaf-108-mp3quran-abdullah-al-juhani-ae6c9ffa39db",
+      "url": "https://media.wa-zaker.com/quran/mp3quran/mp3quran-abdullah-al-juhani/ae6c9ffa39db9d66ce167a6ae51c3762418075008c7f72e664a416ceb39e76b5.mp3?sha256=ae6c9ffa39db9d66ce167a6ae51c3762418075008c7f72e664a416ceb39e76b5",
+      "sha256": "ae6c9ffa39db9d66ce167a6ae51c3762418075008c7f72e664a416ceb39e76b5",
+      "byteSize": 215461,
+      "expectedDurationMs": 12996
+    },
+    {
+      "voiceId": "mp3quran-ali-jaber",
+      "variantId": "mushaf-112-mp3quran-ali-jaber-d4f0c332175d",
+      "url": "https://media.wa-zaker.com/quran/mp3quran/mp3quran-ali-jaber/d4f0c332175d26845be08fb7c9b952723b05386859227812b053df70a4e71922.mp3?sha256=d4f0c332175d26845be08fb7c9b952723b05386859227812b053df70a4e71922",
+      "sha256": "d4f0c332175d26845be08fb7c9b952723b05386859227812b053df70a4e71922",
+      "byteSize": 390837,
+      "expectedDurationMs": 19017
+    },
+    {
+      "voiceId": "mp3quran-al-hussary",
+      "variantId": "mushaf-108-mp3quran-al-hussary-26a645609a72",
+      "url": "https://media.wa-zaker.com/quran/mp3quran/118/r1/108.mp3?sha256=26a645609a72ab1a283177b5f93e59b627eaee930719a006a1b7f84a3dfeae82",
+      "sha256": "26a645609a72ab1a283177b5f93e59b627eaee930719a006a1b7f84a3dfeae82",
+      "byteSize": 546372,
+      "expectedDurationMs": 32530
+    }
+  ],
+  "playback": [
+    {
+      "engine": "chromium",
+      "voiceId": "mp3quran-al-minshawi",
+      "durationMs": 18920.625,
+      "offline": true,
+      "pausedSeek": true,
+      "rate": 1.5,
+      "advanced": true,
+      "error": null
+    },
+    {
+      "engine": "chromium",
+      "voiceId": "mp3quran-yasser-al-dosari",
+      "durationMs": 11415.5,
+      "offline": true,
+      "pausedSeek": true,
+      "rate": 1.5,
+      "advanced": true,
+      "error": null
+    },
+    {
+      "engine": "chromium",
+      "voiceId": "mp3quran-bandar-baleela",
+      "durationMs": 19983.625,
+      "offline": true,
+      "pausedSeek": true,
+      "rate": 1.5,
+      "advanced": true,
+      "error": null
+    },
+    {
+      "engine": "chromium",
+      "voiceId": "mp3quran-abdullah-al-juhani",
+      "durationMs": 12996,
+      "offline": true,
+      "pausedSeek": true,
+      "rate": 1.5,
+      "advanced": true,
+      "error": null
+    },
+    {
+      "engine": "chromium",
+      "voiceId": "mp3quran-ali-jaber",
+      "durationMs": 19017.156,
+      "offline": true,
+      "pausedSeek": true,
+      "rate": 1.5,
+      "advanced": true,
+      "error": null
+    },
+    {
+      "engine": "chromium",
+      "voiceId": "mp3quran-al-hussary",
+      "durationMs": 32530.438,
+      "offline": true,
+      "pausedSeek": true,
+      "rate": 1.5,
+      "advanced": true,
+      "error": null
+    },
+    {
+      "engine": "firefox",
+      "voiceId": "mp3quran-al-minshawi",
+      "durationMs": 18920.625,
+      "offline": true,
+      "pausedSeek": true,
+      "rate": 1.5,
+      "advanced": true,
+      "error": null
+    },
+    {
+      "engine": "firefox",
+      "voiceId": "mp3quran-yasser-al-dosari",
+      "durationMs": 11415.5,
+      "offline": true,
+      "pausedSeek": true,
+      "rate": 1.5,
+      "advanced": true,
+      "error": null
+    },
+    {
+      "engine": "firefox",
+      "voiceId": "mp3quran-bandar-baleela",
+      "durationMs": 19983.625,
+      "offline": true,
+      "pausedSeek": true,
+      "rate": 1.5,
+      "advanced": true,
+      "error": null
+    },
+    {
+      "engine": "firefox",
+      "voiceId": "mp3quran-abdullah-al-juhani",
+      "durationMs": 12996,
+      "offline": true,
+      "pausedSeek": true,
+      "rate": 1.5,
+      "advanced": true,
+      "error": null
+    },
+    {
+      "engine": "firefox",
+      "voiceId": "mp3quran-ali-jaber",
+      "durationMs": 19017.15,
+      "offline": true,
+      "pausedSeek": true,
+      "rate": 1.5,
+      "advanced": true,
+      "error": null
+    },
+    {
+      "engine": "firefox",
+      "voiceId": "mp3quran-al-hussary",
+      "durationMs": 32530.436999999998,
+      "offline": true,
+      "pausedSeek": true,
+      "rate": 1.5,
+      "advanced": true,
+      "error": null
+    },
+    {
+      "engine": "webkit",
+      "voiceId": "mp3quran-al-minshawi",
+      "error": "page.evaluate: NotSupportedError: The operation is not supported."
+    },
+    {
+      "engine": "webkit",
+      "voiceId": "mp3quran-yasser-al-dosari",
+      "error": "page.evaluate: NotSupportedError: The operation is not supported."
+    },
+    {
+      "engine": "webkit",
+      "voiceId": "mp3quran-bandar-baleela",
+      "error": "page.evaluate: NotSupportedError: The operation is not supported."
+    },
+    {
+      "engine": "webkit",
+      "voiceId": "mp3quran-abdullah-al-juhani",
+      "error": "page.evaluate: NotSupportedError: The operation is not supported."
+    },
+    {
+      "engine": "webkit",
+      "voiceId": "mp3quran-ali-jaber",
+      "error": "page.evaluate: NotSupportedError: The operation is not supported."
+    },
+    {
+      "engine": "webkit",
+      "voiceId": "mp3quran-al-hussary",
+      "error": "page.evaluate: NotSupportedError: The operation is not supported."
+    }
+  ]
+}

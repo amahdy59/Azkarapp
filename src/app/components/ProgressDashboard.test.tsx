@@ -43,18 +43,18 @@ describe("ProgressDashboard", () => {
     const { rerender } = render(<ProgressDashboard {...props()} records={empty} />);
     expect(screen.queryByTestId("progress-empty-period")).not.toBeInTheDocument();
     expect(screen.getByTestId("progress-metric-quranGoals")).toHaveTextContent("0 of 1");
-    expect(screen.getByTestId("progress-metric-prayers")).toHaveTextContent("No saved records yet");
-    expect(screen.getByTestId("progress-metric-pages")).toHaveTextContent("No saved records yet");
+    expect(screen.getByTestId("progress-metric-prayers")).toHaveTextContent("Record a prayer to see it here.");
+    expect(screen.getByTestId("progress-metric-pages")).toHaveTextContent("Record a Mushaf page to see it here.");
     rerender(<ProgressDashboard {...props()} />);
     expect(screen.queryByTestId("progress-empty-period")).not.toBeInTheDocument();
   });
   it("distinguishes first records from an empty selection without repeating insight panels", () => {
     const { rerender } = render(<ProgressDashboard {...props()} records={[]} />);
     expect(screen.queryByTestId("progress-empty-period")).not.toBeInTheDocument();
-    expect(screen.getByTestId("progress-metric-pages")).toHaveTextContent("No saved records yet");
+    expect(screen.getByTestId("progress-metric-pages")).toHaveTextContent("Record a Mushaf page to see it here.");
     rerender(<ProgressDashboard {...props()} range={{ startKey: "2026-09-01", endKey: "2026-09-30" }} />);
     expect(screen.queryByTestId("progress-empty-period")).not.toBeInTheDocument();
-    expect(screen.getByTestId("progress-metric-prayers")).toHaveTextContent("No saved records yet");
+    expect(screen.getByTestId("progress-metric-prayers")).toHaveTextContent("Record a prayer to see it here.");
     rerender(<ProgressDashboard {...props()} />);
     expect(screen.queryByRole("complementary")).not.toBeInTheDocument();
     const heatmap = screen.getByTestId("progress-heatmap");

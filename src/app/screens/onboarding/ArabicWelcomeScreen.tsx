@@ -17,7 +17,7 @@ export function ArabicWelcomeScreen({ onNext, onSkip }: { onNext: () => void; on
         <WelcomeArtwork arabic />
       </div>
       <div className="arabic-ui flex flex-col items-center gap-5 px-6 pb-7 pt-4" lang="ar">
-        <h1 className="text-center text-[1.625rem] font-bold leading-9 text-foreground">
+        <h1 className="text-center text-[1.625rem] font-bold leading-snug text-foreground">
           {t("ar", "onboarding.title")}
         </h1>
         <div className="flex w-full flex-col gap-3" data-testid="onboarding-feature-list">
@@ -25,10 +25,16 @@ export function ArabicWelcomeScreen({ onNext, onSkip }: { onNext: () => void; on
           <FeatureCheck>{t("ar", "onboarding.feature2")}</FeatureCheck>
           <FeatureCheck>{t("ar", "onboarding.feature3")}</FeatureCheck>
         </div>
+        <p
+          className="w-full text-start text-sm leading-relaxed text-muted-foreground"
+          data-testid="onboarding-offline-resources"
+        >
+          {t("ar", "onboarding.offlineResources")}
+        </p>
         <button
           data-testid="onboarding-get-started"
           onClick={onNext}
-          className="h-[52px] w-full rounded-2xl border-2 border-white/10 bg-primary text-base font-bold text-primary-foreground shadow-[inset_0_-2px_0_rgba(10,13,18,0.12)] transition-transform"
+          className="min-h-[52px] w-full rounded-2xl border-2 border-white/10 bg-primary px-3 py-2 text-base font-bold text-primary-foreground shadow-[inset_0_-2px_0_rgba(10,13,18,0.12)] transition-transform"
         >
           {t("ar", "onboarding.getStarted")}
         </button>

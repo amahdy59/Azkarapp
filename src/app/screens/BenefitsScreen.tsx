@@ -112,11 +112,19 @@ function EvidenceCard({
   );
 }
 
+import { CatIcon } from "../components/CatIcon";
+import { CategoryDiscoveryImage } from "../components/CategoryDiscoveryImage";
+import type { ThemeMode } from "../types";
+
 export function BenefitsScreen({
   language,
   direction,
   onBack,
+  showImages = false,
+  themeMode = "light",
 }: {
+  showImages?: boolean;
+  themeMode?: ThemeMode;
   language: AppLanguage;
   direction: "ltr" | "rtl";
   onBack: () => void;
@@ -156,6 +164,19 @@ export function BenefitsScreen({
           language={language}
         />
 
+        {showImages && (
+          <div className="px-page pb-3">
+            <div
+              className="benefits-photo relative flex items-center justify-center overflow-hidden rounded-3xl bg-muted text-primary"
+              data-testid="zikr-importance-photo"
+            >
+              <span className="benefits-photo-fallback" aria-hidden="true">
+                <CatIcon type="sparkles" size={40} />
+              </span>
+              <CategoryDiscoveryImage category="zikr_importance" themeMode={themeMode} />
+            </div>
+          </div>
+        )}
         {/* The filter sits outside the scroll region, not sticky inside it.
             Sticky put it in the same scroll box as the cards, which meant its
             background had to be stretched back over the region's gutters and its

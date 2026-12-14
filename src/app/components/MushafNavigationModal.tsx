@@ -275,7 +275,11 @@ export function MushafNavigationModal({
   useEffect(() => {
     if (!isOpen) return;
     const frame = requestAnimationFrame(() => {
-      if (visitedTabs.current.has(activeTab)) {
+      if (activeTab === "jump") {
+        const panel = tabContentRef.current;
+        const scrollport = panel?.closest<HTMLElement>("[data-index-recovery]") ?? panel;
+        if (scrollport) scrollport.scrollTop = 0;
+      } else if (visitedTabs.current.has(activeTab)) {
         if (tabContentRef.current) tabContentRef.current.scrollTop = tabScroll.current[activeTab] ?? 0;
       } else {
         // A new panel must not inherit a clamped offset from the previous tab.

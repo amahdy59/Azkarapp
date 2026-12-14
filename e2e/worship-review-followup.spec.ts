@@ -186,3 +186,54 @@ for (const theme of [
     }
   });
 }
+for (const language of ["ar", "en"] as const) {
+  test(`@cross-browser enlarged ${language} basic guide opens on its current instruction`, async ({ page }, info) => {
+    await prepare(page, language);
+    await page.setViewportSize({ width: 320, height: 740 });
+    for (const guide of ["wudu", "prayer"]) {
+      const prefix = guide === "wudu" ? "w" : "p";
+      await page.goto(`/#/learn/guides/${guide}/${prefix}00`);
+      const title = page.locator(".worship-stage-title");
+      await expect(title).toBeVisible();
+      await page.evaluate(async () => {
+        document.documentElement.style.fontSize = "200%";
+        await document.fonts.ready;
+      });
+      const pane = page.locator("[data-worship-scroll]");
+      const next = page.locator(".worship-step-controls").getByRole("button").last();
+      for (const step of [0, 1]) {
+        if (step === 1) {
+          await next.click();
+          await expect(page).toHaveURL(new RegExp(`${prefix}01$`));
+          await expect(title).toBeFocused();
+        }
+        const geometry = await pane.evaluate((node) => {
+          const viewport = node.getBoundingClientRect();
+          const title = node.querySelector(".worship-stage-title")!.getBoundingClientRect();
+          const text = node.querySelector(".worship-explanation")!;
+          const firstLetter = document.createRange();
+          firstLetter.setStart(text.firstChild!, 0);
+          firstLetter.setEnd(text.firstChild!, 1);
+          return {
+            headingTop: title.top - viewport.top,
+            headingBottom: title.bottom - viewport.top,
+            firstLineBottom: firstLetter.getBoundingClientRect().bottom - viewport.top,
+            height: viewport.height,
+            textWidth: text.clientWidth,
+            progressWidth: node.querySelector("progress")!.getBoundingClientRect().width,
+            overflow: node.scrollWidth - node.clientWidth,
+          };
+        });
+        expect(geometry.headingTop).toBeGreaterThanOrEqual(0);
+        expect(geometry.headingBottom).toBeLessThan(geometry.height);
+        expect(geometry.firstLineBottom).toBeLessThanOrEqual(geometry.height);
+        expect(geometry.textWidth).toBeGreaterThanOrEqual(240);
+        expect(geometry.progressWidth).toBeGreaterThanOrEqual(240);
+        expect(geometry.overflow).toBeLessThanOrEqual(1);
+      }
+      if (info.project.name === "desktop-chromium") {
+        await page.screenshot({ path: info.outputPath(`basic-${guide}-${language}-200.png`) });
+      }
+    }
+  });
+}

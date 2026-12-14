@@ -1,3 +1,6 @@
+import { CategoryCard } from "../../components/CategoryCard";
+import { CATEGORY_ZIKR_IDS } from "../../content/azkarIds";
+import { CATEGORIES } from "../../content/categories";
 import { Calendar, Globe, Moon, Eye, Droplets, SwitchHorizontal, Smartphone } from "../../components/icons";
 import { Button } from "../../components/ui/button";
 import { SegmentedControl } from "../../components/SegmentedControl";
@@ -16,6 +19,8 @@ export interface AppearancePanelProps {
   direction: "ltr" | "rtl";
   themeMode: ThemeMode;
   highContrast: boolean;
+  categoryImages?: boolean;
+  onCategoryImagesChange?: (value: boolean) => void;
   homeWirdImages?: boolean;
   wirdProgressStyle?: WirdProgressStyle;
   onWirdProgressStyleChange?: (value: WirdProgressStyle) => void;
@@ -44,12 +49,14 @@ export function AppearancePanel({
   direction,
   themeMode,
   highContrast,
+  categoryImages,
+  onCategoryImagesChange,
   homeWirdImages = false,
   wirdProgressStyle = "ring",
   onWirdProgressStyleChange,
   paperTexture = true,
   onPaperTextureChange,
-  masbahaAppearance = "landscape",
+  masbahaAppearance = "beads",
   onMasbahaAppearanceChange,
   appMaterial = "solid",
   onAppMaterialChange,
@@ -67,6 +74,9 @@ export function AppearancePanel({
   onHijriDateOffsetChange,
   onBack,
 }: AppearancePanelProps) {
+  const imagesEnabled = categoryImages ?? homeWirdImages;
+  const morning = CATEGORIES.find((category) => category.id === "morning")!;
+  const previewTitle = language === "ar" ? morning.nameArabic : morning.name;
   const systemReduced = useMediaQuery("(prefers-reduced-transparency: reduce)");
   const displayedMaterial = (value: "system" | "glass" | "solid") =>
     value === "glass" || (value === "system" && !reduceTransparency && !systemReduced) ? "glass" : "solid";
@@ -115,7 +125,43 @@ export function AppearancePanel({
             />
           </SettingsSection>
         )}
-        {(onAppMaterialChange || onHomeMaterialChange || onHomeWirdImagesChange || onPaperTextureChange) && (
+        {(onCategoryImagesChange || onHomeWirdImagesChange) && (
+          <SettingsSection label={t(language, "settings.categoryImages")}>
+            <SettingsToggleRow
+              icon={<Eye size={20} className="text-primary" />}
+              iconBg={iconBackground}
+              label={t(language, "settings.categoryImages")}
+              description={t(language, "settings.categoryImagesHint")}
+              checked={imagesEnabled}
+              onChange={() => {
+                onCategoryImagesChange?.(!imagesEnabled);
+                onHomeWirdImagesChange?.(!imagesEnabled);
+              }}
+            />
+            <figure className="px-4 pb-4">
+              <figcaption className="mb-2 text-label text-muted-foreground">
+                {t(language, "settings.cardPreview")}
+              </figcaption>
+              <CategoryCard
+                preview
+                showImage={imagesEnabled}
+                themeMode={themeMode}
+                id="morning"
+                icon={morning.icon}
+                title={previewTitle}
+                direction={direction}
+                totalCount={CATEGORY_ZIKR_IDS.morning?.length ?? 0}
+                progressText={t(language, "library.progressOfTotal", {
+                  done: formatNumerals(0, language),
+                  total: formatNumerals(CATEGORY_ZIKR_IDS.morning?.length ?? 0, language),
+                })}
+                ariaLabel={previewTitle}
+                onClick={() => {}}
+              />
+            </figure>
+          </SettingsSection>
+        )}
+        {(onAppMaterialChange || onHomeMaterialChange || onPaperTextureChange || onReduceTransparencyChange) && (
           <SettingsSection label={t(language, "settings.appMaterial")} className="mt-3">
             {/* 1. Entire app appearance */}
             {onAppMaterialChange && (
@@ -224,17 +270,6 @@ export function AppearancePanel({
             {(onHomeMaterialChange || onAppMaterialChange) &&
               (onHomeWirdImagesChange || onReduceTransparencyChange) && <div className="h-px bg-border/40 mx-4" />}
 
-            {/* 3. Daily-wird card look / images */}
-            {onHomeWirdImagesChange && (
-              <SettingsToggleRow
-                icon={<Eye size={20} className="text-primary" />}
-                iconBg={iconBackground}
-                label={t(language, "settings.homeWirdImages")}
-                description={t(language, "settings.homeWirdImagesHint")}
-                checked={homeWirdImages}
-                onChange={() => onHomeWirdImagesChange(!homeWirdImages)}
-              />
-            )}
             {!onHomeMaterialChange && onReduceTransparencyChange && (
               <SettingsToggleRow
                 icon={<Droplets size={20} className="text-primary" />}

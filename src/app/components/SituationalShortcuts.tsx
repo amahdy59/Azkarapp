@@ -44,9 +44,12 @@ export function SituationalShortcuts({
       data-testid="situational-shortcuts"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id={titleId} className="text-subtitle font-extrabold">
-          {t(language, "home.situationalTitle")}
-        </h2>
+        <div>
+          <h2 id={titleId} className="text-subtitle font-extrabold">
+            {t(language, "home.situationalTitle")}
+          </h2>
+          <p className="text-sm text-muted-foreground">{t(language, "home.chooseSituation")}</p>
+        </div>
         <button
           type="button"
           aria-expanded={showAll}
@@ -57,10 +60,7 @@ export function SituationalShortcuts({
           {t(language, showAll ? "settings.showFewerShortcuts" : "reader.viewAll")}
         </button>
       </div>
-      <div
-        id={`${titleId}-links`}
-        className="home-shortcuts-grid mt-2 grid auto-rows-fr grid-cols-2 gap-2 sm:grid-cols-3"
-      >
+      <div id={`${titleId}-links`} className="home-shortcuts-grid mt-2 grid gap-3">
         {(showAll ? QUICK_CATEGORIES : QUICK_CATEGORIES.slice(0, 3)).map((id) => {
           const Icon = SHORTCUT_ICONS[id];
           const category = CATEGORIES.find((item) => item.id === id)!;
@@ -74,17 +74,28 @@ export function SituationalShortcuts({
                     ? category.nameArabic
                     : category.name
               }
+              aria-describedby={titleId + id}
               title={language === "ar" ? category.nameArabic : category.name}
               href={routeToHash({ view: "reader", categoryId: id, index: 0 })!}
-              className={`${onGlass ? "home-glass-inset" : "bg-card hover:bg-muted"} flex min-h-[44px] items-center gap-2 rounded-xl border border-border px-3 py-1.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-[3px] ${onGlass ? "focus-visible:ring-on-media" : "focus-visible:ring-ring"}`}
+              className={`${onGlass ? "home-glass-inset" : "bg-card hover:bg-muted"} flex min-h-[44px] items-center gap-3 rounded-2xl border border-border p-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-[3px] ${onGlass ? "focus-visible:ring-on-media" : "focus-visible:ring-ring"}`}
               onClick={(event) => {
                 if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
                 event.preventDefault();
                 onOpen(id);
               }}
             >
-              <Icon size={20} className="control-cue shrink-0" aria-hidden="true" />
-              <span className="min-w-0">{t(language, SHORTCUT_LABELS[id])}</span>
+              <span className="control-cue flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                <Icon size={22} aria-hidden="true" />
+              </span>
+              <span className="min-w-0 [overflow-wrap:anywhere]">
+                <span className="block font-bold">{t(language, SHORTCUT_LABELS[id])}</span>
+                <span
+                  id={titleId + id}
+                  className="mt-1 block text-xs font-normal leading-relaxed text-muted-foreground"
+                >
+                  {t(language, `${SHORTCUT_LABELS[id]}Description` as const)}
+                </span>
+              </span>
             </a>
           );
         })}

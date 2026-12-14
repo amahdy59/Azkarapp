@@ -40,4 +40,17 @@ describe("app backup files", () => {
       parseAppBackup(JSON.stringify({ format: APP_BACKUP_FORMAT, version: 99, state: DEFAULT_APP_STATE })),
     ).toThrow("unsupported-backup");
   });
+
+  it.each([{}, [], null, { settings: "en" }, { sessions: {} }, { savedZikrIds: false }])(
+    "rejects an unrecognizable state before it can be normalized to defaults",
+    (state) => {
+      expect(() => parseAppBackup(JSON.stringify({ format: APP_BACKUP_FORMAT, version: 1, state }))).toThrow(
+        "invalid-backup",
+      );
+    },
+  );
+
+  it("rejects a foreign envelope even if it has a settings field", () => {
+    expect(() => parseAppBackup(JSON.stringify({ format: "another-app", settings: {} }))).toThrow("invalid-backup");
+  });
 });

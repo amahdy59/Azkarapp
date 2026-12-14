@@ -13,13 +13,12 @@
 @media screen and (forced-colors: none) {
   html[data-paper-texture="on"]:not(.high-contrast, .reduce-transparency).theme-light,
   html[data-paper-texture="on"]:not(.high-contrast, .reduce-transparency) .theme-light {
-    --background: #f2f0eb;
+    --theme-canvas: #f2f0eb;
     --card: #fbf9f5;
     --popover: #fbf9f5;
   }
 }
 :is(.theme-dark, .theme-midnight, .theme-oled),
-html[data-app-material-resolved="glass"] :is(.app-shell, [role="dialog"], [data-dropdown-surface]),
 .home-photo-canvas .hero-glass {
   --paper-grain: var(--paper-grain-dark);
 }

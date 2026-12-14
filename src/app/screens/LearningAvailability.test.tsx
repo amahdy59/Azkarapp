@@ -90,3 +90,38 @@ it("shows useful empty catalogue and download recovery without save/open actions
   expect(screen.getByRole("button", { name: "Check saved files" })).toBeDisabled();
   expect(screen.queryByRole("button", { name: "Save offline" })).not.toBeInTheDocument();
 });
+
+it.each([
+  ["en", "ltr", "Book text available offline", "Continue reading"],
+  ["ar", "rtl", "نص الكتاب متاح دون إنترنت", "متابعة القراءة"],
+] as const)(
+  "shows readable text for the selected edition and continues it in the %s catalogue",
+  (language, direction, label, action) => {
+    const book = "dalil-al-mutamir";
+    vi.mocked(library.useLearningState).mockReturnValueOnce({
+      [book]: { contentLanguage: "en", bookmarks: [] },
+      "dalil-al-mutamir:en": { bookmarks: [], position: { unitId: "p-8", offset: 0 } },
+    });
+    vi.mocked(library.useLearningOffline).mockReturnValueOnce({
+      statuses: {
+        [book]: { available: true, complete: true, savedFiles: 3, totalFiles: 3 },
+        "dalil-al-mutamir:en": { available: true, complete: false, textSaved: true, savedFiles: 1, totalFiles: 3 },
+      },
+      job: null,
+      refresh: vi.fn(),
+    });
+    const open = vi.fn();
+    render(
+      <LearnScreen
+        language={language}
+        direction={direction}
+        onBack={vi.fn()}
+        onOpenResource={open}
+        onOpenGuide={vi.fn()}
+      />,
+    );
+    expect(screen.getByText(label)).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: action }));
+    expect(open).toHaveBeenCalledWith(book, "p-8", "en");
+  },
+);

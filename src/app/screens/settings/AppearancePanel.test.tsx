@@ -22,6 +22,33 @@ function renderPanel() {
 }
 
 describe("AppearancePanel", () => {
+  it.each(["ar", "en"] as const)("offers one image switch for categories and Home in %s", (language) => {
+    const categories = vi.fn();
+    const home = vi.fn();
+    render(
+      <AppearancePanel
+        language={language}
+        direction={language === "ar" ? "rtl" : "ltr"}
+        themeMode="midnight"
+        highContrast={false}
+        categoryImages={false}
+        homeWirdImages={false}
+        onCategoryImagesChange={categories}
+        onHomeWirdImagesChange={home}
+        onThemeModeChange={vi.fn()}
+        onDisableHighContrast={vi.fn()}
+        onLanguageChange={vi.fn()}
+        onBack={vi.fn()}
+      />,
+    );
+    const control = screen.getByRole("switch", { name: language === "ar" ? /صور البطاقات/ : /Card images/ });
+    expect(screen.getAllByRole("switch")).toHaveLength(1);
+    expect(screen.queryByRole("radio", { name: /^(Images|Icons|صور|أيقونات)$/ })).not.toBeInTheDocument();
+    expect(screen.queryByTestId("category-discovery-image")).not.toBeInTheDocument();
+    fireEvent.click(control);
+    expect(categories).toHaveBeenCalledWith(true);
+    expect(home).toHaveBeenCalledWith(true);
+  });
   it.each(["ar", "en"] as const)("offers independent radio choices for wird progress in %s", (language) => {
     const change = vi.fn();
     const theme = vi.fn();
@@ -181,7 +208,7 @@ describe("AppearancePanel", () => {
         onReduceTransparencyChange={onTransparency}
       />,
     );
-    fireEvent.click(screen.getByRole("switch", { name: /Daily-wird card images/ }));
+    fireEvent.click(screen.getByRole("switch", { name: /Card images/ }));
     expect(onImages).toHaveBeenCalledWith(true);
     expect(onTransparency).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("switch", { name: /^Transparency/ }));

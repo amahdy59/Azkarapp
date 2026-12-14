@@ -1,0 +1,3079 @@
+{
+  "base": "66862515",
+  "stats": {
+    "startTime": "2026-12-13T12:58:09.302Z",
+    "duration": 639507.025,
+    "expected": 48,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "@cross-browser ar welcome offline scope phone-solid",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 4496,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope narrow-glass",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 4711,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope tablet-glass",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 4668,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope desktop-solid",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 4679,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope high-contrast",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 3434,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope reduce-transparency",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 3799,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope forced-colors",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 3443,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope phone-solid",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 3656,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope narrow-glass",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 3704,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope tablet-glass",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 3845,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope desktop-solid",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 4246,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope high-contrast",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 3373,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope reduce-transparency",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 3388,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope forced-colors",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 3504,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope phone-solid",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 10151,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope narrow-glass",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 9795,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope tablet-glass",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 17382,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope desktop-solid",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 9351,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope high-contrast",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 20472,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope reduce-transparency",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 15445,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope forced-colors",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 10408,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope phone-solid",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 17430,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope narrow-glass",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 17157,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope tablet-glass",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 20265,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope desktop-solid",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 16796,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope high-contrast",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 13079,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope reduce-transparency",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 12924,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope forced-colors",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 11053,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope phone-solid",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 15508,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope narrow-glass",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 43214,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope tablet-glass",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 43586,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope desktop-solid",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 58200,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope high-contrast",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 16052,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope reduce-transparency",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 16765,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar welcome offline scope forced-colors",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 13124,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "أذكار الصباح والمساء والنوم بتصميم مريح",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "عدّاد تفاعلي بلمسة واحدة مع اهتزاز تفاعلي",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "اقرأ الأذكار واحفظ تقدمك دون اتصال بالإنترنت",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "نزّل الصوتيات والكتب وصفحات المصحف الكاملة بشكل منفصل قبل القراءة دون اتصال بالإنترنت.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope phone-solid",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 14749,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope narrow-glass",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 13971,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope tablet-glass",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 32761,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope desktop-solid",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 37593,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 22.75,
+              "fontSize": 14,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope high-contrast",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 6502,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope reduce-transparency",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 7049,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en welcome offline scope forced-colors",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 6643,
+      "geometry": [
+        {
+          "name": "text-geometry",
+          "values": [
+            {
+              "text": "Morning, evening & sleep sessions",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Tap-to-count with haptic feedback",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Read azkar and keep progress offline",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            },
+            {
+              "text": "Download audio, books and complete Mushaf pages separately before going offline.",
+              "lineHeight": 45.5,
+              "fontSize": 28,
+              "fits": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar Home routine text remains inside equal cards",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 4441,
+      "geometry": [
+        {
+          "name": "geometry-390-1",
+          "values": [
+            {
+              "top": 457.28125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار الصباح",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 457.28125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار المساء",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 603.28125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار النوم",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 603.28125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "ورد القرآن",
+                  "fits": true
+                },
+                {
+                  "text": "٠ من ٤ صفحات",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-834-1",
+          "values": [
+            {
+              "top": 185.28125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار الصباح",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 185.28125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار المساء",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 331.28125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار النوم",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 331.28125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "ورد القرآن",
+                  "fits": true
+                },
+                {
+                  "text": "٠ من ٤ صفحات",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-1440-1",
+          "values": [
+            {
+              "top": 183.296875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار الصباح",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 183.296875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار المساء",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 183.296875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار النوم",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 183.296875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "ورد القرآن",
+                  "fits": true
+                },
+                {
+                  "text": "٠ من ٤ صفحات",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-320-2",
+          "values": [
+            {
+              "top": 514.546875,
+              "height": 266,
+              "text": [
+                {
+                  "text": "أذكار الصباح",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 804.546875,
+              "height": 266,
+              "text": [
+                {
+                  "text": "أذكار المساء",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 1094.546875,
+              "height": 266,
+              "text": [
+                {
+                  "text": "أذكار النوم",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 1384.546875,
+              "height": 266,
+              "text": [
+                {
+                  "text": "ورد القرآن",
+                  "fits": true
+                },
+                {
+                  "text": "٠ من ٤ صفحات",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en Home routine text remains inside equal cards",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 4453,
+      "geometry": [
+        {
+          "name": "geometry-390-1",
+          "values": [
+            {
+              "top": 742.78125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Morning Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 742.78125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Evening Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 888.78125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Sleep Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 888.78125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Quran Wird",
+                  "fits": true
+                },
+                {
+                  "text": "0 of 4 pages",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-834-1",
+          "values": [
+            {
+              "top": 167.28125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Morning Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 167.28125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Evening Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 313.28125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Sleep Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 313.28125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Quran Wird",
+                  "fits": true
+                },
+                {
+                  "text": "0 of 4 pages",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-1440-1",
+          "values": [
+            {
+              "top": 194.296875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Morning Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 194.296875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Evening Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 194.296875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Sleep Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 194.296875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Quran Wird",
+                  "fits": true
+                },
+                {
+                  "text": "0 of 4 pages",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-320-2",
+          "values": [
+            {
+              "top": 502.546875,
+              "height": 354,
+              "text": [
+                {
+                  "text": "Morning Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 880.546875,
+              "height": 354,
+              "text": [
+                {
+                  "text": "Evening Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 1258.546875,
+              "height": 354,
+              "text": [
+                {
+                  "text": "Sleep Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 1636.546875,
+              "height": 354,
+              "text": [
+                {
+                  "text": "Quran Wird",
+                  "fits": true
+                },
+                {
+                  "text": "0 of 4 pages",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar Home routine text remains inside equal cards",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 11981,
+      "geometry": [
+        {
+          "name": "geometry-390-1",
+          "values": [
+            {
+              "top": 500.20001220703125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار الصباح",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 500.20001220703125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار المساء",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 646.2000122070312,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار النوم",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 646.2000122070312,
+              "height": 134,
+              "text": [
+                {
+                  "text": "ورد القرآن",
+                  "fits": true
+                },
+                {
+                  "text": "٠ من ٤ صفحات",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-834-1",
+          "values": [
+            {
+              "top": 250.3000030517578,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار الصباح",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 250.3000030517578,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار المساء",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 396.29998779296875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار النوم",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 396.29998779296875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "ورد القرآن",
+                  "fits": true
+                },
+                {
+                  "text": "٠ من ٤ صفحات",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-1440-1",
+          "values": [
+            {
+              "top": 248.3000030517578,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار الصباح",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 248.3000030517578,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار المساء",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 248.3000030517578,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار النوم",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 248.3000030517578,
+              "height": 134,
+              "text": [
+                {
+                  "text": "ورد القرآن",
+                  "fits": true
+                },
+                {
+                  "text": "٠ من ٤ صفحات",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-320-2",
+          "values": [
+            {
+              "top": 524.5,
+              "height": 266,
+              "text": [
+                {
+                  "text": "أذكار الصباح",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 814.5,
+              "height": 266,
+              "text": [
+                {
+                  "text": "أذكار المساء",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 1104.5,
+              "height": 266,
+              "text": [
+                {
+                  "text": "أذكار النوم",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 1394.5,
+              "height": 266,
+              "text": [
+                {
+                  "text": "ورد القرآن",
+                  "fits": true
+                },
+                {
+                  "text": "٠ من ٤ صفحات",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en Home routine text remains inside equal cards",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 9164,
+      "geometry": [
+        {
+          "name": "geometry-390-1",
+          "values": [
+            {
+              "top": 457.1499938964844,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Morning Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 457.1499938964844,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Evening Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 603.1500244140625,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Sleep Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 603.1500244140625,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Quran Wird",
+                  "fits": true
+                },
+                {
+                  "text": "0 of 4 pages",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-834-1",
+          "values": [
+            {
+              "top": 221.60000610351562,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Morning Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 221.60000610351562,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Evening Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 367.6000061035156,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Sleep Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 367.6000061035156,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Quran Wird",
+                  "fits": true
+                },
+                {
+                  "text": "0 of 4 pages",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-1440-1",
+          "values": [
+            {
+              "top": 183.01666259765625,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Morning Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 183.01666259765625,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Evening Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 183.01666259765625,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Sleep Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 183.01666259765625,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Quran Wird",
+                  "fits": true
+                },
+                {
+                  "text": "0 of 4 pages",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-320-2",
+          "values": [
+            {
+              "top": 502.6000061035156,
+              "height": 354,
+              "text": [
+                {
+                  "text": "Morning Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 880.5999755859375,
+              "height": 354,
+              "text": [
+                {
+                  "text": "Evening Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 1258.5999755859375,
+              "height": 354,
+              "text": [
+                {
+                  "text": "Sleep Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 1636.5999755859375,
+              "height": 354,
+              "text": [
+                {
+                  "text": "Quran Wird",
+                  "fits": true
+                },
+                {
+                  "text": "0 of 4 pages",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser ar Home routine text remains inside equal cards",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 63500,
+      "geometry": [
+        {
+          "name": "geometry-390-1",
+          "values": [
+            {
+              "top": 457.65625,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار الصباح",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 457.65625,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار المساء",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 603.65625,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار النوم",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 603.65625,
+              "height": 134,
+              "text": [
+                {
+                  "text": "ورد القرآن",
+                  "fits": true
+                },
+                {
+                  "text": "٠ من ٤ صفحات",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-834-1",
+          "values": [
+            {
+              "top": 569.28125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار الصباح",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 569.28125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار المساء",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 715.28125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار النوم",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 715.28125,
+              "height": 134,
+              "text": [
+                {
+                  "text": "ورد القرآن",
+                  "fits": true
+                },
+                {
+                  "text": "٠ من ٤ صفحات",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-1440-1",
+          "values": [
+            {
+              "top": 549.296875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار الصباح",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 549.296875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار المساء",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 549.296875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "أذكار النوم",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 549.296875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "ورد القرآن",
+                  "fits": true
+                },
+                {
+                  "text": "٠ من ٤ صفحات",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-320-2",
+          "values": [
+            {
+              "top": 523.6875,
+              "height": 266,
+              "text": [
+                {
+                  "text": "أذكار الصباح",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 813.6875,
+              "height": 266,
+              "text": [
+                {
+                  "text": "أذكار المساء",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 1103.6875,
+              "height": 266,
+              "text": [
+                {
+                  "text": "أذكار النوم",
+                  "fits": true
+                },
+                {
+                  "text": "غير مكتملة",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 1393.6875,
+              "height": 266,
+              "text": [
+                {
+                  "text": "ورد القرآن",
+                  "fits": true
+                },
+                {
+                  "text": "٠ من ٤ صفحات",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "@cross-browser en Home routine text remains inside equal cards",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 45888,
+      "geometry": [
+        {
+          "name": "geometry-390-1",
+          "values": [
+            {
+              "top": 457.09375,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Morning Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 457.09375,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Evening Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 603.09375,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Sleep Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 603.09375,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Quran Wird",
+                  "fits": true
+                },
+                {
+                  "text": "0 of 4 pages",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-834-1",
+          "values": [
+            {
+              "top": 569.015625,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Morning Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 569.015625,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Evening Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 715.015625,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Sleep Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 715.015625,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Quran Wird",
+                  "fits": true
+                },
+                {
+                  "text": "0 of 4 pages",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-1440-1",
+          "values": [
+            {
+              "top": 517.96875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Morning Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 517.96875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Evening Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 517.96875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Sleep Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 517.96875,
+              "height": 134,
+              "text": [
+                {
+                  "text": "Quran Wird",
+                  "fits": true
+                },
+                {
+                  "text": "0 of 4 pages",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "geometry-320-2",
+          "values": [
+            {
+              "top": 502.34375,
+              "height": 354,
+              "text": [
+                {
+                  "text": "Morning Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 880.34375,
+              "height": 354,
+              "text": [
+                {
+                  "text": "Evening Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 1258.34375,
+              "height": 354,
+              "text": [
+                {
+                  "text": "Sleep Azkar",
+                  "fits": true
+                },
+                {
+                  "text": "Not completed",
+                  "fits": true
+                }
+              ]
+            },
+            {
+              "top": 1636.34375,
+              "height": 354,
+              "text": [
+                {
+                  "text": "Quran Wird",
+                  "fits": true
+                },
+                {
+                  "text": "0 of 4 pages",
+                  "fits": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

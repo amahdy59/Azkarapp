@@ -1,0 +1,2051 @@
+{
+  "version": 1,
+  "date": "2026-12-13",
+  "policy": "Archive copies are verified; previous public keys remain for cached clients. No deletion or CORS changes.",
+  "assets": [
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/social_community/social_community-light-77c2eecf4602-240.avif",
+      "from": "images/category-photography/2026-12-13/categories/social_community/social_community-light-77c2eecf4602-240.avif",
+      "sha256": "452809345e9c0eb0bfbe5cc6b618a4b22c2fb3bd2a85d69d15019fef46e24d85",
+      "bytes": 7530,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/social_community/social_community-light-77c2eecf4602-240.webp",
+      "from": "images/category-photography/2026-12-13/categories/social_community/social_community-light-77c2eecf4602-240.webp",
+      "sha256": "46d4e0467e47b3dbb7917510e2cbb62947cb85fa6edef2bbbbf25529beb6e8fd",
+      "bytes": 12040,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/social_community/social_community-light-77c2eecf4602-480.avif",
+      "from": "images/category-photography/2026-12-13/categories/social_community/social_community-light-77c2eecf4602-480.avif",
+      "sha256": "ac01ab7f5943ca98abc7f3441bb95b216e7f406e52aa6847d07f77000d6b85ca",
+      "bytes": 27358,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/social_community/social_community-light-77c2eecf4602-480.webp",
+      "from": "images/category-photography/2026-12-13/categories/social_community/social_community-light-77c2eecf4602-480.webp",
+      "sha256": "87e50e85cef96f45d515fd6f5656b95124195dbf6ae1d8ddba4e66d45d78375e",
+      "bytes": 45994,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/social_community/social_community-light-77c2eecf4602-960.avif",
+      "from": "images/category-photography/2026-12-13/categories/social_community/social_community-light-77c2eecf4602-960.avif",
+      "sha256": "567fe6b851fb9f2ca11ee35818a69bb34996a8f623ff0d332f70262d1f39bd34",
+      "bytes": 106881,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/social_community/social_community-dark-77c2eecf4602-240.webp",
+      "from": "images/category-photography/2026-12-13/categories/social_community/social_community-dark-77c2eecf4602-240.webp",
+      "sha256": "3564427536156b319014cb1693ea9dc84c0ca013b34b0e080984b5e7848fc9c9",
+      "bytes": 9530,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/social_community/social_community-light-77c2eecf4602-960.webp",
+      "from": "images/category-photography/2026-12-13/categories/social_community/social_community-light-77c2eecf4602-960.webp",
+      "sha256": "41ef6e87d7023ced172247381a7a663266634da350f89850bc98ae16a81d3ef1",
+      "bytes": 178210,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/social_community/social_community-dark-77c2eecf4602-480.avif",
+      "from": "images/category-photography/2026-12-13/categories/social_community/social_community-dark-77c2eecf4602-480.avif",
+      "sha256": "6dbf70d4cbeca8d28d57d45ce09ac80ffb2c4ef3a16c4899441bae17ef859a24",
+      "bytes": 23816,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/home/home-light-b14e7807ca2a-240.avif",
+      "from": "images/category-photography/2026-12-13/categories/home/home-light-b14e7807ca2a-240.avif",
+      "sha256": "83a4076210b34527a495be43fbba06111e14bf6b8df5606378a15a2f41617352",
+      "bytes": 7889,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/social_community/social_community-dark-77c2eecf4602-480.webp",
+      "from": "images/category-photography/2026-12-13/categories/social_community/social_community-dark-77c2eecf4602-480.webp",
+      "sha256": "90539593c0ab623758702ffc70faf40cb6966b2f19ae5f7f6d3c2f23231bf318",
+      "bytes": 36632,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/social_community/social_community-dark-77c2eecf4602-960.avif",
+      "from": "images/category-photography/2026-12-13/categories/social_community/social_community-dark-77c2eecf4602-960.avif",
+      "sha256": "9bb49424d37bfc956b5dbf9ca45cd766cfd43898702919ea9d66eaa17578bffd",
+      "bytes": 90691,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/home/home-light-b14e7807ca2a-240.webp",
+      "from": "images/category-photography/2026-12-13/categories/home/home-light-b14e7807ca2a-240.webp",
+      "sha256": "8258409c0bd2f0df818ab3790d41f4c66b204ccb346cf639a7b392bb209960af",
+      "bytes": 12980,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/social_community/social_community-dark-77c2eecf4602-960.webp",
+      "from": "images/category-photography/2026-12-13/categories/social_community/social_community-dark-77c2eecf4602-960.webp",
+      "sha256": "134078cf3bf92c2e4f673931053a9b5e77298ce63fb1f766199b7b1ce4f25853",
+      "bytes": 141538,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/home/home-light-b14e7807ca2a-480.webp",
+      "from": "images/category-photography/2026-12-13/categories/home/home-light-b14e7807ca2a-480.webp",
+      "sha256": "55c0a0d69a79507c7526afd765e44be74347a5e974ed868cc5102ecc59b19ca8",
+      "bytes": 43408,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/home/home-light-b14e7807ca2a-480.avif",
+      "from": "images/category-photography/2026-12-13/categories/home/home-light-b14e7807ca2a-480.avif",
+      "sha256": "02047cec7a2869be39b2ac674aefca6345c2019c24a8806fd23c05b7ce4edd41",
+      "bytes": 25783,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/home/home-light-b14e7807ca2a-960.avif",
+      "from": "images/category-photography/2026-12-13/categories/home/home-light-b14e7807ca2a-960.avif",
+      "sha256": "e197bc16377323d8e96ebc33721a2c52ff29152abe5cd145a2f43ad5b7d1548f",
+      "bytes": 81628,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/home/home-dark-b14e7807ca2a-240.avif",
+      "from": "images/category-photography/2026-12-13/categories/home/home-dark-b14e7807ca2a-240.avif",
+      "sha256": "89c2ee67bfc33d9b5049e1ba954a3c960814cf42ba7cb863aadb3efb9abe6bab",
+      "bytes": 7042,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/home/home-dark-b14e7807ca2a-240.webp",
+      "from": "images/category-photography/2026-12-13/categories/home/home-dark-b14e7807ca2a-240.webp",
+      "sha256": "97398471df84d3c70300fae199bf8ae9f9d32443abae8c62704ec828a51f90ac",
+      "bytes": 10272,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/home/home-light-b14e7807ca2a-960.webp",
+      "from": "images/category-photography/2026-12-13/categories/home/home-light-b14e7807ca2a-960.webp",
+      "sha256": "3805ac54f6083599681d6c9ae633109da8a0f248b022b97ac216b7ae4ed8a2ac",
+      "bytes": 136202,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/home/home-dark-b14e7807ca2a-480.avif",
+      "from": "images/category-photography/2026-12-13/categories/home/home-dark-b14e7807ca2a-480.avif",
+      "sha256": "e6b1f6ad1a66593a33ccb94ea93be799eafad45a5ab15bd807d039cd055e9490",
+      "bytes": 22115,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/home/home-dark-b14e7807ca2a-480.webp",
+      "from": "images/category-photography/2026-12-13/categories/home/home-dark-b14e7807ca2a-480.webp",
+      "sha256": "f7ffb9ca42dcb57a350af5fe9722e484e77f30e920668b4972a6006ae82c3518",
+      "bytes": 34544,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/home/home-dark-b14e7807ca2a-960.avif",
+      "from": "images/category-photography/2026-12-13/categories/home/home-dark-b14e7807ca2a-960.avif",
+      "sha256": "05a4b0a255d6d5128b066d93d9aa859ba239f2fe180d3b7c5942e067099c6919",
+      "bytes": 67177,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/mosque/mosque-light-a600c883d510-240.webp",
+      "from": "images/category-photography/2026-12-13/categories/mosque/mosque-light-a600c883d510-240.webp",
+      "sha256": "97dc499bda10fa046ecc1605b74b3a8bf38e23ad654c8e6fb7dede6103bf6d0c",
+      "bytes": 10116,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/mosque/mosque-light-a600c883d510-240.avif",
+      "from": "images/category-photography/2026-12-13/categories/mosque/mosque-light-a600c883d510-240.avif",
+      "sha256": "871491b9dd7a0d470bf14f9d73cb74810a34fe7bbbd36b5616a4c4c9bbb4f714",
+      "bytes": 6454,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/home/home-dark-b14e7807ca2a-960.webp",
+      "from": "images/category-photography/2026-12-13/categories/home/home-dark-b14e7807ca2a-960.webp",
+      "sha256": "fbba28671a17c4d834a0e34c9ed1cbc21634dbcf75d3412244f02dfc95390329",
+      "bytes": 104982,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/mosque/mosque-light-a600c883d510-480.avif",
+      "from": "images/category-photography/2026-12-13/categories/mosque/mosque-light-a600c883d510-480.avif",
+      "sha256": "6995b013408e70444f4e4cc912bd587e6bf39bd412579a2bea1da21965d60728",
+      "bytes": 23565,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/mosque/mosque-light-a600c883d510-480.webp",
+      "from": "images/category-photography/2026-12-13/categories/mosque/mosque-light-a600c883d510-480.webp",
+      "sha256": "77ac45686c418b66c9d24e374f1a25ec1d935ecd32a6f6422b5d86f016127197",
+      "bytes": 37822,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/mosque/mosque-dark-a600c883d510-240.avif",
+      "from": "images/category-photography/2026-12-13/categories/mosque/mosque-dark-a600c883d510-240.avif",
+      "sha256": "526da9cfb638168f1cdc1ace89a855fcea7dcbf2a2eec06c5dc1bbf014c2e0a0",
+      "bytes": 5734,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/mosque/mosque-dark-a600c883d510-240.webp",
+      "from": "images/category-photography/2026-12-13/categories/mosque/mosque-dark-a600c883d510-240.webp",
+      "sha256": "f886e1ed2dfad1154aaed61355cfd9be3ca09aa24dcd8f02e89f99cbb7aa4db3",
+      "bytes": 7866,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/mosque/mosque-light-a600c883d510-960.avif",
+      "from": "images/category-photography/2026-12-13/categories/mosque/mosque-light-a600c883d510-960.avif",
+      "sha256": "67303625c0140180aaa666d331726bad0ba5db2910327bd4c64dc68d9279d86d",
+      "bytes": 90833,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/mosque/mosque-dark-a600c883d510-480.avif",
+      "from": "images/category-photography/2026-12-13/categories/mosque/mosque-dark-a600c883d510-480.avif",
+      "sha256": "9e84101932a059f23961479181860c953ed4f52677c4abbc10821fcf4250fd9b",
+      "bytes": 20123,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/mosque/mosque-light-a600c883d510-960.webp",
+      "from": "images/category-photography/2026-12-13/categories/mosque/mosque-light-a600c883d510-960.webp",
+      "sha256": "74d969b19c2aeb5b01ae5fbfd80967acd66274645811b8caeb11b2950146b77d",
+      "bytes": 149836,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/natural_events/natural_events-light-8f53bfff3f19-240.webp",
+      "from": "images/category-photography/2026-12-13/categories/natural_events/natural_events-light-8f53bfff3f19-240.webp",
+      "sha256": "61d3b47351370a8660abaeb029e5d34d89a6d20247499a3ecf06ea280acc800d",
+      "bytes": 12998,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/natural_events/natural_events-light-8f53bfff3f19-240.avif",
+      "from": "images/category-photography/2026-12-13/categories/natural_events/natural_events-light-8f53bfff3f19-240.avif",
+      "sha256": "63b40f2223712e07d7003b92c1184682737702ba2ed24f203789fddf40f472b8",
+      "bytes": 7790,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/mosque/mosque-dark-a600c883d510-960.avif",
+      "from": "images/category-photography/2026-12-13/categories/mosque/mosque-dark-a600c883d510-960.avif",
+      "sha256": "b2f6fba227ba878a830ec781d70304f40e39191ac1fad3e4fe491d4b642e52e0",
+      "bytes": 75362,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/natural_events/natural_events-light-8f53bfff3f19-480.avif",
+      "from": "images/category-photography/2026-12-13/categories/natural_events/natural_events-light-8f53bfff3f19-480.avif",
+      "sha256": "5eb876313aec2f202f6a2d4a19a0d328637c5bd575cf74632a645c9286134937",
+      "bytes": 28076,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/natural_events/natural_events-light-8f53bfff3f19-960.avif",
+      "from": "images/category-photography/2026-12-13/categories/natural_events/natural_events-light-8f53bfff3f19-960.avif",
+      "sha256": "3402b266b9de809353dbb64ec73eef7c8232b59f4f24d8705b7f1c64ff99291a",
+      "bytes": 96852,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/natural_events/natural_events-light-8f53bfff3f19-480.webp",
+      "from": "images/category-photography/2026-12-13/categories/natural_events/natural_events-light-8f53bfff3f19-480.webp",
+      "sha256": "22ca92f9d4d774cf9ffce2e451c4ceacddab1ae7053210fd90d7f1b1a47a2d7b",
+      "bytes": 47100,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/natural_events/natural_events-dark-8f53bfff3f19-240.avif",
+      "from": "images/category-photography/2026-12-13/categories/natural_events/natural_events-dark-8f53bfff3f19-240.avif",
+      "sha256": "8e340e5cf69541f26c61094e33f09248677bcc4f3357e1a4d7914a72aa0f2b3d",
+      "bytes": 6816,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/natural_events/natural_events-light-8f53bfff3f19-960.webp",
+      "from": "images/category-photography/2026-12-13/categories/natural_events/natural_events-light-8f53bfff3f19-960.webp",
+      "sha256": "76b5b6ce71d51417ecd752de4e72669ecc5613e34f424becef2a131f85f4c0dd",
+      "bytes": 161116,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/natural_events/natural_events-dark-8f53bfff3f19-240.webp",
+      "from": "images/category-photography/2026-12-13/categories/natural_events/natural_events-dark-8f53bfff3f19-240.webp",
+      "sha256": "43e116cd1d6c37df9d6a63687a48295cc1f5b7305fa3eb4152b2aa89853a89bb",
+      "bytes": 10676,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/natural_events/natural_events-dark-8f53bfff3f19-480.avif",
+      "from": "images/category-photography/2026-12-13/categories/natural_events/natural_events-dark-8f53bfff3f19-480.avif",
+      "sha256": "550e11335d0e5b814f8bddb699d6e4a45a31464f2a84908d844edb40d1945abd",
+      "bytes": 24426,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/natural_events/natural_events-dark-8f53bfff3f19-480.webp",
+      "from": "images/category-photography/2026-12-13/categories/natural_events/natural_events-dark-8f53bfff3f19-480.webp",
+      "sha256": "f6ec85e71499a7b7873b97fd1548e50cb120501d599870e071c14081a64439e4",
+      "bytes": 38014,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/natural_events/natural_events-dark-8f53bfff3f19-960.avif",
+      "from": "images/category-photography/2026-12-13/categories/natural_events/natural_events-dark-8f53bfff3f19-960.avif",
+      "sha256": "df2271c8d7b0ab94c89ced6de12397c2bd4d2d0f256beeeaef64788783cf2698",
+      "bytes": 84166,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-240.avif",
+      "sha256": "2a08a145966dd4fc9161defa12a8e6a29b726d2c96a79677978ded54e21c9d11",
+      "bytes": 5162,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-240.webp",
+      "sha256": "e68de4644f117d53ec3a15e44dee309732af639704b82a3bfb542a489315419e",
+      "bytes": 8218,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/natural_events/natural_events-dark-8f53bfff3f19-960.webp",
+      "from": "images/category-photography/2026-12-13/categories/natural_events/natural_events-dark-8f53bfff3f19-960.webp",
+      "sha256": "9a42d3378370937db74fc36704549a9e70c7ac60f093e47fe73dfd07bba6b6b7",
+      "bytes": 129428,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-480.avif",
+      "sha256": "79d00853cffded68d2da31c7ad9261ced43d5a959acd3b3a11021e48735fbca3",
+      "bytes": 18315,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-480.webp",
+      "sha256": "c7c5fbb0e2d64bc30d9d33db6833b596fbd6c5ced66fba6e4afe8d1c910a23b3",
+      "bytes": 29730,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-960.avif",
+      "sha256": "5ead466234af25387e5dcd6eb08ffef31a31f80a182bae2246490073480e91ef",
+      "bytes": 78242,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-architectural-pho-298a67496010-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-298a67496010-240.avif",
+      "sha256": "e9e63f45a131d8923db9e6e9cc71e3c84c03e90dd85d1bdc08bb54a790bb6f88",
+      "bytes": 5670,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-0119852dd7ff-960.webp",
+      "sha256": "4d51c35cadcaf637d5bc87faad5fbe22b5dafb4fa7f90bfe293d8cf4ce19e9ae",
+      "bytes": 127174,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-architectural-pho-298a67496010-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-298a67496010-240.webp",
+      "sha256": "d1c1033e2e765002caf3919136c6b8a85cb6651b0fc1326fe9e22285f6b62525",
+      "bytes": 8736,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-architectural-pho-298a67496010-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-298a67496010-480.avif",
+      "sha256": "c76e876435b3949c937ad2ae89526e2dcf725448afab5eab4e8b2fb0d5b69e4f",
+      "bytes": 19355,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-architectural-pho-298a67496010-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-298a67496010-480.webp",
+      "sha256": "4d863d119b9df1be160cdc5195c210293edca40495c8a486657af688b383eb3b",
+      "bytes": 30032,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-architectural-pho-298a67496010-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-298a67496010-960.avif",
+      "sha256": "892214419e472119a015711ba173cbb24c803325d298543958e5982f9bbaae52",
+      "bytes": 77681,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-architectural-pho-298a67496010-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-architectural-pho-298a67496010-960.webp",
+      "sha256": "affb8683e9cacea2dbe267e6c7f14886ce4da579a7e00fd10a5851cc2c3dbf10",
+      "bytes": 120576,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-at-night-2615d8021c60-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-at-night-2615d8021c60-240.avif",
+      "sha256": "8131959330af5667f13f9a3e7a557f852d34636048a2351a2e75d7b1a3df8b36",
+      "bytes": 4052,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-at-night-2615d8021c60-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-at-night-2615d8021c60-240.webp",
+      "sha256": "368cad981d868619cc2b74f01690fa63c1dcaa08862b7b9019c463bdada88644",
+      "bytes": 5642,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-at-night-2615d8021c60-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-at-night-2615d8021c60-480.avif",
+      "sha256": "a667aa5bf625c6c89563334a4c0d106e503379b4017408b4327e83ef25d4e2e1",
+      "bytes": 13075,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-at-night-2615d8021c60-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-at-night-2615d8021c60-480.webp",
+      "sha256": "ea24efad9d273ed65ccd92673df778b56690743e34e13e54c0675ab0c23f6e54",
+      "bytes": 19690,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-at-night-2615d8021c60-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-at-night-2615d8021c60-960.avif",
+      "sha256": "66e283c7c4f2389601d53003a1bd870422371cde57705593065d21d154d2c439",
+      "bytes": 48933,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-at-night-2615d8021c60-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-at-night-2615d8021c60-960.webp",
+      "sha256": "d280de1789016471608cf5740b07708c7f24fdb50919df51724ddf884e10e5c2",
+      "bytes": 77396,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/0119852dd7ff6ab7cf86fb4008db11e3206807d07040f931978fae1e75794fe9.jpg",
+      "from": "images/category-photography/2026-12-13/originals/0119852dd7ff6ab7cf86fb4008db11e3206807d07040f931978fae1e75794fe9.jpg",
+      "sha256": "0119852dd7ff6ab7cf86fb4008db11e3206807d07040f931978fae1e75794fe9",
+      "bytes": 3357237,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-240.avif",
+      "sha256": "8ad250066a9188ca3704fedfc78f9c39094214b045598feed5aa954c9c3c1a82",
+      "bytes": 5905,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-240.webp",
+      "sha256": "d4bfd5e6cc67f2f27d689d5080b9ccc9278d836389d4da67742153cabf2dc3f0",
+      "bytes": 9708,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-480.avif",
+      "sha256": "3c0367322b5d349f55aefb32ddfbb19a10d75ff354f9dd078662d9487e7da940",
+      "bytes": 22421,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-480.webp",
+      "sha256": "578ef430fe6facd37ea7ffbd59727900b0344e03ddd9d5298a41cbfee249f3e1",
+      "bytes": 36248,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-960.avif",
+      "sha256": "4cacc7dd531fde923e2b5643f002a289b1c94afffafd9be94dbce0f50a40a540",
+      "bytes": 94226,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-aqsa-mosque-viewed-from-terrace-c24c9ce60822-960.webp",
+      "sha256": "9ba7b5cdf4dc48a3b64a4ba84def58c5deb4896ec9f4a9feb1b930b51f86913b",
+      "bytes": 155960,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/298a67496010defcea4171342c720e1554b9a6de6d065ca858f56d4bd7e29f44.jpg",
+      "from": "images/category-photography/2026-12-13/originals/298a67496010defcea4171342c720e1554b9a6de6d065ca858f56d4bd7e29f44.jpg",
+      "sha256": "298a67496010defcea4171342c720e1554b9a6de6d065ca858f56d4bd7e29f44",
+      "bytes": 3213714,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-240.avif",
+      "sha256": "76897583fd5749a99c067816befef865b5489794b178394306ed8feb782e018e",
+      "bytes": 4233,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-240.webp",
+      "sha256": "d3a6870293288e21092ccf42aa970155d6169c20b60f156bc539b93fe68c2eca",
+      "bytes": 6218,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-480.avif",
+      "sha256": "c5f67b7d53c4322c08276500ba38b92c0f1e2d908e145bbd306dca9f8ff6e0ae",
+      "bytes": 12579,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-480.webp",
+      "sha256": "a98169c09c7c9a23c54f5fe4817e7ce81089b64cfabd3bc3ce4c9ca3efd3aee7",
+      "bytes": 18904,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-960.avif",
+      "sha256": "0c8308077f6c3c0e9d567d113122d99d73e084a0aee0d772c8427747e6d3386f",
+      "bytes": 43714,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-at-night-26785da5bf1e-960.webp",
+      "sha256": "9df4a12968d5a0163dd879570199543f3f3bfc37af590e2613e220bdeb546d67",
+      "bytes": 68070,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/c24c9ce608228fd7667206f54b192a42d619de2d317c61c3a2136f4078c49854.jpg",
+      "from": "images/category-photography/2026-12-13/originals/c24c9ce608228fd7667206f54b192a42d619de2d317c61c3a2136f4078c49854.jpg",
+      "sha256": "c24c9ce608228fd7667206f54b192a42d619de2d317c61c3a2136f4078c49854",
+      "bytes": 3839622,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-240.avif",
+      "sha256": "4f4edf43e4af18de9baa059de67dd1b2cb84e7f42ae6aa54a9f638c0ee0d529d",
+      "bytes": 4260,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-240.webp",
+      "sha256": "d8bf3c0376370589a763e4d255f33042ebb32efc0facc1650f795281f36c7820",
+      "bytes": 5896,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/2615d8021c607bac84e0065102a35449d2a1d9591675a7e7895998a05de75f8c.jpg",
+      "from": "images/category-photography/2026-12-13/originals/2615d8021c607bac84e0065102a35449d2a1d9591675a7e7895998a05de75f8c.jpg",
+      "sha256": "2615d8021c607bac84e0065102a35449d2a1d9591675a7e7895998a05de75f8c",
+      "bytes": 2836478,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-480.avif",
+      "sha256": "186b6af7f4f1ded4d26f3caf3972b43cec853cdcf03c767667ad695aad4a8fc4",
+      "bytes": 12549,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-480.webp",
+      "sha256": "c769249a40e1416f07607d068334ca7229b06cb5e235d673c804ab2b50c18474",
+      "bytes": 18072,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-960.avif",
+      "sha256": "aed6f85d68fa092fb7780ed5c5ac4bbc7aa68370c9cdc2dfa122e3b11564e0ed",
+      "bytes": 41949,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/al-masjid-an-nabawi-courtyard-view-09a58ca6b6c6-960.webp",
+      "sha256": "5472faa4cd8e9ceb639788b20e5bd34772e8032e2f1950a0c79fa68a2048d1a5",
+      "bytes": 63510,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/historic-mosque-interior-colonna-27144f914cb2-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/historic-mosque-interior-colonna-27144f914cb2-240.avif",
+      "sha256": "81d1cce480b066d30317583170f0a3859a431714ef4c6550a1131a3ee9190314",
+      "bytes": 4697,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/historic-mosque-interior-colonna-27144f914cb2-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/historic-mosque-interior-colonna-27144f914cb2-240.webp",
+      "sha256": "981589a039a9d476beec019a614fbed935429a514d8f84cd42088585809d640e",
+      "bytes": 7180,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/historic-mosque-interior-colonna-27144f914cb2-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/historic-mosque-interior-colonna-27144f914cb2-480.avif",
+      "sha256": "11a6eb1e75ac5c5fa8327647a7b55ef44a8d5136d3b64419d946dd5af02b12c7",
+      "bytes": 16728,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/26785da5bf1ea134fde20e82cb78ef45f0faf9c5cba75eaddc68ea9a4c7b9d3b.jpg",
+      "from": "images/category-photography/2026-12-13/originals/26785da5bf1ea134fde20e82cb78ef45f0faf9c5cba75eaddc68ea9a4c7b9d3b.jpg",
+      "sha256": "26785da5bf1ea134fde20e82cb78ef45f0faf9c5cba75eaddc68ea9a4c7b9d3b",
+      "bytes": 2817773,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/historic-mosque-interior-colonna-27144f914cb2-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/historic-mosque-interior-colonna-27144f914cb2-480.webp",
+      "sha256": "48438978473a539cae72d11cdead1f50bf89b58784f6bd59a12c693c161aa045",
+      "bytes": 25276,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/historic-mosque-interior-colonna-27144f914cb2-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/historic-mosque-interior-colonna-27144f914cb2-960.avif",
+      "sha256": "6340a0f1790c2a0f25bc0a7c81cb94576b50c00156b864933d83c58a4f13d582",
+      "bytes": 67336,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/09a58ca6b6c6234fd2404f01ed013f2dab1dd6ace6526fdb0880182ea0beb70c.jpg",
+      "from": "images/category-photography/2026-12-13/originals/09a58ca6b6c6234fd2404f01ed013f2dab1dd6ace6526fdb0880182ea0beb70c.jpg",
+      "sha256": "09a58ca6b6c6234fd2404f01ed013f2dab1dd6ace6526fdb0880182ea0beb70c",
+      "bytes": 2460151,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/historic-mosque-interior-colonna-27144f914cb2-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/historic-mosque-interior-colonna-27144f914cb2-960.webp",
+      "sha256": "c9c75578b880fb3d07755d25794f6f75dfc67a94302f0e540a6438cf24c847b1",
+      "bytes": 105954,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-240.avif",
+      "sha256": "4b5712d6b9d8f8f8ea7226052f6bb698b68c204639a5f7fc0e77f1115262c98f",
+      "bytes": 4806,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-240.webp",
+      "sha256": "a1fd855dd8cba429078e37b11308f1fb3d90b4334ec8a40c5b4bdfc8cde6a7ea",
+      "bytes": 7646,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-480.avif",
+      "sha256": "08c9d5e40dd63aa55831bcea45e9ae3ae39f4f76b8225fd97d11e02aebe131b6",
+      "bytes": 15577,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-480.webp",
+      "sha256": "3e5f7a8655d1fbacccf1e013fca2688360bea4a86beef22fe534be42351d98d7",
+      "bytes": 24434,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-960.avif",
+      "sha256": "db9a51a2e07d00bc51cdcba5c8430b5adf1dd8487d4e088d33ec878e690ac6ff",
+      "bytes": 51274,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-architecture-in-morning-light-30dad99dba8a-960.webp",
+      "sha256": "741a0f8bcf8811b58a91d19d1083215960ca5bcd37d97ede8cb1722c9f0bda30",
+      "bytes": 82794,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-240.avif",
+      "sha256": "8a4a44ad0f7134cbcb930f2cfeb89a348e6dfc30cd78e3a3480707ba7dfcdbcb",
+      "bytes": 5147,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-240.webp",
+      "sha256": "de6c714fc27391d7ae600410a6ffc27a126144fbd97f1fe0c6044972a3170f43",
+      "bytes": 7898,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-480.avif",
+      "sha256": "5388aec4ebf997fbf554a4e561dbc886ec1e6748142b24d4746c5c2722a5c5a4",
+      "bytes": 16236,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-480.webp",
+      "sha256": "6a21c3c71b3c1aefd1838b4f4881f03c74713ed6eca341c53cf17c7caf03d946",
+      "bytes": 25214,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-960.avif",
+      "sha256": "1d984b9c4cf3f3d5b201e826aa18f10be4008553e7207c9dc54e32c5a0c85ec0",
+      "bytes": 55962,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-courtyard-architectural-ph-cbc25fda8eee-960.webp",
+      "sha256": "4f39301148284bbd15301f1a7622c62f337d86cf149b56a463cb8461a6ea2ef3",
+      "bytes": 87554,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/cbc25fda8eee601ad42b58be350e818c1efd6e023ca39436eef5f54389e813ce.jpg",
+      "from": "images/category-photography/2026-12-13/originals/cbc25fda8eee601ad42b58be350e818c1efd6e023ca39436eef5f54389e813ce.jpg",
+      "sha256": "cbc25fda8eee601ad42b58be350e818c1efd6e023ca39436eef5f54389e813ce",
+      "bytes": 2768116,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-in-masjid-al-haram-54139aa50a06-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-in-masjid-al-haram-54139aa50a06-240.avif",
+      "sha256": "01a01adf10059a0a2985b7b0aae79fc2f9249f7e172a66038ef667d7ad2d3385",
+      "bytes": 4427,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-in-masjid-al-haram-54139aa50a06-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-in-masjid-al-haram-54139aa50a06-240.webp",
+      "sha256": "779822fcf5136e33b37717884d6ffba9c5fedc8cc90a19b92274851f7c586d5b",
+      "bytes": 6812,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-in-masjid-al-haram-54139aa50a06-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-in-masjid-al-haram-54139aa50a06-480.avif",
+      "sha256": "c8faccb56e13c8f4bfa8933e595b220d180b9da5916d967c5e1d9c82f2add40c",
+      "bytes": 14372,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/27144f914cb231a19127fa785083478b9535d02dba24da88f2fa41bd695804c6.jpg",
+      "from": "images/category-photography/2026-12-13/originals/27144f914cb231a19127fa785083478b9535d02dba24da88f2fa41bd695804c6.jpg",
+      "sha256": "27144f914cb231a19127fa785083478b9535d02dba24da88f2fa41bd695804c6",
+      "bytes": 3287931,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-in-masjid-al-haram-54139aa50a06-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-in-masjid-al-haram-54139aa50a06-480.webp",
+      "sha256": "c628a69cb55bc17658fef80434394bf51a15dfb0e6539f681dc5b63732857e70",
+      "bytes": 22052,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/30dad99dba8a1a7dfe33b688df3427a27815024ba92608410c372ac0599965c2.jpg",
+      "from": "images/category-photography/2026-12-13/originals/30dad99dba8a1a7dfe33b688df3427a27815024ba92608410c372ac0599965c2.jpg",
+      "sha256": "30dad99dba8a1a7dfe33b688df3427a27815024ba92608410c372ac0599965c2",
+      "bytes": 2652028,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-in-masjid-al-haram-54139aa50a06-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-in-masjid-al-haram-54139aa50a06-960.avif",
+      "sha256": "a6e312058940e1736ed920a567f7f197fa27ead436995fb7da7c7e843d080677",
+      "bytes": 47736,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/kaaba-in-masjid-al-haram-54139aa50a06-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/kaaba-in-masjid-al-haram-54139aa50a06-960.webp",
+      "sha256": "10dd692ac9fa502c48f2cd6c0d391458ca0e2da1df4cfc7fc7d1af88d384ef47",
+      "bytes": 75684,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/limestone-arches-inside-serene-m-f7e19412597f-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/limestone-arches-inside-serene-m-f7e19412597f-240.avif",
+      "sha256": "3e2d9fe070f471476b527031df917958da1056080be24a68a201eaab423b4ac1",
+      "bytes": 4640,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/limestone-arches-inside-serene-m-f7e19412597f-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/limestone-arches-inside-serene-m-f7e19412597f-240.webp",
+      "sha256": "73e501d8fdeca5db19735ce8340c5b37bbaf31994abbfb9b4ece2c44c118adc8",
+      "bytes": 6616,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/limestone-arches-inside-serene-m-f7e19412597f-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/limestone-arches-inside-serene-m-f7e19412597f-480.avif",
+      "sha256": "d02d3fd56da399e4b31f4750c1b1a861e3e7346036da264dae29fa239c72a1bb",
+      "bytes": 15127,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/limestone-arches-inside-serene-m-f7e19412597f-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/limestone-arches-inside-serene-m-f7e19412597f-480.webp",
+      "sha256": "397a0f48f2dcd84b402458f50534ed5228589d96917e9e6de2c4a253210ff2f0",
+      "bytes": 21180,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/limestone-arches-inside-serene-m-f7e19412597f-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/limestone-arches-inside-serene-m-f7e19412597f-960.avif",
+      "sha256": "bef43265157cca53895e978488e3d24e9f58faa41210686cc4de52a06de150a0",
+      "bytes": 54524,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/limestone-arches-inside-serene-m-f7e19412597f-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/limestone-arches-inside-serene-m-f7e19412597f-960.webp",
+      "sha256": "6b873c4b2a2b9e74c44aedc34579e2132214bde7ad90c52ff3035293aab596e7",
+      "bytes": 80556,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-240.avif",
+      "sha256": "546393ea172ee713ff84c2ec8ce527ea42b88243f79c37b578eeebe1746c4d46",
+      "bytes": 3623,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-240.webp",
+      "sha256": "42b5239ab994611d3c384a44c7013dba6cfa52f8a60e2c26e39fb096b748ce33",
+      "bytes": 4796,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-480.avif",
+      "sha256": "24a4130dd06e1c93bd92c64dff7babf18cdd32195f9d548291ac1d377757ddb6",
+      "bytes": 10962,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-480.webp",
+      "sha256": "1da321c9f5f308339450a618de92735e3647be87310b3b9bdf423206a58cb72e",
+      "bytes": 15438,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-960.avif",
+      "sha256": "942c2941a09f15355740a560feb24ed1036594743ad889fd47a4422a5f6090ae",
+      "bytes": 34345,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/mosque-dome-and-tall-minarets-9ee6d5abb494-960.webp",
+      "sha256": "494c5c18e125429c90d23b86e738da75acb3664eeb39d8faa49a148125930be1",
+      "bytes": 53532,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/54139aa50a0622970c22d5aed7b9ac55a2db6e0edb02b1463c3f27e7ad14df49.jpg",
+      "from": "images/category-photography/2026-12-13/originals/54139aa50a0622970c22d5aed7b9ac55a2db6e0edb02b1463c3f27e7ad14df49.jpg",
+      "sha256": "54139aa50a0622970c22d5aed7b9ac55a2db6e0edb02b1463c3f27e7ad14df49",
+      "bytes": 2583694,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/mosque-interior-at-night-8938e9205ef1-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/mosque-interior-at-night-8938e9205ef1-240.avif",
+      "sha256": "a30d4c14c9c7b6e2cfcac993a14c564020277e5e5bd2759c18b9ded5bd296532",
+      "bytes": 3680,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/mosque-interior-at-night-8938e9205ef1-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/mosque-interior-at-night-8938e9205ef1-240.webp",
+      "sha256": "d6cdd337bf3872524386cd76c0600466f1a830d5afc173d17601f96074fe8196",
+      "bytes": 4684,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/mosque-interior-at-night-8938e9205ef1-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/mosque-interior-at-night-8938e9205ef1-480.avif",
+      "sha256": "9a3be885cd3e45692ee3208cb348e2cdf7cad524ba2c3641efb69a1cdcb45cbd",
+      "bytes": 10949,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/mosque-interior-at-night-8938e9205ef1-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/mosque-interior-at-night-8938e9205ef1-480.webp",
+      "sha256": "441331d36dfda35417c5836dd3bc887db95160f9ac224e283f67506665c4416a",
+      "bytes": 14282,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/mosque-interior-at-night-8938e9205ef1-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/mosque-interior-at-night-8938e9205ef1-960.avif",
+      "sha256": "ce8443459c71300b0875b7e50159c476ec77e07a92d5e991d73f6a8e8b91a627",
+      "bytes": 41854,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/mosque-interior-at-night-8938e9205ef1-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/mosque-interior-at-night-8938e9205ef1-960.webp",
+      "sha256": "74c08210240e3ea9e86ea6eaf575cca00cdb4bac4f23587726d8d63d19effd47",
+      "bytes": 57066,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/f7e19412597f960649c88bde9be72cd2d231b6380399ddb0a82dbd4abc8daab7.jpg",
+      "from": "images/category-photography/2026-12-13/originals/f7e19412597f960649c88bde9be72cd2d231b6380399ddb0a82dbd4abc8daab7.jpg",
+      "sha256": "f7e19412597f960649c88bde9be72cd2d231b6380399ddb0a82dbd4abc8daab7",
+      "bytes": 2875163,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-240.avif",
+      "sha256": "877f154a750eb2689dd3cb7d6fcbe5705f5b17551d52d2429738756b16417dbf",
+      "bytes": 7493,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-480.avif",
+      "sha256": "76ece750c445b94308eaa3396b3bc7990164a57eabb08d0f6ef7b81c5717448f",
+      "bytes": 26626,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-480.webp",
+      "sha256": "10dab08d7942fb0e7aeeeae7d4354e597bc302241f25c24b51957111f87f661b",
+      "bytes": 46048,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-960.avif",
+      "sha256": "3402b266b9de809353dbb64ec73eef7c8232b59f4f24d8705b7f1c64ff99291a",
+      "bytes": 96852,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/9ee6d5abb494f4e3e84fb7073b2bcb18e7a505290f5eb795f4c90b1a8aa5cc9e.jpg",
+      "from": "images/category-photography/2026-12-13/originals/9ee6d5abb494f4e3e84fb7073b2bcb18e7a505290f5eb795f4c90b1a8aa5cc9e.jpg",
+      "sha256": "9ee6d5abb494f4e3e84fb7073b2bcb18e7a505290f5eb795f4c90b1a8aa5cc9e",
+      "bytes": 2193982,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-960.webp",
+      "sha256": "76b5b6ce71d51417ecd752de4e72669ecc5613e34f424becef2a131f85f4c0dd",
+      "bytes": 161116,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/the-kaaba-at-night-834c05ce23fa-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/the-kaaba-at-night-834c05ce23fa-240.avif",
+      "sha256": "16231b7fd2ea62f19de239b8b4d1ec27b30a5a0c3052150bf1c64d6a5dbac8f1",
+      "bytes": 4990,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/the-kaaba-at-night-834c05ce23fa-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/the-kaaba-at-night-834c05ce23fa-240.webp",
+      "sha256": "9f6a9c3edd7a6c9572099390129bba80989f9063cf17bd2e78d9f56ff491e5fe",
+      "bytes": 7696,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/the-kaaba-at-night-834c05ce23fa-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/the-kaaba-at-night-834c05ce23fa-480.avif",
+      "sha256": "a34b5c491f926e91a7039b290b4a86239360151f86802b12d0ef896c724d3ac8",
+      "bytes": 16118,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/the-kaaba-at-night-834c05ce23fa-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/the-kaaba-at-night-834c05ce23fa-480.webp",
+      "sha256": "a63e9f5047643e403cd01d591c068f26af3a648a6a6c57025e724adb9088ebcf",
+      "bytes": 25338,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/the-kaaba-at-night-834c05ce23fa-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/the-kaaba-at-night-834c05ce23fa-960.avif",
+      "sha256": "0575229efd374b7d095a85adea2ca0b5105c5c427462839ac126d2968685e738",
+      "bytes": 54096,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/the-kaaba-at-night-834c05ce23fa-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/the-kaaba-at-night-834c05ce23fa-960.webp",
+      "sha256": "6f24b159a11e3d33d4998c0733d5aa157f3243c440432fb1f906f108f9607cca",
+      "bytes": 86130,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/8f53bfff3f1988ae82d262951d88fef4e5ed1f3b49359710caf838a6c816cb81.jpg",
+      "from": "images/category-photography/2026-12-13/originals/8f53bfff3f1988ae82d262951d88fef4e5ed1f3b49359710caf838a6c816cb81.jpg",
+      "sha256": "8f53bfff3f1988ae82d262951d88fef4e5ed1f3b49359710caf838a6c816cb81",
+      "bytes": 3162476,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/two-chairs-and-table-in-77c2eecf4602-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/two-chairs-and-table-in-77c2eecf4602-240.avif",
+      "sha256": "317f3229fbcfff3c1be8b67f70534e45e841a56ca64f710091cd36e560107ac5",
+      "bytes": 7332,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/two-chairs-and-table-in-77c2eecf4602-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/two-chairs-and-table-in-77c2eecf4602-240.webp",
+      "sha256": "6515c12dad23d57ad786dcd2d66b2cf70b7e56a0aa458d1ec784b6a9be7a9933",
+      "bytes": 11594,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/two-chairs-and-table-in-77c2eecf4602-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/two-chairs-and-table-in-77c2eecf4602-480.avif",
+      "sha256": "346455a949fed0e2752a873876b9fcb205b6a4f572c0e7bcdba47d20d324153f",
+      "bytes": 26644,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/two-chairs-and-table-in-77c2eecf4602-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/two-chairs-and-table-in-77c2eecf4602-480.webp",
+      "sha256": "eaebb7277391d3d83de2fff81e043a3ee8fb149e60a1cfb55509839be6a81015",
+      "bytes": 44350,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/two-chairs-and-table-in-77c2eecf4602-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/two-chairs-and-table-in-77c2eecf4602-960.avif",
+      "sha256": "567fe6b851fb9f2ca11ee35818a69bb34996a8f623ff0d332f70262d1f39bd34",
+      "bytes": 106881,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/two-chairs-and-table-in-77c2eecf4602-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/two-chairs-and-table-in-77c2eecf4602-960.webp",
+      "sha256": "41ef6e87d7023ced172247381a7a663266634da350f89850bc98ae16a81d3ef1",
+      "bytes": 178210,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/834c05ce23fa7441ef4a739e9a21576cc3383b074fd18fc807bf17aebf45f970.jpg",
+      "from": "images/category-photography/2026-12-13/originals/834c05ce23fa7441ef4a739e9a21576cc3383b074fd18fc807bf17aebf45f970.jpg",
+      "sha256": "834c05ce23fa7441ef4a739e9a21576cc3383b074fd18fc807bf17aebf45f970",
+      "bytes": 2769934,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-240.avif",
+      "sha256": "e6aebccd028b0a9628e98dda1cb0c8ea4d3418e8ea123bb63a4f3e502d7421bd",
+      "bytes": 5180,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-240.webp",
+      "sha256": "7c757aeeb8e936f3a9f57edbd928cabe193250dd40ca9b432a734b83e37317d5",
+      "bytes": 8008,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-480.avif",
+      "sha256": "df023338b59d006e109f3b15f36b503fc96cf6bf5a666c3d3d85e3f342c3d781",
+      "bytes": 17481,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-480.webp",
+      "sha256": "9af7acc8db73ba83279ee48ea81c1bc43a35e038c6e68cb34f216d9d7009c3fc",
+      "bytes": 28506,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-960.avif",
+      "sha256": "9b65b4835070ea81492c9ef038ae48eaa4ac1cb3123cd5a357d552cdd193a8bb",
+      "bytes": 69402,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-al-aqsa-mosque-co-37cdaea98b79-960.webp",
+      "sha256": "3a744a3367d8a51ab1108d4e693b786485888fd461bbf89733f5768225e81efb",
+      "bytes": 113350,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/8938e9205ef1e9b0b9f06d5311319992bb71a9f24ae981931df750d13795fd1f.jpg",
+      "from": "images/category-photography/2026-12-13/originals/8938e9205ef1e9b0b9f06d5311319992bb71a9f24ae981931df750d13795fd1f.jpg",
+      "sha256": "8938e9205ef1e9b0b9f06d5311319992bb71a9f24ae981931df750d13795fd1f",
+      "bytes": 2808723,
+      "status": "reused",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-240.avif",
+      "sha256": "3f75137dee4ec4e78eda3b9747155a73dd6a35dbf9ba26f178d786a73b5960aa",
+      "bytes": 5240,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-240.webp",
+      "sha256": "4e6f45122b18b0deac36d4c075c43e0f666f68aec6cb14e68cc0f1827809b96f",
+      "bytes": 7754,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/37cdaea98b79122898d332ddf2c87e2bdd8183e6496b07b74e09a875713a6393.jpg",
+      "from": "images/category-photography/2026-12-13/originals/37cdaea98b79122898d332ddf2c87e2bdd8183e6496b07b74e09a875713a6393.jpg",
+      "sha256": "37cdaea98b79122898d332ddf2c87e2bdd8183e6496b07b74e09a875713a6393",
+      "bytes": 3247540,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-480.webp",
+      "sha256": "a01c3c3fe820764b2d458527099d93d668b0b1fde6a2d2304f1b2fd3f9879ee4",
+      "bytes": 24542,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-960.avif",
+      "sha256": "810460e20d330bb79cff512de367337b5d18a4be1cc81535d5c0874accfc2498",
+      "bytes": 53511,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-960.webp",
+      "sha256": "319c713dec9575bf22407a7030bfb3d7b18b96e2bb9f2ec5e011908f2ccc4294",
+      "bytes": 81784,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-mosque-at-night-1d1296562305-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-mosque-at-night-1d1296562305-240.avif",
+      "sha256": "7bf97e44eeb7e33e779c4516ddaa82727d1df5b42c3902e1006f2597f0dab79f",
+      "bytes": 4292,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-mosque-at-night-1d1296562305-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-mosque-at-night-1d1296562305-240.webp",
+      "sha256": "35f4d116cff60b30b4a429ff17711977d177006fde5cd6741820bf2a235cb303",
+      "bytes": 6212,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-mosque-at-night-1d1296562305-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-mosque-at-night-1d1296562305-480.avif",
+      "sha256": "82a775ccd4515b23f7eebdc505186558abce216a38b6c6b5d366e6f4efad1ff4",
+      "bytes": 14532,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-mosque-at-night-1d1296562305-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-mosque-at-night-1d1296562305-480.webp",
+      "sha256": "1e0042944d1aa9fd0778842211f51fee9db1f9e6207b1c623d7fa6bf8e149d73",
+      "bytes": 21562,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-mosque-at-night-1d1296562305-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-mosque-at-night-1d1296562305-960.avif",
+      "sha256": "70a9b008e4b85347276c855593e3f6023f37f2414e915c7bff4e74dd5334f630",
+      "bytes": 55123,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-mosque-at-night-1d1296562305-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-mosque-at-night-1d1296562305-960.webp",
+      "sha256": "0fb9bd162ec875546398b79fcd01725355213a2181619821055c90f4634d35f5",
+      "bytes": 84394,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/1d12965623055a514409d566727c66384148ecf310e3afef4a3e78b2c83acb0f.jpg",
+      "from": "images/category-photography/2026-12-13/originals/1d12965623055a514409d566727c66384148ecf310e3afef4a3e78b2c83acb0f.jpg",
+      "sha256": "1d12965623055a514409d566727c66384148ecf310e3afef4a3e78b2c83acb0f",
+      "bytes": 3405830,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-the-kaaba-858956d340bc-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-858956d340bc-240.avif",
+      "sha256": "473b610a1b7e0ed788f09832c7570061cc02795af22be1bfb986cbce2d757022",
+      "bytes": 6953,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-the-kaaba-858956d340bc-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-858956d340bc-240.webp",
+      "sha256": "c5be579418543489a02856eaa7bcbadc493186e37a5a31c19138e894948c2c26",
+      "bytes": 11594,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-the-kaaba-858956d340bc-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-858956d340bc-480.avif",
+      "sha256": "c2ab4f48003ac94e88d74171ea60ddaabb1397c1b18fbb4dda5686228242adeb",
+      "bytes": 24015,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-the-kaaba-858956d340bc-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-858956d340bc-480.webp",
+      "sha256": "bc18103124ef6f25bc37f844f26f39b9b9d2acef360d63c7ab097db82fce9626",
+      "bytes": 39440,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-the-kaaba-858956d340bc-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-858956d340bc-960.avif",
+      "sha256": "2ae82dc4666b2bd4960185d1f4291a5156e0fb0d9a4b5b5d029d4672aba01f3d",
+      "bytes": 83738,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-the-kaaba-858956d340bc-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-858956d340bc-960.webp",
+      "sha256": "8616fd1c3239971f972bc0a97178f4304fe8e77eb14f31f44a156a64c0c1afeb",
+      "bytes": 134518,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-240.avif",
+      "sha256": "0327a4fd9b0aee1a5a5a4e4a02b7f447683250786901359dabdce727d72bf832",
+      "bytes": 7673,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-240.webp",
+      "sha256": "bd9f4e36f091d57aa90f8b8a54cad692ed45e6d7bdb3d14f420dbb50cf23b45a",
+      "bytes": 11984,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-480.avif",
+      "sha256": "717b587bd5024e1a76ca2db6971ae26ceb6a1e51819a90aca63964bb1cbd2808",
+      "bytes": 23857,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-480.webp",
+      "sha256": "e9e8dcd127e6493c5f2a2212ced26561def92481d552c91ce1615fa575390e2e",
+      "bytes": 38732,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-960.avif",
+      "sha256": "facc66deac4ab7f5d4a6d5a083706bf75f5d40ea2fef7d92dfe646091c23fae2",
+      "bytes": 77989,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-the-kaaba-courtyard-632e1562d948-960.webp",
+      "sha256": "c6cd916cfe2e3ee37c628957e379058d1c7c7cf61ca6944b190ecf0872aac629",
+      "bytes": 126678,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-walking-near-mosque-98e1216f16cf-240.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-walking-near-mosque-98e1216f16cf-240.avif",
+      "sha256": "4724a8e91d4a36594bb0b6507f26f112cdd1f725ea44a019a9d2306376acfba9",
+      "bytes": 5032,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-walking-near-mosque-98e1216f16cf-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-walking-near-mosque-98e1216f16cf-240.webp",
+      "sha256": "01b5f365e8e2406c537aded3be16146efafd2bdbefceb36ecc864e7c49b2780b",
+      "bytes": 7382,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-walking-near-mosque-98e1216f16cf-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-walking-near-mosque-98e1216f16cf-480.avif",
+      "sha256": "58a4bbb9e563241d45db1c3e57142922aad2e09dd23c12b4839748a63d9065e0",
+      "bytes": 15443,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-walking-near-mosque-98e1216f16cf-480.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-walking-near-mosque-98e1216f16cf-480.webp",
+      "sha256": "a79458cc2c0ea52a8ae02b56bae976fde440bb5c988a66461e92c3ebb5c74d57",
+      "bytes": 23162,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-walking-near-mosque-98e1216f16cf-960.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-walking-near-mosque-98e1216f16cf-960.avif",
+      "sha256": "590d046e2c4d52c6ce1a9dc3795a262a75fdb7b63454afd29ff7e55103bbfc8b",
+      "bytes": 51805,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-walking-near-mosque-98e1216f16cf-960.webp",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-walking-near-mosque-98e1216f16cf-960.webp",
+      "sha256": "5a07b9730f26b753e774ff3b1b3a736aaa2db3f4927f5efadd0f57ec75f79ad9",
+      "bytes": 78798,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/98e1216f16cf1fcfc7bcc57474e51b68344b1565e73b4178ab425b067ae35e7e.jpg",
+      "from": "images/category-photography/2026-12-13/originals/98e1216f16cf1fcfc7bcc57474e51b68344b1565e73b4178ab425b067ae35e7e.jpg",
+      "sha256": "98e1216f16cf1fcfc7bcc57474e51b68344b1565e73b4178ab425b067ae35e7e",
+      "bytes": 2576120,
+      "status": "uploaded",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/632e1562d948817be439cc69e98003efbb46d31d7089924d167919ddadd183e5.jpg",
+      "from": "images/category-photography/2026-12-13/originals/632e1562d948817be439cc69e98003efbb46d31d7089924d167919ddadd183e5.jpg",
+      "sha256": "632e1562d948817be439cc69e98003efbb46d31d7089924d167919ddadd183e5",
+      "bytes": 3050973,
+      "status": "reused",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/77c2eecf46023ac413af3ec2b57d95c3237f27b666fc05ef0c2d271ed6f49396.jpg",
+      "from": "images/category-photography/2026-12-13/originals/77c2eecf46023ac413af3ec2b57d95c3237f27b666fc05ef0c2d271ed6f49396.jpg",
+      "sha256": "77c2eecf46023ac413af3ec2b57d95c3237f27b666fc05ef0c2d271ed6f49396",
+      "bytes": 3486778,
+      "status": "reused",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/858956d340bc37d213ef116d6353d0ea755b53f3abfd6d4132e6b43e058d96b2.jpg",
+      "from": "images/category-photography/2026-12-13/originals/858956d340bc37d213ef116d6353d0ea755b53f3abfd6d4132e6b43e058d96b2.jpg",
+      "sha256": "858956d340bc37d213ef116d6353d0ea755b53f3abfd6d4132e6b43e058d96b2",
+      "bytes": 3331468,
+      "status": "reused",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/originals/a6c3a0f3aeb5974e106df872d1510ef9303a559c4aca49e2b595bb5f9bc267a7.jpg",
+      "from": "images/category-photography/2026-12-13/originals/a6c3a0f3aeb5974e106df872d1510ef9303a559c4aca49e2b595bb5f9bc267a7.jpg",
+      "sha256": "a6c3a0f3aeb5974e106df872d1510ef9303a559c4aca49e2b595bb5f9bc267a7",
+      "bytes": 2942621,
+      "status": "reused",
+      "ok": true,
+      "mime": "image/jpeg",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-240.webp",
+      "from": "images/category-photography/2026-12-13/responsive/peaceful-landscape-after-light-rain-8f53bfff3f19-240.webp",
+      "sha256": "41ef86e29dd2eac78b411530bbf942e9fc286a618d2cf35db7b8e115c4f775fc",
+      "bytes": 12838,
+      "status": "reused",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/social_community/social_community-dark-77c2eecf4602-240.avif",
+      "from": "images/category-photography/2026-12-13/categories/social_community/social_community-dark-77c2eecf4602-240.avif",
+      "sha256": "88e5ac761acaf2ee88c2018da039d3faa04a066f174df8628f6051a99560d49f",
+      "bytes": 6710,
+      "status": "reused",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/unused-supplied/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-480.avif",
+      "from": "images/category-photography/2026-12-13/responsive/worshippers-at-madina-mosque-a6c3a0f3aeb5-480.avif",
+      "sha256": "8a210172074dce03068839b68fbf450a40942569dafd9bed70ed9531a2b99ed4",
+      "bytes": 16831,
+      "status": "reused",
+      "ok": true,
+      "mime": "image/avif",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/mosque/mosque-dark-a600c883d510-960.webp",
+      "from": "images/category-photography/2026-12-13/categories/mosque/mosque-dark-a600c883d510-960.webp",
+      "sha256": "c9f4b712df70aa169de17ee367d7d109fd671413e18b4d687b7e094aa98d4a88",
+      "bytes": 116886,
+      "status": "reused",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/mosque/mosque-dark-a600c883d510-480.webp",
+      "from": "images/category-photography/2026-12-13/categories/mosque/mosque-dark-a600c883d510-480.webp",
+      "sha256": "8003c4bf8c399a5c7b0df99d25b23967ef76f8e1634bd543c5f1938f5102eefc",
+      "bytes": 29734,
+      "status": "reused",
+      "ok": true,
+      "mime": "image/webp",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/originals/b14e7807ca2ad851fd61eb7b7045c746ce4a85171ebfe4e1afc8f22560066c2c.png",
+      "sha256": "b14e7807ca2ad851fd61eb7b7045c746ce4a85171ebfe4e1afc8f22560066c2c",
+      "bytes": 2874638,
+      "mime": "image/png",
+      "status": "uploaded",
+      "ok": true
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/originals/8f53bfff3f1988ae82d262951d88fef4e5ed1f3b49359710caf838a6c816cb81.jpg",
+      "sha256": "8f53bfff3f1988ae82d262951d88fef4e5ed1f3b49359710caf838a6c816cb81",
+      "bytes": 3162476,
+      "mime": "image/jpeg",
+      "status": "uploaded",
+      "ok": true
+    },
+    {
+      "key": "images/category-photography/2026-12-13/archive/superseded-2026-12-13/originals/77c2eecf46023ac413af3ec2b57d95c3237f27b666fc05ef0c2d271ed6f49396.jpg",
+      "sha256": "77c2eecf46023ac413af3ec2b57d95c3237f27b666fc05ef0c2d271ed6f49396",
+      "bytes": 3486778,
+      "mime": "image/jpeg",
+      "status": "uploaded",
+      "ok": true
+    }
+  ]
+}

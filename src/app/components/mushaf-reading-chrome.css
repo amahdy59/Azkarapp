@@ -1,5 +1,45 @@
+.mushaf-reader-viewer,
+.mushaf-protected-overlay,
+.mushaf-study-sheet {
+  --mushaf-chrome-ink: var(--muted-foreground, var(--mushaf-ink));
+  --mushaf-control-border: color-mix(in srgb, var(--mushaf-chrome-ink) 65%, var(--mushaf-paper));
+  --background: var(--mushaf-paper) !important;
+  --foreground: var(--mushaf-ink) !important;
+  --card: var(--mushaf-paper) !important;
+  --card-foreground: var(--mushaf-ink) !important;
+  --popover: var(--mushaf-paper) !important;
+  --popover-foreground: var(--mushaf-ink) !important;
+}
+
 .mushaf-reader-viewer {
   --mushaf-control-radius: 14px;
+}
+html.high-contrast :is(.mushaf-reader-viewer, .mushaf-protected-overlay, .mushaf-study-sheet) {
+  --mushaf-chrome-ink: var(--mushaf-ink);
+}
+.mushaf-reader-viewer[data-mushaf-chrome-mode] {
+  /* Word cues use the nearest reader palette, even under a different app theme.
+     Keep this scope stronger than the shared player's lazy-loaded theme rules.
+     Source Tajweed glyphs keep their existing transparent/shape-only rules. */
+  --listening-cue-fill: var(--primary);
+  --listening-cue-ink: var(--primary-foreground);
+  --listening-cue-ring: color-mix(in srgb, var(--primary) 45%, transparent);
+  --listening-cue-calm-fill: color-mix(in srgb, var(--primary) 14%, var(--mushaf-paper));
+  --listening-cue-calm-ink: var(--mushaf-ink);
+  --listening-cue-calm-underline: var(--primary);
+}
+/* Interface glyphs use the app accent, independently of sacred reading ink.
+   Scope to chrome so canonical ayah markers and source artwork keep their ink. */
+@media (forced-colors: none) {
+  :is(.mushaf-reader-viewer, .mushaf-study-sheet)
+    :is(
+      .mushaf-furniture-pill > svg,
+      .mushaf-state-icon > svg,
+      .quran-zoom-header button > svg,
+      .quran-zoom-trigger > svg
+    ) {
+    color: var(--primary);
+  }
 }
 /* Printed-page controls share the reader's pointer capability boundary. */
 @media (hover: hover) and (pointer: fine) {
@@ -13,8 +53,8 @@
   background-color: var(--muted);
 }
 .mushaf-chrome-action {
-  --mushaf-control-fill: color-mix(in srgb, var(--foreground) 5%, var(--mushaf-paper, var(--background)));
-  --mushaf-control-border: color-mix(in srgb, var(--foreground) 18%, transparent);
+  --mushaf-control-fill: var(--mushaf-paper, var(--background));
+  --mushaf-control-border: color-mix(in srgb, var(--mushaf-chrome-ink, var(--foreground)) 65%, var(--mushaf-paper));
   display: inline-flex;
   min-inline-size: 44px;
   min-block-size: 44px;
@@ -1058,7 +1098,7 @@
   border: 0;
   border-radius: var(--mushaf-control-radius, 14px);
   padding-inline: 8px;
-  background: color-mix(in srgb, var(--mushaf-ink) 7%, var(--mushaf-paper));
+  background: color-mix(in srgb, var(--mushaf-ink) 4%, var(--mushaf-paper));
   white-space: normal;
   flex-wrap: wrap;
 }
@@ -1111,7 +1151,7 @@
 .mushaf-desktop-header .mushaf-location-group {
   border: 0;
   padding: 4px;
-  background: color-mix(in srgb, var(--mushaf-ink) 7%, var(--mushaf-paper));
+  background: color-mix(in srgb, var(--mushaf-ink) 4%, var(--mushaf-paper));
   box-shadow: none;
 }
 .mushaf-desktop-header .mushaf-location-group .mushaf-furniture-pill {
@@ -1132,7 +1172,7 @@
 
 .mushaf-reader-viewer .mushaf-chrome-action[data-mushaf-control="pill"] .mushaf-furniture-pill {
   border-color: transparent;
-  background: color-mix(in srgb, var(--mushaf-ink) 7%, var(--mushaf-paper));
+  background: color-mix(in srgb, var(--mushaf-ink) 4%, var(--mushaf-paper));
   box-shadow: none;
 }
 .mushaf-reader-viewer .mushaf-chrome-action[aria-expanded="true"] .mushaf-furniture-pill {
@@ -1147,12 +1187,13 @@
   background: transparent;
 }
 .mushaf-reader-viewer [data-mushaf-chrome="rail"] :is(.mushaf-rail-cell, .mushaf-furniture-pill) {
-  border: 1px solid color-mix(in srgb, var(--toolbar-ink) 32%, transparent);
+  border: 1px solid color-mix(in srgb, var(--toolbar-ink) 65%, var(--mushaf-paper));
 }
 /* Compact and desktop controls share their surface anatomy and state colors. */
 :is(.mushaf-reader-viewer, .mushaf-study-sheet) .mushaf-chrome-action[data-mushaf-control] .mushaf-furniture-pill {
   border-color: transparent;
-  background: color-mix(in srgb, var(--mushaf-ink) 7%, var(--mushaf-paper));
+  background: var(--mushaf-paper);
+  background-image: var(--paper-grain, none);
   color: var(--mushaf-ink);
   box-shadow: none;
 }
@@ -1165,11 +1206,11 @@
   )
   .mushaf-furniture-pill {
   border-color: var(--primary);
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: color-mix(in srgb, var(--mushaf-ink) 12%, var(--mushaf-paper));
+  color: var(--mushaf-ink);
 }
 .mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-chrome-action[data-mushaf-control] .mushaf-furniture-pill {
-  border: 1px solid color-mix(in srgb, var(--toolbar-ink) 32%, transparent);
+  border: 1px solid var(--mushaf-control-border);
 }
 .mushaf-reader-viewer[data-desktop-chrome="false"]
   .mushaf-control-band--bottom
@@ -1197,7 +1238,7 @@
 .mushaf-reader-viewer[data-desktop-chrome="false"] .quran-zoom-trigger {
   border-color: transparent;
   border-radius: var(--mushaf-control-radius, 14px);
-  background: color-mix(in srgb, var(--mushaf-ink) 7%, var(--mushaf-paper));
+  background: color-mix(in srgb, var(--mushaf-ink) 4%, var(--mushaf-paper));
   color: var(--mushaf-ink);
   box-shadow: none;
 }
@@ -1224,7 +1265,7 @@
       .mushaf-complete-action
     ):where(:not(:disabled, :focus-visible)):hover
     .mushaf-furniture-pill {
-    background: color-mix(in srgb, var(--primary) 88%, var(--foreground));
+    background: color-mix(in srgb, var(--primary) 17%, var(--mushaf-paper));
   }
 }
 .mushaf-reader-viewer[data-desktop-chrome="false"] .mushaf-title-control .mushaf-furniture-pill {
@@ -1279,12 +1320,14 @@
 /* One quiet frame separates reading from its tools in every reader mode.
    Keep the original geometry and source-page-aligned desktop folio. */
 :is(.mushaf-reader-viewer, .mushaf-study-sheet) {
-  --mushaf-chrome-surface: color-mix(in srgb, var(--mushaf-ink) 4%, var(--mushaf-paper));
+  --mushaf-chrome-surface: var(--mushaf-paper);
   --mushaf-chrome-divider: color-mix(in srgb, var(--mushaf-ink) 14%, var(--mushaf-paper));
 }
 :is(.mushaf-reader-viewer, .mushaf-study-sheet)
   :is(.mushaf-desktop-top, .mushaf-desktop-bottom, .mushaf-control-band, .quran-zoom-header, .mushaf-study-header) {
   background: var(--mushaf-chrome-surface);
+  background-image: var(--paper-grain, none);
+  color: var(--mushaf-chrome-ink, var(--mushaf-ink));
   border-radius: var(--mushaf-control-radius, 14px);
   box-shadow: inset 0 0 0 1px var(--mushaf-chrome-divider);
 }
@@ -1300,7 +1343,7 @@
 }
 .mushaf-desktop-footer .mushaf-footer-goal {
   border-radius: var(--mushaf-control-radius, 14px);
-  background: color-mix(in srgb, var(--mushaf-ink) 7%, var(--mushaf-paper));
+  background: color-mix(in srgb, var(--mushaf-ink) 4%, var(--mushaf-paper));
   padding-inline: 8px;
 }
 @media (forced-colors: active) {

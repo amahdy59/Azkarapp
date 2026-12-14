@@ -1,0 +1,842 @@
+[
+  {
+    "category": "category-card-morning",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 12.23
+  },
+  {
+    "category": "category-card-evening",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.49
+  },
+  {
+    "category": "category-card-before_sleep",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 19.39
+  },
+  {
+    "category": "category-card-waking_up",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.8
+  },
+  {
+    "category": "category-card-after_prayer",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 10.84
+  },
+  {
+    "category": "category-card-in_prayer",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.47
+  },
+  {
+    "category": "category-card-home",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.14
+  },
+  {
+    "category": "category-card-mosque",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 14.29
+  },
+  {
+    "category": "category-card-travel",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 15.64
+  },
+  {
+    "category": "category-card-food_drink",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.06
+  },
+  {
+    "category": "category-card-restroom",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 15.03
+  },
+  {
+    "category": "category-card-clothing",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 12.83
+  },
+  {
+    "category": "category-card-distress_anxiety",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 13.84
+  },
+  {
+    "category": "category-card-illness_ruqyah",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.31
+  },
+  {
+    "category": "category-card-fasting_ramadan",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 12.86
+  },
+  {
+    "category": "category-card-comprehensive_duas",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 12.95
+  },
+  {
+    "category": "category-card-social_community",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 13.59
+  },
+  {
+    "category": "category-card-natural_events",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 12.94
+  },
+  {
+    "category": "category-card-miscellaneous",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.75
+  },
+  {
+    "category": "library-benefits-tool",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 12.02
+  },
+  {
+    "category": "category-card-morning",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 12.53
+  },
+  {
+    "category": "category-card-evening",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.2
+  },
+  {
+    "category": "category-card-before_sleep",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 18.99
+  },
+  {
+    "category": "category-card-waking_up",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 10.86
+  },
+  {
+    "category": "category-card-after_prayer",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 10.68
+  },
+  {
+    "category": "category-card-in_prayer",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.02
+  },
+  {
+    "category": "category-card-home",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.02
+  },
+  {
+    "category": "category-card-mosque",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 14.33
+  },
+  {
+    "category": "category-card-travel",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 14.62
+  },
+  {
+    "category": "category-card-food_drink",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 10.9
+  },
+  {
+    "category": "category-card-restroom",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 15.69
+  },
+  {
+    "category": "category-card-clothing",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 13.37
+  },
+  {
+    "category": "category-card-distress_anxiety",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 12.86
+  },
+  {
+    "category": "category-card-illness_ruqyah",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.23
+  },
+  {
+    "category": "category-card-fasting_ramadan",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.89
+  },
+  {
+    "category": "category-card-comprehensive_duas",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 12.99
+  },
+  {
+    "category": "category-card-social_community",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 14.45
+  },
+  {
+    "category": "category-card-natural_events",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 13.38
+  },
+  {
+    "category": "category-card-miscellaneous",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 13.78
+  },
+  {
+    "category": "library-benefits-tool",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.8
+  },
+  {
+    "category": "category-card-morning",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.48
+  },
+  {
+    "category": "category-card-evening",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.27
+  },
+  {
+    "category": "category-card-before_sleep",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 14.56
+  },
+  {
+    "category": "category-card-waking_up",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.52
+  },
+  {
+    "category": "category-card-after_prayer",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 12.92
+  },
+  {
+    "category": "category-card-in_prayer",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 13.28
+  },
+  {
+    "category": "category-card-home",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 10.83
+  },
+  {
+    "category": "category-card-mosque",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 14.15
+  },
+  {
+    "category": "category-card-travel",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 15.89
+  },
+  {
+    "category": "category-card-food_drink",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 12.28
+  },
+  {
+    "category": "category-card-restroom",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 15.69
+  },
+  {
+    "category": "category-card-clothing",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 15.01
+  },
+  {
+    "category": "category-card-distress_anxiety",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 12.72
+  },
+  {
+    "category": "category-card-illness_ruqyah",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 12.41
+  },
+  {
+    "category": "category-card-fasting_ramadan",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 12.24
+  },
+  {
+    "category": "category-card-comprehensive_duas",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 12.95
+  },
+  {
+    "category": "category-card-social_community",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 14.39
+  },
+  {
+    "category": "category-card-natural_events",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 12.97
+  },
+  {
+    "category": "category-card-miscellaneous",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 13.52
+  },
+  {
+    "category": "library-benefits-tool",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.31
+  },
+  {
+    "category": "category-card-morning",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.31
+  },
+  {
+    "category": "category-card-evening",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.45
+  },
+  {
+    "category": "category-card-before_sleep",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 19.78
+  },
+  {
+    "category": "category-card-waking_up",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.76
+  },
+  {
+    "category": "category-card-after_prayer",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 13.99
+  },
+  {
+    "category": "category-card-in_prayer",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.67
+  },
+  {
+    "category": "category-card-home",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.35
+  },
+  {
+    "category": "category-card-mosque",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 16.65
+  },
+  {
+    "category": "category-card-travel",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 17.59
+  },
+  {
+    "category": "category-card-food_drink",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.34
+  },
+  {
+    "category": "category-card-restroom",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 16.98
+  },
+  {
+    "category": "category-card-clothing",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.51
+  },
+  {
+    "category": "category-card-distress_anxiety",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 16.38
+  },
+  {
+    "category": "category-card-illness_ruqyah",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.41
+  },
+  {
+    "category": "category-card-fasting_ramadan",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.75
+  },
+  {
+    "category": "category-card-comprehensive_duas",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.9
+  },
+  {
+    "category": "category-card-social_community",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 16.16
+  },
+  {
+    "category": "category-card-natural_events",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.89
+  },
+  {
+    "category": "category-card-miscellaneous",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.94
+  },
+  {
+    "category": "library-benefits-tool",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.06
+  },
+  {
+    "category": "category-card-morning",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.54
+  },
+  {
+    "category": "category-card-evening",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.51
+  },
+  {
+    "category": "category-card-before_sleep",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 19.59
+  },
+  {
+    "category": "category-card-waking_up",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.1
+  },
+  {
+    "category": "category-card-after_prayer",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 13.95
+  },
+  {
+    "category": "category-card-in_prayer",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.2
+  },
+  {
+    "category": "category-card-home",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.31
+  },
+  {
+    "category": "category-card-mosque",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 16.82
+  },
+  {
+    "category": "category-card-travel",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 17.08
+  },
+  {
+    "category": "category-card-food_drink",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.19
+  },
+  {
+    "category": "category-card-restroom",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 17.55
+  },
+  {
+    "category": "category-card-clothing",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.91
+  },
+  {
+    "category": "category-card-distress_anxiety",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.59
+  },
+  {
+    "category": "category-card-illness_ruqyah",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.28
+  },
+  {
+    "category": "category-card-fasting_ramadan",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.85
+  },
+  {
+    "category": "category-card-comprehensive_duas",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.84
+  },
+  {
+    "category": "category-card-social_community",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 16.81
+  },
+  {
+    "category": "category-card-natural_events",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 16.08
+  },
+  {
+    "category": "category-card-miscellaneous",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 16.44
+  },
+  {
+    "category": "library-benefits-tool",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.03
+  },
+  {
+    "category": "category-card-morning",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.6
+  },
+  {
+    "category": "category-card-evening",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.41
+  },
+  {
+    "category": "category-card-before_sleep",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 16.86
+  },
+  {
+    "category": "category-card-waking_up",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.69
+  },
+  {
+    "category": "category-card-after_prayer",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.64
+  },
+  {
+    "category": "category-card-in_prayer",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.86
+  },
+  {
+    "category": "category-card-home",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.14
+  },
+  {
+    "category": "category-card-mosque",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 16.64
+  },
+  {
+    "category": "category-card-travel",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 17.63
+  },
+  {
+    "category": "category-card-food_drink",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.24
+  },
+  {
+    "category": "category-card-restroom",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 17.59
+  },
+  {
+    "category": "category-card-clothing",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 17.15
+  },
+  {
+    "category": "category-card-distress_anxiety",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.56
+  },
+  {
+    "category": "category-card-illness_ruqyah",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.3
+  },
+  {
+    "category": "category-card-fasting_ramadan",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.31
+  },
+  {
+    "category": "category-card-comprehensive_duas",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.73
+  },
+  {
+    "category": "category-card-social_community",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 16.73
+  },
+  {
+    "category": "category-card-natural_events",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.72
+  },
+  {
+    "category": "category-card-miscellaneous",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 16.05
+  },
+  {
+    "category": "library-benefits-tool",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.53
+  }
+]

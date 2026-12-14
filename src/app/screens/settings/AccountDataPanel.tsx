@@ -1,3 +1,5 @@
+import { canSignIn } from "../../accountAvailability";
+import { authProviderFlags } from "../../../lib/supabase";
 import { isNativeAndroid } from "../../native/platform";
 import { retryDeviceSync, useDeviceSyncStatus } from "../../deviceSyncStatus";
 import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from "react";
@@ -117,35 +119,65 @@ export function AccountDataPanel({
             : "unconfirmed";
   const restoreInputRef = useRef<HTMLInputElement>(null);
   const [restoreError, setRestoreError] = useState("");
+  const [readingBackup, setReadingBackup] = useState(false);
+  const restoreRequest = useRef(0);
+  useEffect(
+    () => () => {
+      restoreRequest.current += 1;
+    },
+    [],
+  );
   const [exportOpen, setExportOpen] = useState(false);
 
   const handleRestoreFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
+    const request = ++restoreRequest.current;
+    setRestoreError("");
+    setReadingBackup(true);
+    let raw: string;
     try {
-      setRestoreError("");
-      onRestoreData(await file.text());
+      raw = await file.text();
+    } catch {
+      if (request === restoreRequest.current) {
+        setRestoreError(t(language, "accountData.restoreReadError"));
+        setReadingBackup(false);
+      }
+      return;
+    }
+    if (request !== restoreRequest.current) return;
+    setReadingBackup(false);
+    try {
+      onRestoreData(raw);
     } catch (error) {
       setRestoreError(error instanceof Error ? error.message : t(language, "accountData.restoreInvalid"));
     }
   };
 
+  const unavailable = isGuest && !canSignIn(authProviderFlags);
   return (
     <div className="slide-in-from-right flex h-full flex-col bg-background/50 backdrop-blur-md">
       <SubHeader title={t(language, "accountData.title")} onBack={onBack} language={language} />
-      <div className="flex-1 space-y-4 overflow-y-auto px-4 pb-8 pt-3">
-        <Card as="section" padding="lg">
-          <div className="flex items-start gap-3">
+      <div className="@container flex-1 space-y-4 overflow-y-auto px-[min(1rem,5%)] pb-8 pt-3 [overflow-wrap:anywhere]">
+        <Card as="section" padding="none" className="p-3 @sm:p-6">
+          <div className="flex flex-wrap items-start gap-3">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
               {isGuest ? <User size={22} aria-hidden="true" /> : <Wifi size={22} aria-hidden="true" />}
             </span>
-            <div className="min-w-0 flex-1">
-              <h2 className="text-base font-semibold text-foreground">
+            <div className="min-w-0 flex-[1_1_13rem]">
+              <h2 className="py-[0.375em] text-base font-semibold leading-relaxed text-foreground">
                 {t(language, isGuest ? "accountData.guestTitle" : "accountData.signedInTitle")}
               </h2>
-              <p className="mt-1 text-label leading-5 text-muted-foreground">
-                {t(language, isGuest ? "accountData.guestBody" : "accountData.signedInBody")}
+              <p className="mt-1 text-label leading-relaxed text-muted-foreground">
+                {t(
+                  language,
+                  unavailable
+                    ? "accountData.localOptions"
+                    : isGuest
+                      ? "accountData.guestBody"
+                      : "accountData.signedInBody",
+                )}
               </p>
               {hasCloudflareDevice && (
                 <div
@@ -158,18 +190,20 @@ export function AccountDataPanel({
               )}
             </div>
           </div>
-          <Button
-            type="button"
-            variant={isGuest ? "default" : "outline"}
-            onClick={isGuest ? onActivateAccount : onSignOut}
-            className={`mt-4 w-full text-sm ${isGuest ? "" : "border-destructive/60 text-destructive"}`}
-          >
-            {t(language, isGuest ? "accountData.signIn" : "accountData.signOut")}
-          </Button>
+          {!unavailable && (
+            <Button
+              type="button"
+              variant={isGuest ? "default" : "outline"}
+              onClick={isGuest ? onActivateAccount : onSignOut}
+              className={`mt-4 w-full text-sm ${isGuest ? "" : "border-destructive/60 text-destructive"}`}
+            >
+              {t(language, isGuest ? "accountData.signIn" : "accountData.signOut")}
+            </Button>
+          )}
         </Card>
 
-        <Card as="section" padding="lg">
-          <h2 className="text-base font-semibold">{t(language, "dataSafety.title")}</h2>
+        <Card as="section" padding="none" className="p-3 @sm:p-6">
+          <h2 className="py-[0.375em] text-base font-semibold leading-relaxed">{t(language, "dataSafety.title")}</h2>
           <dl className="mt-4 space-y-4 text-sm" data-testid="data-safety-summary">
             <div>
               <dt className="font-semibold">{t(language, "dataSafety.local")}</dt>
@@ -229,8 +263,8 @@ export function AccountDataPanel({
 
         <div>
           <SectionLabel label={t(language, "accountData.yourData")} />
-          <Card as="section" padding="lg">
-            <p className="text-label leading-5 text-muted-foreground">{t(language, "accountData.dataSummary")}</p>
+          <Card as="section" padding="none" className="p-3 @sm:p-6">
+            <p className="text-label leading-relaxed text-muted-foreground">{t(language, "accountData.dataSummary")}</p>
             <dl className="mt-4 grid grid-cols-2 gap-3">
               <DataCount
                 label={t(language, "accountData.sessions")}
@@ -264,6 +298,7 @@ export function AccountDataPanel({
             title={t(language, "accountData.restoreTitle")}
             body={t(language, "accountData.restoreBody")}
             action={t(language, "accountData.restoreAction")}
+            busy={readingBackup}
             onPress={() => restoreInputRef.current?.click()}
           />
           {restoreError && (
@@ -325,6 +360,7 @@ function DataAction({
   action,
   onPress,
   destructive = false,
+  busy = false,
 }: {
   icon: ReactNode;
   title: string;
@@ -332,10 +368,11 @@ function DataAction({
   action: string;
   onPress: () => void;
   destructive?: boolean;
+  busy?: boolean;
 }) {
   return (
-    <Card as="section">
-      <div className="flex items-start gap-3">
+    <Card as="section" padding="none" className="p-3 @sm:p-4.5">
+      <div className="flex flex-wrap items-start gap-3">
         <span
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
             destructive ? "bg-destructive/10 text-destructive" : "bg-primary/10 text-primary"
@@ -343,15 +380,17 @@ function DataAction({
         >
           {destructive ? <LogOut size={20} aria-hidden="true" /> : icon}
         </span>
-        <div className="min-w-0 flex-1">
-          <h2 className="text-subtitle font-semibold text-foreground">{title}</h2>
-          <p className="mt-1 text-label leading-5 text-muted-foreground">{body}</p>
+        <div className="min-w-0 flex-[1_1_13rem]">
+          <h2 className="text-subtitle font-semibold leading-relaxed text-foreground">{title}</h2>
+          <p className="mt-1 text-label leading-relaxed text-muted-foreground">{body}</p>
         </div>
       </div>
       <Button
         type="button"
         variant="outline"
-        onClick={onPress}
+        onClick={busy ? undefined : onPress}
+        aria-disabled={busy}
+        aria-busy={busy}
         className={`mt-3 w-full text-label ${destructive ? "border-destructive/60 text-destructive" : "border-border bg-card"}`}
       >
         {action}

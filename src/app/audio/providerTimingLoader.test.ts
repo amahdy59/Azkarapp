@@ -7,6 +7,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { PROVIDER_TIMING_INDEX_SHA } from "./providerTimingIndex";
 import { getQuranPlaybackCue } from "./quranTimings";
 import type { ResolvedAudioSegment } from "./audioTypes";
+import records from "./mushafAudio.data.json";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -64,4 +65,44 @@ it("recovers from a corrupt/offline index and respects cancellation", async () =
   const cancelled = new AbortController();
   cancelled.abort();
   expect(await loadProviderQuranTiming(segment, cancelled.signal)).toBeNull();
+});
+
+it("reopens all six exact reciter timings offline after loader restart without reusing another recording", async () => {
+  const { fetcher } = setup();
+  const saved = new Map<string, Response>();
+  vi.stubGlobal("caches", {
+    open: async () => ({
+      match: async (url: string) => saved.get(url)?.clone(),
+      put: async (url: string, response: Response) => saved.set(url, response.clone()),
+      delete: async (url: string) => saved.delete(url),
+    }),
+  });
+  const variants = records.find((record) => record.surah === 2)!.variants;
+  expect(variants).toHaveLength(6);
+  const segments = variants.map(
+    (variant) =>
+      ({
+        sha256: variant.sha256,
+        variantId: variant.id,
+        durationMs: variant.durationMs,
+        quranReference: { surah: 2, ayahStart: 1, ayahEnd: 286 },
+      }) as ResolvedAudioSegment,
+  );
+  const signal = new AbortController().signal;
+  const online = await import("./providerTimingLoader");
+  for (const segment of segments) expect(await online.loadProviderQuranTiming(segment, signal)).not.toBeNull();
+  expect(saved.size).toBe(7); // one index plus six exact-recording annotations
+  vi.resetModules();
+  fetcher.mockClear().mockRejectedValue(new Error("offline"));
+  const restarted = await import("./providerTimingLoader");
+  for (const segment of segments) {
+    const timing = await restarted.loadProviderQuranTiming(segment, signal, true);
+    expect(timing).toMatchObject({ sha256: segment.sha256, variantId: segment.variantId });
+    expect(
+      await restarted.loadProviderQuranTiming({ ...segment, variantId: "different-recording" }, signal, true),
+    ).toBeNull();
+    expect(await restarted.loadProviderQuranTiming({ ...segment, durationMs: 1 }, signal, true)).toBeNull();
+  }
+  expect(await restarted.loadProviderQuranTiming({ ...segments[0]!, sha256: "0".repeat(64) }, signal, true)).toBeNull();
+  expect(fetcher).not.toHaveBeenCalled();
 });

@@ -100,7 +100,7 @@ export function useSettingsHandlers({
       t(selectedLang, "common.reset"),
       t(selectedLang, "common.cancel"),
       () => {
-        resetStoredSettings();
+        if (!resetStoredSettings()) throw new Error(t(selectedLang, "accountData.preferencesSaveError"));
         window.location.reload();
       },
       false,

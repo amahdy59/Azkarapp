@@ -336,13 +336,19 @@ export function PagedQuranListeningReader({
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
+                aria-label={t(language, "quranListening.readingView")}
+                title={t(language, "quranListening.readingView")}
                 className="audio-named-action audio-chrome-btn focus-visible:ring-[3px] focus-visible:ring-ring"
               >
                 <BookOpen size={18} aria-hidden="true" />
                 <span>{t(language, "quranListening.readingView")}</span>
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" aria-label={t(language, "quranListening.readingView")}>
+            <DropdownMenuContent
+              data-audio-options-child=""
+              align="start"
+              aria-label={t(language, "quranListening.readingView")}
+            >
               <DropdownMenuRadioGroup
                 value={readingPane}
                 onValueChange={(value) => setReadingPane(value === "english" ? "english" : "arabic")}

@@ -1,0 +1,79 @@
+/* The caption carries a guaranteed dark backing even over a white photograph. */
+.category-tile {
+  position: relative;
+  isolation: isolate;
+  min-inline-size: 0;
+}
+.category-tile-images {
+  min-block-size: 8rem;
+}
+.category-tile .category-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+.category-tile:has(.category-photo) {
+  --category-caption-ink: white;
+  --category-progress-track: #787878;
+  --category-progress-fill: #ffdf91;
+  align-items: flex-end;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+.category-tile:has(.category-photo) [data-slot="category-icon"] {
+  display: none;
+}
+.category-tile:has(.category-photo) [data-slot="category-copy"] {
+  padding: 0.8rem 1rem;
+  padding-inline-end: 3rem;
+  margin-block-start: 2.4rem;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 74%), rgb(0 0 0 / 86%));
+  position: relative;
+}
+.category-tile:has(.category-photo)
+  [data-slot="category-copy"]
+  :is(.text-foreground, .text-muted-foreground, .text-primary),
+.category-tile:has(.category-photo) .category-chevron {
+  color: var(--category-caption-ink);
+}
+.category-tile:has(.category-photo) .category-chevron {
+  position: absolute;
+  inset-inline-end: 1rem;
+  inset-block-end: 1rem;
+}
+.category-tile:has(.category-photo) [data-slot="category-copy"]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: 2.5rem;
+  background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 74%));
+  pointer-events: none;
+}
+.category-tile:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+@container library-cards (min-width:36rem) {
+  .category-tile-images {
+    min-block-size: 10rem;
+  }
+}
+@media (forced-colors: active) {
+  .category-tile .category-photo {
+    visibility: hidden;
+  }
+  .category-tile:has(.category-photo) [data-slot="category-copy"] {
+    background: Canvas;
+  }
+}
+
+@container library-cards (min-width:55rem) {
+  .category-tile-images {
+    min-block-size: clamp(13.5rem, 21cqi, 17rem);
+  }
+}

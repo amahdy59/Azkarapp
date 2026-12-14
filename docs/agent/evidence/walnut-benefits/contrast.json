@@ -1,0 +1,44 @@
+[
+  {
+    "category": "library-benefits-tool",
+    "width": 390,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 13.5
+  },
+  {
+    "category": "library-benefits-tool",
+    "width": 834,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 11.83
+  },
+  {
+    "category": "library-benefits-tool",
+    "width": 1440,
+    "themeMode": "light",
+    "language": "ar",
+    "contrast": 14.76
+  },
+  {
+    "category": "library-benefits-tool",
+    "width": 390,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 14.35
+  },
+  {
+    "category": "library-benefits-tool",
+    "width": 834,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 13
+  },
+  {
+    "category": "library-benefits-tool",
+    "width": 1440,
+    "themeMode": "dark",
+    "language": "en",
+    "contrast": 15.62
+  }
+]

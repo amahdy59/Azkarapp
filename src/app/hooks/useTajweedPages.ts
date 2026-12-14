@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { fullPageTajweedAvailable } from "../content/tajweedPageAvailability";
 import type { MushafPageTheme } from "../types";
-import type { resolveTajweedPage } from "../content/tajweedPages";
-export type ResolvedTajweedPage = Awaited<ReturnType<typeof resolveTajweedPage>>;
-export type TajweedPageStatus = "off" | "loading" | "saved" | "visit" | "error";
+import type { resolveTajweedPages } from "../content/tajweedPages";
+export type ResolvedTajweedPage = Awaited<ReturnType<typeof resolveTajweedPages>>[number];
+export type TajweedPageStatus = "off" | "loading" | "saved" | "visit" | "error" | "mismatch";
 export function useTajweedPages(enabled: boolean, current: number, facing: number | null, theme: MushafPageTheme) {
   enabled = enabled && fullPageTajweedAvailable();
   const [nonce, setNonce] = useState(0);
@@ -39,12 +39,18 @@ export function useTajweedPages(enabled: boolean, current: number, facing: numbe
         if (!active) return;
         const numbers = [...new Set([current, ...(facing === null ? [] : [facing])])];
         release = service.retainTajweedPages(numbers);
-        const pages = await Promise.all(
-          numbers.map((number) => service.resolveTajweedPage(number, theme, abort.signal)),
-        );
-        if (pages.some((page) => page.generation !== pages[0]?.generation))
-          throw new Error("Tajweed edition changed during preparation");
-        if (active) setState({ key, pages, status: pages.every((page) => page.saved) ? "saved" : "visit" });
+        try {
+          const pages = await service.resolveTajweedPages(numbers, theme, abort.signal);
+          if (active) setState({ key, pages, status: pages.every((page) => page.saved) ? "saved" : "visit" });
+        } catch (error) {
+          abort.abort();
+          if (active)
+            setState({
+              key,
+              pages: [],
+              status: error instanceof service.TajweedEditionMismatch ? "mismatch" : "error",
+            });
+        }
       })
       .catch(() => {
         if (active) setState({ key, pages: [], status: "error" });

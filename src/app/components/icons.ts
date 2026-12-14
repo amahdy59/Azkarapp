@@ -1,9 +1,9 @@
 /**
  * Product icon contract.
  *
- * Every interface icon is sourced from the official Untitled UI line icon
- * package. Legacy aliases keep call sites concise while ensuring the rendered
- * SVGs all come from one design system.
+ * Interface icons use the official Untitled UI line icon package. Product
+ * symbols such as the prayer beads are defined in this shared layer with
+ * matching stroke and sizing. Legacy aliases keep call sites concise.
  */
 export {
   ActivityHeart as Leaf,
@@ -255,5 +255,39 @@ export function PrayerBeads({
     createElement("circle", { cx: "12", cy: "15", r: "1.2", fill: "currentColor" }),
     createElement("path", { d: "M12 16.5v3.5" }),
     createElement("path", { d: "M10 22l2-2 2 2" }),
+  );
+}
+
+/** Prayer beads, drawn within the shared product icon layer. */
+export function Tasbih({
+  size = 20,
+  className,
+  ...props
+}: { size?: number; className?: string } & SVGProps<SVGSVGElement>) {
+  return createElement(
+    "svg",
+    {
+      width: size,
+      height: size,
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: 1.6,
+      className,
+      ...props,
+    },
+    createElement("ellipse", { cx: 12, cy: 9, rx: 7.5, ry: 7.5, strokeWidth: 0.8 }),
+    ...Array.from({ length: 11 }, (_, i) => {
+      const a = (i * Math.PI * 2) / 11 + Math.PI / 2;
+      return createElement("circle", {
+        key: i,
+        cx: 12 + 7.5 * Math.cos(a),
+        cy: 9 + 7.5 * Math.sin(a),
+        r: 1.25,
+        fill: "currentColor",
+        strokeWidth: 0,
+      });
+    }),
+    createElement("path", { d: "M12 17v2m-1 0h2l1 3h-4z", strokeLinecap: "round", strokeLinejoin: "round" }),
   );
 }

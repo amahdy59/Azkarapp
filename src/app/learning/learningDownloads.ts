@@ -1,4 +1,4 @@
-import { clearLearningCache, fetchLearningAsset, learningOfflineStatus } from "./learningAssets";
+import { clearLearningCache, fetchLearningAsset, learningDownloadPlan, learningOfflineStatus } from "./learningAssets";
 import { hasDownloadSpace } from "../content/downloadStorage";
 import { isLearningResourceAvailable } from "./catalogue";
 import { learningEditionId, type LearningResource, type LearningEditionId } from "./types";
@@ -8,6 +8,8 @@ export interface LearningDownload {
   phase: "saving" | "ready" | "failed" | "cancelled";
   completed: number;
   total: number;
+  checking?: boolean;
+  failure?: "space" | "storage";
 }
 let job: LearningDownload | null = null;
 let controller: AbortController | undefined;
@@ -35,26 +37,45 @@ export async function startLearningDownload(resource: LearningResource) {
     phase: "saving",
     completed: 0,
     total: assets.length,
+    checking: true,
   };
   if (!isLearningResourceAvailable(resource)) {
-    publish({ ...next, phase: "failed" });
+    publish({ ...next, checking: false, phase: "failed" });
     return;
   }
   publish(next);
   let completed = 0;
+  let failure: LearningDownload["failure"];
   try {
-    if (!(await hasDownloadSpace(assets.reduce((sum, asset) => sum + asset.bytes, 0))))
+    const plan = await learningDownloadPlan(resource);
+    signal.throwIfAborted();
+    completed = plan.status.savedFiles;
+    if (!plan.status.available) {
+      failure = "storage";
+      throw new Error("Offline storage unavailable");
+    }
+    publish({ ...next, checking: false, completed });
+    const remainingBytes = plan.missingAssets.reduce((sum, asset) => sum + asset.bytes, 0);
+    if (remainingBytes && !(await hasDownloadSpace(remainingBytes))) {
+      failure = "space";
       throw new Error("Insufficient storage");
-    for (const asset of assets) {
+    }
+    signal.throwIfAborted();
+    for (const asset of plan.missingAssets) {
       await fetchLearningAsset(asset, signal, true, learningEditionId(resource));
       signal.throwIfAborted();
-      publish({ ...next, completed: ++completed });
+      publish({ ...next, checking: false, completed: ++completed });
     }
-    if (!(await learningOfflineStatus(resource)).complete) throw new Error("Offline verification failed");
+    const status = await learningOfflineStatus(resource);
+    completed = status.savedFiles;
+    if (!status.complete) {
+      failure = "storage";
+      throw new Error("Offline verification failed");
+    }
     signal.throwIfAborted();
-    publish({ ...next, completed, phase: "ready" });
+    publish({ ...next, checking: false, completed, phase: "ready" });
   } catch {
-    publish({ ...next, completed, phase: signal.aborted ? "cancelled" : "failed" });
+    publish({ ...next, checking: false, completed, failure, phase: signal.aborted ? "cancelled" : "failed" });
   }
 }
 export function cancelLearningDownload() {

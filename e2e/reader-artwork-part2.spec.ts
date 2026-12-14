@@ -1,3 +1,4 @@
+import { chooseLearnOption, expectLearnOptions } from "./helpers/learn-options";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
@@ -65,14 +66,14 @@ for (const config of [
         await expect(page.locator(".curriculum-instruction")).toContainText(lesson.steps[step]!.text[config.language]);
         const choices = page.locator(".worship-view-choices");
         await expect(choices.getByRole("combobox")).toHaveCount(ids.length > 1 ? 1 : 0);
-        if (ids.length > 1) await expect(choices.getByRole("combobox").locator("option")).toHaveCount(ids.length);
+        if (ids.length > 1) await expectLearnOptions(choices.getByRole("combobox"), ids.length);
         for (const id of ids.filter((id) => Boolean(images[id]))) {
           if (ids.length > 1) {
             const picker = choices.getByRole("combobox");
             await picker.focus();
-            await picker.selectOption(id);
+            await chooseLearnOption(picker, id);
             await expect(picker).toBeFocused();
-            await expect(picker).toHaveValue(id);
+            await expect(picker).toHaveAttribute("data-selected-value", id);
             if (config.scale === "100%")
               expect(await picker.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
           }

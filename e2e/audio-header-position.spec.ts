@@ -92,7 +92,7 @@ const scenarios = [
 ] as const;
 
 for (const scenario of scenarios) {
-  test(`top-centered audio identity ${scenario.name} @cross-browser`, async ({ page }, info) => {
+  test(`reference-anchored audio identity ${scenario.name} @cross-browser`, async ({ page }, info) => {
     const player = await openListeningPage(
       page,
       listeningCases[0],
@@ -106,31 +106,13 @@ for (const scenario of scenarios) {
       });
     await page.evaluate(() => document.fonts.ready);
     const header = player.locator(".audio-expanded-header");
-    if ("inline" in scenario) await expect(header).toHaveAttribute("data-audio-header-inline", String(scenario.inline));
+    await expect(header).toHaveAttribute("data-audio-reference-header", "");
     await expectCenteredAudioHeader(player);
-    const geometry = await header.evaluate((node) => {
-      const identity = node.querySelector(".audio-expanded-identity")!.getBoundingClientRect();
-      const stop = node.querySelector(".audio-header-stop")!.getBoundingClientRect();
-      const actions = node.querySelector(".audio-expanded-end-actions")!.getBoundingClientRect();
-      const canvas = node.closest(".audio-player-surface")!.getBoundingClientRect();
-      return {
-        inline: node.getAttribute("data-audio-header-inline") === "true",
-        center: Math.abs(identity.x + identity.width / 2 - canvas.x - canvas.width / 2),
-        row: Math.max(
-          Math.abs(identity.y + identity.height / 2 - stop.y - stop.height / 2),
-          Math.abs(identity.y + identity.height / 2 - actions.y - actions.height / 2),
-        ),
-        below: identity.top >= Math.max(stop.bottom, actions.bottom),
-        clipped: Array.from(node.querySelectorAll(".audio-track-title, .audio-header-reciter")).some(
-          (name) => name.scrollWidth > name.clientWidth + 1,
-        ),
-      };
-    });
-    expect(geometry.center).toBeLessThanOrEqual(1);
-    if (geometry.inline) {
-      expect(geometry.row).toBeLessThanOrEqual(1);
-      expect(geometry.clipped).toBe(false);
-    } else expect(geometry.below).toBe(true);
+    const geometry = await expectCenteredAudioHeader(player);
+    const reading = player.locator(".audio-expanded-reading");
+    const readingBounds = (await reading.boundingBox())!;
+    const dockBounds = (await player.getByTestId("audio-reference-dock").boundingBox())!;
+    expect(readingBounds.y + readingBounds.height).toBeLessThanOrEqual(dockBounds.y + 1);
     await page.screenshot({
       path: `output/playwright/audio-header-top-2026-12-06/${info.project.name}/${scenario.name}.png`,
       scale: "css",
@@ -151,7 +133,7 @@ for (const scenario of scenarios) {
       await page.locator("html").evaluate((node) => {
         node.style.fontSize = "32px";
       });
-      await expect(header).toHaveAttribute("data-audio-header-inline", "false");
+      await expect(header).toHaveAttribute("data-audio-reference-header", "");
       await expectCenteredAudioHeader(player);
       await expect(close).toBeFocused();
       const originalNames = await header.evaluate((node) => ({
@@ -183,12 +165,12 @@ for (const scenario of scenarios) {
       await page.locator("html").evaluate((node) => {
         node.style.fontSize = "16px";
       });
-      await expect(header).toHaveAttribute("data-audio-header-inline", "true");
+      await expect(header).toHaveAttribute("data-audio-reference-header", "");
       // An unusually long reciter must recover below controls, still centered.
       await header.locator(".audio-header-reciter").evaluate((node) => {
         node.textContent = "اسم قارئ طويل لاختبار تعافي المساحة دون تداخل";
       });
-      await expect(header).toHaveAttribute("data-audio-header-inline", "false");
+      await expect(header).toHaveAttribute("data-audio-reference-header", "");
       await expectCenteredAudioHeader(player);
       await expect(close).toBeFocused();
     }
