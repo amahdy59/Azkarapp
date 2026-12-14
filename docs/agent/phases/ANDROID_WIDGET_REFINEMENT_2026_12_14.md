@@ -29,8 +29,12 @@ Each stage is separately reviewable. Run focused tests, native compilation/lint/
 
 The owner now explicitly requests extending the current timing engine for Dhuha/other important timings and completing all widget refinement. Proceed through the already-approved stages sequentially without another planning gate. The supporting engine exposes approximate Dhuha opening (sunrise +20m), closing (Dhuhr -10m), a mid-morning suggestion and dated sunset/next-Fajr night midpoint/last-third instants. The five obligatory prayer times, prayer identities and tracking rules are unchanged. Source evidence and approximate labels are mandatory. This supersedes leaving Dhuha unavailable in W1.
 
-W0 references and W1 native prayer-family implementation/verification are recorded in the [phase report](../reports/ANDROID_WIDGET_REFINEMENT_W1_2026_12_14_REPORT.md) and [requirement ledger](../evidence/widget-program-2026-12-14/REQUIREMENTS.md). Exact Dhuha timing remains a source gate. W2–W4 are approved future stages, not completed work.
+W0 references and W1 native prayer-family implementation/verification are recorded in the [phase report](../reports/ANDROID_WIDGET_REFINEMENT_W1_2026_12_14_REPORT.md) and [requirement ledger](../evidence/widget-program-2026-12-14/REQUIREMENTS.md). The W1 report is historical; its unavailable-Dhuha checkpoint is superseded by the documented approximate timing engine. The subsequent [ecosystem continuation](../reports/ANDROID_WIDGET_ECOSYSTEM_2026_12_14_REPORT.md) implements the remaining provider families, actual progress, native counter actions and gallery, with in-app sequence/counting and device-validation limits recorded explicitly.
 
 ## Reference integrity
 
 All six owner boards are retained under `../evidence/widget-program-2026-12-14/references`, with original names and SHA-256 in `manifest.json`. They are reference-only, never runtime widget backgrounds. The artwork pack README calls its palettes screenshot-derived and native runtime untested. Start with its supplied tintable VectorDrawable; do not package unused full-resolution artwork.
+
+## Owner visual correction
+
+The owner rejects the first ecosystem screenshots and specifically requests high-quality SVG illustrations plus options with and without artwork. Correct the shared reading/companion anatomy, full-width actions and native option controls; import the supplied SVGs with the Android SDK into gradient VectorDrawables. Capture paired Minimal/With artwork variants, themes, directions and enlarged/compact recovery. Prove pin-choice persistence and retain the reference boards. No main merge or deployment is included.

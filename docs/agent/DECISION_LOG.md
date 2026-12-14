@@ -6385,3 +6385,11 @@ After reviewing the Phase 4B closeout and its retained content and audible-timin
 ## Android widget refinement — 14 December 2026
 
 The owner approves the pre-implementation recommendations and requires retaining supplied boards/artwork as references. The [isolated phase](phases/ANDROID_WIDGET_REFINEMENT_2026_12_14.md) records the new metadata-header scope, unchanged provider identities, native dynamic content, three semantic themes and separate durable counting boundary. Work stays on the requested side branch while other integration continues. Source review remains required for an exact Dhuha time; visual approval does not supply a religious timing definition.
+
+## Complete native widget family and supporting timings — 14 December 2026
+
+The owner explicitly requests extending the current engine for Dhuha/other important timings and finishing all widget refinement. This supersedes W1's unavailable-Dhuha choice. Use a source-documented, labelled approximate Dhuha window (sunrise +20m to Dhuhr -10m), a separate mid-morning suggestion and dated sunset-to-next-Fajr night fractions, without changing the five obligatory prayer times. Continue the approved widget stages on the isolated side branch, preserve references and existing provider identities, and reuse the normalized progress/source/native-journal boundaries. No main merge or publication is requested.
+
+## 2026-12-14 — Owner rejects initial widget composition and requests vector variations
+
+The owner identifies mismatched button/menu sizes, spacing/alignment, detached graphics and poor fidelity to the supplied boards. They explicitly request widget options with and without graphics and high-quality SVG assets. Continue on the isolated widget branch. Use original supplied SVGs imported to native Android gradient vectors, provide Minimal/With artwork in gallery and per-instance settings, preserve functional native content and capture both actual variants. This supersedes the temporary PNG fallback for these supported illustrations.

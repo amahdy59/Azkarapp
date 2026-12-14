@@ -52,6 +52,10 @@ Native instrumentation uses an isolated emulator and labelled generated test ton
 
 ## Build
 
+The widget continuation adds reviewed offline Dhikr/Ayah cards, Daily Companion, after-prayer entry, actual routine/Quran progress and direct native Tasbih/Undo on the same side branch. Settings → About → Home-screen widgets opens native renderer previews and pinning. Each placed instance keeps theme/material/density and relevant behavior overrides; daily progress and the active counter session remain shared. Open counting is available for a zero target; new rounds and source-specific after-prayer counting continue in the existing in-app reader. The Android host must be rebuilt to install providers, receivers and native gallery.
+
+Direct widget taps run through NativeCounterStore and the existing receipt-before-ack application recovery. Owner-scope mismatch or changed goal/round retains the journal instead of applying it to unrelated progress. Native counting uses no notification permission, foreground service or polling. The existing notification counter remains a separately started session; an outstanding session must be recovered before a new one can begin.
+
 The side-branch [widget refinement](agent/phases/ANDROID_WIDGET_REFINEMENT_2026_12_14.md) adds a separate responsive live-countdown provider. Existing overview, rail, routine, Quran, Tasbih and Hadith providers keep their identities. This is a native-binary change: install the isolated `-PwidgetPreview` APK for review; a web OTA cannot add it. Host countdown ticking does not keep the app running. Boundary refresh can still be delayed by Android/OEM power policy, and a native Chronometer may continue past zero until that refresh. Timer numeral/seconds formatting follows the host platform; timetable numerals and 12/24-hour formatting can be overridden independently. No exact-alarm permission, foreground service or network polling is added. Dhuha exact-time activation awaits a reviewed definition; sunrise uses the existing calculation. Physical launcher/TalkBack, power and memory acceptance remain separate from emulator evidence.
 
 Install Java 21 and Android SDK platform 36, platform-tools and build-tools. Set `JAVA_HOME` and `ANDROID_HOME` in your environment. Never commit `local.properties`, credentials, keystores or generated web assets.
@@ -111,3 +115,9 @@ Final-polish acceptance check (2026-10-15): platform-tools `adb devices -l` stil
 ## Startup budget accounting
 
 The approved shared Capacitor platform bridge adds 7,844 gzip bytes to the measured initial graph (163,538 → 171,382, +4.8%). The bridge has its own manual chunk so it cannot pull deferred audio catalogs into startup. The measured increase is recorded in scripts/bundle-baseline.json; absolute bundle ceilings remain unchanged.
+
+## Widget artwork and design variations — 14 December 2026
+
+The isolated widget branch imports 15 original owner SVGs with Android SDK Svg2Vector 31.13.0. Gradient VectorDrawables preserve the paths and aspect ratios; no PNG illustration exports are packaged. Run scripts/import-widget-artwork.ps1 after Gradle dependency resolution to reproduce the import. Source SVGs, SHA-256 provenance and generated-vector hashes live in the widget evidence references/artwork-svg directory.
+
+The native gallery and per-instance configuration offer Minimal and With artwork. Gallery pinning passes the selected theme/design through a one-shot explicit callback, verifies the allocated provider, and preserves later configuration. Artwork is supported on spacious Quran, Daily companion, After-prayer and focused prayer cards; compact/expanded prayer timetables stay minimal. Reading-card artwork hides below 280×220dp or above 115% font scale. The native action stays full width with a 48dp minimum height. Artwork occupies a bounded adjacent column, never the text background. Morning/evening/sleep companion graphics use the supplied sunrise/sunset/night SVGs.

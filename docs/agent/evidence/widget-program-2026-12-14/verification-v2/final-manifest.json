@@ -1,0 +1,377 @@
+{
+  "branch": "codex/android-widget-refinement-20261214",
+  "package": "m.azkar.com.widgets.preview",
+  "fixture": "30 November 2026, fixed Cairo projection; native host uses fixture clock; gallery uses real system clock and correctly reports expired times",
+  "apk": {
+    "path": "output/wa-zaker-widgets-preview.apk",
+    "bytes": 13836698,
+    "sha256": "6a6e9e4a4d73375c13b7210cbfabb568ea2182ac0fb57890f0e35b12d58de03d"
+  },
+  "captures": [
+    {
+      "file": "ecosystem/ecosystem-minimal-ar-midnight-9-surface.png",
+      "sha256": "3563b0308eed8b338703e3a4b2d2e2bd41c9ece2ed19ec4eef88c72818d44eea"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-ar-midnight-9-surface.png",
+      "sha256": "1be637d1f1f2bff736097479ddb075ced5417390b5cf1cf89fba93b31118d8a6"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-ar-dark-10-surface.png",
+      "sha256": "e6b6b03a855ea410fe429bd220b26cd9a17b31fed433ca8c61f408c362dc25b2"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-ar-dark-2-surface.png",
+      "sha256": "a7e488b3fe428e1c943bc0a4aa2f1da5255886cc73ab7c440507b918f0a0e660"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-ar-dark-9-surface.png",
+      "sha256": "e807cd044187e85eac6d949e43cb4ea36764e63bc91c0cd5d74664c66e02587d"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-ar-light-10-surface.png",
+      "sha256": "0935ddff2c5fe3cc53442b9b02dbf901a2b699d0b818d87950ef84b4ac7fcd76"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-ar-light-2-surface.png",
+      "sha256": "71e8e3913834ea4f348dbeae063784bced8199ddb92bd113ab139e63cbfac9dd"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-ar-light-9-surface.png",
+      "sha256": "2332835ded3577c1c0193876cb67b664e7020a8a09ca8c3030ce108dba7e6d19"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-ar-midnight-10-surface.png",
+      "sha256": "e4cbc79397e09e1297b34f3e460d22967f8c8bad61a1c6e578c5c4bc10fecf10"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-ar-midnight-2-surface.png",
+      "sha256": "9665076e58292680bb89a004c001e7620f1ea8fa15cc636127a349e247b96e93"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-en-dark-10-surface.png",
+      "sha256": "db06acc121390961d4dac5d37ec63da5cf55c3cd325b5be6b772cdb55f31681f"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-en-dark-2-surface.png",
+      "sha256": "8ad2ca5c00e679b3cc0d140d733cdd5583599f0e5c8dc51fa66b141cab3fd21d"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-en-dark-9-surface.png",
+      "sha256": "21b83898bc6cad6ed65cc2a725ed659c2e5f4970a33a0fba49ab8d6d2645baa8"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-en-light-10-surface.png",
+      "sha256": "27832a30d574e9ccc6e379012d3107f3af41f1942a7d08fd4efe23d48e45ff36"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-en-light-2-surface.png",
+      "sha256": "5cbfa4695c80a08edd0268c3d9be743a4e73b0cdb92fbc82aa9f67062c210d5c"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-en-light-9-surface.png",
+      "sha256": "897b545d31149535e99458d2c1c1ae495ecf56e59b172796859e29f3295ce2e2"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-en-midnight-10-surface.png",
+      "sha256": "51ca76167679df3231faa2faad800d46113e7adf18a68bc17656b971b94f8f4b"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-en-midnight-2-surface.png",
+      "sha256": "425371f87a16ff7d3147390094bbc75b872bb5a2597afb1e61641885cce74e69"
+    },
+    {
+      "file": "ecosystem/ecosystem-artwork-en-midnight-9-surface.png",
+      "sha256": "10417c2829b328f40939425fad51c799c0e61498000ab5fd346389b291fe709a"
+    },
+    {
+      "file": "ecosystem/ecosystem-minimal-ar-dark-10-surface.png",
+      "sha256": "a9b370b7a4435f3462be7df17b7eb873efa75cb505926e0e6d99fcaf65c4d4a9"
+    },
+    {
+      "file": "ecosystem/ecosystem-minimal-ar-dark-2-surface.png",
+      "sha256": "a7e4fd3a7870d0073d0350d8b175e326f867ec45b4a16a89f062712e64f165c8"
+    },
+    {
+      "file": "ecosystem/ecosystem-minimal-ar-dark-9-surface.png",
+      "sha256": "3ded8f5d9ae1f76622784875a41ac7e3c2c0e949b5e6cfabac90f626e72bddf1"
+    },
+    {
+      "file": "ecosystem/ecosystem-minimal-ar-light-10-surface.png",
+      "sha256": "fb980d821f8ab75a280f5dd3c66f65624634e23a694ea91662bc4b0fba74ca3b"
+    },
+    {
+      "file": "ecosystem/ecosystem-minimal-ar-light-2-surface.png",
+      "sha256": "fdaa26032b0851810eecb401464d5a9d7a5ec4206a4f8b432b5f96a81fa188e9"
+    },
+    {
+      "file": "ecosystem/ecosystem-minimal-ar-light-9-surface.png",
+      "sha256": "4ad628f3151acaff81e23c8021b3668100c6159221056e6add897182f14266b2"
+    },
+    {
+      "file": "ecosystem/ecosystem-minimal-ar-midnight-10-surface.png",
+      "sha256": "c58c0216329d444b86d8bdc0cd7efba180f5cb7b04f8cd608d431b8b350b6564"
+    },
+    {
+      "file": "ecosystem/ecosystem-minimal-ar-midnight-2-surface.png",
+      "sha256": "e41803dce98b1da0381316aa099d845ae579c5b443186dcb78cd1866544d3e53"
+    },
+    {
+      "file": "ecosystem/ecosystem-minimal-en-dark-10-surface.png",
+      "sha256": "b93fc704059424acb9029faaa89eccba354f6c35b9b8c3013d8f4c3dfa86af42"
+    },
+    {
+      "file": "ecosystem/ecosystem-minimal-en-dark-2-surface.png",
+      "sha256": "66184afb279623c5a8d6cbe08a2c6f787527322ca6124a9708708728a24448df"
+    },
+    {
+      "file": "ecosystem/ecosystem-minimal-en-dark-9-surface.png",
+      "sha256": "e1b8a72acc8150b3248bfbfe159773865c570cc9a7cc8aefef6c01efbe4b6ece"
+    },
+    {
+      "file": "ecosystem/ecosystem-minimal-en-light-10-surface.png",
+      "sha256": "01116591da443799fb123809c12cc8c085160385bd4128ac49c6e00a0e6fb388"
+    },
+    {
+      "file": "ecosystem/ecosystem-minimal-en-light-2-surface.png",
+      "sha256": "8546e44d5735d718630037ede91096baa0703f77b936969512da438eda4103f4"
+    },
+    {
+      "file": "ecosystem/ecosystem-minimal-en-light-9-surface.png",
+      "sha256": "d2a96a736292a2d1c05cb4f0ea6a50427196e449bc0ebdd1c2cade487366efb8"
+    },
+    {
+      "file": "ecosystem/ecosystem-minimal-en-midnight-10-surface.png",
+      "sha256": "c64043a6013c2b49d997616c4c427456262dcef36c0bfc8eafdefa24fb067406"
+    },
+    {
+      "file": "ecosystem/ecosystem-minimal-en-midnight-2-surface.png",
+      "sha256": "765abecc2844fa444461a1ac596be15e2acd525090d574a90c62476591c28231"
+    },
+    {
+      "file": "ecosystem/ecosystem-minimal-en-midnight-9-surface.png",
+      "sha256": "4342ba300be3646b784e9d7c9ed734c3c038fc0ac637885d1f9ca16b6c681fbe"
+    },
+    {
+      "file": "ecosystem/ar-hadith-dark-solid-surface.png",
+      "sha256": "fa05339cb52638f78006446e9b928dff748d19aec0096811a3c37d62e40f6625"
+    },
+    {
+      "file": "ecosystem/ar-hadith-light-solid-surface.png",
+      "sha256": "971dcb3050e5a82658afbfa4fa5a7df89c60ccf750ffedad8bcc217f4c049e61"
+    },
+    {
+      "file": "ecosystem/ar-hadith-midnight-solid-surface.png",
+      "sha256": "8e8eee990bedb7497eaf991aef55fbcf6ff5359125ad9b214894c664dd9b267d"
+    },
+    {
+      "file": "ecosystem/ar-quran-dark-solid-surface.png",
+      "sha256": "c3e69cb46357b628f691d8f969a497c0a16932e1ad8e12c0e3e746f193e22d8b"
+    },
+    {
+      "file": "ecosystem/ar-quran-light-solid-surface.png",
+      "sha256": "c913e50e68d637d785fa0624917e7ddec2655440fe45eb4d2ca3067e3ed9dcc6"
+    },
+    {
+      "file": "ecosystem/ar-quran-midnight-solid-surface.png",
+      "sha256": "ce8eb7fc02bcfb27f996d1e81327440b015859a7f48355c108701645c413150c"
+    },
+    {
+      "file": "ecosystem/ar-tasbih-dark-solid-surface.png",
+      "sha256": "e2e45eddcbad9fdd8d59a5ff3b9128cb258d522b1486596bb62025b4220e5a06"
+    },
+    {
+      "file": "ecosystem/ar-tasbih-light-solid-surface.png",
+      "sha256": "20a560eb42238d95dac6f98add25e68f80af5b29e08ed47e9664448d83296b70"
+    },
+    {
+      "file": "ecosystem/ar-tasbih-midnight-solid-surface.png",
+      "sha256": "0564a2426c368bcd7536b5fe0c4ba54a17f1b313e9e37b093cc514f0e76c0404"
+    },
+    {
+      "file": "ecosystem/ecosystem-ar-dark-7-surface.png",
+      "sha256": "b3539e296d65cc659a71959314ac7e5b49b47f1b06f4b638ac9c0ea0a3680e09"
+    },
+    {
+      "file": "ecosystem/ecosystem-ar-dark-8-surface.png",
+      "sha256": "2a405652d10e0807173b48b47ed529c0e5ea83196cacbb6c95d177b1d5af3c02"
+    },
+    {
+      "file": "ecosystem/ecosystem-ar-light-7-surface.png",
+      "sha256": "2413d581f91eda6a1c0210df29a2712c7afbaa336d73829b31175d8d2389a002"
+    },
+    {
+      "file": "ecosystem/ecosystem-ar-light-8-surface.png",
+      "sha256": "714b9248583ccb09ec7d82ccb8a6f3370a4e0a8974f15f966aa296fab28d6944"
+    },
+    {
+      "file": "ecosystem/ecosystem-ar-midnight-7-surface.png",
+      "sha256": "40f97f89cb1ff951b1fea43f939d199f8545071ef1213cbc7754cf916b3cf5d5"
+    },
+    {
+      "file": "ecosystem/ecosystem-ar-midnight-8-surface.png",
+      "sha256": "b1f8344b3a01c0b71a6a5e3ec4d27e21bb471ffd56caa0aa233f69c3267a9122"
+    },
+    {
+      "file": "ecosystem/ecosystem-en-dark-7-surface.png",
+      "sha256": "59f1f62e798899cab685ce7d480ba94e7ecf2bcf791757ceeabf6bb81781cc30"
+    },
+    {
+      "file": "ecosystem/ecosystem-en-dark-8-surface.png",
+      "sha256": "6a8d1c86e98ce26f41a7d9caf37c10eb5e1a288d00be602bc91d42f650c30901"
+    },
+    {
+      "file": "ecosystem/ecosystem-en-light-7-surface.png",
+      "sha256": "d3b6e8e87d598ba7864484f2d7af095bae53c5494ebbc7e9897ceabcacc55e42"
+    },
+    {
+      "file": "ecosystem/ecosystem-en-light-8-surface.png",
+      "sha256": "95c28aa59a9f7904abd0f4c80465a0472879d14b6b4bd27ee75fee296b24deeb"
+    },
+    {
+      "file": "ecosystem/ecosystem-en-midnight-7-surface.png",
+      "sha256": "a40b33136f801f49cda64a753bbedab37b5c3b7aaaded52d828fcbe59e4541a0"
+    },
+    {
+      "file": "ecosystem/ecosystem-en-midnight-8-surface.png",
+      "sha256": "e8b219d4b8994eb2a28f19037618b34018a3c6c8a4cea3603fe3a1f8d245ae60"
+    },
+    {
+      "file": "ecosystem/en-hadith-dark-solid-surface.png",
+      "sha256": "85184634393488cc42f47caa650b40e6d2105942b997845b2aa17ef9753a8230"
+    },
+    {
+      "file": "ecosystem/en-hadith-light-solid-surface.png",
+      "sha256": "3b92c53ef6364d3aea51747af5822876aebe035db4ce5aad6cbc5075159af518"
+    },
+    {
+      "file": "ecosystem/en-hadith-midnight-solid-surface.png",
+      "sha256": "02b102682d77fea486c4d54617f917f15c634eeda03760a61f47ecff36635c19"
+    },
+    {
+      "file": "ecosystem/en-quran-dark-solid-surface.png",
+      "sha256": "0de991c938980f38ff888f5440bed8cb33fb5782de3cd2397117c8c72405398a"
+    },
+    {
+      "file": "ecosystem/en-quran-light-solid-surface.png",
+      "sha256": "1d8bebd10ad75828f0f4e025643a63451e46d25ccc62bfe974763d58eb0e4359"
+    },
+    {
+      "file": "ecosystem/en-quran-midnight-solid-surface.png",
+      "sha256": "fa1f9cfb416b7664161103e896728a58f66ff595f5cb227b13d06c77fcbe317c"
+    },
+    {
+      "file": "ecosystem/en-tasbih-dark-solid-surface.png",
+      "sha256": "1cdaa156379592642ab36dd4d79cc68c72596eb52e96d05cc81cdfdab51af847"
+    },
+    {
+      "file": "ecosystem/en-tasbih-light-solid-surface.png",
+      "sha256": "feb161133cef977d05ac92f9c77bf7a3d55059da79aeac674044666f65b49421"
+    },
+    {
+      "file": "ecosystem/en-tasbih-midnight-solid-surface.png",
+      "sha256": "7855a567912f82ad64a20e68c9b62ba2d85032baadf8a80ea96fcd2ca578f3dd"
+    },
+    {
+      "file": "ecosystem/ecosystem-gallery-minimal.png",
+      "sha256": "6f84d51f024082180d23bca33acf958eda7c305943946524241118a488c2dae2"
+    },
+    {
+      "file": "ecosystem/ecosystem-native-gallery.png",
+      "sha256": "e72472e6f13a6e21c481f828cade5240271af802c633be2485c7aa16a136fc88"
+    },
+    {
+      "file": "ecosystem/ecosystem-settings-ar-dark.png",
+      "sha256": "e0343057405aff81e67224e8ec520bf204afae7f53468434d2bf643698a1b6c3"
+    },
+    {
+      "file": "ecosystem/ecosystem-settings-ar-light.png",
+      "sha256": "eac789325b0fdba78a4c60637f9a1dcd913df57522c98df3d6cd20a19641cc4d"
+    },
+    {
+      "file": "ecosystem/ecosystem-settings-ar-midnight.png",
+      "sha256": "acb50b8471cf34c2d0ae59a4654cd1cd3e14b422be18b37a95397da25cef19ee"
+    },
+    {
+      "file": "ecosystem/ecosystem-settings-en-dark.png",
+      "sha256": "f31e8adc15e78a5a2189258fca2977f5655ec55922c0e04391e7103798668d33"
+    },
+    {
+      "file": "ecosystem/ecosystem-settings-en-light.png",
+      "sha256": "947608573da0ad836185128257607aa05b5718a75a24dc451c203b85effa52cd"
+    },
+    {
+      "file": "ecosystem/ecosystem-settings-en-midnight.png",
+      "sha256": "8840f27ba31525ddbd9fc44250139f43d3db0359d941a44779eee1b9f27e6e9f"
+    },
+    {
+      "file": "ecosystem/ecosystem-ar-200-10.png",
+      "sha256": "7bbf1488d29f9c909fafba7471f5d77ea37cd726972c0f715cc056dfa04fdc7f"
+    },
+    {
+      "file": "ecosystem/ecosystem-ar-200-7.png",
+      "sha256": "e1c5a90c882fc38b7372477a60b8a8a15f1faeaf82891f78f2deff46b8630fb2"
+    },
+    {
+      "file": "ecosystem/ecosystem-ar-200-8.png",
+      "sha256": "15d439d9ed43c13426273795e76a8e6866ef0189a444a932ac8b168dccf6aba2"
+    },
+    {
+      "file": "ecosystem/ecosystem-ar-200-9.png",
+      "sha256": "fb4a960b53f3d9ef689569dbfde116acb465011259fd86d345ec2cb90f2c0817"
+    },
+    {
+      "file": "ecosystem/ecosystem-en-200-10.png",
+      "sha256": "beeb6187963628b31248976434af6c7e39201930d57ec7f6c630ef7f8220362a"
+    },
+    {
+      "file": "ecosystem/ecosystem-en-200-7.png",
+      "sha256": "bd68eaf7402b70ed340333e71ac54d3ce5658c08342f4764278e0d48dadbc84b"
+    },
+    {
+      "file": "ecosystem/ecosystem-en-200-8.png",
+      "sha256": "ee270661c241b20d9fbde101f8a6e9b5dea963e4d31805cc210f03b6434e1684"
+    },
+    {
+      "file": "ecosystem/ecosystem-en-200-9.png",
+      "sha256": "bec5d64215b30f87c0ffccb3537bba559552d2b1ee0e0ab120452916724c0e37"
+    },
+    {
+      "file": "ecosystem/ecosystem-quran-compact-ar-1.0.png",
+      "sha256": "6509cbdbc4d58306b88a7615ef8c16aa26898b407b04ad59c5e3742aa5f26b59"
+    },
+    {
+      "file": "ecosystem/ecosystem-quran-compact-ar-2.0.png",
+      "sha256": "949181fe506253439afce2264a2b04c15e29c2af6d34a4de1c5058a613f9f49b"
+    },
+    {
+      "file": "ecosystem/ecosystem-quran-compact-en-1.0.png",
+      "sha256": "c1fb533cf717159919e159a5ff66e85775178b7ffbbbe520d1aeba7c2de2a3f3"
+    },
+    {
+      "file": "ecosystem/ecosystem-quran-compact-en-2.0.png",
+      "sha256": "0148380b18a33c843f41ea42fb223fdf22298c3c7e28fa8bfeb7d11890eb347e"
+    },
+    {
+      "file": "ecosystem/ecosystem-tasbih-ar-1.0.png",
+      "sha256": "52c24a10b5cf1ba0e60b04ebf102552c92bed827b2ce012b3380b04476949edf"
+    },
+    {
+      "file": "ecosystem/ecosystem-tasbih-ar-2.0.png",
+      "sha256": "0b35666a75b5da299e98abeea569b06f29609f8e752f746d0f7d2548e21ab87e"
+    },
+    {
+      "file": "ecosystem/ecosystem-tasbih-en-1.0.png",
+      "sha256": "546a2ebe6153cc127127bd995a504c2311a91f4a68cb07f371bee7433998fe26"
+    },
+    {
+      "file": "ecosystem/ecosystem-tasbih-en-2.0.png",
+      "sha256": "c09fd299c66c421029bbae933989c90e79e009b2357e5eacbb2d88d2e0429c6e"
+    }
+  ],
+  "memoryObservation": {
+    "context": "Early isolated native gallery initialization during instrumentation: 79 Views, 1 Activity, 0 WebViews. This is not steady-state, peak, per-widget or physical-launcher acceptance.",
+    "pssKiB": 52116,
+    "rssKiB": 159056
+  }
+}

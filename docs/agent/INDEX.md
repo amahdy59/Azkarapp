@@ -1,5 +1,9 @@
 # Agent working index
 
+## Isolated widget continuation — 14 December 2026
+
+The owner requests completing the widget families and extending the timing engine. See [the approved widget phase](phases/ANDROID_WIDGET_REFINEMENT_2026_12_14.md), [ecosystem report](reports/ANDROID_WIDGET_ECOSYSTEM_2026_12_14_REPORT.md), and [actual native family gallery](evidence/widget-program-2026-12-14/ecosystem-gallery.html). Work stays on the isolated widget branch; unrelated active phases and production are preserved.
+
 ## Active phase
 
 [Phase 4 — source-confirmed full-page Tajweed integration](phases/TAJWEED_FULL_PAGE_4_2026_12_04.md) follows the owner's request to proceed and independently confirm authentic resources. Source/account/layout/contrast evidence precedes activation; accepted word study and independent active work remain intact.
