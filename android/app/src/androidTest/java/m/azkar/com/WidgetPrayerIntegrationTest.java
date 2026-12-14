@@ -18,7 +18,7 @@ public class WidgetPrayerIntegrationTest {
     @Before public void prepare() throws Exception { harness.prepare(); }
 
     @Test public void responsivePrayerSizesShareGeometryAcrossThemesAndDirections() throws Exception {
-        int[][] sizes = {{128, 80}, {160, 100}, {160, 180}, {340, 100}, {340, 240}, {300, 280}, {340, 280}, {340, 340}};
+        int[][] sizes = {{128, 80}, {160, 100}, {180, 100}, {160, 180}, {340, 100}, {340, 240}, {300, 280}, {340, 280}, {340, 340}};
         for (String language : new String[]{"ar", "en"}) {
             harness.publish(language);
             for (String theme : new String[]{"midnight", "light", "dark"}) {
@@ -172,6 +172,65 @@ public class WidgetPrayerIntegrationTest {
             }
         } finally {
             harness.shell(previous == null ? "settings delete system time_12_24" : "settings put system time_12_24 " + (previous.equals("24") ? "24" : "12"));
+        }
+    }
+
+    @Test public void prayerArtworkAndMinimalVariantsKeepIndependentNativeTextColumns() throws Exception {
+        for(String language:new String[]{"ar","en"}) {
+            harness.publish(language);
+            for(String theme:new String[]{"midnight","light","dark"})for(int[] dimensions:new int[][]{{260,220},{340,240}}) {
+                String kind=dimensions[0]==260?"focus":"overview";
+                try(ActivityScenario<WidgetEvidenceActivity> host=ActivityScenario.launch(harness.review(6,theme,dimensions[0],dimensions[1]))) {
+                    host.onActivity(activity -> {
+                        activity.getSharedPreferences("azkar_widget_instances",0).edit().putString("artwork-"+activity.widgetId,"show").commit();
+                        activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt"));
+                    });
+                    String illustrated="prayer-artwork-"+language+"-"+theme+"-"+kind;
+                    harness.capture(illustrated);
+                    host.onActivity(activity -> {
+                        View art=activity.widget.findViewById(R.id.prayer_artwork);
+                        View text=activity.widget.findViewById(R.id.prayer_summary_text);
+                        assertEquals(View.VISIBLE,art.getVisibility());
+                        assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_NO,art.getImportantForAccessibility());
+                        assertEquals(android.widget.ImageView.ScaleType.FIT_CENTER,((android.widget.ImageView)art).getScaleType());
+                        int[] imageAt=new int[2], textAt=new int[2];art.getLocationOnScreen(imageAt);text.getLocationOnScreen(textAt);
+                        assertTrue("Artwork never overlaps functional text",language.equals("ar")?imageAt[0]+art.getWidth()<=textAt[0]:textAt[0]+text.getWidth()<=imageAt[0]);
+                        WidgetIntegrationTest.assertGeometry(activity.widget);assertHorizontalText(activity.widget);
+                        harness.captureSurface(activity,illustrated+"-surface");
+                        activity.getSharedPreferences("azkar_widget_instances",0).edit().putString("artwork-"+activity.widgetId,"hide").commit();
+                        activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt"));
+                    });
+                    String minimal=illustrated.replace("artwork","minimal");
+                    harness.capture(minimal);
+                    host.onActivity(activity -> {
+                        assertEquals(View.GONE,activity.widget.findViewById(R.id.prayer_artwork).getVisibility());
+                        WidgetIntegrationTest.assertGeometry(activity.widget);assertHorizontalText(activity.widget);
+                        harness.captureSurface(activity,minimal+"-surface");
+                    });
+                }
+            }
+        }
+    }
+
+    @Test public void wideCompactPrayerKeepsLiveCountdownAndTomorrowWithoutClipping() throws Exception {
+        for(String language:new String[]{"ar","en"}) {
+            harness.publish(language);
+            long now=WidgetPlanStore.read(harness.context).optLong("updatedAt");
+            long tomorrow=harness.fixture(language).getJSONArray("prayerDays").getJSONObject(0).getJSONArray("prayers").getJSONObject(4).getLong("at")+1;
+            try(ActivityScenario<WidgetEvidenceActivity> host=ActivityScenario.launch(harness.review(6,"midnight",180,100))) {
+                for(long instant:new long[]{now,tomorrow}) {
+                    host.onActivity(activity -> activity.rerender(instant));
+                    String name="prayer-compact-live-"+language+(instant==now?"":"-tomorrow");
+                    harness.capture(name);
+                    host.onActivity(activity -> {
+                        assertEquals(View.VISIBLE,activity.widget.findViewById(R.id.prayer_countdown_group).getVisibility());
+                        assertTrue(((Chronometer)activity.widget.findViewById(R.id.prayer_countdown)).isCountDown());
+                        assertEquals(View.GONE,activity.widget.findViewById(R.id.prayer_artwork).getVisibility());
+                        WidgetIntegrationTest.assertGeometry(activity.widget);assertHorizontalText(activity.widget);
+                        harness.captureSurface(activity,name+"-surface");
+                    });
+                }
+            }
         }
     }
 }

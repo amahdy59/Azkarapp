@@ -9,7 +9,7 @@ test("owner artwork retains source SVGs and gradient vectors without runtime ras
   const manifest = JSON.parse(
     readFileSync("docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/manifest.json", "utf8"),
   );
-  assert.equal(manifest.entries.length, 15);
+  assert.equal(manifest.entries.length, 18);
   for (const entry of manifest.entries) {
     for (const [path, expected] of [
       [entry.source, entry.sourceSha256],

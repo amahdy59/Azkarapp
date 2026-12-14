@@ -19,18 +19,19 @@ export function packResponsivePrayer(output) {
   const summary = (
     compact,
     overview = false,
-  ) => `<FrameLayout android:id="@+id/prayer_summary" android:layout_width="match_parent" android:layout_height="wrap_content">
-    <ImageView android:id="@+id/prayer_artwork" android:layout_width="64dp" android:layout_height="48dp" android:layout_gravity="end|center_vertical" android:scaleType="fitCenter" android:src="@drawable/wz_mosque_silhouette" android:importantForAccessibility="no" android:visibility="gone"/>
-    <LinearLayout android:id="@+id/prayer_summary_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="${compact ? "start" : "center"}">
-      ${overview ? '<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:baselineAligned="false">' : ""}
-      ${text("prayer_next_label", compact ? 14 : 18, 'android:textStyle="bold" android:gravity="' + (compact ? "start" : "center") + '"').replace('android:layout_width="match_parent"', overview ? 'android:layout_width="wrap_content" android:layout_marginEnd="12dp"' : 'android:layout_width="match_parent"')}
-      ${text("prayer_next_time", compact ? 24 : overview ? 26 : 32, 'android:textStyle="bold" android:gravity="' + (compact ? "start" : "center") + '"' + (overview ? "" : ' android:layout_marginTop="2dp"')).replace('android:layout_width="match_parent"', overview ? 'android:layout_width="wrap_content"' : 'android:layout_width="match_parent"')}
-      ${overview ? "</LinearLayout>" : ""}
+    compactRow = false,
+  ) => `<LinearLayout android:id="@+id/prayer_summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
+    <LinearLayout android:id="@+id/prayer_summary_text" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="${compact && !compactRow ? "start" : "center"}">
+      ${overview || compactRow ? '<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:baselineAligned="false">' : ""}
+      ${text("prayer_next_label", compactRow ? 12 : compact ? 14 : 18, 'android:textStyle="bold" android:gravity="' + (compact && !compactRow ? "start" : "center") + '"').replace('android:layout_width="match_parent"', compactRow ? 'android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="8dp"' : overview ? 'android:layout_width="wrap_content" android:layout_marginEnd="12dp"' : 'android:layout_width="match_parent"')}
+      ${text("prayer_next_time", compactRow ? 22 : compact ? 24 : overview ? 26 : 32, 'android:textStyle="bold" android:gravity="' + (compact && !compactRow ? "start" : "center") + '"' + (overview || compactRow ? "" : ' android:layout_marginTop="2dp"')).replace('android:layout_width="match_parent"', overview || compactRow ? 'android:layout_width="wrap_content"' : 'android:layout_width="match_parent"')}
+      ${overview || compactRow ? "</LinearLayout>" : ""}
       <LinearLayout android:id="@+id/prayer_countdown_group" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="4dp">
         <TextView android:id="@+id/prayer_remaining_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/widget_remaining" android:textSize="13sp" android:layout_marginEnd="6dp" ${attrs}/>${clock()}
       </LinearLayout>
     </LinearLayout>
-  </FrameLayout>`;
+    <ImageView android:id="@+id/prayer_artwork" android:layout_width="${overview ? 96 : 80}dp" android:layout_height="64dp" android:layout_marginStart="8dp" android:scaleType="fitCenter" android:importantForAccessibility="no" android:visibility="gone"/>
+  </LinearLayout>`;
   const strip = () =>
     `<LinearLayout android:id="@+id/prayer_strip" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false">${Array.from(
       { length: 5 },
@@ -55,7 +56,7 @@ export function packResponsivePrayer(output) {
       </LinearLayout>
     </LinearLayout>
   </LinearLayout>`;
-  for (const size of ["compact", "focus", "strip", "overview", "expanded"]) {
+  for (const size of ["compact", "compact_row", "focus", "strip", "overview", "expanded"]) {
     for (const fill of [false, true]) {
       const body =
         size === "strip"
@@ -63,7 +64,7 @@ export function packResponsivePrayer(output) {
           : size === "expanded"
             ? metadata + line(0) + table
             : (size === "overview" ? metadata + line(0) : "") +
-              summary(size === "compact", size === "overview") +
+              summary(size === "compact" || size === "compact_row", size === "overview", size === "compact_row") +
               (size === "overview" ? line(1) + strip() : "");
       emit(
         `android/app/src/main/res/layout/widget_countdown_${size}${fill ? "_fill" : ""}.xml`,

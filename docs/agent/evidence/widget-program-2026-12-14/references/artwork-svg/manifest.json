@@ -106,6 +106,27 @@
       "target": "android/app/src/main/res/drawable/wz_mosque_compact_midnight.xml",
       "targetSha256": "42950832862805a54a9cfda2d12ca33a87c3c0d3389bb08ddf789acef34805d8",
       "bytes": 4796
+    },
+    {
+      "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/light/mosque_arch.svg",
+      "sourceSha256": "3cf6dc18f68331351e7e3dafd78d2c194e9cdac1a3cccaf3325a963b73ddbdca",
+      "target": "android/app/src/main/res/drawable/wz_mosque_arch_light.xml",
+      "targetSha256": "e9872006fee469af465db12855c37a39268e0105659e74e37d3d941af3d511e5",
+      "bytes": 28067
+    },
+    {
+      "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/dark/mosque_arch.svg",
+      "sourceSha256": "e55a80e3a0fefe9780c18952919d481ec3450714fefa6e2d78be4693795e5aa7",
+      "target": "android/app/src/main/res/drawable/wz_mosque_arch_dark.xml",
+      "targetSha256": "b55b48f55c403f56d8aea3ad44aa2ef7e524ff5750f699ed7d9c38d6c6373f46",
+      "bytes": 28067
+    },
+    {
+      "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/night/mosque_arch.svg",
+      "sourceSha256": "e5f165144b6eb5e43ee543b5883712c49643244d67756fb1963edd62022a6705",
+      "target": "android/app/src/main/res/drawable/wz_mosque_arch_midnight.xml",
+      "targetSha256": "a6abf72e15d641d318c888093cab0684fab84f3edcab1587e9940f546c710860",
+      "bytes": 28067
     }
   ]
 }

@@ -42,7 +42,10 @@ final class WidgetPrayerRenderer {
         float scale = context.getResources().getConfiguration().fontScale;
         WidgetPrayerLayout.Size size = WidgetPrayerLayout.select(width, height, scale);
         boolean fill = "fill".equals(prefs.getString("density-" + id, "compact"));
-        RemoteViews views = new RemoteViews(context.getPackageName(), (fill ? FILL_LAYOUTS : LAYOUTS)[size.ordinal()]);
+        boolean compactRow = size == WidgetPrayerLayout.Size.COMPACT && width >= 180 && height >= 100 && scale <= 1.15f;
+        RemoteViews views = new RemoteViews(context.getPackageName(), compactRow
+                ? (fill ? R.layout.widget_countdown_compact_row_fill : R.layout.widget_countdown_compact_row)
+                : (fill ? FILL_LAYOUTS : LAYOUTS)[size.ordinal()]);
         views.setInt(R.id.widget_root, "setLayoutDirection", language.equals("ar") ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         views.setInt(R.id.widget_content, "setBackgroundResource", palette.paperDrawable);
         views.setTextColor(R.id.prayer_recovery, palette.foreground);
@@ -128,8 +131,12 @@ final class WidgetPrayerRenderer {
                     views.setContentDescription(R.id.prayer_summary, context.getString(R.string.widget_next) + ", " + label + ", " + format(context, plan, prefs, id, next));
                     boolean art = WidgetPrayerLayout.artwork(size, width, height, scale, "show".equals(prefs.getString("artwork-" + id, "hide")));
                     views.setViewVisibility(R.id.prayer_artwork, art ? View.VISIBLE : View.GONE);
-                    views.setInt(R.id.prayer_artwork, "setColorFilter", palette.primary);
-                    views.setViewPadding(R.id.prayer_summary_text, art && language.equals("ar") ? dp(context, 72) : 0, 0, art && !language.equals("ar") ? dp(context, 72) : 0, 0);
+                    String mode = WidgetAppearance.mode(context,id);
+                    views.setImageViewResource(R.id.prayer_artwork, mode.equals("light") ? R.drawable.wz_mosque_arch_light : mode.equals("dark") ? R.drawable.wz_mosque_arch_dark : R.drawable.wz_mosque_arch_midnight);
+                    // Transparent SRC_ATOP removes the earlier monochrome tint
+                    // when a host reapplies these views; SVG gradients remain intact.
+                    views.setInt(R.id.prayer_artwork, "setColorFilter", android.graphics.Color.TRANSPARENT);
+                    views.setViewPadding(R.id.prayer_summary_text, 0, 0, 0, 0);
                 }
                 if (size == WidgetPrayerLayout.Size.STRIP || size == WidgetPrayerLayout.Size.OVERVIEW) {
                     JSONArray measured = new JSONArray();
@@ -165,7 +172,7 @@ final class WidgetPrayerRenderer {
                 // Host owns ticking; no per-second application work, image rendering or network.
                 views.setChronometerCountDown(R.id.prayer_countdown, true);
                 views.setChronometer(R.id.prayer_countdown, SystemClock.elapsedRealtime() + next.getLong("at") - now, null, true);
-                views.setViewVisibility(R.id.prayer_countdown_group, height / Math.max(1, scale) < 140 ? View.GONE : View.VISIBLE);
+                views.setViewVisibility(R.id.prayer_countdown_group, !compactRow && height / Math.max(1, scale) < 140 ? View.GONE : View.VISIBLE);
             }
             open(context, views, R.id.widget_content, id, next.getString("route"));
         } catch (Exception unavailable) {
