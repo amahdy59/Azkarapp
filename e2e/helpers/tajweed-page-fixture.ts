@@ -5,23 +5,23 @@ import fixtureKey from "../fixtures/tajweed-manifest-test-key.json" with { type:
 import { tajweedManifestPayload } from "../../src/app/content/tajweedManifestPayload";
 const font = readFileSync("e2e/fixtures/tajweed-page-test-font.woff2");
 const sha = (value: Buffer | string) => createHash("sha256").update(value).digest("hex");
-export function syntheticTajweedPage(page = 42, text = "Fixture word") {
+export function syntheticTajweedPage(page = 42, text = "Fixture word", verse = "2:255") {
   return {
     schema: 1,
     edition: 19,
     page,
     inkHeightEm: 1.1,
-    ayahTexts: { "2:255": "Fixture ayah text from the selected edition" },
+    ayahTexts: { [verse]: "Fixture ayah text from the selected edition" },
     ayahWords: {
-      "2:255": [
+      [verse]: [
         { position: 1, text },
         { position: 2, text: "Second fixture word" },
       ],
     },
     words: [
       {
-        key: "2:255:1",
-        verse: "2:255",
+        key: `${verse}:1`,
+        verse,
         position: 1,
         page,
         line: 1,
@@ -32,8 +32,8 @@ export function syntheticTajweedPage(page = 42, text = "Fixture word") {
         colourGroups: [6],
       },
       {
-        key: "2:255:2",
-        verse: "2:255",
+        key: `${verse}:2`,
+        verse,
         position: 2,
         page,
         line: 1,
@@ -44,8 +44,8 @@ export function syntheticTajweedPage(page = 42, text = "Fixture word") {
         colourGroups: [3],
       },
       {
-        key: "2:255:3",
-        verse: "2:255",
+        key: `${verse}:3`,
+        verse,
         position: 3,
         page,
         line: 1,
@@ -76,8 +76,8 @@ export async function installTajweedFixture(page: Page) {
     requests: 0,
     manifests: 0,
   };
-  const source = (version: number, pageNumber = 42) =>
-    syntheticTajweedPage(pageNumber, version === 1 ? "Fixture word" : "Corrected fixture word");
+  const source = (version: number, pageNumber = 42, verse = "2:255") =>
+    syntheticTajweedPage(pageNumber, version === 1 ? "Fixture word" : "Corrected fixture word", verse);
   // The success fixture binds both editions to the same synthetic glyph metrics.
   await page.route("**/fonts/qcf-v2/*/p42.woff2", async (route) => {
     if (control.offline) return route.abort("internetdisconnected");
@@ -100,8 +100,7 @@ export async function installTajweedFixture(page: Page) {
     });
   });
   const data = (pageNumber = 42) => {
-    const candidate = source(control.version, pageNumber);
-    if (control.mismatch && pageNumber === 42) candidate.words[2]!.line = 2;
+    const candidate = source(control.version, pageNumber, control.mismatch && pageNumber === 42 ? "2:254" : "2:255");
     return JSON.stringify(candidate);
   };
   const descriptor = () => {

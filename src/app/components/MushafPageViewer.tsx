@@ -6,7 +6,7 @@ import {
   MUSHAF_RAIL_WIDTH,
   mushafRailSpace,
 } from "./mushafRailMetrics";
-import { retainQcfFonts } from "../content/qcfMushaf";
+import { isQcfFontReady, loadQcfFont, retainQcfFonts } from "../content/qcfMushaf";
 import { useAyahActivation } from "../hooks/useAyahActivation";
 import { useAyahHover } from "../hooks/useAyahHover";
 import "./mushaf-ayah-interaction.css";
@@ -223,6 +223,10 @@ const MushafTextLine = memo(function MushafTextLine({
   readOnly = false,
   highlightedWord,
   justifyCenter = false,
+  tajweedWeightFilter,
+  v2EndFont,
+  v2EndStroke,
+  baselineOffsetEm = 0,
   onActiveWordChange,
   onAyahAction,
   onAyahContext,
@@ -241,6 +245,10 @@ const MushafTextLine = memo(function MushafTextLine({
   readOnly?: boolean;
   highlightedWord?: PlaybackWord | null;
   justifyCenter?: boolean;
+  tajweedWeightFilter?: string;
+  v2EndFont?: string;
+  v2EndStroke?: string;
+  baselineOffsetEm?: number;
   onActiveWordChange: (word: ActiveWord | null) => void;
   onAyahAction?: (verseKey: string) => void;
   onAyahContext?: (verseKey: string) => void;
@@ -261,6 +269,7 @@ const MushafTextLine = memo(function MushafTextLine({
         style={
           {
             ...(!justifyCenter && { maxWidth: "var(--mushaf-measure, 100%)" }),
+            ...(baselineOffsetEm ? { position: "relative", top: `${baselineOffsetEm.toFixed(4)}em` } : undefined),
             "--cue-arrival": (highlightedWord?.arrivalMs ?? 0) + "ms",
           } as CSSProperties
         }
@@ -274,12 +283,23 @@ const MushafTextLine = memo(function MushafTextLine({
           const key = `${w.verseKey}:${w.position}:${wIdx}`;
           const meaning = meanings.get(`${w.verseKey}:${w.position}`);
 
+          const endStyle: CSSProperties | undefined =
+            useQcfGlyphs && w.qcfCode && v2EndFont && (w.pageNumber === undefined || isQcfFontReady(w.pageNumber))
+              ? {
+                  fontFamily: `"${w.pageNumber ? `qcf-v2-page-${w.pageNumber}` : v2EndFont}", var(--font-mushaf)`,
+                  fontPalette: "normal",
+                  WebkitTextStrokeWidth: v2EndStroke ?? "0px",
+                  WebkitTextStrokeColor: "currentColor",
+                }
+              : undefined;
+
           if (w.isEnd && readOnly) {
             return (
               <span
                 key={key}
                 aria-hidden="true"
                 data-current-ayah-marker={highlightedVerseKey === w.verseKey ? "true" : undefined}
+                style={endStyle}
               >
                 {useQcfGlyphs && w.qcfCode ? (
                   w.qcfCode
@@ -301,7 +321,7 @@ const MushafTextLine = memo(function MushafTextLine({
                 aria-current={highlightedVerseKey === w.verseKey ? "true" : undefined}
                 aria-pressed={onAyahAction ? selectedVerseKey === w.verseKey : undefined}
                 data-current-ayah-marker={highlightedVerseKey === w.verseKey ? "true" : undefined}
-                style={{ lineHeight: "inherit", verticalAlign: "baseline" }}
+                style={{ lineHeight: "inherit", verticalAlign: "baseline", ...endStyle }}
                 aria-label={studyText(language, "select", {
                   reference: formatNumerals(w.verseKey, language),
                 })}
@@ -321,10 +341,11 @@ const MushafTextLine = memo(function MushafTextLine({
             );
           }
 
+          const wordFilter = [tajweedWeightFilter, w.qcfFilter].filter(Boolean).join(" ") || undefined;
           const wordContent =
             useQcfGlyphs && w.qcfCode ? (
               <>
-                <span aria-hidden="true" className="select-none" style={{ filter: w.qcfFilter }}>
+                <span aria-hidden="true" className="select-none" style={{ filter: wordFilter }}>
                   {w.qcfCode}
                 </span>
                 <span className="sr-only">{w.text}</span>
@@ -471,8 +492,35 @@ export function resolveInkAllowance(useQcfGlyphs: boolean, textScale: MushafText
   return Math.min(base * TEXT_SCALE_FACTOR[textScale], MAX_INK_ALLOWANCE);
 }
 
-function useLineFitter(dependencyKey: string, inkAllowance: number, minimumFit = 0.6) {
+type LineFitterOptions = {
+  baselineKey: string;
+  isTajweed: boolean;
+  inkHeightEm?: number;
+  isV2Ready: () => boolean;
+};
+
+function computeV4BaselineOffsetEm(v2Family: string, v4Family: string, sampleCode?: string): number {
+  if (typeof document === "undefined" || !sampleCode) return 0;
+  const ctx = document.createElement("canvas").getContext("2d");
+  if (!ctx) return 0;
+  ctx.direction = "rtl";
+  ctx.font = `100px "${v2Family}"`;
+  const m2 = ctx.measureText(sampleCode);
+  ctx.font = `100px "${v4Family}"`;
+  const m4 = ctx.measureText(sampleCode);
+  const delta =
+    (m2.fontBoundingBoxAscent - m2.fontBoundingBoxDescent - (m4.fontBoundingBoxAscent - m4.fontBoundingBoxDescent)) /
+    200;
+  return Number.isFinite(delta) && Math.abs(delta) < 0.5 ? delta : 0;
+}
+
+function useLineFitter(dependencyKey: string, inkAllowance: number, options?: LineFitterOptions, minimumFit = 0.6) {
   const canvasRef = useRef<HTMLDivElement | null>(null);
+  const v2FitRef = useRef<
+    Map<string, { scale: number; measure: number; viewport: string; available: number; slotHeight: number }>
+  >(new Map());
+  const optionsRef = useRef(options);
+  optionsRef.current = options;
 
   useLayoutEffect(() => {
     const canvas = canvasRef.current;
@@ -569,12 +617,42 @@ function useLineFitter(dependencyKey: string, inkAllowance: number, minimumFit =
       const renderedFontSize = Number.parseFloat(getComputedStyle(first).fontSize);
       const effectiveFit = naturalFontSize > 0 ? renderedFontSize / naturalFontSize : magnification;
       const baseWidest = effectiveFit > 0 ? widest / effectiveFit : widest;
-      const baseLineHeight = effectiveFit > 0 ? lineHeight / effectiveFit : lineHeight;
+      const rawBaseLineHeight = effectiveFit > 0 ? lineHeight / effectiveFit : lineHeight;
       const baseSlotHeight = slotHeight / magnification;
       const baseAvailable = available / magnification;
-      const verticalScale = baseLineHeight > 0 ? (baseSlotHeight * inkAllowance) / baseLineHeight : 1;
-      const measure = Math.min(baseWidest * verticalScale, baseAvailable);
-      const scale = Math.min(Math.max(baseWidest > 0 ? measure / baseWidest : 1, minimumFit), 2.4);
+      const opts = optionsRef.current;
+      const v2Baseline = opts?.isTajweed ? v2FitRef.current.get(opts.baselineKey) : undefined;
+      const reuseV2Baseline =
+        v2Baseline !== undefined &&
+        v2Baseline.viewport === viewport &&
+        Math.abs(v2Baseline.available - baseAvailable) <= 1 &&
+        Math.abs(v2Baseline.slotHeight - baseSlotHeight) <= 1;
+
+      let measure: number;
+      let scale: number;
+      if (reuseV2Baseline) {
+        measure = v2Baseline.measure;
+        scale = v2Baseline.scale;
+      } else {
+        // QCF v4 reports a ~2.59em font box even when inked glyphs span ~1.65-2.13em;
+        // clamp with signed inkHeightEm so turning pages in Tajweed mode stays at v2 scale.
+        const baseLineHeight =
+          opts?.isTajweed && opts.inkHeightEm && opts.inkHeightEm > 0 && naturalFontSize > 0
+            ? Math.min(rawBaseLineHeight, opts.inkHeightEm * naturalFontSize)
+            : rawBaseLineHeight;
+        const verticalScale = baseLineHeight > 0 ? (baseSlotHeight * inkAllowance) / baseLineHeight : 1;
+        measure = Math.min(baseWidest * verticalScale, baseAvailable);
+        scale = Math.min(Math.max(baseWidest > 0 ? measure / baseWidest : 1, minimumFit), 2.4);
+        if (opts && !opts.isTajweed && opts.isV2Ready()) {
+          v2FitRef.current.set(opts.baselineKey, {
+            scale,
+            measure,
+            viewport,
+            available: baseAvailable,
+            slotHeight: baseSlotHeight,
+          });
+        }
+      }
 
       // Single write pass: apply calculated scale and transforms
       page.style.setProperty("--mushaf-measure", `${Math.round(measure * magnification)}px`);
@@ -915,6 +993,38 @@ function MushafPageCanvas({
   const isFloating = isFloatingLayout ?? false;
   const sourceWord = lines.flat().find((word) => word.qcfFont);
   const pageFont = sourceWord?.qcfFont ?? `qcf-v2-page-${pageNumber}`;
+  const [v2Ready, setV2Ready] = useState(() => !useQcfGlyphs || isQcfFontReady(pageNumber));
+  useEffect(() => {
+    if (!useQcfGlyphs) {
+      setV2Ready(false);
+      return;
+    }
+    if (isQcfFontReady(pageNumber)) {
+      setV2Ready(true);
+      return;
+    }
+    setV2Ready(false);
+    let active = true;
+    void loadQcfFont(pageNumber)
+      .then((loaded) => {
+        if (active && loaded) setV2Ready(true);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [pageNumber, useQcfGlyphs]);
+  const v2EndFont = sourceWord && useQcfGlyphs && v2Ready ? `qcf-v2-page-${pageNumber}` : undefined;
+  const v2EndStroke = v2EndFont ? inkStroke : undefined;
+  const sampleGlyph = sourceWord?.qcfCode;
+  const baselineOffsetEm = useMemo(
+    () => (v2EndFont && sampleGlyph ? computeV4BaselineOffsetEm(v2EndFont, pageFont, sampleGlyph) : 0),
+    [v2EndFont, pageFont, sampleGlyph],
+  );
+  const tajweedWeightId = `tajweed-weight-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const tajweedWeightFilter = sourceWord ? `url(#${tajweedWeightId})` : undefined;
+  const tajweedWeightOffset =
+    theme === "light" ? { x: 0.4, y: 0.25 } : theme === "oled" ? { x: 0.28, y: 0.18 } : { x: 0.35, y: 0.2 };
   const showPageFurnitureHead = !focusMode && showPageIdentity && (Boolean(spreadSide) || !isFloating);
   const showPageFurnitureFoot = !focusMode && showPageIdentity && (Boolean(spreadSide) || !isFloating);
   const [activeWord, setActiveWord] = useState<ActiveWord | null>(null);
@@ -961,6 +1071,18 @@ function MushafPageCanvas({
     // measures its previously fitted frame and cancels part of the zoom.
     `${pageNumber}:${useQcfGlyphs}:${pageFont}:${lines.length}:${textScale}`,
     resolveInkAllowance(useQcfGlyphs, textScale),
+    {
+      baselineKey: `${pageNumber}:${textScale}:${useQcfGlyphs}:${spreadSide ?? "single"}`,
+      isTajweed: Boolean(sourceWord),
+      inkHeightEm: sourceWord?.qcfInkHeight,
+      isV2Ready: () =>
+        !useQcfGlyphs ||
+        typeof document.fonts === "undefined" ||
+        isQcfFontReady(pageNumber) ||
+        Array.from(document.fonts).some(
+          (face) => face.family.replace(/^"|"$/g, "") === pageFont && face.status === "loaded",
+        ),
+    },
   );
 
   /* Each page names itself, so a spread is not two anonymous columns under one
@@ -1004,6 +1126,23 @@ function MushafPageCanvas({
         readOnly ? undefined : t(language, "mushaf.pageLabel", { page: formatNumerals(pageNumber, language) })
       }
     >
+      {sourceWord && (
+        <svg aria-hidden="true" focusable="false" width="0" height="0" className="pointer-events-none absolute">
+          <defs>
+            <filter id={tajweedWeightId} x="-15%" y="-25%" width="130%" height="150%" colorInterpolationFilters="sRGB">
+              <feOffset in="SourceGraphic" dx={tajweedWeightOffset.x} dy="0" result="r" />
+              <feOffset in="SourceGraphic" dx={-tajweedWeightOffset.x} dy="0" result="l" />
+              <feOffset in="SourceGraphic" dx="0" dy={tajweedWeightOffset.y} result="d" />
+              <feMerge>
+                <feMergeNode in="r" />
+                <feMergeNode in="l" />
+                <feMergeNode in="d" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+        </svg>
+      )}
       {isOpening ? (
         <div
           className={`mushaf-opening relative flex h-full w-full items-center justify-center ${
@@ -1073,6 +1212,10 @@ function MushafPageCanvas({
                       selectedVerseKey={selectedVerseKey}
                       readOnly={readOnly}
                       highlightedWord={lineHighlight(line.words, highlightedWord)}
+                      tajweedWeightFilter={tajweedWeightFilter}
+                      v2EndFont={v2EndFont}
+                      v2EndStroke={v2EndStroke}
+                      baselineOffsetEm={baselineOffsetEm}
                       onActiveWordChange={handleActiveWordChange}
                       onAyahAction={handleAyahAction}
                       onAyahContext={onAyahContext ? handleAyahContext : undefined}
@@ -1149,6 +1292,10 @@ function MushafPageCanvas({
                     selectedVerseKey={selectedVerseKey}
                     readOnly={readOnly}
                     highlightedWord={lineHighlight(line.words, highlightedWord)}
+                    tajweedWeightFilter={tajweedWeightFilter}
+                    v2EndFont={v2EndFont}
+                    v2EndStroke={v2EndStroke}
+                    baselineOffsetEm={baselineOffsetEm}
                     onActiveWordChange={handleActiveWordChange}
                     onAyahAction={handleAyahAction}
                     onAyahContext={onAyahContext ? handleAyahContext : undefined}

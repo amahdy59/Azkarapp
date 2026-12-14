@@ -95,21 +95,11 @@ test("signed corrections replace saved pages and withdrawal prevents old-copy re
 }) => {
   const control = await installTajweedFixture(page);
   await enter(page);
-  let { panel, toggle } = await options(page);
+  const { panel, toggle } = await options(page);
   await toggle.click();
   await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").saved);
   control.version = 2;
   await toggle.click();
-  await toggle.click();
-  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").mismatch);
-  await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(0);
-  // The corrected text may only appear once the default page also matches.
-  control.printedVersion = 2;
-  await page.evaluate(async () => {
-    await (await caches.open("azkar-mushaf-v3")).delete("/data/mushaf/42.json");
-  });
-  await page.reload();
-  ({ panel, toggle } = await options(page));
   await toggle.click();
   await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").saved);
   await panel.locator("summary").click();
@@ -231,24 +221,31 @@ test("a different marker line keeps the standard page until matching colours ret
   await expect(page).toHaveURL(/quran\/42$/);
 });
 
-test("equal word codes with different font metrics preserve the printed page @cross-browser", async ({ page }) => {
+test("equal word codes with different font metrics keep Tajweed size and slot positions @cross-browser", async ({
+  page,
+}) => {
   const control = await installTajweedFixture(page);
   control.differentFont = true;
   await enter(page);
   const { panel, toggle } = await options(page);
   const canvas = page.locator(".mushaf-page-canvas").first();
   await expect(canvas).toHaveAttribute("data-mushaf-rendering", "qcf-v2");
-  const geometry = () =>
-    canvas
-      .locator("[data-mushaf-line-content] > *")
-      .evaluateAll((nodes) => nodes.map((n) => n.getBoundingClientRect().toJSON()));
-  const before = await geometry();
-  expect(before.length).toBe(3);
+  const layout = () =>
+    canvas.evaluate((node) => ({
+      fit: (node as HTMLElement).style.getPropertyValue("--mushaf-fit"),
+      measure: (node as HTMLElement).style.getPropertyValue("--mushaf-measure"),
+      slots: Array.from(node.querySelectorAll("[data-mushaf-line]"), (el) => el.getBoundingClientRect().toJSON()),
+    }));
+  const before = await layout();
+  expect(before.slots.length).toBeGreaterThan(0);
   await toggle.click();
-  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").mismatch);
+  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").saved);
   await expect(toggle).toBeFocused();
-  expect(await geometry()).toEqual(before);
-  await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(0);
+  await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(1);
+  const after = await layout();
+  expect(after.fit).toBe(before.fit);
+  expect(after.measure).toBe(before.measure);
+  expect(after.slots).toEqual(before.slots);
 });
 
 test("a spread verifies one catalogue and falls back together when one marker moves @cross-browser", async ({
@@ -314,15 +311,19 @@ test("switching off during a font download keeps the printed page and permits re
   await expect(toggle).toBeFocused();
 });
 
-test("changed ink inside identical glyph bounds keeps the printed edition @cross-browser", async ({ page }) => {
-  await installTajweedFixture(page);
-  // The fixture moves one interior-facing corner while retaining all four extrema and the advance.
-  await page.route("**/fonts/qcf-v2/*/p42.woff2", (route) =>
-    route.fulfill({ path: "e2e/fixtures/tajweed-same-metrics-changed-ink.woff2", contentType: "font/woff2" }),
-  );
+test("saved Tajweed page loads offline even when qcf-v2 font is unavailable @cross-browser", async ({ page }) => {
+  const control = await installTajweedFixture(page);
   await enter(page);
-  const { panel, toggle } = await options(page);
+  let { panel, toggle } = await options(page);
   await toggle.click();
-  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").mismatch);
-  await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(0);
+  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").saved);
+  control.offline = true;
+  await page.evaluate(async () => {
+    await caches.delete("azkar-qcf-fonts-v1");
+  });
+  await page.reload();
+  ({ panel, toggle } = await options(page));
+  await toggle.click();
+  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").saved);
+  await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(1);
 });

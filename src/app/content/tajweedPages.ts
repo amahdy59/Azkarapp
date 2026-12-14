@@ -1,13 +1,13 @@
 declare const __TAJWEED_PAGE_BASE__: string;
 import type { MushafPageTheme } from "../types";
-import { loadQcfFont, loadMushafPage, type MushafVerseData } from "./qcfMushaf";
+import { loadMushafPage, type MushafVerseData, type MushafWordTuple } from "./qcfMushaf";
 import {
   readTajweedResource,
   saveTajweedResources,
   removeTajweedPages,
   tajweedStorageRevision,
 } from "./tajweedPageStore";
-import { matchesPrintedFont } from "./matchesPrintedFont";
+import { verifyTajweedFont } from "./matchesPrintedFont";
 import { tajweedPalette, tajweedInkFilter } from "./tajweedPagePresentation";
 import { verifyTajweedManifest, type SignedTajweedManifest } from "./tajweedPageManifest";
 type Identity = { sha256: string; bytes: number };
@@ -270,22 +270,13 @@ export async function maintainSavedTajweedPages(signal: AbortSignal) {
     throw error;
   }
 }
-/** Never substitute a different line, marker, spelling or glyph sequence for the printed page. */
+/** Require the same verse, word position, and ayah-marker sequence as the printed page. */
 export function matchesPrintedPage(source: TajweedPage, printed: readonly MushafVerseData[]) {
   let index = 0;
   for (const verse of printed) {
-    for (const [position, line, end, text, code] of verse.w) {
+    for (const [position, , end] of verse.w) {
       const word = source.words[index++];
-      if (
-        !word ||
-        word.verse !== verse.k ||
-        word.position !== position ||
-        word.line !== line ||
-        Number(word.end) !== end ||
-        word.text !== text ||
-        word.code !== code
-      )
-        return false;
+      if (!word || word.verse !== verse.k || word.position !== position || Number(word.end) !== end) return false;
     }
   }
   return index === source.words.length && index > 0;
@@ -344,7 +335,6 @@ async function resolvePage(
   const data = parseTajweedPage(JSON.parse(new TextDecoder().decode(pageBytes)), page);
   signal.throwIfAborted();
   if (!matchesPrintedPage(data, printed)) rejectMismatch();
-  if (!(await loadQcfFont(page))) throw new TajweedEditionMismatch();
   signal.throwIfAborted();
   const palette = tajweedPalette(theme),
     identity = data.font;
@@ -374,7 +364,7 @@ async function resolvePage(
       const [font] = loaded;
       signal.throwIfAborted();
       if (!font || own !== mutation) throw new Error("Tajweed font unavailable");
-      if (!matchesPrintedFont(page, data.words, family)) rejectMismatch();
+      if (!verifyTajweedFont(data.words, family)) rejectMismatch();
       const duplicate = faces.get(family);
       if (duplicate) {
         duplicate.style.remove();
@@ -408,9 +398,15 @@ async function resolvePage(
   }
   signal.throwIfAborted();
   if (own !== mutation || withdrawn) throw new Error("Tajweed request superseded");
+  const verses = new Map<string, MushafWordTuple[]>();
+  for (const word of data.words) {
+    if (!verses.has(word.verse)) verses.set(word.verse, []);
+    verses.get(word.verse)!.push([word.position, word.line, word.end ? 1 : 0, word.text, word.code]);
+  }
+  const result: MushafVerseData[] = [...verses].map(([k, w]) => ({ k, w }));
   return {
     page,
-    data: printed,
+    data: result,
     qcf: true as const,
     family,
     palette: `--${family}`,
