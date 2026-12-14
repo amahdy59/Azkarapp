@@ -195,9 +195,15 @@ export function compactChunkStringsPlugin(): Plugin {
 
         // Fragment sharing, whole-literal pooling and multibyte table encoding
         // have different minifier and gzip costs; measure actual emitted bytes.
+        const encodedFragments = multibyteCandidates
+          .map((candidate) => compactStringFragments(candidate))
+          .filter((candidate): candidate is string => Boolean(candidate));
         const allEntries = [
           ...[...plainCandidates].map((candidate) => ({ candidate, multibyte: false })),
-          ...[...new Set(multibyteCandidates)].map((candidate) => ({ candidate, multibyte: true })),
+          ...[...new Set([...multibyteCandidates, ...encodedFragments])].map((candidate) => ({
+            candidate,
+            multibyte: true,
+          })),
         ];
         return Promise.all(
           allEntries.map(({ candidate, multibyte }) =>

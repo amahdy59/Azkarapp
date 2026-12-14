@@ -166,3 +166,15 @@ it("compacts multi-byte UTF-8 Arabic passages on non-entry chunks while preservi
   // Entry chunks skip multibyte table decoding so startup remains unchanged.
   expect(compactChunkStringsPlugin().renderChunk.handler(code, { isEntry: true }, {})).toBeUndefined();
 });
+
+it("preserves repeated encoded passages, diacritics and surrogate pairs through final fragment sharing", async () => {
+  const prefix = "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ وَسُبْحَانَ اللَّهِ الْعَظِيمِ 🌙 ".repeat(6);
+  const passages = Array.from({ length: 70 }, (_, index) => prefix + index + " نهاية النص");
+  const code = "result=" + JSON.stringify(passages) + ";";
+  const result = await compactChunkStringsPlugin().renderChunk.handler(code, { isEntry: false }, {});
+  expect(result).toBeDefined();
+  expect(Buffer.byteLength(result.code)).toBeLessThan(Buffer.byteLength(code) - 4096);
+  const context = { result: null };
+  runInNewContext(result.code, context);
+  expect(Array.from(context.result)).toEqual(passages);
+});
