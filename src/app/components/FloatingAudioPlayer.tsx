@@ -258,6 +258,8 @@ export function FloatingAudioPlayer({
   const [timingStatusHost, setTimingStatusHost] = useState<HTMLDivElement | null>(null);
   const [quranPreferencesHost, setQuranPreferencesHost] = useState<HTMLDivElement | null>(null);
   const [optionsOpen, setOptionsOpen] = useState(false);
+  const optionsOpenRef = useRef(optionsOpen);
+  optionsOpenRef.current = optionsOpen;
   const [compactOptionsOpen, setCompactOptionsOpen] = useState(false);
   const compactOptionsCloseRef = useRef<HTMLButtonElement>(null);
   const optionsTrigger = useRef<HTMLButtonElement | null>(null);
@@ -266,7 +268,7 @@ export function FloatingAudioPlayer({
     optionsTrigger.current = node;
     if (node && !focusModeRef.current && focusReturnPending.current) {
       requestAnimationFrame(() => {
-        if (node.isConnected && !focusModeRef.current && focusReturnPending.current) {
+        if (node.isConnected && !focusModeRef.current && !optionsOpenRef.current && focusReturnPending.current) {
           node.focus({ preventScroll: true });
           focusReturnPending.current = document.activeElement !== node;
         }
@@ -275,6 +277,16 @@ export function FloatingAudioPlayer({
   }, []);
   const queueReturnTarget = useRef<HTMLButtonElement | null>(null);
   const optionsContent = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (!optionsOpen) return;
+    const frame = requestAnimationFrame(() => {
+      const panel = optionsContent.current;
+      if (panel && !panel.contains(document.activeElement)) {
+        panel.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus({ preventScroll: true });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [optionsOpen]);
   const optionsFocus = usePopoverOutsideDismiss(
     optionsOpen,
     () => {
@@ -1693,6 +1705,12 @@ export function FloatingAudioPlayer({
                         docked={false}
                         panelRef={optionsContent}
                         data-overlay-surface="contextual"
+                        onOpenAutoFocus={(event) => {
+                          event.preventDefault();
+                          optionsContent.current
+                            ?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
+                            ?.focus({ preventScroll: true });
+                        }}
                         onCloseAutoFocus={(event) => {
                           if (lockingControls.current) event.preventDefault();
                           else if (enteringFocus.current) {
@@ -1712,7 +1730,8 @@ export function FloatingAudioPlayer({
                               // The header lives in a separate portal. Restore its current
                               // trigger after the closing focus scope has been removed.
                               requestAnimationFrame(() => {
-                                if (!focusModeRef.current) optionsTrigger.current?.focus({ preventScroll: true });
+                                if (!focusModeRef.current && !optionsOpenRef.current)
+                                  optionsTrigger.current?.focus({ preventScroll: true });
                               });
                             }
                           }

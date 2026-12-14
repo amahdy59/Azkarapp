@@ -6,5 +6,5 @@ export async function revealAudioReadingOptions(page: Page) {
   await expect(section).toBeVisible();
   if (!(await section.evaluate((node) => (node as HTMLDetailsElement).open)))
     await section.locator(":scope > summary").press("Enter");
-  await expect(section).toHaveAttribute("open", "");
+  await expect(section).toHaveJSProperty("open", true);
 }

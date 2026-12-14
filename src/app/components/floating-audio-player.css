@@ -1966,7 +1966,7 @@ html.high-contrast :is(.audio-compact-card, .audio-player-surface) {
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
 }
-@container audio-surface (max-width: 25rem) {
+@container audio-surface (max-width: 22rem) {
   .floating-audio-player--expanded .audio-expanded-header.audio-reading-header {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4px;
@@ -2047,5 +2047,18 @@ html.high-contrast :is(.audio-compact-card, .audio-player-surface) {
   }
   .audio-reference-settings {
     gap: 8px;
+  }
+}
+
+@container audio-surface (min-width: 22rem) and (max-width: 25rem) {
+  .floating-audio-player--expanded:not([data-canonical-listening]) .audio-expanded-header.audio-reading-header {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .floating-audio-player--expanded:not([data-canonical-listening]) .audio-reading-header > .audio-expanded-identity {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+  .floating-audio-player--expanded:not([data-canonical-listening]) .audio-reading-header > .audio-expanded-end-actions {
+    grid-area: 1 / 2;
   }
 }

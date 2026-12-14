@@ -1,5 +1,20 @@
 [
   {
+    "release": "2026-12-14-phase8-rc6",
+    "ar": [
+      "استمع بمشغّل محسّن يحافظ على التركيز عند فتح قائمة المقاطع، مع عناوين واضحة وأدوات مصحف ملائمة للهاتف واللوحي.",
+      "خصّص صور البطاقات من إعداد موحّد، وتصفّح البطاقات بعناوين أوضح وصور محدّثة.",
+      "واصل جولات المسبحة والمناسبات المتكررة، واحتفظ بعدّك غير المكتمل عند التراجع عن الإكمال.",
+      "استعد تقدّمك ومواضع القراءة والتنزيلات بخيارات أوضح، مع معالجة أفضل للحقول غير الصالحة في النسخ الاحتياطية."
+    ],
+    "en": [
+      "Listen with improved playback controls that preserve focus when reopening the track queue, clearer titles and Mushaf tools sized for phones and tablets.",
+      "Customize card images from one setting and browse cards with clearer titles and updated photos.",
+      "Resume daily Masbaha rounds and recurring occasions while retaining unfinished counts when undoing completion.",
+      "Restore progress, reading positions and downloads through clearer recovery options with improved handling of invalid backup fields."
+    ]
+  },
+  {
     "release": "2026-12-14-phase8-rc5",
     "ar": [
       "استخدم مشغّل الصوت وأدوات المصحف المحسّنة، مع تحكم أوضح بالقفل والتركيز ومؤقت النوم على الهاتف واللوحي.",

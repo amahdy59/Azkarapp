@@ -1,15 +1,15 @@
 {
-  "release": "2026-12-14-phase8-rc5",
+  "release": "2026-12-14-phase8-rc6",
   "ar": [
-    "استخدم مشغّل الصوت وأدوات المصحف المحسّنة، مع تحكم أوضح بالقفل والتركيز ومؤقت النوم على الهاتف واللوحي.",
-    "تحكم بصور البطاقات من مكان واحد، واستمتع بعناوين أوضح وصور جديدة وتفاعل متناسق أثناء التصفح.",
-    "تابع جولات المسبحة والمناسبات المتكررة مع حفظ العدّ غير المكتمل وإمكانية التراجع عن الإكمال.",
-    "استعد تقدمك وقراءاتك وتنزيلاتك بخيارات تعافٍ أوضح، مع تجاهل بيانات الهاتف القديمة والحقول غير الصالحة في النسخ الاحتياطية."
+    "استمع بمشغّل محسّن يحافظ على التركيز عند فتح قائمة المقاطع، مع عناوين واضحة وأدوات مصحف ملائمة للهاتف واللوحي.",
+    "خصّص صور البطاقات من إعداد موحّد، وتصفّح البطاقات بعناوين أوضح وصور محدّثة.",
+    "واصل جولات المسبحة والمناسبات المتكررة، واحتفظ بعدّك غير المكتمل عند التراجع عن الإكمال.",
+    "استعد تقدّمك ومواضع القراءة والتنزيلات بخيارات أوضح، مع معالجة أفضل للحقول غير الصالحة في النسخ الاحتياطية."
   ],
   "en": [
-    "Use the refined audio player and Mushaf tools, with clearer Lock, Focus and sleep timer controls on phones and tablets.",
-    "Control card images in one place and browse refreshed photos, clearer titles and consistent card feedback.",
-    "Continue daily Masbaha rounds and repeated occasions, keeping unfinished counts when you undo completion.",
-    "Recover progress, reading and downloads more easily, while old phone data and invalid backup fields are discarded."
+    "Listen with improved playback controls that preserve focus when reopening the track queue, clearer titles and Mushaf tools sized for phones and tablets.",
+    "Customize card images from one setting and browse cards with clearer titles and updated photos.",
+    "Resume daily Masbaha rounds and recurring occasions while retaining unfinished counts when undoing completion.",
+    "Restore progress, reading positions and downloads through clearer recovery options with improved handling of invalid backup fields."
   ]
 }

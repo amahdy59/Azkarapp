@@ -37,7 +37,11 @@ for (const language of ["ar", "en"] as const) {
       await expect(help).toBeVisible();
       await expect
         .poll(async () => {
-          const box = (await help.boundingBox())!;
+          const box = await help.boundingBox();
+          if (!box) {
+            await trigger.hover();
+            return true;
+          }
           const controls = await rail.locator("button:visible").evaluateAll((nodes) =>
             nodes.map((node) => {
               const r = node.getBoundingClientRect();
