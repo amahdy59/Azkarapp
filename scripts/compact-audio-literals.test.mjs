@@ -178,3 +178,22 @@ test("metadata packing refuses getters, reordered keys and executable initialize
   for (const rows of ["[{a:1,b:2},{b:3,a:4}]", "[{get a(){return 1}}]", "[{a:doSomething()}]"])
     expect(plugin.transform(`export const SURAHS=${rows}`, id)).toBeUndefined();
 });
+
+test.each(["fridayKahf", "baqarahSurah"])(
+  "build packing preserves every %s text byte, page bound and property order",
+  async (name) => {
+    const original = readFileSync(`src/app/content/${name}.ts`, "utf8");
+    const result = compactAudioLiterals().transform(original, `/repo/src/app/content/${name}.ts`);
+    const dependency = (id) =>
+      id === "./contentReview" ? { applyContentReview: (rows) => rows } : { BAQARAH_METADATA: {} };
+    const before = evaluate(original, dependency),
+      after = evaluate(result.code, dependency);
+    expect(after).toEqual(before);
+    expect(JSON.stringify(after)).toBe(JSON.stringify(before));
+    const [plain, compact] = await Promise.all([
+      transformWithEsbuild(original, `${name}.ts`, { minify: true }),
+      transformWithEsbuild(result.code, `${name}.ts`, { minify: true }),
+    ]);
+    expect(Buffer.byteLength(compact.code)).toBeLessThan(Buffer.byteLength(plain.code) - 1000);
+  },
+);

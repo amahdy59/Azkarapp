@@ -284,16 +284,25 @@ test("desktop onboarding keeps related controls within the form measure and clos
   await expect(page.getByTestId("onboarding-get-started")).toBeVisible();
   await expectFormMeasure();
 
-  const [featuresBounds, startBounds] = await Promise.all([
+  const [featuresBounds, resourcesBounds, startBounds] = await Promise.all([
     page.getByTestId("onboarding-feature-list").boundingBox(),
+    page.getByTestId("onboarding-offline-resources").boundingBox(),
     page.getByTestId("onboarding-get-started").boundingBox(),
   ]);
   expect(featuresBounds).not.toBeNull();
+  expect(resourcesBounds).not.toBeNull();
   expect(startBounds).not.toBeNull();
-  if (featuresBounds && startBounds) {
-    const gap = startBounds.y - (featuresBounds.y + featuresBounds.height);
-    expect(gap).toBeGreaterThanOrEqual(16);
-    expect(gap).toBeLessThanOrEqual(32);
+  if (featuresBounds && resourcesBounds && startBounds) {
+    // The reviewed offline disclosure is meaningful content between features
+    // and the action. Both adjacent gaps retain the original spacing bounds.
+    for (const [before, after] of [
+      [featuresBounds, resourcesBounds],
+      [resourcesBounds, startBounds],
+    ] as const) {
+      const gap = after.y - (before.y + before.height);
+      expect(gap).toBeGreaterThanOrEqual(16);
+      expect(gap).toBeLessThanOrEqual(32);
+    }
   }
 
   await page.getByTestId("onboarding-get-started").click();

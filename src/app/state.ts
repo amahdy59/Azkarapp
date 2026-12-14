@@ -368,7 +368,7 @@ export function normalizeMasbahaState(value: unknown): AppStateSnapshot["masbaha
     const parsedItems: Record<
       string,
       { count: number; target: number; laps: number; dayKey?: string; roundId?: string }
-    > = {};
+    > = Object.create(null);
     for (const [id, item] of Object.entries(v.items)) {
       if (id.length > 0 && item && typeof item === "object") {
         const itemObj = item as Record<string, unknown>;

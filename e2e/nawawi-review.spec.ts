@@ -84,10 +84,10 @@ for (const language of ["ar", "en"] as const) {
       "href",
       "https://sunnah.com/nawawi40/16",
     );
-    await expect(page.getByRole("tabpanel").getByRole("link").last()).toHaveAttribute(
-      "href",
-      language === "ar" ? /youtube\.com\/watch/ : /hadithcommentary\.com/,
-    );
+    const sourceUrl = new URL((await page.getByRole("tabpanel").getByRole("link").last().getAttribute("href"))!);
+    expect(sourceUrl.protocol).toBe("https:");
+    expect(sourceUrl.hostname).toBe(language === "ar" ? "www.youtube.com" : "hadithcommentary.com");
+    if (language === "ar") expect(sourceUrl.pathname).toBe("/watch");
     await tabs.first().click();
     const indexTrigger = page.locator(".nawawi-index-trigger button");
     await indexTrigger.click();

@@ -99,7 +99,13 @@ if (script) {
   const js = await (await fetch(new URL(script[1], home.url), { signal: AbortSignal.timeout(20000) })).text();
   deployment.mainScriptSha256 = crypto.createHash("sha256").update(js).digest("hex");
   deployment.embeddedR2Origins = [...new Set(js.match(/https:\/\/[^\s"'`<>]+\.r2\.dev/g) ?? [])];
-  deployment.embedsCustomMediaDomain = js.includes("media.wa-zaker.com");
+  deployment.embedsCustomMediaDomain = [...js.matchAll(/https:\/\/[^\s"'`<>]+/g)].some(([value]) => {
+    try {
+      return new URL(value).hostname === "media.wa-zaker.com";
+    } catch {
+      return false;
+    }
+  });
 }
 fs.writeFileSync(
   `${root}/hosted-samples.json`,

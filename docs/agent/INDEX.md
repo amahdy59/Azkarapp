@@ -2,7 +2,9 @@
 
 ## Active phase — Phase 8 combined candidate, 14 December 2026
 
-[Current bounded phase](phases/PHASE_8_CANDIDATE_2026_12_14.md) owns preview review and clean current-main integration. [Candidate report](reports/PHASE_8_CANDIDATE_2026_12_14_REPORT.md) records combined verification and remaining physical acceptance. Source worktrees are preserved; merge to main and publication remain held.
+[Current bounded phase](phases/PHASE_8_CANDIDATE_2026_12_14.md) owns preview review and clean current-main integration. [Candidate report](reports/PHASE_8_CANDIDATE_2026_12_14_REPORT.md) records combined verification and owner-reported physical acceptance. The draft release candidate is PR #24; source worktrees are preserved. Main merge and publication await exact-commit CI.
+
+The final candidate also includes the approved [shared card-hover slice](phases/CARD_HOVER_CONSISTENCY_2026_12_13.md), its [source report](reports/CARD_HOVER_CONSISTENCY_2026_12_13_REPORT.md) and [visual evidence](evidence/card-hover-consistency-2026-12-13/README.md).
 
 ## Independent domain handoffs
 

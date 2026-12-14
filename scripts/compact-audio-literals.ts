@@ -84,25 +84,26 @@ export function compactAzkarRows(code: string, id: string): string {
   return Buffer.byteLength(indexed) < Buffer.byteLength(plain) ? indexed : plain;
 }
 
-/** Keep authored surah/juz records intact; omit repeated keys only in builds. */
+/** Keep authored Qur'an records intact; omit repeated keys only in builds. */
 function compactSurahMetadata(code: string, id: string) {
   const source = ts.createSourceFile(id, code, ts.ScriptTarget.Latest, true);
   const edits: { start: number; end: number; value: string }[] = [];
   const visit = (node: ts.Node) => {
-    if (
-      ts.isVariableDeclaration(node) &&
-      ts.isIdentifier(node.name) &&
-      ["SURAHS", "JUZS"].includes(node.name.text) &&
-      node.initializer &&
-      ts.isArrayLiteralExpression(node.initializer)
-    ) {
-      const rows = node.initializer.elements;
+    const selected =
+      (ts.isVariableDeclaration(node) &&
+        ts.isIdentifier(node.name) &&
+        ["SURAHS", "JUZS", "VERSES"].includes(node.name.text)) ||
+      (ts.isPropertyAssignment(node) && ts.isIdentifier(node.name) && node.name.text === "mushafPages");
+    let initializer = selected ? (node as ts.VariableDeclaration | ts.PropertyAssignment).initializer : undefined;
+    if (initializer && ts.isAsExpression(initializer)) initializer = initializer.expression;
+    if (initializer && ts.isArrayLiteralExpression(initializer)) {
+      const rows = initializer.elements;
       const first = rows[0];
       if (!first || !ts.isObjectLiteralExpression(first)) return;
       const keys = first.properties.map((property) =>
         ts.isPropertyAssignment(property) && ts.isIdentifier(property.name) ? property.name.text : null,
       );
-      if (keys.some((key) => key === null) || new Set(keys).size !== keys.length) return;
+      if (keys.some((key) => key === null || key === "__proto__") || new Set(keys).size !== keys.length) return;
       const values: string[] = [];
       for (const row of rows) {
         if (!ts.isObjectLiteralExpression(row) || row.properties.length !== keys.length) return;
@@ -120,8 +121,8 @@ function compactSurahMetadata(code: string, id: string) {
         values.push(`[${cells.join(",")}]`);
       }
       edits.push({
-        start: node.initializer.getStart(source),
-        end: node.initializer.end,
+        start: initializer.getStart(source),
+        end: initializer.end,
         value: `[${values.join(",")}].map(([${keys.join(",")}])=>({${keys.join(",")}}))`,
       });
       return;
@@ -144,7 +145,8 @@ export function compactAudioLiterals(): Plugin {
     transform(code, id) {
       const originalCode = code;
       code = compactAzkarRows(code, id);
-      if (id.replaceAll("\\", "/").endsWith("/src/app/content/surahInfo.ts")) return compactSurahMetadata(code, id);
+      if (/\/src\/app\/content\/(surahInfo|fridayKahf|baqarahSurah)\.ts$/.test(id.replaceAll("\\", "/")))
+        return compactSurahMetadata(code, id);
       if (
         !/\/src\/app\/(?:audio\/audioAssets(?:Core|Duas)|content\/(?:azkarCore|fastingRamadan|comprehensiveDuas|inPrayerSupplications|authenticAzkar)|i18n\/(?:ar|en))\.ts$/.test(
           id.replaceAll("\\", "/"),

@@ -268,11 +268,15 @@ test("visible settings controls meet the 44px minimum touch target", async ({ pa
     await page.getByTestId("nav-settings").click();
   }
   await page.getByRole("button", { name: "Accessibility", exact: true }).click();
+  await expect(page.getByRole("heading", { name: /^Accessibility(?: settings)?$/ })).toBeVisible();
 
   const undersized = await page
     .locator("button:visible, a:visible, input:visible, select:visible")
     .evaluateAll((nodes) =>
       nodes.flatMap((node) => {
+        // The settings route retains outgoing chrome during its finite
+        // transition. Measure only the controls still rendered at this frame.
+        if (!node.checkVisibility() || node.closest('[aria-hidden="true"], [inert]')) return [];
         const rect = node.getBoundingClientRect();
         if (Math.round(rect.width) >= 44 && Math.round(rect.height) >= 44) {
           return [];
