@@ -16,8 +16,17 @@ import org.json.JSONObject;
  * Rendering never writes application progress, reading positions or counts. */
 final class WidgetRenderer {
     private WidgetRenderer() {}
+    private static PendingIntent counterAction(Context context, int id, String action) {
+        Intent intent = new Intent(context, WidgetCounterActionReceiver.class).setAction("m.azkar.com.WIDGET_COUNTER_" + action)
+                .setData(android.net.Uri.parse("azkar-widget://counter/" + id + "/" + action)).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
+        return PendingIntent.getBroadcast(context, id, intent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    }
+    private static String number(int value, Context context) {
+        return String.format(context.getResources().getConfiguration().getLocales().get(0), "%d", value);
+    }
     static RemoteViews render(Context original, int family, int id, Bundle options, long now) {
         if (family == 6) return WidgetPrayerRenderer.render(original, id, options, now);
+        if (family >= 7) return WidgetCompanionRenderer.render(original, family, id, options, now);
         android.appwidget.AppWidgetProviderInfo provider = AppWidgetManager.getInstance(original).getAppWidgetInfo(id);
         boolean rail = family == 5 || provider != null && PrayerRailWidget.class.getName().equals(provider.provider.getClassName());
         if (family == 5) family = 0;
@@ -255,6 +264,12 @@ final class WidgetRenderer {
             JSONObject item = items.getJSONObject(i);
             boolean complete = plan.getBoolean("showProgress") && sameZone && now < item.getLong("validUntil") && item.getBoolean("complete");
             String status = context.getString(complete ? R.string.widget_done : i == 3 ? R.string.widget_continue : R.string.widget_start);
+            if (!complete && now < item.getLong("validUntil") && item.optBoolean("started")) status = context.getString(R.string.widget_continue);
+            JSONObject progress = item.optJSONObject("progress");
+            if (!complete && plan.getBoolean("showProgress") && sameZone && now < item.getLong("validUntil")
+                    && progress != null && progress.optInt("done") > 0) {
+                status = context.getString(R.string.widget_continue) + " · " + number(progress.optInt("done"), context) + "/" + number(progress.optInt("total"), context);
+            }
             String label = context.getString(labels[i]);
             if (shortLabels && complete) {
                 android.text.SpannableString marked = new android.text.SpannableString("✓ " + label);
@@ -292,12 +307,26 @@ final class WidgetRenderer {
             views.setTextViewText(R.id.widget_body, minimal ? quran.getString("page") : quran.getString("title"));
             views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, enlarged ? 16 : height < 170 ? 20 : width < 240 ? 23 : 26);
             views.setTextViewText(R.id.widget_details, quran.getString("page") + " · " + quran.getString("juz"));
+            JSONObject progress = quran.optJSONObject("progress");
+            if (!minimal && !compact && plan.getBoolean("showProgress") && now < quran.optLong("validUntil")
+                    && progress != null && progress.optInt("total") > 0) {
+                views.setTextViewText(R.id.widget_details, quran.getString("page") + " · " + quran.getString("juz")
+                        + "\n" + context.getString(R.string.widget_reading_progress, number(progress.optInt("done"), context), number(progress.optInt("total"), context)));
+            }
             views.setViewVisibility(R.id.widget_details, minimal ? View.GONE : View.VISIBLE);
             views.setTextViewText(R.id.widget_action, context.getString(R.string.widget_continue));
             open(context, views, R.id.widget_root, id, quran.getString("route"));
             open(context, views, R.id.widget_action, id, quran.getString("route"));
         } else if (family == 3) {
             JSONObject counter = plan.getJSONObject("counter");
+            JSONObject session = NativeCounterStore.widgetSession(context);
+            if (session != null && !session.optString("ownerScope").equals(counter.optString("ownerScope"))) session = null;
+            if (session != null && session.optString("ownerScope").equals(counter.optString("ownerScope"))) {
+                counter = new JSONObject(counter.toString());
+                counter.put("zikrId", session.getString("selectedZikrId"));
+                counter.put("count", number(session.getInt("count"), context));
+                counter.put("target", number(session.getInt("target"), context));
+            }
             JSONObject source = WidgetContent.find(context, "counters", counter.getString("zikrId"));
             views.setTextColor(R.id.widget_subtitle, palette.foreground);
             views.setTextViewText(R.id.widget_title, context.getString(R.string.widget_tasbih));
@@ -306,13 +335,33 @@ final class WidgetRenderer {
             views.setTextViewText(R.id.widget_body, counter.getString("count"));
             views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, enlarged ? 24 : compact ? 30 : 36);
             views.setTextViewText(R.id.widget_target, context.getString(R.string.widget_of_target, counter.getString("target")));
+            if (counter.optInt("rawTarget", 1) == 0) views.setTextViewText(R.id.widget_target, context.getString(R.string.widget_counter_unlimited));
             views.setTextColor(R.id.widget_target, palette.muted);
-            views.setImageViewBitmap(R.id.widget_ring, WidgetCounterRing.draw(counter.getString("count"), counter.getString("target"), palette));
+            String style = context.getSharedPreferences("azkar_widget_instances", 0).getString("counter-style-" + id, "app");
+            if ("app".equals(style)) style = counter.optString("style", "minimal");
+            views.setImageViewBitmap(R.id.widget_ring, WidgetCounterRing.draw(counter.getString("count"), counter.getString("target"), palette, style));
             views.setTextViewText(R.id.widget_details, context.getString(R.string.widget_saved));
             views.setViewVisibility(R.id.widget_details, View.GONE);
             views.setTextViewText(R.id.widget_action, context.getString(R.string.widget_open_counter));
             open(context, views, R.id.widget_root, id, "#/counter");
             open(context, views, R.id.widget_action, id, "#/counter");
+            views.setTextViewText(R.id.widget_counter_undo, context.getString(R.string.widget_counter_undo));
+            views.setViewVisibility(R.id.widget_counter_undo, width / Math.max(1f, scale) >= 240 ? View.VISIBLE : View.GONE);
+            views.setTextColor(R.id.widget_counter_undo, palette.primary);
+            views.setInt(R.id.widget_counter_undo, "setBackgroundResource", palette.actionDrawable);
+            views.setBoolean(R.id.widget_counter_undo, "setEnabled", false);
+            if (session != null && session.optBoolean("active") && now < counter.optLong("expiresAt")) {
+                views.setOnClickPendingIntent(R.id.widget_counter_undo, counterAction(context, id, "UNDO"));
+                views.setBoolean(R.id.widget_counter_undo, "setEnabled", session.optInt("count") > session.optInt("initialCount"));
+            }
+            if (counter.has("ownerScope") && now < counter.optLong("expiresAt")
+                    && (session == null || session.optBoolean("active"))
+                    && (counter.optInt("rawTarget") == 0 || (session == null ? counter.optInt("rawCount") < counter.optInt("rawTarget") : session.optInt("count") < session.optInt("target")))) {
+                views.setTextViewText(R.id.widget_action, context.getString(R.string.widget_counter_add));
+                views.setOnClickPendingIntent(R.id.widget_action, counterAction(context, id, "ADD"));
+                views.setOnClickPendingIntent(R.id.widget_counter_undo, counterAction(context, id, "UNDO"));
+                views.setBoolean(R.id.widget_counter_undo, "setEnabled", session != null && session.optBoolean("active") && session.optInt("count") > session.optInt("initialCount"));
+            }
         } else {
             JSONObject reading = null;
             JSONArray windows = plan.getJSONArray("readings");
@@ -340,7 +389,7 @@ final class WidgetRenderer {
             views.setOnClickPendingIntent(R.id.widget_content, openReading);
             views.setOnClickPendingIntent(R.id.widget_action, openReading);
         }
-        views.setViewVisibility(R.id.widget_action, family == 4 || !compact ? View.VISIBLE : View.GONE);
+        views.setViewVisibility(R.id.widget_action, family == 4 || family == 3 || !compact ? View.VISIBLE : View.GONE);
     }
 
     private static boolean quotationFits(Context context, String text, int width, int height, int size) {

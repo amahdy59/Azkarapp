@@ -43,7 +43,7 @@ public class WidgetPrayerIntegrationTest {
                                 first.getLocationOnScreen(a); secondColumn.getLocationOnScreen(b);
                                 assertTrue(language.equals("ar") ? a[0] > b[0] : a[0] < b[0]);
                                 assertNull(activity.widget.findViewById(R.id.prayer_summary));
-                                assertEquals("—", ((TextView) activity.widget.findViewById(R.id.timetable_time_2)).getText().toString());
+                                assertFalse(((TextView) activity.widget.findViewById(R.id.timetable_time_2)).getText().toString().contains("—"));
                             }
                         });
                     }

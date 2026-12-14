@@ -23,6 +23,12 @@ const saved = {
 };
 
 describe("durable native counter handoff", () => {
+  it("supports explicitly scoped open counting without weakening legacy notification validation", () => {
+    const open = { ...session, target: 0, count: 124, ownerScope: "a".repeat(64) };
+    expect(parseNativeCounterSession(open)).toEqual(open);
+    expect(applyNativeCounterSession({ ...saved, target: 0 }, open, open.dayKey).count).toBe(124);
+    expect(parseNativeCounterSession({ ...open, ownerScope: undefined })).toBeNull();
+  });
   it("restores only the matching counter, retaining other dhikr and preventing replay after normalization/reload", () => {
     const result = applyNativeCounterSession(saved, session, session.dayKey);
     expect(result.count).toBe(24);

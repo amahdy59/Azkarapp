@@ -13,7 +13,7 @@ import org.json.JSONObject;
 
 /** Read-only projections. Counting remains in the app's normalized durable state. */
 public abstract class WidgetProvider extends AppWidgetProvider {
-    static final Class<?>[] PROVIDERS = {PrayerWidget.class, AzkarWidget.class, QuranWidget.class, TasbihWidget.class, HadithWidget.class, PrayerRailWidget.class, PrayerCountdownWidget.class};
+    static final Class<?>[] PROVIDERS = {PrayerWidget.class, AzkarWidget.class, QuranWidget.class, TasbihWidget.class, HadithWidget.class, PrayerRailWidget.class, PrayerCountdownWidget.class, DhikrWidget.class, AyahWidget.class, DailyCompanionWidget.class, AfterPrayerWidget.class};
     protected abstract int cardIndex();
 
     static boolean validRoute(String route) {
@@ -76,7 +76,7 @@ public abstract class WidgetProvider extends AppWidgetProvider {
     @Override public void onDeleted(Context context, int[] ids) {
         android.content.SharedPreferences.Editor edit = context.getSharedPreferences("azkar_widget_instances", 0).edit();
         for (int id : ids) {
-            for (String key : new String[]{"theme", "material", "density", "calendar", "location", "artwork", "clock", "numerals"}) edit.remove(key + "-" + id);
+            for (String key : new String[]{"theme", "material", "density", "calendar", "location", "artwork", "clock", "numerals", "reading", "counter-style", "companion-mode"}) edit.remove(key + "-" + id);
         }
         edit.apply();
         WidgetRefreshReceiver.schedule(context);
@@ -86,8 +86,12 @@ public abstract class WidgetProvider extends AppWidgetProvider {
 
     static void refreshAll(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
-        WidgetProvider[] providers = {new PrayerWidget(), new AzkarWidget(), new QuranWidget(), new TasbihWidget(), new HadithWidget(), new PrayerRailWidget(), new PrayerCountdownWidget()};
+        WidgetProvider[] providers = {new PrayerWidget(), new AzkarWidget(), new QuranWidget(), new TasbihWidget(), new HadithWidget(), new PrayerRailWidget(), new PrayerCountdownWidget(), new DhikrWidget(), new AyahWidget(), new DailyCompanionWidget(), new AfterPrayerWidget()};
         for (WidgetProvider provider : providers) provider.onUpdate(context, manager,
                 manager.getAppWidgetIds(new ComponentName(context, provider.getClass())));
+    }
+    static void refreshCounter(Context context) {
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        new TasbihWidget().onUpdate(context, manager, manager.getAppWidgetIds(new ComponentName(context, TasbihWidget.class)));
     }
 }

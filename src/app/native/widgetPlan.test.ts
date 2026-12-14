@@ -5,7 +5,26 @@ import { getProgressDayKey } from "../progress";
 import { parseHash } from "../routing";
 
 describe("native widget v2 projection", () => {
-  it("projects calculated sunrise separately without inventing Dhuha or changing the five prayer identities", async () => {
+  it("projects real partial routine progress and an allowlisted precise continuation", async () => {
+    const state = structuredClone(DEFAULT_APP_STATE);
+    const now = new Date("2026-11-30T08:30:00Z");
+    const { getAzkarForMode } = await import("../content/azkarCore");
+    const entries = getAzkarForMode("morning", state.settings.routineModes.morning);
+    state.lastActiveDayKey = getProgressDayKey(now, state.settings.progressDayStartHour);
+    state.completed.morning = [entries[0]!.id];
+    const partial = await buildWidgetPlan(state, now);
+    expect(partial.routines[0]!.progress!.done).toBeGreaterThan(0);
+    expect(parseHash(partial.routines[0]!.route)).toMatchObject({ view: "reader", categoryId: "morning", index: 1 });
+    state.lastActiveDayKey = "2026-11-29";
+    const expired = await buildWidgetPlan(state, now);
+    expect(expired.routines[0]!.progress!.done).toBe(0);
+    expect(parseHash(expired.routines[0]!.route)).toMatchObject({ index: 0 });
+    state.lastActiveDayKey = getProgressDayKey(now, state.settings.progressDayStartHour);
+    state.completed.morning = [];
+    state.partialZikrCounts = { [entries[0]!.id]: 1 };
+    expect((await buildWidgetPlan(state, now)).routines[0]!.started).toBe(true);
+  });
+  it("projects supporting sunrise and approximate Dhuha separately from the five prayer identities", async () => {
     const state = structuredClone(DEFAULT_APP_STATE);
     for (const language of ["ar", "en"] as const) {
       state.settings.language = language;
@@ -17,7 +36,9 @@ describe("native widget v2 projection", () => {
         expect(day.sunrise!.at).toBeGreaterThan(day.prayers[0]!.at);
         expect(day.sunrise!.at).toBeLessThan(day.prayers[1]!.at);
         expect(day.sunrise!.route).toBe("#/home");
-        expect(day).not.toHaveProperty("dhuha");
+        expect(day.dhuha!.at - day.sunrise!.at).toBe(20 * 60_000);
+        expect(day.dhuha!.at).toBeLessThan(day.supportingTimes!.dhuhaEnd!);
+        expect(day.dhuha!.label).toContain("≈");
       }
     }
   });

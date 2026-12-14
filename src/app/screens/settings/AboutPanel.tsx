@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { APP_VERSION, APP_RELEASE } from "../../releaseStamp";
 import {
   BookOpen,
@@ -17,6 +17,7 @@ import ahmedPortrait from "../../../assets/team/ahmed-mahdy.webp";
 import mohamedPortrait from "../../../assets/team/mohamed-hussien.webp";
 import { SUPPORT_EMAILS, supportEmailHref } from "../../supportContact";
 import { t } from "../../i18n";
+import { nativeWidgetGalleryAvailable, openNativeWidgetGallery } from "../../native/widgets";
 import type { AppLanguage } from "../../types";
 import { RowChevron, SectionLabel, SettingsRowItem, SubHeader } from "./SettingsPrimitives";
 
@@ -63,6 +64,7 @@ export function AboutPanel({
   onWhatsNew: () => void;
   onBack: () => void;
 }) {
+  const [widgetFallback, setWidgetFallback] = useState(false);
   return (
     <div className="slide-in-from-right flex h-full flex-col bg-background/50 backdrop-blur-md">
       <SubHeader title={t(language, "about.title")} onBack={onBack} language={language} />
@@ -82,6 +84,22 @@ export function AboutPanel({
           <HelpCircle size={19} aria-hidden="true" />
           {t(language, "about.faq")}
         </Button>
+        {nativeWidgetGalleryAvailable() && (
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full justify-start"
+            onClick={() => void openNativeWidgetGallery().then((opened) => setWidgetFallback(!opened))}
+          >
+            <Sparkles size={19} aria-hidden="true" />
+            {t(language, "widgets.gallery")}
+          </Button>
+        )}
+        {widgetFallback && (
+          <p role="status" className="text-sm text-muted-foreground">
+            {t(language, "widgets.galleryFallback")}
+          </p>
+        )}
 
         <section aria-label={t(language, "about.programmers")} data-testid="about-programmers">
           <SectionLabel label={t(language, "about.programmers")} />

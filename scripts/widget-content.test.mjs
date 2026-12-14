@@ -2,6 +2,27 @@ import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { test } from "vitest";
 import assert from "node:assert/strict";
+import { loadTypeScriptModule } from "./load-typescript-module.mjs";
+
+test("dhikr and ayah widget records preserve complete source text and attribution", () => {
+  const asset = JSON.parse(readFileSync("android/app/src/main/assets/widget-content.json", "utf8"));
+  const { AUTHENTIC_AZKAR_COLLECTION } = loadTypeScriptModule("src/app/content/authenticAzkar.ts");
+  const { RELEVANT_NOW_VERSES } = loadTypeScriptModule("src/app/content/relevantNowVerses.ts");
+  for (const item of AUTHENTIC_AZKAR_COLLECTION) {
+    const entry = asset.dhikr.find((entry) => entry.id === item.id);
+    assert.equal(entry.ar.text, item.textAr);
+    assert.equal(entry.en.text, item.textEn);
+    assert.equal(entry.ar.reference, item.sourceRefAr);
+    assert.equal(entry.en.reference, item.sourceRefEn);
+  }
+  for (const item of RELEVANT_NOW_VERSES) {
+    const entry = asset.ayah.find((entry) => entry.id === item.id);
+    assert.equal(entry.ar.text, item.arabic);
+    assert.equal(entry.en.text, item.english);
+    assert.equal(entry.ar.reference, item.referenceArabic);
+    assert.equal(entry.en.reference, item.reference);
+  }
+});
 
 test("native widget asset is current and preserves every complete reviewed quotation and meaning", () => {
   execFileSync(process.execPath, ["scripts/pack-widget-content.mjs", "--check"], { stdio: "pipe" });

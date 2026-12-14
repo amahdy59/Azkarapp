@@ -14,7 +14,9 @@ public class WidgetReadingActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         String language = "ar".equals(getIntent().getStringExtra("language")) ? "ar" : "en";
-        JSONObject entry = WidgetContent.find(this, "hadith", getIntent().getStringExtra("readingId"));
+        String collection = getIntent().getStringExtra("collection");
+        if (!"dhikr".equals(collection) && !"ayah".equals(collection)) collection = "hadith";
+        JSONObject entry = WidgetContent.find(this, collection, getIntent().getStringExtra("readingId"));
         if (entry == null) { finish(); return; }
         JSONObject reading = entry.optJSONObject(language);
         if (reading == null) { finish(); return; }
@@ -24,12 +26,15 @@ public class WidgetReadingActivity extends Activity {
         Button close = WidgetActivityLayout.button(this, localized.getString(R.string.widget_close));
         close.setOnClickListener(view -> finish());
         root.addView(close);
-        WidgetActivityLayout.text(this, root, localized.getString(R.string.widget_hadith), 20, dark, true);
+        WidgetActivityLayout.text(this, root, localized.getString("ayah".equals(collection) ? R.string.widget_ayah : "dhikr".equals(collection) ? R.string.widget_dhikr_now : R.string.widget_hadith), 20, dark, true);
         WidgetActivityLayout.text(this, root, reading.optString("text"), 25, dark, false);
         WidgetActivityLayout.text(this, root, reading.optString("reference"), 16, dark, false);
+        if (!reading.optString("attribution").isEmpty()) WidgetActivityLayout.text(this, root, reading.optString("attribution"), 14, dark, false);
         if (!reading.optString("grade").isEmpty()) WidgetActivityLayout.text(this, root, reading.optString("grade"), 16, dark, false);
-        WidgetActivityLayout.text(this, root, localized.getString(R.string.widget_meaning), 18, dark, true);
-        WidgetActivityLayout.text(this, root, reading.optString("meaning"), 19, dark, false);
+        if (!reading.optString("meaning").isEmpty()) {
+            WidgetActivityLayout.text(this, root, localized.getString(R.string.widget_meaning), 18, dark, true);
+            WidgetActivityLayout.text(this, root, reading.optString("meaning"), 19, dark, false);
+        }
         String url = entry.optString("url");
         if (url.matches("https://sunnah\\.com/(bukhari|muslim|tirmidhi|nasai):[0-9]+[a-z]?")) {
             Button source = WidgetActivityLayout.button(this, localized.getString(R.string.widget_source_link));

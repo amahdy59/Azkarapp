@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_counter_unlimited">Open count</string>
+    <string name="widget_gallery">Home-screen widgets</string>
+    <string name="widget_pin">Add to home screen</string>
+    <string name="widget_launcher_sizes">Resize and reconfigure placed widgets using your launcher. Layouts adapt to available space and text size.</string>
+    <string name="widget_read_again">Read again</string>
+    <string name="widget_reading_progress">Today: %1$s / %2$s pages</string>
     <string name="widget_prayer_countdown">Prayer times · live countdown</string>
     <string name="widget_remaining">Remaining</string>
     <string name="widget_sunrise">Sunrise</string>
@@ -65,4 +71,18 @@
     <string name="widget_spacing">Card height</string>
     <string name="widget_compact">Fit content</string>
     <string name="widget_fill">Fill widget space</string>
+    <string name="widget_dhikr_now">Dhikr now</string>
+    <string name="widget_ayah">Ayah</string>
+    <string name="widget_companion">Daily companion</string>
+    <string name="widget_after_prayer">After-prayer adhkar</string>
+    <string name="widget_another_reading">Another reading</string>
+    <string name="widget_start_after_prayer">Start adhkar</string>
+    <string name="widget_counter_add">Tasbih +1</string>
+    <string name="widget_counter_undo">Undo</string>
+    <string name="widget_counter_style">Counter design</string>
+    <string name="widget_counter_simple">Simple</string>
+    <string name="widget_counter_beads">Beads</string>
+    <string name="widget_counter_natural">Natural</string>
+    <string name="widget_companion_behavior">Companion routine</string>
+    <string name="widget_companion_smart">Follow time of day</string>
 </resources>

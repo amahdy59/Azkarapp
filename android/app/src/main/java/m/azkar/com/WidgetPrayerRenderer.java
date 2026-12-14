@@ -86,7 +86,7 @@ final class WidgetPrayerRenderer {
                 views.setViewPadding(R.id.prayer_timetable, 0, 0, remainder, 0);
                 int[] order = {0, -1, -2, 1, 2, 3, 4};
                 for (int row = 0; row < order.length; row++) {
-                    JSONObject entry = order[row] >= 0 ? prayers.getJSONObject(order[row]) : order[row] == -1 ? today.optJSONObject("sunrise") : null;
+                    JSONObject entry = order[row] >= 0 ? prayers.getJSONObject(order[row]) : today.optJSONObject(order[row] == -1 ? "sunrise" : "dhuha");
                     String label = entry != null ? entry.getString("label") : context.getString(order[row] == -1 ? R.string.widget_sunrise : R.string.widget_dhuha);
                     String time = entry != null ? format(context, plan, prefs, id, entry) : "—";
                     boolean selected = entry != null && next.getLong("at") == entry.getLong("at") && order[row] >= 0;

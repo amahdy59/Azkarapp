@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_counter_unlimited">عد مفتوح</string>
+    <string name="widget_gallery">أدوات الشاشة الرئيسية</string>
+    <string name="widget_pin">إضافة إلى الشاشة الرئيسية</string>
+    <string name="widget_launcher_sizes">يمكن تغيير الحجم والإعدادات من مشغّل الشاشة الرئيسية. تتكيف الأدوات مع المساحة وحجم الخط.</string>
+    <string name="widget_read_again">قراءة مرة أخرى</string>
+    <string name="widget_reading_progress">اليوم: %1$s / %2$s صفحة</string>
     <string name="widget_prayer_countdown">مواقيت الصلاة · عد تنازلي مباشر</string>
     <string name="widget_remaining">باقٍ</string>
     <string name="widget_sunrise">الشروق</string>
@@ -65,4 +71,18 @@
     <string name="widget_spacing">ارتفاع البطاقة</string>
     <string name="widget_compact">بحسب المحتوى</string>
     <string name="widget_fill">ملء مساحة الأداة</string>
+    <string name="widget_dhikr_now">ذكر الآن</string>
+    <string name="widget_ayah">آية</string>
+    <string name="widget_companion">رفيق يومي</string>
+    <string name="widget_after_prayer">أذكار بعد الصلاة</string>
+    <string name="widget_another_reading">قراءة أخرى</string>
+    <string name="widget_start_after_prayer">ابدأ الأذكار</string>
+    <string name="widget_counter_add">تسبيح +١</string>
+    <string name="widget_counter_undo">تراجع</string>
+    <string name="widget_counter_style">تصميم المسبحة</string>
+    <string name="widget_counter_simple">بسيط</string>
+    <string name="widget_counter_beads">خرز</string>
+    <string name="widget_counter_natural">طبيعي</string>
+    <string name="widget_companion_behavior">ورد الرفيق اليومي</string>
+    <string name="widget_companion_smart">بحسب وقت اليوم</string>
 </resources>

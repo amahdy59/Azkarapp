@@ -44,9 +44,9 @@ final class WidgetPlanStore {
                             || prayer.getLong("at") < from || prayer.getLong("at") >= until) return false;
                 }
                 previous = until;
-                if (day.has("sunrise")) {
-                    JSONObject sunrise = day.getJSONObject("sunrise");
-                    if (!"sunrise".equals(sunrise.getString("id")) || !"#/home".equals(sunrise.getString("route"))
+                for (String supporting : new String[]{"sunrise", "dhuha"}) if (day.has(supporting)) {
+                    JSONObject sunrise = day.getJSONObject(supporting);
+                    if (!supporting.equals(sunrise.getString("id")) || !"#/home".equals(sunrise.getString("route"))
                             || sunrise.getString("label").length() > 100 || sunrise.getString("time").length() > 60
                             || sunrise.getLong("at") < from || sunrise.getLong("at") >= until) return false;
                 }
@@ -60,6 +60,11 @@ final class WidgetPlanStore {
                         || item.getString("label").length() > 120 || item.getLong("validUntil") <= plan.getLong("updatedAt")
                         || item.getLong("validUntil") - plan.getLong("updatedAt") > 26 * 3600000L) return false;
                 item.getBoolean("complete");
+                if (item.has("progress")) {
+                    JSONObject progress = item.getJSONObject("progress");
+                    if (progress.getInt("done") < 0 || progress.getInt("total") < 0
+                            || progress.getInt("done") > progress.getInt("total") || progress.getInt("total") > 10000) return false;
+                }
             }
             JSONObject quran = plan.getJSONObject("quran"), counter = plan.getJSONObject("counter");
             if (!quran.getString("route").matches("#/quran/([1-9]|[1-9][0-9]|[1-5][0-9]{2}|60[0-4])")
@@ -67,6 +72,13 @@ final class WidgetPlanStore {
                     || quran.getString("juz").length() > 100 || counter.getString("count").length() > 20
                     || counter.getString("target").length() > 20
                     || counter.getString("zikrId").length() > 100) return false;
+            if (counter.has("ownerScope")) {
+                if (!counter.getString("ownerScope").matches("[a-f0-9]{64}")
+                        || counter.getLong("rawCount") < 0 || counter.getLong("rawTarget") < 0 || counter.getLong("laps") < 0
+                        || !counter.getString("dayKey").matches("\\d{4}-\\d{2}-\\d{2}")
+                        || counter.getLong("expiresAt") <= plan.getLong("updatedAt")
+                        || counter.getLong("expiresAt") - plan.getLong("updatedAt") > 27 * 3600000L) return false;
+            }
             JSONArray readings = plan.getJSONArray("readings");
             if (readings.length() < 1 || readings.length() > 600) return false;
             previous = 0;

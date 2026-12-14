@@ -5,6 +5,7 @@ const readings = JSON.parse(readFileSync("src/app/content/homeReminderReadings.j
 const { RELEVANT_NOW_LIBRARY } = loadTypeScriptModule("src/app/content/relevantNowLibrary.ts");
 const { AUTHENTICATED_REMINDER_LIBRARY } = loadTypeScriptModule("src/app/content/authenticatedReminders.ts");
 const { AUTHENTIC_AZKAR_COLLECTION } = loadTypeScriptModule("src/app/content/authenticAzkar.ts");
+const { RELEVANT_NOW_VERSES } = loadTypeScriptModule("src/app/content/relevantNowVerses.ts");
 // Use complete existing readings only. Shortness is a presentation filter,
 // never permission to abbreviate, rewrite or combine narrations.
 const hadith = [...RELEVANT_NOW_LIBRARY, ...AUTHENTICATED_REMINDER_LIBRARY]
@@ -40,7 +41,25 @@ const counters = AUTHENTIC_AZKAR_COLLECTION.map(({ id, shortNameAr, shortNameEn 
   en: shortNameEn,
 }));
 const outputs = [
-  ["android/app/src/main/assets/widget-content.json", { version: 1, hadith, counters }],
+  [
+    "android/app/src/main/assets/widget-content.json",
+    {
+      version: 1,
+      hadith,
+      counters,
+      dhikr: AUTHENTIC_AZKAR_COLLECTION.map((item) => ({
+        id: item.id,
+        ar: { text: item.textAr, reference: item.sourceRefAr, meaning: item.hadithTextAr, grade: item.hadithGradeAr },
+        en: { text: item.textEn, reference: item.sourceRefEn, meaning: item.hadithTextEn, grade: item.hadithGradeEn },
+        url: item.sourceUrl ?? "",
+      })),
+      ayah: RELEVANT_NOW_VERSES.map((item) => ({
+        id: item.id,
+        ar: { text: item.arabic, reference: item.referenceArabic },
+        en: { text: item.english, reference: item.reference, attribution: "Pickthall" },
+      })),
+    },
+  ],
   ["src/app/native/widgetHadithIndex.json", hadith.map(({ id, contexts }) => ({ id, contexts }))],
 ];
 for (const [path, value] of outputs) {

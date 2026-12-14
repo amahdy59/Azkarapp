@@ -3,6 +3,7 @@ import { Capacitor, registerPlugin } from "@capacitor/core";
 import { App as NativeApp } from "@capacitor/app";
 import { isNativeAndroid } from "../native/platform";
 import { applyNativeCounterSession, parseNativeCounterSession } from "../native/counterSession";
+import { counterOwnerScope } from "../native/counterScope";
 import { saveAppState } from "../state";
 import { refreshNativeNotificationPermission } from "../native/reminders";
 import { getProgressDayKey, millisecondsUntilNextProgressDay } from "../progress";
@@ -40,7 +41,15 @@ export function useNativeCounter(
           if (raw) {
             const session = parseNativeCounterSession(raw);
             if (!session) throw new Error("Invalid native counter handoff");
+            const ownerProfile = latest.current.snapshot.profile;
+            if (session.ownerScope && session.ownerScope !== (await counterOwnerScope(ownerProfile)))
+              throw new Error("Counter belongs to another local account; retained for its owner");
             const { snapshot: current, onRestore } = latest.current;
+            if (
+              current.profile.accountUserId !== ownerProfile.accountUserId ||
+              current.profile.isGuest !== ownerProfile.isGuest
+            )
+              throw new Error("Account changed during counter recovery; journal retained");
             const restored = applyNativeCounterSession(
               current.masbahaState,
               session,

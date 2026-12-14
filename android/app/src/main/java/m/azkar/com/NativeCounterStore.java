@@ -67,12 +67,13 @@ final class NativeCounterStore {
             return;
         }
         int count = session.getInt("count"), target = session.getInt("target");
-        if ("counter-add".equals(action)) count = Math.min(target, count + 1);
-        else if ("counter-undo".equals(action)) count = Math.max(0, count - 1);
+        if ("counter-add".equals(action)) count = Math.min(target > 0 ? target : 1000000000, count + 1);
+        else if ("counter-undo".equals(action)) count = Math.max(session.optBoolean("widget") ? session.getInt("initialCount") : 0, count - 1);
         else return;
         session.put("count", count);
         save(context, session); // A rate-limited/dropped visual update never loses a tap.
-        render(context, session);
+        if (!session.optBoolean("widget")) render(context, session);
+        if (session.optBoolean("widget")) WidgetProvider.refreshCounter(context);
     }
 
     static synchronized JSONObject take(Context context) throws Exception {
@@ -85,8 +86,40 @@ final class NativeCounterStore {
     static synchronized void acknowledge(Context context, String id) throws Exception {
         JSONObject session = read(context);
         if (session != null && !session.optBoolean("active") && session.getString("sessionId").equals(id)) {
-            if (!preferences(context).edit().remove("session").commit()) throw new IllegalStateException("Counter acknowledgment failed");
+            if (!preferences(context).edit().putString("last-widget-receipt", session.optBoolean("widget") ? id : "").remove("session").commit()) throw new IllegalStateException("Counter acknowledgment failed");
         }
+    }
+
+    static synchronized JSONObject widgetSession(Context context) {
+        try {
+            JSONObject session = read(context);
+            return session != null && session.optBoolean("widget") ? session : null;
+        } catch (Exception unavailable) { return null; }
+    }
+
+    static synchronized String widgetAdd(Context context, JSONObject counter, String language) throws Exception {
+        JSONObject session = read(context);
+        if (session != null) {
+            if (!session.optBoolean("widget") || !session.optBoolean("active")
+                    || !session.optString("ownerScope").equals(counter.optString("ownerScope"))) return null;
+            action(context, session.getString("sessionId"), "counter-add");
+            return session.getString("sessionId");
+        }
+        String receipt = preferences(context).getString("last-widget-receipt", "");
+        if (!receipt.isEmpty() && !receipt.equals(counter.optString("nativeSessionId"))) return null;
+        if (counter.getLong("rawCount") > 1000000000L || counter.getLong("rawTarget") > 100000L || counter.getLong("laps") > Integer.MAX_VALUE) return null;
+        int count = counter.getInt("rawCount"), target = counter.getInt("rawTarget"), laps = counter.getInt("laps");
+        long expires = counter.getLong("expiresAt"), now = System.currentTimeMillis();
+        String scope = counter.getString("ownerScope"), zikr = counter.getString("zikrId"), day = counter.getString("dayKey");
+        if (target < 0 || target > 100000 || count < 0 || (target > 0 && count >= target) || count >= 1000000000 || laps < 0
+                || expires <= now || expires > now + 27 * 3600000L || !scope.matches("[a-f0-9]{64}")
+                || !day.matches("\\d{4}-\\d{2}-\\d{2}") || WidgetContent.find(context, "counters", zikr) == null) return null;
+        session = new JSONObject().put("sessionId", UUID.randomUUID().toString()).put("selectedZikrId", zikr)
+                .put("dayKey", day).put("language", language).put("count", count + 1).put("initialCount", count)
+                .put("target", target).put("laps", laps).put("expiresAt", expires).put("active", true).put("widget", true).put("ownerScope", scope);
+        save(context, session);
+        WidgetProvider.refreshCounter(context);
+        return session.getString("sessionId");
     }
 
     private static PendingIntent command(Context context, JSONObject session, String action, int request) throws Exception {

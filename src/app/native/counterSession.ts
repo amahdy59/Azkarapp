@@ -3,6 +3,7 @@ import { AUTHENTIC_AZKAR_COLLECTION } from "../content/authenticAzkar";
 import type { AppStateSnapshot } from "../types";
 
 export interface NativeCounterSession {
+  ownerScope?: string;
   sessionId: string;
   selectedZikrId: string;
   dayKey: string;
@@ -16,6 +17,8 @@ export interface NativeCounterSession {
 export function parseNativeCounterSession(value: unknown): NativeCounterSession | null {
   if (!value || typeof value !== "object") return null;
   const v = value as Record<string, unknown>;
+  if (v.ownerScope !== undefined && (typeof v.ownerScope !== "string" || !/^[a-f0-9]{64}$/.test(v.ownerScope)))
+    return null;
   if (
     typeof v.sessionId !== "string" ||
     !/^[a-zA-Z0-9-]{1,80}$/.test(v.sessionId) ||
@@ -26,10 +29,10 @@ export function parseNativeCounterSession(value: unknown): NativeCounterSession 
     ![v.count, v.initialCount, v.target, v.laps].every(
       (n) => typeof n === "number" && Number.isSafeInteger(n) && n >= 0,
     ) ||
-    (v.target as number) < 1 ||
+    ((v.target as number) < 1 && v.ownerScope === undefined) ||
     (v.target as number) > 100_000 ||
-    (v.count as number) > (v.target as number) ||
-    (v.initialCount as number) > (v.target as number)
+    ((v.target as number) > 0 &&
+      ((v.count as number) > (v.target as number) || (v.initialCount as number) > (v.target as number)))
   )
     return null;
   return v as unknown as NativeCounterSession;
@@ -63,7 +66,10 @@ export function applyNativeCounterSession(
   }
   const count = Math.max(
     0,
-    Math.min(session.target, (item?.count ?? session.initialCount) + session.count - session.initialCount),
+    Math.min(
+      session.target || Number.MAX_SAFE_INTEGER,
+      (item?.count ?? session.initialCount) + session.count - session.initialCount,
+    ),
   );
   const result = { count, target: session.target, laps: session.laps, dayKey: session.dayKey };
   return normalizeMasbahaState({

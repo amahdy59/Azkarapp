@@ -11,6 +11,12 @@ import org.json.JSONObject;
 
 @CapacitorPlugin(name = "AzkarWidgets")
 public class AzkarWidgetsPlugin extends Plugin {
+    @PluginMethod public void openGallery(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            getActivity().startActivity(new Intent(getContext(), WidgetGalleryActivity.class));
+            call.resolve();
+        });
+    }
     @PluginMethod
     public void capabilities(PluginCall call) {
         JSObject result = new JSObject();

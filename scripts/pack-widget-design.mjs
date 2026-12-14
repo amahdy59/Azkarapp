@@ -380,3 +380,21 @@ for (const layout of [
   }
   output(`android/app/src/main/res/layout/widget_${layout}_dense.xml`, source);
 }
+
+// Launcher previews describe their own family; live previews use the native gallery.
+for (const [name, title] of Object.entries({
+  dhikr: "widget_dhikr_now",
+  ayah: "widget_ayah",
+  dailycompanion: "widget_companion",
+  afterprayer: "widget_after_prayer",
+})) {
+  output(
+    `android/app/src/main/res/layout/widget_preview_${name}.xml`,
+    `<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp" android:background="@drawable/widget_paper_light">
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/${title}" android:textSize="20sp" android:textColor="@color/widget_light_foreground" android:textStyle="bold"/>
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/widget_continue" android:textSize="14sp" android:textColor="@color/widget_light_primary"/>
+</LinearLayout>
+`,
+  );
+}

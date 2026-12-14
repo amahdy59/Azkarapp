@@ -585,5 +585,369 @@
       "ar": "سيد الاستغفار",
       "en": "Sayyid al-Istighfar"
     }
+  ],
+  "dhikr": [
+    {
+      "id": "auth_subhanallah_wabihamdihi",
+      "ar": {
+        "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+        "reference": "صحيح البخاري #6405",
+        "meaning": "عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ، أَنَّ رَسُولَ اللَّهِ ﷺ قَالَ: «مَنْ قَالَ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ فِي يَوْمٍ مِائَةَ مَرَّةٍ، حُطَّتْ خَطَايَاهُ وَإِنْ كَانَتْ مِثْلَ زَبَدِ الْبَحْرِ».",
+        "grade": "صحيح متفق عليه"
+      },
+      "en": {
+        "text": "Subhanallahi wa bihamdihi",
+        "reference": "Sahih Bukhari #6405",
+        "meaning": "Abu Hurayrah (may Allah be pleased with him) reported that the Messenger of Allah ﷺ said: “Whoever says: Glory be to Allah and praise be to Him — a hundred times in a day, his sins are wiped away, even were they like the foam of the sea.”",
+        "grade": "Sahih (Agreed Upon)"
+      },
+      "url": "https://sunnah.com/bukhari:6405"
+    },
+    {
+      "id": "auth_subhanallah_alazeem",
+      "ar": {
+        "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
+        "reference": "صحيح البخاري #6682 ، صحيح مسلم #2694",
+        "meaning": "عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ».",
+        "grade": "صحيح متفق عليه"
+      },
+      "en": {
+        "text": "Subhanallahi wa bihamdihi, Subhanallahil-Azeem",
+        "reference": "Sahih Bukhari #6682, Sahih Muslim #2694",
+        "meaning": "Abu Hurayrah (may Allah be pleased with him) said: The Messenger of Allah ﷺ said: “Two words are light upon the tongue, heavy in the scale, beloved to the Most Merciful: Glory be to Allah and praise be to Him; glory be to Allah the Immense.”",
+        "grade": "Sahih (Agreed Upon)"
+      },
+      "url": "https://sunnah.com/bukhari:6682"
+    },
+    {
+      "id": "auth_la_ilaha_illallah_wahdahu",
+      "ar": {
+        "text": "لا إِلَهَ إِلا اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+        "reference": "صحيح البخاري #3293 ، صحيح مسلم #2691",
+        "meaning": "عَنْ أَبِي هُرَيْرَةَ رضي الله عنه أَنَّ رَسُولَ اللَّهِ ﷺ قَالَ: «مَنْ قَالَ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، فِي يَوْمٍ مِائَةَ مَرَّةٍ، كَانَتْ لَهُ عَدْلَ عَشْرِ رِقَابٍ، وَكُتِبَتْ لَهُ مِائَةُ حَسَنَةٍ، وَمُحِيَتْ عَنْهُ مِائَةُ سَيِّئَةٍ، وَكَانَتْ لَهُ حِرْزًا مِنَ الشَّيْطَانِ يَوْمَهُ ذَلِكَ حَتَّى يُمْسِيَ، وَلَمْ يَأْتِ أَحَدٌ بِأَفْضَلَ مِمَّا جَاءَ بِهِ إِلَّا أَحَدٌ عَمِلَ أَكْثَرَ مِنْ ذَلِكَ».",
+        "grade": "صحيح متفق عليه"
+      },
+      "en": {
+        "text": "La ilaha illallahu wahdahu la shareeka lah, lahul-mulku wa lahul-hamdu wa huwa 'ala kulli shay'in qadeer",
+        "reference": "Sahih Bukhari #3293, Sahih Muslim #2691",
+        "meaning": "Abu Hurayrah (may Allah be pleased with him) reported that the Messenger of Allah ﷺ said: “Whoever says: There is no god but Allah alone, with no partner; His is the dominion and His is the praise, and He is capable of all things — a hundred times in a day, it is for him the equal of freeing ten slaves, a hundred good deeds are recorded for him, a hundred bad deeds are wiped away, and it is a protection for him from Satan for that day until evening; and no one brings anything better than what he brought, except one who does more than that.”",
+        "grade": "Sahih (Agreed Upon)"
+      },
+      "url": "https://sunnah.com/bukhari:3293"
+    },
+    {
+      "id": "auth_la_hawla_wala_quwwata",
+      "ar": {
+        "text": "لا حَوْلَ وَلا قُوَّةَ إِلا بِاللَّهِ",
+        "reference": "صحيح البخاري #6384 ، صحيح مسلم #2704",
+        "meaning": "عَنْ أَبِي مُوسَى الْأَشْعَرِيِّ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ لِي رَسُولُ اللَّهِ ﷺ: «أَلَا أَدُلُّكَ عَلَى كَنْزٍ مِنْ كُنُوزِ الْجَنَّةِ؟ فَقُلْتُ: بَلَى يَا رَسُولَ اللَّهِ، قَالَ: لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ».",
+        "grade": "صحيح متفق عليه"
+      },
+      "en": {
+        "text": "La hawla wa la quwwata illa billah",
+        "reference": "Sahih Bukhari #6384, Sahih Muslim #2704",
+        "meaning": "Abu Musa al-Ash‘ari (may Allah be pleased with him) said: The Messenger of Allah ﷺ said to me: “Shall I not direct you to a treasure from the treasures of Paradise?” I said: Yes, Messenger of Allah. He said: “There is no power and no strength except with Allah.”",
+        "grade": "Sahih (Agreed Upon)"
+      },
+      "url": "https://sunnah.com/bukhari:6384"
+    },
+    {
+      "id": "auth_astaghfirullah_wa_atubu_ilaih",
+      "ar": {
+        "text": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+        "reference": "صحيح البخاري #6307",
+        "meaning": "عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: سَمِعْتُ رَسُولَ اللَّهِ ﷺ يَقُولُ: «وَاللَّهِ إِنِّي لَأَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ فِي الْيَوْمِ أَكْثَرَ مِنْ سَبْعِينَ مَرَّةً».",
+        "grade": "صحيح البخاري"
+      },
+      "en": {
+        "text": "Astaghfirullaha wa atubu ilayh",
+        "reference": "Sahih Bukhari #6307",
+        "meaning": "Abu Hurayrah (may Allah be pleased with him) said: I heard the Messenger of Allah ﷺ say: “By Allah, I seek Allah's forgiveness and repent to Him more than seventy times a day.”",
+        "grade": "Sahih Al-Bukhari"
+      },
+      "url": "https://sunnah.com/bukhari:6307"
+    },
+    {
+      "id": "auth_salawat_on_prophet",
+      "ar": {
+        "text": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
+        "reference": "صحيح مسلم #408",
+        "meaning": "عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ، أَنَّ رَسُولَ اللَّهِ ﷺ قَالَ: «مَنْ صَلَّى عَلَيَّ وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا».",
+        "grade": "صحيح مسلم"
+      },
+      "en": {
+        "text": "Allahumma salli wa sallim 'ala nabiyyina Muhammad",
+        "reference": "Sahih Muslim #408",
+        "meaning": "Abu Hurayrah (may Allah be pleased with him) reported that the Messenger of Allah ﷺ said: “Whoever sends blessings upon me once, Allah sends ten blessings upon him.”",
+        "grade": "Sahih Muslim"
+      },
+      "url": "https://sunnah.com/muslim:408"
+    },
+    {
+      "id": "auth_baqiyat_salihat",
+      "ar": {
+        "text": "سُبْحَانَ اللَّهِ ، وَالْحَمْدُ لِلَّهِ ، وَلا إِلَهَ إِلا اللَّهُ ، وَاللَّهُ أَكْبَرُ",
+        "reference": "صحيح مسلم #2137a",
+        "meaning": "عَنْ سَمُرَةَ بْنِ جُنْدَبٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «أَحَبُّ الْكَلَامِ إِلَى اللَّهِ أَرْبَعٌ: سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، لَا يَضُرُّكَ بِأَيِّهِنَّ بَدَأْتَ».",
+        "grade": "صحيح مسلم"
+      },
+      "en": {
+        "text": "Subhanallah, walhamdulillah, wa la ilaha illallah, wallahu akbar",
+        "reference": "Sahih Muslim #2137a",
+        "meaning": "Samurah ibn Jundab (may Allah be pleased with him) reported that the Messenger of Allah ﷺ said: “The dearest words to Allah are four: Subhanallah, Al-hamdulillah, La ilaha illallah, and Allahu Akbar. It does not matter which of them you begin with.”",
+        "grade": "Sahih Muslim"
+      },
+      "url": "https://sunnah.com/muslim:2137a"
+    },
+    {
+      "id": "auth_subhanallah_adada_khalqihi",
+      "ar": {
+        "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، عَدَدَ خَلْقِهِ ، وَرِضَا نَفْسِهِ ، وَزِنَةَ عَرْشِهِ ، وَمِدَادَ كَلِمَاتِهِ",
+        "reference": "صحيح مسلم #2726",
+        "meaning": "عَنْ جُوَيْرِيَةَ رضي الله عنها أَنَّ النَّبِيَّ ﷺ خَرَجَ مِنْ عِنْدِهَا بُكْرَةً حِينَ صَلَّى الصُّبْحَ وَهِيَ فِي مَسْجِدِهَا ثُمَّ رَجَعَ بَعْدَ أَنْ أَضْحَى وَهِيَ جَالِسَةٌ فَقَالَ: «لَقَدْ قُلْتُ بَعْدَكِ أَرْبَعَ كَلِمَاتٍ ثَلاَثَ مَرَّاتٍ لَوْ وُزِنَتْ بِمَا قُلْتِ مُنْذُ الْيَوْمِ لَوَزَنَتْهُنَّ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ».",
+        "grade": "صحيح مسلم"
+      },
+      "en": {
+        "text": "Subhanallahi wa bihamdihi, 'adada khalqihi, wa rida nafsihi, wa zinata 'arshihi, wa midada kalimatihi",
+        "reference": "Sahih Muslim #2726",
+        "meaning": "Juwayriyah (may Allah be pleased with her) reported that the Prophet ﷺ left her early, after he had prayed the dawn prayer, while she was in her place of prayer; then he returned after the forenoon and she was still sitting. He said: “I have said four words three times since I left you which, if weighed against what you have said since the day began, would outweigh them: Glory be to Allah and praise be to Him, as many as His creation, as pleases Him, as the weight of His Throne, and as the ink of His words.”",
+        "grade": "Sahih Muslim"
+      },
+      "url": "https://sunnah.com/muslim:2726"
+    },
+    {
+      "id": "auth_sayyid_al_istighfar",
+      "ar": {
+        "text": "اللَّهُمَّ أَنْتَ رَبِّي لا إِلَهَ إِلا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِك عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لا يَغْفِرُ الذُّنُوبَ إِلا أَنْتَ",
+        "reference": "صحيح البخاري #6306",
+        "meaning": "عَنْ شَدَّادِ بْنِ أَوْسٍ رَضِيَ اللَّهُ عَنْهُ عَنِ النَّبِيِّ ﷺ قَالَ: «سَيِّدُ الِاسْتِغْفَارِ أَنْ تَقُولَ: اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ». قَالَ: «وَمَنْ قَالَهَا مِنَ النَّهَارِ مُوقِنًا بِهَا فَمَاتَ مِنْ يَوْمِهِ قَبْلَ أَنْ يُمْسِيَ فَهُوَ مِنْ أَهْلِ الْجَنَّةِ، وَمَنْ قَالَهَا مِنَ اللَّيْلِ وَهُوَ مُوقِنٌ بِهَا فَمَاتَ قَبْلَ أَنْ يُصْبِحَ فَهُوَ مِنْ أَهْلِ الْجَنَّةِ».",
+        "grade": "صحيح البخاري"
+      },
+      "en": {
+        "text": "Allahumma anta Rabbi la ilaha illa anta, khalaqtani wa ana 'abduk, wa ana 'ala 'ahdika wa wa'dika mastata'tu, a'udhu bika min sharri ma sana'tu, abu'u laka bi-ni'matika 'alayya wa abu'u bi-dhanbi faghfir li fa-innahu la yaghfirudh-dhunuba illa ant",
+        "reference": "Sahih Bukhari #6306",
+        "meaning": "Shaddad ibn Aws (may Allah be pleased with him) reported from the Prophet ﷺ that he said: “The master supplication for forgiveness is that you say: O Allah, You are my Lord; there is no god but You. You created me and I am Your servant, and I hold to Your covenant and Your promise as much as I am able. I seek refuge in You from the evil of what I have done. I acknowledge before You Your favour upon me, and I acknowledge before You my sin, so forgive me — for none forgives sins but You.” He said: “Whoever says it during the day, certain of it, and dies that day before evening, is among the people of Paradise; and whoever says it at night, certain of it, and dies before morning, is among the people of Paradise.”",
+        "grade": "Sahih Al-Bukhari"
+      },
+      "url": "https://sunnah.com/bukhari:6306"
+    }
+  ],
+  "ayah": [
+    {
+      "id": "Q01",
+      "ar": {
+        "text": "فَإِذَا قَضَيْتُمُ ٱلصَّلَوٰةَ فَٱذْكُرُوا۟ ٱللَّهَ قِيَٰمًۭا وَقُعُودًۭا وَعَلَىٰ جُنُوبِكُمْ ۚ فَإِذَا ٱطْمَأْنَنتُمْ فَأَقِيمُوا۟ ٱلصَّلَوٰةَ ۚ إِنَّ ٱلصَّلَوٰةَ كَانَتْ عَلَى ٱلْمُؤْمِنِينَ كِتَٰبًۭا مَّوْقُوتًۭا ﴿١٠٣﴾",
+        "reference": "القرآن ٤:١٠٣"
+      },
+      "en": {
+        "text": "When ye have performed the act of worship, remember Allah, standing, sitting and reclining. And when ye are in safety, observe proper worship. Worship at fixed times hath been enjoined on the believers.",
+        "reference": "Qur'an 4:103",
+        "attribution": "Pickthall"
+      }
+    },
+    {
+      "id": "Q02",
+      "ar": {
+        "text": "ٱتْلُ مَآ أُوحِىَ إِلَيْكَ مِنَ ٱلْكِتَٰبِ وَأَقِمِ ٱلصَّلَوٰةَ ۖ إِنَّ ٱلصَّلَوٰةَ تَنْهَىٰ عَنِ ٱلْفَحْشَآءِ وَٱلْمُنكَرِ ۗ وَلَذِكْرُ ٱللَّهِ أَكْبَرُ ۗ وَٱللَّهُ يَعْلَمُ مَا تَصْنَعُونَ ﴿٤٥﴾",
+        "reference": "القرآن ٢٩:٤٥"
+      },
+      "en": {
+        "text": "Recite that which hath been inspired in thee of the Scripture, and establish worship. Lo! worship preserveth from lewdness and iniquity, but verily remembrance of Allah is more important. And Allah knoweth what ye do.",
+        "reference": "Qur'an 29:45",
+        "attribution": "Pickthall"
+      }
+    },
+    {
+      "id": "Q03",
+      "ar": {
+        "text": "أَقِمِ ٱلصَّلَوٰةَ لِدُلُوكِ ٱلشَّمْسِ إِلَىٰ غَسَقِ ٱلَّيْلِ وَقُرْءَانَ ٱلْفَجْرِ ۖ إِنَّ قُرْءَانَ ٱلْفَجْرِ كَانَ مَشْهُودًۭا ﴿٧٨﴾",
+        "reference": "القرآن ١٧:٧٨"
+      },
+      "en": {
+        "text": "Establish worship at the going down of the sun until the dark of night, and (the recital of) the Qur'an at dawn. Lo! (the recital of) the Qur'an at dawn is ever witnessed.",
+        "reference": "Qur'an 17:78",
+        "attribution": "Pickthall"
+      }
+    },
+    {
+      "id": "Q04",
+      "ar": {
+        "text": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱذْكُرُوا۟ ٱللَّهَ ذِكْرًۭا كَثِيرًۭا ﴿٤١﴾ وَسَبِّحُوهُ بُكْرَةًۭ وَأَصِيلًا ﴿٤٢﴾",
+        "reference": "القرآن ٣٣:٤١-٤٢"
+      },
+      "en": {
+        "text": "O ye who believe! Remember Allah with much remembrance. And glorify Him early and late.",
+        "reference": "Qur'an 33:41-42",
+        "attribution": "Pickthall"
+      }
+    },
+    {
+      "id": "Q05",
+      "ar": {
+        "text": "فَسُبْحَٰنَ ٱللَّهِ حِينَ تُمْسُونَ وَحِينَ تُصْبِحُونَ ﴿١٧﴾ وَلَهُ ٱلْحَمْدُ فِى ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَعَشِيًّۭا وَحِينَ تُظْهِرُونَ ﴿١٨﴾",
+        "reference": "القرآن ٣٠:١٧-١٨"
+      },
+      "en": {
+        "text": "So glory be to Allah when ye enter the night and when ye enter the morning - Unto Him be praise in the heavens and the earth! - and at the sun's decline and in the noonday.",
+        "reference": "Qur'an 30:17-18",
+        "attribution": "Pickthall"
+      }
+    },
+    {
+      "id": "Q06",
+      "ar": {
+        "text": "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ ﴿١٥٢﴾",
+        "reference": "القرآن ٢:١٥٢"
+      },
+      "en": {
+        "text": "Therefore remember Me, I will remember you. Give thanks to Me, and reject not Me.",
+        "reference": "Qur'an 2:152",
+        "attribution": "Pickthall"
+      }
+    },
+    {
+      "id": "Q07",
+      "ar": {
+        "text": "ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ ﴿٢٨﴾",
+        "reference": "القرآن ١٣:٢٨"
+      },
+      "en": {
+        "text": "Who have believed and whose hearts have rest in the remembrance of Allah. Verily in the remembrance of Allah do hearts find rest!",
+        "reference": "Qur'an 13:28",
+        "attribution": "Pickthall"
+      }
+    },
+    {
+      "id": "Q08",
+      "ar": {
+        "text": "حَٰفِظُوا۟ عَلَى ٱلصَّلَوَٰتِ وَٱلصَّلَوٰةِ ٱلْوُسْطَىٰ وَقُومُوا۟ لِلَّهِ قَٰنِتِينَ ﴿٢٣٨﴾",
+        "reference": "القرآن ٢:٢٣٨"
+      },
+      "en": {
+        "text": "Be guardians of your prayers, and of the midmost prayer, and stand up with devotion to Allah.",
+        "reference": "Qur'an 2:238",
+        "attribution": "Pickthall"
+      }
+    },
+    {
+      "id": "Q09",
+      "ar": {
+        "text": "فَٱصْبِرْ عَلَىٰ مَا يَقُولُونَ وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ ٱلشَّمْسِ وَقَبْلَ ٱلْغُرُوبِ ﴿٣٩﴾ وَمِنَ ٱلَّيْلِ فَسَبِّحْهُ وَأَدْبَٰرَ ٱلسُّجُودِ ﴿٤٠﴾",
+        "reference": "القرآن ٥٠:٣٩-٤٠"
+      },
+      "en": {
+        "text": "Therefor (O Muhammad) bear with what they say, and hymn the praise of thy Lord before the rising and before the setting of the sun; And in the night-time hymn His praise, and after the (prescribed) prostrations.",
+        "reference": "Qur'an 50:39-40",
+        "attribution": "Pickthall"
+      }
+    },
+    {
+      "id": "Q10",
+      "ar": {
+        "text": "فَٱصْبِرْ عَلَىٰ مَا يَقُولُونَ وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ ٱلشَّمْسِ وَقَبْلَ غُرُوبِهَا ۖ وَمِنْ ءَانَآئِ ٱلَّيْلِ فَسَبِّحْ وَأَطْرَافَ ٱلنَّهَارِ لَعَلَّكَ تَرْضَىٰ ﴿١٣٠﴾",
+        "reference": "القرآن ٢٠:١٣٠"
+      },
+      "en": {
+        "text": "Therefor (O Muhammad), bear with what they say, and celebrate the praise of thy Lord ere the rising of the sun and ere the going down thereof. And glorify Him some hours of the night and at the two ends of the day, that thou mayst find acceptance.",
+        "reference": "Qur'an 20:130",
+        "attribution": "Pickthall"
+      }
+    },
+    {
+      "id": "Q11",
+      "ar": {
+        "text": "وَأَقِمِ ٱلصَّلَوٰةَ طَرَفَىِ ٱلنَّهَارِ وَزُلَفًۭا مِّنَ ٱلَّيْلِ ۚ إِنَّ ٱلْحَسَنَٰتِ يُذْهِبْنَ ٱلسَّيِّـَٔاتِ ۚ ذَٰلِكَ ذِكْرَىٰ لِلذَّٰكِرِينَ ﴿١١٤﴾",
+        "reference": "القرآن ١١:١١٤"
+      },
+      "en": {
+        "text": "Establish worship at the two ends of the day and in some watches of the night. Lo! good deeds annul ill-deeds. This is reminder for the mindful.",
+        "reference": "Qur'an 11:114",
+        "attribution": "Pickthall"
+      }
+    },
+    {
+      "id": "Q12",
+      "ar": {
+        "text": "وَمِنَ ٱلَّيْلِ فَتَهَجَّدْ بِهِۦ نَافِلَةًۭ لَّكَ عَسَىٰٓ أَن يَبْعَثَكَ رَبُّكَ مَقَامًۭا مَّحْمُودًۭا ﴿٧٩﴾",
+        "reference": "القرآن ١٧:٧٩"
+      },
+      "en": {
+        "text": "And some part of the night awake for it, a largess for thee. It may be that thy Lord will raise thee to a praised estate.",
+        "reference": "Qur'an 17:79",
+        "attribution": "Pickthall"
+      }
+    },
+    {
+      "id": "Q13",
+      "ar": {
+        "text": "وَٱلَّذِينَ يَبِيتُونَ لِرَبِّهِمْ سُجَّدًۭا وَقِيَٰمًۭا ﴿٦٤﴾",
+        "reference": "القرآن ٢٥:٦٤"
+      },
+      "en": {
+        "text": "And who spend the night before their Lord, prostrate and standing,",
+        "reference": "Qur'an 25:64",
+        "attribution": "Pickthall"
+      }
+    },
+    {
+      "id": "Q14",
+      "ar": {
+        "text": "۞ إِنَّ رَبَّكَ يَعْلَمُ أَنَّكَ تَقُومُ أَدْنَىٰ مِن ثُلُثَىِ ٱلَّيْلِ وَنِصْفَهُۥ وَثُلُثَهُۥ وَطَآئِفَةٌۭ مِّنَ ٱلَّذِينَ مَعَكَ ۚ وَٱللَّهُ يُقَدِّرُ ٱلَّيْلَ وَٱلنَّهَارَ ۚ عَلِمَ أَن لَّن تُحْصُوهُ فَتَابَ عَلَيْكُمْ ۖ فَٱقْرَءُوا۟ مَا تَيَسَّرَ مِنَ ٱلْقُرْءَانِ ۚ عَلِمَ أَن سَيَكُونُ مِنكُم مَّرْضَىٰ ۙ وَءَاخَرُونَ يَضْرِبُونَ فِى ٱلْأَرْضِ يَبْتَغُونَ مِن فَضْلِ ٱللَّهِ ۙ وَءَاخَرُونَ يُقَٰتِلُونَ فِى سَبِيلِ ٱللَّهِ ۖ فَٱقْرَءُوا۟ مَا تَيَسَّرَ مِنْهُ ۚ وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ وَأَقْرِضُوا۟ ٱللَّهَ قَرْضًا حَسَنًۭا ۚ وَمَا تُقَدِّمُوا۟ لِأَنفُسِكُم مِّنْ خَيْرٍۢ تَجِدُوهُ عِندَ ٱللَّهِ هُوَ خَيْرًۭا وَأَعْظَمَ أَجْرًۭا ۚ وَٱسْتَغْفِرُوا۟ ٱللَّهَ ۖ إِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۢ ﴿٢٠﴾",
+        "reference": "القرآن ٧٣:٢٠"
+      },
+      "en": {
+        "text": "Lo! thy Lord knoweth how thou keepest vigil sometimes nearly two-thirds of the night, or (sometimes) half or a third thereof, as do a party of those with thee. Allah measureth the night and the day. He knoweth that ye count it not, and turneth unto you in mercy. Recite, then, of the Qur'an that which is easy for you. He knoweth that there are sick folk among you, while others travel in the land in search of Allah's bounty, and others (still) are fighting for the cause of Allah. So recite of it that which is easy (for you), and establish worship and pay the poor-due, and (so) lend unto Allah a goodly loan. Whatsoever good ye send before you for your souls, ye will find it with Allah, better and greater in the recompense. And seek forgiveness of Allah. Lo! Allah is Forgiving, Merciful.",
+        "reference": "Qur'an 73:20",
+        "attribution": "Pickthall"
+      }
+    },
+    {
+      "id": "Q15",
+      "ar": {
+        "text": "إِنَّ فِى خَلْقِ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَٱخْتِلَٰفِ ٱلَّيْلِ وَٱلنَّهَارِ لَءَايَٰتٍۢ لِّأُو۟لِى ٱلْأَلْبَٰبِ ﴿١٩٠﴾ ٱلَّذِينَ يَذْكُرُونَ ٱللَّهَ قِيَٰمًۭا وَقُعُودًۭا وَعَلَىٰ جُنُوبِهِمْ وَيَتَفَكَّرُونَ فِى خَلْقِ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ رَبَّنَا مَا خَلَقْتَ هَٰذَا بَٰطِلًۭا سُبْحَٰنَكَ فَقِنَا عَذَابَ ٱلنَّارِ ﴿١٩١﴾",
+        "reference": "القرآن ٣:١٩٠-١٩١"
+      },
+      "en": {
+        "text": "Lo! In the creation of the heavens and the earth and (in) the difference of night and day are tokens (of His Sovereignty) for men of understanding, Such as remember Allah, standing, sitting, and reclining, and consider the creation of the heavens and the earth, (and say): Our Lord! Thou createdst not this in vain. Glory be to Thee! Preserve us from the doom of Fire.",
+        "reference": "Qur'an 3:190-191",
+        "attribution": "Pickthall"
+      }
+    },
+    {
+      "id": "Q16",
+      "ar": {
+        "text": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ ﴿٢٥٥﴾",
+        "reference": "القرآن ٢:٢٥٥"
+      },
+      "en": {
+        "text": "Allah! There is no deity save Him, the Alive, the Eternal. Neither slumber nor sleep overtaketh Him. Unto Him belongeth whatsoever is in the heavens and whatsoever is in the earth. Who is he that intercedeth with Him save by His leave? He knoweth that which is in front of them and that which is behind them, while they encompass nothing of His knowledge save what He will. His throne includeth the heavens and the earth, and He is never weary of preserving them. He is the Sublime, the Tremendous.",
+        "reference": "Qur'an 2:255",
+        "attribution": "Pickthall"
+      }
+    },
+    {
+      "id": "Q17",
+      "ar": {
+        "text": "ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيْهِ مِن رَّبِّهِۦ وَٱلْمُؤْمِنُونَ ۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيْنَ أَحَدٍۢ مِّن رُّسُلِهِۦ ۚ وَقَالُوا۟ سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ ٱلْمَصِيرُ ﴿٢٨٥﴾ لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا ٱكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًۭا كَمَا حَمَلْتَهُۥ عَلَى ٱلَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِۦ ۖ وَٱعْفُ عَنَّا وَٱغْفِرْ لَنَا وَٱرْحَمْنَآ ۚ أَنتَ مَوْلَىٰنَا فَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَٰفِرِينَ ﴿٢٨٦﴾",
+        "reference": "القرآن ٢:٢٨٥-٢٨٦"
+      },
+      "en": {
+        "text": "The messenger believeth in that which hath been revealed unto him from his Lord and (so do) believers. Each one believeth in Allah and His angels and His scriptures and His messengers - We make no distinction between any of His messengers - and they say: We hear, and we obey. (Grant us) Thy forgiveness, our Lord. Unto Thee is the journeying. Allah tasketh not a soul beyond its scope. For it (is only) that which it hath earned, and against it (only) that which it hath deserved. Our Lord! Condemn us not if we forget, or miss the mark! Our Lord! Lay not on us such a burden as thou didst lay on those before us! Our Lord! Impose not on us that which we have not the strength to bear! Pardon us, absolve us and have mercy on us, Thou, our Protector, and give us victory over the disbelieving folk.",
+        "reference": "Qur'an 2:285-286",
+        "attribution": "Pickthall"
+      }
+    },
+    {
+      "id": "Q18",
+      "ar": {
+        "text": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا نُودِىَ لِلصَّلَوٰةِ مِن يَوْمِ ٱلْجُمُعَةِ فَٱسْعَوْا۟ إِلَىٰ ذِكْرِ ٱللَّهِ وَذَرُوا۟ ٱلْبَيْعَ ۚ ذَٰلِكُمْ خَيْرٌۭ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ ﴿٩﴾ فَإِذَا قُضِيَتِ ٱلصَّلَوٰةُ فَٱنتَشِرُوا۟ فِى ٱلْأَرْضِ وَٱبْتَغُوا۟ مِن فَضْلِ ٱللَّهِ وَٱذْكُرُوا۟ ٱللَّهَ كَثِيرًۭا لَّعَلَّكُمْ تُفْلِحُونَ ﴿١٠﴾",
+        "reference": "القرآن ٦٢:٩-١٠"
+      },
+      "en": {
+        "text": "O ye who believe! When the call is heard for the prayer of the day of congregation, haste unto remembrance of Allah and leave your trading. That is better for you if ye did but know. And when the prayer is ended, then disperse in the land and seek of Allah's bounty, and remember Allah much, that ye may be successful.",
+        "reference": "Qur'an 62:9-10",
+        "attribution": "Pickthall"
+      }
+    }
   ]
 }

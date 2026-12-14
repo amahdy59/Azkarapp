@@ -63,6 +63,10 @@ public class WidgetConfigurationActivity extends Activity {
             section(root, "artwork", R.string.widget_artwork, new String[]{"hide", "show"},
                     new int[]{R.string.widget_hide, R.string.widget_show}, prefs.getString("artwork-" + id, "hide"), R.string.widget_artwork_hint);
         }
+        if (TasbihWidget.class.getName().equals(info.provider.getClassName())) section(root, "counter-style", R.string.widget_counter_style,
+                new String[]{"app", "minimal", "beads", "landscape"}, new int[]{R.string.widget_follow_app, R.string.widget_counter_simple, R.string.widget_counter_beads, R.string.widget_counter_natural}, prefs.getString("counter-style-" + id, "app"), 0);
+        if (DailyCompanionWidget.class.getName().equals(info.provider.getClassName())) section(root, "companion-mode", R.string.widget_companion_behavior,
+                new String[]{"smart", "morning", "evening", "before_sleep"}, new int[]{R.string.widget_companion_smart,R.string.widget_morning,R.string.widget_evening,R.string.widget_sleep},prefs.getString("companion-mode-"+id,"smart"),0);
         for (Section item : sections) update(item);
         LinearLayout actions = new LinearLayout(this);
         actions.setTag("widget-settings-actions");
