@@ -50,11 +50,10 @@ for (const language of ["ar", "en"] as const) {
         const city = bar.locator(".home-location-change");
         await expect(qibla.locator(".home-qibla-copy")).toHaveClass(/sr-only/);
         // Without sensor data in headless Chromium the dial enters `uncertain`
-        // calibration state, showing one concise guidance label without repeating Qibla.
+        // calibration state, keeps the dial icon-only inline, and surfaces
+        // the concise guidance in its tooltip on focus.
         await expect(qibla).toHaveAttribute("data-qibla-state", "uncertain");
-        await expect(qibla.locator(".home-qibla-inline-status")).toHaveText(
-          language === "ar" ? "أعد المعايرة" : "Calibrate",
-        );
+        await expect(qibla.locator(".home-qibla-inline-status")).toHaveCount(0);
         await expect(qibla.getByTestId("home-qibla-mini-dial")).toBeVisible();
         await expect(city.locator("svg")).toHaveCount(1);
         await expect(bar.locator(".home-prayer-identity, .home-prayer-summary-time")).toHaveCount(0);

@@ -33,7 +33,7 @@ describe("HomeQiblaControl", () => {
     expect(screen.getByTestId("home-qibla-state-symbol")).toBeInTheDocument();
   });
 
-  it("labels the phone compass and exposes both the permission action and full accessible guidance", () => {
+  it("keeps the phone compass dial uncluttered in guidance states and surfaces help in its tooltip", () => {
     const requestPermission = vi.fn();
     render(
       <HomeQiblaControl
@@ -52,10 +52,12 @@ describe("HomeQiblaControl", () => {
     );
     const control = screen.getByTestId("home-qibla-control");
     expect(control).toHaveAccessibleName(/Compass permission needed/);
-    expect(control.querySelector(".home-qibla-inline-status")).toHaveTextContent("Enable");
+    expect(control.querySelector(".home-qibla-inline-status")).toBeNull();
     expect(control.querySelector(".home-qibla-copy")).toHaveClass("sr-only");
     expect(control.querySelector(".home-qibla-glyph")).not.toBeNull();
     expect(screen.queryByTestId("home-qibla-mini-needle")).toBeNull();
+    fireEvent.focus(control);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Enable compass");
     fireEvent.click(control);
     expect(requestPermission).toHaveBeenCalledOnce();
   });

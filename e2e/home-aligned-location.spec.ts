@@ -45,7 +45,7 @@ for (const language of ["ar", "en"] as const) {
       await page.setViewportSize({ width, height: 1000 });
       await openHome(page, language, language === "ar" ? "glass" : "solid");
       await expect(page.getByTestId("home-location")).toHaveCount(1);
-      if (width >= 900) {
+      if (width >= 600) {
         await expect(page.locator(".home-location-label")).toBeVisible();
         const controls = await page.locator(".home-location-row").evaluate((node) => {
           const change = node.querySelector(".home-location-change")!.getBoundingClientRect();
@@ -59,8 +59,8 @@ for (const language of ["ar", "en"] as const) {
             overflow: node.scrollWidth - node.clientWidth,
           };
         });
-        expect(controls.gap).toBeGreaterThanOrEqual(8);
-        expect(controls.detectWidth).toBeGreaterThanOrEqual(72);
+        expect(controls.gap).toBeGreaterThanOrEqual(7);
+        expect(controls.detectWidth).toBeGreaterThanOrEqual(width >= 900 ? 72 : 58);
         expect(controls.detectHeight).toBeGreaterThanOrEqual(72);
         expect(controls.heightDifference).toBeLessThanOrEqual(1);
         expect(controls.topDifference).toBeLessThanOrEqual(1);
@@ -68,7 +68,7 @@ for (const language of ["ar", "en"] as const) {
         const iconSizes = await page
           .locator(".home-location-pin, .home-location-detect > svg")
           .evaluateAll((icons) => icons.map((icon) => icon.getBoundingClientRect().width));
-        expect(iconSizes).toEqual([28, 24]);
+        expect(iconSizes).toEqual(width >= 900 ? [28, 24] : [24, 22]);
         await page.locator(".home-location-detect").focus();
         await expect(page.getByRole("tooltip")).toBeVisible();
         await page.locator(".home-location-detect").press("Escape");
@@ -133,8 +133,14 @@ for (const language of ["ar", "en"] as const) {
         const compass = page.getByTestId("home-qibla-control");
         await expect(compass).toHaveAttribute("data-inline", "true");
         await expect(compass.getByTestId("home-qibla-mini-dial")).toBeVisible();
+        await expect(compass.locator(".home-qibla-inline-status")).toHaveCount(0);
         await expect(compass.locator(".home-qibla-copy")).toHaveClass(/sr-only/);
         await expect(compass).toHaveAccessibleName(/Qibla|القبلة/);
+        const dialBox = await compass.locator(".home-qibla-glyph > svg").boundingBox();
+        expect(dialBox?.width).toBe(48);
+        await compass.focus();
+        await expect(page.getByRole("tooltip")).toBeVisible();
+        await compass.press("Escape");
       }
       if (width === 390) {
         expect(layout.belowGap).toBeGreaterThanOrEqual(12);

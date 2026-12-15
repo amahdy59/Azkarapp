@@ -2,6 +2,7 @@ import { formatNumerals } from "../formatting";
 import type { CompassStatus } from "../hooks/useQiblaCompass";
 import { t } from "../i18n";
 import type { AppLanguage } from "../types";
+import { ControlTooltip } from "./ControlTooltip";
 import { AlertTriangle, Check, ChevronNext, Compass, ExpandCorners, MapPin } from "./icons";
 
 export type HomeQiblaVisualState =
@@ -337,58 +338,70 @@ export function HomeQiblaControl({
               ? t(language, "qibla.homeOpenShort")
               : derived.statusText;
   const showGlyph = inline || !compact || derived.visualState === "live" || derived.visualState === "aligned";
-  const showInlineGuidance =
+  const inlineTooltip =
     derived.visualState === "permissionRequired" ||
     derived.visualState === "missingCoordinates" ||
-    (derived.visualState === "uncertain" && status !== "paused");
+    (derived.visualState === "uncertain" && status !== "paused")
+      ? compactStatus
+      : `${t(language, "qibla.title")} · ${compactStatus}`;
+
+  const renderControl = (
+    tooltipProps?: Parameters<Parameters<typeof ControlTooltip<HTMLButtonElement>>[0]["children"]>[0],
+  ) => (
+    <button
+      {...tooltipProps}
+      type="button"
+      data-testid="home-qibla-control"
+      data-qibla-state={derived.visualState}
+      data-compact={compact || undefined}
+      data-inline={inline || undefined}
+      data-qibla-aligned={derived.visualState === "aligned" ? "true" : undefined}
+      aria-label={derived.accessibleName}
+      aria-busy={requesting || undefined}
+      onClick={(event) => {
+        tooltipProps?.onClick?.(event);
+        handleClick();
+      }}
+      className={`home-qibla-control ui-action-cue ${onGlass ? "hero-glass home-glass-surface" : ""}`}
+    >
+      {showGlyph && (
+        <span className="home-qibla-glyph" aria-hidden="true">
+          {inline || showDial ? (
+            <HomeMiniQiblaDial visualState={derived.visualState} turn={turn} status={status} />
+          ) : derived.visualState === "uncertain" ? (
+            <AlertTriangle size={18} />
+          ) : derived.visualState === "missingCoordinates" ? (
+            <MapPin size={18} />
+          ) : (
+            <Compass size={19} />
+          )}
+        </span>
+      )}
+      <span className={`home-qibla-copy ${inline ? "sr-only" : ""}`}>
+        <span className="home-qibla-title text-foreground">{t(language, "qibla.title")}</span>
+        <span
+          className={`home-qibla-status text-muted-foreground ${derived.visualState === "live" ? "tabular-nums" : ""}`}
+          data-testid="home-qibla-status"
+        >
+          {derived.visualState === "aligned" && <Check size={14} className="shrink-0" aria-hidden="true" />}
+          <span>{compact ? compactStatus : derived.statusText}</span>
+        </span>
+      </span>
+      <span className="home-qibla-trail" aria-hidden="true">
+        {derived.isExpandable ? <ExpandCorners size={16} /> : <ChevronNext size={16} />}
+      </span>
+    </button>
+  );
 
   return (
     <div className="home-qibla-slot">
-      <button
-        type="button"
-        data-testid="home-qibla-control"
-        data-qibla-state={derived.visualState}
-        data-compact={compact || undefined}
-        data-inline={inline || undefined}
-        data-qibla-aligned={derived.visualState === "aligned" ? "true" : undefined}
-        aria-label={derived.accessibleName}
-        title={inline ? derived.accessibleName : undefined}
-        aria-busy={requesting || undefined}
-        onClick={handleClick}
-        className={`home-qibla-control ui-action-cue ${onGlass ? "hero-glass home-glass-surface" : ""}`}
-      >
-        {showGlyph && (
-          <span className="home-qibla-glyph" aria-hidden="true">
-            {inline || showDial ? (
-              <HomeMiniQiblaDial visualState={derived.visualState} turn={turn} status={status} />
-            ) : derived.visualState === "uncertain" ? (
-              <AlertTriangle size={18} />
-            ) : derived.visualState === "missingCoordinates" ? (
-              <MapPin size={18} />
-            ) : (
-              <Compass size={19} />
-            )}
-          </span>
-        )}
-        {inline && showInlineGuidance && (
-          <span aria-hidden="true" className="home-qibla-inline-status">
-            {compactStatus}
-          </span>
-        )}
-        <span className={`home-qibla-copy ${inline ? "sr-only" : ""}`}>
-          <span className="home-qibla-title text-foreground">{t(language, "qibla.title")}</span>
-          <span
-            className={`home-qibla-status text-muted-foreground ${derived.visualState === "live" ? "tabular-nums" : ""}`}
-            data-testid="home-qibla-status"
-          >
-            {derived.visualState === "aligned" && <Check size={14} className="shrink-0" aria-hidden="true" />}
-            <span>{compact ? compactStatus : derived.statusText}</span>
-          </span>
-        </span>
-        <span className="home-qibla-trail" aria-hidden="true">
-          {derived.isExpandable ? <ExpandCorners size={16} /> : <ChevronNext size={16} />}
-        </span>
-      </button>
+      {inline ? (
+        <ControlTooltip label={inlineTooltip} side="bottom" direction={language === "ar" ? "rtl" : "ltr"}>
+          {(tooltipProps) => renderControl(tooltipProps)}
+        </ControlTooltip>
+      ) : (
+        renderControl()
+      )}
       <span className="sr-only" role="status" aria-live="polite" data-testid="home-qibla-announcement">
         {derived.announcement}
       </span>
