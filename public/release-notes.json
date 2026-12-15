@@ -1,13 +1,15 @@
 {
-  "release": "2026-12-15-widgets",
+  "release": "2026-12-15-combined",
   "ar": [
-    "أُضيفت ودجات الشاشة الرئيسية لأندرويد الخاصة بمواقيت الصلاة مع عرض مختصر وشريط خماسي وجدول موسّع يشمل وقتي الضحى التقريبي والثلث الأخير من الليل وأرقامًا محلية وخيارات للرسومات.",
-    "توفرت مجموعة ودجات متكاملة للتسبيح، وقراءة القرآن، والأذكار اليومية، وأذكار ما بعد الصلاة، والرفيق اليومي، والآية، والحديث مع مزامنة العدّ اليومي وإمكانية استعراضها من الإعدادات.",
-    "صُقلت ألوان الودجات وتخطيطاتها وشريط التقدّم المدمج وقائمة الإعدادات عبر الأوضاع الليلي والفاتح والداكن لقراءة أوضح ومساحات لمس متناسقة."
+    "أُعيد تنظيم أزرار مشغّل الصوت في الأذكار والأربعين النووية ودروس الطهارة والصلاة بنقل سرعة التشغيل إلى قائمة الخيارات لمنع تداخل التكرار والمؤقّت والقائمة مع أزرار التحكّم.",
+    "أُضيف تبويب مخصّص للتجويد في خيارات المصحف يضم دليل الألوان التفاعلي، والتركيز على الأحكام، وبطاقة موحّدة تجمع شرح المعاني وأحكام التجويد مع ثبات عرض التفسير والترجمة.",
+    "أُضيفت وصُقلت ودجات الشاشة الرئيسية لأندرويد لمواقيت الصلاة (مع الضحى التقريبي والثلث الأخير من الليل) والتسبيح والقرآن والأذكار والآية والحديث عبر الأوضاع الليلي والفاتح والداكن.",
+    "حُسّنت واجهة القبلة بتلميح إرشادي أوضح، ووُحّدت شاشة فوائد الذكر مع أقوال السلف، مع تسريع الاتصال المبدئي بملفات الوسائط."
   ],
   "en": [
-    "Added responsive Android home-screen prayer widgets with compact cards, a five-prayer strip, and an expanded timetable including estimated Dhuha and last-third-of-night times, localized numerals, and artwork options.",
-    "Expanded the Android widget suite to cover Tasbih with synced daily counting, Quran reading progress, Daily Adhkar routines, After-Prayer dhikr, Daily Companion, Ayah, and Hadith, browsable from Settings.",
-    "Refined widget surfaces, embedded progress bars, typography alignment, and settings menus across Night, Light, and Dark themes for clearer reading and balanced spacing."
+    "Refined audio player controls across Adhkar, Forty Hadith, and Worship lessons by moving playback speed into the options menu so Repeat, Timer, and Queue never overlap transport buttons.",
+    "Added a dedicated Tajweed tab in Mushaf options with an interactive color guide, rule focus filters, and a unified popover for word meanings and Tajweed rules alongside steadier Tafsir and translation spreads.",
+    "Added and polished Android home-screen widgets for prayer times (including estimated Dhuha and last-third of night), Tasbih counting, Quran progress, Daily Adhkar, After-Prayer, Ayah, and Hadith across Night, Light, and Dark themes.",
+    "Streamlined the Qiblah compass dial with helpful guidance tooltips, unified the Zikr Benefits view with Salaf sayings and header artwork, and sped up initial media connections."
   ]
 }
