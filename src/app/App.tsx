@@ -177,9 +177,6 @@ const ProgressScreen = retryableScreen(() =>
 const BenefitsScreen = retryableScreen(() =>
   import("./screens/BenefitsScreen").then((module) => ({ default: module.BenefitsScreen })),
 );
-const WirdBenefitsScreen = retryableScreen(() =>
-  import("./screens/WirdBenefitsScreen").then((module) => ({ default: module.WirdBenefitsScreen })),
-);
 const FridayModeScreen = retryableScreen(() =>
   import("./screens/FridayModeScreen").then((module) => ({ default: module.FridayModeScreen })),
 );
@@ -2355,10 +2352,7 @@ function AppContent({
                   onBack={backLearningResource}
                 />
               )}
-              {view === "wird_benefits" && (
-                <WirdBenefitsScreen language={selectedLang} direction={layoutDirection} onBack={pop} />
-              )}
-              {view === "benefits" && (
+              {(view === "benefits" || view === "wird_benefits") && (
                 <BenefitsScreen
                   showImages={categoryImages}
                   themeMode={themeMode}

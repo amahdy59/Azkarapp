@@ -4,7 +4,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { t } from "../src/app/i18n";
-import { WIRD_EVIDENCE_BY_SECTION } from "../src/app/content/wirdBenefits";
+
+const FIRST_QURAN_EVIDENCE_AR =
+  "الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ";
 
 for (const language of ["ar", "en"] as const) {
   test(`image-first evidence sharing and PNG ${language} @cross-browser`, async ({ page }, testInfo) => {
@@ -20,7 +22,7 @@ for (const language of ["ar", "en"] as const) {
       );
     }, language);
     await page.goto("/#/quran-wird/benefits");
-    await page.getByTestId("wird-benefits-list").locator("article").first().getByRole("button").click();
+    await page.getByTestId("benefits-list").locator("article").first().getByRole("button").click();
     const modal = page.getByTestId("collection-share-modal");
     // The owner-approved single image workflow replaces the Image/Text/Link chooser.
     await expect(modal.getByRole("group", { name: t(language, "shareStudio.method"), exact: true })).toHaveCount(0);
@@ -53,7 +55,7 @@ for (const language of ["ar", "en"] as const) {
           return copy.textContent?.replace(/\s+/gu, " ").trim();
         }),
       )
-      .toBe(WIRD_EVIDENCE_BY_SECTION.quran[0]!.text.ar);
+      .toBe(FIRST_QURAN_EVIDENCE_AR);
     const download = page.waitForEvent("download");
     await modal
       .getByTestId("sharing-actions")

@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { BenefitsScreen, benefitEvidenceToShareItem, buildWhatsAppBenefitUrl } from "./BenefitsScreen";
 import { HADITH_DHIKR_EVIDENCE, QURAN_DHIKR_EVIDENCE } from "../content/zikrBenefits";
+import { WIRD_SALAF_EVIDENCE } from "../content/wirdBenefits";
 
 describe("BenefitsScreen", () => {
   it.each(["ar", "en"] as const)("makes existing Quran translations available to the %s sharing studio", (language) => {
@@ -29,15 +30,24 @@ describe("BenefitsScreen", () => {
       expect(shared.translation).toBe(language === "ar" ? item.text.en : undefined);
     }
   });
-  it("presents Qur'an and hadith as two side-by-side evidence filters", () => {
+  it("presents Qur'an, hadith, and Salaf sayings as three side-by-side evidence filters", () => {
     render(<BenefitsScreen language="en" direction="ltr" onBack={() => undefined} />);
 
     const tabs = screen.getAllByRole("tab");
-    expect(tabs.map((tab) => tab.textContent)).toEqual(["Qur’an (7)", "Hadith (21)"]);
+    expect(tabs.map((tab) => tab.textContent)).toEqual(["Qur’an (7)", "Hadith (21)", "Salaf & scholars (5)"]);
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
     expect(screen.queryByText("Qur’an", { exact: true })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Surah Ar-Ra'd · 13:28" })).toBeVisible();
     expect(screen.getAllByRole("article")).toHaveLength(7);
+
+    fireEvent.click(tabs[2]!);
+    expect(screen.getAllByRole("article")).toHaveLength(WIRD_SALAF_EVIDENCE.length);
+    for (const item of WIRD_SALAF_EVIDENCE) {
+      expect(screen.getByText(item.attribution!.en)).toBeVisible();
+      const shared = benefitEvidenceToShareItem(item, "en");
+      expect(shared.arabicText).toBe(item.text.en);
+      expect(shared.sourceReference).toBe(`${item.attribution!.en} · ${item.source.en}`);
+    }
   });
 
   it("keeps the filter out of the scroll region so cards cannot surface over it", () => {

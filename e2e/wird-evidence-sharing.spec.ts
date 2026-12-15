@@ -1,10 +1,42 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { sharingContent, sharingStep, sharingCaption, sharingReadingLink } from "./helpers/sharing";
 import { t } from "../src/app/i18n";
-import { WIRD_EVIDENCE_BY_SECTION, WIRD_SECTION_ORDER } from "../src/app/content/wirdBenefits";
+import { WIRD_SALAF_EVIDENCE } from "../src/app/content/wirdBenefits";
+
+const hadithReadings = JSON.parse(readFileSync("src/app/content/benefitsHadithReadings.json", "utf8")) as Record<
+  string,
+  { ar: string; en: string }
+>;
+
+const EVIDENCE_BY_SECTION = {
+  quran: [
+    {
+      kind: "quran" as const,
+      text: {
+        ar: "الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+        en: "Those who believe and whose hearts find comfort in the remembrance of Allah. Surely in the remembrance of Allah do hearts find comfort.",
+      },
+      source: { ar: "سورة الرعد · ١٣:٢٨", en: "Surah Ar-Ra'd · 13:28" },
+      sourceUrl: "https://quran.com/13/28",
+    },
+  ],
+  hadith: [
+    {
+      kind: "hadith" as const,
+      text: hadithReadings["h-subhanallah-100"]!,
+      source: {
+        ar: "صحيح البخاري ٦٤٠٥؛ صحيح مسلم ٢٦٩١",
+        en: "Sahih al-Bukhari 6405; Sahih Muslim 2691",
+      },
+      sourceUrl: "https://dorar.net/hadith/sharh/10615",
+    },
+  ],
+  salaf: WIRD_SALAF_EVIDENCE,
+} as const;
 
 for (const language of ["ar", "en"] as const) {
-  for (const section of WIRD_SECTION_ORDER) {
+  for (const section of ["quran", "hadith", "salaf"] as const) {
     test(`Wird evidence ${section} opens the complete sharing studio in ${language} @cross-browser`, async ({
       page,
     }, testInfo) => {
@@ -28,12 +60,12 @@ for (const language of ["ar", "en"] as const) {
       }, language);
       await page.goto("/#/quran-wird/benefits");
       await expect(page.getByRole("heading", { name: t(language, "garden.explanationLabel") })).toHaveCount(0);
-      await page.getByRole("tab", { name: t(language, `wirdBenefits.${section}`), exact: true }).click();
-      const item = WIRD_EVIDENCE_BY_SECTION[section][0]!;
-      const opener = page.getByTestId("wird-benefits-list").locator("article").first().getByRole("button");
+      await page.getByTestId(`benefits-tab-${section}`).click();
+      const item = EVIDENCE_BY_SECTION[section][0]!;
+      const opener = page.getByTestId("benefits-list").locator("article").first().getByRole("button");
       await expect(opener).toHaveAttribute("aria-haspopup", "dialog");
       await opener.click();
-      const dialog = page.getByRole("dialog", { name: t(language, "wirdBenefits.shareEvidence"), exact: true });
+      const dialog = page.getByRole("dialog", { name: t(language, "benefits.shareBenefit"), exact: true });
       await expect(dialog).toBeVisible();
       await expect(dialog.getByRole("group", { name: t(language, "shareStudio.method"), exact: true })).toHaveCount(0);
       await expect(dialog.getByRole("img").first()).toBeVisible();
@@ -82,7 +114,7 @@ for (const language of ["ar", "en"] as const) {
       const text = await dialog.getByRole("textbox").inputValue();
       expect(text).toContain(item.kind === "quran" ? item.text.ar : item.text[language]);
       expect(text).toContain(item.source[language]);
-      if (item.attribution) expect(text).toContain(item.attribution[language]);
+      if ("attribution" in item && item.attribution) expect(text).toContain(item.attribution[language]);
       expect(await sharingReadingLink(dialog)).toBe(item.sourceUrl);
       await page.keyboard.press("Escape");
       await expect(dialog).toHaveCount(0);
