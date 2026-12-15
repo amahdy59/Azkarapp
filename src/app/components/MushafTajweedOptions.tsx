@@ -67,7 +67,10 @@ const TajweedSwitch = forwardRef<
     aria-label={title}
     className="mushaf-follow-app mushaf-options-row w-full"
     data-testid={testId}
-    onClick={onToggle}
+    onClick={(event) => {
+      event.currentTarget.focus({ preventScroll: true });
+      onToggle();
+    }}
   >
     <span>
       {title}
