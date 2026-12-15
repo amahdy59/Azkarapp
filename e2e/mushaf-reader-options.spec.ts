@@ -108,7 +108,7 @@ for (const scenario of scenarios) {
         popup = (await options.boundingBox())!;
       expect(trigger.x - popup.x - popup.width).toBeCloseTo(12, 0);
     }
-    await expect(options.getByRole("tab")).toHaveCount(3);
+    await expect(options.getByRole("tab")).toHaveCount(4);
     for (const tab of await options.getByRole("tab").all()) {
       expect(
         await tab.evaluate((node) => {
