@@ -14,9 +14,15 @@ final class WidgetArtwork {
         views.setViewVisibility(R.id.widget_artwork, show ? View.VISIBLE : View.GONE);
         // The reference's minimal reading cards center their primary reading;
         // illustrated cards align it beside the logical trailing artwork column.
-        views.setInt(R.id.widget_body,"setGravity",show ? android.view.Gravity.START : android.view.Gravity.CENTER_HORIZONTAL);
-        views.setInt(R.id.widget_details,"setGravity",show ? android.view.Gravity.START : android.view.Gravity.CENTER_HORIZONTAL);
-        if (!show) return;
+        int gravity = show ? android.view.Gravity.START : android.view.Gravity.CENTER_HORIZONTAL;
+        views.setInt(R.id.widget_body, "setGravity", gravity);
+        views.setInt(R.id.widget_subtitle, "setGravity", gravity);
+        views.setInt(R.id.widget_details, "setGravity", gravity);
+        views.setInt(R.id.widget_source, "setGravity", gravity);
+        if (!show) {
+            views.setImageViewResource(R.id.widget_artwork, 0);
+            return;
+        }
         String mode = WidgetAppearance.mode(context,id);
         int resource;
         if (family == 2) resource = mode.equals("light") ? R.drawable.wz_quran_rehal_light : mode.equals("dark") ? R.drawable.wz_quran_rehal_dark : R.drawable.wz_quran_rehal_midnight;

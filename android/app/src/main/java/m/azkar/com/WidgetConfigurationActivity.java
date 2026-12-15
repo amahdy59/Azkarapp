@@ -77,12 +77,12 @@ public class WidgetConfigurationActivity extends Activity {
         cancel.setBackgroundTintList(null); cancel.setBackgroundResource(palette.tileDrawable);
         String mode = WidgetAppearance.mode(this, id);
         apply.setBackgroundTintList(null);
-        apply.setBackgroundResource(mode.equals("light") ? R.drawable.widget_action_light : mode.equals("dark") ? R.drawable.widget_action_dark : R.drawable.widget_action_midnight);
+        apply.setBackgroundResource(WidgetActivityLayout.themed(mode, R.drawable.widget_action_light, R.drawable.widget_action_dark, R.drawable.widget_action_midnight));
         cancel.setHeight(dp(36)); apply.setHeight(dp(36));
         LinearLayout.LayoutParams secondary = new LinearLayout.LayoutParams(0, dp(36), 1);
         secondary.setMarginEnd(dp(8));
         actions.addView(cancel, secondary);
-        actions.addView(apply, new LinearLayout.LayoutParams(0, -2, 1));
+        actions.addView(apply, new LinearLayout.LayoutParams(0, dp(36), 1));
         cancel.setOnClickListener(view -> finish());
         apply.setOnClickListener(view -> {
             android.content.SharedPreferences.Editor edit = prefs.edit();
@@ -117,14 +117,17 @@ public class WidgetConfigurationActivity extends Activity {
         item.summary.setPadding(dp(12),dp(4),dp(12),dp(4));
         root.addView(item.summary,new LinearLayout.LayoutParams(-1,-2));
         item.details = new LinearLayout(this);
-        item.details.setOrientation(LinearLayout.VERTICAL); item.details.setPadding(dp(10), dp(4), dp(10), dp(4));
+        item.details.setOrientation(LinearLayout.VERTICAL); item.details.setPadding(dp(12), dp(4), dp(12), dp(6));
         item.group = new RadioGroup(this); item.group.setTag(key);
         String chosen = draft == null ? saved : draft.getString("draft-" + key, saved);
         for (int i = 0; i < values.length; i++) {
             RadioButton option = new RadioButton(this);
             option.setId(View.generateViewId()); option.setTag(values[i]);
             option.setText(WidgetNumerals.text(localized.getString(labels[i]),localized.getResources().getConfiguration().getLocales().get(0).getLanguage())); option.setTextSize(14); option.setTextColor(palette.foreground);
-            WidgetActivityLayout.compact(option); option.setPadding(dp(4),0,dp(4),0);
+            WidgetActivityLayout.compact(option);
+            option.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+            option.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+            option.setPaddingRelative(dp(6), 0, dp(8), 0);
             option.setButtonTintList(new android.content.res.ColorStateList(
                     new int[][]{new int[]{android.R.attr.state_checked}, new int[0]}, new int[]{palette.primary, palette.muted}));
             item.group.addView(option,new RadioGroup.LayoutParams(-1,dp(36)));
@@ -151,7 +154,7 @@ public class WidgetConfigurationActivity extends Activity {
         boolean expanded = item.key.equals(expandedKey);
         item.details.setVisibility(expanded ? View.VISIBLE : View.GONE);
         android.graphics.drawable.Drawable icon = getDrawable(expanded ? R.drawable.widget_icon_collapse : R.drawable.widget_icon_expand).mutate();
-        icon.setTint(palette.muted); icon.setBounds(0, 0, dp(20), dp(20));
+        icon.setTint(expanded ? palette.primary : palette.muted); icon.setBounds(0, 0, dp(20), dp(20));
         item.header.setCompoundDrawablesRelative(null, null, icon, null);
         ViewCompat.setStateDescription(item.header, localized.getString(expanded ? R.string.widget_expanded : R.string.widget_collapsed));
     }

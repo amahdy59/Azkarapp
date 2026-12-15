@@ -98,6 +98,9 @@ public class WidgetConsistencyIntegrationTest {
                     harness.capture("consistency-progress-"+language+"-"+index);
                     host.onActivity(activity->{
                         View location=activity.widget.findViewById(R.id.prayer_location),date=activity.widget.findViewById(R.id.prayer_date);
+                        View locationIcon=activity.widget.findViewById(R.id.prayer_location_icon),dateIcon=activity.widget.findViewById(R.id.prayer_date_icon);
+                        assertEquals(View.VISIBLE,locationIcon.getVisibility());
+                        assertEquals(View.VISIBLE,dateIcon.getVisibility());
                         int[] l=new int[2],d=new int[2];location.getLocationOnScreen(l);date.getLocationOnScreen(d);
                         assertTrue("Location occupies physical left header end",l[0]<d[0]);
                         assertEquals("Metadata shares one horizontal row",l[1]+location.getHeight()/2,d[1]+date.getHeight()/2,1);
@@ -133,6 +136,11 @@ public class WidgetConsistencyIntegrationTest {
                         host.onActivity(activity->{
                             WidgetIntegrationTest.assertGeometry(activity.widget);
                             assertControls(activity.widget,activity,language);
+                            if(hasVariants) {
+                                View art=activity.widget.findViewById(R.id.prayer_artwork);
+                                assertEquals(variant.equals("show")?View.VISIBLE:View.GONE,art.getVisibility());
+                                if(variant.equals("show"))assertTrue("Artwork has laid-out bounds after toggle",art.getWidth()>0 && art.getHeight()>0);
+                            }
                             View content=activity.widget.findViewById(R.id.widget_content);
                             android.graphics.Rect inner=screenRect(content);
                             inner.left+=content.getPaddingLeft();inner.right-=content.getPaddingRight();
@@ -141,17 +149,22 @@ public class WidgetConsistencyIntegrationTest {
                             View label=activity.widget.findViewById(R.id.prayer_next_label);
                             View time=activity.widget.findViewById(R.id.prayer_next_time);
                             View countdown=activity.widget.findViewById(R.id.prayer_countdown_group);
-                            assertNotNull(countdown);assertEquals(View.VISIBLE,countdown.getVisibility());
-                            android.graphics.Rect rCountdown=screenRect(countdown);
                             if(icon!=null) {
+                                assertNotNull(countdown);assertEquals(View.VISIBLE,countdown.getVisibility());
+                                android.graphics.Rect rCountdown=screenRect(countdown);
                                 assertEquals(View.VISIBLE,icon.getVisibility());
                                 assertEquals(View.VISIBLE,label.getVisibility());
                                 assertEquals(View.VISIBLE,time.getVisibility());
+                                boolean minimalOverview=size[0]==340 && size[1]==240 && variant.equals("hide");
                                 android.graphics.Rect rIcon=screenRect(icon),rLabel=screenRect(label),rTime=screenRect(time);
                                 if(language.equals("ar")) {
                                     int maxRight=Math.max(rIcon.right,Math.max(rLabel.right,rTime.right));
                                     assertTrue("Arabic headline aligns to right inner edge ("+size[0]+"x"+size[1]+"): "+maxRight+" vs "+inner.right,Math.abs(inner.right-maxRight)<=tolerance);
-                                    assertTrue("Arabic countdown aligns to right inner edge ("+size[0]+"x"+size[1]+"): "+rCountdown.right+" vs "+inner.right,Math.abs(inner.right-rCountdown.right)<=tolerance);
+                                    if(minimalOverview) {
+                                        assertTrue("Arabic minimal overview countdown aligns to trailing left inner edge ("+size[0]+"x"+size[1]+"): "+rCountdown.left+" vs "+inner.left,Math.abs(rCountdown.left-inner.left)<=tolerance);
+                                    } else {
+                                        assertTrue("Arabic countdown aligns to right inner edge ("+size[0]+"x"+size[1]+"): "+rCountdown.right+" vs "+inner.right,Math.abs(inner.right-rCountdown.right)<=tolerance);
+                                    }
                                     if(size[0]==180 && size[1]==180 && ((TextView)time).getLayout()!=null) {
                                         TextView tv=(TextView)time;
                                         int lineRight=rTime.left+tv.getCompoundPaddingLeft()+Math.round(tv.getLayout().getLineRight(0));
@@ -160,7 +173,11 @@ public class WidgetConsistencyIntegrationTest {
                                 } else {
                                     int minLeft=Math.min(rIcon.left,Math.min(rLabel.left,rTime.left));
                                     assertTrue("English headline aligns to left inner edge ("+size[0]+"x"+size[1]+"): "+minLeft+" vs "+inner.left,Math.abs(minLeft-inner.left)<=tolerance);
-                                    assertTrue("English countdown aligns to left inner edge ("+size[0]+"x"+size[1]+"): "+rCountdown.left+" vs "+inner.left,Math.abs(rCountdown.left-inner.left)<=tolerance);
+                                    if(minimalOverview) {
+                                        assertTrue("English minimal overview countdown aligns to trailing right inner edge ("+size[0]+"x"+size[1]+"): "+rCountdown.right+" vs "+inner.right,Math.abs(inner.right-rCountdown.right)<=tolerance);
+                                    } else {
+                                        assertTrue("English countdown aligns to left inner edge ("+size[0]+"x"+size[1]+"): "+rCountdown.left+" vs "+inner.left,Math.abs(rCountdown.left-inner.left)<=tolerance);
+                                    }
                                     if(size[0]==180 && size[1]==180 && ((TextView)time).getLayout()!=null) {
                                         TextView tv=(TextView)time;
                                         int lineLeft=rTime.left+tv.getCompoundPaddingLeft()+Math.round(tv.getLayout().getLineLeft(0));
@@ -168,17 +185,11 @@ public class WidgetConsistencyIntegrationTest {
                                     }
                                 }
                             } else {
-                                View remLabel=activity.widget.findViewById(R.id.prayer_remaining_label);
-                                View remClock=activity.widget.findViewById(R.id.prayer_countdown);
-                                android.graphics.Rect gInner=new android.graphics.Rect(rCountdown);
-                                gInner.left+=countdown.getPaddingLeft();gInner.right-=countdown.getPaddingRight();
-                                if(language.equals("ar")) {
-                                    assertTrue(Math.abs(gInner.right-screenRect(remLabel).right)<=tolerance);
-                                    assertTrue(Math.abs(gInner.right-screenRect(remClock).right)<=tolerance);
-                                } else {
-                                    assertTrue(Math.abs(screenRect(remLabel).left-gInner.left)<=tolerance);
-                                    assertTrue(Math.abs(screenRect(remClock).left-gInner.left)<=tolerance);
-                                }
+                                assertNull("Expanded timetable keeps Option A pure single-line cells without countdown", countdown);
+                                View firstRow=activity.widget.findViewById(R.id.timetable_row_0);
+                                for(int rowId:new int[]{R.id.timetable_row_1,R.id.timetable_row_2,R.id.timetable_row_3,R.id.timetable_row_4,R.id.timetable_row_5,R.id.timetable_row_6,R.id.timetable_row_7})
+                                    assertEquals("Expanded timetable rows share one height",firstRow.getHeight(),activity.widget.findViewById(rowId).getHeight());
+                                assertFalse(((TextView)activity.widget.findViewById(R.id.timetable_time_7)).getText().toString().contains("—"));
                             }
                         });
                     }

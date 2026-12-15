@@ -33,7 +33,8 @@ final class WidgetRenderer {
         JSONObject plan = WidgetNumerals.plan(WidgetPlanStore.read(original));
         String language = plan.optString("language", original.getResources().getConfiguration().getLocales().get(0).getLanguage());
         Context context = WidgetAppearance.localized(original, language);
-        WidgetAppearance.Palette palette = WidgetAppearance.palette(context, WidgetAppearance.mode(context, id), WidgetAppearance.glass(context, id, plan));
+        String modeName = WidgetAppearance.mode(context, id);
+        WidgetAppearance.Palette palette = WidgetAppearance.palette(context, modeName, WidgetAppearance.glass(context, id, plan));
         int width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320);
         int height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 240);
         float scale = context.getResources().getConfiguration().fontScale;
@@ -50,26 +51,22 @@ final class WidgetRenderer {
             else layout = new int[]{R.layout.widget_prayer_dense, R.layout.widget_routines_dense, R.layout.widget_reading_dense, R.layout.widget_tasbih_dense, R.layout.widget_hadith_dense}[family];
         }
         RemoteViews views = new RemoteViews(context.getPackageName(), layout);
-        views.setInt(dense ? R.id.widget_content : R.id.widget_root, "setBackgroundResource", palette.paperDrawable);
+        boolean hasCard = (family == 0 && !rail) || (family == 2 && height >= 170);
+        int surfaceId = hasCard ? R.id.widget_card : (dense ? R.id.widget_content : R.id.widget_root);
+        views.setInt(surfaceId, "setBackgroundResource", palette.paperDrawable);
         if (rail && !WidgetAppearance.glass(context, id, plan)) {
-            String mode = WidgetAppearance.mode(context, id);
-            views.setInt(dense ? R.id.widget_content : R.id.widget_root, "setBackgroundResource",
-                    mode.equals("light") ? R.drawable.widget_rail_action_light : mode.equals("dark") ? R.drawable.widget_rail_action_dark : R.drawable.widget_rail_action_midnight);
+            views.setInt(surfaceId, "setBackgroundResource",
+                    WidgetActivityLayout.themed(modeName, R.drawable.widget_rail_action_light, R.drawable.widget_rail_action_dark, R.drawable.widget_rail_action_midnight));
         }
         views.setInt(R.id.widget_root, "setLayoutDirection", language.equals("ar") ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
-        int pad = WidgetActivityLayout.dp(context, height < 200 || scale > 1.3f ? 12 : 16);
-        int verticalPad = WidgetActivityLayout.dp(context, 8);
-        views.setViewPadding(R.id.widget_content, pad, verticalPad, pad, verticalPad);
+        WidgetActivityLayout.applyCardPadding(context, views, height, scale, false);
         if (family == 2 && height < 170) views.setViewPadding(R.id.widget_content, WidgetActivityLayout.dp(context, 12), WidgetActivityLayout.dp(context, 8), WidgetActivityLayout.dp(context, 12), WidgetActivityLayout.dp(context, 8));
         views.setTextColor(R.id.widget_title, palette.primary);
         int[] icons = {R.drawable.widget_icon_clock, R.drawable.widget_icon_sunrise, R.drawable.widget_icon_book, R.drawable.widget_icon_repeat, R.drawable.widget_icon_book};
         views.setImageViewResource(R.id.widget_icon, icons[family]);
         views.setInt(R.id.widget_icon, "setColorFilter", palette.primary);
-        views.setInt(R.id.widget_configure, "setColorFilter", palette.muted);
+        WidgetActivityLayout.configureButton(context, views, id, modeName, true);
         views.setViewVisibility(R.id.widget_icon, width / scale < 160 ? View.GONE : View.VISIBLE);
-        Intent configure = new Intent(context, WidgetConfigurationActivity.class).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
-        views.setOnClickPendingIntent(R.id.widget_configure, PendingIntent.getActivity(context, id, configure, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-        views.setContentDescription(R.id.widget_configure, context.getString(R.string.widget_configure));
         if (family != 1) {
             for (int text : new int[]{R.id.widget_body, R.id.widget_subtitle, R.id.widget_details}) views.setTextColor(text, text == R.id.widget_body ? palette.foreground : palette.muted);
         }
@@ -110,22 +107,14 @@ final class WidgetRenderer {
     }
 
     private static void prayer(Context context, RemoteViews views, JSONObject plan, int id, long now, WidgetAppearance.Palette palette, int width, int height, float scale, boolean rail) throws Exception {
-        JSONObject today = null, next = null;
-        JSONArray days = plan.getJSONArray("prayerDays");
-        for (int d = 0; d < days.length(); d++) {
-            JSONObject day = days.getJSONObject(d);
-            if (WidgetPolicy.active(day.getLong("from"), day.getLong("until"), now)) today = day;
-            JSONArray prayers = day.getJSONArray("prayers");
-            for (int p = 0; p < prayers.length(); p++) {
-                JSONObject prayer = prayers.getJSONObject(p);
-                if (prayer.getLong("at") > now && (next == null || prayer.getLong("at") < next.getLong("at"))) next = prayer;
-            }
-        }
-        if (today == null || next == null || now >= days.getJSONObject(6).getLong("until")) throw new IllegalStateException();
+        JSONObject[] window = WidgetActivityLayout.prayerWindow(plan, now);
+        JSONObject today = window[0], next = window[1];
         boolean tiny = height < 140 * scale;
-        WidgetProgress.prayer(context,views,id,plan,next.getLong("at"),now,!tiny && height>=160*scale);
+        if (WidgetProgress.prayer(context, views, id, plan, next.getLong("at"), now, !tiny && height >= 160 * scale) && !rail) {
+            WidgetActivityLayout.applyCardPadding(context, views, height, scale, true);
+        }
         JSONArray prayers = today.getJSONArray("prayers");
-        int outerInset = WidgetActivityLayout.dp(context, height < 200 || scale > 1.3f ? 12 : 16);
+        int outerInset = WidgetActivityLayout.dp(context, height < 200 || scale > 1.3f ? 12 : 14);
         int cellInset = WidgetActivityLayout.dp(context, 2);
         // Match Android's separately rounded margins/padding and use the
         // smallest weighted cell's actual pixel allowance.
@@ -213,12 +202,19 @@ final class WidgetRenderer {
     }
 
     static CharSequence prayerTimeLabel(String value, boolean period) {
+        return prayerTimeLabel(value, period, 0.65f, 0);
+    }
+
+    static CharSequence prayerTimeLabel(String value, boolean period, float periodScale, int periodColor) {
         java.util.regex.Matcher parts = java.util.regex.Pattern.compile("^(.*?)\\s*(AM|PM|ص|م)$").matcher(value);
         if (!parts.matches()) return value;
         String number = parts.group(1).trim();
         if (!period) return number;
         android.text.SpannableString text = new android.text.SpannableString(number + "\u2009" + parts.group(2));
-        text.setSpan(new android.text.style.RelativeSizeSpan(0.65f), number.length() + 1, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        text.setSpan(new android.text.style.RelativeSizeSpan(periodScale), number.length() + 1, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        if (periodColor != 0) {
+            text.setSpan(new android.text.style.ForegroundColorSpan(periodColor), number.length() + 1, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
         return text;
     }
 
@@ -268,8 +264,9 @@ final class WidgetRenderer {
             String status = context.getString(complete ? R.string.widget_done : i == 3 ? R.string.widget_continue : R.string.widget_start);
             if (!complete && now < item.getLong("validUntil") && item.optBoolean("started")) status = context.getString(R.string.widget_continue);
             JSONObject progress = item.optJSONObject("progress");
-            if (!complete && plan.getBoolean("showProgress") && sameZone && now < item.getLong("validUntil")
-                    && progress != null && progress.optInt("done") > 0) {
+            boolean inProgress = !complete && plan.getBoolean("showProgress") && sameZone && now < item.getLong("validUntil")
+                    && progress != null && progress.optInt("done") > 0;
+            if (inProgress) {
                 status = context.getString(R.string.widget_continue) + " · " + number(progress.optInt("done"), context) + "/" + number(progress.optInt("total"), context);
             }
             String label = context.getString(labels[i]);
@@ -281,8 +278,11 @@ final class WidgetRenderer {
             views.setTextViewText(ROUTINE_STATUSES[i], status);
             views.setViewVisibility(ROUTINE_STATUSES[i], shortLabels ? View.GONE : View.VISIBLE);
             views.setViewVisibility(ROUTINE_ICONS[i], compact ? View.GONE : View.VISIBLE);
+            views.setViewVisibility(ROUTINE_BADGES[i], compact ? View.GONE : View.VISIBLE);
+            String mode = WidgetAppearance.mode(context, id);
+            views.setInt(ROUTINE_BADGES[i], "setBackgroundResource", mode.equals("light") ? R.drawable.widget_meta_badge_light : mode.equals("dark") ? R.drawable.widget_meta_badge_dark : R.drawable.widget_meta_badge_midnight);
             views.setTextColor(ROUTINE_LABELS[i], palette.foreground);
-            views.setTextColor(ROUTINE_STATUSES[i], complete ? palette.primary : palette.muted);
+            views.setTextColor(ROUTINE_STATUSES[i], complete || inProgress ? palette.primary : palette.muted);
             views.setInt(ROUTINE_ICONS[i], "setColorFilter", palette.primary);
             views.setInt(ROUTINE_CELLS[i], "setBackgroundResource", complete ? palette.selectedDrawable : palette.tileDrawable);
             int inset = WidgetActivityLayout.dp(context, shortLabels ? 4 : compact ? 8 : 12);
@@ -317,8 +317,10 @@ final class WidgetRenderer {
             views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, enlarged ? 16 : height < 170 ? 20 : width < 240 ? 23 : 26);
             views.setTextViewText(R.id.widget_details, quran.getString("page") + " · " + quran.getString("juz"));
             JSONObject progress = quran.optJSONObject("progress");
-            if (height >= 170) WidgetProgress.apply(context,views,id,!minimal && !compact && plan.getBoolean("showProgress") && now < quran.optLong("validUntil"),
-                    progress == null ? 0 : progress.optInt("done"),progress == null ? 0 : progress.optInt("total"));
+            if (height >= 170 && WidgetProgress.apply(context, views, id, !minimal && !compact && plan.getBoolean("showProgress") && now < quran.optLong("validUntil"),
+                    progress == null ? 0 : progress.optInt("done"), progress == null ? 0 : progress.optInt("total"))) {
+                WidgetActivityLayout.applyCardPadding(context, views, height, scale, true);
+            }
             if (!minimal && !compact && plan.getBoolean("showProgress") && now < quran.optLong("validUntil")
                     && progress != null && progress.optInt("total") > 0) {
                 views.setTextViewText(R.id.widget_details, quran.getString("page") + " · " + quran.getString("juz")
@@ -344,12 +346,13 @@ final class WidgetRenderer {
             views.setTextViewText(R.id.widget_subtitle, source == null ? context.getString(R.string.widget_saved) : source.getString(language));
             views.setViewVisibility(R.id.widget_subtitle, enlarged && compact ? View.GONE : View.VISIBLE);
             views.setTextViewText(R.id.widget_body, counter.getString("count"));
-            views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, enlarged ? 24 : compact ? 30 : 36);
+            views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, enlarged ? 22 : compact ? 24 : 26);
             if(height < 230) {
                 views.setViewVisibility(R.id.widget_header, View.GONE);
                 views.setViewVisibility(R.id.widget_configure, View.GONE);
-                views.setTextViewTextSize(R.id.widget_body,TypedValue.COMPLEX_UNIT_SP, enlarged ? 16 : 26);
+                views.setTextViewTextSize(R.id.widget_body,TypedValue.COMPLEX_UNIT_SP, enlarged ? 16 : 24);
             }
+            views.setTextViewTextSize(R.id.widget_target, TypedValue.COMPLEX_UNIT_SP, enlarged ? 12 : 11.5f);
             views.setTextViewText(R.id.widget_target, context.getString(R.string.widget_of_target, counter.getString("target")));
             if (counter.optInt("rawTarget", 1) == 0) views.setTextViewText(R.id.widget_target, context.getString(R.string.widget_counter_unlimited));
             views.setTextColor(R.id.widget_target, palette.muted);
@@ -361,14 +364,16 @@ final class WidgetRenderer {
             views.setTextViewText(R.id.widget_action, context.getString(R.string.widget_open_counter));
             open(context, views, R.id.widget_root, id, "#/counter");
             open(context, views, R.id.widget_action, id, "#/counter");
-            views.setTextViewText(R.id.widget_counter_undo, context.getString(R.string.widget_counter_undo));
+            boolean undoEnabled = session != null && session.optBoolean("active") && now < counter.optLong("expiresAt") && session.optInt("count") > session.optInt("initialCount");
             views.setViewVisibility(R.id.widget_counter_undo, width / Math.max(1f, scale) >= 240 ? View.VISIBLE : View.GONE);
-            views.setTextColor(R.id.widget_counter_undo, palette.primary);
-            views.setInt(R.id.widget_counter_undo, "setBackgroundResource", palette.actionDrawable);
-            views.setBoolean(R.id.widget_counter_undo, "setEnabled", false);
+            views.setImageViewResource(R.id.widget_counter_undo, R.drawable.widget_icon_undo);
+            views.setInt(R.id.widget_counter_undo, "setColorFilter", undoEnabled ? palette.foreground : palette.muted);
+            views.setInt(R.id.widget_counter_undo, "setImageAlpha", undoEnabled ? 235 : 95);
+            views.setInt(R.id.widget_counter_undo, "setBackgroundResource", palette.tileDrawable);
+            views.setContentDescription(R.id.widget_counter_undo, context.getString(R.string.widget_counter_undo));
+            views.setBoolean(R.id.widget_counter_undo, "setEnabled", undoEnabled);
             if (session != null && session.optBoolean("active") && now < counter.optLong("expiresAt")) {
                 views.setOnClickPendingIntent(R.id.widget_counter_undo, counterAction(context, id, "UNDO"));
-                views.setBoolean(R.id.widget_counter_undo, "setEnabled", session.optInt("count") > session.optInt("initialCount"));
             }
             if (counter.has("ownerScope") && now < counter.optLong("expiresAt")
                     && (session == null || session.optBoolean("active"))
@@ -376,7 +381,6 @@ final class WidgetRenderer {
                 views.setTextViewText(R.id.widget_action, context.getString(R.string.widget_counter_add));
                 views.setOnClickPendingIntent(R.id.widget_action, counterAction(context, id, "ADD"));
                 views.setOnClickPendingIntent(R.id.widget_counter_undo, counterAction(context, id, "UNDO"));
-                views.setBoolean(R.id.widget_counter_undo, "setEnabled", session != null && session.optBoolean("active") && session.optInt("count") > session.optInt("initialCount"));
             }
             if (enlarged && height < 300) {
                 views.setViewVisibility(R.id.widget_header, View.GONE);
@@ -388,7 +392,7 @@ final class WidgetRenderer {
                 views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, 16);
                 views.setTextViewTextSize(R.id.widget_action, TypedValue.COMPLEX_UNIT_SP, 12);
                 views.setViewVisibility(R.id.widget_configure, View.GONE);
-                views.setViewPadding(R.id.widget_content, WidgetActivityLayout.dp(context,8), 0, WidgetActivityLayout.dp(context,8), 0);
+                views.setViewPadding(R.id.widget_content, WidgetActivityLayout.dp(context, 12), WidgetActivityLayout.dp(context, 8), WidgetActivityLayout.dp(context, 12), WidgetActivityLayout.dp(context, 8));
             }
         } else {
             JSONObject reading = null;
@@ -424,7 +428,7 @@ final class WidgetRenderer {
         android.text.TextPaint paint = new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
         paint.setTextSize(size * context.getResources().getDisplayMetrics().scaledDensity);
         float density = context.getResources().getDisplayMetrics().density;
-        android.text.StaticLayout layout = android.text.StaticLayout.Builder.obtain(text, 0, text.length(), paint, Math.max(1, Math.round((width - 40) * density))).setIncludePad(true).setLineSpacing(0, 1).build();
+        android.text.StaticLayout layout = android.text.StaticLayout.Builder.obtain(text, 0, text.length(), paint, Math.max(1, Math.round((width - 40) * density))).setIncludePad(true).setLineSpacing(2 * density, 1).build();
         return layout.getHeight() <= (height - 170) * density;
     }
 
@@ -434,6 +438,7 @@ final class WidgetRenderer {
         views.setOnClickPendingIntent(view == R.id.widget_root ? R.id.widget_content : view, PendingIntent.getActivity(context, id, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
     }
     private static final int[] ROUTINE_CELLS = {R.id.routine_cell_0, R.id.routine_cell_1, R.id.routine_cell_2, R.id.routine_cell_3};
+    private static final int[] ROUTINE_BADGES = {R.id.routine_badge_0, R.id.routine_badge_1, R.id.routine_badge_2, R.id.routine_badge_3};
     private static final int[] ROUTINE_LABELS = {R.id.routine_label_0, R.id.routine_label_1, R.id.routine_label_2, R.id.routine_label_3};
     private static final int[] ROUTINE_STATUSES = {R.id.routine_status_0, R.id.routine_status_1, R.id.routine_status_2, R.id.routine_status_3};
     private static final int[] ROUTINE_ICONS = {R.id.routine_icon_0, R.id.routine_icon_1, R.id.routine_icon_2, R.id.routine_icon_3};

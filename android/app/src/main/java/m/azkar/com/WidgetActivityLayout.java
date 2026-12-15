@@ -119,4 +119,42 @@ final class WidgetActivityLayout {
     }
 
     static int dp(Context context, int value) { return Math.round(value * context.getResources().getDisplayMetrics().density); }
+
+    static int themed(String mode, int light, int dark, int midnight) {
+        return "light".equals(mode) ? light : "dark".equals(mode) ? dark : midnight;
+    }
+
+    static void configureButton(Context context, android.widget.RemoteViews views, int id, String mode, boolean visible) {
+        views.setViewVisibility(R.id.widget_configure, visible ? View.VISIBLE : View.GONE);
+        views.setImageViewResource(R.id.widget_configure, themed(mode, R.drawable.widget_icon_options_light, R.drawable.widget_icon_options_dark, R.drawable.widget_icon_options_midnight));
+        views.setInt(R.id.widget_configure, "setColorFilter", Color.TRANSPARENT);
+        views.setInt(R.id.widget_configure, "setImageAlpha", 220);
+        views.setContentDescription(R.id.widget_configure, context.getString(R.string.widget_configure));
+        views.setOnClickPendingIntent(R.id.widget_configure, android.app.PendingIntent.getActivity(context, id,
+                new android.content.Intent(context, WidgetConfigurationActivity.class).putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, id),
+                android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE));
+    }
+
+    static void applyCardPadding(Context context, android.widget.RemoteViews views, int height, float scale, boolean extraProgressBottom) {
+        boolean compactCard = height < 200 || scale > 1.3f;
+        int pad = dp(context, compactCard ? 12 : 14);
+        int verticalPad = dp(context, compactCard ? 8 : 10);
+        views.setViewPadding(R.id.widget_content, pad, verticalPad, pad, verticalPad + (extraProgressBottom ? dp(context, 2) : 0));
+    }
+
+    static org.json.JSONObject[] prayerWindow(org.json.JSONObject plan, long now) throws org.json.JSONException {
+        org.json.JSONArray days = plan.getJSONArray("prayerDays");
+        org.json.JSONObject today = null, next = null;
+        for (int d = 0; d < days.length(); d++) {
+            org.json.JSONObject day = days.getJSONObject(d);
+            if (WidgetPolicy.active(day.getLong("from"), day.getLong("until"), now)) today = day;
+            org.json.JSONArray prayers = day.getJSONArray("prayers");
+            for (int p = 0; p < prayers.length(); p++) {
+                org.json.JSONObject prayer = prayers.getJSONObject(p);
+                if (prayer.getLong("at") > now && (next == null || prayer.getLong("at") < next.getLong("at"))) next = prayer;
+            }
+        }
+        if (today == null || next == null || now >= days.getJSONObject(6).getLong("until")) throw new IllegalStateException();
+        return new org.json.JSONObject[]{today, next};
+    }
 }

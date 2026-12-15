@@ -65,7 +65,12 @@ public class WidgetIntegrationTest {
     void capture(String name) throws Exception {
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
         SystemClock.sleep(400);
-        android.view.accessibility.AccessibilityNodeInfo active = InstrumentationRegistry.getInstrumentation().getUiAutomation().getRootInActiveWindow();
+        android.view.accessibility.AccessibilityNodeInfo active = null;
+        for (int attempt = 0; attempt < 25; attempt++) {
+            active = InstrumentationRegistry.getInstrumentation().getUiAutomation().getRootInActiveWindow();
+            if (active != null && context.getPackageName().equals(String.valueOf(active.getPackageName()))) break;
+            SystemClock.sleep(150);
+        }
         assertNotNull("No active native window", active);
         assertEquals("Evidence must not contain system dialogs or another app", context.getPackageName(), String.valueOf(active.getPackageName()));
         Bitmap bitmap = InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();
@@ -234,7 +239,7 @@ public class WidgetIntegrationTest {
                         assertTrue(cityXY[1] - rootXY[1] < root.getHeight() / 4);
                         assertTrue(dateXY[1] - rootXY[1] > root.getHeight() * 2 / 3);
                         Bitmap surface = Bitmap.createBitmap(root.getWidth(), root.getHeight(), Bitmap.Config.ARGB_8888);
-                        root.findViewById(R.id.widget_content).getBackground().draw(new android.graphics.Canvas(surface));
+                        activity.widget.findViewById(R.id.widget_card).getBackground().draw(new android.graphics.Canvas(surface));
                         for (int part : new int[]{1, 2, 3}) {
                             int alpha = android.graphics.Color.alpha(surface.getPixel(surface.getWidth()/2, part * surface.getHeight()/4));
                             assertEquals(material.equals("glass") ? 204 : 255, alpha);

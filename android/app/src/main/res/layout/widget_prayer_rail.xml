@@ -62,7 +62,7 @@
       <ImageView android:id="@+id/prayer_next_4" android:layout_width="18dp" android:layout_height="18dp" android:layout_gravity="top|right" android:padding="2dp" android:visibility="gone" android:importantForAccessibility="no"/>
     </FrameLayout>
   </LinearLayout>
-  <ImageView android:id="@+id/widget_progress" android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="4dp" android:scaleType="fitXY" android:visibility="gone" android:importantForAccessibility="no"/>
+  <ImageView android:id="@+id/widget_progress" android:layout_width="match_parent" android:layout_height="3dp" android:layout_marginTop="6dp" android:scaleType="fitXY" android:visibility="gone" android:importantForAccessibility="no"/>
   <FrameLayout android:id="@+id/widget_rail_footer" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:layoutDirection="ltr" android:visibility="gone">
    <TextView android:id="@+id/widget_details" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center_vertical" android:paddingEnd="48dp" android:textSize="13sp" android:layoutDirection="ltr" android:gravity="left"/>
    <ImageButton android:id="@+id/widget_configure" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="end|center_vertical" android:padding="8dp" android:src="@drawable/widget_icon_options" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/widget_configure"/>

@@ -25,7 +25,9 @@ public class WidgetReadingActivity extends Activity {
         LinearLayout root = WidgetActivityLayout.root(this, language, WidgetAppearance.palette(this, getIntent().getIntExtra("widgetId", -1)));
         Button close = WidgetActivityLayout.button(this, localized.getString(R.string.widget_close));
         close.setOnClickListener(view -> finish());
-        root.addView(close);
+        LinearLayout.LayoutParams closeLayout = new LinearLayout.LayoutParams(-2, WidgetActivityLayout.dp(this, 36));
+        closeLayout.bottomMargin = WidgetActivityLayout.dp(this, 8);
+        root.addView(close, closeLayout);
         WidgetActivityLayout.text(this, root, localized.getString("ayah".equals(collection) ? R.string.widget_ayah : "dhikr".equals(collection) ? R.string.widget_dhikr_now : R.string.widget_hadith), 20, dark, true);
         WidgetActivityLayout.text(this, root, reading.optString("text"), 25, dark, false);
         WidgetActivityLayout.text(this, root, reading.optString("reference"), 16, dark, false);
@@ -42,7 +44,9 @@ public class WidgetReadingActivity extends Activity {
                 try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
                 catch (android.content.ActivityNotFoundException ignored) { /* Complete reference remains readable offline. */ }
             });
-            root.addView(source);
+            LinearLayout.LayoutParams sourceLayout = new LinearLayout.LayoutParams(-2, WidgetActivityLayout.dp(this, 36));
+            sourceLayout.topMargin = WidgetActivityLayout.dp(this, 12);
+            root.addView(source, sourceLayout);
         }
         WidgetActivityLayout.show(this, root);
     }

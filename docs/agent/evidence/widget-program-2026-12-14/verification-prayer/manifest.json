@@ -1,143 +1,143 @@
 {
-  "branch": "codex/android-widget-refinement-20261214",
+  "branch": "codex/android-widget-polish-20261214",
   "fixture": "30 November 2026 Cairo, actual calculation projection and native host",
   "apk": {
     "path": "output/wa-zaker-widgets-preview.apk",
-    "bytes": 13855979,
-    "sha256": "75aaba640cc95d5fa5ff0ac3e3c31004cdfbc83423ad27caea488692cc12726f"
+    "bytes": 13320703,
+    "sha256": "fc4569922205d2a42db95674256ea92bd228e66385c472faf9bb5079e04a327a"
   },
   "captures": [
     {
       "file": "after/responsive-ar-midnight-180x100-surface.png",
-      "sha256": "8fb1d747eb6006dab9e8f07f0d365fc579a3f4ee450d3ae0aaab1ec80080fa15"
+      "sha256": "7531af68d3be6fc9d84c5f9ad75f768c27dc048954868492957e832b506331dc"
     },
     {
       "file": "after/responsive-ar-midnight-160x180-surface.png",
-      "sha256": "9cd7b6d6e64b52e278724c53fb9c1c04f2aaeaefffe09d9a5d8e4ee8dde4a50e"
+      "sha256": "a43d8a92afd504be2d90f069ed5911dbf11fdd289904427b2014ab4900b3e6af"
     },
     {
       "file": "after/responsive-ar-midnight-340x100-surface.png",
-      "sha256": "53119f94ec3405324f2014342bb2b3e0d9bbaaeb16f04e1cc826382e8b56217f"
+      "sha256": "5b33f0858fe66dd2b28d517456f7e6fb39df37e33d5dfdcc742bc2b77c630e55"
     },
     {
       "file": "after/responsive-ar-midnight-340x240-surface.png",
-      "sha256": "677a0bc815a5ef2eb4e6de0b1f6c71daf3e30ba544d667ba3e8a43a6655b5b0a"
+      "sha256": "11b1ea4d45238623c119a8fd85e4c3bda2aeabad6e48a57c7da15e52b716cc29"
     },
     {
       "file": "after/responsive-ar-midnight-340x340-surface.png",
-      "sha256": "64b257aabd01b2ed3efb49f07697954d0a15af4a31046107b87cbbaff621f27d"
+      "sha256": "f36ac918e79fd0cf9b3854cc80f7242587344afebdc28e1236f4539c06c2c36a"
     },
     {
       "file": "after/prayer-artwork-ar-dark-focus-surface.png",
-      "sha256": "c7cab817003684a8de234f6828af6a0e6a14a0884e75b1b3f5eb31060bfbd704"
+      "sha256": "2904f50255776f786b5af9f18ebf2edb14482302617a9958d58150a0c00a7d01"
     },
     {
       "file": "after/prayer-artwork-ar-dark-overview-surface.png",
-      "sha256": "fd0b3a317814c10d0d1fa0f0a13f5979ed60243e9dd8351ee5246d0814ea387c"
+      "sha256": "f3f000c3879aa7a38cb89af82f7b6a3d9e49f7224cb0510cc7f1a1b4bf5f5a84"
     },
     {
       "file": "after/prayer-artwork-ar-light-focus-surface.png",
-      "sha256": "cea4e14ccf2187707b8c6f9638a444bd2ae17f3d2dcfe5e91a9d43ba0f064f38"
+      "sha256": "069e417cfe2e43fe8a390a674c5b21a05cd9467b7aa3a047e75dc78e1c4445d7"
     },
     {
       "file": "after/prayer-artwork-ar-light-overview-surface.png",
-      "sha256": "73699ef1f304ca907fd86aa0961266e571d1e08c7f55c1806e280e40845141ae"
+      "sha256": "ea7cbc17d07aaf75eeceb089c65526af337dbbea8abca9a5121b216b24842823"
     },
     {
       "file": "after/prayer-artwork-ar-midnight-focus-surface.png",
-      "sha256": "7d41ec54f8fc62a0e223f14af69229bde190a2cfbe0ca4dcb982d1304962f294"
+      "sha256": "32f7c8eca25236bf4b19dea8306b67b0351f37342e456c87751b47e7ff98998b"
     },
     {
       "file": "after/prayer-artwork-ar-midnight-overview-surface.png",
-      "sha256": "758e8d9bbe08323c268b903d52d995f7ff6a0127db22af3517f81cf9efb04f77"
+      "sha256": "7985e69ad9447d9fdeb1261f4ad50cf4ce7d940a6e3ced4ad3104396365a3cae"
     },
     {
       "file": "after/prayer-artwork-en-dark-focus-surface.png",
-      "sha256": "cb618b23d3e79b459eb95f01cf068bed3c94f33864ce73223d27a07bc06af676"
+      "sha256": "83843a25f23e74715f3cfd01350240978412a8b728aeb0f7b1e361f25480218d"
     },
     {
       "file": "after/prayer-artwork-en-dark-overview-surface.png",
-      "sha256": "763437f32389c42b68f37429f411570bd829db07d2f1c7810844c470ddd60d02"
+      "sha256": "eb0d95ebe16df2caffac460490580f464a754131f4917bae790efb1ba8a81b8e"
     },
     {
       "file": "after/prayer-artwork-en-light-focus-surface.png",
-      "sha256": "f8e3ceae698cdebe9112d99a34037645bc1a60f2b26a77cd0dc765f645bff3b3"
+      "sha256": "a5c79c50dfe5af83ec2a83a0da901bd30a5fabcf0028fccdd3ee269f83b820b1"
     },
     {
       "file": "after/prayer-artwork-en-light-overview-surface.png",
-      "sha256": "1d20c5fb8601d82ad2dc7e893a38cf43b9b8da5a0d936bc3cc7c81b52f8174b0"
+      "sha256": "72ea719ac53a884aa103895b4e410d9f7700cec62ed55f13d8fb0b3de7a16617"
     },
     {
       "file": "after/prayer-artwork-en-midnight-focus-surface.png",
-      "sha256": "0b9926f76de6aeb08c0c45a438eb97053a604fb47c0a85a0891dae0966a210d7"
+      "sha256": "ffa81994cd38f26754b24cb5a11c90d8aaec09ae3667cd24b5eb3b11524b5f41"
     },
     {
       "file": "after/prayer-artwork-en-midnight-overview-surface.png",
-      "sha256": "2cf4e599123473ae8545cdb3c7eaaccdd9a7b6750339de1691f38fb253a7e370"
+      "sha256": "4cb20b917f20319a667372c05b7cc98c92dd2f1de794e0906f2d88e842f966ea"
     },
     {
       "file": "after/prayer-minimal-ar-dark-focus-surface.png",
-      "sha256": "e004b7fd2861429d6ea3fdb8210b4640ecd081074302deee17bd6f7661b9f4f5"
+      "sha256": "e7bf8810d29c04e5652d4e35ffe9ba48c7f921796f2c8234905c9f2e93c0fa78"
     },
     {
       "file": "after/prayer-minimal-ar-dark-overview-surface.png",
-      "sha256": "1cf4d9d77dd1cbd2d6760cf98d14e020bea32f3eac3735e078adf36e8d15ec81"
+      "sha256": "911899de010cf149fe6df0a855949abf7330b3ec0c59ec34884b685215a9d0c0"
     },
     {
       "file": "after/prayer-minimal-ar-light-focus-surface.png",
-      "sha256": "8ab7bd608121a0d6aed797f4a6ba2a5a98c6585d2f2c4debc305ac2158a2f391"
+      "sha256": "f539b04e04b2dbe30f0f6558ba24c2b02d6543dc51a35511b9e0db109e039eaf"
     },
     {
       "file": "after/prayer-minimal-ar-light-overview-surface.png",
-      "sha256": "5ab5160f40950759653d3eb08dcf144aebbfe62388a626c6662b63452adb9e1c"
+      "sha256": "2f342bad7d49bb29e6490a59358a05cfc77d9c6ec28d9e86c7f4b59ea5451561"
     },
     {
       "file": "after/prayer-minimal-ar-midnight-focus-surface.png",
-      "sha256": "6b5f20d54f162d8eaae5bdb948d8097ed320e7dd6c008e6171c1f25671ec376a"
+      "sha256": "f951214bd963e1b8a05aa1b7c60d077c82c40cd59b63740969b377434f82d4fb"
     },
     {
       "file": "after/prayer-minimal-ar-midnight-overview-surface.png",
-      "sha256": "e1b8f0079ee07a8efa76cce165c5823fcbd6ebe39c08d357de158957b74d4462"
+      "sha256": "11b1ea4d45238623c119a8fd85e4c3bda2aeabad6e48a57c7da15e52b716cc29"
     },
     {
       "file": "after/prayer-minimal-en-dark-focus-surface.png",
-      "sha256": "a92ce487c78f413dca949a11b3bebaec0e33689b15a9e3ad2242c04697d07fd6"
+      "sha256": "3db977342326aefb2ee88f46c8b88bf87118b583737c09252924d06cba3a9626"
     },
     {
       "file": "after/prayer-minimal-en-dark-overview-surface.png",
-      "sha256": "0bba9465a328cda7ad194930076ce3d947ee6f61e11fef79a8176239e30fae36"
+      "sha256": "b7efd38f697280e92425e0a49a25db0050bbbf88c1bbc97afd36cbfcb26184b5"
     },
     {
       "file": "after/prayer-minimal-en-light-focus-surface.png",
-      "sha256": "ba0cf9789ea93ef3c7fe61f699735d45e170e823c09bcf0fe831061c275f8854"
+      "sha256": "45935e44605d2381a56c11c0f34a38113957e5d2e32816526136eece99ef63a9"
     },
     {
       "file": "after/prayer-minimal-en-light-overview-surface.png",
-      "sha256": "a4e9eed1c9b38481237b1406b79f9e6c143803e7a5e6c1ca122b67964c3670c2"
+      "sha256": "063c5b47023b263cf61b5dd7b7ef1c1be93814f9630c4b2490464b2c50bec3e2"
     },
     {
       "file": "after/prayer-minimal-en-midnight-focus-surface.png",
-      "sha256": "acddea3fce3646e29c49f767321c5d5418dd19561df8e3e407d0297d0179b82a"
+      "sha256": "7bd6b6cc426b0130efa9b47f27bb45c3d8b87d4ff9cb818c355dceaf06323a6e"
     },
     {
       "file": "after/prayer-minimal-en-midnight-overview-surface.png",
-      "sha256": "37736729300df72b8401009dbbb53e84ecabde93213e71f9ab9f722bcfc6575a"
+      "sha256": "d8294ddf8bbfbc89247684f19f96e27825477e06785c678404fd9a1ae3e15ab0"
     },
     {
       "file": "after/prayer-compact-live-ar-surface.png",
-      "sha256": "8fb1d747eb6006dab9e8f07f0d365fc579a3f4ee450d3ae0aaab1ec80080fa15"
+      "sha256": "7531af68d3be6fc9d84c5f9ad75f768c27dc048954868492957e832b506331dc"
     },
     {
       "file": "after/prayer-compact-live-ar-tomorrow-surface.png",
-      "sha256": "698e687ab34edc4b191f4b0cabc56f90403307676560d071fe9c3235f6c3c462"
+      "sha256": "0c80975fd023d63ef6958fd06cd079f3a5504b6f92988dd11f8fbe798e7ae9dc"
     },
     {
       "file": "after/prayer-compact-live-en-surface.png",
-      "sha256": "6dab99b6a62642eb15b26bcba2c7f4241923db99d0b4f1061aa19d896d972a65"
+      "sha256": "af765d340fba79d9db8867ddad1f1403300a02e76cb49b4a58c4f4a8b5bde948"
     },
     {
       "file": "after/prayer-compact-live-en-tomorrow-surface.png",
-      "sha256": "67b883487f0eb79c3cd4d7b158182d0f9dd2ccccc270ed7a89ffd57dbc8f5f76"
+      "sha256": "6c18f58b4fe0dfdc0c0f27a42c0d2fb16d762cf9cf3705eb9d7b2b72446a58e1"
     }
   ]
 }

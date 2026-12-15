@@ -21,11 +21,13 @@ final class WidgetCompanionRenderer {
         int width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 300);
         int height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 240);
         float scale = context.getResources().getConfiguration().fontScale;
-        WidgetAppearance.Palette palette = WidgetAppearance.palette(context, WidgetAppearance.mode(context, id), WidgetAppearance.glass(context, id, plan));
+        String mode = WidgetAppearance.mode(context, id);
+        WidgetAppearance.Palette palette = WidgetAppearance.palette(context, mode, WidgetAppearance.glass(context, id, plan));
         boolean fill = "fill".equals(context.getSharedPreferences("azkar_widget_instances", 0).getString("density-" + id, "compact"));
         RemoteViews views = new RemoteViews(context.getPackageName(), fill ? R.layout.widget_reading : R.layout.widget_reading_dense);
         views.setInt(R.id.widget_root, "setLayoutDirection", language.equals("ar") ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
-        views.setInt(fill ? R.id.widget_root : R.id.widget_content, "setBackgroundResource", palette.paperDrawable);
+        views.setInt(R.id.widget_card, "setBackgroundResource", palette.paperDrawable);
+        WidgetActivityLayout.applyCardPadding(context, views, height, scale, false);
         for (int text : new int[]{R.id.widget_body, R.id.widget_subtitle, R.id.widget_details, R.id.widget_source})
             views.setTextColor(text, text == R.id.widget_body ? palette.foreground : palette.muted);
         views.setTextColor(R.id.widget_title, palette.primary);
@@ -34,11 +36,7 @@ final class WidgetCompanionRenderer {
         WidgetActionStyle.primary(context,views,id,palette);
         views.setImageViewResource(R.id.widget_icon, family == 7 ? R.drawable.widget_icon_repeat : family == 8 ? R.drawable.widget_icon_book : R.drawable.widget_icon_sunrise);
         views.setInt(R.id.widget_icon, "setColorFilter", palette.primary);
-        views.setInt(R.id.widget_configure, "setColorFilter", palette.muted);
-        views.setContentDescription(R.id.widget_configure, context.getString(R.string.widget_configure));
-        views.setOnClickPendingIntent(R.id.widget_configure, PendingIntent.getActivity(context, id,
-                new Intent(context, WidgetConfigurationActivity.class).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id),
-                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+        WidgetActivityLayout.configureButton(context, views, id, mode, true);
         int title = family == 7 ? R.string.widget_dhikr_now : family == 8 ? R.string.widget_ayah : family == 9 ? R.string.widget_companion : R.string.widget_after_prayer;
         views.setTextViewText(R.id.widget_title, context.getString(title));
         for (int text : new int[]{R.id.widget_subtitle, R.id.widget_details, R.id.widget_source}) views.setViewVisibility(text, View.GONE);
@@ -47,18 +45,8 @@ final class WidgetCompanionRenderer {
         views.setTextViewTextSize(R.id.widget_body, android.util.TypedValue.COMPLEX_UNIT_SP, scale > 1.3f ? 16 : 22);
         try {
             if (plan.optInt("version") != 2 || now < plan.optLong("updatedAt") - 300000) throw new IllegalStateException();
-            JSONArray days = plan.getJSONArray("prayerDays");
-            JSONObject today = null, next = null;
-            for (int d = 0; d < days.length(); d++) {
-                JSONObject day = days.getJSONObject(d);
-                if (WidgetPolicy.active(day.getLong("from"), day.getLong("until"), now)) today = day;
-                JSONArray prayers = day.getJSONArray("prayers");
-                for (int p = 0; p < prayers.length(); p++) {
-                    JSONObject prayer = prayers.getJSONObject(p);
-                    if (prayer.getLong("at") > now && (next == null || prayer.getLong("at") < next.getLong("at"))) next = prayer;
-                }
-            }
-            if (today == null || next == null || now >= days.getJSONObject(6).getLong("until")) throw new IllegalStateException();
+            JSONObject[] window = WidgetActivityLayout.prayerWindow(plan, now);
+            JSONObject today = window[0], next = window[1];
             if (family == 7 || family == 8) {
                 String collection = family == 7 ? "dhikr" : "ayah";
                 JSONArray entries = WidgetContent.load(context).getJSONArray(collection);
@@ -66,7 +54,7 @@ final class WidgetCompanionRenderer {
                 int index = Math.floorMod((int)(now / (family == 7 ? 7200000L : 86400000L) + rotation), entries.length());
                 JSONObject entry = entries.getJSONObject(index), reading = entry.getJSONObject(language);
                 boolean fits = width >= 280 && height >= 260 && scale <= 1.15f && fits(context, reading.getString("text"), width, height, 22);
-                views.setTextViewText(R.id.widget_body, fits ? reading.getString("text") : context.getString(R.string.widget_read_full));
+                views.setTextViewText(R.id.widget_body, fits ? reading.getString("text") : context.getString(family == 8 ? R.string.widget_read_ayah : R.string.widget_read_dhikr));
                 views.setTextViewText(R.id.widget_source, WidgetNumerals.text(reading.getString("reference"),language) + (reading.optString("attribution").isEmpty() ? "" : " · " + reading.optString("attribution")));
                 views.setViewVisibility(R.id.widget_source, height / scale >= 200 ? View.VISIBLE : View.GONE);
                 Intent readingIntent = new Intent(context, WidgetReadingActivity.class)
@@ -104,8 +92,10 @@ final class WidgetCompanionRenderer {
                     if (height / scale >= 220) {
                         String detail = "";
                         JSONObject progress = item.optJSONObject("progress");
-                        if (progress != null) WidgetProgress.apply(context,views,id,active && plan.getBoolean("showProgress"),
-                                item.optBoolean("complete") ? progress.optInt("total") : progress.optInt("done"),progress.optInt("total"));
+                        if (progress != null && WidgetProgress.apply(context, views, id, active && plan.getBoolean("showProgress"),
+                                item.optBoolean("complete") ? progress.optInt("total") : progress.optInt("done"), progress.optInt("total"))) {
+                            WidgetActivityLayout.applyCardPadding(context, views, height, scale, true);
+                        }
                         if (active && plan.getBoolean("showProgress") && progress != null && progress.optInt("total") > 0) {
                             java.util.Locale locale = context.getResources().getConfiguration().getLocales().get(0);
                             detail = item.optBoolean("complete") ? context.getString(R.string.widget_done)
@@ -138,7 +128,7 @@ final class WidgetCompanionRenderer {
             views.setViewVisibility(R.id.widget_subtitle, View.GONE);
             views.setViewVisibility(R.id.widget_details, View.GONE);
             views.setTextViewText(R.id.widget_action, context.getString(title));
-            views.setViewPadding(R.id.widget_content, WidgetActivityLayout.dp(context,12), WidgetActivityLayout.dp(context,4), WidgetActivityLayout.dp(context,12), WidgetActivityLayout.dp(context,4));
+            views.setViewPadding(R.id.widget_content, WidgetActivityLayout.dp(context, 12), WidgetActivityLayout.dp(context, 8), WidgetActivityLayout.dp(context, 12), WidgetActivityLayout.dp(context, 8));
             views.setViewVisibility(R.id.widget_configure, View.GONE);
         }
         return views;

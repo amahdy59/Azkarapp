@@ -36,13 +36,15 @@ public class WidgetPrayerIntegrationTest {
                                 View first = activity.widget.findViewById(R.id.timetable_row_0);
                                 View secondColumn = activity.widget.findViewById(R.id.timetable_row_4);
                                 assertEquals(first.getWidth(), secondColumn.getWidth());
-                                for (int row : new int[]{R.id.timetable_row_1, R.id.timetable_row_2, R.id.timetable_row_3, R.id.timetable_row_4, R.id.timetable_row_5, R.id.timetable_row_6, R.id.prayer_countdown_group})
+                                for (int row : new int[]{R.id.timetable_row_1, R.id.timetable_row_2, R.id.timetable_row_3, R.id.timetable_row_4, R.id.timetable_row_5, R.id.timetable_row_6, R.id.timetable_row_7})
                                     assertEquals("Timetable rows share one height", first.getHeight(), activity.widget.findViewById(row).getHeight());
+                                assertNull(activity.widget.findViewById(R.id.prayer_countdown_group));
                                 int[] a = new int[2], b = new int[2];
                                 first.getLocationOnScreen(a); secondColumn.getLocationOnScreen(b);
                                 assertTrue(language.equals("ar") ? a[0] > b[0] : a[0] < b[0]);
                                 assertNull(activity.widget.findViewById(R.id.prayer_summary));
                                 assertFalse(((TextView) activity.widget.findViewById(R.id.timetable_time_2)).getText().toString().contains("—"));
+                                assertFalse(((TextView) activity.widget.findViewById(R.id.timetable_time_7)).getText().toString().contains("—"));
                             }
                         });
                     }
@@ -76,7 +78,8 @@ public class WidgetPrayerIntegrationTest {
             host.onActivity(activity -> activity.rerender(afterIsha));
             harness.capture("responsive-expanded-next-day-fajr");
             host.onActivity(activity -> {
-                assertTrue(((TextView) activity.widget.findViewById(R.id.prayer_remaining_label)).getText().toString().contains("tomorrow"));
+                assertNull(activity.widget.findViewById(R.id.prayer_countdown_group));
+                assertFalse(((TextView) activity.widget.findViewById(R.id.timetable_time_7)).getText().toString().contains("—"));
                 WidgetIntegrationTest.assertGeometry(activity.widget);
             });
         }
@@ -131,6 +134,7 @@ public class WidgetPrayerIntegrationTest {
             harness.shell("input keyevent 61");
             host.onActivity(activity -> {
                 assertEquals(View.GONE, activity.widget.findViewById(R.id.prayer_location).getVisibility());
+                assertEquals(View.GONE, activity.widget.findViewById(R.id.prayer_location_icon).getVisibility());
                 assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_artwork).getVisibility());
                 assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_NO, activity.widget.findViewById(R.id.prayer_artwork).getImportantForAccessibility());
                 assertTrue(activity.widget.findViewById(R.id.widget_content).isFocusable());
