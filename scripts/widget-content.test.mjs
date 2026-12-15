@@ -1,7 +1,48 @@
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { test } from "vitest";
 import assert from "node:assert/strict";
+import { loadTypeScriptModule } from "./load-typescript-module.mjs";
+
+test("owner artwork retains source SVGs and gradient vectors without runtime raster exports", () => {
+  const manifest = JSON.parse(
+    readFileSync("docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/manifest.json", "utf8"),
+  );
+  assert.equal(manifest.entries.length, 21);
+  for (const entry of manifest.entries) {
+    for (const [path, expected] of [
+      [entry.source, entry.sourceSha256],
+      [entry.target, entry.targetSha256],
+    ]) {
+      assert.equal(createHash("sha256").update(readFileSync(path)).digest("hex"), expected, path);
+    }
+    const vector = readFileSync(entry.target, "utf8");
+    assert.match(vector, /<vector /);
+    assert.match(vector, entry.target.includes("geometric_pattern") ? /android:strokeColor/ : /<gradient/);
+    assert.doesNotMatch(vector, /<bitmap/);
+  }
+});
+
+test("dhikr and ayah widget records preserve complete source text and attribution", () => {
+  const asset = JSON.parse(readFileSync("android/app/src/main/assets/widget-content.json", "utf8"));
+  const { AUTHENTIC_AZKAR_COLLECTION } = loadTypeScriptModule("src/app/content/authenticAzkar.ts");
+  const { RELEVANT_NOW_VERSES } = loadTypeScriptModule("src/app/content/relevantNowVerses.ts");
+  for (const item of AUTHENTIC_AZKAR_COLLECTION) {
+    const entry = asset.dhikr.find((entry) => entry.id === item.id);
+    assert.equal(entry.ar.text, item.textAr);
+    assert.equal(entry.en.text, item.textEn);
+    assert.equal(entry.ar.reference, item.sourceRefAr);
+    assert.equal(entry.en.reference, item.sourceRefEn);
+  }
+  for (const item of RELEVANT_NOW_VERSES) {
+    const entry = asset.ayah.find((entry) => entry.id === item.id);
+    assert.equal(entry.ar.text, item.arabic);
+    assert.equal(entry.en.text, item.english);
+    assert.equal(entry.ar.reference, item.referenceArabic);
+    assert.equal(entry.en.reference, item.reference);
+  }
+});
 
 test("native widget asset is current and preserves every complete reviewed quotation and meaning", () => {
   execFileSync(process.execPath, ["scripts/pack-widget-content.mjs", "--check"], { stdio: "pipe" });
@@ -37,6 +78,17 @@ test("native widget palettes and product icons remain bound to the app design sy
     return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
   };
   for (const mode of ["light", "dark", "midnight"]) {
+    const paper = readFileSync(`android/app/src/main/res/drawable/widget_paper_${mode}.xml`, "utf8");
+    for (const match of paper.matchAll(/android:(?:start|center|end)Color="(#[a-f0-9]{6})"/gi)) {
+      for (const role of ["foreground", "muted", "primary"]) {
+        const a = luminance(color(mode, role)),
+          b = luminance(match[1]);
+        assert.ok(
+          (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5,
+          `${mode}/${role}: native gradient contrast`,
+        );
+      }
+    }
     // Composite actual Android ARGB fills over both wallpaper extremes.
     // Every channel is monotone between these bounds.
     const rgb = (hex) => hex.match(/[a-f0-9]{2}/gi).map((pair) => parseInt(pair, 16));

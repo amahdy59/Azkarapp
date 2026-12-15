@@ -13,8 +13,29 @@ import org.json.JSONObject;
 
 /** Read-only projections. Counting remains in the app's normalized durable state. */
 public abstract class WidgetProvider extends AppWidgetProvider {
-    static final Class<?>[] PROVIDERS = {PrayerWidget.class, AzkarWidget.class, QuranWidget.class, TasbihWidget.class, HadithWidget.class, PrayerRailWidget.class};
+    static final String PINNED = "m.azkar.com.WIDGET_PINNED";
+    static final Class<?>[] PROVIDERS = {PrayerWidget.class, AzkarWidget.class, QuranWidget.class, TasbihWidget.class, HadithWidget.class, PrayerRailWidget.class, PrayerCountdownWidget.class, DhikrWidget.class, AyahWidget.class, DailyCompanionWidget.class, AfterPrayerWidget.class};
     protected abstract int cardIndex();
+
+    @Override public void onReceive(Context context, Intent intent) {
+        if (PINNED.equals(intent.getAction())) {
+            AppWidgetManager manager = AppWidgetManager.getInstance(context);
+            int id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID);
+            android.appwidget.AppWidgetProviderInfo info = manager.getAppWidgetInfo(id);
+            String theme = intent.getStringExtra("theme"), artwork = intent.getStringExtra("artwork");
+            if (info == null || !info.provider.equals(new ComponentName(context,getClass()))
+                    || !("light".equals(theme) || "dark".equals(theme) || "midnight".equals(theme))
+                    || !("show".equals(artwork) || "hide".equals(artwork))) return;
+            android.content.SharedPreferences prefs=context.getSharedPreferences("azkar_widget_instances",0);
+            // A delayed pin callback must not overwrite later configuration.
+            if (!prefs.contains("pin-configured-"+id)) {
+                prefs.edit().putString("theme-"+id,theme).putString("artwork-"+id,artwork).putBoolean("pin-configured-"+id,true).commit();
+                render(context,manager,id);
+            }
+            return;
+        }
+        super.onReceive(context,intent);
+    }
 
     static boolean validRoute(String route) {
         return WidgetPolicy.validRoute(route);
@@ -32,7 +53,7 @@ public abstract class WidgetProvider extends AppWidgetProvider {
     }
 
     private void render(Context context, AppWidgetManager manager, int id) {
-        if (WidgetPlanStore.read(context).optInt("version") == 2 || cardIndex() == 4 || this instanceof PrayerRailWidget
+        if (WidgetPlanStore.read(context).optInt("version") == 2 || cardIndex() >= 4 || this instanceof PrayerRailWidget
                 || !context.getSharedPreferences(WidgetPlanStore.PREFERENCES, 0).contains("snapshot")) {
             manager.updateAppWidget(id, WidgetRenderer.render(context, cardIndex(), id, manager.getAppWidgetOptions(id), System.currentTimeMillis()));
             return;
@@ -75,7 +96,9 @@ public abstract class WidgetProvider extends AppWidgetProvider {
 
     @Override public void onDeleted(Context context, int[] ids) {
         android.content.SharedPreferences.Editor edit = context.getSharedPreferences("azkar_widget_instances", 0).edit();
-        for (int id : ids) edit.remove("theme-" + id).remove("material-" + id).remove("density-" + id).remove("calendar-" + id);
+        for (int id : ids) {
+            for (String key : new String[]{"theme", "material", "density", "calendar", "location", "artwork", "clock", "numerals", "reading", "counter-style", "companion-mode", "pin-configured"}) edit.remove(key + "-" + id);
+        }
         edit.apply();
         WidgetRefreshReceiver.schedule(context);
     }
@@ -84,8 +107,12 @@ public abstract class WidgetProvider extends AppWidgetProvider {
 
     static void refreshAll(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
-        WidgetProvider[] providers = {new PrayerWidget(), new AzkarWidget(), new QuranWidget(), new TasbihWidget(), new HadithWidget(), new PrayerRailWidget()};
+        WidgetProvider[] providers = {new PrayerWidget(), new AzkarWidget(), new QuranWidget(), new TasbihWidget(), new HadithWidget(), new PrayerRailWidget(), new PrayerCountdownWidget(), new DhikrWidget(), new AyahWidget(), new DailyCompanionWidget(), new AfterPrayerWidget()};
         for (WidgetProvider provider : providers) provider.onUpdate(context, manager,
                 manager.getAppWidgetIds(new ComponentName(context, provider.getClass())));
+    }
+    static void refreshCounter(Context context) {
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        new TasbihWidget().onUpdate(context, manager, manager.getAppWidgetIds(new ComponentName(context, TasbihWidget.class)));
     }
 }

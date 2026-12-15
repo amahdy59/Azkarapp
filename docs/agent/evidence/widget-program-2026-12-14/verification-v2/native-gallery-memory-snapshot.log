@@ -1,0 +1,48 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 5202464 Realtime: 5202464
+
+** MEMINFO in pid 15332 [m.azkar.com.widgets.preview] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap     3403     3264        0        0     7472    13416     6634     2047
+  Dalvik Heap     4076     3792        0        0    11580     6686     3375     3311
+ Dalvik Other     5371     3236        0        0     8112
+        Stack      560      560        0        0      572
+       Ashmem       18        0        0        0      564
+    Other dev       26        0       24        0      316
+     .so mmap     1206      120       44        0    25664
+    .jar mmap     2708        0        8        0    42348
+    .apk mmap      292        0        8        0     1756
+    .dex mmap       70        8        0        0      996
+    .oat mmap       51        0        0        0     1720
+    .art mmap     8587     7884        0        0    29368
+   Other mmap     1125        4        0        0     3084
+      Unknown    24623    24608        0        0    25504
+        TOTAL    52116    43476       84        0   159056    20102    10009     5358
+
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    11676                          40948
+         Native Heap:     3264                           7472
+                Code:      300                          76828
+               Stack:      560                            572
+            Graphics:        0                              0
+       Private Other:    27760
+              System:     8556
+             Unknown:                                   33236
+
+           TOTAL PSS:    52116            TOTAL RSS:   159056      TOTAL SWAP (KB):        0
+
+ Objects
+               Views:       79         ViewRootImpl:        0
+         AppContexts:        9           Activities:        1
+              Assets:       10        AssetManagers:        0
+       Local Binders:       12        Proxy Binders:       49
+       Parcel memory:        7         Parcel count:       34
+    Death Recipients:        0             WebViews:        0
+
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0

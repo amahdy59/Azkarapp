@@ -1,5 +1,8 @@
 import { getEstimatedPrayerTimes, PRAYER_NAMES, formatPrayerTimeLabel } from "../content/prayerTimes";
 import { DEFAULT_LOCATION } from "../content/prayerCalculation";
+import { getDailyWorshipTimes } from "../content/worshipTimes";
+import { getRoutineProgress, getAzkarForMode } from "../content/azkarCore";
+import { counterOwnerScope } from "./counterScope";
 import { locationCalendarDate, locationTime } from "../content/locationTime";
 import { displayLocationName } from "../content/prayerLocations";
 import { getSurahDisplayName, getSurahNumberForPage, getJuzNumberForPage } from "../content/surahInfo";
@@ -19,6 +22,8 @@ export interface WidgetPrayer {
   route: string;
 }
 export interface WidgetRoutine {
+  started?: boolean;
+  progress?: { done: number; total: number };
   id: string;
   label: string;
   complete: boolean;
@@ -34,12 +39,41 @@ export interface WidgetPlan {
   updatedAt: number;
   timeZone: string;
   deviceTimeZone: string;
+  previousPrayerAt?: number;
   location: string;
-  prayerDays: { from: number; until: number; date: string; hijriDate?: string; prayers: WidgetPrayer[] }[];
+  prayerDays: {
+    from: number;
+    until: number;
+    date: string;
+    hijriDate?: string;
+    prayers: WidgetPrayer[];
+    sunrise?: WidgetPrayer;
+    dhuha?: WidgetPrayer;
+    supportingTimes?: { dhuhaEnd?: number; nightMidpoint?: number; lastThirdStart?: number; nextFajr: number };
+  }[];
   routines: WidgetRoutine[];
   showProgress: boolean;
-  quran: { title: string; page: string; juz: string; route: string };
-  counter: { count: string; target: string; zikrId: string };
+  quran: {
+    title: string;
+    page: string;
+    juz: string;
+    route: string;
+    progress?: { done: number; total: number };
+    validUntil?: number;
+  };
+  counter: {
+    count: string;
+    target: string;
+    zikrId: string;
+    rawCount?: number;
+    rawTarget?: number;
+    laps?: number;
+    dayKey?: string;
+    expiresAt?: number;
+    ownerScope?: string;
+    nativeSessionId?: string;
+    style?: "landscape" | "minimal" | "beads";
+  };
   readings: { from: number; until: number; id: string }[];
 }
 
@@ -97,14 +131,33 @@ export async function buildWidgetPlan(
       ),
       validUntil: routineExpiry(now, boundary, id),
       route: `#/azkar/${id.replaceAll("_", "-")}`,
+      progress: (() => {
+        const current = !state.lastActiveDayKey || state.lastActiveDayKey === dayKey;
+        const progress = getRoutineProgress(
+          id,
+          state.settings.routineModes?.[id] ?? "complete",
+          current ? (state.completed?.[id] ?? []) : [],
+        );
+        return { done: progress.done, total: progress.total };
+      })(),
     })),
     quran: {
       title: getSurahDisplayName(getSurahNumberForPage(page), language),
       page: t(language, "widgets.page", { page: formatNumerals(page, language) }),
       juz: t(language, "widgets.juz", { juz: formatNumerals(getJuzNumberForPage(page), language) }),
       route: `#/quran/${page}`,
+      progress: { done: qDay.read, total: qGoal },
+      validUntil: routineExpiry(now, boundary, "quran"),
     },
     counter: {
+      style: state.settings.masbahaAppearance ?? "minimal",
+      rawCount: state.masbahaState?.count ?? 0,
+      rawTarget: state.masbahaState?.target ?? 33,
+      laps: state.masbahaState?.laps ?? 0,
+      dayKey,
+      expiresAt: routineExpiry(now, boundary, "counter"),
+      ownerScope: await counterOwnerScope(state.profile),
+      nativeSessionId: state.masbahaState?.nativeSessionId,
       count: formatNumerals(state.masbahaState?.count ?? 0, language),
       target: formatNumerals(state.masbahaState?.target ?? 33, language),
       zikrId: state.masbahaState?.selectedZikrId ?? "auth_subhanallah_wabihamdihi",
@@ -112,14 +165,31 @@ export async function buildWidgetPlan(
     readings: [],
   };
   plan.routines.push({
+    // Quran remains a saved-page destination, separate from routine item indexes.
     id: "quran",
     label: t(language, "mushaf.wirdTitle"),
     complete: qGoal > 0 && qDay.read >= qGoal,
     validUntil: routineExpiry(now, boundary, "quran"),
     route: plan.quran.route,
+    progress: { done: qDay.read, total: qGoal },
   });
 
+  for (const item of plan.routines.slice(0, 3)) {
+    const id = item.id as (typeof ROUTINES)[number];
+    const mode = state.settings.routineModes?.[id] ?? "complete";
+    const completed = new Set(
+      state.lastActiveDayKey && state.lastActiveDayKey !== dayKey ? [] : (state.completed?.[id] ?? []),
+    );
+    const entries = getAzkarForMode(id, mode);
+    const index = entries.findIndex((entry) => !completed.has(entry.id));
+    item.started = completed.size > 0 || entries.some((entry) => (state.partialZikrCounts?.[entry.id] ?? 0) > 0);
+    item.route = `#/azkar/${id.replaceAll("_", "-")}/${Math.max(0, index) + 1}?mode=${mode}`;
+  }
+
   const first = locationCalendarDate(now, zone);
+  const previousDate = new Date(first);
+  previousDate.setDate(previousDate.getDate() - 1);
+  plan.previousPrayerAt = locationTime(previousDate, getEstimatedPrayerTimes(previousDate, location).isha, zone);
   // Eight civil days provide tomorrow's Fajr throughout the seven-day window.
   for (let offset = 0; offset < 8; offset++) {
     signal?.throwIfAborted();
@@ -130,6 +200,7 @@ export async function buildWidgetPlan(
     const times = getEstimatedPrayerTimes(date, location);
     const from = locationTime(date, "00:00", zone);
     const until = locationTime(tomorrow, "00:00", zone);
+    const worship = getDailyWorshipTimes(date, location);
     plan.prayerDays.push({
       from,
       until,
@@ -153,6 +224,39 @@ export async function buildWidgetPlan(
         at: locationTime(date, times[id], zone),
         route: `#/prayer/${id}`,
       })),
+      supportingTimes: {
+        dhuhaEnd: worship.dhuhaEnd,
+        nightMidpoint: worship.nightMidpoint,
+        lastThirdStart: worship.lastThirdStart,
+        nextFajr: worship.nextFajr,
+      },
+      ...(worship.dhuhaStart === undefined
+        ? {}
+        : {
+            dhuha: {
+              id: "dhuha",
+              label: t(language, "widgets.dhuhaEstimate"),
+              time: new Intl.DateTimeFormat(language, {
+                timeZone: zone,
+                hour: "numeric",
+                minute: "2-digit",
+                hour12: true,
+              }).format(worship.dhuhaStart),
+              at: worship.dhuhaStart,
+              route: "#/home",
+            },
+          }),
+      ...(times.shrouk
+        ? {
+            sunrise: {
+              id: "sunrise",
+              label: t(language, "notifications.shrouk"),
+              time: formatPrayerTimeLabel(times.shrouk, language === "ar"),
+              at: locationTime(date, times.shrouk, zone),
+              route: "#/home",
+            },
+          }
+        : {}),
     });
     if (offset < 7) {
       for (

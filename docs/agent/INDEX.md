@@ -14,6 +14,12 @@ The final candidate also includes the approved [shared card-hover slice](phases/
 
 [Media organization](phases/MEDIA_ORGANIZATION_2026_12_14.md) applies the owner-approved catalogue, publication and additive R2 organization work in an isolated checkout. Preserve existing URLs, private storage and the no-media-download instruction.
 
+## Isolated widget continuation — 14 December 2026
+
+The owner requests completing the widget families and extending the timing engine. See [the approved widget phase](phases/ANDROID_WIDGET_REFINEMENT_2026_12_14.md), [ecosystem report](reports/ANDROID_WIDGET_ECOSYSTEM_2026_12_14_REPORT.md), and [actual native family gallery](evidence/widget-program-2026-12-14/ecosystem-gallery.html). Work stays on the isolated widget branch; unrelated active phases and production are preserved.
+
+## Active phase
+
 [Phase 4 — source-confirmed full-page Tajweed integration](phases/TAJWEED_FULL_PAGE_4_2026_12_04.md) follows the owner's request to proceed and independently confirm authentic resources. Source/account/layout/contrast evidence precedes activation; accepted word study and independent active work remain intact.
 
 ## Local app UX branch plan
@@ -32,3 +38,9 @@ The final candidate also includes the approved [shared card-hover slice](phases/
 ## Additional final UX phase — planning only
 
 The owner requested refinement of sharing consistency, repeatable group progress and optional card images without implementation. [Phase 7 brief](phases/SHARING_REPEAT_PROGRESS_IMAGES_PLANNED_2026_12_12.md) follows the six existing UX checkpoints and includes review stops.
+
+## Android widget refinement — approved 14 December 2026
+
+[Isolated widget program](phases/ANDROID_WIDGET_REFINEMENT_2026_12_14.md): retain owner references, implement one verified stage at a time and preserve concurrent integrations.
+
+Prayer-card continuation: [SVG/minimal variants and all five layouts](evidence/widget-program-2026-12-14/prayer-gallery.html), with scoped verification in the [prayer visual follow-up](reports/ANDROID_PRAYER_WIDGET_VISUAL_FOLLOWUP_2026_12_14.md).

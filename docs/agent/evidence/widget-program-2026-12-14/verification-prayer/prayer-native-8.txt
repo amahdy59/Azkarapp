@@ -1,0 +1,6 @@
+
+m.azkar.com.WidgetPrayerIntegrationTest:........
+
+Time: 180.519
+
+OK (8 tests)

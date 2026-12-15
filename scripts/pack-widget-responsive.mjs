@@ -1,0 +1,133 @@
+// Called by pack-widget-design, including its existing --check gate.
+// All five variants use the same geometry/typography; only content density varies.
+export function packResponsivePrayer(output) {
+  const emit = (path, content) => output(path, content.replace(/[ \t]+$/gm, ""));
+  const attrs =
+    'android:fontFamily="sans-serif" android:includeFontPadding="false" android:importantForAccessibility="yes"';
+  const text = (id, size, extra = "") =>
+    `<TextView android:id="@+id/${id}" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="${size}sp" ${attrs} ${extra}/>`;
+  const clock = (size = 16, extra = "") =>
+    `<TextView android:id="@+id/prayer_countdown" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="${size}sp" android:textStyle="bold" android:fontFamily="sans-serif" android:includeFontPadding="false" android:accessibilityLiveRegion="none" ${extra}/>`;
+  const metadata = (
+    marginBottom = 4,
+  ) => `<LinearLayout android:id="@+id/prayer_metadata" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layoutDirection="ltr" android:gravity="center_vertical" android:layout_marginBottom="${marginBottom}dp">
+    <LinearLayout android:id="@+id/prayer_location_group" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="left|center_vertical">
+      <LinearLayout android:id="@+id/prayer_location_badge" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginRight="6dp" android:gravity="center" android:orientation="horizontal">
+        <ImageView android:id="@+id/prayer_location_icon" android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/widget_icon_location" android:importantForAccessibility="no"/>
+      </LinearLayout>
+      ${text("prayer_location", 11, 'android:gravity="left|center_vertical" android:textDirection="locale"').replace('android:layout_width="match_parent"', 'android:layout_width="wrap_content"')}
+    </LinearLayout>
+    <ImageButton android:id="@+id/widget_configure" android:layout_width="36dp" android:layout_height="36dp" android:padding="8dp" android:src="@drawable/widget_icon_options" android:contentDescription="@string/widget_configure" android:background="?android:attr/selectableItemBackgroundBorderless"/>
+    <LinearLayout android:id="@+id/prayer_date_group" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="right|center_vertical">
+      ${text("prayer_date", 11, 'android:gravity="right|center_vertical" android:textDirection="locale"').replace('android:layout_width="match_parent"', 'android:layout_width="wrap_content"')}
+      <LinearLayout android:id="@+id/prayer_date_badge" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginLeft="6dp" android:gravity="center" android:orientation="horizontal">
+        <ImageView android:id="@+id/prayer_date_icon" android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/widget_icon_calendar" android:importantForAccessibility="no"/>
+      </LinearLayout>
+    </LinearLayout>
+  </LinearLayout>`;
+  const countdownPill = (compactRow, overview, overviewMinimal) => {
+    const labelSize = overviewMinimal || compactRow ? 12 : overview ? 12 : 11;
+    const clockSize = overviewMinimal || compactRow ? 13 : overview ? 14 : 13;
+    const padX = 10;
+    const padY = 3;
+    const marginTop = overviewMinimal ? "0dp" : compactRow ? "3dp" : "6dp";
+    const marginStart = overviewMinimal ? ' android:layout_marginStart="8dp"' : "";
+    const gravity = overviewMinimal ? "end|center_vertical" : "start";
+    return `<LinearLayout android:id="@+id/prayer_countdown_group" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="${gravity}" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="${padX}dp" android:paddingEnd="${padX}dp" android:paddingTop="${padY}dp" android:paddingBottom="${padY}dp" android:layout_marginTop="${marginTop}"${marginStart}>
+        <ImageView android:id="@+id/prayer_countdown_clock" android:layout_width="12dp" android:layout_height="12dp" android:layout_marginEnd="5dp" android:src="@drawable/widget_icon_clock" android:importantForAccessibility="no"/>
+        <TextView android:id="@+id/prayer_remaining_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/widget_remaining" android:textSize="${labelSize}sp" android:layout_marginEnd="5dp" ${attrs}/>${clock(clockSize)}
+      </LinearLayout>`;
+  };
+  const summary = (
+    compact,
+    overview = false,
+    compactRow = false,
+    overviewMinimal = false,
+  ) => `<LinearLayout android:id="@+id/prayer_summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
+    <LinearLayout android:id="@+id/prayer_summary_text" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="start|center_vertical">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="start|center_vertical" android:baselineAligned="false">
+      <ImageView android:id="@+id/prayer_next_icon" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginEnd="6dp" android:importantForAccessibility="no"/>
+      ${
+        overview || compactRow
+          ? `<LinearLayout android:layout_width="${compactRow ? "0dp" : "wrap_content"}"${compactRow ? ' android:layout_weight="1"' : ""} android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="start|center_vertical" android:baselineAligned="${compactRow ? "false" : "true"}">${text("prayer_next_label", compactRow ? 12 : overviewMinimal ? 16 : 15, `android:textStyle="bold" android:gravity="start" android:layout_marginEnd="${compactRow ? 6 : 8}dp"`).replace('android:layout_width="match_parent"', compactRow ? 'android:layout_width="0dp" android:layout_weight="1"' : 'android:layout_width="wrap_content"')}${text("prayer_next_time", compactRow ? 20 : overviewMinimal ? 22 : 23, 'android:textStyle="bold" android:gravity="start"').replace('android:layout_width="match_parent"', 'android:layout_width="wrap_content"')}</LinearLayout>`
+          : `${text("prayer_next_label", compact ? 14 : 18, 'android:textStyle="bold" android:gravity="start"').replace('android:layout_width="match_parent"', 'android:layout_width="wrap_content"')}</LinearLayout>${text("prayer_next_time", compact ? 24 : 30, 'android:textStyle="bold" android:gravity="start" android:layout_gravity="start" android:layout_marginTop="2dp"')}`
+      }
+      ${overview || compactRow ? "</LinearLayout>" : ""}
+      ${overviewMinimal ? "" : countdownPill(compactRow, overview, false)}
+    </LinearLayout>
+    ${overviewMinimal ? countdownPill(false, true, true) : ""}
+    <ImageView android:id="@+id/prayer_artwork" android:layout_width="${overview ? 96 : 80}dp" android:layout_height="${overview ? 68 : 60}dp" android:layout_gravity="bottom|end" android:layout_marginStart="${overview ? 8 : 6}dp" android:scaleType="fitCenter" android:importantForAccessibility="no" android:visibility="gone"/>
+  </LinearLayout>`;
+  const strip = (isStandalone = false) =>
+    `<LinearLayout android:id="@+id/prayer_strip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="${isStandalone ? 0 : 8}dp" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="${isStandalone ? 0 : 4}dp" android:paddingEnd="${isStandalone ? 0 : 4}dp" android:paddingTop="${isStandalone ? 0 : 4}dp" android:paddingBottom="${isStandalone ? 2 : 3}dp" android:orientation="horizontal" android:baselineAligned="false">${Array.from(
+      { length: 5 },
+      (_, i) => `
+    <LinearLayout android:id="@+id/countdown_cell_${i}" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="44dp" android:orientation="vertical" android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:gravity="center" android:focusable="true">
+      ${text("countdown_label_" + i, 12, 'android:gravity="center" android:maxLines="1"')}
+      ${text("countdown_time_" + i, 14, 'android:textStyle="normal" android:gravity="center" android:maxLines="1" android:layout_marginTop="1dp"')}
+    </LinearLayout>`,
+    ).join("")}</LinearLayout>${
+      isStandalone
+        ? ""
+        : `
+    <ImageView android:id="@+id/widget_progress" android:layout_width="match_parent" android:layout_height="3dp" android:layout_marginTop="6dp" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:layout_marginBottom="1dp" android:scaleType="fitXY" android:importantForAccessibility="no" android:visibility="gone"/>`
+    }
+  </LinearLayout>`;
+  const row = (
+    i,
+  ) => `<LinearLayout android:id="@+id/timetable_row_${i}" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="36dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false" android:focusable="true">
+    <ImageView android:id="@+id/timetable_icon_${i}" android:layout_width="15dp" android:layout_height="15dp" android:layout_marginEnd="6dp" android:importantForAccessibility="no"/>
+    ${text("timetable_label_" + i, 11, "").replace('android:layout_width="match_parent"', 'android:layout_width="0dp" android:layout_weight="1"')}
+    ${text("timetable_time_" + i, 11.5, 'android:textStyle="bold" android:layout_marginStart="3dp"').replace('android:layout_width="match_parent"', 'android:layout_width="wrap_content"')}
+  </LinearLayout>`;
+  const band = (b) =>
+    `<LinearLayout android:id="@+id/timetable_band_${b}" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">${row(b)}${row(b + 4)}</LinearLayout>`;
+  const table = `<LinearLayout android:id="@+id/prayer_timetable" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="3dp" android:paddingEnd="3dp" android:paddingTop="3dp" android:paddingBottom="0dp">${[0, 1, 2, 3].map(band).join("")}<ImageView android:id="@+id/widget_progress" android:layout_width="match_parent" android:layout_height="3dp" android:layout_marginTop="6dp" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:layout_marginBottom="1dp" android:scaleType="fitXY" android:importantForAccessibility="no" android:visibility="gone"/></LinearLayout>`;
+  for (const size of ["compact", "compact_row", "focus", "strip", "overview", "overview_minimal", "expanded"]) {
+    const isOverview = size === "overview" || size === "overview_minimal";
+    const isExpanded = size === "expanded";
+    const hasTrayProgress = isOverview || isExpanded;
+    const padX = isOverview || isExpanded ? 14 : 12;
+    const padY = isOverview || isExpanded ? 10 : 8;
+    const padBottom = hasTrayProgress ? padY : padY + 2;
+    for (const fill of [false, true]) {
+      const body =
+        size === "strip"
+          ? strip(true)
+          : isExpanded
+            ? metadata(6) + table
+            : (isOverview ? metadata(6) : "") +
+              summary(
+                size === "compact" || size === "compact_row",
+                isOverview,
+                size === "compact_row",
+                size === "overview_minimal",
+              ) +
+              (isOverview ? strip(false) : "");
+      emit(
+        `android/app/src/main/res/layout/widget_countdown_${size}${fill ? "_fill" : ""}.xml`,
+        `<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated by pack-widget-design.mjs; dynamic values are supplied natively. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent">
+  <FrameLayout android:id="@+id/widget_card" android:layout_width="match_parent" android:layout_height="${fill ? "match_parent" : "wrap_content"}" android:layout_gravity="center_vertical" android:background="@drawable/widget_paper_light">
+    <LinearLayout android:id="@+id/widget_content" android:layout_width="match_parent" android:layout_height="${fill ? "match_parent" : "wrap_content"}" android:orientation="vertical" android:gravity="center_vertical" android:paddingStart="${padX}dp" android:paddingEnd="${padX}dp" android:paddingTop="${padY}dp" android:paddingBottom="${padBottom}dp" android:focusable="true">
+      ${body}
+      ${text("prayer_recovery", 16, 'android:visibility="gone" android:padding="8dp" android:minHeight="48dp" android:text="@string/widget_prayer_refresh"')}
+    </LinearLayout>
+    ${hasTrayProgress ? "" : '<ImageView android:id="@+id/widget_progress" android:layout_width="match_parent" android:layout_height="3dp" android:layout_gravity="bottom" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" android:layout_marginBottom="1dp" android:scaleType="fitXY" android:importantForAccessibility="no" android:visibility="gone"/>'}
+  </FrameLayout>
+</FrameLayout>
+`,
+      );
+    }
+  }
+  for (const version of ["xml", "xml-v31"]) {
+    emit(
+      `android/app/src/main/res/${version}/widget_prayer_countdown.xml`,
+      `<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:initialLayout="@layout/widget_countdown_focus" android:previewLayout="@layout/widget_countdown_focus" android:minWidth="140dp" android:minHeight="140dp" android:minResizeWidth="128dp" android:minResizeHeight="80dp" android:resizeMode="horizontal|vertical" android:updatePeriodMillis="1800000" android:widgetCategory="home_screen" android:description="@string/widget_prayer_countdown" android:configure="m.azkar.com.WidgetConfigurationActivity"${version === "xml-v31" ? ' android:targetCellWidth="2" android:targetCellHeight="2" android:widgetFeatures="reconfigurable|configuration_optional"' : ""}/>
+`,
+    );
+  }
+}

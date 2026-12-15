@@ -74,6 +74,10 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_prayers" />
         </receiver>
+        <receiver android:name=".PrayerCountdownWidget" android:label="@string/widget_prayer_countdown" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_prayer_countdown" />
+        </receiver>
         <receiver android:name=".PrayerRailWidget" android:label="@string/widget_prayer_rail" android:exported="false">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_prayer_rail" />
@@ -90,6 +94,13 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_tasbih" />
         </receiver>
+        <receiver android:name=".DhikrWidget" android:label="@string/widget_dhikr_now" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_dhikr" /></receiver>
+        <receiver android:name=".AyahWidget" android:label="@string/widget_ayah" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ayah" /></receiver>
+        <receiver android:name=".DailyCompanionWidget" android:label="@string/widget_companion" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_dailycompanion" /></receiver>
+        <receiver android:name=".AfterPrayerWidget" android:label="@string/widget_after_prayer" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_afterprayer" /></receiver>
+        <receiver android:name=".WidgetReadingActionReceiver" android:exported="false" />
+        <receiver android:name=".WidgetCounterActionReceiver" android:exported="false" />
+        <activity android:name=".WidgetGalleryActivity" android:exported="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" />
     </application>
 
 </manifest>

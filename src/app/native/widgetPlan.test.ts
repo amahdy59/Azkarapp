@@ -5,6 +5,66 @@ import { getProgressDayKey } from "../progress";
 import { parseHash } from "../routing";
 
 describe("native widget v2 projection", () => {
+  it("projects dated previous Isha for approach progress before the first Fajr", async () => {
+    const state = structuredClone(DEFAULT_APP_STATE);
+    const { getEstimatedPrayerTimes } = await import("../content/prayerTimes");
+    const { locationCalendarDate, locationTime } = await import("../content/locationTime");
+    for (const zone of ["Africa/Cairo", "America/New_York"]) {
+      state.settings.location = {
+        latitude: zone === "Africa/Cairo" ? 30.0444 : 40.7128,
+        longitude: zone === "Africa/Cairo" ? 31.2357 : -74.006,
+        timeZone: zone,
+        cityName: "Fixture",
+        calculationMethod: 5,
+        autoDetect: false,
+      };
+      const now = new Date("2026-03-08T05:30:00Z");
+      const plan = await buildWidgetPlan(state, now);
+      const previous = locationCalendarDate(now, zone);
+      previous.setDate(previous.getDate() - 1);
+      expect(plan.previousPrayerAt).toBe(
+        locationTime(previous, getEstimatedPrayerTimes(previous, state.settings.location).isha, zone),
+      );
+      expect(plan.previousPrayerAt).toBeLessThan(plan.prayerDays[0]!.from);
+    }
+  });
+  it("projects real partial routine progress and an allowlisted precise continuation", async () => {
+    const state = structuredClone(DEFAULT_APP_STATE);
+    const now = new Date("2026-11-30T08:30:00Z");
+    const { getAzkarForMode } = await import("../content/azkarCore");
+    const entries = getAzkarForMode("morning", state.settings.routineModes.morning);
+    state.lastActiveDayKey = getProgressDayKey(now, state.settings.progressDayStartHour);
+    state.completed.morning = [entries[0]!.id];
+    const partial = await buildWidgetPlan(state, now);
+    expect(partial.routines[0]!.progress!.done).toBeGreaterThan(0);
+    expect(parseHash(partial.routines[0]!.route)).toMatchObject({ view: "reader", categoryId: "morning", index: 1 });
+    state.lastActiveDayKey = "2026-11-29";
+    const expired = await buildWidgetPlan(state, now);
+    expect(expired.routines[0]!.progress!.done).toBe(0);
+    expect(parseHash(expired.routines[0]!.route)).toMatchObject({ index: 0 });
+    state.lastActiveDayKey = getProgressDayKey(now, state.settings.progressDayStartHour);
+    state.completed.morning = [];
+    state.partialZikrCounts = { [entries[0]!.id]: 1 };
+    expect((await buildWidgetPlan(state, now)).routines[0]!.started).toBe(true);
+  });
+  it("projects supporting sunrise and approximate Dhuha separately from the five prayer identities", async () => {
+    const state = structuredClone(DEFAULT_APP_STATE);
+    for (const language of ["ar", "en"] as const) {
+      state.settings.language = language;
+      const plan = await buildWidgetPlan(state, new Date("2026-11-30T08:30:00Z"));
+      for (const day of plan.prayerDays) {
+        expect(day.prayers.map((entry) => entry.id)).toEqual(["fajr", "dhuhr", "asr", "maghrib", "isha"]);
+        expect(day.sunrise?.id).toBe("sunrise");
+        expect(day.sunrise?.label).toBe(language === "ar" ? "الشروق" : "Sunrise");
+        expect(day.sunrise!.at).toBeGreaterThan(day.prayers[0]!.at);
+        expect(day.sunrise!.at).toBeLessThan(day.prayers[1]!.at);
+        expect(day.sunrise!.route).toBe("#/home");
+        expect(day.dhuha!.at - day.sunrise!.at).toBe(20 * 60_000);
+        expect(day.dhuha!.at).toBeLessThan(day.supportingTimes!.dhuhaEnd!);
+        expect(day.dhuha!.label).toContain("≈");
+      }
+    }
+  });
   it("prepares bounded offline days and tomorrow's Fajr without exposing personal state or devotional text", async () => {
     const state = structuredClone(DEFAULT_APP_STATE);
     state.settings.appMaterial = "glass";

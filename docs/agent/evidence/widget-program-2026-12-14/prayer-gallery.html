@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    Wa-Zaker — prayer-card evidence
+  </title>
+  <style>
+    body {
+      margin: 0;
+      background: #f8f5f0;
+      color: #171717;
+      font: 16px system-ui;
+    }
+    main {
+      max-width: 1250px;
+      margin: auto;
+      padding: 24px;
+    }
+    p {
+      max-width: 85ch;
+      line-height: 1.6;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    figure {
+      margin: 0;
+      padding: 16px;
+      background: white;
+      border: 1px solid #c4bcb0;
+      border-radius: 16px;
+    }
+    img {
+      width: 100%;
+      height: 300px;
+      object-fit: contain;
+    }
+    figcaption {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    h2 {
+      margin-top: 36px;
+    }
+    a {
+      color: #674300;
+    }
+    select {
+      font: inherit;
+      min-height: 44px;
+      padding: 8px;
+      margin: 8px;
+    }
+    a:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #8a5e24;
+      outline-offset: 4px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+  <main>
+    <h1>Prayer cards — actual native implementation</h1>
+    <p>
+      Five compact responsive layouts use real AppWidgetHostView / RemoteViews, native text and localized minute
+      countdowns. These captures use the labelled 30 November 2026 Cairo calculation fixture, not current personal
+      prayer times. Click an image for its original resolution.
+    </p>
+    <p>
+      Spacious Focus and Overview cards offer Minimal and With artwork. The supplied mosque-arch SVGs remain vectors in
+      a separate trailing illustration column without background texture, so illustrations never overlap text or other
+      graphics. Gentle native gradients, no line separators, one-row metadata, start-aligned prayer headlines (right in
+      Arabic, left in English), a relevant prayer icon and a native approach bar refine the card. Artwork hides with
+      insufficient space or enlarged text. The five-prayer strip and expanded chronological timetable stay minimal.
+    </p>
+    <p>
+      <a href="ecosystem-gallery.html">All widget families</a> ·
+      <a href="gallery.html">Complete prayer size/theme sweep</a> ·
+      <a href="../../reports/ANDROID_PRAYER_WIDGET_VISUAL_FOLLOWUP_2026_12_14.md">Verification report</a> ·
+      <a href="references/board-3.png">Supplied prayer reference board</a>
+    </p>
+    <p>
+      Action and option controls use the owner-approved 36dp compact height, below the 40px cap. Illustrations remain
+      separate from functional text. Date and location share one row, with location at physical left. Progress fills
+      across the scheduled previous-to-next-prayer interval; it never records attendance.
+    </p>
+    <h2>All five layouts — Arabic / Night</h2>
+    <div class="grid">
+      <figure data-file="responsive-ar-midnight-180x100-surface.png">
+        <a href="after/responsive-ar-midnight-180x100-surface.png"
+          ><img
+            loading="lazy"
+            src="after/responsive-ar-midnight-180x100-surface.png"
+            alt="Actual native Compact + live countdown · 180 × 100dp"
+        /></a>
+        <figcaption>Compact + live countdown · 180 × 100dp</figcaption>
+      </figure>
+      <figure data-file="responsive-ar-midnight-160x180-surface.png">
+        <a href="after/responsive-ar-midnight-160x180-surface.png"
+          ><img
+            loading="lazy"
+            src="after/responsive-ar-midnight-160x180-surface.png"
+            alt="Actual native Focused next prayer · 160 × 180dp"
+        /></a>
+        <figcaption>Focused next prayer · 160 × 180dp</figcaption>
+      </figure>
+      <figure data-file="responsive-ar-midnight-340x100-surface.png">
+        <a href="after/responsive-ar-midnight-340x100-surface.png"
+          ><img
+            loading="lazy"
+            src="after/responsive-ar-midnight-340x100-surface.png"
+            alt="Actual native Five-prayer strip · 340 × 100dp"
+        /></a>
+        <figcaption>Five-prayer strip · 340 × 100dp</figcaption>
+      </figure>
+      <figure data-file="responsive-ar-midnight-340x240-surface.png">
+        <a href="after/responsive-ar-midnight-340x240-surface.png"
+          ><img
+            loading="lazy"
+            src="after/responsive-ar-midnight-340x240-surface.png"
+            alt="Actual native Daily overview · 340 × 240dp"
+        /></a>
+        <figcaption>Daily overview · 340 × 240dp</figcaption>
+      </figure>
+      <figure data-file="responsive-ar-midnight-340x340-surface.png">
+        <a href="after/responsive-ar-midnight-340x340-surface.png"
+          ><img
+            loading="lazy"
+            src="after/responsive-ar-midnight-340x340-surface.png"
+            alt="Actual native Expanded timetable · 340 × 340dp"
+        /></a>
+        <figcaption>Expanded timetable · 340 × 340dp</figcaption>
+      </figure>
+    </div>
+    <h2>Minimal and supplied SVG artwork</h2>
+    <label
+      >Filter variants
+      <select id="filter">
+        <option value="">All variants</option>
+        <option value="-ar-">Arabic</option>
+        <option value="-en-">English</option>
+        <option value="-midnight-">Night</option>
+        <option value="-light-">Light</option>
+        <option value="-dark-">Dark</option>
+        <option value="-minimal-">Minimal</option>
+        <option value="-artwork-">With SVG artwork</option>
+      </select></label
+    >
+    <div class="grid variants">
+      <figure data-file="prayer-artwork-ar-dark-focus-surface.png">
+        <a href="after/prayer-artwork-ar-dark-focus-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-artwork-ar-dark-focus-surface.png"
+            alt="Actual native Focus · 260 × 220dp · Arabic · dark · With SVG artwork"
+        /></a>
+        <figcaption>Focus · 260 × 220dp · Arabic · dark · With SVG artwork</figcaption>
+      </figure>
+      <figure data-file="prayer-artwork-ar-dark-overview-surface.png">
+        <a href="after/prayer-artwork-ar-dark-overview-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-artwork-ar-dark-overview-surface.png"
+            alt="Actual native Overview · 340 × 240dp · Arabic · dark · With SVG artwork"
+        /></a>
+        <figcaption>Overview · 340 × 240dp · Arabic · dark · With SVG artwork</figcaption>
+      </figure>
+      <figure data-file="prayer-artwork-ar-light-focus-surface.png">
+        <a href="after/prayer-artwork-ar-light-focus-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-artwork-ar-light-focus-surface.png"
+            alt="Actual native Focus · 260 × 220dp · Arabic · light · With SVG artwork"
+        /></a>
+        <figcaption>Focus · 260 × 220dp · Arabic · light · With SVG artwork</figcaption>
+      </figure>
+      <figure data-file="prayer-artwork-ar-light-overview-surface.png">
+        <a href="after/prayer-artwork-ar-light-overview-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-artwork-ar-light-overview-surface.png"
+            alt="Actual native Overview · 340 × 240dp · Arabic · light · With SVG artwork"
+        /></a>
+        <figcaption>Overview · 340 × 240dp · Arabic · light · With SVG artwork</figcaption>
+      </figure>
+      <figure data-file="prayer-artwork-ar-midnight-focus-surface.png">
+        <a href="after/prayer-artwork-ar-midnight-focus-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-artwork-ar-midnight-focus-surface.png"
+            alt="Actual native Focus · 260 × 220dp · Arabic · Night · With SVG artwork"
+        /></a>
+        <figcaption>Focus · 260 × 220dp · Arabic · Night · With SVG artwork</figcaption>
+      </figure>
+      <figure data-file="prayer-artwork-ar-midnight-overview-surface.png">
+        <a href="after/prayer-artwork-ar-midnight-overview-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-artwork-ar-midnight-overview-surface.png"
+            alt="Actual native Overview · 340 × 240dp · Arabic · Night · With SVG artwork"
+        /></a>
+        <figcaption>Overview · 340 × 240dp · Arabic · Night · With SVG artwork</figcaption>
+      </figure>
+      <figure data-file="prayer-artwork-en-dark-focus-surface.png">
+        <a href="after/prayer-artwork-en-dark-focus-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-artwork-en-dark-focus-surface.png"
+            alt="Actual native Focus · 260 × 220dp · English · dark · With SVG artwork"
+        /></a>
+        <figcaption>Focus · 260 × 220dp · English · dark · With SVG artwork</figcaption>
+      </figure>
+      <figure data-file="prayer-artwork-en-dark-overview-surface.png">
+        <a href="after/prayer-artwork-en-dark-overview-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-artwork-en-dark-overview-surface.png"
+            alt="Actual native Overview · 340 × 240dp · English · dark · With SVG artwork"
+        /></a>
+        <figcaption>Overview · 340 × 240dp · English · dark · With SVG artwork</figcaption>
+      </figure>
+      <figure data-file="prayer-artwork-en-light-focus-surface.png">
+        <a href="after/prayer-artwork-en-light-focus-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-artwork-en-light-focus-surface.png"
+            alt="Actual native Focus · 260 × 220dp · English · light · With SVG artwork"
+        /></a>
+        <figcaption>Focus · 260 × 220dp · English · light · With SVG artwork</figcaption>
+      </figure>
+      <figure data-file="prayer-artwork-en-light-overview-surface.png">
+        <a href="after/prayer-artwork-en-light-overview-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-artwork-en-light-overview-surface.png"
+            alt="Actual native Overview · 340 × 240dp · English · light · With SVG artwork"
+        /></a>
+        <figcaption>Overview · 340 × 240dp · English · light · With SVG artwork</figcaption>
+      </figure>
+      <figure data-file="prayer-artwork-en-midnight-focus-surface.png">
+        <a href="after/prayer-artwork-en-midnight-focus-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-artwork-en-midnight-focus-surface.png"
+            alt="Actual native Focus · 260 × 220dp · English · Night · With SVG artwork"
+        /></a>
+        <figcaption>Focus · 260 × 220dp · English · Night · With SVG artwork</figcaption>
+      </figure>
+      <figure data-file="prayer-artwork-en-midnight-overview-surface.png">
+        <a href="after/prayer-artwork-en-midnight-overview-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-artwork-en-midnight-overview-surface.png"
+            alt="Actual native Overview · 340 × 240dp · English · Night · With SVG artwork"
+        /></a>
+        <figcaption>Overview · 340 × 240dp · English · Night · With SVG artwork</figcaption>
+      </figure>
+      <figure data-file="prayer-minimal-ar-dark-focus-surface.png">
+        <a href="after/prayer-minimal-ar-dark-focus-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-minimal-ar-dark-focus-surface.png"
+            alt="Actual native Focus · 260 × 220dp · Arabic · dark · Minimal"
+        /></a>
+        <figcaption>Focus · 260 × 220dp · Arabic · dark · Minimal</figcaption>
+      </figure>
+      <figure data-file="prayer-minimal-ar-dark-overview-surface.png">
+        <a href="after/prayer-minimal-ar-dark-overview-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-minimal-ar-dark-overview-surface.png"
+            alt="Actual native Overview · 340 × 240dp · Arabic · dark · Minimal"
+        /></a>
+        <figcaption>Overview · 340 × 240dp · Arabic · dark · Minimal</figcaption>
+      </figure>
+      <figure data-file="prayer-minimal-ar-light-focus-surface.png">
+        <a href="after/prayer-minimal-ar-light-focus-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-minimal-ar-light-focus-surface.png"
+            alt="Actual native Focus · 260 × 220dp · Arabic · light · Minimal"
+        /></a>
+        <figcaption>Focus · 260 × 220dp · Arabic · light · Minimal</figcaption>
+      </figure>
+      <figure data-file="prayer-minimal-ar-light-overview-surface.png">
+        <a href="after/prayer-minimal-ar-light-overview-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-minimal-ar-light-overview-surface.png"
+            alt="Actual native Overview · 340 × 240dp · Arabic · light · Minimal"
+        /></a>
+        <figcaption>Overview · 340 × 240dp · Arabic · light · Minimal</figcaption>
+      </figure>
+      <figure data-file="prayer-minimal-ar-midnight-focus-surface.png">
+        <a href="after/prayer-minimal-ar-midnight-focus-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-minimal-ar-midnight-focus-surface.png"
+            alt="Actual native Focus · 260 × 220dp · Arabic · Night · Minimal"
+        /></a>
+        <figcaption>Focus · 260 × 220dp · Arabic · Night · Minimal</figcaption>
+      </figure>
+      <figure data-file="prayer-minimal-ar-midnight-overview-surface.png">
+        <a href="after/prayer-minimal-ar-midnight-overview-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-minimal-ar-midnight-overview-surface.png"
+            alt="Actual native Overview · 340 × 240dp · Arabic · Night · Minimal"
+        /></a>
+        <figcaption>Overview · 340 × 240dp · Arabic · Night · Minimal</figcaption>
+      </figure>
+      <figure data-file="prayer-minimal-en-dark-focus-surface.png">
+        <a href="after/prayer-minimal-en-dark-focus-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-minimal-en-dark-focus-surface.png"
+            alt="Actual native Focus · 260 × 220dp · English · dark · Minimal"
+        /></a>
+        <figcaption>Focus · 260 × 220dp · English · dark · Minimal</figcaption>
+      </figure>
+      <figure data-file="prayer-minimal-en-dark-overview-surface.png">
+        <a href="after/prayer-minimal-en-dark-overview-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-minimal-en-dark-overview-surface.png"
+            alt="Actual native Overview · 340 × 240dp · English · dark · Minimal"
+        /></a>
+        <figcaption>Overview · 340 × 240dp · English · dark · Minimal</figcaption>
+      </figure>
+      <figure data-file="prayer-minimal-en-light-focus-surface.png">
+        <a href="after/prayer-minimal-en-light-focus-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-minimal-en-light-focus-surface.png"
+            alt="Actual native Focus · 260 × 220dp · English · light · Minimal"
+        /></a>
+        <figcaption>Focus · 260 × 220dp · English · light · Minimal</figcaption>
+      </figure>
+      <figure data-file="prayer-minimal-en-light-overview-surface.png">
+        <a href="after/prayer-minimal-en-light-overview-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-minimal-en-light-overview-surface.png"
+            alt="Actual native Overview · 340 × 240dp · English · light · Minimal"
+        /></a>
+        <figcaption>Overview · 340 × 240dp · English · light · Minimal</figcaption>
+      </figure>
+      <figure data-file="prayer-minimal-en-midnight-focus-surface.png">
+        <a href="after/prayer-minimal-en-midnight-focus-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-minimal-en-midnight-focus-surface.png"
+            alt="Actual native Focus · 260 × 220dp · English · Night · Minimal"
+        /></a>
+        <figcaption>Focus · 260 × 220dp · English · Night · Minimal</figcaption>
+      </figure>
+      <figure data-file="prayer-minimal-en-midnight-overview-surface.png">
+        <a href="after/prayer-minimal-en-midnight-overview-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-minimal-en-midnight-overview-surface.png"
+            alt="Actual native Overview · 340 × 240dp · English · Night · Minimal"
+        /></a>
+        <figcaption>Overview · 340 × 240dp · English · Night · Minimal</figcaption>
+      </figure>
+    </div>
+    <h2>Compact live countdown and tomorrow</h2>
+    <p>
+      At 180 × 100dp with normal text, the horizontal headline retains a live countdown. Smaller or enlarged cards
+      prioritize the prayer name and time. The countdown is native localized text: Arabic-Indic digits in Arabic and
+      Latin digits in English. A shared non-wakeup inexact minute refresh can be deferred by Android/OEM idle policies;
+      this view does not promise second precision.
+    </p>
+    <div class="grid">
+      <figure data-file="prayer-compact-live-ar-surface.png">
+        <a href="after/prayer-compact-live-ar-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-compact-live-ar-surface.png"
+            alt="Actual native Arabic compact countdown / next-day recovery"
+        /></a>
+        <figcaption>Arabic compact countdown / next-day recovery</figcaption>
+      </figure>
+      <figure data-file="prayer-compact-live-ar-tomorrow-surface.png">
+        <a href="after/prayer-compact-live-ar-tomorrow-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-compact-live-ar-tomorrow-surface.png"
+            alt="Actual native Arabic compact countdown / next-day recovery"
+        /></a>
+        <figcaption>Arabic compact countdown / next-day recovery</figcaption>
+      </figure>
+      <figure data-file="prayer-compact-live-en-surface.png">
+        <a href="after/prayer-compact-live-en-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-compact-live-en-surface.png"
+            alt="Actual native English compact countdown / next-day recovery"
+        /></a>
+        <figcaption>English compact countdown / next-day recovery</figcaption>
+      </figure>
+      <figure data-file="prayer-compact-live-en-tomorrow-surface.png">
+        <a href="after/prayer-compact-live-en-tomorrow-surface.png"
+          ><img
+            loading="lazy"
+            src="after/prayer-compact-live-en-tomorrow-surface.png"
+            alt="Actual native English compact countdown / next-day recovery"
+        /></a>
+        <figcaption>English compact countdown / next-day recovery</figcaption>
+      </figure>
+    </div>
+    <p>
+      Emulator bounds, RTL/LTR and source fidelity are verified separately from physical launcher, TalkBack, battery and
+      steady-state memory acceptance.
+    </p>
+  </main>
+  <script>
+    document.querySelector("#filter").addEventListener("change", (event) => {
+      document.querySelectorAll(".variants [data-file]").forEach((card) => {
+        card.hidden = !card.dataset.file.includes(event.target.value);
+      });
+    });
+  </script>
+</html>

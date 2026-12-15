@@ -770,6 +770,10 @@ const en = {
     hint: "Try Arabic, English, or transliteration",
   },
   widgets: {
+    galleryFallback:
+      "Open your launcher’s widget picker to add or configure widgets. This app version needs a native update for the gallery.",
+    gallery: "Home-screen widgets",
+    dhuhaEstimate: "Dhuha ≈",
     juz: "Juz {juz}",
     prayers: "Prayer times",
     azkar: "Daily azkar",

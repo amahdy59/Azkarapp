@@ -1,5 +1,18 @@
 [
   {
+    "release": "2026-12-15-widgets",
+    "ar": [
+      "أُضيفت ودجات الشاشة الرئيسية لأندرويد الخاصة بمواقيت الصلاة مع عرض مختصر وشريط خماسي وجدول موسّع يشمل وقتي الضحى التقريبي والثلث الأخير من الليل وأرقامًا محلية وخيارات للرسومات.",
+      "توفرت مجموعة ودجات متكاملة للتسبيح، وقراءة القرآن، والأذكار اليومية، وأذكار ما بعد الصلاة، والرفيق اليومي، والآية، والحديث مع مزامنة العدّ اليومي وإمكانية استعراضها من الإعدادات.",
+      "صُقلت ألوان الودجات وتخطيطاتها وشريط التقدّم المدمج وقائمة الإعدادات عبر الأوضاع الليلي والفاتح والداكن لقراءة أوضح ومساحات لمس متناسقة."
+    ],
+    "en": [
+      "Added responsive Android home-screen prayer widgets with compact cards, a five-prayer strip, and an expanded timetable including estimated Dhuha and last-third-of-night times, localized numerals, and artwork options.",
+      "Expanded the Android widget suite to cover Tasbih with synced daily counting, Quran reading progress, Daily Adhkar routines, After-Prayer dhikr, Daily Companion, Ayah, and Hadith, browsable from Settings.",
+      "Refined widget surfaces, embedded progress bars, typography alignment, and settings menus across Night, Light, and Dark themes for clearer reading and balanced spacing."
+    ]
+  },
+  {
     "release": "2026-12-15-audio",
     "ar": [
       "أُضيفت تلاوات الشيخ حمد الدريهم (حصن المسلم) كخيار استماع إضافي للأذكار والأدعية المطابقة، مع إبراز الكلمات أثناء التشغيل.",
