@@ -231,4 +231,88 @@ describe("FridaySalawatScreen", () => {
     await user.click(largeOption);
     expect(onTextSizeChange).toHaveBeenCalledWith("large");
   });
+
+  it("plays reviewed audio for salawat_short and salawat_ibrahimiyyah and hides audio for salawat_tashahhud", async () => {
+    const user = userEvent.setup();
+    const startPlan = vi.fn(() => true);
+    const pause = vi.fn();
+    const controller = {
+      state: {
+        status: "idle" as const,
+        plan: null,
+        entryIndex: 0,
+        repetition: 1,
+        segmentIndex: 0,
+        currentVoiceId: null,
+        currentTime: 0,
+        duration: 0,
+        buffered: 0,
+        playbackRate: 1,
+        error: null,
+        completionSequence: 0,
+      },
+      preferences: {
+        quranReciterId: "alafasy",
+        duaVoiceId: "hamad-al-durailem",
+        playbackRate: 1,
+        volume: 1,
+        muted: false,
+        continueOnNavigation: false,
+        autoAdvance: true,
+      },
+      autoAdvance: true,
+      sleepTimerRemainingMs: null,
+      canResumeListening: false,
+      startPlan,
+      play: vi.fn(),
+      pause,
+      resume: vi.fn(),
+      stop: vi.fn(),
+      nextEntry: vi.fn(),
+      previousEntry: vi.fn(),
+      selectEntry: vi.fn(),
+      replay: vi.fn(),
+      seek: vi.fn(),
+      jumpBy: vi.fn(),
+      setPlaybackRate: vi.fn(),
+      setVolume: vi.fn(),
+      setMuted: vi.fn(),
+      switchVoice: vi.fn(),
+      setSleepTimer: vi.fn(),
+      setAutoAdvance: vi.fn(),
+      resumeLastSession: vi.fn(async () => false),
+      forgetLastSession: vi.fn(),
+      setPreferredQuranReciter: vi.fn(),
+      setPreferredDuaVoice: vi.fn(),
+      setContinueOnNavigation: vi.fn(),
+      setPlaybackMode: vi.fn(),
+    };
+
+    const { rerender } = render(
+      <FridaySalawatScreen language="en" direction="ltr" onBack={vi.fn()} audioController={controller} />,
+    );
+
+    await user.click(screen.getByTestId("salawat-audio-toggle"));
+    await vi.waitFor(() => expect(startPlan).toHaveBeenCalledOnce(), { timeout: 10_000 });
+    const shortPlan = (startPlan.mock.calls as unknown[][])[0]![0] as NonNullable<typeof controller.state.plan>;
+    expect(shortPlan.context.purpose).toBe("learning");
+    expect(shortPlan.context.subCategory).toBe("friday_salawat");
+    expect(shortPlan.entries[0]?.audioAssetId).toBe("m-hm-98");
+
+    controller.state = { ...controller.state, status: "playing" as const, plan: shortPlan } as never;
+    rerender(<FridaySalawatScreen language="en" direction="ltr" onBack={vi.fn()} audioController={controller} />);
+
+    await user.click(screen.getByTestId("salawat-formula-filter"));
+    await user.click(screen.getByTestId("salawat-formula-option-salawat_ibrahimiyyah"));
+    expect(pause).toHaveBeenCalledOnce();
+
+    await user.click(screen.getByTestId("salawat-audio-toggle"));
+    await vi.waitFor(() => expect(startPlan).toHaveBeenCalledTimes(2), { timeout: 10_000 });
+    const ibrahimiyyahPlan = (startPlan.mock.calls as unknown[][])[1]![0] as NonNullable<typeof controller.state.plan>;
+    expect(ibrahimiyyahPlan.entries[0]?.audioAssetId).toBe("salawat-ibrahimiyyah");
+
+    await user.click(screen.getByTestId("salawat-formula-filter"));
+    await user.click(screen.getByTestId("salawat-formula-option-salawat_tashahhud"));
+    expect(screen.queryByTestId("salawat-audio-toggle")).not.toBeInTheDocument();
+  });
 });

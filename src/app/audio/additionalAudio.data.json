@@ -244,6 +244,15 @@
           "byteSize": 178952,
           "sha256": "b73f58fc064f659372fef65d5feeabdbab7c32507cd5d7da8dd94de5725ef805",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "s-hm-108-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/s-hm-108/hamad-al-durailem/d585daec3599f9a5b31983d21a5fadfde44eae27c8103953cc3a766cf8148655.mp3",
+          "durationMs": 13976,
+          "byteSize": 374495,
+          "sha256": "d585daec3599f9a5b31983d21a5fadfde44eae27c8103953cc3a766cf8148655",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -270,6 +279,15 @@
           "byteSize": 19352,
           "sha256": "52da9f6ef5853117f05681595f37ac5741d784386fd98ba64252010dd2ccdcbb",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "s-hm-106-allahu-akbar-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/s-hm-106-allahu-akbar/hamad-al-durailem/7028ce95bbc76291848d384c8326f749dc3354205a5c0a14d226cebbbd345310.mp3",
+          "durationMs": 1933,
+          "byteSize": 181816,
+          "sha256": "7028ce95bbc76291848d384c8326f749dc3354205a5c0a14d226cebbbd345310",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -282,6 +300,15 @@
           "durationMs": 38014,
           "byteSize": 381032,
           "sha256": "4bef95667d39e04d782720f61ae0e871598c691942663173b99db9515ad18188",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "s-hm-111-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/s-hm-111/hamad-al-durailem/1457074ee78d10666e2ec2f68e8d69f603209ab323541c888838580abbf44ca7.mp3",
+          "durationMs": 31060,
+          "byteSize": 647840,
+          "sha256": "1457074ee78d10666e2ec2f68e8d69f603209ab323541c888838580abbf44ca7",
           "reviewStatus": "approved"
         }
       ]
@@ -296,6 +323,15 @@
           "byteSize": 64472,
           "sha256": "2d5167d9db7e1002521d5226615dc4d9579223aca117a7921370ddf5e8917d4c",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "s-hm-104-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/s-hm-104/hamad-al-durailem/c0e8aeb82a1d188e4ab3ccc0ceb4432fdbe771e60541c6152c81517066a94715.mp3",
+          "durationMs": 8020,
+          "byteSize": 279200,
+          "sha256": "c0e8aeb82a1d188e4ab3ccc0ceb4432fdbe771e60541c6152c81517066a94715",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -308,6 +344,15 @@
           "durationMs": 5699,
           "byteSize": 57992,
           "sha256": "c4e2e6ea1b19cea62178832d40357bf6839a00a8b08b601b273de88e898ea43f",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "s-hm-105-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/s-hm-105/hamad-al-durailem/061186700304569d18309673471059625b2a10530b3e8748919ca99c92d315a0.mp3",
+          "durationMs": 4023,
+          "byteSize": 215252,
+          "sha256": "061186700304569d18309673471059625b2a10530b3e8748919ca99c92d315a0",
           "reviewStatus": "approved"
         }
       ]
@@ -322,6 +367,15 @@
           "byteSize": 263192,
           "sha256": "94573b654228c380cfb653cf51831e828d25e61c89880c0bec5fa3d5d811c7c2",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "s-hm-102-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/s-hm-102/hamad-al-durailem/5dabbcdca3882bdcbe0156f695a1f733167dd96e27a32892518fce8f4bcde463.mp3",
+          "durationMs": 16980,
+          "byteSize": 422560,
+          "sha256": "5dabbcdca3882bdcbe0156f695a1f733167dd96e27a32892518fce8f4bcde463",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -334,6 +388,15 @@
           "durationMs": 2429,
           "byteSize": 25352,
           "sha256": "9447189125a07d06a65e1549aa508deb24e456843c0364daa6605ff477ac6114",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "s-hm-106-subhanallah-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/s-hm-106-subhanallah/hamad-al-durailem/461af00ee9a62c118e39bf6f1df476724aa79a1d8bc8fb4101d729cc22029dba.mp3",
+          "durationMs": 1130,
+          "byteSize": 14444,
+          "sha256": "461af00ee9a62c118e39bf6f1df476724aa79a1d8bc8fb4101d729cc22029dba",
           "reviewStatus": "approved"
         }
       ]
@@ -348,6 +411,15 @@
           "byteSize": 497432,
           "sha256": "f6fc003736bd524e651eab7b510a3a34675d6a1c96c42400e5dc04cc54042338",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "m-hm-79-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/m-hm-79/hamad-al-durailem/a97f8c9b98712bddd5c50c8d33f1128028d92033ee3485728d1c37b9ac995766.mp3",
+          "durationMs": 26958,
+          "byteSize": 582220,
+          "sha256": "a97f8c9b98712bddd5c50c8d33f1128028d92033ee3485728d1c37b9ac995766",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -360,6 +432,15 @@
           "durationMs": 53119,
           "byteSize": 532232,
           "sha256": "ec79046d1d53bd0ecb2ebc3026d5da38f80194f171883557ef56d5a51663567f",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "m-hm-82-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/m-hm-82/hamad-al-durailem/8cd180461e1121501a1056296c2cdb5b5b05f837c468533d444e6a94a306ea83.mp3",
+          "durationMs": 27850,
+          "byteSize": 334988,
+          "sha256": "8cd180461e1121501a1056296c2cdb5b5b05f837c468533d444e6a94a306ea83",
           "reviewStatus": "approved"
         }
       ]
@@ -374,6 +455,15 @@
           "byteSize": 140072,
           "sha256": "049ef4e5ef32aa2d0736656aae0c32fe496d8f6c412dd53e9f336ddfffd12842",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "m-hm-83-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/m-hm-83/hamad-al-durailem/5083aa7ba17d68bae959f126aac19fd9bb4bb5da70ba6464b99eeffdb1dbad9c.mp3",
+          "durationMs": 7800,
+          "byteSize": 94220,
+          "sha256": "5083aa7ba17d68bae959f126aac19fd9bb4bb5da70ba6464b99eeffdb1dbad9c",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -387,6 +477,15 @@
           "byteSize": 721112,
           "sha256": "1f5f1113cb8ea4bcce864cd8232bd4ec395320319d48b77a66a8c8fa6c86d054",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "m-hm-84-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/m-hm-84/hamad-al-durailem/7349914e738eabfff35ffc2d7c5ebe1df3de5243e3600f9c8d7be192031054c3.mp3",
+          "durationMs": 35918,
+          "byteSize": 725580,
+          "sha256": "7349914e738eabfff35ffc2d7c5ebe1df3de5243e3600f9c8d7be192031054c3",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -399,6 +498,15 @@
           "durationMs": 16198,
           "byteSize": 162872,
           "sha256": "09cc95c1a30ada18c3383ce1930aeff1993c69fe51afc55a1c8d86c89b286e65",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "m-hm-86-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/m-hm-86/hamad-al-durailem/b17e10946a91aa60729b8d938bd2d517bcfa7de6cc8bdd186fdb8e68b697125f.mp3",
+          "durationMs": 9600,
+          "byteSize": 115820,
+          "sha256": "b17e10946a91aa60729b8d938bd2d517bcfa7de6cc8bdd186fdb8e68b697125f",
           "reviewStatus": "approved"
         }
       ]
@@ -426,6 +534,15 @@
           "byteSize": 242552,
           "sha256": "67c6a14f436d19b5da4e0033bcc7ccf1eaa20908a82d6b2b6bd665ed02b5687e",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "m-hm-88-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/m-hm-88/hamad-al-durailem/0ab04832456d070e7e3154cbb3a064a4f60371181b1be332824944387f697e7e.mp3",
+          "durationMs": 14994,
+          "byteSize": 390795,
+          "sha256": "0ab04832456d070e7e3154cbb3a064a4f60371181b1be332824944387f697e7e",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -438,6 +555,15 @@
           "durationMs": 17852,
           "byteSize": 179432,
           "sha256": "daf91827f523a5fd39de671632e56ccd26de682e3519dea49e039a30c39c0d11",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "m-hm-94-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/m-hm-94/hamad-al-durailem/77ec2a259fbd704d624ba971967609620f1557645dc77473091b486b8fe13058.mp3",
+          "durationMs": 12060,
+          "byteSize": 145484,
+          "sha256": "77ec2a259fbd704d624ba971967609620f1557645dc77473091b486b8fe13058",
           "reviewStatus": "approved"
         }
       ]
@@ -452,6 +578,15 @@
           "byteSize": 65192,
           "sha256": "e33a17bb7dec1821f76705d9d8a125e60f303fb8d10f69b80550ec3612a2f048",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "m-hm-96-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/m-hm-96/hamad-al-durailem/0569fe78b51a73db8935f69dfadd6d2ce5ae9c9305533933bac01384c4c8d21d.mp3",
+          "durationMs": 4430,
+          "byteSize": 53900,
+          "sha256": "0569fe78b51a73db8935f69dfadd6d2ce5ae9c9305533933bac01384c4c8d21d",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -465,6 +600,15 @@
           "byteSize": 87992,
           "sha256": "ada8ec3d2a902ca936e6b913c04d3cc7ae6f72b53448045231efcfc4ddb6d511",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "m-hm-97-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/m-hm-97/hamad-al-durailem/ec4fb442683d1f527784ca7119046cd2927b0210fb2213f9d01d41bb008164f0.mp3",
+          "durationMs": 5290,
+          "byteSize": 64268,
+          "sha256": "ec4fb442683d1f527784ca7119046cd2927b0210fb2213f9d01d41bb008164f0",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -477,6 +621,15 @@
           "durationMs": 9170,
           "byteSize": 92792,
           "sha256": "27a6d4d94fa54c369980e6599c4f1fffdafa1044acdccc9e2989d27d46bc4e7d",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "m-hm-98-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/m-hm-98/hamad-al-durailem/3c99fe2d6837362f9b7613b011620189b87bf0268c2679d3c994627273e3efa4.mp3",
+          "durationMs": 5070,
+          "byteSize": 61676,
+          "sha256": "3c99fe2d6837362f9b7613b011620189b87bf0268c2679d3c994627273e3efa4",
           "reviewStatus": "approved"
         }
       ]
@@ -503,6 +656,15 @@
           "durationMs": 16006,
           "byteSize": 160952,
           "sha256": "5ec821cf0c6538f5fc1f34833af8bdbff4da515849ae6e29a8a9d2430644f128",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "wu-hm-1-english-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/wu-hm-1-english/hamad-al-durailem/b453beee4b23cf14b99a0afcc82c0d0b45e357bc17a70f766957044df3f8c555.mp3",
+          "durationMs": 6762,
+          "byteSize": 81836,
+          "sha256": "b453beee4b23cf14b99a0afcc82c0d0b45e357bc17a70f766957044df3f8c555",
           "reviewStatus": "approved"
         }
       ]
@@ -569,6 +731,15 @@
           "byteSize": 183992,
           "sha256": "724fbaf854e00dd8e138a699fc2a85b78b07fd62fd889ea933cd7a2127cdc7fe",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "m-hm-95-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/m-hm-95/hamad-al-durailem/3f8279ff9696d23c01f0f8bd6fae1fe7b6a00d232c183327013c8f6d6b380ef1.mp3",
+          "durationMs": 9390,
+          "byteSize": 113516,
+          "sha256": "3f8279ff9696d23c01f0f8bd6fae1fe7b6a00d232c183327013c8f6d6b380ef1",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -608,6 +779,15 @@
           "byteSize": 494312,
           "sha256": "3414621c99d694cad116cdf6c4560c77222fdbb47f722fb114fe890a8b2c0035",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "wu-hm-2-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/wu-hm-2/hamad-al-durailem/a033ef142f2e936b311fbad25b309a9155ffeab45c52017f0be663d0b5583e7f.mp3",
+          "durationMs": 31922,
+          "byteSize": 661633,
+          "sha256": "a033ef142f2e936b311fbad25b309a9155ffeab45c52017f0be663d0b5583e7f",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -620,6 +800,15 @@
           "durationMs": 23220,
           "byteSize": 233192,
           "sha256": "6c76beede422ec3c212b19b6e4fe7eaf1f208e3bd2fbf55d94b7d977d113854c",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "ap-ref-7-english-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/ap-ref-7-english/hamad-al-durailem/467d080898bbca23ae09e180b964508707528950f7fda79a861898bec2ff8724.mp3",
+          "durationMs": 13770,
+          "byteSize": 165932,
+          "sha256": "467d080898bbca23ae09e180b964508707528950f7fda79a861898bec2ff8724",
           "reviewStatus": "approved"
         }
       ]
@@ -634,6 +823,15 @@
           "byteSize": 23432,
           "sha256": "fc2a12f8010c5f53128b25d742a7c90fcf0e27c40d7bd3fa2ac0336d23a77eb3",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "clo-ref-4-english-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/clo-ref-4-english/hamad-al-durailem/ab789a8262cbbce3768860dcf3c8f96e921017d5af695328d7e6e10d8991a061.mp3",
+          "durationMs": 3704,
+          "byteSize": 45260,
+          "sha256": "ab789a8262cbbce3768860dcf3c8f96e921017d5af695328d7e6e10d8991a061",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -646,6 +844,15 @@
           "durationMs": 9270,
           "byteSize": 93752,
           "sha256": "46348f230a394645ec360fd2d8ef4e3f8de4a4cde6a3a011d8a2c12eed5106ef",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "da-ref-3-english-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/da-ref-3-english/hamad-al-durailem/83f5c58a45c2404c00a8281f3eb28a503ba3797bd5d11650f901c1b328b0e836.mp3",
+          "durationMs": 6766,
+          "byteSize": 259138,
+          "sha256": "83f5c58a45c2404c00a8281f3eb28a503ba3797bd5d11650f901c1b328b0e836",
           "reviewStatus": "approved"
         }
       ]
@@ -673,6 +880,15 @@
           "byteSize": 623192,
           "sha256": "5f65378cce9af9443c9319357dde37f9124398f65ea75e871173396dd5bd02e4",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "da-ref-6-english-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/da-ref-6-english/hamad-al-durailem/ba34eedef7b00a570fc85ef83835db0e30a974a92ebb2f073e5f2bff8ee1bdff.mp3",
+          "durationMs": 43790,
+          "byteSize": 526220,
+          "sha256": "ba34eedef7b00a570fc85ef83835db0e30a974a92ebb2f073e5f2bff8ee1bdff",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -699,6 +915,15 @@
           "byteSize": 218072,
           "sha256": "8902057c6e6315fdae2448586e46cd026c2f7f2c7da00d4ce795fabd63bf0091",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "fd-ref-4-english-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/fd-ref-4-english/hamad-al-durailem/84b62e717d1c94757d9152cf47a586050aeddff9927a0958a2c9ab50d8d03292.mp3",
+          "durationMs": 12278,
+          "byteSize": 347327,
+          "sha256": "84b62e717d1c94757d9152cf47a586050aeddff9927a0958a2c9ab50d8d03292",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -711,6 +936,15 @@
           "durationMs": 5414,
           "byteSize": 55085,
           "sha256": "482e478c4d56485cb621528497d03ace5bc37bf634761a1c4c58129c021f2345",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "ir-ref-4-english-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/ir-ref-4-english/hamad-al-durailem/d87115d1017437ab0b07a98dfe6626d6b4cea3619847dd224fbdc1e2843ca921.mp3",
+          "durationMs": 5930,
+          "byteSize": 72044,
+          "sha256": "d87115d1017437ab0b07a98dfe6626d6b4cea3619847dd224fbdc1e2843ca921",
           "reviewStatus": "approved"
         }
       ]
@@ -790,6 +1024,15 @@
           "byteSize": 52232,
           "sha256": "31d0e4c3e665c1188e8acd59fba27737e50856ceb09c32736c3870cb1ca4c8e3",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "ne-ref-2-english-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/ne-ref-2-english/hamad-al-durailem/1f4f17cff4902ec1bc6e63452f83b5660db33692445877d79af24892013ee5c0.mp3",
+          "durationMs": 2220,
+          "byteSize": 27404,
+          "sha256": "1f4f17cff4902ec1bc6e63452f83b5660db33692445877d79af24892013ee5c0",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -802,6 +1045,15 @@
           "durationMs": 4813,
           "byteSize": 49112,
           "sha256": "8580d943a389a4072b039ec5b2fee6f8f8f558b5fad4fd3e66c35ad5deb425c7",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "ne-ref-3-english-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/ne-ref-3-english/hamad-al-durailem/d8d5f6ea354992518954e0c43fc5db2ef7b2c0c5450fac61c85e12471a3d5664.mp3",
+          "durationMs": 3370,
+          "byteSize": 41228,
+          "sha256": "d8d5f6ea354992518954e0c43fc5db2ef7b2c0c5450fac61c85e12471a3d5664",
           "reviewStatus": "approved"
         }
       ]
@@ -816,6 +1068,15 @@
           "byteSize": 106232,
           "sha256": "b4f5d49830d911aedfdc795e3eaa057bf34253aacff5d3e38e96dc979e2dc743",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "ne-ref-4-english-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/ne-ref-4-english/hamad-al-durailem/c878573305a1e98394b695ecd8ac68bc76d5fb5041dcd497a51a883a273bd605.mp3",
+          "durationMs": 6350,
+          "byteSize": 76940,
+          "sha256": "c878573305a1e98394b695ecd8ac68bc76d5fb5041dcd497a51a883a273bd605",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -828,6 +1089,15 @@
           "durationMs": 1645,
           "byteSize": 17432,
           "sha256": "f4c32bf530de8ee45599cbfe9de32a6b46015c946f684d8e952b3bc35735624d",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "pur-ref-4-english-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/pur-ref-4-english/hamad-al-durailem/ed0c5a0006235d553b771723384a06308396e1e906ed0f7b81bf0d495938eae7.mp3",
+          "durationMs": 1380,
+          "byteSize": 17324,
+          "sha256": "ed0c5a0006235d553b771723384a06308396e1e906ed0f7b81bf0d495938eae7",
           "reviewStatus": "approved"
         }
       ]
@@ -842,6 +1112,15 @@
           "byteSize": 192392,
           "sha256": "2baf9b29015694376eb651a96793c31bba9add9604efd5949207f5892271819c",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "pur-ref-5-english-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/pur-ref-5-english/hamad-al-durailem/1d473ba738213483e2fde42966de46f065ed8a965ea14d837c3243169a95fba5.mp3",
+          "durationMs": 9900,
+          "byteSize": 119564,
+          "sha256": "1d473ba738213483e2fde42966de46f065ed8a965ea14d837c3243169a95fba5",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -854,6 +1133,15 @@
           "durationMs": 16822,
           "byteSize": 169112,
           "sha256": "23c005d55ef8acb4ad5e997dc3007644958f7e2da94296fedc9a2647d8cab2c0",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "pur-ref-6-english-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/pur-ref-6-english/hamad-al-durailem/17ccd8c8ea5e4ca86654bf2ac2131d2d12795645adc8bec0e8766e54597877c7.mp3",
+          "durationMs": 13087,
+          "byteSize": 360284,
+          "sha256": "17ccd8c8ea5e4ca86654bf2ac2131d2d12795645adc8bec0e8766e54597877c7",
           "reviewStatus": "approved"
         }
       ]
@@ -881,6 +1169,15 @@
           "byteSize": 49807,
           "sha256": "2a50d247a9fb3ab83cb328e5ba3d3e69020086f906d5158c3a9786cfa79cf332",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "sc-ref-4-english-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/sc-ref-4-english/hamad-al-durailem/0319b67c30705efbbcaecce5e52068404b0744be779d72fa6fb0fc5863a04387.mp3",
+          "durationMs": 3360,
+          "byteSize": 40940,
+          "sha256": "0319b67c30705efbbcaecce5e52068404b0744be779d72fa6fb0fc5863a04387",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -893,6 +1190,15 @@
           "durationMs": 3173,
           "byteSize": 32792,
           "sha256": "83467ff882dc0a50aa7bf48902f42973685b974a92b723635e78a04a0db28191",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "sc-ref-5-english-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/sc-ref-5-english/hamad-al-durailem/61a9a94db521459c9fb9253e060627dc7658136975f4519bba116d031fa0e9f6.mp3",
+          "durationMs": 2030,
+          "byteSize": 25100,
+          "sha256": "61a9a94db521459c9fb9253e060627dc7658136975f4519bba116d031fa0e9f6",
           "reviewStatus": "approved"
         }
       ]
@@ -907,6 +1213,15 @@
           "byteSize": 106712,
           "sha256": "775408b327ce9e01ccef010188a4ae8faf210c4286ccf516234b71fa64c8778a",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "sc-ref-7-english-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/sc-ref-7-english/hamad-al-durailem/22cb198908509545c5bf3bc61f5a19c0c4b6709a22e9c579ea4fe5c9b0ac5506.mp3",
+          "durationMs": 7690,
+          "byteSize": 93068,
+          "sha256": "22cb198908509545c5bf3bc61f5a19c0c4b6709a22e9c579ea4fe5c9b0ac5506",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -920,6 +1235,15 @@
           "byteSize": 199832,
           "sha256": "6fabd47bfc3f340f30afbed21bd9582ee4657695c799ff34b36110fb88abdfcb",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "sc-ref-8-english-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/sc-ref-8-english/hamad-al-durailem/bdf2e60c4f8aba3266a1c99e673c26efcc74375881d8d612cae4909a390b87e4.mp3",
+          "durationMs": 9590,
+          "byteSize": 115820,
+          "sha256": "bdf2e60c4f8aba3266a1c99e673c26efcc74375881d8d612cae4909a390b87e4",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -932,6 +1256,15 @@
           "durationMs": 78377,
           "byteSize": 784714,
           "sha256": "26f75d751bc3f87da62a9a86691ea6dfdceb41a4232a994e0696d8bbb3dd9660",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "tr-ref-1-english-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/tr-ref-1-english/hamad-al-durailem/0f9efd7a22b05c528fbc7598582ed44df74974a093cec11ae412127a782fbd61.mp3",
+          "durationMs": 51290,
+          "byteSize": 616364,
+          "sha256": "0f9efd7a22b05c528fbc7598582ed44df74974a093cec11ae412127a782fbd61",
           "reviewStatus": "approved"
         }
       ]
@@ -959,6 +1292,15 @@
           "byteSize": 97112,
           "sha256": "4241744f6c3575f7c74620f535f080ad14f1249c3643e9f63ec89f303a622b57",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "friday-dua-06-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/friday-dua-06/hamad-al-durailem/2d16ca7655ed72525b8d461c1a1e939afab9214575f9325ca8773f461ee0582f.mp3",
+          "durationMs": 6034,
+          "byteSize": 247435,
+          "sha256": "2d16ca7655ed72525b8d461c1a1e939afab9214575f9325ca8773f461ee0582f",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -972,6 +1314,15 @@
           "byteSize": 120632,
           "sha256": "bbe998b93e317f72ec5868330266829df1a03c66ddfb78583966833428ab914b",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "friday-dua-19-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/friday-dua-19/hamad-al-durailem/8425af6a03e29d840e8d0fa5ddddb3f30d6f8240507a8f3863bd958c2d8ac143.mp3",
+          "durationMs": 5433,
+          "byteSize": 237822,
+          "sha256": "8425af6a03e29d840e8d0fa5ddddb3f30d6f8240507a8f3863bd958c2d8ac143",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -984,6 +1335,15 @@
           "durationMs": 23276,
           "byteSize": 233672,
           "sha256": "f40acdd211e3fa5a5162fed15bcfe655dc8e46389f3f06b6b7277e68d13dedf9",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "friday-dua-29-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/friday-dua-29/hamad-al-durailem/9772bf300d2e8051a01005957a62a27b35a19e8405fd6a3f0eef9db38f5c4402.mp3",
+          "durationMs": 19592,
+          "byteSize": 464356,
+          "sha256": "9772bf300d2e8051a01005957a62a27b35a19e8405fd6a3f0eef9db38f5c4402",
           "reviewStatus": "approved"
         }
       ]
@@ -1011,6 +1371,15 @@
           "byteSize": 145112,
           "sha256": "f4a857bc183555253f5380111f7b5135ef136ab8105f7c864f5f93adf0f137ea",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "friday-dua-33-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/friday-dua-33/hamad-al-durailem/dea371b4c620354e8d9bcd4c37d1f8792c448560a3bf9e1354d896f8f010c5d6.mp3",
+          "durationMs": 7890,
+          "byteSize": 95372,
+          "sha256": "dea371b4c620354e8d9bcd4c37d1f8792c448560a3bf9e1354d896f8f010c5d6",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -1023,6 +1392,15 @@
           "durationMs": 14340,
           "byteSize": 144392,
           "sha256": "a96c2d139f9dd41d22a3bab43dee9815045c4d2658a7e6224c463b164bd4cb81",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "friday-dua-04-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/friday-dua-04/hamad-al-durailem/69467985294591f62b17e26fe4c124c1cea26a7d10e6c26a4ec68a32e73f4d2d.mp3",
+          "durationMs": 9100,
+          "byteSize": 110060,
+          "sha256": "69467985294591f62b17e26fe4c124c1cea26a7d10e6c26a4ec68a32e73f4d2d",
           "reviewStatus": "approved"
         }
       ]
@@ -1037,6 +1415,15 @@
           "byteSize": 140072,
           "sha256": "e5d5239e0e269750fd46b4cd7c3a66e0860fe4fbf31a8129009c739493a99135",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "friday-dua-20-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/friday-dua-20/hamad-al-durailem/9e4cda39a605d14e6ce3cf60e0a5a1437bdc13bb87ed55bd9a185c895732c1c1.mp3",
+          "durationMs": 7001,
+          "byteSize": 262900,
+          "sha256": "9e4cda39a605d14e6ce3cf60e0a5a1437bdc13bb87ed55bd9a185c895732c1c1",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -1050,6 +1437,15 @@
           "byteSize": 234632,
           "sha256": "d984b1a8ce123208402dc02f24b8f22c4bf71dbe7f1085d9f29f391057fbbf62",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "friday-dua-03-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/friday-dua-03/hamad-al-durailem/56d785b6393c1a835ab722caa21099cabed45e3cb58ee7aaa6dbbd6e394ea343.mp3",
+          "durationMs": 17006,
+          "byteSize": 422978,
+          "sha256": "56d785b6393c1a835ab722caa21099cabed45e3cb58ee7aaa6dbbd6e394ea343",
+          "reviewStatus": "approved"
         }
       ]
     },
@@ -1062,6 +1458,15 @@
           "durationMs": 19838,
           "byteSize": 199352,
           "sha256": "17d506b7c6e46a7a781f6fe8fdeeeebf6d3ce1171e4091ab46095fce2f880743",
+          "reviewStatus": "approved"
+        },
+        {
+          "id": "friday-dua-12-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/friday-dua-12/hamad-al-durailem/9d04895a0806764c8379cfee7737b4cd1bcceae1a5a2ab114e05c1f1183b8493.mp3",
+          "durationMs": 12904,
+          "byteSize": 357358,
+          "sha256": "9d04895a0806764c8379cfee7737b4cd1bcceae1a5a2ab114e05c1f1183b8493",
           "reviewStatus": "approved"
         }
       ]
@@ -1294,6 +1699,58 @@
           "reviewedAt": "2026-11-29"
         }
       ]
+    },
+    "wu-hm-3": {
+      "wu-hm-3-1": [
+        {
+          "id": "wu-hm-3-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/wu-hm-3/hamad-al-durailem/dcd101a6a0b119e5e6e4ac614928280c1bda78b8f3b57becc7373e7449ead64d.mp3",
+          "durationMs": 10998,
+          "byteSize": 326847,
+          "sha256": "dcd101a6a0b119e5e6e4ac614928280c1bda78b8f3b57becc7373e7449ead64d",
+          "reviewStatus": "approved"
+        }
+      ]
+    },
+    "friday-dua-22": {
+      "friday-dua-22-1": [
+        {
+          "id": "friday-dua-22-hamad-al-durailem-v1",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/friday-dua-22/hamad-al-durailem/cc60210a0fd24290285e61d007a127756926cf5f726a2671c0dd8d1732347dae.mp3",
+          "durationMs": 12591,
+          "byteSize": 352343,
+          "sha256": "cc60210a0fd24290285e61d007a127756926cf5f726a2671c0dd8d1732347dae",
+          "reviewStatus": "approved"
+        }
+      ]
+    },
+    "ap-ref-2-english": {
+      "ap-ref-2-seg-1-en": [
+        {
+          "id": "ap-ref-2-english-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/ap-ref-2-english/hamad-al-durailem/51eccb0b8dcd1ddc29aa02a040f5246f0b7b9168ad00372786198fafebf45a5e.mp3",
+          "durationMs": 7090,
+          "byteSize": 85868,
+          "sha256": "51eccb0b8dcd1ddc29aa02a040f5246f0b7b9168ad00372786198fafebf45a5e",
+          "reviewStatus": "approved"
+        }
+      ]
+    },
+    "pur-ref-3-english": {
+      "pur-ref-3-seg-1-en": [
+        {
+          "id": "pur-ref-3-english-hamad-al-durailem-v2",
+          "voiceId": "hamad-al-durailem",
+          "relativePath": "audio/devotional/pur-ref-3-english/hamad-al-durailem/e3042dc992359e5951afe0cb12f09db52665bde4ece65f8f63093064e9f03263.mp3",
+          "durationMs": 3900,
+          "byteSize": 47564,
+          "sha256": "e3042dc992359e5951afe0cb12f09db52665bde4ece65f8f63093064e9f03263",
+          "reviewStatus": "approved"
+        }
+      ]
     }
   },
   "assets": {
@@ -1319,6 +1776,15 @@
               "durationMs": 13605,
               "byteSize": 136952,
               "sha256": "509d426c9cbd355e29943ee6f20fbb9b9aee422f412e8b673439c1db51d21eca",
+              "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-home-hm-15-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-home-hm-15/hamad-al-durailem/b2788a83883c8e6c1bfbde09f80484c9d527f4fc8141b7626e030150a6348460.mp3",
+              "durationMs": 8889,
+              "byteSize": 107468,
+              "sha256": "b2788a83883c8e6c1bfbde09f80484c9d527f4fc8141b7626e030150a6348460",
               "reviewStatus": "approved"
             }
           ]
@@ -1351,6 +1817,15 @@
               "byteSize": 182792,
               "sha256": "08d0d9120a9c11b6e2d8483dbb5797e3488c73f9ff8a1d7ee9966c4932c5bce9",
               "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-home-hm-18-hamad-al-durailem-v1",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-home-hm-18/hamad-al-durailem/2b95546a19ec056926ff087d8c3e45ce392b784ac7d0193622134f743ae85612.mp3",
+              "durationMs": 17763,
+              "byteSize": 435099,
+              "sha256": "2b95546a19ec056926ff087d8c3e45ce392b784ac7d0193622134f743ae85612",
+              "reviewStatus": "approved"
             }
           ]
         }
@@ -1381,6 +1856,15 @@
               "durationMs": 16020,
               "byteSize": 161192,
               "sha256": "982af3b30889296f32cc3e7627422fa340512334ca0aa07b969f6d19b4a9a158",
+              "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-in-prayer-opening-praise-hamad-al-durailem-v1",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-in-prayer-opening-praise/hamad-al-durailem/c26040ec9c8c9b8fd68207f0615b0a090dbb65a934c9fcf737139e01bb5b2573.mp3",
+              "durationMs": 12225,
+              "byteSize": 346491,
+              "sha256": "c26040ec9c8c9b8fd68207f0615b0a090dbb65a934c9fcf737139e01bb5b2573",
               "reviewStatus": "approved"
             }
           ]
@@ -1444,6 +1928,15 @@
               "byteSize": 104072,
               "sha256": "b132c6f690bac402d6d0d57d03dc2c71a484b429dfa6af3a24e1b0abf32a874a",
               "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-in-prayer-ruku-sujud-forgiveness-hamad-al-durailem-v1",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-in-prayer-ruku-sujud-forgiveness/hamad-al-durailem/be4b9708c000857435efcaff9562098386e05c201e6d7038bef98ef7a780ac50.mp3",
+              "durationMs": 7236,
+              "byteSize": 266661,
+              "sha256": "be4b9708c000857435efcaff9562098386e05c201e6d7038bef98ef7a780ac50",
+              "reviewStatus": "approved"
             }
           ]
         }
@@ -1474,6 +1967,15 @@
               "durationMs": 7442,
               "byteSize": 75512,
               "sha256": "16e4ebaa7ab9722ab7f23cd8ec7c1f715e93c4f4edee587d27610483deba1b5d",
+              "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-in-prayer-ruku-sujud-holy-hamad-al-durailem-v1",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-in-prayer-ruku-sujud-holy/hamad-al-durailem/0be5922c3cda17c48c2849928cb7bc66b3c7f0a7d6144f38d95c8b3ae2d0b5f2.mp3",
+              "durationMs": 6113,
+              "byteSize": 248689,
+              "sha256": "0be5922c3cda17c48c2849928cb7bc66b3c7f0a7d6144f38d95c8b3ae2d0b5f2",
               "reviewStatus": "approved"
             }
           ]
@@ -1506,6 +2008,15 @@
               "byteSize": 141272,
               "sha256": "6c938682cae82653fd07a861f9ff3dc75a9bae7f14b0ddd6eeb04df1211033e6",
               "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-in-prayer-ruku-sujud-majesty-hamad-al-durailem-v1",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-in-prayer-ruku-sujud-majesty/hamad-al-durailem/fc9c14c4504d37be7339b5e8079fa1477cf9c6b7cece951f02481cf4c9b6b42e.mp3",
+              "durationMs": 7262,
+              "byteSize": 267079,
+              "sha256": "fc9c14c4504d37be7339b5e8079fa1477cf9c6b7cece951f02481cf4c9b6b42e",
+              "reviewStatus": "approved"
             }
           ]
         }
@@ -1536,6 +2047,15 @@
               "durationMs": 11322,
               "byteSize": 114152,
               "sha256": "6b3886ec724032276a6ff25cdbb8beaed54fbf0b7bc336e029b592afe303ec51",
+              "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-in-prayer-rising-abundant-praise-hamad-al-durailem-v1",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-in-prayer-rising-abundant-praise/hamad-al-durailem/5b56700258ffe62a2d891b76fbc2919244163f10c41044c9836b472c5aaa6943.mp3",
+              "durationMs": 7706,
+              "byteSize": 274184,
+              "sha256": "5b56700258ffe62a2d891b76fbc2919244163f10c41044c9836b472c5aaa6943",
               "reviewStatus": "approved"
             }
           ]
@@ -1599,6 +2119,15 @@
               "byteSize": 292952,
               "sha256": "65254151ee96f53e2a3ba8f686d13007519704f6a597330e6cc54995d9a0dfe6",
               "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-in-prayer-sujud-submission-hamad-al-durailem-v1",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-in-prayer-sujud-submission/hamad-al-durailem/f3839903ca8e0e117b60ffe5f1bc1b398d8290139402f6349e6d955da07cffa9.mp3",
+              "durationMs": 19984,
+              "byteSize": 470625,
+              "sha256": "f3839903ca8e0e117b60ffe5f1bc1b398d8290139402f6349e6d955da07cffa9",
+              "reviewStatus": "approved"
             }
           ]
         }
@@ -1629,6 +2158,15 @@
               "durationMs": 25229,
               "byteSize": 253352,
               "sha256": "b5e288acf2f076ac22201171399f936bd5bd64d158c45bdf644e606a9df274cc",
+              "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-in-prayer-sujud-tilawah-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-in-prayer-sujud-tilawah/hamad-al-durailem/db30e4faf152f6bc123c4aeacce9b14c36136ea6c2fb142f1403cf3b9f329cd7.mp3",
+              "durationMs": 12420,
+              "byteSize": 149804,
+              "sha256": "db30e4faf152f6bc123c4aeacce9b14c36136ea6c2fb142f1403cf3b9f329cd7",
               "reviewStatus": "approved"
             }
           ]
@@ -1661,6 +2199,15 @@
               "byteSize": 37832,
               "sha256": "509369ed6ee327d7c9d101cd59440e7aa54dd7ff980353b488c0f0e30e6471fc",
               "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-in-prayer-between-prostrations-brief-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-in-prayer-between-prostrations-brief/hamad-al-durailem/4a17e99cabbfafae0d2103b02cd8fea9130c23b9a27efcc338a7a33ae71d9a16.mp3",
+              "durationMs": 3560,
+              "byteSize": 43532,
+              "sha256": "4a17e99cabbfafae0d2103b02cd8fea9130c23b9a27efcc338a7a33ae71d9a16",
+              "reviewStatus": "approved"
             }
           ]
         }
@@ -1691,6 +2238,15 @@
               "durationMs": 43085,
               "byteSize": 431912,
               "sha256": "6d3209b86fe61e14c0d53c456bc89dfae78500959a7aa3463584a539455645eb",
+              "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-in-prayer-tashahhud-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-in-prayer-tashahhud/hamad-al-durailem/5bd0a40398615dadb42728daf1aefec01991f0f3cd8a6c25ac5188baff51d76b.mp3",
+              "durationMs": 25940,
+              "byteSize": 311948,
+              "sha256": "5bd0a40398615dadb42728daf1aefec01991f0f3cd8a6c25ac5188baff51d76b",
               "reviewStatus": "approved"
             }
           ]
@@ -1723,6 +2279,15 @@
               "byteSize": 287432,
               "sha256": "31cb991ed277e2091d06af305db53b420d8e85e66fcdc166d479893e26f310b2",
               "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-in-prayer-before-salam-forgiveness-hamad-al-durailem-v1",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-in-prayer-before-salam-forgiveness/hamad-al-durailem/861a8180525a70fe8153c66e3c600e501b941d3bd544824ad89752ae1b707e5a.mp3",
+              "durationMs": 22988,
+              "byteSize": 518691,
+              "sha256": "861a8180525a70fe8153c66e3c600e501b941d3bd544824ad89752ae1b707e5a",
+              "reviewStatus": "approved"
             }
           ]
         }
@@ -1754,6 +2319,15 @@
               "byteSize": 138632,
               "sha256": "727f772c89d1b4d741a04ebfc2cc9a625de8fae4d03cffdcd04753c1055021a6",
               "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-fasting-iftar-supplication-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-fasting-iftar-supplication/hamad-al-durailem/34ff2caa7a7cdedad89fe0612d9130fc591f6102c2b5710e6057920982c62eef.mp3",
+              "durationMs": 7050,
+              "byteSize": 85292,
+              "sha256": "34ff2caa7a7cdedad89fe0612d9130fc591f6102c2b5710e6057920982c62eef",
+              "reviewStatus": "approved"
             }
           ]
         }
@@ -1784,6 +2358,15 @@
               "durationMs": 18549,
               "byteSize": 186392,
               "sha256": "cafe7516692652c320e7017ea31e00fd59915476eb90075fc5396ce6f9530560",
+              "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-fasting-iftar-host-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-fasting-iftar-host/hamad-al-durailem/e1897db48df0f42534b238e1e2725c00bfe4c5e19bda96a377e05d257b3a061c.mp3",
+              "durationMs": 9510,
+              "byteSize": 114956,
+              "sha256": "e1897db48df0f42534b238e1e2725c00bfe4c5e19bda96a377e05d257b3a061c",
               "reviewStatus": "approved"
             }
           ]
@@ -1847,6 +2430,15 @@
               "byteSize": 106712,
               "sha256": "acc06b9e7810ca41b1f905f575567f4749c38dcd353ff26a632f41dd1e4cbc9a",
               "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-fd-ref-6-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-fd-ref-6/hamad-al-durailem/8b563a4d7835d51b6b9800a0bfee31bb84a8c3e148169bffdf6ec1545094fdd3.mp3",
+              "durationMs": 4050,
+              "byteSize": 49292,
+              "sha256": "8b563a4d7835d51b6b9800a0bfee31bb84a8c3e148169bffdf6ec1545094fdd3",
+              "reviewStatus": "approved"
             }
           ]
         }
@@ -1909,6 +2501,15 @@
               "byteSize": 67592,
               "sha256": "69709bcc0f324989588a0e459672dffad5f704cef84e00a11f85e61d1f0da7bf",
               "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-tr-ref-3-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-tr-ref-3/hamad-al-durailem/c0cc2747d865e35b9732d7f4e8f80fb888c6cdea2b128b84631469c329166d4c.mp3",
+              "durationMs": 5076,
+              "byteSize": 61676,
+              "sha256": "c0cc2747d865e35b9732d7f4e8f80fb888c6cdea2b128b84631469c329166d4c",
+              "reviewStatus": "approved"
             }
           ]
         }
@@ -1939,6 +2540,15 @@
               "durationMs": 8649,
               "byteSize": 87512,
               "sha256": "13f48137dce501242e046582f78aabe93a9d01faaf7cc9f45637b87c513a1ac7",
+              "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-tr-ref-5-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-tr-ref-5/hamad-al-durailem/b3a93faddf9af62a8d65829cab3e8d34a4f00c70e5339307a934bb7209d6d38f.mp3",
+              "durationMs": 5160,
+              "byteSize": 62540,
+              "sha256": "b3a93faddf9af62a8d65829cab3e8d34a4f00c70e5339307a934bb7209d6d38f",
               "reviewStatus": "approved"
             }
           ]
@@ -1971,6 +2581,15 @@
               "byteSize": 235112,
               "sha256": "735d849b9e8283c24a2645f3b72603e00c2c7a3253658c6a6d5295139b7da260",
               "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-tr-ref-8-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-tr-ref-8/hamad-al-durailem/ee1de05df549a788cccc549d94ddf23859548c87a7af39a81eec2dec5a5d0a77.mp3",
+              "durationMs": 12100,
+              "byteSize": 146060,
+              "sha256": "ee1de05df549a788cccc549d94ddf23859548c87a7af39a81eec2dec5a5d0a77",
+              "reviewStatus": "approved"
             }
           ]
         }
@@ -2001,6 +2620,15 @@
               "durationMs": 5498,
               "byteSize": 56072,
               "sha256": "56c0da9868c2f5e88165169dab4cc4173604bdd7912ac80cebcb40fc4a5bc444",
+              "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-ir-ref-7-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-ir-ref-7/hamad-al-durailem/10cfbbdac12f7cd7341565932e78625b352b8363a7fb45cf6b9f493a2cb91dfa.mp3",
+              "durationMs": 3280,
+              "byteSize": 40076,
+              "sha256": "10cfbbdac12f7cd7341565932e78625b352b8363a7fb45cf6b9f493a2cb91dfa",
               "reviewStatus": "approved"
             }
           ]
@@ -2033,6 +2661,15 @@
               "byteSize": 159512,
               "sha256": "b80e10a5a14d9f9300b21965435173c2f571ee0afd08b7fb2f3f003af348d04e",
               "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-sc-ref-11-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-sc-ref-11/hamad-al-durailem/4defa2da762f3b0c719475edce26abef56427e94df0533131f122a2fbc220bba.mp3",
+              "durationMs": 6960,
+              "byteSize": 84140,
+              "sha256": "4defa2da762f3b0c719475edce26abef56427e94df0533131f122a2fbc220bba",
+              "reviewStatus": "approved"
             }
           ]
         }
@@ -2063,6 +2700,15 @@
               "durationMs": 16727,
               "byteSize": 168152,
               "sha256": "378fbe9c04aeb111f58587356bb4cac4bb715dfe977792e09cb137018009b92f",
+              "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-sc-ref-13-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-sc-ref-13/hamad-al-durailem/42c1c9f2bb3829dce3aee312d2ea115f8a9896fc22f7a05e878f39265ce945e8.mp3",
+              "durationMs": 9080,
+              "byteSize": 109772,
+              "sha256": "42c1c9f2bb3829dce3aee312d2ea115f8a9896fc22f7a05e878f39265ce945e8",
               "reviewStatus": "approved"
             }
           ]
@@ -2095,6 +2741,15 @@
               "byteSize": 210872,
               "sha256": "dcbbb4a44739de9e49eb1ad5df58adcedb128365cc0dd914ab26061f714db957",
               "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-ne-ref-1-hamad-al-durailem-v1",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-ne-ref-1/hamad-al-durailem/015227d0ac7446c2e82df4289c4dea700056cf089c55df386d42948679721245.mp3",
+              "durationMs": 16013,
+              "byteSize": 407096,
+              "sha256": "015227d0ac7446c2e82df4289c4dea700056cf089c55df386d42948679721245",
+              "reviewStatus": "approved"
             }
           ]
         }
@@ -2125,6 +2780,15 @@
               "durationMs": 22619,
               "byteSize": 227192,
               "sha256": "5ba32c25aa8494015758fa761184371499ec2f17051b02e723ec74beb854416b",
+              "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-ne-ref-7-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-ne-ref-7/hamad-al-durailem/3d51155e45e4aaa14240d7b11e06c5b4570cc0ffa8164aa381109498c515b5bc.mp3",
+              "durationMs": 9710,
+              "byteSize": 117260,
+              "sha256": "3d51155e45e4aaa14240d7b11e06c5b4570cc0ffa8164aa381109498c515b5bc",
               "reviewStatus": "approved"
             }
           ]
@@ -2157,6 +2821,15 @@
               "byteSize": 301832,
               "sha256": "6c166934e5a89ea93a0c802e5b347ec7b5f80aa696d6e557545e33bcd3020b4f",
               "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-misc-ref-11-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-misc-ref-11/hamad-al-durailem/1206c5fc7f161dde175cd11e397cc83a386085a43df64ce26f8b1b2878fb9eaa.mp3",
+              "durationMs": 18150,
+              "byteSize": 218636,
+              "sha256": "1206c5fc7f161dde175cd11e397cc83a386085a43df64ce26f8b1b2878fb9eaa",
+              "reviewStatus": "approved"
             }
           ]
         }
@@ -2188,6 +2861,15 @@
               "byteSize": 153512,
               "sha256": "6307fb6a6032b034b216b2d6035da54c7b564161568ef0e2023c86a7b27e0e18",
               "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-misc-ref-12-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-misc-ref-12/hamad-al-durailem/a2330765f910af5aff357860daf786b6ab19db01c1de2abab1ce988a737d1940.mp3",
+              "durationMs": 8350,
+              "byteSize": 100844,
+              "sha256": "a2330765f910af5aff357860daf786b6ab19db01c1de2abab1ce988a737d1940",
+              "reviewStatus": "approved"
             }
           ]
         }
@@ -2218,6 +2900,15 @@
               "durationMs": 5472,
               "byteSize": 55592,
               "sha256": "98fc6347d9d25f2b095cfb006eb6ead5f237301da560dd1e31bddd613766be4b",
+              "reviewStatus": "approved"
+            },
+            {
+              "id": "opendua-misc-ref-14-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/opendua-misc-ref-14/hamad-al-durailem/889722139e5f1e99f435fffe7086215882885009622694bda7762934d9d9fd12.mp3",
+              "durationMs": 3180,
+              "byteSize": 38924,
+              "sha256": "889722139e5f1e99f435fffe7086215882885009622694bda7762934d9d9fd12",
               "reviewStatus": "approved"
             }
           ]
@@ -2338,6 +3029,86 @@
       "reviewNotes": "Owner explicitly accepted this exact trimmed recording and complete ending. No independent scholarly certification is claimed; old-file word timings do not apply.",
       "version": 2,
       "titlesFrom": "m-hm-85"
+    },
+    "masbaha-baqiyat-salihat": {
+      "id": "masbaha-baqiyat-salihat",
+      "titleArabic": "الباقيات الصالحات",
+      "titleEnglish": "Al-Baqiyat As-Salihat",
+      "contentKind": "dua",
+      "kind": "single",
+      "canonicalArabicText": "سُبْحَانَ اللَّهِ ، وَالْحَمْدُ لِلَّهِ ، وَلا إِلَهَ إِلا اللَّهُ ، وَاللَّهُ أَكْبَرُ",
+      "normalizedTextHash": "arabic-v1-4956188f67d6918d",
+      "segments": [
+        {
+          "id": "masbaha-baqiyat-salihat-1",
+          "order": 1,
+          "transcriptArabic": "سُبْحَانَ اللَّهِ ، وَالْحَمْدُ لِلَّهِ ، وَلا إِلَهَ إِلا اللَّهُ ، وَاللَّهُ أَكْبَرُ",
+          "normalizedTranscriptHash": "arabic-v1-4956188f67d6918d",
+          "variants": [
+            {
+              "id": "masbaha-baqiyat-salihat-opendua-recording-000261",
+              "voiceId": "opendua-muhammad-jumah",
+              "relativePath": "audio/devotional/masbaha-baqiyat-salihat/opendua-muhammad-jumah/997134b2ae4cd7ef1477f740135d521ae21286465da71bc6763cfae2f5cdccf7.mp3",
+              "durationMs": 13034,
+              "byteSize": 131432,
+              "sha256": "997134b2ae4cd7ef1477f740135d521ae21286465da71bc6763cfae2f5cdccf7",
+              "reviewStatus": "approved"
+            },
+            {
+              "id": "masbaha-baqiyat-salihat-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/masbaha-baqiyat-salihat/hamad-al-durailem/fb171415f6d7115bfc91629436eb82b1766f99895e6abf6789baa0ce03fdb026.mp3",
+              "durationMs": 8480,
+              "byteSize": 102572,
+              "sha256": "fb171415f6d7115bfc91629436eb82b1766f99895e6abf6789baa0ce03fdb026",
+              "reviewStatus": "approved"
+            }
+          ]
+        }
+      ],
+      "defaultVoiceId": "opendua-muhammad-jumah",
+      "reviewStatus": "approved",
+      "version": 1
+    },
+    "salawat-ibrahimiyyah": {
+      "id": "salawat-ibrahimiyyah",
+      "titleArabic": "الصلاة الإبراهيمية",
+      "titleEnglish": "As-Salat Al-Ibrahimiyyah",
+      "contentKind": "dua",
+      "kind": "single",
+      "canonicalArabicText": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+      "normalizedTextHash": "arabic-v1-2e6968bbe6ccce75",
+      "segments": [
+        {
+          "id": "salawat-ibrahimiyyah-1",
+          "order": 1,
+          "transcriptArabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+          "normalizedTranscriptHash": "arabic-v1-2e6968bbe6ccce75",
+          "variants": [
+            {
+              "id": "salawat-ibrahimiyyah-opendua-recording-000053",
+              "voiceId": "opendua-muhammad-jumah",
+              "relativePath": "audio/devotional/salawat-ibrahimiyyah/opendua-muhammad-jumah/9bdb16e4cec858add500f8188685d50325630c7239b40d6b4d2d603fc6e22d83.mp3",
+              "durationMs": 64472,
+              "byteSize": 645752,
+              "sha256": "9bdb16e4cec858add500f8188685d50325630c7239b40d6b4d2d603fc6e22d83",
+              "reviewStatus": "approved"
+            },
+            {
+              "id": "salawat-ibrahimiyyah-hamad-al-durailem-v2",
+              "voiceId": "hamad-al-durailem",
+              "relativePath": "audio/devotional/salawat-ibrahimiyyah/hamad-al-durailem/177ef1497e554778663aff59d6fc6a979eb95fe27b963f6dd6e1fd890e514574.mp3",
+              "durationMs": 27949,
+              "byteSize": 336140,
+              "sha256": "177ef1497e554778663aff59d6fc6a979eb95fe27b963f6dd6e1fd890e514574",
+              "reviewStatus": "approved"
+            }
+          ]
+        }
+      ],
+      "defaultVoiceId": "opendua-muhammad-jumah",
+      "reviewStatus": "approved",
+      "version": 1
     }
   }
 }

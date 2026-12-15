@@ -1,5 +1,18 @@
 [
   {
+    "release": "2026-12-15-audio",
+    "ar": [
+      "أُضيفت تلاوات الشيخ حمد الدريهم (حصن المسلم) كخيار استماع إضافي للأذكار والأدعية المطابقة، مع إبراز الكلمات أثناء التشغيل.",
+      "أُتيح الاستماع للتلاوة الصوتية داخل المسبحة وصيغ الصلاة على النبي يوم الجمعة مع التبديل الفوري بين القراء المتاحين.",
+      "رُبطت أدلة الطهارة والصلاة بتلاوات إضافية للتكبير والاستعاذة مع تحديث قوائم المصادر في الإعدادات."
+    ],
+    "en": [
+      "Added Sheikh Hamad Al-Durailem’s Hisn al-Muslim recitations as an optional voice for matching adhkar and duas, with live word highlighting.",
+      "Listen to verified audio recitations directly inside Masbaha and Friday Salawat while switching cleanly between available voices.",
+      "Linked additional Takbir and seeking-refuge recitations inside the Prayer guide and listed the new source details in Settings."
+    ]
+  },
+  {
     "release": "2026-12-14-r2-media",
     "ar": [
       "تحميل أسرع وأكثر استقراراً للتسجيلات الصوتية والصور وبيانات التفسير والتجويد عبر نطاق الوسائط المخصص.",

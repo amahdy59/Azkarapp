@@ -201,6 +201,18 @@ export function AboutPanel({
                 {t(language, "about.mp3QuranPermission")}
               </a>
             </div>
+            <div className="border-t border-border/40 p-4">
+              <p className="font-semibold">{t(language, "about.hamadAudio")}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{t(language, "about.hamadCredit")}</p>
+              <a
+                href="https://github.com/rn0x/Adhkar-json"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex min-h-11 items-center rounded-lg text-sm text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+              >
+                {t(language, "about.hamadSourceLink")}
+              </a>
+            </div>
           </div>
         </div>
 

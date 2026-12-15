@@ -1,4 +1,13 @@
-import { BookOpen, ExternalLink, FileText, Info, MessageChat, Star, Translate } from "../../components/icons";
+import {
+  BookOpen,
+  ExternalLink,
+  FileText,
+  Headphones,
+  Info,
+  MessageChat,
+  Star,
+  Translate,
+} from "../../components/icons";
 import { QURAN_WORD_MEANING_SOURCE } from "../../content/quranWordMeanings";
 import { t } from "../../i18n";
 import type { AppLanguage } from "../../types";
@@ -32,6 +41,14 @@ export function SourcesPanel({ language, onBack }: { language: AppLanguage; onBa
           actionLabel={t(language, "sources.quranWordMeaningsAction")}
           actionIcon={<ExternalLink size={16} aria-hidden="true" />}
           onAction={() => window.open(QURAN_WORD_MEANING_SOURCE.url, "_blank", "noopener,noreferrer")}
+        />
+        <InformationCard
+          icon={<Headphones size={20} aria-hidden="true" />}
+          title={t(language, "sources.hamadAudioTitle")}
+          body={t(language, "sources.hamadAudioBody")}
+          actionLabel={t(language, "sources.hamadAudioAction")}
+          actionIcon={<ExternalLink size={16} aria-hidden="true" />}
+          onAction={() => window.open("https://github.com/rn0x/Adhkar-json", "_blank", "noopener,noreferrer")}
         />
         <InformationCard
           icon={<Star size={20} aria-hidden="true" />}

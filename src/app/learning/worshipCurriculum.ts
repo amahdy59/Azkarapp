@@ -1,6 +1,7 @@
 import type data from "./worshipCurriculum.runtime.json";
 import { getWorshipRuntimeData } from "./worshipRuntimeData";
 import { worshipClip } from "./worship";
+import { WORSHIP_SHARED_ZIKR_IDS } from "./worshipSharedAudio";
 import type { AppLanguage } from "../types";
 import type { WorshipGuideId } from "./worshipIdentity";
 import { lessonStageId, type WorshipLessonId } from "./worshipCurriculumIdentity";
@@ -33,7 +34,11 @@ export function instructionText(lesson: WorshipLesson, index: number, language: 
 }
 export const hasCurriculumAudio = (card: WorshipRecitation) => {
   const clip = card.audioClipId ? worshipClip(card.audioClipId) : undefined;
-  return Boolean(clip && clip.spokenText === card.arabic && (clip.existingContent || clip.id.startsWith("quran-")));
+  return Boolean(
+    clip &&
+    clip.spokenText === card.arabic &&
+    (clip.existingContent || clip.id in WORSHIP_SHARED_ZIKR_IDS || clip.id.startsWith("quran-")),
+  );
 };
 
 /** Exact approved cards belong to their specific action, never to a guessed word match. */

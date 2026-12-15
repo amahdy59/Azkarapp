@@ -17,6 +17,7 @@ export interface AudioVoice {
 const VOICES: readonly AudioVoice[] = Object.freeze([
   { id: "abdullah-muhammad", nameArabic: "عبد الله محمد", nameEnglish: "Abdullah Muhammad" },
   { id: "opendua-muhammad-jumah", nameArabic: "محمد جمعة", nameEnglish: "Muhammad Jumah" },
+  { id: "hamad-al-durailem", nameArabic: "حمد الدريهم", nameEnglish: "Hamad Al-Durailem" },
   { id: "muhammad-alshara", nameArabic: "محمد شرعي", nameEnglish: "Muhammad Shari", disabled: true },
   { id: "muhammad-moataz", nameArabic: "محمد معتز", nameEnglish: "Muhammad Moataz", disabled: true },
   { id: "english-george", nameArabic: "الترجمة الإنجليزية", nameEnglish: "English Translation" },

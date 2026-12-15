@@ -208,4 +208,21 @@ describe("instruction audio isolation", () => {
     });
     expect(result.current.hasError).toBe(true);
   });
+
+  it("links say-takbir and say-refuge-before-reading to verified catalog audio as learning playback", async () => {
+    for (const [clipId, expectedZikrId, expectedAssetId] of [
+      ["say-takbir", "s-hm-106-allahu-akbar", "s-hm-106-allahu-akbar"],
+      ["say-refuge-before-reading", "misc-ref-14", "opendua-misc-ref-14"],
+    ] as const) {
+      const audio = controller();
+      const { result } = renderHook(() => useWorshipAudio(audio, undefined, "p01"));
+      act(() => result.current.listen(clipId));
+      await waitFor(() => expect(audio.startPlan).toHaveBeenCalledOnce());
+      const plan = vi.mocked(audio.startPlan).mock.calls[0]![0];
+      expect(plan.context.purpose).toBe("learning");
+      expect(plan.entries[0]?.zikrId).toBe(expectedZikrId);
+      expect(plan.entries[0]?.audioAssetId).toBe(expectedAssetId);
+      expect(plan.entries[0]?.repetitions).toBe(1);
+    }
+  });
 });

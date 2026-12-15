@@ -1,12 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { webcrypto } from "node:crypto";
+import { Blob } from "node:buffer";
+import { existsSync, readFileSync } from "node:fs";
+import { DecompressionStream } from "node:stream/web";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import acceptance from "../../../docs/audio/accepted-restoration-2026-12-04.json";
 import { ALL_AZKAR } from "../content/azkar";
 import { COMPREHENSIVE_DUAS } from "../content/comprehensiveDuas";
 import { AUDIO_CATALOG } from "./audioManifest";
 import { DEFAULT_AUDIO_PREFERENCES } from "./audioPreferences";
 import { resolveAudioAsset, getVoiceIdForLanguage } from "./resolveAudioAsset";
+import { loadReviewedListeningTiming } from "./listeningTimingLoader";
 import { resolveListeningTiming } from "./listeningTimings";
 import { estimateAudioDownloadBytes } from "./audioOfflineCache";
+
+afterEach(() => vi.unstubAllGlobals());
 
 describe("owner-accepted corrected recording restoration", () => {
   it("restores all four exact shared assignments in both languages without changing reviewed reading text", () => {
@@ -54,5 +61,33 @@ describe("owner-accepted corrected recording restoration", () => {
     expect(AUDIO_CATALOG.assets["m-hm-85"].segments[0].variants[0].sha256).toBe(
       "7e2f9375e5db6186b0df9c79c60dd5c06898f42b644fa8ebcbb7e6bece642c5c",
     );
+  });
+
+  it("loads owner-preview word timings for all four v2 replacement recordings across shared items", async () => {
+    vi.stubGlobal("crypto", webcrypto);
+    vi.stubGlobal("Blob", Blob);
+    vi.stubGlobal("DecompressionStream", DecompressionStream);
+    vi.stubGlobal("fetch", async (url: string) => {
+      const fileName = url.split("/").pop()!;
+      const assetPath = `docs/audio/timing-assets/${fileName}`;
+      const resolvedPath = existsSync(assetPath) ? assetPath : `public/data/listening-timings/${fileName}`;
+      return new Response(readFileSync(resolvedPath));
+    });
+
+    const content = [...ALL_AZKAR, ...COMPREHENSIVE_DUAS];
+    for (const id of Object.keys(acceptance.assignments)) {
+      const zikr = content.find((z) => z.id === id)!;
+      const resolution = resolveAudioAsset(zikr);
+      if (!resolution.available) throw new Error(`Restoration unavailable: ${id}`);
+      for (const language of ["ar", "en"] as const) {
+        const voice = getVoiceIdForLanguage(resolution, DEFAULT_AUDIO_PREFERENCES, language)!;
+        const segment = resolution.segmentsByVoice[voice]![0]!;
+        const text = language === "ar" ? zikr.arabicText : zikr.translation;
+        const timing = await loadReviewedListeningTiming(segment, text, language, new AbortController().signal);
+        expect(timing, `${id}:${language}`).not.toBeNull();
+        expect(timing!.reviewStatus).toBe("owner-preview");
+        expect(timing!.words.length).toBeGreaterThan(0);
+      }
+    }
   });
 });

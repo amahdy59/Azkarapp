@@ -39,13 +39,17 @@ export function compactStringFragments(code: string): string | undefined {
   if (unsafe || literals.length < 2) return;
   const candidates = new Map<string, Set<number>>();
   literals.forEach((literal, index) => {
-    const words = [...literal.text.matchAll(/\S+\s*/gu)];
+    const isSlugOrPath = !/\s/u.test(literal.text) && (literal.text.includes("/") || literal.text.includes("-"));
+    const words = isSlugOrPath
+      ? [...literal.text.matchAll(/[^-/]+(?:\/|-)?|[/-]+/gu)]
+      : [...literal.text.matchAll(/[^\s/]+(?:\/+|\s*)|\/+/gu)];
+    const minPartBytes = literal.text.includes("/") || isSlugOrPath ? 12 : 16;
     for (const width of [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 24])
       for (let i = 0; i + width <= words.length; i++) {
         const start = words[i]!.index,
           end = words[i + width - 1]!.index + words[i + width - 1]![0].length;
         const part = literal.text.slice(start, end);
-        if (Buffer.byteLength(part) < 16 || part.length > 600) continue;
+        if (Buffer.byteLength(part) < minPartBytes || part.length > 600) continue;
         const occurrences = candidates.get(part) ?? new Set<number>();
         occurrences.add(index);
         candidates.set(part, occurrences);

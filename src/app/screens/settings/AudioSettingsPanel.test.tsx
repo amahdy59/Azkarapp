@@ -59,6 +59,18 @@ describe("AudioSettingsPanel", () => {
     });
   });
 
+  it("selects Hamad Al-Durailem explicitly, explains partial coverage and preserves the Quran preference", async () => {
+    const user = userEvent.setup();
+    render(<AudioSettingsPanel language="en" controller={null} onBack={() => undefined} />);
+    await user.click(screen.getByRole("combobox", { name: "Azkar and dua voice" }));
+    await user.click(screen.getByRole("option", { name: "Hamad Al-Durailem" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Hamad Al-Durailem is used where a matching recording");
+    expect(JSON.parse(window.localStorage.getItem("azkar.audio-preferences.v1")!)).toMatchObject({
+      duaVoiceId: "hamad-al-durailem",
+      quranReciterId: "alafasy",
+    });
+  });
+
   it("uses the shared themed select instead of a browser-native dropdown", () => {
     const { container } = render(<AudioSettingsPanel language="en" controller={null} onBack={() => undefined} />);
 

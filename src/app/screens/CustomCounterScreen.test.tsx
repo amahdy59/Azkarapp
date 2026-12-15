@@ -454,4 +454,109 @@ describe("CustomCounterScreen", () => {
     expect(resize).toHaveBeenCalledWith("large");
     expect(localStorage.getItem(COUNTER_SOUND_STORAGE_KEY)).toBe("false");
   });
+  it("loads audio on demand, starts learning playback for the active dhikr, and pauses on switch", async () => {
+    const user = userEvent.setup();
+    const requestAudioModule = vi.fn();
+    const startPlan = vi.fn(() => true);
+    const pause = vi.fn();
+    const controller = {
+      state: {
+        status: "idle" as const,
+        plan: null,
+        entryIndex: 0,
+        repetition: 1,
+        segmentIndex: 0,
+        currentVoiceId: null,
+        currentTime: 0,
+        duration: 0,
+        buffered: 0,
+        playbackRate: 1,
+        error: null,
+        completionSequence: 0,
+      },
+      preferences: {
+        quranReciterId: "alafasy",
+        duaVoiceId: "abdullah-muhammad",
+        playbackRate: 1,
+        volume: 1,
+        muted: false,
+        continueOnNavigation: false,
+        autoAdvance: true,
+      },
+      autoAdvance: true,
+      sleepTimerRemainingMs: null,
+      canResumeListening: false,
+      startPlan,
+      play: vi.fn(),
+      pause,
+      resume: vi.fn(),
+      stop: vi.fn(),
+      nextEntry: vi.fn(),
+      previousEntry: vi.fn(),
+      selectEntry: vi.fn(),
+      replay: vi.fn(),
+      seek: vi.fn(),
+      jumpBy: vi.fn(),
+      setPlaybackRate: vi.fn(),
+      setVolume: vi.fn(),
+      setMuted: vi.fn(),
+      switchVoice: vi.fn(),
+      setSleepTimer: vi.fn(),
+      setAutoAdvance: vi.fn(),
+      resumeLastSession: vi.fn(async () => false),
+      forgetLastSession: vi.fn(),
+      setPreferredQuranReciter: vi.fn(),
+      setPreferredDuaVoice: vi.fn(),
+      setContinueOnNavigation: vi.fn(),
+      setPlaybackMode: vi.fn(),
+    };
+
+    const { rerender } = render(
+      <CustomCounterScreen
+        isArabic={false}
+        direction="ltr"
+        onBack={vi.fn()}
+        requestAudioModule={requestAudioModule}
+        audioController={null}
+      />,
+    );
+
+    await user.click(screen.getByTestId("masbaha-audio-toggle"));
+    expect(requestAudioModule).toHaveBeenCalledOnce();
+
+    rerender(
+      <CustomCounterScreen
+        isArabic={false}
+        direction="ltr"
+        onBack={vi.fn()}
+        requestAudioModule={requestAudioModule}
+        audioController={controller}
+      />,
+    );
+    await waitFor(() => expect(startPlan).toHaveBeenCalledOnce(), { timeout: 10_000 });
+    const startedPlan = (startPlan.mock.calls as unknown[][])[0]![0] as NonNullable<typeof controller.state.plan>;
+    expect(startedPlan.context.purpose).toBe("learning");
+    expect(startedPlan.context.subCategory).toBe("masbaha");
+    expect(startedPlan.entries[0]?.audioAssetId).toBe("m-hm-91");
+
+    controller.state = { ...controller.state, status: "playing" as const, plan: startedPlan } as never;
+    rerender(
+      <CustomCounterScreen
+        isArabic={false}
+        direction="ltr"
+        onBack={vi.fn()}
+        requestAudioModule={requestAudioModule}
+        audioController={controller}
+      />,
+    );
+    await user.click(screen.getByTestId("masbaha-audio-toggle"));
+    expect(pause).toHaveBeenCalledOnce();
+
+    await choose(user, "auth_baqiyat_salihat");
+    expect(pause).toHaveBeenCalledTimes(2);
+    await user.click(screen.getByTestId("masbaha-audio-toggle"));
+    await waitFor(() => expect(startPlan).toHaveBeenCalledTimes(2), { timeout: 10_000 });
+    const baqiyatPlan = (startPlan.mock.calls as unknown[][])[1]![0] as NonNullable<typeof controller.state.plan>;
+    expect(baqiyatPlan.entries[0]?.audioAssetId).toBe("masbaha-baqiyat-salihat");
+  });
 });

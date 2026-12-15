@@ -2515,6 +2515,9 @@ function AppContent({
                   textSize={textSize}
                   onTextSizeChange={setTextSize}
                   onBack={() => replace("friday")}
+                  audioController={audioController}
+                  requestAudioModule={requestAudioModule}
+                  audioModuleLoading={audioModuleLoading}
                 />
               )}
               {view === "category" && !routeContentLoading && !routeContentError && (
@@ -3076,6 +3079,9 @@ function AppContent({
                   onAppearanceChange={setMasbahaAppearance}
                   onSaveMasbahaState={saveMasbaha}
                   progressDayStartHour={progressDayStartHour}
+                  audioController={audioController}
+                  requestAudioModule={requestAudioModule}
+                  audioModuleLoading={audioModuleLoading}
                 />
               )}
             </Suspense>

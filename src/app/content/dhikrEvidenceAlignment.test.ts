@@ -97,8 +97,13 @@ describe("source-specific dhikr evidence alignment", () => {
           );
         } else {
           expect(
-            AUDIO_CATALOG.assets[current]!.segments.every((segment) =>
-              segment.variants.every((variant) => variant.sourceId === "opendua-muhammad-jumah"),
+            AUDIO_CATALOG.assets[current]!.segments.every(
+              (segment) =>
+                segment.variants.some((variant) => variant.sourceId === "opendua-muhammad-jumah") &&
+                segment.variants.every(
+                  (variant) =>
+                    variant.sourceId === "opendua-muhammad-jumah" || variant.sourceId === "hamad-al-durailem",
+                ),
             ),
           ).toBe(true);
         }

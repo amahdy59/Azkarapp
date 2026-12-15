@@ -22,7 +22,10 @@ import {
 } from "../components/icons";
 import { ReadingScreenChrome } from "../components/ReadingScreenChrome";
 import { READING_HEADER_ACTION_CLASS } from "../components/ReadingHeaderSurface";
+import { ScopedListenButton } from "../components/ScopedListenButton";
 import { ResponsiveSheet, SheetHeader } from "../components/ResponsiveSheet";
+import { useScopedListenAudio } from "../hooks/useScopedListenAudio";
+import type { AudioController } from "../audio/AudioProvider";
 import { useCountingSurface } from "../components/countingSurface";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { Button } from "../components/ui/button";
@@ -120,6 +123,9 @@ export function FridaySalawatScreen({
   hapticFeedback = true,
   textSize = "medium",
   onTextSizeChange,
+  audioController,
+  requestAudioModule,
+  audioModuleLoading,
 }: {
   language: AppLanguage;
   direction: "ltr" | "rtl";
@@ -129,6 +135,9 @@ export function FridaySalawatScreen({
   hapticFeedback?: boolean;
   textSize?: TextSizeOption;
   onTextSizeChange?: (size: TextSizeOption) => void;
+  audioController?: AudioController | null;
+  requestAudioModule?: () => void;
+  audioModuleLoading?: boolean;
 }) {
   const copy = EVIDENCE[language];
   const { focusMode, setFocusMode, focusToggleRef, readingScrollRef } = useStandaloneReadingFocus();
@@ -168,6 +177,15 @@ export function FridaySalawatScreen({
      none, so the one action it exists for was the only counting tap in the app
      that answered silently. */
   const { soundEnabled, toggleSound, playClickFeedback } = useCounterClickFeedback();
+  const listenAudio = useScopedListenAudio({
+    scope: "friday_salawat",
+    itemId: selectedFormula.id,
+    titleArabic: selectedFormula.nameAr,
+    titleEnglish: selectedFormula.nameEn,
+    audioController,
+    requestAudioModule,
+    audioModuleLoading,
+  });
 
   const increment = useCallback(() => {
     if (complete) {
@@ -331,6 +349,15 @@ export function FridaySalawatScreen({
               const actionClass = READING_HEADER_ACTION_CLASS;
               return (
                 <div className="flex items-center gap-1.5">
+                  {listenAudio.hasAudio && (
+                    <ScopedListenButton
+                      language={language}
+                      isPlaying={listenAudio.isPlaying}
+                      isLoading={listenAudio.isLoading}
+                      testId="salawat-audio-toggle"
+                      onClick={listenAudio.toggleListen}
+                    />
+                  )}
                   <DropdownMenu dir={direction}>
                     <DropdownMenuTrigger
                       ref={moreTriggerRef}

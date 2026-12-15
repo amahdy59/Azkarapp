@@ -15,11 +15,20 @@
 }
 .masbaha-header {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 12px;
   width: 100%;
   min-height: 56px;
+}
+.masbaha-header > :first-child {
+  justify-self: start;
+}
+.masbaha-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-self: end;
 }
 .masbaha-header h1 {
   padding-block: 0.4em;
@@ -204,7 +213,10 @@
 .masbaha-dhikr-choice:dir(rtl)[data-state="checked"] {
   box-shadow: inset -3px 0 var(--primary);
 }
-@container masbaha (max-width: 17rem) {
+@container masbaha (max-width: 19rem) {
+  .masbaha-header {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+  }
   .masbaha-header > :first-child {
     grid-area: 1 / 1;
   }

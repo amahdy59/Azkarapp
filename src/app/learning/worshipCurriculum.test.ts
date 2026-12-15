@@ -151,6 +151,9 @@ describe("curriculum links, sources and learning isolation", () => {
     expect(hasCurriculumAudio(curriculumCard("funeral-muslim-963a")!)).toBe(false);
     expect(hasCurriculumAudio({ ...curriculumCard("quran-1")!, arabic: "changed" })).toBe(false);
     expect(hasCurriculumAudio(curriculumCard("quran-1")!)).toBe(true);
+    expect(hasCurriculumAudio(curriculumCard("say-takbir")!)).toBe(true);
+    expect(hasCurriculumAudio(curriculumCard("say-refuge-before-reading")!)).toBe(true);
+    expect(hasCurriculumAudio(curriculumCard("say-opening-bukhari-744")!)).toBe(false);
   });
   it("shows identifiable reports and named practical sources without claiming school consensus", () => {
     expect(curriculumSourceLabel({ id: "b", url: "https://sunnah.com/bukhari:159", title: "title" }, "en")).toBe(

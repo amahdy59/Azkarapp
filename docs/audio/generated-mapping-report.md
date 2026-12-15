@@ -1,6 +1,6 @@
 # Generated audio mapping report
 
-Generated: 2026-12-04T16:57:23.717Z
+Generated: 2026-12-14T23:34:24.261Z
 
 | Metric                    |                                              Count |
 | ------------------------- | -------------------------------------------------: |
@@ -24,6 +24,7 @@ These are current explicit, exact-text, complete-segment metadata assignments, n
 | ----------------------------- | -------------------: | -----------------: | -------------------------: |
 | `abdullah-muhammad`           |                  142 |                  0 |                        109 |
 | `english-george`              |                  189 |                  0 |                        138 |
+| `hamad-al-durailem`           |                  104 |                  0 |                         77 |
 | `mp3quran-abdullah-al-juhani` |                    4 |                114 |                        114 |
 | `mp3quran-al-hussary`         |                    4 |                112 |                        113 |
 | `mp3quran-al-minshawi`        |                    4 |                112 |                        113 |
@@ -31,22 +32,22 @@ These are current explicit, exact-text, complete-segment metadata assignments, n
 | `mp3quran-bandar-baleela`     |                    4 |                114 |                        114 |
 | `mp3quran-yasser-al-dosari`   |                    4 |                114 |                        115 |
 | `muhammad-alshara`            |                    2 |                  0 |                          2 |
-| `opendua-muhammad-jumah`      |                  138 |                  0 |                        102 |
+| `opendua-muhammad-jumah`      |                  138 |                  0 |                        104 |
 
 ## Previously suspended assignments
 
 The 24 November ledger is historical evidence. A later exact replacement can restore an entry; old uploaded files alone do not establish current eligibility. Never infer a recording's words from its filename.
 
-| Instance        | Current status              | Historical asset   | Current voices                    |
-| --------------- | --------------------------- | ------------------ | --------------------------------- |
-| `m-hm-85`       | available                   | `m-hm-85`          | abdullah-muhammad, english-george |
-| `e-hm-85`       | available                   | `m-hm-85`          | abdullah-muhammad, english-george |
-| `s-hm-109`      | available                   | `m-hm-85`          | abdullah-muhammad, english-george |
-| `ne-ref-1`      | available                   | `ne-ref-1-english` | opendua-muhammad-jumah            |
-| `ne-ref-5`      | suspended-after-text-review | `ne-ref-5-english` | None                              |
-| `friday-dua-13` | suspended-after-text-review | `friday-dua-13`    | None                              |
-| `friday-dua-18` | available                   | `friday-dua-18`    | abdullah-muhammad, english-george |
-| `friday-dua-31` | suspended-after-text-review | `friday-dua-31`    | None                              |
+| Instance        | Current status              | Historical asset   | Current voices                            |
+| --------------- | --------------------------- | ------------------ | ----------------------------------------- |
+| `m-hm-85`       | available                   | `m-hm-85`          | abdullah-muhammad, english-george         |
+| `e-hm-85`       | available                   | `m-hm-85`          | abdullah-muhammad, english-george         |
+| `s-hm-109`      | available                   | `m-hm-85`          | abdullah-muhammad, english-george         |
+| `ne-ref-1`      | available                   | `ne-ref-1-english` | opendua-muhammad-jumah, hamad-al-durailem |
+| `ne-ref-5`      | suspended-after-text-review | `ne-ref-5-english` | None                                      |
+| `friday-dua-13` | suspended-after-text-review | `friday-dua-13`    | None                                      |
+| `friday-dua-18` | available                   | `friday-dua-18`    | abdullah-muhammad, english-george         |
+| `friday-dua-31` | suspended-after-text-review | `friday-dua-31`    | None                                      |
 
 ## Exact matching assets missing an assignment
 
@@ -87,6 +88,8 @@ These include historical recordings retained for review. Their presence is not a
 - `friday-dua-18`
 - `friday-dua-31`
 - `friday-dua-13`
+- `masbaha-baqiyat-salihat`
+- `salawat-ibrahimiyyah`
 
 ## Local validation findings
 

@@ -51,6 +51,11 @@ describe("AboutPanel", () => {
       "href",
       "https://www.mp3quran.net/eng/privacy",
     );
+    expect(screen.getByText(t(language, "about.hamadCredit"))).toBeVisible();
+    expect(screen.getByRole("link", { name: t(language, "about.hamadSourceLink") })).toHaveAttribute(
+      "href",
+      "https://github.com/rn0x/Adhkar-json",
+    );
     for (const kind of ["reportBug", "suggestFeature"] as const) {
       const href = screen.getByRole("link", { name: t(language, `about.${kind}`) }).getAttribute("href")!;
       expect(href.split("?")[0]).toBe("mailto:amahdy59@yahoo.com,m.hussien.m44@gmail.com");

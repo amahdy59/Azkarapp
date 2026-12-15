@@ -30,7 +30,10 @@ import {
 } from "../components/icons";
 import { useSwipeGestures } from "../hooks/useSwipeGestures";
 import { ReadingHeaderSurface, READING_HEADER_ACTION_CLASS } from "../components/ReadingHeaderSurface";
+import { ScopedListenButton } from "../components/ScopedListenButton";
 import { Modal, ResponsiveSheet, SheetHeader } from "../components/ResponsiveSheet";
+import { useScopedListenAudio } from "../hooks/useScopedListenAudio";
+import type { AudioController } from "../audio/AudioProvider";
 import { useCountingSurface } from "../components/countingSurface";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { Button } from "../components/ui/button";
@@ -104,6 +107,9 @@ export function CustomCounterScreen({
   onSaveMasbahaState,
   progressDayStartHour,
   nativeCounter,
+  audioController,
+  requestAudioModule,
+  audioModuleLoading,
 }: {
   isArabic: boolean;
   direction: "ltr" | "rtl";
@@ -125,6 +131,9 @@ export function CustomCounterScreen({
     start: (state: MasbahaSavedState, text: string) => Promise<boolean>;
     recover: () => Promise<void>;
   };
+  audioController?: AudioController | null;
+  requestAudioModule?: () => void;
+  audioModuleLoading?: boolean;
 }) {
   const language: AppLanguage = isArabic ? "ar" : "en";
   const [localAppearance, setLocalAppearance] = useState(appearance);
@@ -216,6 +225,15 @@ export function CustomCounterScreen({
   };
 
   const { soundEnabled, toggleSound, playClickFeedback } = useCounterClickFeedback();
+  const listenAudio = useScopedListenAudio({
+    scope: "masbaha",
+    itemId: selectedAuthentic.id,
+    titleArabic: selectedAuthentic.shortNameAr,
+    titleEnglish: selectedAuthentic.shortNameEn,
+    audioController,
+    requestAudioModule,
+    audioModuleLoading,
+  });
 
   useWakeLock(true);
 
@@ -529,22 +547,34 @@ export function CustomCounterScreen({
                 <ArrowPrevious size={20} data-rtl-flip aria-hidden="true" />
               </IconButton>
               <h1 className="text-xl font-bold">{t(language, "counter.tasbeehTitle")}</h1>
-              <button
-                ref={moreTriggerRef}
-                type="button"
-                className={READING_HEADER_ACTION_CLASS}
-                data-testid="masbaha-settings-trigger"
-                disabled={nativeBlocked}
-                aria-label={t(language, "counter.settings")}
-                aria-haspopup="dialog"
-                aria-expanded={settingsOpen}
-                onClick={() => {
-                  utilityTriggerRef.current = null;
-                  setPanel("settings");
-                }}
-              >
-                <SlidersHorizontal size={20} aria-hidden="true" />
-              </button>
+              <div className="masbaha-header-actions">
+                {listenAudio.hasAudio && (
+                  <ScopedListenButton
+                    language={language}
+                    isPlaying={listenAudio.isPlaying}
+                    isLoading={listenAudio.isLoading}
+                    disabled={nativeBlocked}
+                    testId="masbaha-audio-toggle"
+                    onClick={listenAudio.toggleListen}
+                  />
+                )}
+                <button
+                  ref={moreTriggerRef}
+                  type="button"
+                  className={READING_HEADER_ACTION_CLASS}
+                  data-testid="masbaha-settings-trigger"
+                  disabled={nativeBlocked}
+                  aria-label={t(language, "counter.settings")}
+                  aria-haspopup="dialog"
+                  aria-expanded={settingsOpen}
+                  onClick={() => {
+                    utilityTriggerRef.current = null;
+                    setPanel("settings");
+                  }}
+                >
+                  <SlidersHorizontal size={20} aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </ReadingHeaderSurface>
           <div
@@ -717,14 +747,26 @@ export function CustomCounterScreen({
                       <Lightbulb aria-hidden="true" size={24} />
                       <span>{t(language, "counter.informationShort")}</span>
                     </DevotionalAction>
-                    <DevotionalAction
-                      aria-disabled="true"
-                      aria-describedby="masbaha-audio-availability"
-                      onClick={() => setAudioNotice((value) => !value)}
-                    >
-                      <Headphones aria-hidden="true" size={24} />
-                      <span>{t(language, "counter.listenShort")}</span>
-                    </DevotionalAction>
+                    {listenAudio.hasAudio && (audioController || requestAudioModule) ? (
+                      <DevotionalAction
+                        data-testid="masbaha-utility-listen"
+                        disabled={nativeBlocked || listenAudio.isLoading}
+                        aria-pressed={listenAudio.isPlaying}
+                        onClick={() => void listenAudio.toggleListen()}
+                      >
+                        <Headphones aria-hidden="true" size={24} />
+                        <span>{t(language, "counter.listenShort")}</span>
+                      </DevotionalAction>
+                    ) : (
+                      <DevotionalAction
+                        aria-disabled="true"
+                        aria-describedby="masbaha-audio-availability"
+                        onClick={() => setAudioNotice((value) => !value)}
+                      >
+                        <Headphones aria-hidden="true" size={24} />
+                        <span>{t(language, "counter.listenShort")}</span>
+                      </DevotionalAction>
+                    )}
                     <DevotionalAction
                       data-testid="masbaha-share-direct"
                       aria-haspopup="dialog"
@@ -752,13 +794,15 @@ export function CustomCounterScreen({
               </div>
               {!focusMode && (
                 <>
-                  <p
-                    id="masbaha-audio-availability"
-                    className={audioNotice ? "masbaha-audio-notice" : "sr-only"}
-                    role={audioNotice ? "status" : undefined}
-                  >
-                    {t(language, "counter.noVerifiedRecording")}
-                  </p>
+                  {!(listenAudio.hasAudio && (audioController || requestAudioModule)) && (
+                    <p
+                      id="masbaha-audio-availability"
+                      className={audioNotice ? "masbaha-audio-notice" : "sr-only"}
+                      role={audioNotice ? "status" : undefined}
+                    >
+                      {t(language, "counter.noVerifiedRecording")}
+                    </p>
+                  )}
                   <div className="masbaha-actions" data-prevent-count="true">
                     <DevotionalAction
                       onClick={undoCount}

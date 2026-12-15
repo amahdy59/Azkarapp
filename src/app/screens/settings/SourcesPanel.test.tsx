@@ -36,4 +36,14 @@ describe("SourcesPanel", () => {
     const complexBtn = screen.getByRole("button", { name: /Visit King Fahd Complex/ });
     expect(complexBtn).toBeInTheDocument();
   });
+
+  it("renders Hamad Al-Durailem audio source attribution and opens Adhkar-json source", () => {
+    const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
+    render(<SourcesPanel language="en" onBack={() => undefined} />);
+
+    expect(screen.getByText("Hisn al-Muslim audio — Sheikh Hamad Al-Durailem")).toBeInTheDocument();
+    const btn = screen.getByRole("button", { name: /View Adhkar-json source/ });
+    fireEvent.click(btn);
+    expect(openSpy).toHaveBeenCalledWith("https://github.com/rn0x/Adhkar-json", "_blank", "noopener,noreferrer");
+  });
 });

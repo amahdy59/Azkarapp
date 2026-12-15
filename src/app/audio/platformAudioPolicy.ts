@@ -13,6 +13,7 @@ const ANDROID_ALLOWED_AUDIO_SOURCES = new Set([
   "internal-upload-abdullah-muhammad",
   "english-george-recordings",
   "opendua-muhammad-jumah",
+  "hamad-al-durailem",
   "mp3quran",
 ]);
 

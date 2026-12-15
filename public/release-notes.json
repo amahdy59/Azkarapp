@@ -1,13 +1,13 @@
 {
-  "release": "2026-12-14-r2-media",
+  "release": "2026-12-15-audio",
   "ar": [
-    "تحميل أسرع وأكثر استقراراً للتسجيلات الصوتية والصور وبيانات التفسير والتجويد عبر نطاق الوسائط المخصص.",
-    "الحفاظ على التنزيلات الصوتية ودراسة التجويد المحفوظة مسبقاً على جهازك دون الحاجة لإعادة تنزيلها.",
-    "استمرار تشغيل الصوتيات والصور التعليمية وعناوين السور بسلاسة عبر الاتصال أو دون اتصال بالإنترنت."
+    "أُضيفت تلاوات الشيخ حمد الدريهم (حصن المسلم) كخيار استماع إضافي للأذكار والأدعية المطابقة، مع إبراز الكلمات أثناء التشغيل.",
+    "أُتيح الاستماع للتلاوة الصوتية داخل المسبحة وصيغ الصلاة على النبي يوم الجمعة مع التبديل الفوري بين القراء المتاحين.",
+    "رُبطت أدلة الطهارة والصلاة بتلاوات إضافية للتكبير والاستعاذة مع تحديث قوائم المصادر في الإعدادات."
   ],
   "en": [
-    "Faster, more reliable loading for audio recitations, images, and Tafsir and Tajweed packs through our dedicated media CDN.",
-    "Keep your previously downloaded audio and Tajweed study chapters working offline without re-downloading them.",
-    "Smooth playback and artwork loading across devotional readings, surahs, and learning guides online and offline."
+    "Added Sheikh Hamad Al-Durailem’s Hisn al-Muslim recitations as an optional voice for matching adhkar and duas, with live word highlighting.",
+    "Listen to verified audio recitations directly inside Masbaha and Friday Salawat while switching cleanly between available voices.",
+    "Linked additional Takbir and seeking-refuge recitations inside the Prayer guide and listed the new source details in Settings."
   ]
 }

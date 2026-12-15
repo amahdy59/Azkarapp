@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { AudioController } from "../audio/AudioProvider";
 import { worshipClip } from "../learning/worship";
+import { WORSHIP_SHARED_ZIKR_IDS } from "../learning/worshipSharedAudio";
 
 /** Native preparation can resolve a copy while retaining the same logical plan identity. */
 function ownsLearningPlan(controller: AudioController | null | undefined, planId: string | null) {
@@ -53,12 +54,21 @@ export function useWorshipAudio(
         const candidate = await audio.buildMushafSurahPlan(id === "quran-1" ? 1 : 112);
         plan = { ...candidate, context: { ...candidate.context, purpose: "learning" as const } };
       } else {
-        const canonicalId = clip.existingContent?.id;
-        const [{ ALL_AZKAR }, { buildPlaybackPlan }] = await Promise.all([
+        const sharedCanonicalId = WORSHIP_SHARED_ZIKR_IDS[clip.id];
+        const canonicalId = clip.existingContent?.id ?? sharedCanonicalId;
+        const [{ ALL_AZKAR }, { buildPlaybackPlan }, { createArabicTextFingerprint }] = await Promise.all([
           import("../content/azkarCore"),
           import("../audio/buildPlaybackPlan"),
+          import("../audio/arabicMatching"),
         ]);
-        const zikr = ALL_AZKAR.find((item) => item.id === canonicalId && item.arabicText === clip.spokenText);
+        const clipFingerprint = sharedCanonicalId ? createArabicTextFingerprint(clip.spokenText) : null;
+        const zikr = ALL_AZKAR.find(
+          (item) =>
+            item.id === canonicalId &&
+            (clip.existingContent
+              ? item.arabicText === clip.spokenText
+              : clipFingerprint !== null && createArabicTextFingerprint(item.arabicText) === clipFingerprint),
+        );
         if (!zikr) {
           if (generation === epoch.current) setNotice("audioUnavailable");
           return;

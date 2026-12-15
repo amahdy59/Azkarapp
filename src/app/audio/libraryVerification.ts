@@ -15,13 +15,27 @@ export const LIBRARY_VERIFICATION = {
     "Pinned source transcripts/ranges, SHA-256 identity, full decoding and duration checked automatically. Hosting is verified before deployment. Human listening review is deferred; no word timing is inferred.",
 };
 
+const HAMAD_VERIFICATION = {
+  reviewedBy: "Automated exact-source verification under owner provisional activation",
+  reviewedAt: "2026-12-14",
+  reviewNotes:
+    "Exact-Arabic recording from rn0x/Adhkar-json verified by SHA-256, byte count, decoding, and word timings.",
+};
+
 /** Trusted generated source data only; common metadata is stored once in code
  * rather than repeated across hundreds of immutable recordings. */
 export function expandLibraryVariant(value: LibraryVariant): AudioVariant {
+  const defaultVerification = value.voiceId === "hamad-al-durailem" ? HAMAD_VERIFICATION : LIBRARY_VERIFICATION;
   return {
-    ...LIBRARY_VERIFICATION,
+    ...defaultVerification,
     ...value,
-    sourceId: value.sourceId ?? (value.voiceId.startsWith("mp3quran-") ? "mp3quran" : "opendua-muhammad-jumah"),
+    sourceId:
+      value.sourceId ??
+      (value.voiceId.startsWith("mp3quran-")
+        ? "mp3quran"
+        : value.voiceId === "hamad-al-durailem"
+          ? "hamad-al-durailem"
+          : "opendua-muhammad-jumah"),
     voiceName: value.voiceName ?? getAudioVoiceName(value.voiceId, "ar") ?? value.voiceId,
     mimeType: value.mimeType ?? "audio/mpeg",
     embeddedRepetitions: value.embeddedRepetitions ?? 1,

@@ -140,9 +140,14 @@ export function AudioSettingsPanel({
               ))}
             </SelectContent>
           </Select>
-          {preferences.duaVoiceId === "opendua-muhammad-jumah" && (
+          {(preferences.duaVoiceId === "opendua-muhammad-jumah" || preferences.duaVoiceId === "hamad-al-durailem") && (
             <p className="mt-2 text-sm text-muted-foreground" role="status">
-              {t(language, "settings.additionalReciterCoverage")}
+              {t(
+                language,
+                preferences.duaVoiceId === "hamad-al-durailem"
+                  ? "settings.hamadReciterCoverage"
+                  : "settings.additionalReciterCoverage",
+              )}
             </p>
           )}
           <h2 className="mt-4 border-t border-border/40 pt-4 text-sm font-semibold">

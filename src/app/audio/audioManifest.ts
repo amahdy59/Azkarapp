@@ -62,6 +62,17 @@ export const AUDIO_SOURCES: Readonly<Record<string, AudioSourceRecord>> = Object
     licenseName: "Owner-authorized internal upload",
     licenseEvidence: "internal:owner-upload",
   },
+  "hamad-al-durailem": {
+    id: "hamad-al-durailem",
+    name: "Hisn al-Muslim — Hamad Al-Durailem",
+    nameArabic: "حصن المسلم — حمد الدريهم",
+    attribution: "Recitation by Sheikh Hamad Al-Durailem (Hisn al-Muslim, via Adhkar-json / hisnmuslim.com).",
+    attributionArabic: "تلاوة الشيخ حمد الدريهم (حصن المسلم، عبر Adhkar-json / hisnmuslim.com).",
+    licenseName: "Owner-authorized provisional source (explicit reciter permission pending)",
+    licenseEvidence: "https://github.com/rn0x/Adhkar-json",
+    notes:
+      "77 verified exact-Arabic recordings (30 direct pre-split + 47 CTC-trimmed) with SHA-256, decoding, waveform peaks, and word-level timing estimates.",
+  },
 });
 
 const originalAudioAssets = { ...CORE_AUDIO_ASSETS, ...DUA_AUDIO_ASSETS };

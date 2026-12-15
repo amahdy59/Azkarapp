@@ -1158,6 +1158,9 @@ const en = {
     mp3QuranCredit:
       "Al-Mulk recitations by Muhammad Siddiq Al-Minshawi, Mahmoud Khalil Al-Hussary and Yasser Al-Dosari, via MP3Quran.",
     mp3QuranPermission: "Source and reuse permission",
+    hamadAudio: "Hisn al-Muslim recordings — Hamad Al-Durailem",
+    hamadCredit: "Recitation by Sheikh Hamad Al-Durailem (Hisn al-Muslim audio via Adhkar-json).",
+    hamadSourceLink: "Recording source (Adhkar-json)",
     sourceDescription: "All azkar verified from authentic sources",
     references: "Hadith references",
     referencesDescription: "Bukhari, Muslim, Tirmidhi & more",
@@ -1352,6 +1355,10 @@ const en = {
     quranWordMeaningsBody:
       "Unfamiliar Qur'anic word meanings are faithfully sourced from 'Al-Muyassar fi Ghareeb Al-Qur'an' published by the King Fahd Glorious Qur'an Printing Complex in Madinah, providing concise glosses during recitation.",
     quranWordMeaningsAction: "Visit King Fahd Complex",
+    hamadAudioTitle: "Hisn al-Muslim audio — Sheikh Hamad Al-Durailem",
+    hamadAudioBody:
+      "Offered as an optional recitation voice for exact-matching Hisn al-Muslim adhkar from the Adhkar-json collection, hosted on the app's audio storage.",
+    hamadAudioAction: "View Adhkar-json source",
     interpretationTitle: "Transparent wording",
     interpretationBody:
       "The app separates source references from explanatory benefits and avoids presenting editorial wording as scripture.",
@@ -2953,6 +2960,8 @@ const en = {
     preferredReciter: "Azkar and dua voice",
     additionalReciterCoverage:
       "Muhammad Jumah is used where a matching recording is available. Other items keep their existing reciter.",
+    hamadReciterCoverage:
+      "Hamad Al-Durailem is used where a matching recording is available. Other items keep their existing reciter.",
     preferredReciterHint: "Only reviewed voices available in the app are listed.",
     playbackSpeed: "Playback speed",
     audioBehavior: "Listening behavior",
