@@ -47,7 +47,7 @@ async function enter(
   await expect(page.locator(".mushaf-page-canvas").first()).toBeVisible();
 }
 async function options(page: Page, language: "ar" | "en" = "en") {
-  await openMushafOptions(page, "appearance");
+  await openMushafOptions(page, "view");
   const panel = page.getByTestId("mushaf-tajweed-options");
   await expect(panel).toBeVisible();
   return { panel, toggle: panel.getByRole("switch", { name: tajweedPagesText(language).title }) };
@@ -119,14 +119,16 @@ test("narrow enlarged options recover and source font works across themes @cross
   const { panel, toggle } = await options(page);
   await toggle.click();
   await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").saved);
+  await openMushafOptions(page, "appearance");
   for (const theme of ["dark", "midnight", "light"] as const) {
     await page.getByTestId(`mushaf-theme-option-${theme}`).click();
-    await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").saved);
     await expect(page.locator('[data-qcf-edition="v4-tajweed"] [data-mushaf-column]').first()).toHaveCSS(
       "font-palette",
       /--qcf-v4-42/,
     );
   }
+  await openMushafOptions(page, "view");
+  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").saved);
   await page.setViewportSize({ width: 320, height: 780 });
   await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
   await expect(panel).toBeVisible();

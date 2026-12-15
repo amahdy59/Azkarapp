@@ -116,4 +116,26 @@ describe("combined Mushaf reader options", () => {
     expect(screen.getByText("Reading gestures")).toBeInTheDocument();
     expect(screen.queryByText("Keyboard shortcuts")).not.toBeInTheDocument();
   });
+  it("places Tajweed colours inside the first View tab rather than Appearance", () => {
+    vi.stubGlobal("__TAJWEED_PAGES_ENABLED__", true);
+    const onSelect = vi.fn();
+    setup({
+      tajweed: {
+        language: "en",
+        enabled: false,
+        onSelect,
+        status: "off",
+        onRetry: vi.fn(),
+        onRemove: vi.fn(async () => undefined),
+        words: [],
+      },
+    });
+    expect(screen.getByRole("tab", { name: "View" })).toHaveAttribute("aria-selected", "true");
+    const toggle = screen.getByRole("switch", { name: "Tajweed colours" });
+    expect(toggle).toBeVisible();
+    fireEvent.click(toggle);
+    expect(onSelect).toHaveBeenCalledWith(true);
+    fireEvent.click(screen.getByRole("tab", { name: "Appearance" }));
+    expect(screen.queryByRole("switch", { name: "Tajweed colours" })).not.toBeInTheDocument();
+  });
 });

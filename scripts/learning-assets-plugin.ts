@@ -31,17 +31,30 @@ export function learningAssetsPlugin(): Plugin {
           }
         },
       };
-      const target = new URL(request.url.replace(/^\/__tajweed-pages__/, "/v1/mushaf-tajweed"), "http://127.0.0.1");
+      const suffix = request.url.slice("/__tajweed-pages__".length);
+      const target = new URL(`/v1/mushaf-tajweed${suffix}`, "http://127.0.0.1");
       void quranContentResponse(new Request(target, { method: request.method }), bucket)
         .then(async (result) => {
-          if (!result) {
-            response.statusCode = 404;
-            response.end();
+          if (result && result.status !== 503) {
+            response.statusCode = result.status;
+            result.headers.forEach((value, key) => response.setHeader(key, value));
+            response.end(Buffer.from(await result.arrayBuffer()));
             return;
           }
-          response.statusCode = result.status;
-          result.headers.forEach((value, key) => response.setHeader(key, value));
-          response.end(Buffer.from(await result.arrayBuffer()));
+          // In local dev without generated private-pages on disk, proxy the live
+          // signed Tajweed catalogue so full-page Tajweed can be verified locally.
+          const upstream = await fetch(`https://azkarapp-api.amahdy59.workers.dev/v1/mushaf-tajweed${suffix}`, {
+            method: request.method,
+          });
+          const body = Buffer.from(await upstream.arrayBuffer());
+          response.statusCode = upstream.status;
+          response.setHeader("Content-Type", upstream.headers.get("content-type") ?? "application/json; charset=utf-8");
+          response.setHeader("Cache-Control", "no-store");
+          response.setHeader("X-Content-Type-Options", "nosniff");
+          const etag = upstream.headers.get("etag");
+          if (etag) response.setHeader("ETag", etag);
+          response.setHeader("Content-Length", body.length);
+          response.end(body);
         })
         .catch(() => {
           response.statusCode = 503;
