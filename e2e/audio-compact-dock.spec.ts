@@ -362,7 +362,7 @@ for (const scenario of scenarios) {
       await page.screenshot({ path: info.outputPath(`${scenario.name}-expanded.png`), scale: "css" });
       if (desktop) {
         const footer = player.locator(".audio-expanded-controls");
-        await expect(footer.getByRole("combobox")).toHaveCount(2);
+        await expect(footer.getByRole("combobox")).toHaveCount(1);
         const row = player.locator(".audio-reference-transport");
         const play = row.getByRole("button", { name: t(language, "audioPlayer.play"), exact: true });
         await expect(play).toHaveAttribute("title", t(language, "audioPlayer.play"));

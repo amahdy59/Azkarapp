@@ -132,14 +132,32 @@
   inline-size: 1.125rem;
   block-size: 1.125rem;
 }
-.worship-audio-secondary,
-.worship-audio-speed {
+.worship-audio-secondary {
   min-inline-size: 44px;
   min-block-size: 44px;
   border-radius: 999px;
-  color: var(--muted-foreground);
-  font-size: 0.875rem;
+  border: 1px solid var(--border-control, var(--border));
+  background: var(--muted);
+  color: var(--foreground);
+}
+.worship-audio-secondary:hover:not(:disabled) {
+  background: var(--accent);
+}
+.worship-audio-secondary:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+.worship-audio-secondary[data-active="true"] {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+.worship-audio-active-speed {
+  font-size: 0.75rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+  white-space: nowrap;
 }
 .worship-audio-progress-row {
   inline-size: min(100%, 20rem);

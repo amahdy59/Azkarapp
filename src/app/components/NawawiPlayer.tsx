@@ -352,6 +352,7 @@ export function NawawiPlayer({
               variant="outline"
               onClick={() => seek(time - 10)}
               aria-label={t("hadithBack10")}
+              title={t("hadithBack10")}
             >
               <AudioSeekIcon language={language} />
             </Button>
@@ -374,16 +375,23 @@ export function NawawiPlayer({
               variant="outline"
               onClick={() => seek(time + 10)}
               aria-label={t("hadithAhead10")}
+              title={t("hadithAhead10")}
             >
               <AudioSeekIcon language={language} forward />
             </Button>
-            <Button variant={repeat ? "secondary" : "outline"} aria-pressed={repeat} onClick={() => setRepeat(!repeat)}>
-              <Repeat aria-hidden="true" />
-              <span className="sr-only">{t("hadithRepeat")}</span>
+            <Button
+              variant={repeat ? "secondary" : "outline"}
+              aria-pressed={repeat}
+              aria-label={t("hadithRepeat")}
+              title={t("hadithRepeat")}
+              onClick={() => setRepeat(!repeat)}
+            >
+              <Repeat size={18} aria-hidden="true" />
             </Button>
             <ReaderControlPopover
               label={t("playerOptions")}
-              trigger={<SlidersHorizontal aria-hidden="true" />}
+              trigger={<SlidersHorizontal size={18} aria-hidden="true" />}
+              triggerActive={speed !== 1}
               direction={language === "ar" ? "rtl" : "ltr"}
             >
               {controller && <AudioVolumeControl controller={controller} language={language} />}
@@ -417,6 +425,7 @@ export function NawawiPlayer({
               variant="outline"
               className="nawawi-close-player"
               aria-label={t("closeAudio")}
+              title={t("closeAudio")}
               onClick={() => {
                 release();
                 setPlaying(false);
@@ -439,11 +448,17 @@ export function NawawiPlayer({
               className="nawawi-player-disclosure"
               aria-expanded={expanded}
               aria-label={t(expanded ? "collapsePlayer" : "expandPlayer")}
+              title={t(expanded ? "collapsePlayer" : "expandPlayer")}
               onClick={() => setExpanded(!expanded)}
             >
               <ChevronUp aria-hidden="true" />
             </Button>
           </div>
+          {speed !== 1 && (
+            <p className="audio-active-settings nawawi-active-settings" data-testid="nawawi-active-settings">
+              <bdi dir="ltr">{formatNumerals(speed, language)}×</bdi>
+            </p>
+          )}
           <p role="status" className="text-sm text-muted-foreground">
             {phase === "loading" ? t("loadingAudio") : phase === "error" ? t("audioFailure") : ""}
           </p>

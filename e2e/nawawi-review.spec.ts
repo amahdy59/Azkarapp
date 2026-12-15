@@ -771,6 +771,25 @@ test("Hadith player exposes both forms at every screen width and retains playbac
     await expect(dock).toHaveAttribute("data-player-form", "expanded");
     await expect(dock.getByRole("button", { name: "Pause", exact: true })).toBeEnabled();
     await expect(dock.getByRole("button", { name: "Cancel download", exact: true })).toHaveCount(0);
+    await expect(dock.locator(".nawawi-close-player svg")).toHaveCount(1);
+    const noOverlap = await dock.evaluate((node) => {
+      const buttons = Array.from(node.querySelectorAll<HTMLElement>("button")).filter(
+        (el) => el.getClientRects().length > 0,
+      );
+      const boxes = buttons.map((el) => el.getBoundingClientRect());
+      for (let i = 0; i < boxes.length; i++) {
+        if (boxes[i]!.width < 44 || boxes[i]!.height < 44) return false;
+        for (let j = i + 1; j < boxes.length; j++) {
+          const a = boxes[i]!;
+          const b = boxes[j]!;
+          if (a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5) {
+            return false;
+          }
+        }
+      }
+      return node.scrollWidth <= node.clientWidth + 1;
+    });
+    expect(noOverlap).toBe(true);
     const names = await dock
       .getByRole("button")
       .evaluateAll((nodes) =>

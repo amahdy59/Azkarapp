@@ -1078,6 +1078,27 @@ describe("FloatingAudioPlayer", () => {
     expect(screen.queryByRole("button", { name: "Show Arabic" })).not.toBeInTheDocument();
   });
 
+  it("keeps speed inside Audio options instead of the expanded dock while preserving repeat, timer, and queue", () => {
+    const controller = createController();
+    controller.setSleepTimer = vi.fn();
+    controller.currentEntry = {
+      ...entry,
+      supportedModes: ["play-once", "repeat-prescribed-count"],
+      repetitions: 3,
+      prescribedRepetitions: 3,
+    };
+    render(<FloatingAudioPlayer controller={controller} language="en" />);
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
+    const dock = screen.getByTestId("audio-reference-dock");
+    expect(within(dock).queryByRole("combobox", { name: /Speed/i })).toBeNull();
+    expect(within(dock).getByRole("switch", { name: "Repeat 3 times" })).toBeInTheDocument();
+    expect(within(dock).getByRole("combobox", { name: "Sleep timer" })).toBeInTheDocument();
+    expect(within(dock).getByRole("button", { name: "Queue" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
+    const dialog = screen.getByRole("dialog", { name: "Audio options" });
+    expect(within(dialog).getByRole("combobox", { name: "Speed: 1×" })).toBeInTheDocument();
+  });
+
   it("selects a playback rate directly instead of cycling through intermediate speeds", () => {
     const controller = createController();
     render(<FloatingAudioPlayer controller={controller} language="en" />);

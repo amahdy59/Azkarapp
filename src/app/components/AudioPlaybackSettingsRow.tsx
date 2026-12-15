@@ -1,6 +1,5 @@
 import type { AudioController } from "../audio/AudioProvider";
 import type { AppLanguage } from "../types";
-import { PLAYBACK_RATES } from "../audio/playbackRates";
 import { formatNumerals } from "../formatting";
 import { t } from "../i18n";
 import { BookOpen, ChevronDown, Clock, Repeat } from "./icons";
@@ -29,6 +28,8 @@ export function AudioPlaybackSettingsRow({
   const time = controller.sleepDeadline
     ? new Intl.DateTimeFormat(language, { hour: "numeric", minute: "2-digit" }).format(controller.sleepDeadline)
     : null;
+  const timerTitle = time ? t(language, "listening.sleepAt", { time }) : t(language, "listening.sleep");
+  const queueLabel = t(language, controller.surahNavigation ? "mushafDestinations.surah" : "listening.queueShort");
   return (
     <div className="audio-reference-settings">
       {canRepeat && (
@@ -37,34 +38,14 @@ export function AudioPlaybackSettingsRow({
           role="switch"
           aria-checked={repeatEnabled}
           aria-label={repeatLabel}
+          title={repeatLabel}
           onClick={() => controller.setPlaybackMode(repeatEnabled ? "play-once" : "repeat-prescribed-count")}
           className="audio-reference-setting"
         >
           <Repeat size={18} aria-hidden="true" />
-          <span>{t(language, "audioPlayer.repeatShort")}</span>
+          <span className="audio-setting-label">{t(language, "audioPlayer.repeatShort")}</span>
         </button>
       )}
-      <Select
-        value={String(controller.state.playbackRate)}
-        onValueChange={(value) => controller.setPlaybackRate(Number(value))}
-        dir={direction}
-      >
-        <SelectTrigger
-          aria-label={`${t(language, "audioPlayer.speedShort")}: ${formatNumerals(controller.state.playbackRate, language)}×`}
-          className="audio-reference-setting"
-        >
-          <SelectValue>
-            <bdi dir="ltr">{formatNumerals(controller.state.playbackRate, language)}×</bdi>
-          </SelectValue>
-        </SelectTrigger>
-        <SelectContent data-audio-options-child="" className="audio-option-list">
-          {PLAYBACK_RATES.map((rate) => (
-            <SelectItem key={rate} value={String(rate)}>
-              <bdi dir="ltr">{formatNumerals(rate, language)}×</bdi>
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
       {controller.setSleepTimer && (
         <Select
           value={time ? "active" : "off"}
@@ -73,9 +54,16 @@ export function AudioPlaybackSettingsRow({
           }}
           dir={direction}
         >
-          <SelectTrigger aria-label={t(language, "listening.sleep")} className="audio-reference-setting">
+          <SelectTrigger
+            aria-label={t(language, "listening.sleep")}
+            title={timerTitle}
+            data-active={Boolean(time) || undefined}
+            className="audio-reference-setting"
+          >
             <Clock size={18} aria-hidden="true" />
-            <SelectValue>{time ?? t(language, "listening.timerShort")}</SelectValue>
+            <span className="audio-setting-label">
+              <SelectValue>{time ?? t(language, "listening.timerShort")}</SelectValue>
+            </span>
           </SelectTrigger>
           <SelectContent data-audio-options-child="" className="audio-option-list">
             {time && <SelectItem value="active">{t(language, "listening.sleepAt", { time })}</SelectItem>}
@@ -91,13 +79,15 @@ export function AudioPlaybackSettingsRow({
       <button
         type="button"
         className="audio-reference-setting"
+        aria-label={queueLabel}
+        title={queueLabel}
         aria-haspopup="dialog"
         aria-expanded={queueOpen}
         onClick={(event) => onOpenQueue(event.currentTarget)}
       >
         <BookOpen size={18} aria-hidden="true" />
-        <span>{t(language, controller.surahNavigation ? "mushafDestinations.surah" : "listening.queueShort")}</span>
-        <ChevronDown size={16} aria-hidden="true" />
+        <span className="audio-setting-label">{queueLabel}</span>
+        <ChevronDown size={16} aria-hidden="true" className="audio-setting-chevron" />
       </button>
     </div>
   );

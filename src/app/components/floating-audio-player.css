@@ -1866,6 +1866,13 @@ html.high-contrast :is(.audio-compact-card, .audio-player-surface) {
 .audio-wide-seek {
   display: flex;
   align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+.audio-reference-lower,
+.audio-reference-lower > div {
+  min-width: 0;
+  max-width: 100%;
 }
 .audio-reading-view-slot > button {
   inline-size: 44px;
@@ -1899,9 +1906,12 @@ html.high-contrast :is(.audio-compact-card, .audio-player-surface) {
 }
 .audio-reference-settings {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
+  justify-content: end;
   gap: 4px;
+  min-width: 0;
+  max-width: 100%;
 }
 .audio-reference-setting {
   display: inline-flex;
@@ -1926,16 +1936,13 @@ html.high-contrast :is(.audio-compact-card, .audio-player-surface) {
   outline: 3px solid var(--ring);
   outline-offset: 2px;
 }
-.audio-reference-setting[aria-checked="true"] {
+.audio-reference-setting[aria-checked="true"],
+.audio-reference-setting[data-active="true"] {
   color: var(--primary);
   border-color: var(--primary);
   background: color-mix(in srgb, var(--primary) 10%, transparent);
 }
 
-.audio-reference-settings {
-  justify-content: end;
-  flex-wrap: nowrap;
-}
 .audio-reference-settings > .audio-reference-setting {
   width: auto;
   padding: 10px 12px;
@@ -1944,6 +1951,28 @@ html.high-contrast :is(.audio-compact-card, .audio-player-surface) {
   border-radius: 14px;
   border-color: var(--audio-control-border, var(--border-control));
   background: var(--audio-control-surface, var(--muted));
+}
+.audio-reference-dock[data-settings-density="icon"] .audio-setting-label,
+.audio-reference-dock[data-settings-density="icon"] .audio-setting-chevron,
+.audio-reference-dock[data-settings-density="icon"] [data-slot="select-trigger"] > svg:last-of-type {
+  display: none;
+}
+.audio-reference-dock[data-settings-density="icon"] .audio-reference-settings > .audio-reference-setting {
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  gap: 0;
+}
+.audio-expanded-layout:has(.audio-reference-dock[data-settings-density="hidden"]) .audio-narrow-seek {
+  display: flex;
+  align-items: center;
+}
+.audio-reference-dock[data-settings-density="hidden"] > :is(.audio-wide-seek, .audio-reference-lower) {
+  display: none;
+}
+.audio-reference-dock[data-settings-density="hidden"] {
+  grid-template-columns: auto;
+  justify-content: center;
 }
 @container audio-surface (max-width: 60rem) {
   .audio-narrow-seek {

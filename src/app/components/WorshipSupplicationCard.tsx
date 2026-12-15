@@ -1,12 +1,15 @@
-import { MessageChat, Pause, Play, RotateCcw } from "./icons";
+import { MessageChat, Pause, Play, RotateCcw, SlidersHorizontal } from "./icons";
 import { Button } from "./ui/button";
+import { ReaderControlPopover } from "./ReaderControlPopover";
+import { SelectField } from "./SelectField";
+import { PLAYBACK_RATES } from "../audio/playbackRates";
+import { formatNumerals } from "../formatting";
+import { t } from "../i18n";
 import { hasCurriculumAudio, type WorshipRecitation } from "../learning/worshipCurriculum";
 import { curriculumT } from "../i18n/worshipCurriculum";
 import { worshipT } from "../i18n/worship";
 import type { AppLanguage } from "../types";
 import "./worship-supplication.css";
-
-const CURRICULUM_SPEEDS = [0.75, 1, 1.25, 1.5] as const;
 
 export interface WorshipAudioControlsState {
   activeClipId: string | null;
@@ -27,9 +30,7 @@ function formatDuration(seconds: number, language: AppLanguage) {
   const whole = Math.max(0, Math.floor(seconds));
   const mins = Math.floor(whole / 60);
   const secs = whole % 60;
-  const fmt = new Intl.NumberFormat(language, { minimumIntegerDigits: 1 });
-  const fmtSec = new Intl.NumberFormat(language, { minimumIntegerDigits: 2 });
-  return `${fmt.format(mins)}:${fmtSec.format(secs)}`;
+  return formatNumerals(`${mins}:${secs.toString().padStart(2, "0")}`, language);
 }
 
 /** Unified, distraction-free supplication and recitation panel with learner-controlled audio. */
@@ -117,13 +118,12 @@ function SupplicationBody({
   const duration = isSelected ? audio.duration : 0;
   const currentTime = isSelected ? audio.currentTime : 0;
   const progressRatio = duration > 0 ? Math.min(100, Math.round((currentTime / duration) * 100)) : 0;
-
-  const cycleSpeed = () => {
-    if (!audio.setPlaybackRate) return;
-    const currentIdx = CURRICULUM_SPEEDS.findIndex((rate) => Math.abs(rate - audio.playbackRate) < 0.05);
-    const nextRate = CURRICULUM_SPEEDS[(currentIdx + 1) % CURRICULUM_SPEEDS.length]!;
-    audio.setPlaybackRate(nextRate);
-  };
+  const hasCustomSpeed = Math.abs(audio.playbackRate - 1) >= 0.01;
+  const speedBadge = hasCustomSpeed ? (
+    <span className="worship-audio-active-speed" dir="ltr">
+      {formatNumerals(audio.playbackRate, language)}×
+    </span>
+  ) : null;
 
   return (
     <div className="worship-supplication-body">
@@ -163,17 +163,28 @@ function SupplicationBody({
               </Button>
             )}
             {isSelected && audio.setPlaybackRate && (
-              <Button
-                variant="ghost"
-                className="worship-audio-speed"
-                aria-label={`${worshipT(language, "audioSpeed")}: ${new Intl.NumberFormat(language).format(audio.playbackRate)}×`}
-                onClick={cycleSpeed}
+              <ReaderControlPopover
+                label={t(language, "audioPlayer.options")}
+                direction={language === "ar" ? "rtl" : "ltr"}
+                triggerVariant="ghost"
+                triggerClassName="worship-audio-secondary"
+                triggerActive={hasCustomSpeed}
+                trigger={<SlidersHorizontal aria-hidden="true" />}
               >
-                <span dir="ltr">{new Intl.NumberFormat(language).format(audio.playbackRate)}×</span>
-              </Button>
+                <SelectField
+                  label={worshipT(language, "audioSpeed")}
+                  direction={language === "ar" ? "rtl" : "ltr"}
+                  value={String(audio.playbackRate)}
+                  options={PLAYBACK_RATES.map((rate) => ({
+                    value: String(rate),
+                    label: `${formatNumerals(rate, language)}×`,
+                  }))}
+                  onChange={(value) => audio.setPlaybackRate?.(Number(value))}
+                />
+              </ReaderControlPopover>
             )}
           </div>
-          {isSelected && duration > 0 && (
+          {isSelected && duration > 0 ? (
             <div className="worship-audio-progress-row">
               <div className="worship-audio-track" aria-hidden="true">
                 <span className="worship-audio-track-fill" style={{ inlineSize: `${progressRatio}%` }} />
@@ -181,7 +192,10 @@ function SupplicationBody({
               <span className="worship-audio-time" dir="ltr">
                 {formatDuration(currentTime, language)} / {formatDuration(duration, language)}
               </span>
+              {speedBadge}
             </div>
+          ) : (
+            isSelected && speedBadge
           )}
           {isSelected && audio.hasError && (
             <div className="worship-audio-error" role="status">

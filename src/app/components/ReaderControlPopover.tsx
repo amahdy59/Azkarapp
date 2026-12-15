@@ -9,17 +9,29 @@ export function ReaderControlPopover({
   trigger,
   children,
   direction,
+  triggerClassName,
+  triggerVariant = "outline",
+  triggerActive = false,
 }: {
   label: string;
   trigger: ReactNode;
   children: ReactNode;
   direction: "rtl" | "ltr";
+  triggerClassName?: string;
+  triggerVariant?: "outline" | "ghost";
+  triggerActive?: boolean;
 }) {
   const padding = useSafeAreaCollisionPadding();
   return (
     <Popover.Root>
       <Popover.Trigger asChild>
-        <Button variant="outline" title={label} aria-label={label}>
+        <Button
+          variant={triggerVariant}
+          title={label}
+          aria-label={label}
+          data-active={triggerActive || undefined}
+          className={triggerClassName}
+        >
           {trigger}
         </Button>
       </Popover.Trigger>
@@ -31,7 +43,7 @@ export function ReaderControlPopover({
           aria-label={label}
           sideOffset={6}
           collisionPadding={padding}
-          className="nawawi-popover"
+          className="reader-control-popover nawawi-popover"
         >
           {children}
         </Popover.Content>

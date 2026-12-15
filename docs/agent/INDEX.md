@@ -1,6 +1,10 @@
 # Agent working index
 
-## Active phase — Phase 8 combined candidate, 14 December 2026
+## Active phase — Local multi-wave integration, 15 December 2026
+
+[Local multi-wave integration](phases/LOCAL_INTEGRATION_2026_12_15.md) assembles Wave 1 (`fix/tajweed-v4-rendering`, `codex/r2-organization-20261214` `7a49ff1a`, and `codex/audio-player-consistency-20261215`) in an isolated integration worktree off `origin/main` (`bd71726d`), while Wave 2 streams (`codex/android-widget-polish-20261214` after stale audio cleanup; `feat/tajweed-learning-ux` after `pnpm check`) finish in their source worktrees before combined release checks and push.
+
+## Preceding phase — Phase 8 combined candidate, 14 December 2026
 
 [Current bounded phase](phases/PHASE_8_CANDIDATE_2026_12_14.md) owns preview review and clean current-main integration. [Candidate report](reports/PHASE_8_CANDIDATE_2026_12_14_REPORT.md) records combined verification and owner-reported physical acceptance. The draft release candidate is PR #24; source worktrees are preserved. Main merge and publication await exact-commit CI.
 

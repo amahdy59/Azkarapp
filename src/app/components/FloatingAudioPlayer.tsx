@@ -195,6 +195,105 @@ export function FloatingAudioPlayer({
     observer.observe(wideSeekSlot);
     return () => observer.disconnect();
   }, [wideSeekSlot]);
+  const [referenceDockEl, setReferenceDockEl] = useState<HTMLDivElement | null>(null);
+  const [settingsDensity, setSettingsDensity] = useState<"full" | "icon" | "hidden">("full");
+  const settingsDensityRef = useRef(settingsDensity);
+  settingsDensityRef.current = settingsDensity;
+  const dockFullWidthRef = useRef(0);
+  const dockIconWidthRef = useRef(0);
+  const dockMeasureKeyRef = useRef("");
+  const settingsCanRepeat =
+    Boolean(currentEntry?.supportedModes.includes("repeat-prescribed-count")) ||
+    Boolean(currentEntry && currentEntry.repetitions > 1);
+  const settingsMeasureKey = `${language}:${settingsCanRepeat}:${controller.sleepDeadline ?? ""}:${Boolean(controller.surahNavigation)}:${Boolean(controller.setSleepTimer)}`;
+  useLayoutEffect(() => {
+    if (!referenceDockEl) return;
+    const root = document.documentElement;
+    const getScaleKey = () => `${settingsMeasureKey}|${getComputedStyle(root).fontSize}`;
+    if (dockMeasureKeyRef.current !== getScaleKey()) {
+      dockMeasureKeyRef.current = getScaleKey();
+      dockFullWidthRef.current = 0;
+      dockIconWidthRef.current = 0;
+      if (settingsDensityRef.current !== "full") {
+        setSettingsDensity("full");
+        return;
+      }
+    }
+    const transport = referenceDockEl.querySelector<HTMLElement>(".audio-reference-transport");
+    const lower = referenceDockEl.querySelector<HTMLElement>(".audio-reference-lower");
+    const settings = referenceDockEl.querySelector<HTMLElement>(".audio-reference-settings");
+    if (!transport || !lower || !settings) return;
+    let active = true;
+    const measure = () => {
+      if (!active || !referenceDockEl.clientWidth || !lower.getClientRects().length) return;
+      const dockStyle = getComputedStyle(referenceDockEl);
+      const innerWidth =
+        referenceDockEl.clientWidth -
+        (Number.parseFloat(dockStyle.paddingLeft) || 0) -
+        (Number.parseFloat(dockStyle.paddingRight) || 0);
+      const transportWidth = Math.ceil(transport.getBoundingClientRect().width);
+      const columnGap = Number.parseFloat(dockStyle.columnGap) || 0;
+      const sideBudget = Math.floor(
+        Math.min((innerWidth - transportWidth - 2 * columnGap) / 2, lower.getBoundingClientRect().width || innerWidth),
+      );
+      if (sideBudget <= 0) return;
+      const settingsStyle = getComputedStyle(settings);
+      const rowGap = Number.parseFloat(settingsStyle.columnGap || settingsStyle.gap) || 0;
+      const visibleChildren = Array.from(settings.children).filter(
+        (child): child is HTMLElement => child instanceof HTMLElement && child.getClientRects().length > 0,
+      );
+      const childrenWidth =
+        visibleChildren.reduce((sum, child) => sum + child.getBoundingClientRect().width, 0) +
+        Math.max(0, visibleChildren.length - 1) * rowGap;
+      const needed = Math.ceil(Math.max(settings.scrollWidth, childrenWidth));
+      const current = settingsDensityRef.current;
+      if (current === "full") {
+        dockFullWidthRef.current = needed;
+        if (needed > sideBudget) setSettingsDensity("icon");
+      } else if (current === "icon") {
+        dockIconWidthRef.current = needed;
+        if (dockFullWidthRef.current > 0 && sideBudget >= dockFullWidthRef.current + 4) {
+          setSettingsDensity("full");
+        } else if (needed > sideBudget) {
+          setSettingsDensity("hidden");
+        }
+      } else if (dockFullWidthRef.current > 0 && sideBudget >= dockFullWidthRef.current + 4) {
+        setSettingsDensity("full");
+      } else if (dockIconWidthRef.current > 0 && sideBudget >= dockIconWidthRef.current + 4) {
+        setSettingsDensity("icon");
+      }
+    };
+    const handleEnvironmentChange = () => {
+      if (!active) return;
+      const nextKey = getScaleKey();
+      if (dockMeasureKeyRef.current !== nextKey) {
+        dockMeasureKeyRef.current = nextKey;
+        dockFullWidthRef.current = 0;
+        dockIconWidthRef.current = 0;
+        if (settingsDensityRef.current !== "full") {
+          setSettingsDensity("full");
+          return;
+        }
+      }
+      measure();
+    };
+    measure();
+    const resizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    resizeObserver?.observe(referenceDockEl);
+    resizeObserver?.observe(transport);
+    resizeObserver?.observe(settings);
+    const mutationObserver =
+      typeof MutationObserver === "undefined" ? null : new MutationObserver(handleEnvironmentChange);
+    mutationObserver?.observe(root, { attributes: true, attributeFilter: ["style", "class"] });
+    document.fonts?.addEventListener("loadingdone", handleEnvironmentChange);
+    void document.fonts?.ready.then(handleEnvironmentChange);
+    return () => {
+      active = false;
+      resizeObserver?.disconnect();
+      mutationObserver?.disconnect();
+      document.fonts?.removeEventListener("loadingdone", handleEnvironmentChange);
+    };
+  }, [referenceDockEl, settingsDensity, settingsMeasureKey]);
   const [menuTab, setMenuTab] = useState<"tracks" | "options">("options");
   const [controlsLocked, setControlsLocked] = useState(false);
   const lockingControls = useRef(false);
@@ -1656,7 +1755,13 @@ export function FloatingAudioPlayer({
                   <div className="audio-listening-recovery-host" ref={setListeningRecoveryHost} />
                 </div>
               )}
-              <div className="audio-reference-dock" data-player-form="expanded" data-testid="audio-reference-dock">
+              <div
+                ref={setReferenceDockEl}
+                className="audio-reference-dock"
+                data-player-form="expanded"
+                data-settings-density={settingsDensity}
+                data-testid="audio-reference-dock"
+              >
                 <div className="audio-wide-seek" ref={setWideSeekSlot}>
                   {wideSeek && expandedTimeline}
                 </div>

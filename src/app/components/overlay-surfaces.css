@@ -22,6 +22,21 @@
 [data-overlay-surface="contextual"] {
   border-radius: var(--ds-radius-overlay);
 }
+.reader-control-popover,
+.nawawi-popover {
+  z-index: 110;
+  display: grid;
+  gap: 0.75rem;
+  border: 1px solid var(--border-control);
+  border-radius: var(--ds-radius-overlay);
+  padding: 1rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  width: min(20rem, var(--radix-popover-content-available-width));
+  max-height: var(--radix-popover-content-available-height);
+  overflow: auto;
+  box-shadow: var(--shadow-overlay);
+}
 html[data-app-material-resolved="glass"]:not(.high-contrast)
   [data-overlay-surface]:not(.audio-lock-shield):not([data-overlay-surface="panel"]):not([data-mushaf-index-theme]) {
   background-color: var(--dropdown-surface, rgb(15 23 42)) !important;

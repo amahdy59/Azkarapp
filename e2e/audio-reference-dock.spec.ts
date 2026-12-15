@@ -5,7 +5,7 @@ import { installStableLayoutAudio } from "./helpers/stable-layout-audio";
 import { t } from "../src/app/i18n";
 import { formatNumerals } from "../src/app/formatting";
 
-async function openReferencePlayer(page: Page, language: "ar" | "en") {
+async function openReferencePlayer(page: Page, language: "ar" | "en", route = "/#/azkar/evening/1") {
   await installStableLayoutAudio(page);
   await page.addInitScript((language) => {
     localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
@@ -18,7 +18,7 @@ async function openReferencePlayer(page: Page, language: "ar" | "en") {
     );
   }, language);
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto("/#/azkar/evening/1");
+  await page.goto(route);
   await page.getByTestId("reader-audio-dock-button").click();
   await expect(page.getByRole("button", { name: t(language, "audioPlayer.pause"), exact: true })).toBeVisible();
   await page.getByTestId("reader-audio-expand").click();
@@ -166,10 +166,18 @@ for (const language of ["ar", "en"] as const) {
     await page.keyboard.press("Escape");
     await expect(focus).toBeFocused();
     await expect(page.getByTestId("audio-lock-controls")).toBeVisible();
-    const speed = dock.getByRole("combobox", { name: new RegExp(t(language, "audioPlayer.speedShort")) });
+    await expect(dock.getByRole("combobox", { name: new RegExp(t(language, "audioPlayer.speedShort")) })).toHaveCount(
+      0,
+    );
+    const optionsButton = page.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true });
+    await optionsButton.click();
+    const optionsPanel = page.getByRole("dialog", { name: t(language, "audioPlayer.options"), exact: true });
+    const speed = optionsPanel.getByRole("combobox", { name: new RegExp(t(language, "audioPlayer.speedShort")) });
     await speed.click();
     await page.getByRole("option", { name: `${formatNumerals(1.5, language)}×`, exact: true }).click();
     await expect(speed).toContainText(formatNumerals(1.5, language));
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("audio-active-settings")).toContainText(`${formatNumerals(1.5, language)}×`);
     const queue = dock.getByRole("button", { name: t(language, "listening.queueShort"), exact: true });
     await queue.click();
     await expect(page.getByRole("dialog", { name: t(language, "audioPlayer.options"), exact: true })).toBeVisible();
@@ -195,6 +203,102 @@ for (const language of ["ar", "en"] as const) {
     await openReferencePlayer(page, language);
     const scan = await new AxeBuilder({ page }).include('[data-testid="audio-reference-dock"]').analyze();
     expect(scan.violations).toEqual([]);
+  });
+
+  test(`@cross-browser repeat and utility controls never overlap transport across widths in ${language}`, async ({
+    page,
+  }, info) => {
+    const dock = await openReferencePlayer(page, language, "/#/azkar/evening/6");
+    const timer = dock.getByRole("combobox", { name: t(language, "listening.sleep"), exact: true });
+    await timer.click();
+    await page
+      .getByRole("option", {
+        name: t(language, "listening.minutes", { minutes: formatNumerals(15, language) }),
+        exact: true,
+      })
+      .click();
+    const repeat = dock.getByRole("switch");
+    await expect(repeat).toHaveCount(1);
+    await expect(repeat).toHaveAttribute("aria-checked", "true");
+
+    for (const [width, scale] of [
+      [320, 2],
+      [390, 1],
+      [768, 1],
+      [960, 1],
+      [1024, 1],
+      [1152, 1],
+      [1200, 1],
+      [1280, 1],
+      [1440, 1],
+      [1920, 1],
+    ] as const) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.locator("html").evaluate((node, scale) => {
+        node.style.fontSize = `${scale * 100}%`;
+      }, scale);
+      await expect(dock).toBeVisible();
+      await expect
+        .poll(() =>
+          dock.evaluate((node) => {
+            const controls = Array.from(
+              node.querySelectorAll<HTMLElement>(
+                ".audio-wide-seek input, .audio-expanded-transport button, .audio-reference-settings button",
+              ),
+            ).filter((el) => el.getClientRects().length > 0);
+            const boxes = controls.map((el) => {
+              const r = el.getBoundingClientRect();
+              const cx = r.left + r.width / 2;
+              const cy = r.top + r.height / 2;
+              const hit = document.elementFromPoint(cx, cy);
+              return {
+                left: r.left,
+                right: r.right,
+                top: r.top,
+                bottom: r.bottom,
+                width: r.width,
+                height: r.height,
+                hitOk: el === hit || el.contains(hit),
+              };
+            });
+            let overlaps = 0;
+            for (let i = 0; i < boxes.length; i++) {
+              for (let j = i + 1; j < boxes.length; j++) {
+                const a = boxes[i]!;
+                const b = boxes[j]!;
+                if (
+                  a.left < b.right - 0.5 &&
+                  a.right > b.left + 0.5 &&
+                  a.top < b.bottom - 0.5 &&
+                  a.bottom > b.top + 0.5
+                ) {
+                  overlaps++;
+                }
+              }
+            }
+            const dockBox = node.getBoundingClientRect();
+            const play = node.querySelector<HTMLElement>(".audio-primary-play")!.getBoundingClientRect();
+            return {
+              overlaps,
+              count: boxes.length,
+              minSizeOk: boxes.every((b) => b.width >= 44 && b.height >= 44),
+              hitOk: boxes.every((b) => b.hitOk),
+              withinDock: boxes.every((b) => b.left >= dockBox.left - 1 && b.right <= dockBox.right + 1),
+              playOffset: Math.abs(play.left + play.width / 2 - (dockBox.left + dockBox.width / 2)),
+              overflow: node.scrollWidth - node.clientWidth,
+            };
+          }),
+        )
+        .toMatchObject({
+          overlaps: 0,
+          minSizeOk: true,
+          hitOk: true,
+          withinDock: true,
+        });
+      if ([1152, 1200, 1280, 1440].includes(width)) {
+        await page.screenshot({ path: info.outputPath(`dock-consistency-${language}-${width}.png`) });
+      }
+    }
   });
 }
 
