@@ -175,3 +175,24 @@ it("keeps enlarged help open while scrolling its content and dismisses when the 
   fireEvent.scroll(document);
   await waitFor(() => expect(screen.queryByRole("tooltip")).not.toBeInTheDocument());
 });
+
+it("suppresses focus tooltips when an opener pointer click moves focus to another control", async () => {
+  const user = userEvent.setup();
+  render(
+    <>
+      <button type="button">Open tafsir</button>
+      <MushafChromeButton tooltip="Close — Tafsir" aria-label="Close">
+        X
+      </MushafChromeButton>
+    </>,
+  );
+  fireEvent.pointerDown(screen.getByRole("button", { name: "Open tafsir" }));
+  const close = screen.getByRole("button", { name: "Close" });
+  close.focus();
+  expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+
+  screen.getByRole("button", { name: "Open tafsir" }).focus();
+  await user.tab();
+  expect(close).toHaveFocus();
+  await waitFor(() => expect(screen.getByRole("tooltip")).toHaveTextContent("Close — Tafsir"));
+});

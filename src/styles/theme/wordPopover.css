@@ -141,7 +141,8 @@ html [data-dropdown-surface].quran-word-popover {
   background: color-mix(in srgb, var(--primary) 24%, transparent);
   color: inherit;
   border-radius: 0.2em;
-  padding-inline: 0.08em;
+  padding-inline: 0;
+  box-decoration-break: clone;
 }
 
 .quran-word-popover-tabs {

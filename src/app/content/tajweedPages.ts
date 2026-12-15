@@ -177,10 +177,46 @@ async function bounded(response: Response, max: number, signal: AbortSignal) {
   signal.throwIfAborted();
   return bytes;
 }
+export class TajweedIntegrityError extends Error {
+  constructor() {
+    super("Tajweed integrity check failed");
+    this.name = "TajweedIntegrityError";
+  }
+}
+
 async function verified(bytes: unknown, identity: Identity): Promise<Uint8Array> {
   if (!(bytes instanceof Uint8Array) || bytes.length !== identity.bytes || (await digest(bytes)) !== identity.sha256)
-    throw new Error("Tajweed integrity check failed");
+    throw new TajweedIntegrityError();
   return bytes;
+}
+
+/** Reads a cached Tajweed asset or fetches it over the network, retrying integrity mismatches once via a cache-busted URL. */
+export async function fetchVerifiedTajweedResource(
+  key: string,
+  identity: Identity,
+  url: string,
+  timeout: AbortSignal,
+  retryUrl?: string,
+): Promise<Uint8Array> {
+  const fetchVerified = async (targetUrl: string) =>
+    verified(
+      await bounded(
+        await fetch(targetUrl, { signal: timeout, credentials: "omit", cache: "no-store" }),
+        identity.bytes,
+        timeout,
+      ),
+      identity,
+    );
+  try {
+    return await verified(await readTajweedResource(key), identity);
+  } catch {
+    try {
+      return await fetchVerified(url);
+    } catch (error) {
+      if (retryUrl && error instanceof TajweedIntegrityError) return await fetchVerified(retryUrl);
+      throw error;
+    }
+  }
 }
 const base = () =>
   typeof __TAJWEED_PAGE_BASE__ === "string"
@@ -310,20 +346,6 @@ async function resolvePage(
   const expected = manifest.pages[page - 1];
   if (!expected || expected.page !== page) throw new Error("Invalid Tajweed page number");
   const pageKey = `page:${page}:${expected.sha256}`;
-  async function resource(key: string, identity: Identity, url: string) {
-    try {
-      return await verified(await readTajweedResource(key), identity);
-    } catch {
-      return verified(
-        await bounded(
-          await fetch(url, { signal: timeout, credentials: "omit", cache: "no-store" }),
-          identity.bytes,
-          timeout,
-        ),
-        identity,
-      );
-    }
-  }
   const printed = await loadMushafPage(page);
   signal.throwIfAborted();
   if (mismatches.get(printed) === expected.sha256) throw new TajweedEditionMismatch();
@@ -331,7 +353,12 @@ async function resolvePage(
     if (own === mutation) mismatches.set(printed, expected.sha256);
     throw new TajweedEditionMismatch();
   };
-  const pageBytes = await resource(pageKey, expected, `${base()}/${page}?generation=${manifest.generation}`);
+  const pageBytes = await fetchVerifiedTajweedResource(
+    pageKey,
+    expected,
+    `${base()}/${page}?generation=${manifest.generation}`,
+    timeout,
+  );
   const data = parseTajweedPage(JSON.parse(new TextDecoder().decode(pageBytes)), page);
   signal.throwIfAborted();
   if (!matchesPrintedPage(data, printed)) rejectMismatch();
@@ -339,7 +366,10 @@ async function resolvePage(
   const palette = tajweedPalette(theme),
     identity = data.font;
   const fontKey = `font:${identity.sha256}`;
-  const bytes = await resource(fontKey, identity, identity.url);
+  const retryFontUrl = identity.url.includes("?")
+    ? `${identity.url}&sha256=${identity.sha256}`
+    : `${identity.url}?sha256=${identity.sha256}`;
+  const bytes = await fetchVerifiedTajweedResource(fontKey, identity, identity.url, timeout, retryFontUrl);
   const family = `qcf-v4-${page}-${palette}-${expected.sha256}`;
   if (!faces.has(family)) {
     const url = URL.createObjectURL(new Blob([new Uint8Array(bytes).buffer], { type: "font/woff2" }));

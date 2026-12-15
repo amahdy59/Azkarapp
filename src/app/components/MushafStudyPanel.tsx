@@ -303,6 +303,7 @@ export function MushafStudyPanel(props: MushafStudyPanelProps) {
         props.onContext(key, pageNumber);
       }}
       ref={panelRef}
+      tabIndex={-1}
       role="group"
       className="mushaf-study"
       dir={direction}
@@ -367,6 +368,12 @@ export function MushafStudySheet({ open, ...props }: MushafStudyPanelProps & { o
       direction={props.language === "ar" ? "rtl" : "ltr"}
       showCloseButton={false}
       focusOnOpen
+      onOpenAutoFocus={(event) => {
+        const panel = document.querySelector<HTMLElement>('[data-testid="mushaf-study"]');
+        if (!panel) return;
+        event.preventDefault();
+        panel.focus({ preventScroll: true });
+      }}
       testId="mushaf-study-sheet"
       protectedSurface
       dialogClassName={`mushaf-protected-overlay mushaf-study-sheet${themeClass}`}

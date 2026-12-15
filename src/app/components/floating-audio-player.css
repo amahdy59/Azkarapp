@@ -1671,7 +1671,7 @@ html.high-contrast :is(.audio-compact-card, .audio-player-surface) {
     grid-template-columns: 44px minmax(8rem, 15rem) max-content minmax(10rem, 1fr) max-content;
     align-items: center;
     gap: 6px 10px;
-    padding: 8px 14px;
+    padding: 8px 10px;
   }
   .audio-compact-header {
     display: contents;
@@ -2060,7 +2060,7 @@ html.high-contrast :is(.audio-compact-card, .audio-player-surface) {
   }
   .audio-reference-dock {
     column-gap: 20px;
-    padding-inline: 16px;
+    padding-inline: 12px;
   }
   .audio-reference-settings {
     gap: 8px;
@@ -2072,7 +2072,7 @@ html.high-contrast :is(.audio-compact-card, .audio-player-surface) {
 
 @container audio-surface (min-width: 68rem) {
   .audio-reference-settings > .audio-reference-setting {
-    padding-inline: 16px;
+    padding-inline: 12px;
   }
   .audio-reference-settings {
     gap: 8px;

@@ -140,7 +140,7 @@ export async function installTajweedFixture(page: Page, options?: { firstWordTex
   await page.route("**/fonts/quran/hafs/v2/woff2/p41.woff2", (route) =>
     route.fulfill({ body: font, contentType: "font/woff2", headers: { "access-control-allow-origin": "*" } }),
   );
-  await page.route("**/fonts/quran/hafs/v4/colrv1/woff2/p4{1,2}.woff2", async (route) => {
+  await page.route("**/fonts/quran/hafs/v4/colrv1/woff2/p4{1,2}.woff2*", async (route) => {
     if (control.offline) await route.abort("internetdisconnected");
     else
       await route.fulfill({ body: font, contentType: "font/woff2", headers: { "access-control-allow-origin": "*" } });

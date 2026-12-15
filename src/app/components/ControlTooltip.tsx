@@ -17,6 +17,31 @@ type TriggerProps<T extends HTMLElement> = Pick<
   "onFocus" | "onBlur" | "onPointerEnter" | "onPointerLeave" | "onPointerDown" | "onClick" | "aria-describedby"
 >;
 
+let pointerTurn = false;
+let listeningModality = false;
+
+function ensureInputModalityTracker() {
+  if (listeningModality || typeof window === "undefined") return;
+  listeningModality = true;
+  window.addEventListener(
+    "pointerdown",
+    () => {
+      pointerTurn = true;
+      queueMicrotask(() => {
+        pointerTurn = false;
+      });
+    },
+    { capture: true, passive: true },
+  );
+  window.addEventListener(
+    "keydown",
+    (event) => {
+      if (!event.metaKey && !event.ctrlKey && !event.altKey) pointerTurn = false;
+    },
+    { capture: true, passive: true },
+  );
+}
+
 /** Non-interactive help: native trigger geometry/focus and click ownership stay intact. */
 export function ControlTooltip<T extends HTMLElement = HTMLButtonElement>({
   label,
@@ -111,6 +136,9 @@ export function ControlTooltip<T extends HTMLElement = HTMLButtonElement>({
   const clearTimer = () => {
     clearTimeout(timer.current);
   };
+  useEffect(() => {
+    ensureInputModalityTracker();
+  }, []);
   const dismiss = () => {
     clearTimer();
     setOpen(false);
@@ -167,7 +195,7 @@ export function ControlTooltip<T extends HTMLElement = HTMLButtonElement>({
           "aria-describedby": open && label ? id : undefined,
           onFocus: (event) => {
             anchor.current = event.currentTarget;
-            focused.current = !pointerFocus.current;
+            focused.current = !pointerFocus.current && !pointerTurn;
             clearTimer();
             if (label && focused.current) show();
           },

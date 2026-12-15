@@ -1953,7 +1953,13 @@ function AppContent({
   // Utility pages have their own sidebar entry. Smaller nav variants must
   // not pretend that the previously visited primary destination is current.
   const activeNavigationTab =
-    view === "custom_counter" || view === "qibla" || view === "more" || view === "learn" || view === "learning_reader"
+    view === "custom_counter" ||
+    view === "qibla" ||
+    view === "more" ||
+    view === "learn" ||
+    view === "learning_reader" ||
+    view === "benefits" ||
+    view === "wird_benefits"
       ? undefined
       : activeTab;
 
@@ -3138,7 +3144,7 @@ function AppContent({
                 view === "custom_counter" ||
                 view === "friday_salawat"
               }
-              preferCompactReading={view === "khatmah"}
+              preferCompactReading={view === "khatmah" || (view === "reader" && readerInMushafMode)}
             />
           </Suspense>
         )}

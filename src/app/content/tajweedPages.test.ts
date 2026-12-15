@@ -1,5 +1,12 @@
-import { describe, it, expect, vi } from "vitest";
-import { matchesPrintedPage, parseTajweedPage, parseTajweedPageManifest } from "./tajweedPages";
+import { createHash } from "node:crypto";
+import { describe, it, expect, vi, afterEach } from "vitest";
+import {
+  fetchVerifiedTajweedResource,
+  matchesPrintedPage,
+  parseTajweedPage,
+  parseTajweedPageManifest,
+  TajweedIntegrityError,
+} from "./tajweedPages";
 import { verifyTajweedFont } from "./matchesPrintedFont";
 import { syntheticTajweedPage } from "../../../e2e/helpers/tajweed-page-fixture";
 import {
@@ -129,5 +136,45 @@ describe("optional Tajweed page integrity", () => {
 
     expect(tajweedMuteColorMatrix("light")).toBe("0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0");
     expect(tajweedMuteColorMatrix("midnight")).toBe("0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0");
+  });
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("retries with cache-busted sha256 query only on CDN integrity mismatch and still verifies digest", async () => {
+    const valid = new Uint8Array([1, 2, 3, 4]);
+    const stale = new Uint8Array([9, 9, 9, 9]);
+    const sha256 = createHash("sha256").update(valid).digest("hex");
+    const identity = { url: "https://cdn.example/p43.woff2", bytes: valid.length, sha256 };
+
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(stale, { status: 200 }))
+      .mockResolvedValueOnce(new Response(valid, { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const out = await fetchVerifiedTajweedResource(
+      "font:test",
+      identity,
+      identity.url,
+      new AbortController().signal,
+      `${identity.url}?sha256=${identity.sha256}`,
+    );
+    expect(out).toEqual(valid);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[1]![0]).toBe(`${identity.url}?sha256=${identity.sha256}`);
+
+    fetchMock.mockReset();
+    fetchMock
+      .mockResolvedValueOnce(new Response(stale, { status: 200 }))
+      .mockResolvedValueOnce(new Response(stale, { status: 200 }));
+    await expect(
+      fetchVerifiedTajweedResource(
+        "font:test",
+        identity,
+        identity.url,
+        new AbortController().signal,
+        `${identity.url}?sha256=${identity.sha256}`,
+      ),
+    ).rejects.toBeInstanceOf(TajweedIntegrityError);
   });
 });
