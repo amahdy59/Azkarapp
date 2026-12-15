@@ -57,7 +57,9 @@ test("Baqarah's right toolbar starts, pauses and resumes the approved recitation
     .toBe(false);
   expect(
     await page.evaluate(() => (window as unknown as { __baqarahAudio: { src: string } }).__baqarahAudio.src),
-  ).toContain("002-baqarah");
+  ).toContain(
+    "audio/devotional/quran-002/muhammad-alshara/5fe3319c48293dc8a954a43a0b2a2536e614c90bab9ffb6b714430285273062d.mp3",
+  );
   await page.evaluate(() => {
     (window as unknown as { __baqarahAudio: { currentTime: number } }).__baqarahAudio.currentTime = 30;
   });
