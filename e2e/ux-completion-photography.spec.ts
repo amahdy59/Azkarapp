@@ -317,8 +317,9 @@ for (const language of ["ar", "en"] as const) {
         await card.click();
         const hero = page.getByTestId("zikr-importance-photo");
         await expect(hero).toBeVisible();
+        await expect(hero).toHaveClass(/reader-photo-header/);
+        await expect(hero.getByRole("heading", { name: t(language, "benefits.title"), level: 1 })).toBeVisible();
         await expectDecodedSource(hero.locator("img"));
-        expect((await hero.boundingBox())!.height).toBeGreaterThanOrEqual(224);
         await page.screenshot({ path: testInfo.outputPath(`walnut-screen-${language}-${mode}-${width}.png`) });
       }
     });
@@ -342,7 +343,11 @@ for (const language of ["ar", "en"] as const) {
     await expect(card.locator("picture")).toHaveCount(0);
     await expect(card.locator('[data-slot="category-icon"]')).toBeVisible();
     await card.click();
-    await expect(page.getByTestId("zikr-importance-photo").locator(".benefits-photo-fallback")).toBeVisible();
+    const hero = page.getByTestId("zikr-importance-photo");
+    await expect(hero).toBeVisible();
+    await expect(hero).toHaveClass(/reader-photo-header/);
+    await expect(hero.locator("picture")).toHaveCount(0);
+    await expect(hero.getByRole("heading", { name: t(language, "benefits.title"), level: 1 })).toBeVisible();
     await page.goto("/#/settings/appearance");
     await page.getByRole("switch", { name: t(language, "settings.categoryImages"), exact: true }).click();
     await page.goto("/#/azkar");

@@ -16,6 +16,7 @@ import {
   localizeBenefitText,
   type BenefitEvidence,
 } from "../content/zikrBenefits";
+import { WIRD_SALAF_EVIDENCE, type WirdEvidence } from "../content/wirdBenefits";
 import { formatNumerals } from "../formatting";
 import { benefitEvidenceCitation } from "../benefitEvidencePresentation";
 import { t } from "../i18n";
@@ -26,19 +27,21 @@ const CollectionShareModal = lazy(() =>
 );
 
 const BENEFITS_BATCH_SIZE = 15;
-type BenefitsView = "quran" | "hadith";
-const SECTION_ORDER: readonly BenefitsView[] = ["quran", "hadith"];
+type BenefitsView = "quran" | "hadith" | "salaf";
+type UnifiedEvidence = BenefitEvidence | WirdEvidence;
+const SECTION_ORDER: readonly BenefitsView[] = ["quran", "hadith", "salaf"];
 
 export function buildWhatsAppBenefitUrl(message: string) {
   return `https://wa.me/?text=${encodeURIComponent(message)}`;
 }
 
-export function benefitEvidenceToShareItem(item: BenefitEvidence, language: AppLanguage): ShareItem {
+export function benefitEvidenceToShareItem(item: UnifiedEvidence, language: AppLanguage): ShareItem {
   const isQuran = item.kind === "quran";
   const title = localizeBenefitText(item.title, language);
   const text = isQuran ? item.text.ar : localizeBenefitText(item.text, language);
   const meaning = isQuran || language === "ar" ? item.text.en : undefined;
-  const source = benefitEvidenceCitation(item, language);
+  const attribution = "attribution" in item && item.attribution ? localizeBenefitText(item.attribution, language) : "";
+  const source = [attribution, benefitEvidenceCitation(item, language)].filter(Boolean).join(" · ");
 
   return {
     id: item.id,
@@ -47,7 +50,7 @@ export function benefitEvidenceToShareItem(item: BenefitEvidence, language: AppL
     quranText: isQuran,
     textDirection: isQuran || language === "ar" ? "rtl" : "ltr",
     hideRepetition: true,
-    title: item.kind === "hadith" ? title : undefined,
+    title: isQuran ? undefined : title,
     translation: meaning,
     sourceReference: source,
     readingUrl: item.sourceUrl,
@@ -60,18 +63,19 @@ function EvidenceCard({
   language,
   onShare,
 }: {
-  item: BenefitEvidence;
+  item: UnifiedEvidence;
   language: AppLanguage;
-  onShare: (item: BenefitEvidence) => void;
+  onShare: (item: UnifiedEvidence) => void;
 }) {
   const title = localizeBenefitText(item.title, language);
   const text = item.kind === "quran" ? item.text.ar : localizeBenefitText(item.text, language);
   const meaning = item.kind === "quran" && language === "en" ? item.text.en : "";
+  const attribution = "attribution" in item && item.attribution ? localizeBenefitText(item.attribution, language) : "";
   const source = benefitEvidenceCitation(item, language);
 
   return (
     <article className="flex flex-col rounded-3xl border border-border bg-card p-5 text-start shadow-raised sm:p-6">
-      {item.kind === "hadith" && (
+      {item.kind !== "quran" && (
         <h2 className="text-base font-black leading-7 text-foreground" dir="auto">
           {title}
         </h2>
@@ -85,6 +89,11 @@ function EvidenceCard({
         {item.kind === "quran" ? <QuranVerseText text={text} language={language} canonicalKey={item.id} /> : text}
       </p>
       {meaning && <p className="mt-3 text-sm font-semibold leading-7 text-muted-foreground">{meaning}</p>}
+      {attribution && (
+        <p className="mt-3 text-label font-black text-primary" dir="auto">
+          {attribution}
+        </p>
+      )}
       <footer className="mt-auto flex items-center justify-between gap-3 pt-4">
         <a
           href={item.sourceUrl}
@@ -97,6 +106,7 @@ function EvidenceCard({
         </a>
         <button
           type="button"
+          aria-haspopup="dialog"
           onClick={(event) => {
             event.currentTarget.focus({ preventScroll: true });
             onShare(item);
@@ -112,7 +122,8 @@ function EvidenceCard({
   );
 }
 
-import { CatIcon } from "../components/CatIcon";
+import "../components/reading-header-surface.css";
+import { READING_HEADER_ACTION_CLASS } from "../components/ReadingHeaderSurface";
 import { CategoryDiscoveryImage } from "../components/CategoryDiscoveryImage";
 import type { ThemeMode } from "../types";
 
@@ -131,9 +142,14 @@ export function BenefitsScreen({
 }) {
   const [activeSection, setActiveSection] = useState<BenefitsView>("quran");
   const [visibleCount, setVisibleCount] = useState(BENEFITS_BATCH_SIZE);
-  const [sharingEvidence, setSharingEvidence] = useState<BenefitEvidence | null>(null);
+  const [sharingEvidence, setSharingEvidence] = useState<UnifiedEvidence | null>(null);
   const [sharingAllTab, setSharingAllTab] = useState(false);
-  const evidenceItems = activeSection === "quran" ? QURAN_DHIKR_EVIDENCE : HADITH_DHIKR_EVIDENCE;
+  const evidenceBySection: Readonly<Record<BenefitsView, readonly UnifiedEvidence[]>> = {
+    quran: QURAN_DHIKR_EVIDENCE,
+    hadith: HADITH_DHIKR_EVIDENCE,
+    salaf: WIRD_SALAF_EVIDENCE,
+  };
+  const evidenceItems = evidenceBySection[activeSection];
   const total = evidenceItems.length;
   const visibleEvidence = evidenceItems.slice(0, visibleCount);
   const tabs = useMemo(
@@ -142,7 +158,11 @@ export function BenefitsScreen({
         value: section,
         label: t(language, `benefits.${section}Tab`, {
           count: formatNumerals(
-            section === "quran" ? QURAN_DHIKR_EVIDENCE.length : HADITH_DHIKR_EVIDENCE.length,
+            section === "quran"
+              ? QURAN_DHIKR_EVIDENCE.length
+              : section === "hadith"
+                ? HADITH_DHIKR_EVIDENCE.length
+                : WIRD_SALAF_EVIDENCE.length,
             language,
           ),
         }),
@@ -155,28 +175,24 @@ export function BenefitsScreen({
 
   return (
     <ScreenContainer dir={direction} className="relative !pb-0" screenName={t(language, "benefits.title")}>
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col min-h-screen">
+      <div
+        data-reading-chrome
+        data-testid={showImages ? "zikr-importance-photo" : undefined}
+        className={showImages ? "reader-photo-header" : "shrink-0"}
+      >
+        {showImages && <CategoryDiscoveryImage category="zikr_importance" themeMode={themeMode} />}
         <Header
           pageGutters
           title={t(language, "benefits.title")}
           subtitle={t(language, "benefits.subtitle")}
           onBack={onBack}
           language={language}
+          elevateOnScroll={false}
+          backButtonClassName={showImages ? READING_HEADER_ACTION_CLASS : undefined}
         />
+      </div>
 
-        {showImages && (
-          <div className="px-page pb-3">
-            <div
-              className="benefits-photo relative flex items-center justify-center overflow-hidden rounded-3xl bg-muted text-primary"
-              data-testid="zikr-importance-photo"
-            >
-              <span className="benefits-photo-fallback" aria-hidden="true">
-                <CatIcon type="sparkles" size={40} />
-              </span>
-              <CategoryDiscoveryImage category="zikr_importance" themeMode={themeMode} />
-            </div>
-          </div>
-        )}
+      <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col">
         {/* The filter sits outside the scroll region, not sticky inside it.
             Sticky put it in the same scroll box as the cards, which meant its
             background had to be stretched back over the region's gutters and its
@@ -282,7 +298,14 @@ export function BenefitsScreen({
                 sharingEvidence
                   ? sharingEvidence.kind === "quran"
                     ? benefitEvidenceCitation(sharingEvidence, language)
-                    : localizeBenefitText(sharingEvidence.source, language)
+                    : [
+                        "attribution" in sharingEvidence && sharingEvidence.attribution
+                          ? localizeBenefitText(sharingEvidence.attribution, language)
+                          : "",
+                        localizeBenefitText(sharingEvidence.source, language),
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")
                   : t(language, `benefits.${activeSection}Heading`)
               }
               items={[]}
@@ -294,6 +317,7 @@ export function BenefitsScreen({
                   benefitEvidenceToShareItem(ev, "en"),
                 ),
               }}
+              shareUrl={sharingEvidence?.sourceUrl}
               initialScope={sharingEvidence ? "current" : "all"}
               initialFormat={sharingEvidence ? "square" : "story"}
               contentAlignment={sharingEvidence ? "center" : "start"}

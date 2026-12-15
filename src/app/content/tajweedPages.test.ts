@@ -1,9 +1,10 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { matchesPrintedPage, parseTajweedPage, parseTajweedPageManifest } from "./tajweedPages";
+import { verifyTajweedFont } from "./matchesPrintedFont";
 import { syntheticTajweedPage } from "../../../e2e/helpers/tajweed-page-fixture";
 import { tajweedInkFilter, tajweedPalette } from "./tajweedPagePresentation";
 describe("optional Tajweed page integrity", () => {
-  it("requires the same verse, words, lines, markers, diacritics and glyphs", () => {
+  it("requires the same verse, words and markers while allowing V4 line, spelling or glyph differences", () => {
     const source = syntheticTajweedPage();
     const printed = [
       {
@@ -14,17 +15,15 @@ describe("optional Tajweed page integrity", () => {
       },
     ];
     expect(matchesPrintedPage(source, printed)).toBe(true);
-    for (const change of [
-      { verse: "2:254" },
-      { position: 2 },
-      { line: 2 },
-      { end: true },
-      { text: "Fixture wordُ" },
-      { code: "ﱂ" },
-    ]) {
+    for (const change of [{ verse: "2:254" }, { position: 2 }, { end: true }]) {
       const other = syntheticTajweedPage();
       Object.assign(other.words[0]!, change);
       expect(matchesPrintedPage(other, printed)).toBe(false);
+    }
+    for (const change of [{ line: 2 }, { text: "Fixture wordُ" }, { code: "ﱂ" }]) {
+      const other = syntheticTajweedPage();
+      Object.assign(other.words[0]!, change);
+      expect(matchesPrintedPage(other, printed)).toBe(true);
     }
     expect(matchesPrintedPage(source, [])).toBe(false);
   });
@@ -78,5 +77,43 @@ describe("optional Tajweed page integrity", () => {
     for (const theme of ["dark", "midnight", "glass", "oled"] as const) expect(tajweedPalette(theme)).toBe("dark");
     expect(tajweedInkFilter("light")).toBe("brightness(0.6)");
     expect(tajweedInkFilter("dark")).toBe("contrast(0.4) brightness(1.45)");
+  });
+  it("verifies v4 font glyph metrics and painted ink without requiring v2 parity", () => {
+    const mockCanvas = (width: number, ascent: number, alpha: number) => {
+      const ctx = {
+        direction: "",
+        textAlign: "",
+        font: "",
+        canvas: { width: 0, height: 0 },
+        measureText: () => ({
+          width,
+          actualBoundingBoxLeft: 0,
+          actualBoundingBoxRight: width,
+          actualBoundingBoxAscent: ascent,
+          actualBoundingBoxDescent: 10,
+        }),
+        fillText: vi.fn(),
+        getImageData: (_x: number, _y: number, w: number, h: number) => {
+          const data = new Uint8ClampedArray(w * h * 4);
+          if (data.length >= 4) data[3] = alpha;
+          return { data };
+        },
+      };
+      return vi
+        .spyOn(HTMLCanvasElement.prototype, "getContext")
+        .mockReturnValue(ctx as unknown as CanvasRenderingContext2D);
+    };
+
+    const ok = mockCanvas(80, 60, 255);
+    expect(verifyTajweedFont(syntheticTajweedPage().words, "qcf-v4-42-light-test")).toBe(true);
+    ok.mockRestore();
+
+    const zeroWidth = mockCanvas(0, 60, 255);
+    expect(verifyTajweedFont(syntheticTajweedPage().words, "qcf-v4-42-light-test")).toBe(false);
+    zeroWidth.mockRestore();
+
+    const blankInk = mockCanvas(80, 60, 0);
+    expect(verifyTajweedFont(syntheticTajweedPage().words, "qcf-v4-42-light-test")).toBe(false);
+    blankInk.mockRestore();
   });
 });

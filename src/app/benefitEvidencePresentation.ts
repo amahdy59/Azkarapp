@@ -1,4 +1,5 @@
 import type { BenefitEvidence } from "./content/zikrBenefits";
+import type { WirdEvidence } from "./content/wirdBenefits";
 import { localizeBenefitText } from "./content/zikrBenefits";
 import { formatNumerals } from "./formatting";
 import type { AppLanguage } from "./types";
@@ -13,7 +14,7 @@ const QURAN_SURAH_NAMES: Readonly<Record<number, { ar: string; en: string }>> = 
 };
 
 /** The same visible reference accompanies evidence in the index, completion and exports. */
-export function benefitEvidenceCitation(item: BenefitEvidence, language: AppLanguage) {
+export function benefitEvidenceCitation(item: BenefitEvidence | WirdEvidence, language: AppLanguage) {
   if (item.kind !== "quran") return localizeBenefitText(item.source, language);
   const [, surahValue, ayahValue] = item.id.split("-");
   const surah = Number(surahValue);

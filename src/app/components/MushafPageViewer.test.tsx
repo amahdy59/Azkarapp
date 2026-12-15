@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createPortal } from "react-dom";
 import { MushafPageViewer, AyahMarker, resolveInkAllowance } from "./MushafPageViewer";
@@ -746,6 +746,132 @@ describe("MushafPageViewer spread measure", () => {
       expect(line).not.toHaveClass("justify-between");
       const fit = Number(canvas.style.getPropertyValue("--mushaf-fit"));
       expect(400.75 * fit).toBeCloseTo(400.25 * resolveInkAllowance(false, "medium"), 3);
+    }
+  });
+
+  it("preserves v2 fit and measure when toggling to Tajweed and clamps inflated v4 line boxes with qcfInkHeight", async () => {
+    const baseWord = { verseKey: "3:187", position: 1, isEnd: 0, text: "وَإِذْ", qcfCode: "ﱁ" };
+    const sized = ["clientWidth", "clientHeight", "offsetWidth", "offsetHeight", "scrollWidth"] as const;
+    const saved = sized.map((name) => [name, Object.getOwnPropertyDescriptor(HTMLElement.prototype, name)] as const);
+    for (const name of sized) {
+      Object.defineProperty(HTMLElement.prototype, name, { configurable: true, value: 400 });
+    }
+    const bounds = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function () {
+      const isTajweed = Boolean(this.closest('[data-qcf-edition="v4-tajweed"]'));
+      const height = this.matches("[data-mushaf-line-content]") ? (isTajweed ? 48 : 34) : 40;
+      return {
+        x: 0,
+        y: 0,
+        top: 0,
+        left: 0,
+        right: this.matches("[data-mushaf-line-content]") ? 300 : 400,
+        bottom: height,
+        width: this.matches("[data-mushaf-line-content]") ? (isTajweed ? 290 : 300) : 400,
+        height,
+        toJSON: () => ({}),
+      };
+    });
+    const styleSpy = vi.spyOn(window, "getComputedStyle").mockImplementation((el) => {
+      const real = Object.assign(
+        {},
+        {
+          getPropertyValue: () => "",
+          columnGap: "0px",
+          paddingLeft: "0px",
+          paddingRight: "0px",
+          paddingTop: "0px",
+          paddingBottom: "0px",
+          fontSize: el.matches("[data-mushaf-line-content]") ? "18.4px" : "16px",
+        },
+      );
+      return real as unknown as CSSStyleDeclaration;
+    });
+
+    try {
+      const view = render(
+        <MushafPageViewer
+          lines={[[baseWord]]}
+          language="ar"
+          pageNumber={75}
+          surahName="سورة آل عمران"
+          juzNumber={4}
+          direction="rtl"
+          useQcfGlyphs
+        />,
+      );
+      const canvas = view.container.querySelector<HTMLElement>("[data-mushaf-page]")!;
+      const v2Fit = canvas.style.getPropertyValue("--mushaf-fit");
+      const v2Measure = canvas.style.getPropertyValue("--mushaf-measure");
+      expect(v2Fit).not.toBe("");
+      expect(v2Measure).not.toBe("");
+
+      view.rerender(
+        <MushafPageViewer
+          lines={[[{ ...baseWord, qcfFont: "qcf-v4-75-light-hash", qcfInkHeight: 1.9616, qcfPalette: "--p" }]]}
+          language="ar"
+          pageNumber={75}
+          surahName="سورة آل عمران"
+          juzNumber={4}
+          direction="rtl"
+          useQcfGlyphs
+        />,
+      );
+      expect(canvas).toHaveAttribute("data-qcf-edition", "v4-tajweed");
+      expect(canvas.style.getPropertyValue("--mushaf-fit")).toBe(v2Fit);
+      expect(canvas.style.getPropertyValue("--mushaf-measure")).toBe(v2Measure);
+
+      // Ayah-end marker retains the QCF v2 look while words use QCF v4 Tajweed.
+      view.rerender(
+        <MushafPageViewer
+          lines={[
+            [
+              { ...baseWord, qcfFont: "qcf-v4-75-light-hash", qcfInkHeight: 1.9616, qcfPalette: "--p" },
+              {
+                verseKey: "3:187",
+                position: 2,
+                isEnd: 1,
+                text: "١٨٧",
+                qcfCode: "ﱗ",
+                qcfFont: "qcf-v4-75-light-hash",
+                qcfInkHeight: 1.9616,
+                qcfPalette: "--p",
+              },
+            ],
+          ]}
+          language="ar"
+          pageNumber={75}
+          surahName="سورة آل عمران"
+          juzNumber={4}
+          direction="rtl"
+          useQcfGlyphs
+        />,
+      );
+      const markerBtn = canvas.querySelector<HTMLElement>("button[data-ayah-key='3:187']")!;
+      await waitFor(() => expect(markerBtn.style.fontFamily).toContain("qcf-v2-page-75"));
+      expect(markerBtn.style.webkitTextStrokeWidth || markerBtn.style.WebkitTextStrokeWidth).toBeTruthy();
+
+      // Direct Tajweed page (e.g. navigating while Tajweed is ON) uses qcfInkHeight rather than inflated v4 box.
+      const directView = render(
+        <MushafPageViewer
+          lines={[[{ ...baseWord, qcfFont: "qcf-v4-76-light-hash", qcfInkHeight: 1.9616, qcfPalette: "--p" }]]}
+          language="ar"
+          pageNumber={76}
+          surahName="سورة آل عمران"
+          juzNumber={4}
+          direction="rtl"
+          useQcfGlyphs
+        />,
+      );
+      const directCanvas = directView.container.querySelector<HTMLElement>("[data-mushaf-page]")!;
+      const directFit = Number(directCanvas.style.getPropertyValue("--mushaf-fit"));
+      expect(directFit).toBeGreaterThan(0.9);
+    } finally {
+      styleSpy.mockRestore();
+      bounds.mockRestore();
+      for (const [name, descriptor] of saved) {
+        if (descriptor) Object.defineProperty(HTMLElement.prototype, name, descriptor);
+        else Reflect.deleteProperty(HTMLElement.prototype, name);
+      }
     }
   });
 });

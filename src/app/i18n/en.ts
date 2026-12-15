@@ -625,11 +625,13 @@ const en = {
     sectionsLabel: "Benefit evidence sections",
     quranTab: "Qur’an ({count})",
     hadithTab: "Hadith ({count})",
+    salafTab: "Salaf & scholars ({count})",
     derivedTab: "30 hadith benefits",
     quranHeading: "Qur’anic foundations",
     quranDescription: "Verses that directly connect remembrance with comfort, reward, success, and constancy.",
     hadithHeading: "Authentic hadith",
     hadithDescription: "Specific azkar and promises reported in authentic or explicitly authenticated narrations.",
+    salafHeading: "Sayings of the Salaf & scholars",
     derivedHeading: "30 hadith-derived benefits",
     derivedCount: "{count} related benefits",
     derivedDescription:

@@ -1,5 +1,6 @@
 import { createPortal } from "react-dom";
 import { AudioPlayButton, AudioSeekIcon } from "./AudioTransportControls";
+import { AudioOptionToggle } from "./AudioOptionToggle";
 import { ReaderControlPopover } from "./ReaderControlPopover";
 import { SelectField } from "./SelectField";
 import { AudioTimeline } from "./AudioTimeline";
@@ -7,7 +8,7 @@ import { PLAYBACK_RATES } from "../audio/playbackRates";
 import { AudioVolumeControl } from "./AudioVolumeControl";
 import type { AudioController } from "../audio/AudioProvider";
 import { useEffect, useRef, useState } from "react";
-import { ChevronUp, Headphones, SlidersHorizontal, Repeat } from "./icons";
+import { ChevronUp, Headphones, SlidersHorizontal, Repeat, X } from "./icons";
 import { Button } from "./ui/button";
 import { nawawiT } from "../i18n/nawawi";
 import { formatNumerals } from "../formatting";
@@ -49,6 +50,7 @@ export function NawawiPlayer({
   const volume = controller?.preferences.volume ?? 1;
   const muted = controller?.preferences.muted ?? false;
   const pauseOther = controller?.pause;
+  const globalPlaying = controller?.state.status === "playing";
   const [expanded, setExpanded] = useState(false);
   const [repeat, setRepeat] = useState(false);
   const [phase, setPhase] = useState<"idle" | "loading" | "ready" | "error">("idle");
@@ -69,6 +71,11 @@ export function NawawiPlayer({
       media.current.muted = muted;
     }
   }, [speed, repeat, volume, muted, pauseOther]);
+  useEffect(() => {
+    if (globalPlaying && media.current && !media.current.paused) {
+      media.current.pause();
+    }
+  }, [globalPlaying]);
 
   const [highlight, setHighlight] = useState(true);
   const [follow, setFollow] = useState(false);
@@ -393,19 +400,17 @@ export function NawawiPlayer({
                 />
               </div>
               <div className="nawawi-preferences">
-                <label>
-                  <input type="checkbox" checked={highlight} onChange={(e) => setHighlight(e.target.checked)} />{" "}
-                  {t("estimate")}
-                </label>
-                <label>
-                  <input
-                    type="checkbox"
-                    disabled={!highlight}
-                    checked={follow}
-                    onChange={(e) => setFollow(e.target.checked)}
-                  />{" "}
-                  {t("follow")}
-                </label>
+                <AudioOptionToggle
+                  label={t("estimate")}
+                  checked={highlight}
+                  onChange={() => setHighlight((value) => !value)}
+                />
+                <AudioOptionToggle
+                  label={t("follow")}
+                  disabled={!highlight}
+                  checked={follow}
+                  onChange={() => setFollow((value) => !value)}
+                />
               </div>
             </ReaderControlPopover>
             <Button
@@ -427,7 +432,7 @@ export function NawawiPlayer({
                 )?.focus();
               }}
             >
-              ×
+              <X size={20} aria-hidden="true" />
             </Button>
             <Button
               variant="outline"

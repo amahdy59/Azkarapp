@@ -72,7 +72,7 @@ import { MUSHAF_EXCERPTS } from "../content/mushafExcerpts";
 import { QURAN_TEXT_STYLE, getQuranReadingSize } from "../quranTypography";
 
 const AUDIO_ICON_ACTION =
-  "audio-chrome-btn audio-chrome-icon flex size-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring";
+  "audio-chrome-btn audio-chrome-icon flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-fast active:scale-95 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring";
 
 const AUDIO_CHROME_ACTION =
   "audio-chrome-btn flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-fast active:scale-95 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring";
@@ -1018,7 +1018,7 @@ export function FloatingAudioPlayer({
             aria-label={t(language, "common.close")}
             title={t(language, "common.close")}
             onClick={close}
-            className="flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring transition-colors duration-fast active:scale-95 cursor-pointer"
           >
             <X size={16} aria-hidden="true" />
           </button>

@@ -5,6 +5,8 @@ import { MushafPressFeedback } from "./MushafPressFeedback";
 import * as Popover from "@radix-ui/react-popover";
 import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
 import { MushafAppearanceOptions, type MushafSettingsSheetProps } from "./MushafSettingsSheet";
+import { MushafTajweedOptions } from "./MushafTajweedOptions";
+import { fullPageTajweedAvailable } from "../content/tajweedPageAvailability";
 import { t } from "../i18n";
 import { readerOptionsText as copy } from "../i18n/mushafReaderOptions";
 import { formatNumerals } from "../formatting";
@@ -190,6 +192,9 @@ export function MushafReaderOptions(props: MushafReaderOptionsProps) {
                 props.onSelectLayout,
                 "mushaf-layout-option",
               )}
+            {!props.enlarged && props.tajweed && fullPageTajweedAvailable() && (
+              <MushafTajweedOptions {...props.tajweed} />
+            )}
             {props.showToolbarSide &&
               props.onSelectToolbarSide &&
               radios(
@@ -259,7 +264,6 @@ export function MushafReaderOptions(props: MushafReaderOptionsProps) {
               theme={props.theme}
               appTheme={props.appTheme}
               onSelectTheme={props.onSelectTheme}
-              tajweed={props.enlarged ? undefined : props.tajweed}
             />
             {!props.enlarged && touch && props.onSelectColorGestures && (
               <button

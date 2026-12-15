@@ -120,7 +120,7 @@ async function assertSummary(page: Page, singleLine = false) {
     const control = button.getBoundingClientRect();
     const content = node.querySelector(".home-prayer-summary-context")!.getBoundingClientRect();
     const qibla = node.querySelector(".home-qibla-control[data-inline]");
-    const parts = [...(qibla?.querySelectorAll(".home-qibla-glyph, .home-qibla-inline-title") ?? [])]
+    const parts = [...(qibla?.querySelectorAll(".home-qibla-glyph, .home-qibla-inline-status") ?? [])]
       .filter((part) => part.checkVisibility())
       .map((part) => part.getBoundingClientRect());
     // The approved Home control centers its dial together with its state label.

@@ -602,10 +602,18 @@ test("desktop page arrows and framed panes stay aligned when Tafsir opens @cross
   );
   expect(surfaces).toHaveLength(2);
   expect(surfaces[0]).toEqual(surfaces[1]);
-  await expect(reader.locator(".mushaf-meaning-gutter")).toHaveCSS("width", "24px");
+  expect(
+    await reader.locator(".mushaf-meaning-gutter").evaluate((node) => node.getBoundingClientRect().width),
+  ).toBeCloseTo(43.2, 0);
   expect(
     await reader.locator(".mushaf-meaning-gutter").evaluate((node) => getComputedStyle(node, "::after").display),
   ).toBe("none");
+  const frameBalance = await reader.locator(".mushaf-paper [data-mushaf-page]").evaluate((node) => {
+    const pageBox = node.getBoundingClientRect();
+    const frameBox = node.querySelector(".mushaf-page-frame, .mushaf-opening")!.getBoundingClientRect();
+    return Math.abs(frameBox.left - pageBox.left - (pageBox.right - frameBox.right));
+  });
+  expect(frameBalance).toBeLessThanOrEqual(1);
   const marker = study.locator(".tafsir-page-reference").first();
   const markerSize = await marker.evaluate((node) => {
     const target = node.getBoundingClientRect();

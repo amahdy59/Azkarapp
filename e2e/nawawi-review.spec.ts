@@ -61,7 +61,7 @@ for (const language of ["ar", "en"] as const) {
       exact: true,
     });
     await controls.click();
-    await expect(page.getByRole("dialog").getByRole("checkbox")).toHaveCount(2);
+    await expect(page.getByRole("dialog").getByRole("switch")).toHaveCount(2);
     await page.keyboard.press("Escape");
     await expect(controls).toBeFocused();
     await expect(player.getByRole("slider")).toBeVisible();
