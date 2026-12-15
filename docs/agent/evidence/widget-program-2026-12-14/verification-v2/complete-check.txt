@@ -1,0 +1,51 @@
+$ node scripts/run-checks.mjs
+
+──── PASS  toolchain  (0.2s)
+
+
+──── PASS  typecheck  (86.9s)
+
+
+──── PASS  build  (105.2s)
+
+
+──── PASS  browser test types  (34.0s)
+
+
+──── PASS  lint  (71.8s)
+
+
+──── PASS  audio manifest  (2.1s)
+
+
+──── PASS  Quran timings  (1.7s)
+
+
+──── PASS  listening timings  (1.5s)
+
+
+──── PASS  owner timing previews  (4.0s)
+
+
+──── PASS  provider timing estimates  (3.9s)
+
+
+──── PASS  type scale  (0.9s)
+
+
+──── PASS  motion rules  (3.1s)
+
+
+──── PASS  format  (241.8s)
+
+
+──── PASS  unit tests  (428.0s)
+
+
+──── PASS  bundle budget  (3.8s)
+
+
+──── PASS  css utilities  (0.3s)
+
+
+════ check passed in 456.2s

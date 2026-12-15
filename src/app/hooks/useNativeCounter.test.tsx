@@ -50,6 +50,13 @@ beforeEach(() => {
 });
 
 describe("native counter ownership and recovery", () => {
+  it("retains a widget journal belonging to another account without altering current progress", async () => {
+    native.take.mockResolvedValueOnce({ session: { ...session, ownerScope: "0".repeat(64) } });
+    const { result } = renderHook(useHarness);
+    await waitFor(() => expect(result.current.error).toBe(true));
+    expect(result.current.snapshot.masbahaState.count).toBe(20);
+    expect(native.acknowledge).not.toHaveBeenCalled();
+  });
   it("persists a receipt before acknowledging and restores on cold launch", async () => {
     native.take.mockResolvedValueOnce({ session });
     native.acknowledge.mockImplementation(async () => {

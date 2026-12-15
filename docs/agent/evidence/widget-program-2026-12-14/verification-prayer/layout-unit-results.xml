@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="m.azkar.com.WidgetPrayerLayoutTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-14T12:40:04.863Z" hostname="HQ-SW-GM024PWC" time="0.011">
+  <properties/>
+  <testcase name="choosesActualAvailableSpaceRatherThanLauncherCellNames" classname="m.azkar.com.WidgetPrayerLayoutTest" time="0.01"/>
+  <testcase name="enlargedTextRecoversBeforeSqueezingTables" classname="m.azkar.com.WidgetPrayerLayoutTest" time="0.0"/>
+  <testcase name="decorationNeverCompetesWithCompactTablesOrEnlargedText" classname="m.azkar.com.WidgetPrayerLayoutTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

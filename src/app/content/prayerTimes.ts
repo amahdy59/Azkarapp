@@ -3,6 +3,7 @@ import { getPrayerTimes } from "./prayerCalculation";
 import { formatNumerals } from "../formatting";
 
 export type { PrayerName };
+export { getDailyWorshipTimes, type DailyWorshipTimes } from "./worshipTimes";
 
 export const PRAYER_NAMES = ["fajr", "dhuhr", "asr", "maghrib", "isha"] as const satisfies readonly PrayerName[];
 

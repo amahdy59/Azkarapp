@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    Wa-Zaker — native widget comparison
+  </title>
+  <style>
+    body {
+      margin: 0;
+      background: #f8f5f0;
+      color: #171717;
+      font: 16px system-ui;
+    }
+    main {
+      max-width: 1280px;
+      margin: auto;
+      padding: 24px;
+    }
+    p {
+      max-width: 85ch;
+      line-height: 1.6;
+    }
+    a {
+      color: #674300;
+    }
+    h2 {
+      margin-top: 40px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    figure {
+      margin: 0;
+      padding: 16px;
+      border: 1px solid #c4bcb0;
+      border-radius: 16px;
+      background: white;
+    }
+    img {
+      width: 100%;
+      height: 280px;
+      object-fit: contain;
+    }
+    figcaption {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    label {
+      display: block;
+      margin: 12px 0;
+    }
+    select {
+      min-height: 44px;
+      font: inherit;
+      padding: 8px;
+      max-width: 100%;
+    }
+    a:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #8a5e24;
+      outline-offset: 4px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .screens img {
+      height: 420px;
+    }
+    .references img {
+      height: 180px;
+    }
+  </style>
+  <main>
+    <h1>Wa-Zaker — actual Android widget comparison</h1>
+    <p>
+      These are captures of real AppWidgetHostView / RemoteViews on the isolated Android emulator, using a labelled
+      Cairo fixture from 30 November 2026. They are implementation evidence, not mockup drawings or production prayer
+      times. Click an image for its original resolution.
+    </p>
+    <p>
+      The compact 36dp controls, tighter spacing and semantic gradient surfaces share one native style across families.
+      Prayer headlines are start-aligned (right in Arabic, left in English) and geometric texture behind artwork is
+      removed so illustrations never overlap graphics or text. The revised reading cards pair native content with
+      original owner SVGs imported as gradient VectorDrawables. Minimal and With artwork are available in the native
+      gallery and per-widget settings. Decoration hides at constrained sizes or enlarged text. Dynamic text, progress
+      and actions remain native.
+    </p>
+    <p>
+      <a href="gallery.html">Prayer sizes and reference boards</a> ·
+      <a href="../../reports/ANDROID_WIDGET_ECOSYSTEM_2026_12_14_REPORT.md">Verification and limitations</a>
+    </p>
+    <label
+      >Filter captures
+      <select id="filter">
+        <option value="">All</option>
+        <option value="-ar-">Arabic</option>
+        <option value="-en-">English</option>
+        <option value="-midnight-">Night</option>
+        <option value="-light-">Light</option>
+        <option value="-dark-">Dark</option>
+        <option value="ecosystem-artwork-">With artwork</option>
+        <option value="ecosystem-minimal-">Minimal</option>
+      </select></label
+    >
+    <p><a href="prayer-gallery.html">Latest prayer-card SVG/minimal variations and all five responsive layouts</a></p>
+    <h2>Companion before and after</h2>
+    <div class="grid">
+      <figure>
+        <a href="references/owner-rejected-companion.png"
+          ><img src="references/owner-rejected-companion.png" alt="Earlier implementation rejected by the owner"
+        /></a>
+        <figcaption>Earlier implementation — rejected by the owner</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-ar-midnight-9-surface.png">
+        <a href="ecosystem/ecosystem-minimal-ar-midnight-9-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-ar-midnight-9-surface.png"
+            alt="Daily companion · Arabic · Night · Minimal"
+        /></a>
+        <figcaption>Daily companion · Arabic · Night · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-ar-midnight-9-surface.png">
+        <a href="ecosystem/ecosystem-artwork-ar-midnight-9-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-ar-midnight-9-surface.png"
+            alt="Daily companion · Arabic · Night · With SVG artwork"
+        /></a>
+        <figcaption>Daily companion · Arabic · Night · With SVG artwork</figcaption>
+      </figure>
+    </div>
+    <h2>Minimal and SVG artwork variants</h2>
+    <div class="grid">
+      <figure data-name="ecosystem-artwork-ar-dark-10-surface.png">
+        <a href="ecosystem/ecosystem-artwork-ar-dark-10-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-ar-dark-10-surface.png"
+            alt="After-prayer · Arabic · dark · With SVG artwork"
+        /></a>
+        <figcaption>After-prayer · Arabic · dark · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-ar-dark-2-surface.png">
+        <a href="ecosystem/ecosystem-artwork-ar-dark-2-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-ar-dark-2-surface.png"
+            alt="Quran continuation · Arabic · dark · With SVG artwork"
+        /></a>
+        <figcaption>Quran continuation · Arabic · dark · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-ar-dark-9-surface.png">
+        <a href="ecosystem/ecosystem-artwork-ar-dark-9-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-ar-dark-9-surface.png"
+            alt="Daily companion · Arabic · dark · With SVG artwork"
+        /></a>
+        <figcaption>Daily companion · Arabic · dark · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-ar-light-10-surface.png">
+        <a href="ecosystem/ecosystem-artwork-ar-light-10-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-ar-light-10-surface.png"
+            alt="After-prayer · Arabic · light · With SVG artwork"
+        /></a>
+        <figcaption>After-prayer · Arabic · light · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-ar-light-2-surface.png">
+        <a href="ecosystem/ecosystem-artwork-ar-light-2-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-ar-light-2-surface.png"
+            alt="Quran continuation · Arabic · light · With SVG artwork"
+        /></a>
+        <figcaption>Quran continuation · Arabic · light · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-ar-light-9-surface.png">
+        <a href="ecosystem/ecosystem-artwork-ar-light-9-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-ar-light-9-surface.png"
+            alt="Daily companion · Arabic · light · With SVG artwork"
+        /></a>
+        <figcaption>Daily companion · Arabic · light · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-ar-midnight-10-surface.png">
+        <a href="ecosystem/ecosystem-artwork-ar-midnight-10-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-ar-midnight-10-surface.png"
+            alt="After-prayer · Arabic · Night · With SVG artwork"
+        /></a>
+        <figcaption>After-prayer · Arabic · Night · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-ar-midnight-2-surface.png">
+        <a href="ecosystem/ecosystem-artwork-ar-midnight-2-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-ar-midnight-2-surface.png"
+            alt="Quran continuation · Arabic · Night · With SVG artwork"
+        /></a>
+        <figcaption>Quran continuation · Arabic · Night · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-ar-midnight-9-surface.png">
+        <a href="ecosystem/ecosystem-artwork-ar-midnight-9-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-ar-midnight-9-surface.png"
+            alt="Daily companion · Arabic · Night · With SVG artwork"
+        /></a>
+        <figcaption>Daily companion · Arabic · Night · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-en-dark-10-surface.png">
+        <a href="ecosystem/ecosystem-artwork-en-dark-10-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-en-dark-10-surface.png"
+            alt="After-prayer · English · dark · With SVG artwork"
+        /></a>
+        <figcaption>After-prayer · English · dark · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-en-dark-2-surface.png">
+        <a href="ecosystem/ecosystem-artwork-en-dark-2-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-en-dark-2-surface.png"
+            alt="Quran continuation · English · dark · With SVG artwork"
+        /></a>
+        <figcaption>Quran continuation · English · dark · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-en-dark-9-surface.png">
+        <a href="ecosystem/ecosystem-artwork-en-dark-9-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-en-dark-9-surface.png"
+            alt="Daily companion · English · dark · With SVG artwork"
+        /></a>
+        <figcaption>Daily companion · English · dark · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-en-light-10-surface.png">
+        <a href="ecosystem/ecosystem-artwork-en-light-10-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-en-light-10-surface.png"
+            alt="After-prayer · English · light · With SVG artwork"
+        /></a>
+        <figcaption>After-prayer · English · light · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-en-light-2-surface.png">
+        <a href="ecosystem/ecosystem-artwork-en-light-2-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-en-light-2-surface.png"
+            alt="Quran continuation · English · light · With SVG artwork"
+        /></a>
+        <figcaption>Quran continuation · English · light · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-en-light-9-surface.png">
+        <a href="ecosystem/ecosystem-artwork-en-light-9-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-en-light-9-surface.png"
+            alt="Daily companion · English · light · With SVG artwork"
+        /></a>
+        <figcaption>Daily companion · English · light · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-en-midnight-10-surface.png">
+        <a href="ecosystem/ecosystem-artwork-en-midnight-10-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-en-midnight-10-surface.png"
+            alt="After-prayer · English · Night · With SVG artwork"
+        /></a>
+        <figcaption>After-prayer · English · Night · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-en-midnight-2-surface.png">
+        <a href="ecosystem/ecosystem-artwork-en-midnight-2-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-en-midnight-2-surface.png"
+            alt="Quran continuation · English · Night · With SVG artwork"
+        /></a>
+        <figcaption>Quran continuation · English · Night · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-artwork-en-midnight-9-surface.png">
+        <a href="ecosystem/ecosystem-artwork-en-midnight-9-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-artwork-en-midnight-9-surface.png"
+            alt="Daily companion · English · Night · With SVG artwork"
+        /></a>
+        <figcaption>Daily companion · English · Night · With SVG artwork</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-ar-dark-10-surface.png">
+        <a href="ecosystem/ecosystem-minimal-ar-dark-10-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-ar-dark-10-surface.png"
+            alt="After-prayer · Arabic · dark · Minimal"
+        /></a>
+        <figcaption>After-prayer · Arabic · dark · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-ar-dark-2-surface.png">
+        <a href="ecosystem/ecosystem-minimal-ar-dark-2-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-ar-dark-2-surface.png"
+            alt="Quran continuation · Arabic · dark · Minimal"
+        /></a>
+        <figcaption>Quran continuation · Arabic · dark · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-ar-dark-9-surface.png">
+        <a href="ecosystem/ecosystem-minimal-ar-dark-9-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-ar-dark-9-surface.png"
+            alt="Daily companion · Arabic · dark · Minimal"
+        /></a>
+        <figcaption>Daily companion · Arabic · dark · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-ar-light-10-surface.png">
+        <a href="ecosystem/ecosystem-minimal-ar-light-10-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-ar-light-10-surface.png"
+            alt="After-prayer · Arabic · light · Minimal"
+        /></a>
+        <figcaption>After-prayer · Arabic · light · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-ar-light-2-surface.png">
+        <a href="ecosystem/ecosystem-minimal-ar-light-2-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-ar-light-2-surface.png"
+            alt="Quran continuation · Arabic · light · Minimal"
+        /></a>
+        <figcaption>Quran continuation · Arabic · light · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-ar-light-9-surface.png">
+        <a href="ecosystem/ecosystem-minimal-ar-light-9-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-ar-light-9-surface.png"
+            alt="Daily companion · Arabic · light · Minimal"
+        /></a>
+        <figcaption>Daily companion · Arabic · light · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-ar-midnight-10-surface.png">
+        <a href="ecosystem/ecosystem-minimal-ar-midnight-10-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-ar-midnight-10-surface.png"
+            alt="After-prayer · Arabic · Night · Minimal"
+        /></a>
+        <figcaption>After-prayer · Arabic · Night · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-ar-midnight-2-surface.png">
+        <a href="ecosystem/ecosystem-minimal-ar-midnight-2-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-ar-midnight-2-surface.png"
+            alt="Quran continuation · Arabic · Night · Minimal"
+        /></a>
+        <figcaption>Quran continuation · Arabic · Night · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-ar-midnight-9-surface.png">
+        <a href="ecosystem/ecosystem-minimal-ar-midnight-9-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-ar-midnight-9-surface.png"
+            alt="Daily companion · Arabic · Night · Minimal"
+        /></a>
+        <figcaption>Daily companion · Arabic · Night · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-en-dark-10-surface.png">
+        <a href="ecosystem/ecosystem-minimal-en-dark-10-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-en-dark-10-surface.png"
+            alt="After-prayer · English · dark · Minimal"
+        /></a>
+        <figcaption>After-prayer · English · dark · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-en-dark-2-surface.png">
+        <a href="ecosystem/ecosystem-minimal-en-dark-2-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-en-dark-2-surface.png"
+            alt="Quran continuation · English · dark · Minimal"
+        /></a>
+        <figcaption>Quran continuation · English · dark · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-en-dark-9-surface.png">
+        <a href="ecosystem/ecosystem-minimal-en-dark-9-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-en-dark-9-surface.png"
+            alt="Daily companion · English · dark · Minimal"
+        /></a>
+        <figcaption>Daily companion · English · dark · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-en-light-10-surface.png">
+        <a href="ecosystem/ecosystem-minimal-en-light-10-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-en-light-10-surface.png"
+            alt="After-prayer · English · light · Minimal"
+        /></a>
+        <figcaption>After-prayer · English · light · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-en-light-2-surface.png">
+        <a href="ecosystem/ecosystem-minimal-en-light-2-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-en-light-2-surface.png"
+            alt="Quran continuation · English · light · Minimal"
+        /></a>
+        <figcaption>Quran continuation · English · light · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-en-light-9-surface.png">
+        <a href="ecosystem/ecosystem-minimal-en-light-9-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-en-light-9-surface.png"
+            alt="Daily companion · English · light · Minimal"
+        /></a>
+        <figcaption>Daily companion · English · light · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-en-midnight-10-surface.png">
+        <a href="ecosystem/ecosystem-minimal-en-midnight-10-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-en-midnight-10-surface.png"
+            alt="After-prayer · English · Night · Minimal"
+        /></a>
+        <figcaption>After-prayer · English · Night · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-en-midnight-2-surface.png">
+        <a href="ecosystem/ecosystem-minimal-en-midnight-2-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-en-midnight-2-surface.png"
+            alt="Quran continuation · English · Night · Minimal"
+        /></a>
+        <figcaption>Quran continuation · English · Night · Minimal</figcaption>
+      </figure>
+      <figure data-name="ecosystem-minimal-en-midnight-9-surface.png">
+        <a href="ecosystem/ecosystem-minimal-en-midnight-9-surface.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-minimal-en-midnight-9-surface.png"
+            alt="Daily companion · English · Night · Minimal"
+        /></a>
+        <figcaption>Daily companion · English · Night · Minimal</figcaption>
+      </figure>
+    </div>
+    <details>
+      <summary>Other native widget families</summary>
+      <div class="grid">
+        <figure data-name="ar-hadith-dark-solid-surface.png">
+          <a href="ecosystem/ar-hadith-dark-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/ar-hadith-dark-solid-surface.png" alt="ar hadith dark solid"
+          /></a>
+          <figcaption>ar hadith dark solid</figcaption>
+        </figure>
+        <figure data-name="ar-hadith-light-solid-surface.png">
+          <a href="ecosystem/ar-hadith-light-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/ar-hadith-light-solid-surface.png" alt="ar hadith light solid"
+          /></a>
+          <figcaption>ar hadith light solid</figcaption>
+        </figure>
+        <figure data-name="ar-hadith-midnight-solid-surface.png">
+          <a href="ecosystem/ar-hadith-midnight-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/ar-hadith-midnight-solid-surface.png" alt="ar hadith midnight solid"
+          /></a>
+          <figcaption>ar hadith midnight solid</figcaption>
+        </figure>
+        <figure data-name="ar-quran-dark-solid-surface.png">
+          <a href="ecosystem/ar-quran-dark-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/ar-quran-dark-solid-surface.png" alt="ar quran dark solid"
+          /></a>
+          <figcaption>ar quran dark solid</figcaption>
+        </figure>
+        <figure data-name="ar-quran-light-solid-surface.png">
+          <a href="ecosystem/ar-quran-light-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/ar-quran-light-solid-surface.png" alt="ar quran light solid"
+          /></a>
+          <figcaption>ar quran light solid</figcaption>
+        </figure>
+        <figure data-name="ar-quran-midnight-solid-surface.png">
+          <a href="ecosystem/ar-quran-midnight-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/ar-quran-midnight-solid-surface.png" alt="ar quran midnight solid"
+          /></a>
+          <figcaption>ar quran midnight solid</figcaption>
+        </figure>
+        <figure data-name="ar-tasbih-dark-solid-surface.png">
+          <a href="ecosystem/ar-tasbih-dark-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/ar-tasbih-dark-solid-surface.png" alt="ar tasbih dark solid"
+          /></a>
+          <figcaption>ar tasbih dark solid</figcaption>
+        </figure>
+        <figure data-name="ar-tasbih-light-solid-surface.png">
+          <a href="ecosystem/ar-tasbih-light-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/ar-tasbih-light-solid-surface.png" alt="ar tasbih light solid"
+          /></a>
+          <figcaption>ar tasbih light solid</figcaption>
+        </figure>
+        <figure data-name="ar-tasbih-midnight-solid-surface.png">
+          <a href="ecosystem/ar-tasbih-midnight-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/ar-tasbih-midnight-solid-surface.png" alt="ar tasbih midnight solid"
+          /></a>
+          <figcaption>ar tasbih midnight solid</figcaption>
+        </figure>
+        <figure data-name="ecosystem-ar-dark-7-surface.png">
+          <a href="ecosystem/ecosystem-ar-dark-7-surface.png"
+            ><img loading="lazy" src="ecosystem/ecosystem-ar-dark-7-surface.png" alt="Dhikr · Arabic · dark · Default"
+          /></a>
+          <figcaption>Dhikr · Arabic · dark · Default</figcaption>
+        </figure>
+        <figure data-name="ecosystem-ar-dark-8-surface.png">
+          <a href="ecosystem/ecosystem-ar-dark-8-surface.png"
+            ><img loading="lazy" src="ecosystem/ecosystem-ar-dark-8-surface.png" alt="Ayah · Arabic · dark · Default"
+          /></a>
+          <figcaption>Ayah · Arabic · dark · Default</figcaption>
+        </figure>
+        <figure data-name="ecosystem-ar-light-7-surface.png">
+          <a href="ecosystem/ecosystem-ar-light-7-surface.png"
+            ><img
+              loading="lazy"
+              src="ecosystem/ecosystem-ar-light-7-surface.png"
+              alt="Dhikr · Arabic · light · Default"
+          /></a>
+          <figcaption>Dhikr · Arabic · light · Default</figcaption>
+        </figure>
+        <figure data-name="ecosystem-ar-light-8-surface.png">
+          <a href="ecosystem/ecosystem-ar-light-8-surface.png"
+            ><img loading="lazy" src="ecosystem/ecosystem-ar-light-8-surface.png" alt="Ayah · Arabic · light · Default"
+          /></a>
+          <figcaption>Ayah · Arabic · light · Default</figcaption>
+        </figure>
+        <figure data-name="ecosystem-ar-midnight-7-surface.png">
+          <a href="ecosystem/ecosystem-ar-midnight-7-surface.png"
+            ><img
+              loading="lazy"
+              src="ecosystem/ecosystem-ar-midnight-7-surface.png"
+              alt="Dhikr · Arabic · Night · Default"
+          /></a>
+          <figcaption>Dhikr · Arabic · Night · Default</figcaption>
+        </figure>
+        <figure data-name="ecosystem-ar-midnight-8-surface.png">
+          <a href="ecosystem/ecosystem-ar-midnight-8-surface.png"
+            ><img
+              loading="lazy"
+              src="ecosystem/ecosystem-ar-midnight-8-surface.png"
+              alt="Ayah · Arabic · Night · Default"
+          /></a>
+          <figcaption>Ayah · Arabic · Night · Default</figcaption>
+        </figure>
+        <figure data-name="ecosystem-en-dark-7-surface.png">
+          <a href="ecosystem/ecosystem-en-dark-7-surface.png"
+            ><img loading="lazy" src="ecosystem/ecosystem-en-dark-7-surface.png" alt="Dhikr · English · dark · Default"
+          /></a>
+          <figcaption>Dhikr · English · dark · Default</figcaption>
+        </figure>
+        <figure data-name="ecosystem-en-dark-8-surface.png">
+          <a href="ecosystem/ecosystem-en-dark-8-surface.png"
+            ><img loading="lazy" src="ecosystem/ecosystem-en-dark-8-surface.png" alt="Ayah · English · dark · Default"
+          /></a>
+          <figcaption>Ayah · English · dark · Default</figcaption>
+        </figure>
+        <figure data-name="ecosystem-en-light-7-surface.png">
+          <a href="ecosystem/ecosystem-en-light-7-surface.png"
+            ><img
+              loading="lazy"
+              src="ecosystem/ecosystem-en-light-7-surface.png"
+              alt="Dhikr · English · light · Default"
+          /></a>
+          <figcaption>Dhikr · English · light · Default</figcaption>
+        </figure>
+        <figure data-name="ecosystem-en-light-8-surface.png">
+          <a href="ecosystem/ecosystem-en-light-8-surface.png"
+            ><img
+              loading="lazy"
+              src="ecosystem/ecosystem-en-light-8-surface.png"
+              alt="Ayah · English · light · Default"
+          /></a>
+          <figcaption>Ayah · English · light · Default</figcaption>
+        </figure>
+        <figure data-name="ecosystem-en-midnight-7-surface.png">
+          <a href="ecosystem/ecosystem-en-midnight-7-surface.png"
+            ><img
+              loading="lazy"
+              src="ecosystem/ecosystem-en-midnight-7-surface.png"
+              alt="Dhikr · English · Night · Default"
+          /></a>
+          <figcaption>Dhikr · English · Night · Default</figcaption>
+        </figure>
+        <figure data-name="ecosystem-en-midnight-8-surface.png">
+          <a href="ecosystem/ecosystem-en-midnight-8-surface.png"
+            ><img
+              loading="lazy"
+              src="ecosystem/ecosystem-en-midnight-8-surface.png"
+              alt="Ayah · English · Night · Default"
+          /></a>
+          <figcaption>Ayah · English · Night · Default</figcaption>
+        </figure>
+        <figure data-name="en-hadith-dark-solid-surface.png">
+          <a href="ecosystem/en-hadith-dark-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/en-hadith-dark-solid-surface.png" alt="en hadith dark solid"
+          /></a>
+          <figcaption>en hadith dark solid</figcaption>
+        </figure>
+        <figure data-name="en-hadith-light-solid-surface.png">
+          <a href="ecosystem/en-hadith-light-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/en-hadith-light-solid-surface.png" alt="en hadith light solid"
+          /></a>
+          <figcaption>en hadith light solid</figcaption>
+        </figure>
+        <figure data-name="en-hadith-midnight-solid-surface.png">
+          <a href="ecosystem/en-hadith-midnight-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/en-hadith-midnight-solid-surface.png" alt="en hadith midnight solid"
+          /></a>
+          <figcaption>en hadith midnight solid</figcaption>
+        </figure>
+        <figure data-name="en-quran-dark-solid-surface.png">
+          <a href="ecosystem/en-quran-dark-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/en-quran-dark-solid-surface.png" alt="en quran dark solid"
+          /></a>
+          <figcaption>en quran dark solid</figcaption>
+        </figure>
+        <figure data-name="en-quran-light-solid-surface.png">
+          <a href="ecosystem/en-quran-light-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/en-quran-light-solid-surface.png" alt="en quran light solid"
+          /></a>
+          <figcaption>en quran light solid</figcaption>
+        </figure>
+        <figure data-name="en-quran-midnight-solid-surface.png">
+          <a href="ecosystem/en-quran-midnight-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/en-quran-midnight-solid-surface.png" alt="en quran midnight solid"
+          /></a>
+          <figcaption>en quran midnight solid</figcaption>
+        </figure>
+        <figure data-name="en-tasbih-dark-solid-surface.png">
+          <a href="ecosystem/en-tasbih-dark-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/en-tasbih-dark-solid-surface.png" alt="en tasbih dark solid"
+          /></a>
+          <figcaption>en tasbih dark solid</figcaption>
+        </figure>
+        <figure data-name="en-tasbih-light-solid-surface.png">
+          <a href="ecosystem/en-tasbih-light-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/en-tasbih-light-solid-surface.png" alt="en tasbih light solid"
+          /></a>
+          <figcaption>en tasbih light solid</figcaption>
+        </figure>
+        <figure data-name="en-tasbih-midnight-solid-surface.png">
+          <a href="ecosystem/en-tasbih-midnight-solid-surface.png"
+            ><img loading="lazy" src="ecosystem/en-tasbih-midnight-solid-surface.png" alt="en tasbih midnight solid"
+          /></a>
+          <figcaption>en tasbih midnight solid</figcaption>
+        </figure>
+      </div>
+    </details>
+    <h2>Native options and gallery</h2>
+    <div class="grid screens">
+      <figure data-name="ecosystem-gallery-minimal.png">
+        <a href="ecosystem/ecosystem-gallery-minimal.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-gallery-minimal.png" alt="ecosystem gallery minimal.png"
+        /></a>
+        <figcaption>ecosystem gallery minimal.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-native-gallery.png">
+        <a href="ecosystem/ecosystem-native-gallery.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-native-gallery.png" alt="ecosystem native gallery.png"
+        /></a>
+        <figcaption>ecosystem native gallery.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-settings-ar-dark.png">
+        <a href="ecosystem/ecosystem-settings-ar-dark.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-settings-ar-dark.png" alt="ecosystem settings ar dark.png"
+        /></a>
+        <figcaption>ecosystem settings ar dark.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-settings-ar-light.png">
+        <a href="ecosystem/ecosystem-settings-ar-light.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-settings-ar-light.png" alt="ecosystem settings ar light.png"
+        /></a>
+        <figcaption>ecosystem settings ar light.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-settings-ar-midnight.png">
+        <a href="ecosystem/ecosystem-settings-ar-midnight.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-settings-ar-midnight.png"
+            alt="ecosystem settings ar midnight.png"
+        /></a>
+        <figcaption>ecosystem settings ar midnight.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-settings-en-dark.png">
+        <a href="ecosystem/ecosystem-settings-en-dark.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-settings-en-dark.png" alt="ecosystem settings en dark.png"
+        /></a>
+        <figcaption>ecosystem settings en dark.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-settings-en-light.png">
+        <a href="ecosystem/ecosystem-settings-en-light.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-settings-en-light.png" alt="ecosystem settings en light.png"
+        /></a>
+        <figcaption>ecosystem settings en light.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-settings-en-midnight.png">
+        <a href="ecosystem/ecosystem-settings-en-midnight.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-settings-en-midnight.png"
+            alt="ecosystem settings en midnight.png"
+        /></a>
+        <figcaption>ecosystem settings en midnight.png</figcaption>
+      </figure>
+    </div>
+    <h2>Compact and enlarged text recovery</h2>
+    <div class="grid screens">
+      <figure data-name="ecosystem-ar-200-10.png">
+        <a href="ecosystem/ecosystem-ar-200-10.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-ar-200-10.png" alt="ecosystem ar 200 10.png"
+        /></a>
+        <figcaption>ecosystem ar 200 10.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-ar-200-7.png">
+        <a href="ecosystem/ecosystem-ar-200-7.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-ar-200-7.png" alt="ecosystem ar 200 7.png"
+        /></a>
+        <figcaption>ecosystem ar 200 7.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-ar-200-8.png">
+        <a href="ecosystem/ecosystem-ar-200-8.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-ar-200-8.png" alt="ecosystem ar 200 8.png"
+        /></a>
+        <figcaption>ecosystem ar 200 8.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-ar-200-9.png">
+        <a href="ecosystem/ecosystem-ar-200-9.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-ar-200-9.png" alt="ecosystem ar 200 9.png"
+        /></a>
+        <figcaption>ecosystem ar 200 9.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-en-200-10.png">
+        <a href="ecosystem/ecosystem-en-200-10.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-en-200-10.png" alt="ecosystem en 200 10.png"
+        /></a>
+        <figcaption>ecosystem en 200 10.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-en-200-7.png">
+        <a href="ecosystem/ecosystem-en-200-7.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-en-200-7.png" alt="ecosystem en 200 7.png"
+        /></a>
+        <figcaption>ecosystem en 200 7.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-en-200-8.png">
+        <a href="ecosystem/ecosystem-en-200-8.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-en-200-8.png" alt="ecosystem en 200 8.png"
+        /></a>
+        <figcaption>ecosystem en 200 8.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-en-200-9.png">
+        <a href="ecosystem/ecosystem-en-200-9.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-en-200-9.png" alt="ecosystem en 200 9.png"
+        /></a>
+        <figcaption>ecosystem en 200 9.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-quran-compact-ar-1.0.png">
+        <a href="ecosystem/ecosystem-quran-compact-ar-1.0.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-quran-compact-ar-1.0.png"
+            alt="ecosystem quran compact ar 1.0.png"
+        /></a>
+        <figcaption>ecosystem quran compact ar 1.0.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-quran-compact-ar-2.0.png">
+        <a href="ecosystem/ecosystem-quran-compact-ar-2.0.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-quran-compact-ar-2.0.png"
+            alt="ecosystem quran compact ar 2.0.png"
+        /></a>
+        <figcaption>ecosystem quran compact ar 2.0.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-quran-compact-en-1.0.png">
+        <a href="ecosystem/ecosystem-quran-compact-en-1.0.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-quran-compact-en-1.0.png"
+            alt="ecosystem quran compact en 1.0.png"
+        /></a>
+        <figcaption>ecosystem quran compact en 1.0.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-quran-compact-en-2.0.png">
+        <a href="ecosystem/ecosystem-quran-compact-en-2.0.png"
+          ><img
+            loading="lazy"
+            src="ecosystem/ecosystem-quran-compact-en-2.0.png"
+            alt="ecosystem quran compact en 2.0.png"
+        /></a>
+        <figcaption>ecosystem quran compact en 2.0.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-tasbih-ar-1.0.png">
+        <a href="ecosystem/ecosystem-tasbih-ar-1.0.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-tasbih-ar-1.0.png" alt="ecosystem tasbih ar 1.0.png"
+        /></a>
+        <figcaption>ecosystem tasbih ar 1.0.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-tasbih-ar-2.0.png">
+        <a href="ecosystem/ecosystem-tasbih-ar-2.0.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-tasbih-ar-2.0.png" alt="ecosystem tasbih ar 2.0.png"
+        /></a>
+        <figcaption>ecosystem tasbih ar 2.0.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-tasbih-en-1.0.png">
+        <a href="ecosystem/ecosystem-tasbih-en-1.0.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-tasbih-en-1.0.png" alt="ecosystem tasbih en 1.0.png"
+        /></a>
+        <figcaption>ecosystem tasbih en 1.0.png</figcaption>
+      </figure>
+      <figure data-name="ecosystem-tasbih-en-2.0.png">
+        <a href="ecosystem/ecosystem-tasbih-en-2.0.png"
+          ><img loading="lazy" src="ecosystem/ecosystem-tasbih-en-2.0.png" alt="ecosystem tasbih en 2.0.png"
+        /></a>
+        <figcaption>ecosystem tasbih en 2.0.png</figcaption>
+      </figure>
+    </div>
+    <details>
+      <summary>Supplied reference boards</summary>
+      <div class="grid references">
+        <figure>
+          <a href="references/board-1.png"
+            ><img loading="lazy" src="references/board-1.png" alt="Owner reference board 1"
+          /></a>
+          <figcaption>Owner reference 1</figcaption>
+        </figure>
+        <figure>
+          <a href="references/board-2.png"
+            ><img loading="lazy" src="references/board-2.png" alt="Owner reference board 2"
+          /></a>
+          <figcaption>Owner reference 2</figcaption>
+        </figure>
+        <figure>
+          <a href="references/board-3.png"
+            ><img loading="lazy" src="references/board-3.png" alt="Owner reference board 3"
+          /></a>
+          <figcaption>Owner reference 3</figcaption>
+        </figure>
+        <figure>
+          <a href="references/board-4.png"
+            ><img loading="lazy" src="references/board-4.png" alt="Owner reference board 4"
+          /></a>
+          <figcaption>Owner reference 4</figcaption>
+        </figure>
+        <figure>
+          <a href="references/board-5.png"
+            ><img loading="lazy" src="references/board-5.png" alt="Owner reference board 5"
+          /></a>
+          <figcaption>Owner reference 5</figcaption>
+        </figure>
+        <figure>
+          <a href="references/board-6.png"
+            ><img loading="lazy" src="references/board-6.png" alt="Owner reference board 6"
+          /></a>
+          <figcaption>Owner reference 6</figcaption>
+        </figure>
+      </div>
+    </details>
+    <p>
+      Physical launcher/OEM placement, TalkBack and total-process battery/memory acceptance remain separate from
+      emulator geometry. The full report records remaining workflow differences.
+    </p>
+  </main>
+  <script>
+    document.querySelector("#filter").addEventListener("change", (event) => {
+      document.querySelectorAll("[data-name]").forEach((card) => {
+        card.hidden = !card.dataset.name.includes(event.target.value);
+      });
+    });
+  </script>
+</html>

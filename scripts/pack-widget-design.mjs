@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { packResponsivePrayer } from "./pack-widget-responsive.mjs";
 
 const require = createRequire(import.meta.url);
 const css = readFileSync("src/styles/theme/tokens.css", "utf8");
@@ -21,7 +22,20 @@ const output = (path, content) => {
     if (readFileSync(path, "utf8") !== content) throw new Error(`Stale native widget design: ${path}`);
   } else writeFileSync(path, content);
 };
+const mixColor = (base, tint, ratio) =>
+  "#" +
+  [0, 1, 2]
+    .map((i) =>
+      Math.round(
+        parseInt(base.slice(1 + i * 2, 3 + i * 2), 16) * (1 - ratio) +
+          parseInt(tint.slice(1 + i * 2, 3 + i * 2), 16) * ratio,
+      )
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("");
 const palettes = {};
+packResponsivePrayer(output);
 for (const mode of ["light", "dark", "midnight"]) {
   const block = css.match(new RegExp(`\\.theme-${mode}\\s*\\{([^}]+)\\}`))?.[1];
   if (!block) throw new Error(`Missing app theme: ${mode}`);
@@ -53,47 +67,137 @@ output(
       .join("\n") +
     "\n</resources>\n",
 );
+const paperDrawable = (mode, colors, focused) => {
+  const gradient = `<gradient android:angle="135" android:startColor="${mixColor(colors.surface, colors.tile, 0.22)}" android:centerColor="${colors.surface}" android:endColor="${mixColor(colors.surface, colors.tile, 0.08)}"/>`;
+  if (focused) {
+    return `<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="http://schemas.android.com/apk/res/android">${gradient}<corners android:radius="20dp"/><stroke android:width="3dp" android:color="${colors.primary}"/></shape>\n`;
+  }
+  const outer =
+    mode === "light"
+      ? `<item><shape><corners android:radius="20dp"/><solid android:color="${mixColor(colors.border, colors.surface, 0.25)}"/></shape></item>`
+      : `<item><shape><corners android:radius="20dp"/><solid android:color="#66${colors.border.slice(1)}"/></shape></item><item android:top="1dp" android:left="1dp" android:right="1dp" android:bottom="1dp"><shape><corners android:radius="19dp"/><solid android:color="${mixColor(colors.surface, colors.foreground, 0.14)}"/></shape></item>`;
+  const insetTop = mode === "light" ? "1dp" : "2dp";
+  return `<?xml version="1.0" encoding="utf-8"?>\n<layer-list xmlns:android="http://schemas.android.com/apk/res/android">${outer}<item android:top="${insetTop}" android:left="1dp" android:right="1dp" android:bottom="1dp"><shape>${gradient}<corners android:radius="19dp"/></shape></item></layer-list>\n`;
+};
 for (const [mode, colors] of Object.entries(palettes)) {
+  output(`android/app/src/main/res/drawable/widget_paper_${mode}.xml`, paperDrawable(mode, colors, false));
+  output(`android/app/src/main/res/drawable/widget_paper_focus_${mode}.xml`, paperDrawable(mode, colors, true));
   for (const [name, fill, stroke, radius] of [
-    ["paper", colors.surface, null, 24],
     ["rail_surface", colors.surface, colors.border, 20],
     ["rail_focus", colors.surface, colors.primary, 20],
-    ["tile", colors.tile, null, 16],
-    ["selected", colors.tile, colors.primary, 16],
-    ["button", colors.primary, null, 16],
-    ["focus", colors.tile, colors.primary, 16],
-    ["paper_focus", colors.surface, colors.primary, 24],
+    ["tile", colors.tile, null, 14],
+    ["tile_pressed", mixColor(colors.tile, colors.border, 0.2), null, 14],
+    ["selected", colors.tile, colors.primary, 14],
+    ["selected_pressed", mixColor(colors.tile, colors.border, 0.2), colors.primary, 14],
+    ["button", colors.primary, null, 12],
+    ["button_pressed", mixColor(colors.primary, "#000000", 0.14), null, 12],
+    ["focus", colors.tile, colors.primary, 14],
+    ["focus_table", "#00000000", colors.primary, 10],
     ["glass", "#cc" + colors.surface.slice(1), "#55" + colors.border.slice(1), 24],
-    ["glass_tile", "#55" + colors.tile.slice(1), null, 16],
-    ["glass_selected", "#88" + colors.tile.slice(1), colors.primary, 16],
+    ["glass_tile", "#55" + colors.tile.slice(1), null, 14],
+    ["glass_tile_pressed", "#77" + colors.tile.slice(1), null, 14],
+    ["glass_selected", "#88" + colors.tile.slice(1), colors.primary, 14],
+    ["glass_selected_pressed", "#aa" + colors.tile.slice(1), colors.primary, 14],
     ["quiet", "#00000000", null, 16],
-    ["button_focus", colors.primary, colors.on_primary, 16],
+    ["quiet_pressed", (mode === "light" ? "#1f" : "#28") + colors.primary.slice(1), null, 10],
+    ["button_focus", colors.primary, colors.on_primary, 12],
+    ["prayer_tile", colors.primary, null, 14],
+    ["prayer_tile_pressed", mixColor(colors.primary, "#000000", 0.14), null, 14],
+    ["prayer_tile_focus", colors.primary, colors.on_primary, 14],
+    ["prayer_table_tile", colors.primary, null, 10],
+    ["prayer_table_tile_pressed", mixColor(colors.primary, "#000000", 0.14), null, 10],
+    ["prayer_table_tile_focus", colors.primary, colors.on_primary, 10],
+    [
+      "meta_badge",
+      (mode === "light" ? "#1e" : "#22") + colors.accent.slice(1),
+      (mode === "light" ? "#26" : "#2e") + colors.border.slice(1),
+      7,
+    ],
+    [
+      "countdown_pill",
+      (mode === "light" ? "#1a" : "#28") + colors.accent.slice(1),
+      (mode === "light" ? "#55" : "#66") + colors.primary.slice(1),
+      11,
+    ],
+    ["strip_tray", mode === "light" ? "#99" + colors.tile.slice(1) : "#55" + colors.background.slice(1), null, 14],
+    ["table_tray", mode === "light" ? "#cc" + colors.surface.slice(1) : "#55" + colors.background.slice(1), null, 14],
+    [
+      "row_alt",
+      mode === "light" ? "#8c" + mixColor(colors.tile, colors.border, 0.14).slice(1) : "#40" + colors.tile.slice(1),
+      null,
+      8,
+    ],
   ]) {
+    const isButton =
+      name === "button" ||
+      name === "button_focus" ||
+      name === "prayer_tile" ||
+      name === "prayer_tile_focus" ||
+      name === "prayer_table_tile" ||
+      name === "prayer_table_tile_focus";
+    const fillXml = isButton
+      ? `<gradient android:angle="270" android:startColor="${mixColor(colors.primary, colors.accent, mode === "light" ? 0.34 : 0.22)}" android:endColor="${mixColor(colors.primary, colors.accent, mode === "light" ? 0.06 : 0)}"/>`
+      : `<solid android:color="${fill}"/>`;
+    const strokeWidth = name.includes("focus")
+      ? 3
+      : name.includes("selected") || name === "countdown_pill"
+        ? 1
+        : name === "meta_badge"
+          ? 0.75
+          : 1.5;
     output(
       `android/app/src/main/res/drawable/widget_${name}_${mode}.xml`,
-      `<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="${fill}"/><corners android:radius="${radius}dp"/>${stroke ? `<stroke android:width="${name.includes("focus") ? 3 : name.includes("selected") ? 1 : 1.5}dp" android:color="${stroke}"/>` : ""}</shape>\n`,
+      `<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="http://schemas.android.com/apk/res/android">${fillXml}<corners android:radius="${radius}dp"/>${stroke ? `<stroke android:width="${strokeWidth}dp" android:color="${stroke}"/>` : ""}</shape>\n`,
     );
   }
   output(
     `android/app/src/main/res/drawable/widget_action_${mode}.xml`,
-    `<?xml version="1.0" encoding="utf-8"?>\n<selector xmlns:android="http://schemas.android.com/apk/res/android"><item android:state_focused="true" android:drawable="@drawable/widget_button_focus_${mode}"/><item android:state_pressed="true" android:drawable="@drawable/widget_button_focus_${mode}"/><item android:drawable="@drawable/widget_button_${mode}"/></selector>\n`,
+    `<?xml version="1.0" encoding="utf-8"?>\n<selector xmlns:android="http://schemas.android.com/apk/res/android"><item android:state_focused="true" android:drawable="@drawable/widget_button_focus_${mode}"/><item android:state_pressed="true" android:drawable="@drawable/widget_button_pressed_${mode}"/><item android:drawable="@drawable/widget_button_${mode}"/></selector>\n`,
   );
-  for (const [name, normal, focused] of [
-    ["rail_action", "rail_surface", "rail_focus"],
-    ["tile_action", "tile", "focus"],
-    ["selected_action", "selected", "focus"],
-    ["glass_action", "glass", "paper_focus"],
-    ["glass_tile_action", "glass_tile", "focus"],
-    ["glass_selected_action", "glass_selected", "focus"],
-    ["quiet_action", "quiet", "focus"],
-    ["paper_action", "paper", "paper_focus"],
+  for (const [name, normal, pressed, focused] of [
+    ["rail_action", "rail_surface", "rail_surface", "rail_focus"],
+    ["tile_action", "tile", "tile_pressed", "focus"],
+    ["selected_action", "selected", "selected_pressed", "focus"],
+    ["glass_action", "glass", "glass", "paper_focus"],
+    ["glass_tile_action", "glass_tile", "glass_tile_pressed", "focus"],
+    ["glass_selected_action", "glass_selected", "glass_selected_pressed", "focus"],
+    ["quiet_action", "quiet", "quiet_pressed", "focus"],
+    ["paper_action", "paper", "paper", "paper_focus"],
+    ["prayer_active", "prayer_tile", "prayer_tile_pressed", "prayer_tile_focus"],
+    ["prayer_table_active", "prayer_table_tile", "prayer_table_tile_pressed", "prayer_table_tile_focus"],
+    ["table_row_action", "quiet", "quiet_pressed", "focus_table"],
   ]) {
     output(
       `android/app/src/main/res/drawable/widget_${name}_${mode}.xml`,
-      `<?xml version="1.0" encoding="utf-8"?>\n<selector xmlns:android="http://schemas.android.com/apk/res/android"><item android:state_focused="true" android:drawable="@drawable/widget_${focused}_${mode}"/><item android:state_pressed="true" android:drawable="@drawable/widget_${focused}_${mode}"/><item android:drawable="@drawable/widget_${normal}_${mode}"/></selector>\n`,
+      `<?xml version="1.0" encoding="utf-8"?>\n<selector xmlns:android="http://schemas.android.com/apk/res/android"><item android:state_focused="true" android:drawable="@drawable/widget_${focused}_${mode}"/><item android:state_pressed="true" android:drawable="@drawable/widget_${pressed}_${mode}"/><item android:drawable="@drawable/widget_${normal}_${mode}"/></selector>\n`,
     );
   }
 }
+// A native level drawable updates only progress, without regenerating bitmaps.
+for (const [mode, colors] of Object.entries(palettes)) {
+  const track = (mode === "light" ? "#55" : "#40") + colors.border.slice(1);
+  const start =
+    mode === "light" ? mixColor(colors.primary, colors.accent, 0.38) : mixColor(colors.primary, colors.accent, 0.25);
+  const end = mode === "light" ? mixColor(colors.primary, colors.accent, 0.85) : colors.accent;
+  output(
+    `android/app/src/main/res/drawable/widget_progress_${mode}.xml`,
+    `<?xml version="1.0" encoding="utf-8"?>\n<layer-list xmlns:android="http://schemas.android.com/apk/res/android"><item><shape><corners android:radius="2dp"/><solid android:color="${track}"/></shape></item><item><clip android:clipOrientation="horizontal" android:gravity="start"><shape><corners android:radius="2dp"/><gradient android:angle="0" android:startColor="${start}" android:endColor="${end}"/></shape></clip></item></layer-list>\n`,
+  );
+  const { DotsHorizontal } = require("@untitledui/icons/DotsHorizontal");
+  const dotsSvg = renderToStaticMarkup(createElement(DotsHorizontal));
+  const dotsMatch = dotsSvg.match(/<path\b[^>]*\bd="([^"]+)"/);
+  if (!dotsMatch) throw new Error("Missing DotsHorizontal path");
+  const dotsData = dotsMatch[1];
+  const splitIdx = dotsData.indexOf("m");
+  if (splitIdx <= 0) throw new Error("Unexpected DotsHorizontal subpath structure");
+  const centerDot = dotsData.slice(0, splitIdx);
+  const outerDots = "M12 13" + dotsData.slice(splitIdx);
+  output(
+    `android/app/src/main/res/drawable/widget_icon_options_${mode}.xml`,
+    `<?xml version="1.0" encoding="utf-8"?>\n<!-- Official Untitled UI DotsHorizontal; center accent for quiet widget affordance. -->\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:pathData="${outerDots}" android:fillColor="@android:color/transparent" android:strokeColor="#80${colors.muted.slice(1)}" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"/><path android:pathData="${centerDot}" android:fillColor="@android:color/transparent" android:strokeColor="${colors.primary}" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"/></vector>\n`,
+  );
+}
+
 // Preserve the 20x3dp state slot while drawing a quieter 16x2dp capsule.
 output(
   "android/app/src/main/res/drawable/widget_prayer_indicator.xml",
@@ -114,10 +218,12 @@ const names = {
   next: "ArrowRight",
   options: "DotsHorizontal",
   location: "MarkerPin01",
+  calendar: "Calendar",
   expand: "ChevronDown",
   collapse: "ChevronUp",
   sun: "Sun",
   cloud_sun: "CloudSun01",
+  undo: "ReverseLeft",
 };
 for (const [name, exported] of Object.entries(names)) {
   const { [exported]: Icon } = require(`@untitledui/icons/${exported}`);
@@ -170,9 +276,10 @@ output(
   </LinearLayout>
   <LinearLayout android:id="@+id/widget_prayer_row" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:minHeight="92dp" android:orientation="horizontal" android:baselineAligned="false">${railCells}
   </LinearLayout>
+  <ImageView android:id="@+id/widget_progress" android:layout_width="match_parent" android:layout_height="3dp" android:layout_marginTop="6dp" android:scaleType="fitXY" android:visibility="gone" android:importantForAccessibility="no"/>
   <FrameLayout android:id="@+id/widget_rail_footer" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:layoutDirection="ltr" android:visibility="gone">
    <TextView android:id="@+id/widget_details" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center_vertical" android:paddingEnd="48dp" android:textSize="13sp" android:layoutDirection="ltr" android:gravity="left"/>
-   <ImageButton android:id="@+id/widget_configure" android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="end|center_vertical" android:padding="14dp" android:src="@drawable/widget_icon_options" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/widget_configure"/>
+   <ImageButton android:id="@+id/widget_configure" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="end|center_vertical" android:padding="8dp" android:src="@drawable/widget_icon_options" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/widget_configure"/>
   </FrameLayout>
  </LinearLayout>
 </FrameLayout>
@@ -358,13 +465,17 @@ for (const layout of [
     '$1android:layout_height="wrap_content"',
   );
   source = source.replace(
+    /(<FrameLayout android:id="@\+id\/widget_card"[^>]*?)android:layout_height="match_parent"/,
+    '$1android:layout_height="wrap_content"',
+  );
+  source = source.replace(
     /(<LinearLayout android:id="@\+id\/routine_cell_[0-3]"[^>]*?)android:layout_height="match_parent"/g,
     '$1android:layout_height="wrap_content" android:minHeight="72dp"',
   );
   if (layout === "tasbih")
     source = source.replace(
       /(<FrameLayout android:id="@\+id\/widget_counter_frame"[^>]*?)android:layout_height="wrap_content"/,
-      '$1android:layout_height="108dp"',
+      '$1android:layout_height="88dp"',
     );
   if (layout === "prayer") {
     const start = source.lastIndexOf(
@@ -387,4 +498,22 @@ for (const layout of [
       );
   }
   output(`android/app/src/main/res/layout/widget_${layout}_dense.xml`, source);
+}
+
+// Launcher previews describe their own family; live previews use the native gallery.
+for (const [name, title] of Object.entries({
+  dhikr: "widget_dhikr_now",
+  ayah: "widget_ayah",
+  dailycompanion: "widget_companion",
+  afterprayer: "widget_after_prayer",
+})) {
+  output(
+    `android/app/src/main/res/layout/widget_preview_${name}.xml`,
+    `<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp" android:background="@drawable/widget_paper_light">
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/${title}" android:textSize="20sp" android:textColor="@color/widget_light_foreground" android:textStyle="bold"/>
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/widget_continue" android:textSize="14sp" android:textColor="@color/widget_light_primary"/>
+</LinearLayout>
+`,
+  );
 }

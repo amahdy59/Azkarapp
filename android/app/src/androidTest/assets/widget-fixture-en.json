@@ -50,7 +50,27 @@
           "at": 1796055420000,
           "route": "#/prayer/isha"
         }
-      ]
+      ],
+      "supportingTimes": {
+        "dhuhaEnd": 1796031360000,
+        "nightMidpoint": 1796072310000,
+        "lastThirdStart": 1796079580000,
+        "nextFajr": 1796094120000
+      },
+      "dhuha": {
+        "id": "dhuha",
+        "label": "Dhuha ≈",
+        "time": "6:53 AM",
+        "at": 1796014380000,
+        "route": "#/home"
+      },
+      "sunrise": {
+        "id": "sunrise",
+        "label": "Sunrise",
+        "time": "6:33 AM",
+        "at": 1796013180000,
+        "route": "#/home"
+      }
     },
     {
       "from": 1796076000000,
@@ -93,7 +113,27 @@
           "at": 1796141820000,
           "route": "#/prayer/isha"
         }
-      ]
+      ],
+      "supportingTimes": {
+        "dhuhaEnd": 1796117760000,
+        "nightMidpoint": 1796158710000,
+        "lastThirdStart": 1796165980000,
+        "nextFajr": 1796180520000
+      },
+      "dhuha": {
+        "id": "dhuha",
+        "label": "Dhuha ≈",
+        "time": "6:53 AM",
+        "at": 1796100780000,
+        "route": "#/home"
+      },
+      "sunrise": {
+        "id": "sunrise",
+        "label": "Sunrise",
+        "time": "6:33 AM",
+        "at": 1796099580000,
+        "route": "#/home"
+      }
     },
     {
       "from": 1796162400000,
@@ -136,7 +176,27 @@
           "at": 1796228220000,
           "route": "#/prayer/isha"
         }
-      ]
+      ],
+      "supportingTimes": {
+        "dhuhaEnd": 1796204160000,
+        "nightMidpoint": 1796245140000,
+        "lastThirdStart": 1796252420000,
+        "nextFajr": 1796266980000
+      },
+      "dhuha": {
+        "id": "dhuha",
+        "label": "Dhuha ≈",
+        "time": "6:54 AM",
+        "at": 1796187240000,
+        "route": "#/home"
+      },
+      "sunrise": {
+        "id": "sunrise",
+        "label": "Sunrise",
+        "time": "6:34 AM",
+        "at": 1796186040000,
+        "route": "#/home"
+      }
     },
     {
       "from": 1796248800000,
@@ -179,7 +239,27 @@
           "at": 1796314620000,
           "route": "#/prayer/isha"
         }
-      ]
+      ],
+      "supportingTimes": {
+        "dhuhaEnd": 1796290620000,
+        "nightMidpoint": 1796331570000,
+        "lastThirdStart": 1796338860000,
+        "nextFajr": 1796353440000
+      },
+      "dhuha": {
+        "id": "dhuha",
+        "label": "Dhuha ≈",
+        "time": "6:55 AM",
+        "at": 1796273700000,
+        "route": "#/home"
+      },
+      "sunrise": {
+        "id": "sunrise",
+        "label": "Sunrise",
+        "time": "6:35 AM",
+        "at": 1796272500000,
+        "route": "#/home"
+      }
     },
     {
       "from": 1796335200000,
@@ -222,7 +302,27 @@
           "at": 1796401020000,
           "route": "#/prayer/isha"
         }
-      ]
+      ],
+      "supportingTimes": {
+        "dhuhaEnd": 1796377020000,
+        "nightMidpoint": 1796417970000,
+        "lastThirdStart": 1796425260000,
+        "nextFajr": 1796439840000
+      },
+      "dhuha": {
+        "id": "dhuha",
+        "label": "Dhuha ≈",
+        "time": "6:56 AM",
+        "at": 1796360160000,
+        "route": "#/home"
+      },
+      "sunrise": {
+        "id": "sunrise",
+        "label": "Sunrise",
+        "time": "6:36 AM",
+        "at": 1796358960000,
+        "route": "#/home"
+      }
     },
     {
       "from": 1796421600000,
@@ -265,7 +365,27 @@
           "at": 1796487420000,
           "route": "#/prayer/isha"
         }
-      ]
+      ],
+      "supportingTimes": {
+        "dhuhaEnd": 1796463480000,
+        "nightMidpoint": 1796504400000,
+        "lastThirdStart": 1796511700000,
+        "nextFajr": 1796526300000
+      },
+      "dhuha": {
+        "id": "dhuha",
+        "label": "Dhuha ≈",
+        "time": "6:57 AM",
+        "at": 1796446620000,
+        "route": "#/home"
+      },
+      "sunrise": {
+        "id": "sunrise",
+        "label": "Sunrise",
+        "time": "6:37 AM",
+        "at": 1796445420000,
+        "route": "#/home"
+      }
     },
     {
       "from": 1796508000000,
@@ -308,7 +428,27 @@
           "at": 1796573820000,
           "route": "#/prayer/isha"
         }
-      ]
+      ],
+      "supportingTimes": {
+        "dhuhaEnd": 1796549880000,
+        "nightMidpoint": 1796590830000,
+        "lastThirdStart": 1796598140000,
+        "nextFajr": 1796612760000
+      },
+      "dhuha": {
+        "id": "dhuha",
+        "label": "Dhuha ≈",
+        "time": "6:57 AM",
+        "at": 1796533020000,
+        "route": "#/home"
+      },
+      "sunrise": {
+        "id": "sunrise",
+        "label": "Sunrise",
+        "time": "6:37 AM",
+        "at": 1796531820000,
+        "route": "#/home"
+      }
     },
     {
       "from": 1796594400000,
@@ -351,7 +491,27 @@
           "at": 1796660280000,
           "route": "#/prayer/isha"
         }
-      ]
+      ],
+      "supportingTimes": {
+        "dhuhaEnd": 1796636280000,
+        "nightMidpoint": 1796677230000,
+        "lastThirdStart": 1796684540000,
+        "nextFajr": 1796699160000
+      },
+      "dhuha": {
+        "id": "dhuha",
+        "label": "Dhuha ≈",
+        "time": "6:58 AM",
+        "at": 1796619480000,
+        "route": "#/home"
+      },
+      "sunrise": {
+        "id": "sunrise",
+        "label": "Sunrise",
+        "time": "6:38 AM",
+        "at": 1796618280000,
+        "route": "#/home"
+      }
     }
   ],
   "showProgress": true,
@@ -361,37 +521,68 @@
       "label": "Morning Azkar",
       "complete": true,
       "validUntil": 1796076000000,
-      "route": "#/azkar/morning"
+      "route": "#/azkar/morning/1?mode=complete",
+      "progress": {
+        "done": 0,
+        "total": 24
+      },
+      "started": false
     },
     {
       "id": "evening",
       "label": "Evening Azkar",
       "complete": false,
       "validUntil": 1796076000000,
-      "route": "#/azkar/evening"
+      "route": "#/azkar/evening/1?mode=complete",
+      "progress": {
+        "done": 0,
+        "total": 23
+      },
+      "started": false
     },
     {
       "id": "before_sleep",
       "label": "Sleep Azkar",
       "complete": false,
       "validUntil": 1796090400000,
-      "route": "#/azkar/before-sleep"
+      "route": "#/azkar/before-sleep/1?mode=complete",
+      "progress": {
+        "done": 0,
+        "total": 18
+      },
+      "started": false
     },
     {
       "id": "quran",
       "label": "Quran Wird",
       "complete": false,
       "validUntil": 1796076000000,
-      "route": "#/quran/42"
+      "route": "#/quran/42",
+      "progress": {
+        "done": 0,
+        "total": 0
+      }
     }
   ],
   "quran": {
     "title": "Surah Al-Baqarah",
     "page": "Page 42",
     "juz": "Juz 3",
-    "route": "#/quran/42"
+    "route": "#/quran/42",
+    "progress": {
+      "done": 0,
+      "total": 0
+    },
+    "validUntil": 1796076000000
   },
   "counter": {
+    "style": "minimal",
+    "rawCount": 12,
+    "rawTarget": 33,
+    "laps": 0,
+    "dayKey": "2026-11-30",
+    "expiresAt": 1796076000000,
+    "ownerScope": "84983c60f7daadc1cb8698621f802c0d9f9a3c3c295c810748fb048115c186ec",
     "count": "12",
     "target": "33",
     "zikrId": "auth_subhanallah_wabihamdihi"
@@ -402,5 +593,6 @@
       "until": 1796594400000,
       "id": "N02"
     }
-  ]
+  ],
+  "previousPrayerAt": 1795969020000
 }
