@@ -1,33 +1,104 @@
-/* Coloured source ink retains its verified paper contrast during selection.
-   Shape/underline emphasis conveys following without painting over rule hues. */
+[data-qcf-edition="v4-tajweed"] {
+  --tj-ayah: color-mix(in srgb, #d4af37 11%, transparent);
+  --tj-word: color-mix(in srgb, #d4af37 19%, transparent);
+}
+.mushaf-reader-viewer[data-theme="light"] [data-qcf-edition="v4-tajweed"] {
+  --tj-ayah: color-mix(in srgb, #b45309 9%, transparent);
+  --tj-word: color-mix(in srgb, #b45309 14%, transparent);
+}
 [data-qcf-edition="v4-tajweed"] [data-ayah-key] {
-  background: transparent !important;
+  color: inherit;
+  background: transparent;
 }
 [data-qcf-edition="v4-tajweed"] [data-playback-word="true"] {
-  text-decoration: underline;
-  text-decoration-color: var(--mushaf-ink);
+  text-decoration: underline var(--mushaf-ink) 0.09em;
   text-underline-offset: 0.2em;
 }
-[data-qcf-edition="v4-tajweed"] [data-word-active="true"] {
-  outline: 2px solid var(--primary);
+[data-qcf-edition="v4-tajweed"]:not([data-tajweed-highlight="none"]) [data-playback-word="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--mushaf-ink);
+  border-radius: 0.16em;
+}
+[data-qcf-edition="v4-tajweed"]:is([data-tajweed-highlight="ayah"], [data-tajweed-highlight="word-ayah"])
+  :is([data-tajweed-ayah-active="true"], [data-study-selected="true"], [data-playback-verse]) {
+  background: var(--tj-ayah);
+  border-radius: 0.14em;
+}
+[data-qcf-edition="v4-tajweed"]:is([data-tajweed-highlight="word"], [data-tajweed-highlight="word-ayah"])
+  :is([data-word-active="true"], [data-tajweed-occurrence-active="true"]) {
+  background: var(--tj-word) !important;
+  box-shadow: inset 0 0 0 1.5px var(--primary);
+  border-radius: 0.16em;
+}
+[data-qcf-edition="v4-tajweed"][data-tajweed-highlight="letter"]
+  :is([data-word-active="true"], [data-tajweed-occurrence-active="true"]) {
+  text-decoration: underline solid 2px var(--primary);
+  text-underline-offset: 0.18em;
+  border-radius: 0.16em;
+}
+[data-qcf-edition="v4-tajweed"]:not([data-tajweed-highlight="none"]) [data-tajweed-occurrence="true"] {
+  text-decoration: underline dotted 1.5px color-mix(in srgb, var(--primary) 70%, transparent);
+  text-underline-offset: 0.18em;
+}
+.mushaf-tajweed-tabs > [aria-selected="true"] {
+  background: var(--card);
+  box-shadow: inset 0 -2px var(--primary);
+}
+.mushaf-tajweed-guide-surface button:focus-visible {
+  outline: 3px solid var(--ring);
   outline-offset: 2px;
 }
-
-/* Meaning selection uses the reader's ink and paper without covering its marks. */
-.mushaf-page-canvas [data-word-active="true"] {
-  background-color: color-mix(in srgb, var(--primary) 12%, var(--mushaf-paper)) !important;
-  color: var(--mushaf-ink) !important;
-  text-decoration-color: var(--mushaf-ink) !important;
-  text-decoration-style: solid !important;
-  text-underline-offset: 0.15em;
+.mushaf-tajweed-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-card);
+  background: var(--card);
 }
-[data-qcf-edition="v4-tajweed"] [data-word-active="true"] {
-  background-color: transparent !important;
+.mushaf-tajweed-card[data-focused="true"] {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.mushaf-tajweed-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 34px;
+  min-block-size: 26px;
+  padding-inline: 5px;
+  border-radius: var(--ds-radius-control);
+  border: 1.5px solid currentColor;
+  font: 700 var(--text-xs)/1 var(--font-sans);
+  flex-shrink: 0;
+}
+.mushaf-tajweed-chip {
+  display: inline-flex;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-control);
+  background: var(--muted);
+  color: var(--foreground);
+  font: 600 var(--text-xs)/1.2 var(--font-sans);
+}
+.mushaf-tajweed-chip[data-active="true"] {
+  border-color: var(--primary);
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.mushaf-tajweed-chip[data-solid="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 @media (forced-colors: active) {
-  .mushaf-page-canvas [data-word-active="true"] {
-    background-color: Canvas !important;
-    color: CanvasText !important;
+  [data-qcf-edition="v4-tajweed"] [data-word-active="true"],
+  [data-qcf-edition="v4-tajweed"] [data-tajweed-occurrence-active="true"],
+  .mushaf-tajweed-chip[data-active="true"] {
     outline: 2px solid Highlight;
   }
 }

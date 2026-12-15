@@ -4,7 +4,7 @@ import { studyText } from "../../src/app/i18n/mushafStudy";
 import { t } from "../../src/app/i18n";
 
 /** Drive the public menu, not the removed nested More → Settings handoff. */
-export async function openMushafOptions(page: Page, tab: "view" | "appearance" | "help" = "view") {
+export async function openMushafOptions(page: Page, tab: "view" | "tajweed" | "appearance" | "help" = "view") {
   const trigger = page.locator(
     '[data-testid="mushaf-settings-trigger"]:visible, [data-testid="mushaf-more-actions"]:visible, [data-testid="mushaf-immersive-more"]:visible, [data-testid="bilingual-more-button"]:visible',
   );

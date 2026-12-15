@@ -42,6 +42,7 @@ import type {
   PrayerName,
   PrayerTrackingRecord,
   MushafLayout,
+  MushafTajweedPreferences,
   MushafTextScale,
   MushafToolbarSide,
   MushafTheme,
@@ -504,6 +505,18 @@ function AppContent({
     initialState.mushafToolbarSide ?? "right",
   );
   const [mushafTextScale, setMushafTextScale] = useState<MushafTextScale>(initialState.mushafTextScale ?? "medium");
+  const [mushafTajweed, setMushafTajweed] = useState<MushafTajweedPreferences>(
+    () =>
+      initialState.mushafTajweed ?? {
+        enabled: false,
+        interactive: true,
+        highlightStyle: "word",
+        focusedRules: [],
+        showRuleExplanations: true,
+        followRecitation: true,
+        explanationLanguage: "app",
+      },
+  );
   const [mushafBookmarks, setMushafBookmarks] = useState<number[]>(initialState.mushafBookmarks ?? []);
   const [mushafQuickShortcuts, setMushafQuickShortcuts] = useState(initialState.mushafQuickShortcuts);
   /** Where each multi-page surah was last left, so reopening resumes it. */
@@ -868,6 +881,7 @@ function AppContent({
       mushafLayout,
       mushafToolbarSide,
       mushafTextScale,
+      mushafTajweed,
       mushafBookmarks,
       surahReadingPages,
       mushafVerseBookmarks,
@@ -928,6 +942,7 @@ function AppContent({
       mushafLayout,
       mushafToolbarSide,
       mushafTextScale,
+      mushafTajweed,
       mushafBookmarks,
       surahReadingPages,
       mushafVerseBookmarks,
@@ -1353,6 +1368,7 @@ function AppContent({
     setMushafLayout(state.mushafLayout ?? "auto");
     setMushafToolbarSide(state.mushafToolbarSide ?? "right");
     setMushafTextScale(state.mushafTextScale ?? "medium");
+    if (state.mushafTajweed) setMushafTajweed(state.mushafTajweed);
     setMushafBookmarks(state.mushafBookmarks ?? []);
     setSurahReadingPages(state.surahReadingPages ?? {});
     setMushafVerseBookmarks(state.mushafVerseBookmarks ?? []);
@@ -2722,6 +2738,8 @@ function AppContent({
                     layout: mushafLayout,
                     onSelectLayout: setMushafLayout,
                     onSelectTextScale: setMushafTextScale,
+                    tajweed: mushafTajweed,
+                    onSelectTajweed: setMushafTajweed,
                     toolbarSide: mushafToolbarSide,
                     onSelectToolbarSide: setMushafToolbarSide,
                   }}
@@ -3013,6 +3031,8 @@ function AppContent({
                   setMushafToolbarSide={setMushafToolbarSide}
                   mushafTextScale={mushafTextScale}
                   setMushafTextScale={setMushafTextScale}
+                  mushafTajweed={mushafTajweed}
+                  setMushafTajweed={setMushafTajweed}
                   mushafBookmarks={mushafBookmarks}
                   setMushafBookmarks={setMushafBookmarks}
                   mushafVerseBookmarks={mushafVerseBookmarks}

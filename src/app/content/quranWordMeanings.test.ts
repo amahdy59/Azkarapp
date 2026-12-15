@@ -172,4 +172,20 @@ describe("Quran difficult-word meanings", () => {
       vi.unstubAllGlobals();
     }
   });
+
+  it("lets reviewed glosses win over sourced entries whose Arabic marks differ", async () => {
+    const fetchMock = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ "255": { سِنَةٞ: "نُعاسٌ." } }),
+    }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    try {
+      await loadSurahWordMeanings(2);
+      const entry = getQuranWordMeaningEntry("2:255", "سِنَةٌۭ", 1);
+      expect(entry?.explanationArabic).toBe("نعاس، وهو بداية النوم.");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });

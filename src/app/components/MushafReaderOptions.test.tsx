@@ -116,7 +116,7 @@ describe("combined Mushaf reader options", () => {
     expect(screen.getByText("Reading gestures")).toBeInTheDocument();
     expect(screen.queryByText("Keyboard shortcuts")).not.toBeInTheDocument();
   });
-  it("places Tajweed colours inside the first View tab rather than Appearance", () => {
+  it("places Tajweed colours inside the dedicated Tajweed tab rather than View or Appearance", () => {
     vi.stubGlobal("__TAJWEED_PAGES_ENABLED__", true);
     const onSelect = vi.fn();
     setup({
@@ -131,6 +131,8 @@ describe("combined Mushaf reader options", () => {
       },
     });
     expect(screen.getByRole("tab", { name: "View" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.queryByRole("switch", { name: "Tajweed colours" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "Tajweed" }));
     const toggle = screen.getByRole("switch", { name: "Tajweed colours" });
     expect(toggle).toBeVisible();
     fireEvent.click(toggle);

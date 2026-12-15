@@ -8,6 +8,7 @@ import type {
   DailyHabitCompletion,
   DailyHabitId,
   LocationSettings,
+  MushafTajweedPreferences,
   MushafTextScale,
   MushafTheme,
   PrayerTrackingRecord,
@@ -17,6 +18,9 @@ import type {
   QuranWirdPlan,
   ReminderSettings,
   StoredSession,
+  TajweedExplanationLanguage,
+  TajweedHighlightStyle,
+  TajweedRuleGroupId,
   ThemeMode,
 } from "./types";
 import {
@@ -204,6 +208,15 @@ export const DEFAULT_APP_STATE: AppStateSnapshot = {
   mushafLayout: "auto",
   mushafToolbarSide: "right",
   mushafTextScale: "medium",
+  mushafTajweed: {
+    enabled: false,
+    interactive: true,
+    highlightStyle: "word",
+    focusedRules: [],
+    showRuleExplanations: true,
+    followRecitation: true,
+    explanationLanguage: "app",
+  },
   mushafBookmarks: [],
   mushafQuickShortcuts: normalizeMushafShortcuts(undefined),
   surahReadingPages: {},
@@ -235,6 +248,52 @@ function normalizeMushafTheme(value: unknown): MushafTheme {
 
 function normalizeMushafTextScale(value: unknown): MushafTextScale {
   return value === "small" || value === "large" ? value : "medium";
+}
+
+const VALID_TAJWEED_GROUPS: readonly TajweedRuleGroupId[] = [1, 3, 4, 5, 6, 7, 8, 9];
+const VALID_TAJWEED_HIGHLIGHTS: readonly TajweedHighlightStyle[] = ["none", "letter", "word", "ayah", "word-ayah"];
+
+export const DEFAULT_MUSHAF_TAJWEED_PREFERENCES: MushafTajweedPreferences = {
+  enabled: false,
+  interactive: true,
+  highlightStyle: "word",
+  focusedRules: [],
+  showRuleExplanations: true,
+  followRecitation: true,
+  explanationLanguage: "app",
+};
+
+export function normalizeMushafTajweedPreferences(value: unknown): MushafTajweedPreferences {
+  if (!value || typeof value !== "object") return { ...DEFAULT_MUSHAF_TAJWEED_PREFERENCES, focusedRules: [] };
+  const raw = value as Partial<MushafTajweedPreferences>;
+  const highlightStyle: TajweedHighlightStyle =
+    typeof raw.highlightStyle === "string" &&
+    VALID_TAJWEED_HIGHLIGHTS.includes(raw.highlightStyle as TajweedHighlightStyle)
+      ? (raw.highlightStyle as TajweedHighlightStyle)
+      : DEFAULT_MUSHAF_TAJWEED_PREFERENCES.highlightStyle;
+  const explanationLanguage: TajweedExplanationLanguage =
+    raw.explanationLanguage === "ar" || raw.explanationLanguage === "en" || raw.explanationLanguage === "app"
+      ? raw.explanationLanguage
+      : DEFAULT_MUSHAF_TAJWEED_PREFERENCES.explanationLanguage;
+  const focusedRules = Array.isArray(raw.focusedRules)
+    ? Array.from(
+        new Set(
+          raw.focusedRules.filter(
+            (id): id is TajweedRuleGroupId =>
+              typeof id === "number" && VALID_TAJWEED_GROUPS.includes(id as TajweedRuleGroupId),
+          ),
+        ),
+      ).sort((a, b) => a - b)
+    : [];
+  return {
+    enabled: raw.enabled === true,
+    interactive: raw.interactive !== false,
+    highlightStyle,
+    focusedRules,
+    showRuleExplanations: raw.showRuleExplanations !== false,
+    followRecitation: raw.followRecitation !== false,
+    explanationLanguage,
+  };
 }
 
 function normalizeQuranReadingPosition(value: unknown, fallbackPage = 1): QuranReadingPosition {
@@ -1130,6 +1189,7 @@ export function normalizeAppState(value: unknown, fallbackSavedZikrIds: string[]
     mushafLayout: parsed.mushafLayout === "single" || parsed.mushafLayout === "spread" ? parsed.mushafLayout : "auto",
     mushafToolbarSide: parsed.mushafToolbarSide === "left" ? "left" : "right",
     mushafTextScale: normalizeMushafTextScale(parsed.mushafTextScale),
+    mushafTajweed: normalizeMushafTajweedPreferences(parsed.mushafTajweed),
     mushafBookmarks: Array.isArray(parsed.mushafBookmarks)
       ? Array.from(
           new Set(
@@ -1659,6 +1719,7 @@ export function mergeAppStates(base: AppStateSnapshot, incoming: Partial<AppStat
         : (safeBase.mushafLayout ?? "auto"),
     mushafToolbarSide: (incoming.mushafToolbarSide ?? safeBase.mushafToolbarSide) === "left" ? "left" : "right",
     mushafTextScale: normalizeMushafTextScale(incoming.mushafTextScale ?? safeBase.mushafTextScale),
+    mushafTajweed: normalizeMushafTajweedPreferences(incoming.mushafTajweed ?? safeBase.mushafTajweed),
     mushafBookmarks: Array.from(new Set([...(safeBase.mushafBookmarks ?? []), ...(incoming.mushafBookmarks ?? [])])),
     // A place in a surah is a single value per surah, not a set to union:
     // the newer snapshot is the one that knows where the reader stopped.

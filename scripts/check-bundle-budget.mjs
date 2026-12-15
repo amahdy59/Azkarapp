@@ -32,6 +32,10 @@ import { gzipSync } from "node:zlib";
  * sharing cards, offline page 207 font and Home refinement release.
  * On 2026-12-09 the owner approved 13 MiB for the consolidated release,
  * subject to reviewing its asset growth and preserving the remaining guards.
+ * On 2026-12-15 the owner approved 13.25 MiB (13,568 KiB) for the Tajweed
+ * learning UX release (verified rule guide, bilingual explanations, Color
+ * Guide panel/sheet, and unified contextual popover) while keeping all
+ * per-file, compressed, initial-route, and baseline growth guards intact.
  * All per-file, compressed, initial-route and baseline growth guards remain.
  */
 const limits = {
@@ -41,7 +45,7 @@ const limits = {
   javascriptGzip: 140 * 1024,
   cssGzip: 28 * 1024,
   initialGzip: 250 * 1024,
-  totalOutput: 13 * 1024 * 1024,
+  totalOutput: 13568 * 1024,
   largestFile: 2 * 1024 * 1024,
 };
 /**

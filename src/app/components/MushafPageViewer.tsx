@@ -29,7 +29,12 @@ import {
   type CSSProperties,
 } from "react";
 import "./mushaf-magnification.css";
-import type { AppLanguage, MushafPageTheme, MushafTextScale, TextSizeOption } from "../types";
+import type { AppLanguage, MushafPageTheme, MushafTextScale, TajweedRuleGroupId, TextSizeOption } from "../types";
+import type { MushafTajweedViewerConfig } from "../hooks/useMushafTajweedSession";
+import { isNamedTajweedGroup } from "../content/tajweedRuleGuide";
+import { tajweedMuteColorMatrix } from "../content/tajweedPagePresentation";
+import type { ResolvedWordStudy } from "../hooks/useTajweedWordStudy";
+import { tajweedGuideText } from "../i18n/tajweedGuide";
 import { getQuranWordMeaningEntry, type QuranWordMeaning } from "../content/quranWordMeanings";
 import { t } from "../i18n";
 import { readerOptionsText } from "../i18n/mushafReaderOptions";
@@ -49,7 +54,7 @@ import { alignMushafHeader } from "./mushafHeaderGeometry";
 import { MushafStudyHeaderContext } from "./mushafStudyHeaderContext";
 import { formatNumerals } from "../formatting";
 import { getJuzNumberForPage, getSurahDisplayName, getSurahNumberForPage } from "../content/surahInfo";
-import { QuranWordPopover } from "./QuranWordPopover";
+import { QuranWordPopover, type TajweedWordPopoverData } from "./QuranWordPopover";
 import { shouldReduceMotion, vibrateIfEnabled } from "../motionPreferences";
 import { MushafSurahHeaderArt } from "./MushafSurahHeaderArt";
 import { MushafBismillahArt } from "./MushafBismillahArt";
@@ -70,6 +75,7 @@ export interface MushafWordToken {
   qcfInkHeight?: number;
   qcfPalette?: string;
   qcfFilter?: string;
+  qcfGroups?: number[];
   /** Required when an excerpt spans multiple page-specific fonts. */
   pageNumber?: number;
 }
@@ -206,7 +212,9 @@ function lineHighlight(words: MushafWordToken[], active?: PlaybackWord | null) {
 interface ActiveWord {
   verseKey: string;
   wordPosition: number;
-  meaning: QuranWordMeaning;
+  wordText: string;
+  meaning?: QuranWordMeaning;
+  tajweedGroups?: number[];
   anchor: HTMLElement;
 }
 
@@ -224,9 +232,14 @@ const MushafTextLine = memo(function MushafTextLine({
   highlightedWord,
   justifyCenter = false,
   tajweedWeightFilter,
+  tajweedMuteFilter,
   v2EndFont,
   v2EndStroke,
   baselineOffsetEm = 0,
+  tajweedInteractive = false,
+  tajweedFocusedRules,
+  tajweedActiveOccurrenceKey,
+  tajweedStudyMap,
   onActiveWordChange,
   onAyahAction,
   onAyahContext,
@@ -246,9 +259,14 @@ const MushafTextLine = memo(function MushafTextLine({
   highlightedWord?: PlaybackWord | null;
   justifyCenter?: boolean;
   tajweedWeightFilter?: string;
+  tajweedMuteFilter?: string;
   v2EndFont?: string;
   v2EndStroke?: string;
   baselineOffsetEm?: number;
+  tajweedInteractive?: boolean;
+  tajweedFocusedRules?: readonly TajweedRuleGroupId[];
+  tajweedActiveOccurrenceKey?: string | null;
+  tajweedStudyMap?: ReadonlyMap<string, ResolvedWordStudy>;
   onActiveWordChange: (word: ActiveWord | null) => void;
   onAyahAction?: (verseKey: string) => void;
   onAyahContext?: (verseKey: string) => void;
@@ -341,7 +359,20 @@ const MushafTextLine = memo(function MushafTextLine({
             );
           }
 
-          const wordFilter = [tajweedWeightFilter, w.qcfFilter].filter(Boolean).join(" ") || undefined;
+          const wordKey = `${w.verseKey}:${w.position}`;
+          const isTajweedToken = Boolean(w.qcfFont);
+          const studyEntry = tajweedStudyMap?.get(wordKey);
+          const hasNamedGroups = Boolean(w.qcfGroups?.some(isNamedTajweedGroup));
+          const hasTajweed = Boolean(!readOnly && tajweedInteractive && (hasNamedGroups || studyEntry));
+          const hasMeaning = Boolean(!readOnly && showWordMeanings && meaning);
+          const isFocusedOccurrence = Boolean(
+            tajweedFocusedRules?.length &&
+            w.qcfGroups?.some((g) => tajweedFocusedRules.includes(g as TajweedRuleGroupId)),
+          );
+          const isMutedByFocus = Boolean(tajweedFocusedRules?.length && !isFocusedOccurrence && tajweedMuteFilter);
+          const wordFilter = isMutedByFocus
+            ? [tajweedWeightFilter, tajweedMuteFilter].filter(Boolean).join(" ") || undefined
+            : [tajweedWeightFilter, w.qcfFilter].filter(Boolean).join(" ") || undefined;
           const wordContent =
             useQcfGlyphs && w.qcfCode ? (
               <>
@@ -353,16 +384,52 @@ const MushafTextLine = memo(function MushafTextLine({
             ) : (
               <span className="select-text">{w.text}</span>
             );
+          const isSteppedOccurrence = tajweedActiveOccurrenceKey === wordKey;
+          const isTajweedAyahActive = Boolean(
+            (activeWord && activeWord.verseKey === w.verseKey) ||
+            (tajweedActiveOccurrenceKey && tajweedActiveOccurrenceKey.startsWith(`${w.verseKey}:`)),
+          );
 
-          if (showWordMeanings && meaning) {
+          const tajweedWordAttrs = {
+            "data-study-selected": selectedVerseKey === w.verseKey ? "true" : undefined,
+            "data-tajweed-ayah-active": isTajweedAyahActive ? "true" : undefined,
+            "data-tajweed-occurrence": isFocusedOccurrence ? "true" : undefined,
+            "data-tajweed-occurrence-active": isSteppedOccurrence ? "true" : undefined,
+          };
+
+          if (hasMeaning || hasTajweed) {
             const isOpen = activeWord?.verseKey === w.verseKey && activeWord?.wordPosition === w.position;
             const isSpoken = highlightedWord?.verseKey === w.verseKey && highlightedWord.position === w.position;
+            const nextPayload: ActiveWord = {
+              verseKey: w.verseKey,
+              wordPosition: w.position,
+              wordText: w.text,
+              meaning: hasMeaning ? meaning : undefined,
+              tajweedGroups: w.qcfGroups,
+              anchor: null as unknown as HTMLElement,
+            };
+            const meaningTintStyle =
+              hasMeaning && !isTajweedToken && !isOpen && !isSpoken
+                ? {
+                    color: "color-mix(in srgb, var(--primary) 60%, var(--foreground))",
+                    backgroundColor: "color-mix(in srgb, var(--primary) 10%, transparent)",
+                    borderRadius: "0.15em",
+                  }
+                : undefined;
+            const textDecorationStyle =
+              hasMeaning && !isTajweedToken
+                ? {
+                    textDecorationColor: "color-mix(in srgb, var(--primary) 60%, transparent)",
+                    textDecorationStyle: (isOpen ? "solid" : "dotted") as "solid" | "dotted",
+                  }
+                : undefined;
             return (
               <span
                 key={key}
+                data-word-key={wordKey}
                 data-ayah-key={w.verseKey}
                 data-ayah-selectable={!readOnly && onAyahAction ? "true" : undefined}
-                data-study-selected={selectedVerseKey === w.verseKey ? "true" : undefined}
+                {...tajweedWordAttrs}
                 role="button"
                 tabIndex={0}
                 data-word-active={isOpen ? "true" : undefined}
@@ -370,40 +437,30 @@ const MushafTextLine = memo(function MushafTextLine({
                 data-playback-word={isSpoken ? "true" : undefined}
                 data-playback-verse={highlightedVerseKey === w.verseKey ? w.verseKey : undefined}
                 onClick={(event) => {
-                  onActiveWordChange(
-                    isOpen
-                      ? null
-                      : { verseKey: w.verseKey, wordPosition: w.position, meaning, anchor: event.currentTarget },
-                  );
+                  event.stopPropagation();
+                  onActiveWordChange(isOpen ? null : { ...nextPayload, anchor: event.currentTarget });
                 }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     e.stopPropagation();
-                    onActiveWordChange(
-                      isOpen
-                        ? null
-                        : { verseKey: w.verseKey, wordPosition: w.position, meaning, anchor: e.currentTarget },
-                    );
+                    onActiveWordChange(isOpen ? null : { ...nextPayload, anchor: e.currentTarget });
                   }
                 }}
-                className={`relative inline shrink-0 cursor-pointer appearance-none rounded-sm border-0 p-0 underline underline-offset-4 transition-colors [font:inherit] hover:bg-primary/10 focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
-                  isOpen ? "bg-primary/15 text-foreground" : "text-foreground"
-                }`}
+                className={`relative inline shrink-0 cursor-pointer appearance-none rounded-sm border-0 p-0 transition-colors [font:inherit] hover:bg-primary/10 focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
+                  hasMeaning && !isTajweedToken ? "underline underline-offset-4 " : ""
+                }${isOpen && !isTajweedToken ? "bg-primary/15 text-foreground" : ""}`}
                 style={{
                   lineHeight: "inherit",
                   verticalAlign: "baseline",
-                  ...(!isOpen && !isSpoken
-                    ? {
-                        color: "color-mix(in srgb, var(--primary) 60%, var(--foreground))",
-                        backgroundColor: "color-mix(in srgb, var(--primary) 10%, transparent)",
-                        borderRadius: "0.15em",
-                      }
-                    : {}),
-                  textDecorationColor: "color-mix(in srgb, var(--primary) 60%, transparent)",
-                  textDecorationStyle: isOpen ? "solid" : "dotted",
+                  ...meaningTintStyle,
+                  ...textDecorationStyle,
                 }}
-                aria-label={t(language, "mushaf.wordMeaning", { word: w.text })}
+                aria-label={
+                  hasMeaning && !hasTajweed
+                    ? t(language, "mushaf.wordMeaning", { word: w.text })
+                    : `${tajweedGuideText(language, "popoverHeaderLabel")}: ${w.text}`
+                }
               >
                 {wordContent}
               </span>
@@ -416,9 +473,10 @@ const MushafTextLine = memo(function MushafTextLine({
           return (
             <span
               key={key}
+              data-word-key={wordKey}
               data-ayah-key={w.verseKey}
               data-ayah-selectable={!readOnly && onAyahAction ? "true" : undefined}
-              data-study-selected={selectedVerseKey === w.verseKey ? "true" : undefined}
+              {...tajweedWordAttrs}
               data-playback-verse={isVerseActive ? w.verseKey : undefined}
               data-listening-verse={readOnly ? w.verseKey : undefined}
               data-playback-word={isWordHighlighted ? "true" : undefined}
@@ -956,6 +1014,7 @@ function MushafPageCanvas({
   onJuzClick,
   onPageClick,
   onlySurah,
+  tajweed,
 }: {
   lines: MushafWordToken[][];
   language: AppLanguage;
@@ -989,6 +1048,7 @@ function MushafPageCanvas({
   onJuzClick?: () => void;
   onPageClick?: () => void;
   onlySurah?: number;
+  tajweed?: MushafTajweedViewerConfig;
 }) {
   const isFloating = isFloatingLayout ?? false;
   const sourceWord = lines.flat().find((word) => word.qcfFont);
@@ -1021,17 +1081,22 @@ function MushafPageCanvas({
     () => (v2EndFont && sampleGlyph ? computeV4BaselineOffsetEm(v2EndFont, pageFont, sampleGlyph) : 0),
     [v2EndFont, pageFont, sampleGlyph],
   );
-  const tajweedWeightId = `tajweed-weight-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const svgFilterToken = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const tajweedWeightId = `tajweed-weight-${svgFilterToken}`;
+  const tajweedMuteId = `tajweed-mute-${svgFilterToken}`;
   const tajweedWeightFilter = sourceWord ? `url(#${tajweedWeightId})` : undefined;
+  const tajweedMuteFilter = sourceWord ? `url(#${tajweedMuteId})` : undefined;
   const tajweedWeightOffset =
     theme === "light" ? { x: 0.4, y: 0.25 } : theme === "oled" ? { x: 0.28, y: 0.18 } : { x: 0.35, y: 0.2 };
   const showPageFurnitureHead = !focusMode && showPageIdentity && (Boolean(spreadSide) || !isFloating);
   const showPageFurnitureFoot = !focusMode && showPageIdentity && (Boolean(spreadSide) || !isFloating);
   const [activeWord, setActiveWord] = useState<ActiveWord | null>(null);
+  const tajweedInteractive = tajweed?.interactive ?? false;
+  const tajweedFocusedRules = tajweed?.focusedRules;
 
   useEffect(() => {
-    if (!showWordMeanings) setActiveWord(null);
-  }, [showWordMeanings]);
+    if (!showWordMeanings && !tajweedInteractive) setActiveWord(null);
+  }, [showWordMeanings, tajweedInteractive]);
 
   useEffect(() => {
     setActiveWord(null);
@@ -1109,6 +1174,42 @@ function MushafPageCanvas({
     (key: string) => handlers.current.onAyahContext?.(key, pageNumber),
     [pageNumber],
   );
+  const activeWordKey = activeWord ? `${activeWord.verseKey}:${activeWord.wordPosition}` : null;
+  const resolvedPopoverMeaning = activeWord
+    ? (activeWord.meaning ?? (activeWordKey ? meanings.get(activeWordKey) : undefined))
+    : undefined;
+  const popoverMeanings = useMemo(
+    () => (resolvedPopoverMeaning ? [resolvedPopoverMeaning] : null),
+    [resolvedPopoverMeaning],
+  );
+  const popoverTajweed = useMemo<TajweedWordPopoverData | null>(() => {
+    if (!activeWord || !tajweed?.interactive || !activeWordKey) return null;
+    const study = tajweed.studyMap.get(activeWordKey);
+    const groups = activeWord.tajweedGroups ?? [];
+    if (!study && !groups.some(isNamedTajweedGroup)) return null;
+    const ayahWords =
+      study?.ayahWords ??
+      lines
+        .flat()
+        .filter((w) => !w.isEnd && w.verseKey === activeWord.verseKey)
+        .map((w) => ({ position: w.position, text: w.text }));
+    return {
+      verseKey: activeWord.verseKey,
+      position: activeWord.wordPosition,
+      wordText: activeWord.wordText,
+      theme,
+      groups,
+      studyChapter: study?.chapter,
+      studyRow: study?.row,
+      ayahWords,
+      showExplanations: tajweed.showExplanations,
+      explanationLanguage: tajweed.explanationLanguage,
+      focusedRules: tajweed.focusedRules,
+      onHighlightSimilar: tajweed.onHighlightSimilar,
+      canPlayAudio: tajweed.canPlayWordAudio(activeWord.verseKey),
+      onPlayAudio: tajweed.onPlayWordAudio,
+    };
+  }, [activeWord, activeWordKey, lines, tajweed, theme]);
 
   return (
     <div
@@ -1120,6 +1221,8 @@ function MushafPageCanvas({
       data-mushaf-rendering={useQcfGlyphs ? "qcf-v2" : "unicode-fallback"}
       data-mushaf-page={pageNumber}
       data-qcf-edition={sourceWord ? "v4-tajweed" : undefined}
+      data-tajweed-highlight={sourceWord ? (tajweed?.highlightStyle ?? "word") : undefined}
+      data-tajweed-focused={sourceWord && tajweedFocusedRules?.length ? tajweedFocusedRules.join("-") : undefined}
       tabIndex={readOnly ? undefined : -1}
       role={readOnly ? undefined : "group"}
       aria-label={
@@ -1139,6 +1242,9 @@ function MushafPageCanvas({
                 <feMergeNode in="d" />
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
+            </filter>
+            <filter id={tajweedMuteId} x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
+              <feColorMatrix type="matrix" values={tajweedMuteColorMatrix(theme)} />
             </filter>
           </defs>
         </svg>
@@ -1213,9 +1319,14 @@ function MushafPageCanvas({
                       readOnly={readOnly}
                       highlightedWord={lineHighlight(line.words, highlightedWord)}
                       tajweedWeightFilter={tajweedWeightFilter}
+                      tajweedMuteFilter={tajweedMuteFilter}
                       v2EndFont={v2EndFont}
                       v2EndStroke={v2EndStroke}
                       baselineOffsetEm={baselineOffsetEm}
+                      tajweedInteractive={tajweedInteractive}
+                      tajweedFocusedRules={tajweedFocusedRules}
+                      tajweedActiveOccurrenceKey={tajweed?.activeOccurrenceKey}
+                      tajweedStudyMap={tajweed?.studyMap}
                       onActiveWordChange={handleActiveWordChange}
                       onAyahAction={handleAyahAction}
                       onAyahContext={onAyahContext ? handleAyahContext : undefined}
@@ -1293,9 +1404,14 @@ function MushafPageCanvas({
                     readOnly={readOnly}
                     highlightedWord={lineHighlight(line.words, highlightedWord)}
                     tajweedWeightFilter={tajweedWeightFilter}
+                    tajweedMuteFilter={tajweedMuteFilter}
                     v2EndFont={v2EndFont}
                     v2EndStroke={v2EndStroke}
                     baselineOffsetEm={baselineOffsetEm}
+                    tajweedInteractive={tajweedInteractive}
+                    tajweedFocusedRules={tajweedFocusedRules}
+                    tajweedActiveOccurrenceKey={tajweed?.activeOccurrenceKey}
+                    tajweedStudyMap={tajweed?.studyMap}
                     onActiveWordChange={handleActiveWordChange}
                     onAyahAction={handleAyahAction}
                     onAyahContext={onAyahContext ? handleAyahContext : undefined}
@@ -1312,7 +1428,8 @@ function MushafPageCanvas({
         </div>
       )}
       <QuranWordPopover
-        meanings={activeWord ? [activeWord.meaning] : null}
+        meanings={popoverMeanings}
+        tajweed={popoverTajweed}
         anchorEl={activeWord?.anchor ?? null}
         language={language}
         direction={direction}
@@ -1437,6 +1554,7 @@ export function MushafPageViewer({
   onReadingZoomOpen,
   onReadingZoomChange,
   zoomReplacesFocus = false,
+  tajweed,
 }: {
   lines: MushafWordToken[][];
   language: AppLanguage;
@@ -1524,10 +1642,21 @@ export function MushafPageViewer({
   onReadingZoomOpen?: () => void;
   onReadingZoomChange?: (open: boolean) => void;
   zoomReplacesFocus?: boolean;
+  tajweed?: MushafTajweedViewerConfig;
 }) {
   const magnification = onMagnificationChange ? 100 : requestedMagnification;
   const ayahHover = useAyahHover(String(pageNumber));
   const formattedJuz = `${t(language, "common.juz")} ${formatNumerals(juzNumber, language)}`;
+  const activeOccKey = tajweed?.activeOccurrenceKey;
+  useEffect(() => {
+    if (!activeOccKey) return;
+    const paper = paperRef?.current;
+    if (!paper || paper.scrollHeight <= paper.clientHeight + 1) return;
+    paper.querySelector<HTMLElement>(`[data-word-key="${CSS.escape(activeOccKey)}"]`)?.scrollIntoView({
+      block: "nearest",
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }, [activeOccKey, paperRef, reduceMotion]);
   const meaningFrameRef = useRef<HTMLDivElement>(null);
   const [studyHeaderTarget, setStudyHeaderTarget] = useState<HTMLDivElement | null>(null);
   const hasDesktopFooter = Boolean(desktopFooter);
@@ -2158,6 +2287,7 @@ export function MushafPageViewer({
                 onSurahClick={onSurahClick}
                 onJuzClick={onJuzClick}
                 onPageClick={onPageClick}
+                tajweed={tajweed}
               />
               {facingPage && (
                 <>
@@ -2185,6 +2315,7 @@ export function MushafPageViewer({
                     onSurahClick={onSurahClick}
                     onJuzClick={onJuzClick}
                     onPageClick={onPageClick}
+                    tajweed={tajweed}
                   />
                 </>
               )}

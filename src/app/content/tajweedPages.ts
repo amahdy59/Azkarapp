@@ -419,6 +419,13 @@ async function resolvePage(
     ayahWords: data.ayahWords,
     studyWords: data.words
       .filter((word) => !word.end)
-      .map((word) => ({ key: word.key, text: word.text, groups: word.colourGroups })),
+      .map((word) => ({
+        key: word.key,
+        verse: word.verse,
+        position: word.position,
+        line: word.line,
+        text: word.text,
+        groups: word.colourGroups,
+      })),
   };
 }

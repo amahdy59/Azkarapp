@@ -133,6 +133,10 @@ for (const language of ["ar", "en"] as const)
         .getByRole("tab", { name: readerOptionsText(language, "appearance"), exact: true })
         .click();
       await expect(page.getByTestId("mushaf-theme-option-light")).toBeVisible();
+      await page
+        .getByTestId("mushaf-settings-sheet")
+        .getByRole("tab", { name: readerOptionsText(language, "tajweed"), exact: true })
+        .click();
       // The browser fixture explicitly enables optional source delivery.
       await expect(page.getByTestId("mushaf-tajweed-options")).toBeVisible();
       await expect(page.getByTestId("mushaf-settings-sheet").getByRole("slider")).toHaveCount(0);

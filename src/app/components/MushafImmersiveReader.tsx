@@ -34,6 +34,7 @@ import type {
   AppLanguage,
   MushafLayout,
   MushafPageTheme,
+  MushafTajweedPreferences,
   MushafTextScale,
   MushafTheme,
   MushafToolbarSide,
@@ -41,6 +42,7 @@ import type {
   ThemeMode,
   Zikr,
 } from "../types";
+import { DEFAULT_MUSHAF_TAJWEED_PREFERENCES } from "../state";
 import {
   getReadyMushafPage,
   loadCanonicalAyahText,
@@ -71,6 +73,8 @@ import { MushafStudyPanel, MushafStudySheet, type MushafStudyPanelProps } from "
 import { useMushafPlayback } from "../hooks/useMushafPlayback";
 import { useMushafMeaningsReady } from "../hooks/useMushafMeaningsReady";
 import { useTajweedPages } from "../hooks/useTajweedPages";
+import { useMushafTajweedSession } from "../hooks/useMushafTajweedSession";
+import { MushafTajweedGuide } from "./MushafTajweedGuide";
 export type { SurahAudioControl } from "./MushafToolRail";
 
 interface ResolvedPage {
@@ -94,6 +98,8 @@ export interface MushafSurahSettings {
   layout: MushafLayout;
   onSelectLayout: (layout: MushafLayout) => void;
   onSelectTextScale: (scale: MushafTextScale) => void;
+  tajweed?: MushafTajweedPreferences;
+  onSelectTajweed?: (prefs: MushafTajweedPreferences) => void;
   toolbarSide: MushafToolbarSide;
   onSelectToolbarSide: (side: MushafToolbarSide) => void;
 }
@@ -328,7 +334,16 @@ export function MushafImmersiveReader({
       : null;
   const hasSpread = leftNumber !== null;
   const facingNumber = hasSpread ? (currentPage === rightNumber ? leftNumber : rightNumber) : null;
-  const [tajweedEnabled, setTajweedEnabled] = useState(false);
+  const [localTajweedPrefs, setLocalTajweedPrefs] = useState<MushafTajweedPreferences>(
+    () => mushafSettings?.tajweed ?? DEFAULT_MUSHAF_TAJWEED_PREFERENCES,
+  );
+  const tajweedPrefs = mushafSettings?.tajweed ?? localTajweedPrefs;
+  const updateTajweedPrefs = mushafSettings?.onSelectTajweed ?? setLocalTajweedPrefs;
+  const tajweedEnabled = tajweedPrefs.enabled;
+  const setTajweedEnabled = useCallback(
+    (enabled: boolean) => updateTajweedPrefs({ ...tajweedPrefs, enabled }),
+    [tajweedPrefs, updateTajweedPrefs],
+  );
   const forcedColors = useMediaQuery("(forced-colors: active)");
   const tajweed = useTajweedPages(tajweedEnabled && !forcedColors, currentPage, facingNumber, resolvedTheme);
   const rightTajweed = tajweed.pages.find((page) => page.page === rightNumber);
@@ -541,6 +556,40 @@ export function MushafImmersiveReader({
   }, []);
 
   const lines = useMemo(() => toMushafLines(pageData, rightTajweed), [pageData, rightTajweed]);
+  const facingLines = useMemo(
+    () => (hasSpread && leftResolved ? toMushafLines(leftResolved.data, leftTajweed) : []),
+    [hasSpread, leftResolved, leftTajweed],
+  );
+  const visibleTajweedWords = useMemo(
+    () => [...(rightTajweed?.studyWords ?? []), ...(leftTajweed?.studyWords ?? [])],
+    [rightTajweed?.studyWords, leftTajweed?.studyWords],
+  );
+  const studyPages = useMemo(
+    () =>
+      hasSpread && leftResolved && leftNumber !== null
+        ? [
+            { page: displayPage, lines },
+            { page: leftResolved.page, lines: facingLines },
+          ]
+        : [{ page: displayPage, lines }],
+    [hasSpread, leftResolved, leftNumber, displayPage, lines, facingLines],
+  );
+  const toolbarSide = mushafSettings?.toolbarSide ?? "right";
+  const tajweedSession = useMushafTajweedSession({
+    tajweedEnabled,
+    prefs: tajweedPrefs,
+    setPrefs: updateTajweedPrefs,
+    visiblePageWords: visibleTajweedWords,
+    studyPages,
+    pageKey: `${displayPage}:${hasSpread ? leftResolved?.page : ""}`,
+    audioController: audioController ?? null,
+    playbackTiming: playback.timing,
+    language,
+    direction,
+    theme: resolvedTheme,
+    toolbarSide,
+    panelInset: shell.rail ? mushafRailSpace(shell.railCompact) : 0,
+  });
 
   const { surahName, shortSurahName, juzNumber } = useMemo(() => {
     const juz = getJuzNumberForPage(displayPage);
@@ -575,7 +624,6 @@ export function MushafImmersiveReader({
    * rather than at the ends of the Mushaf, and the page shown as "last" is the
    * surah's last, not 604.
    */
-  const toolbarSide = mushafSettings?.toolbarSide ?? "right";
   const openStudy = () => {
     closeIndex();
     setIsSettingsOpen(false);
@@ -1005,7 +1053,11 @@ export function MushafImmersiveReader({
             isBookmarked={isPageBookmarked}
             useQcfGlyphs={spreadQcf}
             showWordMeanings={wordMeaningsReady}
-            highlightedVerseKey={selectedVerseKey ?? playback.cue.verseKey}
+            highlightedVerseKey={
+              tajweedEnabled && !tajweedPrefs.followRecitation
+                ? selectedVerseKey
+                : (selectedVerseKey ?? playback.cue.verseKey)
+            }
             selectedVerseKey={study.mode ? (study.linked ? study.activeKey : null) : selectedAyah?.key}
             selectionActions={!studyProps && selectedAyah ? selectionActions("compact") : undefined}
             facingContent={
@@ -1016,7 +1068,7 @@ export function MushafImmersiveReader({
                 />
               ) : undefined
             }
-            highlightedWord={playback.cue.word}
+            highlightedWord={tajweedEnabled && !tajweedPrefs.followRecitation ? undefined : playback.cue.word}
             {...(shell.rail && !isFocusMode ? { railContent: toolRail, railSide: toolbarSide } : {})}
             railCompact={shell.railCompact}
             readingSettingsOpen={isSettingsOpen}
@@ -1087,11 +1139,12 @@ export function MushafImmersiveReader({
             focusMode={isFocusMode}
             reduceMotion={reducedMotion}
             textScale={textScale}
+            tajweed={tajweedSession.viewerConfig}
             facingPage={
               hasSpread && leftResolved && leftNumber !== null
                 ? {
                     pageNumber: leftResolved.page,
-                    lines: toMushafLines(leftResolved.data, leftTajweed),
+                    lines: facingLines,
                     useQcfGlyphs: spreadQcf,
                   }
                 : undefined
@@ -1129,10 +1182,17 @@ export function MushafImmersiveReader({
           language,
           enabled: tajweedEnabled,
           onSelect: setTajweedEnabled,
+          preferences: tajweedPrefs,
+          onUpdatePreferences: updateTajweedPrefs,
+          onOpenGuide: () => tajweedSession.setGuideOpen(true),
+          occurrenceCount: tajweedSession.occurrences.length,
+          occurrenceIndex: tajweedSession.occurrenceIndex,
+          onStepOccurrence: tajweedSession.stepOccurrence,
+          audioTimingAvailable: playback.available,
           status: tajweed.status,
           forcedColors,
           onRetry: tajweed.retry,
-          words: [...(rightTajweed?.studyWords ?? []), ...(leftTajweed?.studyWords ?? [])],
+          words: visibleTajweedWords,
           onRemove: async () => {
             setTajweedEnabled(false);
             const service = await import("../content/tajweedPages");
@@ -1165,6 +1225,8 @@ export function MushafImmersiveReader({
         pageNumber={displayPage}
         surahName={surahName}
       />
+
+      <MushafTajweedGuide {...tajweedSession.guideProps} />
 
       <AyahInteractionSheet
         sourceWords={

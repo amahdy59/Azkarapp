@@ -109,6 +109,7 @@ export function buildRemoteSyncSnapshot(state: AppStateSnapshot): RemoteSyncSnap
     mushafLayout: state.mushafLayout,
     mushafToolbarSide: state.mushafToolbarSide,
     mushafTextScale: state.mushafTextScale,
+    mushafTajweed: state.mushafTajweed,
     mushafBookmarks: state.mushafBookmarks,
     surahReadingPages: state.surahReadingPages,
     mushafVerseBookmarks: state.mushafVerseBookmarks,

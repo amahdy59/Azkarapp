@@ -63,7 +63,7 @@ export function syntheticTajweedPage(page = 42, text = "Fixture word", verse = "
     },
   };
 }
-export async function installTajweedFixture(page: Page) {
+export async function installTajweedFixture(page: Page, options?: { firstWordText?: string }) {
   const control = {
     mismatch: false,
     printedVersion: 1,
@@ -76,8 +76,9 @@ export async function installTajweedFixture(page: Page) {
     requests: 0,
     manifests: 0,
   };
+  const baseWord = options?.firstWordText ?? "Fixture word";
   const source = (version: number, pageNumber = 42, verse = "2:255") =>
-    syntheticTajweedPage(pageNumber, version === 1 ? "Fixture word" : "Corrected fixture word", verse);
+    syntheticTajweedPage(pageNumber, version === 1 ? baseWord : "Corrected fixture word", verse);
   // The success fixture binds both editions to the same synthetic glyph metrics.
   await page.route("**/fonts/qcf-v2/*/p42.woff2", async (route) => {
     if (control.offline) return route.abort("internetdisconnected");

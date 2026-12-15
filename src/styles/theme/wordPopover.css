@@ -12,7 +12,7 @@
   z-index: 60;
   width: max-content;
   min-inline-size: 0;
-  max-width: min(18rem, calc(100vw - var(--app-safe-area-left) - var(--app-safe-area-right) - 1.5rem));
+  max-width: min(19rem, calc(100vw - var(--app-safe-area-left) - var(--app-safe-area-right) - 1.5rem));
   max-block-size: calc(100dvh - var(--app-safe-area-top) - var(--app-safe-area-bottom) - 2rem);
   /* Keeps the box off the screen edge when it is clamped. Without it the
      browser parks it flush against the edge on a phone, which reads as
@@ -131,6 +131,27 @@ html [data-dropdown-surface].quran-word-popover {
 .quran-word-popover :is(button:focus-visible, .quran-word-popover-content:focus-visible) {
   outline: 3px solid var(--ring);
   outline-offset: 1px;
+}
+
+.quran-word-popover[data-has-tajweed="true"] {
+  max-width: min(23rem, calc(100vw - var(--app-safe-area-left) - var(--app-safe-area-right) - 1.5rem));
+}
+
+.quran-word-popover-focus-mark {
+  background: color-mix(in srgb, var(--primary) 24%, transparent);
+  color: inherit;
+  border-radius: 0.2em;
+  padding-inline: 0.08em;
+}
+
+.quran-word-popover-tabs {
+  margin-block: 4px 8px;
+}
+.quran-word-popover-tabs > [aria-selected="true"] {
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: inset 0 0 0 1px var(--border-control);
+  font-weight: 700;
 }
 
 /* Caret. Centred under anchor positioning (the popover is anchor-centred);

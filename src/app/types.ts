@@ -423,6 +423,22 @@ export type MushafToolbarSide = "right" | "left";
  */
 export type MushafTextScale = "small" | "medium" | "large";
 
+export type TajweedHighlightStyle = "none" | "letter" | "word" | "ayah" | "word-ayah";
+export type TajweedExplanationLanguage = "app" | AppLanguage;
+
+/** Verified Quran Foundation V4 rule-colour group identifiers rendered in COLRv0 palettes. */
+export type TajweedRuleGroupId = 1 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+
+export interface MushafTajweedPreferences {
+  enabled: boolean;
+  interactive: boolean;
+  highlightStyle: TajweedHighlightStyle;
+  focusedRules: TajweedRuleGroupId[];
+  showRuleExplanations: boolean;
+  followRecitation: boolean;
+  explanationLanguage: TajweedExplanationLanguage;
+}
+
 export type QuranWirdPlanKind =
   "khatmah30" | "daily" | "custom" | "hijriMonth" | "gregorianMonth" | "free" | "repeating";
 
@@ -503,6 +519,8 @@ export interface AppStateSnapshot {
   mushafToolbarSide?: MushafToolbarSide;
   /** Reading type size inside the fixed fifteen-line geometry. */
   mushafTextScale?: MushafTextScale;
+  /** Optional Tajweed colours, interactive learning, and highlighting preferences. */
+  mushafTajweed?: MushafTajweedPreferences;
   /** Bookmarked Mushaf pages (1-604). */
   mushafBookmarks?: number[];
   /** Ordered user-selected Surah/Juz destination identities; an empty list is intentional. */

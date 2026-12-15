@@ -32,5 +32,5 @@ export function useMushafPlayback(
   }, [follow, playingPage, pageNumber, onPage]);
   const pauseFollowing = useCallback(() => setFollow(false), []);
   const toggleFollowing = useCallback(() => setFollow((value) => !value), []);
-  return { cue, follow, available: Boolean(timing), pauseFollowing, toggleFollowing };
+  return { cue, timing, follow, available: Boolean(timing), pauseFollowing, toggleFollowing };
 }

@@ -2,28 +2,108 @@ import "./overlay-surfaces.css";
 import "../../styles/theme/wordPopover.css";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ChevronUp, X } from "./icons";
+import { ChevronUp, Play, X } from "./icons";
 import { type QuranWordMeaning } from "../content/quranWordMeanings";
+import type { StudyChapter, StudyRow } from "../content/tajweedStudy";
+import { tajweedRenderedColor } from "../content/tajweedPagePresentation";
+import {
+  getTajweedGuideEntry,
+  isNamedTajweedGroup,
+  resolveExplanationLanguage,
+  splitWordFocusRuns,
+  studyRuleToGroupId,
+} from "../content/tajweedRuleGuide";
+import { tajweedText, tajweedPrinciple } from "../i18n/tajweed";
+import { tajweedGuideText } from "../i18n/tajweedGuide";
+import { getSurahShortName } from "../content/surahInfo";
 import { formatNumerals } from "../formatting";
 import { t } from "../i18n";
-import type { AppLanguage } from "../types";
+import { QURAN_TEXT_STYLE } from "../quranTypography";
+import type { AppLanguage, MushafPageTheme, TajweedExplanationLanguage, TajweedRuleGroupId } from "../types";
 import { useSafeAreaCollisionPadding } from "../hooks/useSafeAreaCollisionPadding";
 import { useOverlayPresence } from "../hooks/useOverlayPresence";
+import { TajweedSwatch } from "./TajweedOccurrenceBar";
 
-/**
- * The meaning of the word you just tapped, anchored under that word.
- *
- * A bottom sheet answered the question but covered the ayah to do it, so the
- * reader lost the line they were on. Anchoring keeps the word, its context and
- * its gloss in one glance.
- *
- * Exactly one popover exists for the whole passage — Al-Kahf highlights 258
- * words, and rendering a positioned element per word would cost 258 layout
- * boxes to show one. The tapped word stays highlighted, and one viewport
- * measurement places the explanation against it.
- */
+export interface TajweedWordPopoverData {
+  verseKey: string;
+  position: number;
+  wordText: string;
+  theme: MushafPageTheme;
+  groups: number[];
+  studyChapter?: StudyChapter;
+  studyRow?: StudyRow;
+  ayahWords?: readonly { position: number; text: string }[];
+  showExplanations: boolean;
+  explanationLanguage: TajweedExplanationLanguage;
+  focusedRules: readonly TajweedRuleGroupId[];
+  onHighlightSimilar?: (groupIds: TajweedRuleGroupId[], wordKey: string) => void;
+  canPlayAudio?: boolean;
+  onPlayAudio?: (verseKey: string, position: number) => void;
+}
+
+interface RuleChipItem {
+  key: string;
+  groupId: TajweedRuleGroupId | null;
+  symbol: string;
+  name: string;
+  duration?: string;
+  focus?: readonly [number, number];
+  condition?: "stop" | "join" | "source";
+  contextPositions?: number[];
+  explanation?: string;
+}
+
+function buildRuleItems(tajweed: TajweedWordPopoverData, copyLang: AppLanguage): RuleChipItem[] {
+  const isAr = copyLang === "ar";
+  const items: RuleChipItem[] = [];
+  const covered = new Set<number>();
+
+  if (tajweed.studyRow && tajweed.studyChapter) {
+    for (const [idx, rule] of tajweed.studyRow.rules.entries()) {
+      const def = tajweed.studyChapter.definitions[rule.id];
+      if (!def) continue;
+      const gid = studyRuleToGroupId(rule.id);
+      const guide = gid ? getTajweedGuideEntry(gid) : undefined;
+      if (gid) covered.add(gid);
+      items.push({
+        key: `${rule.id}:${idx}`,
+        groupId: gid,
+        symbol: guide ? (isAr ? guide.symbolAr : guide.symbolEn) : "•",
+        name: isAr ? def.ar : def.en,
+        duration: guide ? (isAr ? guide.durationAr : guide.durationEn) : undefined,
+        focus: rule.focus,
+        condition: rule.condition,
+        contextPositions: rule.context.map(([pos]) => pos),
+        explanation: isAr
+          ? def.explanationAr
+          : rule.ayn
+            ? tajweedText("en", "ayn")
+            : tajweedText("en", tajweedPrinciple(rule.id)),
+      });
+    }
+  }
+
+  for (const gid of tajweed.groups) {
+    if (!isNamedTajweedGroup(gid) || covered.has(gid)) continue;
+    const guide = getTajweedGuideEntry(gid);
+    if (!guide) continue;
+    items.push({
+      key: `group-${gid}`,
+      groupId: gid,
+      symbol: isAr ? guide.symbolAr : guide.symbolEn,
+      name: isAr ? guide.nameAr : guide.nameEn,
+      duration: isAr ? guide.durationAr : guide.durationEn,
+      explanation: isAr ? `${guide.summaryAr} ${guide.howToAr}` : `${guide.summaryEn} ${guide.howToEn}`,
+    });
+  }
+
+  return items;
+}
+
+/** Unified contextual popover for Quran word meanings and Tajweed learning notes. */
 export function QuranWordPopover({
   meanings,
+  tajweed,
   anchorEl,
   language,
   direction,
@@ -31,6 +111,7 @@ export function QuranWordPopover({
   onClose,
 }: {
   meanings: QuranWordMeaning[] | null;
+  tajweed?: TajweedWordPopoverData | null;
   anchorEl: HTMLElement | null;
   language: AppLanguage;
   direction: "ltr" | "rtl";
@@ -40,34 +121,36 @@ export function QuranWordPopover({
   const ref = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const [scrollable, setScrollable] = useState(false);
+  const [activeTab, setActiveTab] = useState<"tajweed" | "meaning">("tajweed");
+  const [selectedRuleIdx, setSelectedRuleIdx] = useState(0);
   const description = useId();
-  const closeAndRestore = () => {
-    onClose();
-    anchorEl?.focus({ preventScroll: true });
-  };
   const [fallback, setFallback] = useState<{ top: number; left: number; caret: number; above: boolean } | null>(null);
-  const open = Boolean(meanings?.length && anchorEl);
+  const open = Boolean((meanings?.length || tajweed) && anchorEl);
   const present = useOverlayPresence(open);
-  const [renderedMeanings, setRenderedMeanings] = useState<QuranWordMeaning[] | null>(meanings);
-  const [renderedAnchor, setRenderedAnchor] = useState<HTMLElement | null>(anchorEl);
-  if (open && (renderedMeanings !== meanings || renderedAnchor !== anchorEl)) {
-    setRenderedMeanings(meanings);
-    setRenderedAnchor(anchorEl);
+  const wordIdentity = open ? (tajweed ? `${tajweed.verseKey}:${tajweed.position}` : (meanings?.[0]?.id ?? "")) : null;
+  const [cached, setCached] = useState<{
+    meanings: QuranWordMeaning[] | null;
+    tajweed: TajweedWordPopoverData | null;
+    anchor: HTMLElement | null;
+    identity: string | null;
+  }>({ meanings, tajweed: tajweed ?? null, anchor: anchorEl, identity: wordIdentity });
+  if (open) {
+    const wordChanged = cached.anchor !== anchorEl || cached.identity !== wordIdentity;
+    if (wordChanged || cached.meanings !== meanings || cached.tajweed !== (tajweed ?? null)) {
+      setCached({ meanings, tajweed: tajweed ?? null, anchor: anchorEl, identity: wordIdentity });
+      if (wordChanged) {
+        setActiveTab(tajweed ? "tajweed" : "meaning");
+        setSelectedRuleIdx(0);
+      }
+    }
   }
   const { top: safeTop, right: safeRight, bottom: safeBottom, left: safeLeft } = useSafeAreaCollisionPadding();
 
-  /* One measurement per open, never on scroll. A tooltip that chases the text
-     while it moves is both a jank source and the wrong behaviour; this closes
-     instead.
-     
-     A body portal and viewport coordinates avoid differing CSS-anchor
-     containment across engines and keep blur outside the reading canvas. */
   useLayoutEffect(() => {
     if (!open || !anchorEl || !ref.current) return;
     const measure = () => {
       if (!ref.current) return;
       const word = anchorEl.getBoundingClientRect();
-      // Entrance transforms must not shorten the collision box.
       const box = { width: ref.current.offsetWidth, height: ref.current.offsetHeight };
       const content = contentRef.current;
       const maxHeight = Number.parseFloat(getComputedStyle(ref.current).maxBlockSize);
@@ -79,7 +162,6 @@ export function QuranWordPopover({
         ),
       );
       const margin = 8;
-
       const above = word.bottom + margin + box.height > window.innerHeight - safeBottom;
       const wordCenter = word.left + word.width / 2;
       const left = Math.max(safeLeft, Math.min(wordCenter - box.width / 2, window.innerWidth - box.width - safeRight));
@@ -101,29 +183,20 @@ export function QuranWordPopover({
     observer.observe(ref.current);
     if (contentRef.current) observer.observe(contentRef.current);
     return () => observer.disconnect();
-  }, [open, anchorEl, meanings, safeTop, safeRight, safeBottom, safeLeft]);
+  }, [open, anchorEl, meanings, tajweed, activeTab, selectedRuleIdx, safeTop, safeRight, safeBottom, safeLeft]);
 
   useEffect(() => {
     if (!present) {
       setFallback(null);
-      setRenderedMeanings(null);
-      setRenderedAnchor(null);
+      setCached({ meanings: null, tajweed: null, anchor: null, identity: null });
     }
   }, [present]);
 
   useEffect(() => {
-    if (!open) {
-      return;
-    }
-    /* Containment rather than stopPropagation: this listener runs in the
-       capture phase, so it fires before any handler inside the popover could
-       stop it — a tap on "All meanings" would clear the selection before the
-       button ever acted on it. */
+    if (!open) return;
     const dismiss = (event?: Event) => {
       const target = event?.target;
       if (target instanceof Node && (ref.current?.contains(target) || anchorEl?.contains(target))) return;
-      // The first ordinary paper tap dismisses the gloss, without also
-      // turning the page or hiding its tools underneath the explanation.
       if (target instanceof Element && target.closest(".mushaf-paper") && !target.closest("button, [role=button], a")) {
         event?.stopPropagation();
         event?.preventDefault();
@@ -138,29 +211,17 @@ export function QuranWordPopover({
         anchorEl?.focus({ preventScroll: true });
       }
     };
-    // `capture` so a tap inside the reading canvas closes this before the
-    // canvas counts it as a tap on the zikr.
     document.addEventListener("pointerdown", dismiss, { capture: true });
     document.addEventListener("keydown", onKey);
-
-    /* Scroll dismissal waits out the opening frames. Bringing a word into view
-       is itself a scroll — the browser does it when a tap lands near an edge,
-       and so does any test runner — so listening immediately closed the gloss
-       on the very gesture that asked for it. Only a scroll the reader starts
-       after it has settled should dismiss. */
-    let scrollArmed = false;
-    const armScroll = window.setTimeout(() => {
-      scrollArmed = true;
-    }, 300);
+    let armed = false;
+    const timer = window.setTimeout(() => (armed = true), 300);
     const onScroll = (event: Event) => {
-      if (event.target instanceof Node && ref.current?.contains(event.target)) return;
-      if (scrollArmed) onClose();
+      if (!(event.target instanceof Node && ref.current?.contains(event.target)) && armed) onClose();
     };
     window.addEventListener("scroll", onScroll, { passive: true, capture: true });
     window.addEventListener("resize", onScroll, { passive: true });
-
     return () => {
-      window.clearTimeout(armScroll);
+      window.clearTimeout(timer);
       document.removeEventListener("pointerdown", dismiss, { capture: true });
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("scroll", onScroll, { capture: true });
@@ -168,17 +229,62 @@ export function QuranWordPopover({
     };
   }, [open, anchorEl, onClose]);
 
-  const activeMeanings = open ? meanings : renderedMeanings;
-  const activeAnchor = open ? anchorEl : renderedAnchor;
+  const activeMeanings = open ? meanings : cached.meanings;
+  const activeTajweed = open ? (tajweed ?? null) : cached.tajweed;
+  const activeAnchor = open ? anchorEl : cached.anchor;
+  if (!present || (!activeMeanings?.length && !activeTajweed)) return null;
 
-  if (!present || !activeMeanings?.length) return null;
+  const hasBoth = Boolean(activeMeanings?.length && activeTajweed);
+  const showingTajweed = Boolean(activeTajweed && (activeTab === "tajweed" || !activeMeanings?.length));
+  const primaryMeaning = activeMeanings?.[0] ?? null;
+  const extraMeanings = activeMeanings ? activeMeanings.length - 1 : 0;
 
-  const primary = activeMeanings[0]!;
-  const extra = activeMeanings.length - 1;
+  const explLang = activeTajweed ? resolveExplanationLanguage(activeTajweed.explanationLanguage, language) : language;
+  const rules = activeTajweed ? buildRuleItems(activeTajweed, explLang) : [];
+  const activeRule = rules[Math.min(selectedRuleIdx, Math.max(0, rules.length - 1))] ?? null;
 
-  // Keep the fixed overlay outside transformed/size-contained reading canvases.
-  // Otherwise some engines position it relative to the page rather than the
-  // viewport and nested backdrop roots cannot frost the underlying verses.
+  const headingWord = activeTajweed?.wordText ?? primaryMeaning?.word ?? "";
+  const [surahStr, ayahStr] = (activeTajweed?.verseKey ?? "").split(":");
+  const surahNum = Number(surahStr);
+  const ayahNum = Number(ayahStr) || primaryMeaning?.ayahNumber || 1;
+  const surahShort = surahNum >= 1 ? getSurahShortName(surahNum, language) : "";
+  const ayahLabel = t(language, "reader.ayahLabel", { ayah: formatNumerals(ayahNum, language) });
+
+  const focusGroupIds = [...new Set(rules.map((r) => r.groupId).filter((g): g is TajweedRuleGroupId => g !== null))];
+  const allHighlighted =
+    focusGroupIds.length > 0 && focusGroupIds.every((g) => activeTajweed?.focusedRules.includes(g));
+
+  const contextWords = (() => {
+    if (!activeTajweed?.ayahWords || !activeRule?.contextPositions?.length) return null;
+    const min = Math.min(...activeRule.contextPositions, activeTajweed.position);
+    const max = Math.max(...activeRule.contextPositions, activeTajweed.position);
+    return min === max
+      ? null
+      : activeTajweed.ayahWords
+          .filter((w) => w.position >= min && w.position <= max)
+          .sort((a, b) => a.position - b.position);
+  })();
+
+  const wordRuns =
+    showingTajweed && activeRule?.focus
+      ? splitWordFocusRuns(headingWord, activeRule.focus)
+      : [{ text: headingWord, hit: false }];
+
+  const themeClass =
+    activeAnchor
+      ?.closest(".theme-light, .theme-midnight, .theme-dark, .theme-oled")
+      ?.className.split(/\s+/)
+      .filter((name) => /^theme-(light|midnight|dark|oled)$/.test(name))
+      .join(" ") ?? "";
+
+  const headerAria = showingTajweed
+    ? tajweedGuideText(language, "popoverHeaderLabel")
+    : t(language, "reader.wordMeaningLabel");
+  const conditionBadge =
+    activeRule?.condition === "stop" || activeRule?.condition === "join"
+      ? tajweedText(language, activeRule.condition)
+      : null;
+
   return createPortal(
     <div
       ref={ref}
@@ -186,28 +292,21 @@ export function QuranWordPopover({
       data-overlay-surface="contextual"
       data-state={open ? "open" : "closed"}
       data-dropdown-surface=""
+      data-has-tajweed={activeTajweed ? "true" : undefined}
       {...(open ? {} : { inert: "" })}
       aria-describedby={description}
-      aria-label={`${t(language, "reader.wordMeaningLabel")}: ${primary.word}`}
+      aria-label={`${headerAria}: ${headingWord}`}
       dir={direction}
       data-testid="quran-word-popover"
       data-prevent-count="true"
-      onPointerDown={(event) => event.stopPropagation()}
-      onPointerUp={(event) => {
-        event.stopPropagation();
-        // Padding is part of the chip too. Native child buttons keep their
-        // own click/keyboard actions, especially the separate All meanings.
-        if (event.target instanceof Element && !event.target.closest("button")) onClose();
+      onPointerDown={(e) => e.stopPropagation()}
+      onPointerUp={(e) => {
+        e.stopPropagation();
+        if (!activeTajweed && e.target instanceof Element && !e.target.closest("button")) onClose();
       }}
       data-above={fallback?.above ? "true" : undefined}
       data-scrollable={scrollable}
-      className={`quran-word-popover ${
-        activeAnchor
-          ?.closest(".theme-light, .theme-midnight, .theme-dark, .theme-oled")
-          ?.className.split(/\s+/)
-          .filter((name) => /^theme-(light|midnight|dark|oled)$/.test(name))
-          .join(" ") ?? ""
-      }`}
+      className={`quran-word-popover ${themeClass}`}
       style={
         fallback
           ? ({
@@ -218,50 +317,195 @@ export function QuranWordPopover({
           : undefined
       }
     >
-      {/* Both source fields are Arabic; keep their edge alignment independent
-            of the surrounding interface language. Close stays at the left. */}
       <div className="quran-word-popover-heading" dir="rtl">
         <div className="quran-word-popover-reference">
-          <span className="quran-word-popover-word" lang="ar" dir="rtl">
-            {primary.word}
+          <span
+            className="quran-word-popover-word"
+            lang="ar"
+            dir="rtl"
+            style={showingTajweed ? QURAN_TEXT_STYLE : undefined}
+            data-testid="quran-word-popover-word"
+          >
+            {wordRuns.map((r, i) =>
+              r.hit ? (
+                <mark key={i} className="quran-word-popover-focus-mark">
+                  {r.text}
+                </mark>
+              ) : (
+                <span key={i}>{r.text}</span>
+              ),
+            )}
           </span>
-          <bdi className="quran-word-popover-ayah">
-            {t(language, "reader.ayahLabel", { ayah: formatNumerals(primary.ayahNumber, language) })}
+          <bdi className="quran-word-popover-ayah" data-testid="quran-word-popover-ref">
+            {surahShort ? `${surahShort} · ${ayahLabel}` : ayahLabel}
           </bdi>
         </div>
         <button
           type="button"
-          onClick={closeAndRestore}
-          aria-label={t(language, "reader.closeWordMeaning")}
+          onClick={() => {
+            onClose();
+            anchorEl?.focus({ preventScroll: true });
+          }}
+          aria-label={
+            showingTajweed ? tajweedGuideText(language, "popoverClose") : t(language, "reader.closeWordMeaning")
+          }
           data-testid="quran-word-popover-dismiss"
           className="quran-word-popover-close"
         >
           <X size={18} aria-hidden="true" />
         </button>
       </div>
+
       <div
         ref={contentRef}
         className="quran-word-popover-content"
         tabIndex={scrollable ? 0 : undefined}
         role={scrollable ? "region" : undefined}
-        aria-label={scrollable ? t(language, "reader.wordMeaningLabel") : undefined}
+        aria-label={scrollable ? headerAria : undefined}
       >
-        <p id={description} className="quran-word-popover-explanation" lang="ar" dir="rtl">
-          {primary.explanationArabic}
-        </p>
-        {onShowAll && (
-          <button
-            type="button"
-            onClick={onShowAll}
-            data-testid="quran-word-popover-all"
-            className="quran-word-popover-all"
-          >
-            {extra > 0
-              ? t(language, "reader.wordMeaningMore", { count: formatNumerals(extra, language) })
-              : t(language, "reader.wordMeaningAll")}
-            <ChevronUp size={12} aria-hidden="true" />
-          </button>
+        {hasBoth && (
+          <div className="mushaf-options-segments quran-word-popover-tabs" role="tablist" dir={direction}>
+            {(
+              [
+                ["tajweed", "popoverTajweedTab", showingTajweed],
+                ["meaning", "popoverMeaningsTab", !showingTajweed],
+              ] as const
+            ).map(([k, lk, sel]) => (
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                aria-selected={sel}
+                onClick={() => setActiveTab(k)}
+                data-testid={`word-popover-tab-${k}`}
+              >
+                {tajweedGuideText(language, lk)}
+              </button>
+            ))}
+          </div>
         )}
+
+        {showingTajweed && activeTajweed ? (
+          <div
+            id={description}
+            className="space-y-2 pt-1 text-xs"
+            dir={explLang === "ar" ? "rtl" : "ltr"}
+            data-testid="tajweed-popover-body"
+          >
+            {rules.length > 0 ? (
+              <div className="flex flex-wrap gap-1.5" role={rules.length > 1 ? "tablist" : undefined}>
+                {rules.map((rule, idx) => {
+                  const sel = idx === Math.min(selectedRuleIdx, rules.length - 1);
+                  return (
+                    <button
+                      key={rule.key}
+                      type="button"
+                      role={rules.length > 1 ? "tab" : undefined}
+                      aria-selected={rules.length > 1 ? sel : undefined}
+                      onClick={() => setSelectedRuleIdx(idx)}
+                      data-testid={`tajweed-popover-rule-${idx}`}
+                      className="mushaf-tajweed-chip"
+                      data-active={sel ? "true" : undefined}
+                    >
+                      <TajweedSwatch
+                        symbol={rule.symbol}
+                        color={rule.groupId ? tajweedRenderedColor(rule.groupId, activeTajweed.theme) : undefined}
+                      />
+                      {rule.name}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="text-muted-foreground">{tajweedGuideText(language, "popoverNoStudyDetail")}</p>
+            )}
+
+            {activeRule && (
+              <>
+                {(activeRule.duration || conditionBadge) && (
+                  <div className="flex flex-wrap gap-1.5 text-micro font-semibold text-muted-foreground">
+                    {activeRule.duration && (
+                      <span className="rounded-md bg-muted px-2 py-0.5">{activeRule.duration}</span>
+                    )}
+                    {conditionBadge && <span className="rounded-md border px-2 py-0.5">{conditionBadge}</span>}
+                  </div>
+                )}
+
+                {contextWords && (
+                  <p
+                    className="rounded-lg bg-muted px-2.5 py-1.5 text-sm leading-loose"
+                    lang="ar"
+                    dir="rtl"
+                    style={QURAN_TEXT_STYLE}
+                  >
+                    {contextWords.map((cw) => (
+                      <span
+                        key={cw.position}
+                        className={cw.position === activeTajweed.position ? "font-bold text-primary" : "me-1"}
+                      >
+                        {cw.text}{" "}
+                      </span>
+                    ))}
+                  </p>
+                )}
+
+                {activeTajweed.showExplanations && activeRule.explanation && (
+                  <p className="leading-relaxed">{activeRule.explanation}</p>
+                )}
+              </>
+            )}
+
+            <div className="flex flex-wrap gap-1.5">
+              {activeTajweed.canPlayAudio && activeTajweed.onPlayAudio && (
+                <button
+                  type="button"
+                  onClick={() => activeTajweed.onPlayAudio?.(activeTajweed.verseKey, activeTajweed.position)}
+                  data-testid="tajweed-popover-play"
+                  className="mushaf-tajweed-chip"
+                >
+                  <Play size={14} aria-hidden="true" />
+                  {tajweedGuideText(language, "popoverPlayAyah")}
+                </button>
+              )}
+              {focusGroupIds.length > 0 && activeTajweed.onHighlightSimilar && (
+                <button
+                  type="button"
+                  aria-pressed={allHighlighted}
+                  onClick={() =>
+                    activeTajweed.onHighlightSimilar?.(
+                      focusGroupIds,
+                      `${activeTajweed.verseKey}:${activeTajweed.position}`,
+                    )
+                  }
+                  data-testid="tajweed-popover-highlight"
+                  className="mushaf-tajweed-chip"
+                  data-solid={allHighlighted ? "true" : undefined}
+                >
+                  {tajweedGuideText(language, "popoverHighlightSimilar")}
+                </button>
+              )}
+            </div>
+          </div>
+        ) : primaryMeaning ? (
+          <>
+            <p id={description} className="quran-word-popover-explanation" lang="ar" dir="rtl">
+              {primaryMeaning.explanationArabic}
+            </p>
+            {onShowAll && (
+              <button
+                type="button"
+                onClick={onShowAll}
+                data-testid="quran-word-popover-all"
+                className="quran-word-popover-all"
+              >
+                {extraMeanings > 0
+                  ? t(language, "reader.wordMeaningMore", { count: formatNumerals(extraMeanings, language) })
+                  : t(language, "reader.wordMeaningAll")}
+                <ChevronUp size={12} aria-hidden="true" />
+              </button>
+            )}
+          </>
+        ) : null}
       </div>
     </div>,
     document.body,

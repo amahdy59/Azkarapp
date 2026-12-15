@@ -29,6 +29,7 @@ import { readerOptionsText } from "../i18n/mushafReaderOptions";
 import type {
   AppLanguage,
   MushafLayout,
+  MushafTajweedPreferences,
   MushafTextScale,
   MushafToolbarSide,
   MushafTheme,
@@ -39,10 +40,13 @@ import type {
   ThemeMode,
   TextSizeOption,
 } from "../types";
+import { DEFAULT_MUSHAF_TAJWEED_PREFERENCES } from "../state";
 import type { AudioController } from "../audio/AudioProvider";
 import { useMushafPlayback } from "../hooks/useMushafPlayback";
 import { useMushafMeaningsReady } from "../hooks/useMushafMeaningsReady";
 import { useTajweedPages } from "../hooks/useTajweedPages";
+import { useMushafTajweedSession } from "../hooks/useMushafTajweedSession";
+import { MushafTajweedGuide } from "../components/MushafTajweedGuide";
 import { CheckCircle2, ChevronDown, X, RotateCcw } from "../components/icons";
 import {
   MUSHAF_PHONE_QUERY,
@@ -129,6 +133,8 @@ export function KhatmahReaderScreen({
   setMushafToolbarSide,
   mushafTextScale = "medium",
   setMushafTextScale,
+  mushafTajweed: initialTajweed,
+  setMushafTajweed: onUpdateTajweed,
   mushafBookmarks: initialBookmarks = [],
   setMushafBookmarks: onUpdateBookmarks,
   mushafVerseBookmarks: initialVerseBookmarks = [],
@@ -176,6 +182,8 @@ export function KhatmahReaderScreen({
   setMushafToolbarSide?: (side: MushafToolbarSide) => void;
   mushafTextScale?: MushafTextScale;
   setMushafTextScale?: (scale: MushafTextScale) => void;
+  mushafTajweed?: MushafTajweedPreferences;
+  setMushafTajweed?: (prefs: MushafTajweedPreferences) => void;
   mushafBookmarks?: number[];
   setMushafBookmarks?: (bookmarks: number[]) => void;
   mushafVerseBookmarks?: QuranVerseBookmark[];
@@ -550,7 +558,16 @@ export function KhatmahReaderScreen({
     return () => window.clearTimeout(timer);
   }, [completionSeen]);
 
-  const [tajweedEnabled, setTajweedEnabled] = useState(false);
+  const [localTajweedPrefs, setLocalTajweedPrefs] = useState<MushafTajweedPreferences>(
+    () => initialTajweed ?? DEFAULT_MUSHAF_TAJWEED_PREFERENCES,
+  );
+  const tajweedPrefs = initialTajweed ?? localTajweedPrefs;
+  const updateTajweedPrefs = onUpdateTajweed ?? setLocalTajweedPrefs;
+  const tajweedEnabled = tajweedPrefs.enabled;
+  const setTajweedEnabled = useCallback(
+    (enabled: boolean) => updateTajweedPrefs({ ...tajweedPrefs, enabled }),
+    [tajweedPrefs, updateTajweedPrefs],
+  );
   const forcedColors = useMediaQuery("(forced-colors: active)");
   const colourFacing = spreadRoom
     ? currentPage === spreadStart(currentPage)
@@ -641,17 +658,26 @@ export function KhatmahReaderScreen({
     () => (visibleOther ? toMushafLines(visibleOther.data, otherTajweed) : []),
     [visibleOther, otherTajweed],
   );
-  const otherReady = visibleOther && visibleOther.page === otherNumber ? { ...visibleOther, lines: otherLines } : null;
+  const otherReady = useMemo(
+    () => (visibleOther && visibleOther.page === otherNumber ? { ...visibleOther, lines: otherLines } : null),
+    [visibleOther, otherNumber, otherLines],
+  );
 
   // The right-hand page is drawn first, because that is the one read first.
-  const rightSide =
-    displayPage === rightNumber
-      ? { page: displayPage, lines, qcf: visibleResolved?.qcf ?? false }
-      : otherReady && { page: otherReady.page, lines: otherReady.lines, qcf: otherReady.qcf };
-  const leftSide =
-    displayPage === rightNumber
-      ? otherReady && { page: otherReady.page, lines: otherReady.lines, qcf: otherReady.qcf }
-      : { page: displayPage, lines, qcf: visibleResolved?.qcf ?? false };
+  const rightSide = useMemo(
+    () =>
+      displayPage === rightNumber
+        ? { page: displayPage, lines, qcf: visibleResolved?.qcf ?? false }
+        : otherReady && { page: otherReady.page, lines: otherReady.lines, qcf: otherReady.qcf },
+    [displayPage, rightNumber, lines, visibleResolved?.qcf, otherReady],
+  );
+  const leftSide = useMemo(
+    () =>
+      displayPage === rightNumber
+        ? otherReady && { page: otherReady.page, lines: otherReady.lines, qcf: otherReady.qcf }
+        : { page: displayPage, lines, qcf: visibleResolved?.qcf ?? false },
+    [displayPage, rightNumber, lines, visibleResolved?.qcf, otherReady],
+  );
   const spreadReady = Boolean(leftNumber && rightSide && leftSide);
   // Available space alone cannot confirm that the facing page loaded.
   const visiblePages = useMemo(() => {
@@ -669,6 +695,42 @@ export function KhatmahReaderScreen({
   const spreadQcf = spreadReady && rightSide && leftSide ? resolveSpreadQcfMode(rightSide.qcf, leftSide.qcf) : false;
 
   const useQcfGlyphs = visibleResolved?.qcf ?? false;
+
+  const visibleTajweedWords = useMemo(
+    () =>
+      spreadReady && rightSide && leftSide
+        ? [
+            ...(rightSide.page === currentPage ? (currentTajweed?.studyWords ?? []) : (otherTajweed?.studyWords ?? [])),
+            ...(leftSide.page === currentPage ? (currentTajweed?.studyWords ?? []) : (otherTajweed?.studyWords ?? [])),
+          ]
+        : (currentTajweed?.studyWords ?? []),
+    [spreadReady, rightSide, leftSide, currentPage, currentTajweed?.studyWords, otherTajweed?.studyWords],
+  );
+  const studyPages = useMemo(
+    () =>
+      spreadReady && rightSide && leftSide
+        ? [
+            { page: rightSide.page, lines: rightSide.lines },
+            { page: leftSide.page, lines: leftSide.lines },
+          ]
+        : [{ page: displayPage, lines }],
+    [spreadReady, rightSide, leftSide, displayPage, lines],
+  );
+  const tajweedSession = useMushafTajweedSession({
+    tajweedEnabled,
+    prefs: tajweedPrefs,
+    setPrefs: updateTajweedPrefs,
+    visiblePageWords: visibleTajweedWords,
+    studyPages,
+    pageKey: `${displayPage}:${spreadReady ? leftSide?.page : ""}`,
+    audioController,
+    playbackTiming: playback.timing,
+    language,
+    direction,
+    theme: resolvedTheme,
+    toolbarSide: mushafToolbarSide,
+    panelInset: useRail ? mushafRailSpace(shell.railCompact) : 0,
+  });
 
   // Compute Surah and Juz for the header
   const { surahName, surahShortName, juzNumber } = useMemo(() => {
@@ -1296,8 +1358,12 @@ export function KhatmahReaderScreen({
               isBookmarked={isPageBookmarked}
               useQcfGlyphs={spreadReady && rightSide ? (spreadRoom ? spreadQcf : rightSide.qcf) : useQcfGlyphs}
               showWordMeanings={wordMeaningsReady}
-              highlightedVerseKey={playback.cue.verseKey ?? highlightedVerseKey}
-              highlightedWord={playback.cue.word}
+              highlightedVerseKey={
+                tajweedEnabled && !tajweedPrefs.followRecitation
+                  ? highlightedVerseKey
+                  : (playback.cue.verseKey ?? highlightedVerseKey)
+              }
+              highlightedWord={tajweedEnabled && !tajweedPrefs.followRecitation ? undefined : playback.cue.word}
               facingPage={
                 spreadReady && leftSide
                   ? { pageNumber: leftSide.page, lines: leftSide.lines, useQcfGlyphs: spreadQcf }
@@ -1397,6 +1463,7 @@ export function KhatmahReaderScreen({
               reduceMotion={reduceMotion}
               hapticFeedback={hapticFeedback}
               textScale={mushafTextScale}
+              tajweed={tajweedSession.viewerConfig}
               onAyahContext={handleAyahAction}
               onAyahAction={(key, page) => {
                 playback.pauseFollowing();
@@ -1514,10 +1581,17 @@ export function KhatmahReaderScreen({
           language,
           enabled: tajweedEnabled,
           onSelect: setTajweedEnabled,
+          preferences: tajweedPrefs,
+          onUpdatePreferences: updateTajweedPrefs,
+          onOpenGuide: () => tajweedSession.setGuideOpen(true),
+          occurrenceCount: tajweedSession.occurrences.length,
+          occurrenceIndex: tajweedSession.occurrenceIndex,
+          onStepOccurrence: tajweedSession.stepOccurrence,
+          audioTimingAvailable: playback.available,
           status: tajweed.status,
           forcedColors,
           onRetry: tajweed.retry,
-          words: [...(currentTajweed?.studyWords ?? []), ...(otherTajweed?.studyWords ?? [])],
+          words: visibleTajweedWords,
           onRemove: async () => {
             setTajweedEnabled(false);
             const service = await import("../content/tajweedPages");
@@ -1550,6 +1624,8 @@ export function KhatmahReaderScreen({
         pageNumber={displayPage}
         surahName={surahName}
       />
+
+      <MushafTajweedGuide {...tajweedSession.guideProps} />
 
       {/* Everything a phone has no room for, one tap behind the header. */}
 

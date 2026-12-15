@@ -37,7 +37,7 @@ export interface MushafReaderOptionsProps extends Omit<MushafSettingsSheetProps,
 /** One options owner. Translation/Tafsir and difficult-word tools remain independent. */
 export function MushafReaderOptions(props: MushafReaderOptionsProps) {
   const { open, onClose, language, direction } = props;
-  const [section, setSection] = useState<"view" | "appearance" | "help">("view");
+  const [section, setSection] = useState<"view" | "tajweed" | "appearance" | "help">("view");
   const id = useId();
   const systemReducedMotion = useReducedMotion();
   const reducedMotion = systemReducedMotion || shouldReduceMotion();
@@ -52,12 +52,16 @@ export function MushafReaderOptions(props: MushafReaderOptionsProps) {
   const themeClass = `theme-${resolvedTheme} mushaf-protected-overlay mushaf-reader-options`;
   const Chevron = direction === "rtl" ? ChevronLeft : ChevronRight;
   const title = copy(language, "title");
-  const sections = props.enlarged
-    ? (["appearance"] as const)
-    : props.onSelectTheme
-      ? (["view", "appearance", "help"] as const)
-      : (["view", "help"] as const);
-  const activeSection = props.enlarged ? "appearance" : section;
+  const showTajweedTab = !props.enlarged && Boolean(props.tajweed) && fullPageTajweedAvailable();
+  const sections: readonly ("view" | "tajweed" | "appearance" | "help")[] = props.enlarged
+    ? ["appearance"]
+    : [
+        "view",
+        ...(showTajweedTab ? (["tajweed"] as const) : []),
+        ...(props.onSelectTheme ? (["appearance"] as const) : []),
+        "help",
+      ];
+  const activeSection = props.enlarged ? "appearance" : sections.includes(section) ? section : "view";
   const action = (onSelect: () => void) => {
     handoff.current = true;
     onClose();
@@ -119,7 +123,7 @@ export function MushafReaderOptions(props: MushafReaderOptionsProps) {
               tabIndex={activeSection === tab ? 0 : -1}
               onClick={() => setSection(tab)}
               onKeyDown={(event) => {
-                const tabs: readonly ("view" | "appearance" | "help")[] = sections;
+                const tabs: readonly ("view" | "tajweed" | "appearance" | "help")[] = sections;
                 const index = tabs.indexOf(tab);
                 const forward = direction === "rtl" ? "ArrowLeft" : "ArrowRight";
                 const backward = direction === "rtl" ? "ArrowRight" : "ArrowLeft";
@@ -192,9 +196,6 @@ export function MushafReaderOptions(props: MushafReaderOptionsProps) {
                 props.onSelectLayout,
                 "mushaf-layout-option",
               )}
-            {!props.enlarged && props.tajweed && fullPageTajweedAvailable() && (
-              <MushafTajweedOptions {...props.tajweed} />
-            )}
             {props.showToolbarSide &&
               props.onSelectToolbarSide &&
               radios(
@@ -256,6 +257,14 @@ export function MushafReaderOptions(props: MushafReaderOptionsProps) {
               </button>
             )}
           </>
+        )}
+        {activeSection === "tajweed" && props.tajweed && (
+          <MushafTajweedOptions
+            {...props.tajweed}
+            direction={direction}
+            theme={resolvedTheme}
+            onOpenGuide={props.tajweed.onOpenGuide ? () => action(props.tajweed!.onOpenGuide!) : undefined}
+          />
         )}
         {activeSection === "appearance" && props.onSelectTheme && (
           <>

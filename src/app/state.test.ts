@@ -341,6 +341,51 @@ describe("app state persistence", () => {
     expect(mergeAppStates(normalizeAppState({}), base).mushafColorGestures).toBe(true);
   });
 
+  it("normalizes and merges Mushaf Tajweed preferences safely", () => {
+    const normalized = normalizeAppState({
+      mushafTajweed: {
+        enabled: true,
+        interactive: false,
+        highlightStyle: "word-ayah",
+        focusedRules: [8, 6, 99, 6, "bad"],
+        showRuleExplanations: false,
+        followRecitation: false,
+        explanationLanguage: "ar",
+      },
+    } as never);
+    expect(normalized.mushafTajweed).toEqual({
+      enabled: true,
+      interactive: false,
+      highlightStyle: "word-ayah",
+      focusedRules: [6, 8],
+      showRuleExplanations: false,
+      followRecitation: false,
+      explanationLanguage: "ar",
+    });
+
+    const invalid = normalizeAppState({
+      mushafTajweed: {
+        enabled: "yes",
+        highlightStyle: "glow",
+        explanationLanguage: "fr",
+      },
+    } as never);
+    expect(invalid.mushafTajweed).toEqual({
+      enabled: false,
+      interactive: true,
+      highlightStyle: "word",
+      focusedRules: [],
+      showRuleExplanations: true,
+      followRecitation: true,
+      explanationLanguage: "app",
+    });
+
+    const legacyRemote = normalizeAppState({});
+    expect(mergeAppStates(normalized, { ...legacyRemote, mushafTajweed: undefined }).mushafTajweed).toEqual(
+      normalized.mushafTajweed,
+    );
+  });
+
   it("keeps a place in each multi-page surah and drops impossible pages", () => {
     const state = normalizeAppState({
       surahReadingPages: { "friday-kahf": 297, "q-mulk": 0, "q-sajdah": 605, "": 300, "q-yaseen": "440" },

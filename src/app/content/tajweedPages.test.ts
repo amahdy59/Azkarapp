@@ -2,7 +2,12 @@ import { describe, it, expect, vi } from "vitest";
 import { matchesPrintedPage, parseTajweedPage, parseTajweedPageManifest } from "./tajweedPages";
 import { verifyTajweedFont } from "./matchesPrintedFont";
 import { syntheticTajweedPage } from "../../../e2e/helpers/tajweed-page-fixture";
-import { tajweedInkFilter, tajweedPalette } from "./tajweedPagePresentation";
+import {
+  tajweedInkFilter,
+  tajweedMuteColorMatrix,
+  tajweedPalette,
+  tajweedRenderedColor,
+} from "./tajweedPagePresentation";
 describe("optional Tajweed page integrity", () => {
   it("requires the same verse, words and markers while allowing V4 line, spelling or glyph differences", () => {
     const source = syntheticTajweedPage();
@@ -115,5 +120,14 @@ describe("optional Tajweed page integrity", () => {
     const blankInk = mockCanvas(80, 60, 0);
     expect(verifyTajweedFont(syntheticTajweedPage().words, "qcf-v4-42-light-test")).toBe(false);
     blankInk.mockRestore();
+  });
+
+  it("computes theme-matched filtered palette colours and focus mute matrix", () => {
+    expect(tajweedRenderedColor(6, "light")).toBe("#056A00");
+    expect(tajweedRenderedColor(6, "midnight")).toBe("#85D8A5");
+    expect(tajweedRenderedColor(8, "oled")).toBe("#6FF0FF");
+
+    expect(tajweedMuteColorMatrix("light")).toBe("0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0");
+    expect(tajweedMuteColorMatrix("midnight")).toBe("0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0");
   });
 });

@@ -278,6 +278,21 @@ export function getQuranWordMeaning(verseKey: string, wordText: string): string 
   return getQuranWordMeaningEntry(verseKey, wordText)?.explanationArabic;
 }
 
+function mergeAyahMeanings(
+  sourced: Record<string, string> | undefined,
+  reviewed: Record<string, string> | undefined,
+): Record<string, string> | undefined {
+  if (!reviewed && !sourced) return undefined;
+  if (!sourced) return reviewed;
+  if (!reviewed) return sourced;
+  const reviewedNormalized = new Set(Object.keys(reviewed).map((key) => normalizeArabic(key).value));
+  const merged: Record<string, string> = {};
+  for (const [key, value] of Object.entries(sourced)) {
+    if (!reviewedNormalized.has(normalizeArabic(key).value)) merged[key] = value;
+  }
+  return Object.assign(merged, reviewed);
+}
+
 export function getQuranWordMeaningEntry(
   verseKey: string,
   wordText: string,
@@ -310,9 +325,7 @@ export function getQuranWordMeaningEntry(
   // Reviewed glosses win word-for-word, while the complete lazy chapter fills
   // every other verse. Choosing one chapter map with `??` made Al-Baqarah's
   // three bundled passages hide the other 283 ayahs after they had loaded.
-  const reviewed = MEANINGS[surah]?.[ayah];
-  const sourced = lazyChapters.get(surah)?.[ayah];
-  const ayahMeanings = reviewed || sourced ? { ...sourced, ...reviewed } : undefined;
+  const ayahMeanings = mergeAyahMeanings(lazyChapters.get(surah)?.[ayah], MEANINGS[surah]?.[ayah]);
   if (!ayahMeanings) return undefined;
   const normalizedWord = normalizeArabic(wordText).value;
   const normalizedMatches = Object.entries(ayahMeanings).filter(
@@ -363,9 +376,7 @@ export function getAyahWordMeanings(verseKey: string): QuranWordMeaning[] {
       explanationArabic: entry.explanationArabic,
     }));
   }
-  const reviewed = MEANINGS[surah]?.[ayah];
-  const sourced = lazyChapters.get(surah)?.[ayah];
-  const ayahMeanings = reviewed || sourced ? { ...sourced, ...reviewed } : undefined;
+  const ayahMeanings = mergeAyahMeanings(lazyChapters.get(surah)?.[ayah], MEANINGS[surah]?.[ayah]);
   if (!ayahMeanings) return [];
 
   return Object.entries(ayahMeanings).map(([word, explanation]) => ({
