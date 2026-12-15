@@ -53,7 +53,8 @@ public abstract class WidgetProvider extends AppWidgetProvider {
     }
 
     private void render(Context context, AppWidgetManager manager, int id) {
-        if (WidgetPlanStore.read(context).optInt("version") == 2 || cardIndex() >= 4 || this instanceof PrayerRailWidget
+        if (WidgetPlanStore.read(context).optInt("version") == 2 || cardIndex() == 0 || cardIndex() >= 4
+                || this instanceof PrayerWidget || this instanceof PrayerRailWidget
                 || !context.getSharedPreferences(WidgetPlanStore.PREFERENCES, 0).contains("snapshot")) {
             manager.updateAppWidget(id, WidgetRenderer.render(context, cardIndex(), id, manager.getAppWidgetOptions(id), System.currentTimeMillis()));
             return;
@@ -97,7 +98,7 @@ public abstract class WidgetProvider extends AppWidgetProvider {
     @Override public void onDeleted(Context context, int[] ids) {
         android.content.SharedPreferences.Editor edit = context.getSharedPreferences("azkar_widget_instances", 0).edit();
         for (int id : ids) {
-            for (String key : new String[]{"theme", "material", "density", "calendar", "location", "artwork", "clock", "numerals", "reading", "counter-style", "companion-mode", "pin-configured"}) edit.remove(key + "-" + id);
+            for (String key : new String[]{"theme", "material", "density", "font-size", "calendar", "location", "artwork", "clock", "numerals", "reading", "counter-style", "companion-mode", "pin-configured"}) edit.remove(key + "-" + id);
         }
         edit.apply();
         WidgetRefreshReceiver.schedule(context);

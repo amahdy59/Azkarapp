@@ -96,4 +96,10 @@
     <string name="widget_routine_progress">%1$s / %2$s adhkar completed</string>
     <string name="widget_remaining_minutes">%1$s min</string>
     <string name="widget_selected_option">Selected: %1$s</string>
+    <string name="widget_font_size">Font size</string>
+    <string name="widget_font_follow_system">Follow system</string>
+    <string name="widget_font_compact">Compact</string>
+    <string name="widget_font_standard">Standard</string>
+    <string name="widget_font_large">Large</string>
+    <string name="widget_font_xlarge">Extra large</string>
 </resources>

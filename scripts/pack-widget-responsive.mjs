@@ -58,12 +58,14 @@ export function packResponsivePrayer(output) {
     ${overviewMinimal ? countdownPill(false, true, true) : ""}
     <ImageView android:id="@+id/prayer_artwork" android:layout_width="${overview ? 96 : 80}dp" android:layout_height="${overview ? 68 : 60}dp" android:layout_gravity="bottom|end" android:layout_marginStart="${overview ? 8 : 6}dp" android:scaleType="fitCenter" android:importantForAccessibility="no" android:visibility="gone"/>
   </LinearLayout>`;
+  const stripIcons = ["sunrise", "sun", "cloud_sun", "sunset", "moon"];
   const strip = (isStandalone = false) =>
     `<LinearLayout android:id="@+id/prayer_strip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="${isStandalone ? 0 : 8}dp" android:orientation="vertical">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="${isStandalone ? 0 : 4}dp" android:paddingEnd="${isStandalone ? 0 : 4}dp" android:paddingTop="${isStandalone ? 0 : 4}dp" android:paddingBottom="${isStandalone ? 2 : 3}dp" android:orientation="horizontal" android:baselineAligned="false">${Array.from(
       { length: 5 },
       (_, i) => `
     <LinearLayout android:id="@+id/countdown_cell_${i}" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="44dp" android:orientation="vertical" android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:gravity="center" android:focusable="true">
+      <ImageView android:id="@+id/countdown_icon_${i}" android:layout_width="16dp" android:layout_height="16dp" android:layout_marginBottom="2dp" android:src="@drawable/widget_icon_${stripIcons[i]}" android:visibility="gone" android:importantForAccessibility="no"/>
       ${text("countdown_label_" + i, 12, 'android:gravity="center" android:maxLines="1"')}
       ${text("countdown_time_" + i, 14, 'android:textStyle="normal" android:gravity="center" android:maxLines="1" android:layout_marginTop="1dp"')}
     </LinearLayout>`,
@@ -122,12 +124,185 @@ export function packResponsivePrayer(output) {
       );
     }
   }
-  for (const version of ["xml", "xml-v31"]) {
-    emit(
-      `android/app/src/main/res/${version}/widget_prayer_countdown.xml`,
-      `<?xml version="1.0" encoding="utf-8"?>
-<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:initialLayout="@layout/widget_countdown_focus" android:previewLayout="@layout/widget_countdown_focus" android:minWidth="140dp" android:minHeight="140dp" android:minResizeWidth="128dp" android:minResizeHeight="80dp" android:resizeMode="horizontal|vertical" android:updatePeriodMillis="1800000" android:widgetCategory="home_screen" android:description="@string/widget_prayer_countdown" android:configure="m.azkar.com.WidgetConfigurationActivity"${version === "xml-v31" ? ' android:targetCellWidth="2" android:targetCellHeight="2" android:widgetFeatures="reconfigurable|configuration_optional"' : ""}/>
+  const providers = [
+    [
+      "prayers",
+      "@layout/widget_countdown_overview",
+      "@layout/widget_preview_prayers",
+      "250dp",
+      "110dp",
+      "110dp",
+      "48dp",
+      "570dp",
+      "480dp",
+      4,
+      2,
+      "@string/widget_prayers",
+    ],
+    [
+      "prayer_countdown",
+      "@layout/widget_countdown_focus",
+      "@layout/widget_preview_prayer_countdown",
+      "110dp",
+      "110dp",
+      "110dp",
+      "48dp",
+      "570dp",
+      "480dp",
+      2,
+      2,
+      "@string/widget_prayer_countdown",
+    ],
+    [
+      "prayer_rail",
+      "@layout/widget_countdown_strip",
+      "@layout/widget_preview_prayer_rail",
+      "250dp",
+      "56dp",
+      "180dp",
+      "48dp",
+      "570dp",
+      "220dp",
+      4,
+      1,
+      "@string/widget_prayer_rail",
+    ],
+    [
+      "azkar",
+      "@layout/widget_routines",
+      "@layout/widget_preview_azkar",
+      "250dp",
+      "110dp",
+      "180dp",
+      "110dp",
+      "570dp",
+      "480dp",
+      4,
+      2,
+      "@string/widget_azkar",
+    ],
+    [
+      "hadith",
+      "@layout/widget_hadith",
+      "@layout/widget_preview_hadith",
+      "250dp",
+      "180dp",
+      "180dp",
+      "120dp",
+      "570dp",
+      "600dp",
+      4,
+      3,
+      "@string/widget_hadith",
+    ],
+    [
+      "quran",
+      "@layout/widget_reading",
+      "@layout/widget_preview_quran",
+      "110dp",
+      "110dp",
+      "110dp",
+      "96dp",
+      "570dp",
+      "480dp",
+      2,
+      2,
+      "@string/widget_quran",
+    ],
+    [
+      "tasbih",
+      "@layout/widget_tasbih",
+      "@layout/widget_preview_tasbih",
+      "110dp",
+      "110dp",
+      "110dp",
+      "110dp",
+      "570dp",
+      "480dp",
+      2,
+      2,
+      "@string/widget_tasbih",
+    ],
+    [
+      "dhikr",
+      "@layout/widget_reading",
+      "@layout/widget_preview_dhikr",
+      "110dp",
+      "110dp",
+      "110dp",
+      "96dp",
+      "570dp",
+      "480dp",
+      2,
+      2,
+      "@string/widget_dhikr_now",
+    ],
+    [
+      "ayah",
+      "@layout/widget_reading",
+      "@layout/widget_preview_ayah",
+      "110dp",
+      "110dp",
+      "110dp",
+      "96dp",
+      "570dp",
+      "480dp",
+      2,
+      2,
+      "@string/widget_ayah",
+    ],
+    [
+      "dailycompanion",
+      "@layout/widget_reading",
+      "@layout/widget_preview_dailycompanion",
+      "110dp",
+      "110dp",
+      "110dp",
+      "96dp",
+      "570dp",
+      "480dp",
+      2,
+      2,
+      "@string/widget_companion",
+    ],
+    [
+      "afterprayer",
+      "@layout/widget_reading",
+      "@layout/widget_preview_afterprayer",
+      "110dp",
+      "110dp",
+      "110dp",
+      "96dp",
+      "570dp",
+      "480dp",
+      2,
+      2,
+      "@string/widget_after_prayer",
+    ],
+  ];
+  for (const [
+    name,
+    initial,
+    preview,
+    minW,
+    minH,
+    minResizeW,
+    minResizeH,
+    maxResizeW,
+    maxResizeH,
+    cols,
+    rows,
+    desc,
+  ] of providers) {
+    const previewImg = `@drawable/widget_picker_preview_${name}`;
+    for (const version of ["xml", "xml-v31"]) {
+      const v31 = version === "xml-v31";
+      emit(
+        `android/app/src/main/res/${version}/widget_${name}.xml`,
+        `<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:initialLayout="${initial}" android:previewImage="${previewImg}"${v31 ? ` android:previewLayout="${preview}"` : ""} android:minWidth="${minW}" android:minHeight="${minH}" android:minResizeWidth="${minResizeW}" android:minResizeHeight="${minResizeH}"${v31 ? ` android:maxResizeWidth="${maxResizeW}" android:maxResizeHeight="${maxResizeH}"` : ""} android:resizeMode="horizontal|vertical" android:updatePeriodMillis="1800000" android:widgetCategory="home_screen" android:description="${desc}" android:configure="m.azkar.com.WidgetConfigurationActivity"${v31 ? ` android:targetCellWidth="${cols}" android:targetCellHeight="${rows}" android:widgetFeatures="reconfigurable|configuration_optional"` : ""}/>
 `,
-    );
+      );
+    }
   }
 }

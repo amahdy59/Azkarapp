@@ -12,11 +12,18 @@
     <string name="widget_preview_prayer_time_3" formatted="false">"4:55"</string>
     <string name="widget_preview_prayer_time_4" formatted="false">"6:17"</string>
     <string name="widget_preview_prayer" formatted="false">"Asr 3:15 PM"</string>
+    <string name="widget_preview_remaining_time" formatted="false">"45m"</string>
+    <string name="widget_preview_date" formatted="false">"Dec 15"</string>
+    <string name="widget_preview_location" formatted="false">"Cairo"</string>
     <string name="widget_preview_surah" formatted="false">"Al-Baqarah"</string>
     <string name="widget_preview_page" formatted="false">"Page 42 · Juz 3"</string>
     <string name="widget_preview_count" formatted="false">"12"</string>
     <string name="widget_preview_target" formatted="false">"of 33"</string>
     <string name="widget_preview_dhikr" formatted="false">"Subhanallahi wa bihamdihi"</string>
+    <string name="widget_preview_dhikr_text" formatted="false">"Subhanallahi wa bihamdihi"</string>
+    <string name="widget_preview_dhikr_ref" formatted="false">"Sahih Bukhari #6405"</string>
+    <string name="widget_preview_ayah_text" formatted="false">"When ye have performed the act of worship, remember Allah, standing, sitting and reclining. And when ye are in safety, observe proper worship. Worship at fixed times hath been enjoined on the believers."</string>
+    <string name="widget_preview_ayah_ref" formatted="false">"Qur'an 4:103"</string>
     <string name="widget_preview_hadith" formatted="false">"Do not dismiss any good deed, even meeting your brother with a cheerful face."</string>
     <string name="widget_preview_source" formatted="false">"Sahih Muslim 2626"</string>
 </resources>

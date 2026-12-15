@@ -6,11 +6,16 @@ final class WidgetPrayerLayout {
     private WidgetPrayerLayout() {}
 
     static Size select(int width, int height, float scale) {
+        return select(width, height, scale, false);
+    }
+
+    static Size select(int width, int height, float scale, boolean rail) {
         float safeScale = Math.max(1f, scale);
         float w = width / safeScale, h = height / safeScale;
         if (w >= 300 && h >= 280) return Size.EXPANDED;
-        if (w >= 300 && h >= 200) return Size.OVERVIEW;
-        if (w >= 300 && h >= 72 && h < 140) return Size.STRIP;
+        if (w >= 260 && h >= 180) return Size.OVERVIEW;
+        if (rail && w >= 220 && h < 180) return Size.STRIP;
+        if (w >= 250 && h >= 64 && h < 140) return Size.STRIP;
         if (w >= 140 && h >= 140) return Size.FOCUS;
         return Size.COMPACT;
     }

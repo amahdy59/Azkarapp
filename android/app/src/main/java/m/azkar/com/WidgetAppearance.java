@@ -22,6 +22,30 @@ final class WidgetAppearance {
         return "light".equals(theme) || "dark".equals(theme) ? theme : "midnight";
     }
 
+    static String fontSizePref(Context context, int widgetId) {
+        if (widgetId < 0) return "system";
+        String pref = context.getSharedPreferences("azkar_widget_instances", 0).getString("font-size-" + widgetId, "system");
+        return ("compact".equals(pref) || "standard".equals(pref) || "large".equals(pref) || "xlarge".equals(pref)) ? pref : "system";
+    }
+
+    static float fontScale(Context context, int widgetId) {
+        float system = Math.max(0.85f, context.getResources().getConfiguration().fontScale);
+        switch (fontSizePref(context, widgetId)) {
+            case "compact": return 0.85f;
+            case "standard": return 1.0f;
+            case "large": return 1.15f;
+            case "xlarge": return 1.35f;
+            default: return system;
+        }
+    }
+
+    static float sp(Context context, int widgetId, float baseSp) {
+        String pref = fontSizePref(context, widgetId);
+        if ("system".equals(pref)) return baseSp;
+        float system = Math.max(0.85f, context.getResources().getConfiguration().fontScale);
+        return Math.max(9f, baseSp * (fontScale(context, widgetId) / system));
+    }
+
     static boolean dark(Context context, int widgetId) { return !mode(context, widgetId).equals("light"); }
     static int foreground(boolean dark) { return android.graphics.Color.parseColor(dark ? "#f5f0e8" : "#171717"); }
     static int muted(boolean dark) { return android.graphics.Color.parseColor(dark ? "#cbd5e1" : "#3f3a62"); }

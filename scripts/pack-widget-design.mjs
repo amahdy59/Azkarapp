@@ -288,16 +288,20 @@ output(
 
 // Picker previews are separate from initialLayout: illustrative values must
 // never flash as real prayer times or saved progress on an unconfigured widget.
-const xml = (value) => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+const applyPreviewTag = (tag, additions) => {
+  let out = tag;
+  for (const [attr, val] of Object.entries(additions)) {
+    const escaped = attr.replace(":", "\\:");
+    out = out.replace(new RegExp(`\\s${escaped}="[^"]*"`, "g"), "");
+    out = out.replace(/\/?>(?=$)/, (ending) => ` ${attr}="${val}"${ending}`);
+  }
+  return out;
+};
 const content = JSON.parse(readFileSync("android/app/src/main/assets/widget-content.json", "utf8"));
 const example = content.hadith.find((entry) => entry.id === "N02");
+const ayahExample = content.ayah[0];
+const dhikrExample = content.dhikr[0];
 for (const [family, layout, fields, hidden] of [
-  [
-    "prayers",
-    "widget_prayer",
-    { widget_title: "@string/widget_next", widget_body: "@string/widget_preview_prayer" },
-    ["widget_prayer_row", "widget_subtitle", "widget_details"],
-  ],
   [
     "azkar",
     "widget_routines",
@@ -325,6 +329,50 @@ for (const [family, layout, fields, hidden] of [
     ["widget_subtitle", "widget_source", "widget_action"],
   ],
   [
+    "dhikr",
+    "widget_reading",
+    {
+      widget_title: "@string/widget_dhikr_now",
+      widget_body: "@string/widget_preview_dhikr_text",
+      widget_source: "@string/widget_preview_dhikr_ref",
+      widget_action: "@string/widget_another_reading",
+    },
+    ["widget_subtitle", "widget_details"],
+  ],
+  [
+    "ayah",
+    "widget_reading",
+    {
+      widget_title: "@string/widget_ayah",
+      widget_body: "@string/widget_preview_ayah_text",
+      widget_source: "@string/widget_preview_ayah_ref",
+      widget_action: "@string/widget_another_reading",
+    },
+    ["widget_subtitle", "widget_details"],
+  ],
+  [
+    "dailycompanion",
+    "widget_reading",
+    {
+      widget_title: "@string/widget_companion",
+      widget_body: "@string/widget_morning",
+      widget_details: "@string/widget_continue_routine",
+      widget_action: "@string/widget_continue",
+    },
+    ["widget_subtitle", "widget_source"],
+  ],
+  [
+    "afterprayer",
+    "widget_reading",
+    {
+      widget_title: "@string/widget_after_prayer",
+      widget_body: "@string/widget_after_prayer",
+      widget_subtitle: "@string/widget_preview_prayer",
+      widget_action: "@string/widget_start_after_prayer",
+    },
+    ["widget_details", "widget_source"],
+  ],
+  [
     "tasbih",
     "widget_tasbih",
     {
@@ -350,25 +398,21 @@ for (const [family, layout, fields, hidden] of [
   let layoutXml = readFileSync(`android/app/src/main/res/layout/${layout}.xml`, "utf8").replace(
     /<([A-Za-z]+)\b[^>]*android:id="@\+id\/([^"]+)"[^>]*>/g,
     (tag, type, id) => {
-      let updated = tag;
+      const updates = {};
       if (id === "widget_icon") {
         const icon =
-          family === "prayers" ? "clock" : family === "azkar" ? "sunrise" : family === "tasbih" ? "repeat" : "book";
-        updated = updated.replace(/android:src="[^"]+"/, `android:src="@drawable/widget_icon_${icon}"`);
+          family === "azkar" || family === "dailycompanion" || family === "afterprayer"
+            ? "sunrise"
+            : family === "tasbih" || family === "dhikr"
+              ? "repeat"
+              : "book";
+        updates["android:src"] = `@drawable/widget_icon_${icon}`;
       }
-      if (fields[id])
-        updated = updated
-          .replace(/\sandroid:text="[^"]*"/g, "")
-          .replace(/\/?>(?=$)/, (ending) => ` android:text="${fields[id]}"${ending}`);
-      if (id === "widget_configure" || hidden.includes(id))
-        updated = updated
-          .replace(/\sandroid:visibility="[^"]*"/g, "")
-          .replace(/\/?>(?=$)/, (ending) => ` android:visibility="gone"${ending}`);
-      if (id === "widget_content" && family === "prayers")
-        updated = updated.replace('android:padding="16dp"', 'android:padding="12dp"');
-      if (id === "widget_ring")
-        updated = updated.replace(/\/?>(?=$)/, (ending) => ` android:src="@drawable/widget_ring_preview"${ending}`);
-      return updated;
+      if (fields[id]) updates["android:text"] = fields[id];
+      if (id === "widget_configure" || hidden.includes(id)) updates["android:visibility"] = "gone";
+      if (id === "widget_ring") updates["android:src"] = "@drawable/widget_ring_preview";
+      if ((family === "dhikr" || family === "ayah") && id === "widget_body") updates["android:textSize"] = "15sp";
+      return Object.keys(updates).length ? applyPreviewTag(tag, updates) : tag;
     },
   );
   output(`android/app/src/main/res/layout/widget_preview_${family}.xml`, layoutXml);
@@ -390,11 +434,18 @@ for (const language of ["ar", "en"]) {
       ]),
     ),
     widget_preview_prayer: language === "ar" ? "العصر ٣:١٥ م" : "Asr 3:15 PM",
+    widget_preview_remaining_time: language === "ar" ? "٤٥ د" : "45m",
+    widget_preview_date: language === "ar" ? "١٥ ديسمبر" : "Dec 15",
+    widget_preview_location: language === "ar" ? "القاهرة" : "Cairo",
     widget_preview_surah: language === "ar" ? "البقرة" : "Al-Baqarah",
     widget_preview_page: language === "ar" ? "الصفحة ٤٢ · الجزء الثالث" : "Page 42 · Juz 3",
     widget_preview_count: language === "ar" ? "١٢" : "12",
     widget_preview_target: language === "ar" ? "من ٣٣" : "of 33",
     widget_preview_dhikr: content.counters[0][language],
+    widget_preview_dhikr_text: dhikrExample[language].text,
+    widget_preview_dhikr_ref: dhikrExample[language].reference,
+    widget_preview_ayah_text: ayahExample[language].text,
+    widget_preview_ayah_ref: ayahExample[language].reference,
     widget_preview_hadith: example[language].text,
     widget_preview_source: example[language].reference,
   };
@@ -405,28 +456,74 @@ for (const language of ["ar", "en"]) {
     )
       .map(
         ([name, value]) =>
-          `    <string name="${name}" formatted="false">"${xml(String(value).replaceAll('"', '\\"'))}"</string>`,
+          `    <string name="${name}" formatted="false">"${String(value).replaceAll("&", "&amp;").replaceAll('"', '\\"').replaceAll("<", "&lt;")}"</string>`,
       )
       .join("\n")}\n</resources>\n`,
   );
 }
 const angle = ((-90 + (360 * 12) / 33) * Math.PI) / 180;
-let railPreview = readFileSync("android/app/src/main/res/layout/widget_prayer_rail.xml", "utf8")
-  .replace("@drawable/widget_paper_light", "@drawable/widget_rail_surface_light")
-  .replace(/<([A-Za-z]+)\b[^>]*android:id="@\+id\/([^"]+)"[^>]*>/g, (tag, type, id) => {
-    const label = id.match(/^prayer_label_(\d)$/);
-    const time = id.match(/^prayer_time_(\d)$/);
-    const text = label
-      ? `@string/widget_preview_${["fajr", "dhuhr", "asr", "maghrib", "isha"][Number(label[1])]}`
-      : time
-        ? `@string/widget_preview_prayer_time_${time[1]}`
-        : null;
-    if (text)
-      tag = tag.replace(/\/?>(?=$)/, (ending) => ` android:text="${text}" android:textColor="#171717"${ending}`);
-    if (id === "prayer_cell_1") tag = tag.replace(/>(?=$)/, ' android:background="@drawable/widget_selected_light">');
-    return tag;
+const fillPrayerPreview = (source, isRail) =>
+  source.replace(/<([A-Za-z]+)\b[^>]*android:id="@\+id\/([^"]+)"[^>]*>/g, (tag, type, id) => {
+    const label = id.match(/^countdown_label_(\d)$/);
+    const time = id.match(/^countdown_time_(\d)$/);
+    const icon = id.match(/^countdown_icon_(\d)$/);
+    const cell = id.match(/^countdown_cell_(\d)$/);
+    const names5 = ["fajr", "dhuhr", "asr", "maghrib", "isha"];
+    const updates = {};
+    if (id === "widget_configure") updates["android:visibility"] = "gone";
+    if (id === "prayer_strip" && !isRail) updates["android:background"] = "@drawable/widget_strip_tray_light";
+    if (id === "prayer_countdown_group") updates["android:background"] = "@drawable/widget_countdown_pill_light";
+    if (id === "prayer_location_badge" || id === "prayer_date_badge")
+      updates["android:background"] = "@drawable/widget_meta_badge_light";
+    if (id === "prayer_location") {
+      updates["android:text"] = "@string/widget_preview_location";
+      updates["android:textColor"] = "@color/widget_light_muted";
+    }
+    if (id === "prayer_date") {
+      updates["android:text"] = "@string/widget_preview_date";
+      updates["android:textColor"] = "@color/widget_light_muted";
+    }
+    if (id === "prayer_next_icon") updates["android:src"] = "@drawable/widget_icon_cloud_sun";
+    if (id === "prayer_next_label") {
+      updates["android:text"] = "@string/widget_preview_asr";
+      updates["android:textColor"] = "@color/widget_light_primary";
+    }
+    if (id === "prayer_next_time") {
+      updates["android:text"] = "@string/widget_preview_prayer_time_2";
+      updates["android:textColor"] = "@color/widget_light_foreground";
+    }
+    if (id === "prayer_remaining_label") updates["android:textColor"] = "@color/widget_light_muted";
+    if (id === "prayer_countdown") {
+      updates["android:text"] = "@string/widget_preview_remaining_time";
+      updates["android:textColor"] = "@color/widget_light_primary";
+    }
+    if (label) {
+      const idx = Number(label[1]);
+      updates["android:text"] = `@string/widget_preview_${names5[idx]}`;
+      updates["android:textColor"] = idx === 1 ? "@color/widget_light_on_primary" : "@color/widget_light_muted";
+    }
+    if (time) {
+      const idx = Number(time[1]);
+      updates["android:text"] = `@string/widget_preview_prayer_time_${idx}`;
+      updates["android:textColor"] = idx === 1 ? "@color/widget_light_on_primary" : "@color/widget_light_foreground";
+    }
+    if (icon && isRail) updates["android:visibility"] = "visible";
+    if (cell && Number(cell[1]) === 1) updates["android:background"] = "@drawable/widget_prayer_active_light";
+    return Object.keys(updates).length ? applyPreviewTag(tag, updates) : tag;
   });
-output("android/app/src/main/res/layout/widget_preview_prayer_rail.xml", railPreview);
+
+output(
+  "android/app/src/main/res/layout/widget_preview_prayers.xml",
+  fillPrayerPreview(readFileSync("android/app/src/main/res/layout/widget_countdown_overview.xml", "utf8"), false),
+);
+output(
+  "android/app/src/main/res/layout/widget_preview_prayer_countdown.xml",
+  fillPrayerPreview(readFileSync("android/app/src/main/res/layout/widget_countdown_focus.xml", "utf8"), false),
+);
+output(
+  "android/app/src/main/res/layout/widget_preview_prayer_rail.xml",
+  fillPrayerPreview(readFileSync("android/app/src/main/res/layout/widget_countdown_strip.xml", "utf8"), true),
+);
 
 const x = (128 + 102 * Math.cos(angle)).toFixed(2);
 const y = (128 + 102 * Math.sin(angle)).toFixed(2);
@@ -498,22 +595,4 @@ for (const layout of [
       );
   }
   output(`android/app/src/main/res/layout/widget_${layout}_dense.xml`, source);
-}
-
-// Launcher previews describe their own family; live previews use the native gallery.
-for (const [name, title] of Object.entries({
-  dhikr: "widget_dhikr_now",
-  ayah: "widget_ayah",
-  dailycompanion: "widget_companion",
-  afterprayer: "widget_after_prayer",
-})) {
-  output(
-    `android/app/src/main/res/layout/widget_preview_${name}.xml`,
-    `<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp" android:background="@drawable/widget_paper_light">
-  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/${title}" android:textSize="20sp" android:textColor="@color/widget_light_foreground" android:textStyle="bold"/>
-  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/widget_continue" android:textSize="14sp" android:textColor="@color/widget_light_primary"/>
-</LinearLayout>
-`,
-  );
 }

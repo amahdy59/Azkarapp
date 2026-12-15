@@ -26,4 +26,11 @@ public class WidgetPrayerLayoutTest {
         assertFalse(WidgetPrayerLayout.artwork(WidgetPrayerLayout.Size.STRIP, 340, 100, 1, true));
         assertTrue(WidgetPrayerLayout.artwork(WidgetPrayerLayout.Size.OVERVIEW, 340, 240, 1, true));
     }
+    @Test public void choosesRailStripAndStandardLauncherWidthsCleanly() {
+        assertEquals(WidgetPrayerLayout.Size.STRIP, WidgetPrayerLayout.select(260, 80, 1, true));
+        assertEquals(WidgetPrayerLayout.Size.OVERVIEW, WidgetPrayerLayout.select(260, 200, 1, true));
+        assertEquals(WidgetPrayerLayout.Size.STRIP, WidgetPrayerLayout.select(260, 80, 1, false));
+        assertEquals(WidgetPrayerLayout.Size.OVERVIEW, WidgetPrayerLayout.select(260, 180, 1, false));
+        assertEquals(WidgetPrayerLayout.Size.COMPACT, WidgetPrayerLayout.select(180, 80, 1, true));
+    }
 }

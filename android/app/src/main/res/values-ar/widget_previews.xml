@@ -12,11 +12,18 @@
     <string name="widget_preview_prayer_time_3" formatted="false">"٤:٥٥"</string>
     <string name="widget_preview_prayer_time_4" formatted="false">"٦:١٧"</string>
     <string name="widget_preview_prayer" formatted="false">"العصر ٣:١٥ م"</string>
+    <string name="widget_preview_remaining_time" formatted="false">"٤٥ د"</string>
+    <string name="widget_preview_date" formatted="false">"١٥ ديسمبر"</string>
+    <string name="widget_preview_location" formatted="false">"القاهرة"</string>
     <string name="widget_preview_surah" formatted="false">"البقرة"</string>
     <string name="widget_preview_page" formatted="false">"الصفحة ٤٢ · الجزء الثالث"</string>
     <string name="widget_preview_count" formatted="false">"١٢"</string>
     <string name="widget_preview_target" formatted="false">"من ٣٣"</string>
     <string name="widget_preview_dhikr" formatted="false">"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ"</string>
-    <string name="widget_preview_hadith" formatted="false">"\&quot;‏ لاَ تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ ‏\&quot;‏ ‏.‏"</string>
+    <string name="widget_preview_dhikr_text" formatted="false">"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ"</string>
+    <string name="widget_preview_dhikr_ref" formatted="false">"صحيح البخاري #6405"</string>
+    <string name="widget_preview_ayah_text" formatted="false">"فَإِذَا قَضَيْتُمُ ٱلصَّلَوٰةَ فَٱذْكُرُوا۟ ٱللَّهَ قِيَٰمًۭا وَقُعُودًۭا وَعَلَىٰ جُنُوبِكُمْ ۚ فَإِذَا ٱطْمَأْنَنتُمْ فَأَقِيمُوا۟ ٱلصَّلَوٰةَ ۚ إِنَّ ٱلصَّلَوٰةَ كَانَتْ عَلَى ٱلْمُؤْمِنِينَ كِتَٰبًۭا مَّوْقُوتًۭا ﴿١٠٣﴾"</string>
+    <string name="widget_preview_ayah_ref" formatted="false">"القرآن ٤:١٠٣"</string>
+    <string name="widget_preview_hadith" formatted="false">"\"‏ لاَ تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ ‏\"‏ ‏.‏"</string>
     <string name="widget_preview_source" formatted="false">"صحيح مسلم 2626"</string>
 </resources>
