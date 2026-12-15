@@ -16,21 +16,26 @@ for (const layout of ["single", "spread"] as const) {
     }, layout);
     await page.goto("/#/quran/3");
     const canvas = page.locator("[data-mushaf-page]").first();
+    const innerFrame = canvas.locator(".mushaf-page-frame, .mushaf-opening").first();
     await expect(canvas).toBeVisible();
+    await expect(innerFrame).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     const before = await canvas.boundingBox();
+    const innerBefore = await innerFrame.boundingBox();
 
     await page.getByTestId("mushaf-study-trigger").click();
     await expect(page.getByTestId(layout === "single" ? "mushaf-study-sheet" : "mushaf-study")).toBeVisible();
-    // Study keeps the spread gutter width so the fitted source size and
-    // position stay completely fixed when Tafsir opens or closes.
+    // Study keeps the spread gutter width and spread symmetry so both the
+    // outer page container and inner Mushaf text frame stay completely fixed.
     await expect.poll(() => canvas.boundingBox()).toEqual(before);
+    await expect.poll(() => innerFrame.boundingBox()).toEqual(innerBefore);
     await page.screenshot({ path: info.outputPath("stable-single-tafsir.png") });
     if (layout === "single") {
       await page.locator(".mushaf-study-close").click();
     } else await page.locator(".mushaf-study-close").click();
     await expect(page.getByTestId("mushaf-study-sheet")).toBeHidden();
     await expect.poll(() => canvas.boundingBox()).toEqual(before);
+    await expect.poll(() => innerFrame.boundingBox()).toEqual(innerBefore);
     const next = page.getByTestId("mushaf-rail-next");
     const previous = page.getByTestId("mushaf-rail-previous");
     const arrowPositions = [await next.boundingBox(), await previous.boundingBox()];

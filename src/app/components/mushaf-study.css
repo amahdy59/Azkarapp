@@ -278,6 +278,16 @@
 .mushaf-paper [data-mushaf-meaning]:has(.mushaf-study) {
   padding-inline: 0;
 }
+@keyframes mushaf-study-pane-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
 .mushaf-reader-viewer[data-desktop-chrome="true"]
   .mushaf-paper:not([data-magnified="true"])
   :is([data-mushaf-page], [data-mushaf-meaning]:has(.mushaf-study)) {
@@ -286,13 +296,37 @@
   background: var(--mushaf-paper);
   background-image: var(--paper-grain, none);
 }
+.mushaf-reader-viewer[data-desktop-chrome="true"]
+  .mushaf-paper:not([data-magnified="true"])
+  [data-mushaf-meaning]:has(.mushaf-study) {
+  animation: mushaf-study-pane-enter var(--motion-duration-standard) var(--motion-ease-enter) both;
+}
 .mushaf-reader-viewer[data-desktop-chrome="true"] .mushaf-paper [data-mushaf-meaning] .mushaf-study {
   background: transparent;
 }
-/* Center the Mushaf frame symmetrically inside its bordered study card while
-   preserving the same 20px total inline padding budget as spread mode. */
 .mushaf-reader-viewer[data-desktop-chrome="true"]
-  .mushaf-paper:has(.mushaf-study):not([data-magnified="true"])
+  .mushaf-paper[data-magnified="true"]
+  [data-mushaf-meaning]
+  .mushaf-study {
+  animation: mushaf-study-pane-enter var(--motion-duration-standard) var(--motion-ease-enter) both;
+}
+.reduce-motion
+  :is(
+    .mushaf-reader-viewer[data-desktop-chrome="true"] .mushaf-paper [data-mushaf-meaning]:has(.mushaf-study),
+    .mushaf-reader-viewer[data-desktop-chrome="true"] .mushaf-paper [data-mushaf-meaning] .mushaf-study
+  ) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mushaf-reader-viewer[data-desktop-chrome="true"] .mushaf-paper [data-mushaf-meaning]:has(.mushaf-study),
+  .mushaf-reader-viewer[data-desktop-chrome="true"] .mushaf-paper [data-mushaf-meaning] .mushaf-study {
+    animation: none;
+  }
+}
+/* Center each spread frame symmetrically inside its bordered card at all times so
+   enabling Tafsir/translation never shifts the outer pane OR the inner text frame. */
+.mushaf-reader-viewer[data-desktop-chrome="true"]
+  .mushaf-paper.mushaf-spread:not([data-magnified="true"])
   [data-mushaf-page] {
   padding-inline: 0.625rem;
 }
