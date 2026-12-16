@@ -37,13 +37,9 @@ export function packResponsivePrayer(output) {
         <TextView android:id="@+id/prayer_remaining_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/widget_remaining" android:textSize="${labelSize}sp" android:layout_marginEnd="5dp" ${attrs}/>${clock(clockSize)}
       </LinearLayout>`;
   };
-  const summary = (
-    compact,
-    overview = false,
-    compactRow = false,
-    overviewMinimal = false,
-    fill = false,
-  ) => overviewMinimal ? `<LinearLayout android:id="@+id/prayer_summary" android:layout_width="match_parent" ${fill ? 'android:layout_height="0dp" android:layout_weight="1"' : 'android:layout_height="wrap_content"'} android:orientation="vertical" android:gravity="center" android:baselineAligned="false">
+  const summary = (compact, overview = false, compactRow = false, overviewMinimal = false, fill = false) =>
+    overviewMinimal
+      ? `<LinearLayout android:id="@+id/prayer_summary" android:layout_width="match_parent" ${fill ? 'android:layout_height="0dp" android:layout_weight="1"' : 'android:layout_height="wrap_content"'} android:orientation="vertical" android:gravity="center" android:baselineAligned="false">
     <LinearLayout android:id="@+id/prayer_summary_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:baselineAligned="false">
       <ImageView android:id="@+id/prayer_next_icon" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginEnd="6dp" android:importantForAccessibility="no"/>
       ${text("prayer_next_label", 16, 'android:textStyle="bold" android:gravity="center" android:layout_marginEnd="8dp"').replace('android:layout_width="match_parent"', 'android:layout_width="wrap_content"')}
@@ -51,7 +47,8 @@ export function packResponsivePrayer(output) {
     </LinearLayout>
     ${countdownPill(false, true, true)}
     <ImageView android:id="@+id/prayer_artwork" android:layout_width="96dp" android:layout_height="68dp" android:visibility="gone" android:importantForAccessibility="no"/>
-  </LinearLayout>` : `<LinearLayout android:id="@+id/prayer_summary" android:layout_width="match_parent" ${fill ? 'android:layout_height="0dp" android:layout_weight="1"' : 'android:layout_height="wrap_content"'} android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
+  </LinearLayout>`
+      : `<LinearLayout android:id="@+id/prayer_summary" android:layout_width="match_parent" ${fill ? 'android:layout_height="0dp" android:layout_weight="1"' : 'android:layout_height="wrap_content"'} android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
     <LinearLayout android:id="@+id/prayer_summary_text" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="start|center_vertical">
       <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="start|center_vertical" android:baselineAligned="false">
       <ImageView android:id="@+id/prayer_next_icon" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginEnd="6dp" android:importantForAccessibility="no"/>
@@ -67,7 +64,7 @@ export function packResponsivePrayer(output) {
     <ImageView android:id="@+id/prayer_artwork" android:layout_width="${overview ? 96 : 80}dp" android:layout_height="${overview ? 68 : 60}dp" android:layout_gravity="bottom|end" android:layout_marginStart="${overview ? 8 : 6}dp" android:scaleType="fitCenter" android:importantForAccessibility="no" android:visibility="gone"/>
   </LinearLayout>`;
   const stripIcons = ["sunrise", "sun", "cloud_sun", "sunset", "moon"];
-  const morningSubStrip = (isStandalone = false) =>
+  const morningSubStrip = () =>
     `<LinearLayout android:id="@+id/prayer_morning_strip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:orientation="horizontal" android:gravity="center" android:baselineAligned="false" android:visibility="gone">
     <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:baselineAligned="false">
       <ImageView android:id="@+id/prayer_sunrise_icon" android:layout_width="13dp" android:layout_height="13dp" android:layout_marginEnd="5dp" android:src="@drawable/widget_icon_sunrise" android:importantForAccessibility="no"/>
@@ -88,8 +85,8 @@ export function packResponsivePrayer(output) {
       ${text("countdown_label_" + i, 12, 'android:gravity="center" android:maxLines="1" android:singleLine="true" android:ellipsize="end"')}
       ${text("countdown_time_" + i, 14, 'android:textStyle="normal" android:gravity="center" android:maxLines="1" android:singleLine="true" android:ellipsize="none" android:layout_marginTop="1dp"')}
     </LinearLayout>`,
-    ).join("")}</LinearLayout>${isStandalone ? morningSubStrip(true) : ""}
-  </LinearLayout>${isStandalone ? "" : morningSubStrip(false)}`;
+    ).join("")}</LinearLayout>${isStandalone ? morningSubStrip() : ""}
+  </LinearLayout>${isStandalone ? "" : morningSubStrip()}`;
   const row = (
     i,
     fill = false,

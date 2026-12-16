@@ -6,6 +6,7 @@
 
 ## Preceding phases & domain handoffs
 
+- [Android widget configuration sync](reports/ANDROID_WIDGET_CONFIGURATION_SYNC_LOCAL_2026_12_16_REPORT.md) — actual host-size preview and per-instance Apply delivery, installed locally in the isolated preview package for OnePlus review.
 - [Phase 8 combined candidate](phases/PHASE_8_CANDIDATE_2026_12_14.md) ([candidate report](reports/PHASE_8_CANDIDATE_2026_12_14_REPORT.md), including [shared card-hover slice](phases/CARD_HOVER_CONSISTENCY_2026_12_13.md), [source report](reports/CARD_HOVER_CONSISTENCY_2026_12_13_REPORT.md), and [visual evidence](evidence/card-hover-consistency-2026-12-13/README.md)) — landed on `main`.
 - [Media organization](phases/MEDIA_ORGANIZATION_2026_12_14.md) — landed on `main` (`099eba38`, `d827a577`, `7a49ff1a`).
 - [Isolated widget program](phases/ANDROID_WIDGET_REFINEMENT_2026_12_14.md) ([ecosystem report](reports/ANDROID_WIDGET_ECOSYSTEM_2026_12_14_REPORT.md), [native family gallery](evidence/widget-program-2026-12-14/ecosystem-gallery.html), [prayer gallery](evidence/widget-program-2026-12-14/prayer-gallery.html), [prayer visual follow-up](reports/ANDROID_PRAYER_WIDGET_VISUAL_FOLLOWUP_2026_12_14.md)) — merged locally via `347fe7c8`.

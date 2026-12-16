@@ -34,6 +34,7 @@ public class WidgetConfigurationActivity extends Activity {
     };
     private final LinkedHashMap<String, String> draft = new LinkedHashMap<>();
     private final ArrayList<OptionGroup> groups = new ArrayList<>();
+    private final LinkedHashMap<String, TextView> sizeHints = new LinkedHashMap<>();
     private final LinkedHashMap<String, Button> tabButtons = new LinkedHashMap<>();
     private final LinkedHashMap<String, View> tabPanels = new LinkedHashMap<>();
     private Context localized;
@@ -182,6 +183,7 @@ public class WidgetConfigurationActivity extends Activity {
         applyBackdropStyle();
 
         previewSlot = new FrameLayout(this);
+        previewSlot.setTag("widget-live-preview");
         previewSlot.setForegroundGravity(Gravity.CENTER);
         stageFrame.addView(previewSlot, new LinearLayout.LayoutParams(-1, -2));
         topBand.addView(stageFrame);
@@ -333,8 +335,17 @@ public class WidgetConfigurationActivity extends Activity {
                 edit.putString(entry.getKey() + "-" + widgetId, entry.getValue());
             }
             edit.putBoolean("pin-configured-" + widgetId, true);
-            edit.apply();
-            WidgetProvider.refreshAll(this);
+            if (!edit.commit()) {
+                android.widget.Toast.makeText(this, R.string.widget_apply_failed, android.widget.Toast.LENGTH_LONG).show();
+                return;
+            }
+            try {
+                WidgetProvider.refreshInstance(this, widgetId);
+            } catch (RuntimeException failure) {
+                android.util.Log.w("WidgetConfiguration", "Placed widget refresh failed", failure);
+                android.widget.Toast.makeText(this, R.string.widget_apply_failed, android.widget.Toast.LENGTH_LONG).show();
+                return;
+            }
             setResult(RESULT_OK, new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId));
             finish();
         });
@@ -481,6 +492,17 @@ public class WidgetConfigurationActivity extends Activity {
             hint.setPadding(dp(2), 0, dp(2), dp(4));
             setting.addView(hint);
         }
+        if ("calendar".equals(key) || "location".equals(key) || "artwork".equals(key) || "morning-strip".equals(key)) {
+            TextView sizeHint = new TextView(this);
+            sizeHint.setTag("widget-setting-size-hint-" + key);
+            sizeHint.setText(R.string.widget_setting_size_hint);
+            sizeHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+            sizeHint.setTextColor(palette.muted);
+            sizeHint.setPadding(dp(2), 0, dp(2), dp(4));
+            sizeHint.setVisibility(View.GONE);
+            setting.addView(sizeHint);
+            sizeHints.put(key, sizeHint);
+        }
         groups.add(group);
     }
 
@@ -508,12 +530,19 @@ public class WidgetConfigurationActivity extends Activity {
         int optH = WidgetActivityLayout.heightDp(this, hostOptions, 0);
         int defaultW = (family == 0 || family == 1 || family == 4 || family == 5) ? maxStageWidthDp : 200;
         int defaultH = family == 5 ? 92 : (family == 4 ? 200 : 185);
-        int previewW = optW > 40 ? Math.min(optW, maxStageWidthDp) : Math.min(defaultW, maxStageWidthDp);
-        int previewH = optH > 40 ? Math.min(Math.max(optH, 86), 245) : defaultH;
-        if (family == 0 && optW > previewW) previewH = Math.min(245, Math.max(210, previewH + 24));
-        Bundle previewOptions = new Bundle();
-        previewOptions.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, previewW);
-        previewOptions.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, previewH);
+        int previewW = optW > 40 ? optW : defaultW;
+        int previewH = optH > 40 ? optH : defaultH;
+        Bundle previewOptions = new Bundle(hostOptions);
+        if (optW <= 40) {
+            previewOptions.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, previewW);
+            previewOptions.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, previewW);
+        }
+        if (optH <= 40) {
+            previewOptions.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, previewH);
+            previewOptions.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, previewH);
+        }
+        previewLabel.setText(localized.getString(R.string.widget_preview_actual_size, previewW, previewH));
+        updateSizeHints(previewW, previewH);
 
         SharedPreferences prefs = getSharedPreferences("azkar_widget_instances", 0);
         int previewId = -20000 - Math.abs(widgetId);
@@ -526,15 +555,16 @@ public class WidgetConfigurationActivity extends Activity {
             View rendered = WidgetRenderer.render(this, family, previewId, previewOptions, System.currentTimeMillis()).apply(this, previewSlot);
             disableTree(rendered);
             int maxStageHeightDp = 164;
-            if (previewH > maxStageHeightDp) {
-                float fitScale = maxStageHeightDp / (float) previewH;
+            float fitScale = Math.min(1f, Math.min(maxStageWidthDp / (float) previewW, maxStageHeightDp / (float) previewH));
+            if (fitScale < 1f) {
                 FrameLayout scaler = new FrameLayout(this);
                 FrameLayout.LayoutParams innerLp = new FrameLayout.LayoutParams(dp(previewW), dp(previewH));
-                innerLp.gravity = Gravity.CENTER;
+                rendered.setPivotX(0);
+                rendered.setPivotY(0);
                 rendered.setScaleX(fitScale);
                 rendered.setScaleY(fitScale);
                 scaler.addView(rendered, innerLp);
-                FrameLayout.LayoutParams stageLp = new FrameLayout.LayoutParams(dp(previewW), dp(maxStageHeightDp));
+                FrameLayout.LayoutParams stageLp = new FrameLayout.LayoutParams(Math.round(dp(previewW) * fitScale), Math.round(dp(previewH) * fitScale));
                 stageLp.gravity = Gravity.CENTER;
                 previewSlot.addView(scaler, stageLp);
             } else {
@@ -553,6 +583,30 @@ public class WidgetConfigurationActivity extends Activity {
             SharedPreferences.Editor clear = prefs.edit();
             for (String key : PREF_KEYS) clear.remove(key + "-" + previewId);
             clear.apply();
+        }
+    }
+
+    private void updateSizeHints(int width, int height) {
+        if (sizeHints.isEmpty()) return;
+        float systemScale = Math.max(0.85f, getResources().getConfiguration().fontScale);
+        float scale = WidgetAppearance.scaleForPref(draft.get("font-size"), systemScale);
+        WidgetPrayerLayout.Size size = WidgetPrayerLayout.select(width, height, scale, family == 5);
+        for (Map.Entry<String, TextView> entry : sizeHints.entrySet()) {
+            String key = entry.getKey();
+            boolean available = true;
+            if (family == 0 || family == 5 || family == 6) {
+                if ("calendar".equals(key) || "location".equals(key)) {
+                    available = size == WidgetPrayerLayout.Size.OVERVIEW || size == WidgetPrayerLayout.Size.EXPANDED;
+                } else if ("artwork".equals(key)) {
+                    available = WidgetPrayerLayout.artwork(size, width, height, scale, true);
+                } else if ("morning-strip".equals(key)) {
+                    available = scale <= 1.45f && (size == WidgetPrayerLayout.Size.OVERVIEW
+                            || (size == WidgetPrayerLayout.Size.STRIP && height >= 106));
+                }
+            } else if ("artwork".equals(key)) {
+                available = width >= 260 && height >= 200 && scale <= 1.3f;
+            }
+            entry.getValue().setVisibility(available ? View.GONE : View.VISIBLE);
         }
     }
 

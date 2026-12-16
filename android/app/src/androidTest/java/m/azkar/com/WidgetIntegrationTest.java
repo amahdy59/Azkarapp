@@ -4,8 +4,10 @@ import static org.junit.Assert.*;
 
 import android.content.Context;
 import android.content.Intent;
+import android.appwidget.AppWidgetManager;
 import android.graphics.Bitmap;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.ParcelFileDescriptor;
 import android.os.SystemClock;
 import android.view.View;
@@ -528,6 +530,56 @@ public class WidgetIntegrationTest {
                 assertFalse("Removing the widget removes its calendar preference", prefs.contains("calendar-" + id[0]));
                 assertEquals("Another widget survives cleanup", "gregorian", prefs.getString("calendar--400", ""));
             } finally { prefs.edit().remove("calendar--400").commit(); }
+        }
+    }
+
+    @Test public void resizedPrayerSettingsPreviewAndApplyReachThePlacedHost() throws Exception {
+        publish("en");
+        try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(0, "light", 340, 240).putExtra("listen", true))) {
+            final int[] id = {0};
+            final float[] originalTextSize = {0};
+            host.onActivity(activity -> {
+                id[0] = activity.widgetId;
+                originalTextSize[0] = ((TextView) activity.widget.findViewById(R.id.prayer_recovery)).getTextSize();
+                Bundle expanded = new Bundle();
+                expanded.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 340);
+                expanded.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 340);
+                expanded.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 320);
+                expanded.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 320);
+                AppWidgetManager.getInstance(activity).updateAppWidgetOptions(id[0], expanded);
+                activity.widget.getLayoutParams().height = WidgetActivityLayout.dp(activity, 320);
+                activity.widget.requestLayout();
+            });
+            Intent configure = new Intent(context, WidgetConfigurationActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
+                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id[0]);
+            try (ActivityScenario<WidgetConfigurationActivity> settings = ActivityScenario.launch(configure)) {
+                settings.onActivity(activity -> {
+                    View decor = activity.getWindow().getDecorView();
+                    View preview = decor.findViewWithTag("widget-live-preview");
+                    assertNotNull(preview);
+                    assertNotNull("Expanded preview uses the placed host size", preview.findViewById(R.id.timetable_row_7));
+                    assertEquals(View.VISIBLE, decor.findViewWithTag("widget-setting-size-hint-artwork").getVisibility());
+                    assertEquals(View.GONE, decor.findViewWithTag("widget-setting-size-hint-calendar").getVisibility());
+                    decor.findViewWithTag("widget-tab-text").performClick();
+                    settingOption(decor, "font-size", "large").performClick();
+                    decor.findViewWithTag("widget-tab-details").performClick();
+                    settingOption(decor, "calendar", "hijri").performClick();
+                    exactText(decor, activity.getString(R.string.widget_apply)).performClick();
+                });
+            }
+            assertEquals("hijri", context.getSharedPreferences("azkar_widget_instances", 0).getString("calendar-" + id[0], ""));
+            final float[] displayedTextSize = {0};
+            for (int attempt = 0; attempt < 30; attempt++) {
+                host.onActivity(activity -> {
+                    TextView recovery = activity.widget.findViewById(R.id.prayer_recovery);
+                    displayedTextSize[0] = recovery == null ? 0 : recovery.getTextSize();
+                });
+                if (displayedTextSize[0] > originalTextSize[0]) break;
+                SystemClock.sleep(100);
+            }
+            assertTrue("Apply updates the real host without a manual rerender",
+                    displayedTextSize[0] > originalTextSize[0]);
         }
     }
 

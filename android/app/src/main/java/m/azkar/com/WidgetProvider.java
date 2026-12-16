@@ -121,6 +121,21 @@ public abstract class WidgetProvider extends AppWidgetProvider {
                 manager.getAppWidgetIds(new ComponentName(context, provider.getClass())));
         WidgetPickerPreviews.publish(context);
     }
+    static void refreshInstance(Context context, int id) {
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        android.appwidget.AppWidgetProviderInfo info = manager.getAppWidgetInfo(id);
+        if (info == null || !context.getPackageName().equals(info.provider.getPackageName())) {
+            throw new IllegalArgumentException("Widget instance is unavailable");
+        }
+        WidgetProvider[] providers = {new PrayerWidget(), new AzkarWidget(), new QuranWidget(), new TasbihWidget(), new HadithWidget(), new PrayerRailWidget(), new PrayerCountdownWidget(), new DhikrWidget(), new AyahWidget(), new DailyCompanionWidget(), new AfterPrayerWidget()};
+        for (WidgetProvider provider : providers) {
+            if (provider.getClass().getName().equals(info.provider.getClassName())) {
+                provider.onUpdate(context, manager, new int[]{id});
+                return;
+            }
+        }
+        throw new IllegalArgumentException("Widget provider is unavailable");
+    }
     static void refreshCounter(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         new TasbihWidget().onUpdate(context, manager, manager.getAppWidgetIds(new ComponentName(context, TasbihWidget.class)));

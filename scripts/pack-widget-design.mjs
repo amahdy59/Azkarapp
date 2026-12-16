@@ -101,12 +101,42 @@ for (const [mode, colors] of Object.entries(palettes)) {
     ["quiet", "#00000000", null, 16],
     ["quiet_pressed", (mode === "light" ? "#1f" : "#28") + colors.primary.slice(1), null, 10],
     ["button_focus", colors.primary, colors.on_primary, 12],
-    ["prayer_tile", mode === "light" ? mixColor(colors.surface, colors.accent, 0.18) : mixColor(colors.tile, colors.primary, 0.2), colors.primary, 14],
-    ["prayer_tile_pressed", mode === "light" ? mixColor(colors.surface, colors.accent, 0.3) : mixColor(colors.tile, colors.primary, 0.32), colors.primary, 14],
-    ["prayer_tile_focus", mode === "light" ? mixColor(colors.surface, colors.accent, 0.22) : mixColor(colors.tile, colors.primary, 0.24), colors.foreground, 14],
-    ["prayer_table_tile", mode === "light" ? mixColor(colors.surface, colors.accent, 0.18) : mixColor(colors.tile, colors.primary, 0.2), colors.primary, 10],
-    ["prayer_table_tile_pressed", mode === "light" ? mixColor(colors.surface, colors.accent, 0.3) : mixColor(colors.tile, colors.primary, 0.32), colors.primary, 10],
-    ["prayer_table_tile_focus", mode === "light" ? mixColor(colors.surface, colors.accent, 0.22) : mixColor(colors.tile, colors.primary, 0.24), colors.foreground, 10],
+    [
+      "prayer_tile",
+      mode === "light" ? mixColor(colors.surface, colors.accent, 0.18) : mixColor(colors.tile, colors.primary, 0.2),
+      colors.primary,
+      14,
+    ],
+    [
+      "prayer_tile_pressed",
+      mode === "light" ? mixColor(colors.surface, colors.accent, 0.3) : mixColor(colors.tile, colors.primary, 0.32),
+      colors.primary,
+      14,
+    ],
+    [
+      "prayer_tile_focus",
+      mode === "light" ? mixColor(colors.surface, colors.accent, 0.22) : mixColor(colors.tile, colors.primary, 0.24),
+      colors.foreground,
+      14,
+    ],
+    [
+      "prayer_table_tile",
+      mode === "light" ? mixColor(colors.surface, colors.accent, 0.18) : mixColor(colors.tile, colors.primary, 0.2),
+      colors.primary,
+      10,
+    ],
+    [
+      "prayer_table_tile_pressed",
+      mode === "light" ? mixColor(colors.surface, colors.accent, 0.3) : mixColor(colors.tile, colors.primary, 0.32),
+      colors.primary,
+      10,
+    ],
+    [
+      "prayer_table_tile_focus",
+      mode === "light" ? mixColor(colors.surface, colors.accent, 0.22) : mixColor(colors.tile, colors.primary, 0.24),
+      colors.foreground,
+      10,
+    ],
     [
       "options_pill",
       (mode === "light" ? "#0d" : "#14") + colors.foreground.slice(1),
@@ -317,7 +347,7 @@ const toNightPreview = (xml) =>
     .replaceAll("@drawable/widget_ring_preview", "@drawable/widget_ring_preview_night")
     .replace(/@drawable\/widget_icon_([a-z0-9_]+)"/g, '@drawable/widget_icon_$1_night"')
     .replaceAll("@color/widget_light_", "@color/widget_midnight_")
-    .replaceAll("_light\"", "_midnight\"")
+    .replaceAll('_light"', '_midnight"')
     .replaceAll("#171717", "#f5f0e8");
 mkdirSync("android/app/src/main/res/layout-night", { recursive: true });
 const content = JSON.parse(readFileSync("android/app/src/main/assets/widget-content.json", "utf8"));
@@ -441,10 +471,14 @@ for (const [family, layout, fields, hidden] of [
       if (/^routine_cell_0$/.test(id)) updates["android:background"] = "@drawable/widget_selected_light";
       if (/^routine_count_\d$/.test(id)) {
         updates["android:visibility"] = "visible";
-        updates["android:textColor"] = id === "routine_count_2" ? "@color/widget_light_muted" : "@color/widget_light_primary";
+        updates["android:textColor"] =
+          id === "routine_count_2" ? "@color/widget_light_muted" : "@color/widget_light_primary";
       }
       if (/^routine_status_\d$/.test(id)) {
-        updates["android:textColor"] = id === "routine_status_0" || id === "routine_status_1" ? "@color/widget_light_primary" : "@color/widget_light_muted";
+        updates["android:textColor"] =
+          id === "routine_status_0" || id === "routine_status_1"
+            ? "@color/widget_light_primary"
+            : "@color/widget_light_muted";
       }
       if (/^routine_progress_\d$/.test(id)) {
         updates["android:visibility"] = "visible";
@@ -558,9 +592,18 @@ const fillPrayerPreview = (source, isRail) =>
     return Object.keys(updates).length ? applyPreviewTag(tag, updates) : tag;
   });
 
-const prayersPreview = fillPrayerPreview(readFileSync("android/app/src/main/res/layout/widget_countdown_overview_minimal.xml", "utf8"), false);
-const countdownPreview = fillPrayerPreview(readFileSync("android/app/src/main/res/layout/widget_countdown_focus.xml", "utf8"), false);
-const railPreview = fillPrayerPreview(readFileSync("android/app/src/main/res/layout/widget_countdown_strip.xml", "utf8"), true);
+const prayersPreview = fillPrayerPreview(
+  readFileSync("android/app/src/main/res/layout/widget_countdown_overview_minimal.xml", "utf8"),
+  false,
+);
+const countdownPreview = fillPrayerPreview(
+  readFileSync("android/app/src/main/res/layout/widget_countdown_focus.xml", "utf8"),
+  false,
+);
+const railPreview = fillPrayerPreview(
+  readFileSync("android/app/src/main/res/layout/widget_countdown_strip.xml", "utf8"),
+  true,
+);
 output("android/app/src/main/res/layout/widget_preview_prayers.xml", prayersPreview);
 output("android/app/src/main/res/layout-night/widget_preview_prayers.xml", toNightPreview(prayersPreview));
 output("android/app/src/main/res/layout/widget_preview_prayer_countdown.xml", countdownPreview);

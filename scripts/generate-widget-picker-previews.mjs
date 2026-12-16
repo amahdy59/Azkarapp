@@ -13,16 +13,46 @@ const svg = (paths, size = 16, color = "#d4a020") =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
 
 const ICON = {
-  pin: svg('<path d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M12 22c4-4 8-7.582 8-12a8 8 0 1 0-16 0c0 4.418 4 8 8 12Z"/>', 14),
+  pin: svg(
+    '<path d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M12 22c4-4 8-7.582 8-12a8 8 0 1 0-16 0c0 4.418 4 8 8 12Z"/>',
+    14,
+  ),
   cal: svg('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>', 14),
   clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 14),
-  sunrise: (c = "#d4a020", s = 18) => svg('<path d="M4 18H2m4.314-5.686L4.9 10.9m12.786 1.414L19.1 10.9M22 18h-2M7 18a5 5 0 0 1 10 0m5 4H2M16 6l-4-4m0 0L8 6m4-4v7"/>', s, c),
-  sun: (c = "#d4a020", s = 18) => svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>', s, c),
-  cloudSun: (c = "#d4a020", s = 18) => svg('<path d="M12 2v2m-7.07.93 1.41 1.41M20 12h2m-3.93-7.07-1.41 1.41M15.95 11A4 4 0 0 0 9 9.5M7 18a4 4 0 1 1 .8-7.92 5.5 5.5 0 0 1 10.45 2.15A3.5 3.5 0 0 1 17.5 18Z"/>', s, c),
-  sunset: (c = "#d4a020", s = 18) => svg('<path d="M4 18H2m4.314-5.686L4.9 10.9m12.786 1.414L19.1 10.9M22 18h-2M7 18a5 5 0 0 1 10 0m5 4H2M16 5l-4 4m0 0L8 5m4 4V2"/>', s, c),
-  moon: (c = "#d4a020", s = 18) => svg('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4m2-2h-4"/>', s, c),
-  book: (c = "#d4a020", s = 18) => svg('<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2Zm20 0h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7Z"/>', s, c),
-  repeat: (c = "#d4a020", s = 18) => svg('<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>', s, c),
+  sunrise: (c = "#d4a020", s = 18) =>
+    svg(
+      '<path d="M4 18H2m4.314-5.686L4.9 10.9m12.786 1.414L19.1 10.9M22 18h-2M7 18a5 5 0 0 1 10 0m5 4H2M16 6l-4-4m0 0L8 6m4-4v7"/>',
+      s,
+      c,
+    ),
+  sun: (c = "#d4a020", s = 18) =>
+    svg(
+      '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+      s,
+      c,
+    ),
+  cloudSun: (c = "#d4a020", s = 18) =>
+    svg(
+      '<path d="M12 2v2m-7.07.93 1.41 1.41M20 12h2m-3.93-7.07-1.41 1.41M15.95 11A4 4 0 0 0 9 9.5M7 18a4 4 0 1 1 .8-7.92 5.5 5.5 0 0 1 10.45 2.15A3.5 3.5 0 0 1 17.5 18Z"/>',
+      s,
+      c,
+    ),
+  sunset: (c = "#d4a020", s = 18) =>
+    svg(
+      '<path d="M4 18H2m4.314-5.686L4.9 10.9m12.786 1.414L19.1 10.9M22 18h-2M7 18a5 5 0 0 1 10 0m5 4H2M16 5l-4 4m0 0L8 5m4 4V2"/>',
+      s,
+      c,
+    ),
+  moon: (c = "#d4a020", s = 18) =>
+    svg('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4m2-2h-4"/>', s, c),
+  book: (c = "#d4a020", s = 18) =>
+    svg('<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2Zm20 0h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7Z"/>', s, c),
+  repeat: (c = "#d4a020", s = 18) =>
+    svg(
+      '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+      s,
+      c,
+    ),
 };
 
 const CARDS = [
@@ -316,7 +346,9 @@ const css = `
 const browser = await chromium
   .launch()
   .catch(() => chromium.launch({ channel: "msedge" }))
-  .catch(() => chromium.launch({ executablePath: "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe" }));
+  .catch(() =>
+    chromium.launch({ executablePath: "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe" }),
+  );
 try {
   const page = await browser.newPage({ deviceScaleFactor: 1 });
   for (const card of CARDS) {

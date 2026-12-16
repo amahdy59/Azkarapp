@@ -51,6 +51,9 @@
     <string name="widget_dark">Dark</string>
     <string name="widget_system">Follow device</string>
     <string name="widget_apply">Apply</string>
+    <string name="widget_apply_failed">Could not update this widget. Try Apply again.</string>
+    <string name="widget_setting_size_hint">Saved for this widget. Resize it to a compatible layout to see this option.</string>
+    <string name="widget_preview_actual_size">Live preview · %1$d × %2$d dp</string>
     <string name="widget_cancel">Cancel</string>
     <string name="widget_next">Next prayer</string>
     <string name="widget_wirds">My four wirds</string>

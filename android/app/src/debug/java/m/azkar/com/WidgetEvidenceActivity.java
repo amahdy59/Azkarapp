@@ -58,6 +58,7 @@ public class WidgetEvidenceActivity extends Activity {
         AppWidgetProviderInfo info = manager.getAppWidgetInfo(widgetId);
         // The harness controls its test clock. Do not subscribe to live
         // provider callbacks that would replace a simulated future instant.
+        if (getIntent().getBooleanExtra("listen", false)) host.startListening();
         widget = host.createView(this, widgetId, info);
         widget.setPadding(0, 0, 0, 0);
         root.addView(widget, new LinearLayout.LayoutParams(WidgetActivityLayout.dp(this, width), WidgetActivityLayout.dp(this, height)));

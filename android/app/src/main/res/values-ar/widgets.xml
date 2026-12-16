@@ -51,6 +51,9 @@
     <string name="widget_dark">داكن</string>
     <string name="widget_system">حسب الجهاز</string>
     <string name="widget_apply">تطبيق</string>
+    <string name="widget_apply_failed">تعذّر تحديث هذه الأداة. حاول التطبيق مرة أخرى.</string>
+    <string name="widget_setting_size_hint">يُحفظ هذا الخيار للأداة. غيّر حجمها إلى تخطيط مناسب ليظهر أثره.</string>
+    <string name="widget_preview_actual_size">معاينة مباشرة · %1$d × %2$d dp</string>
     <string name="widget_cancel">إلغاء</string>
     <string name="widget_next">الصلاة القادمة</string>
     <string name="widget_wirds">أورادي اليوم</string>
