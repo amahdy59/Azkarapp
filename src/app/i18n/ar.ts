@@ -303,6 +303,9 @@ const ar = {
   },
   home: {
     remainingCompact: "متبقي",
+    remainingForNextPrayer: "متبقٍّ على {prayer}",
+    morningTimes: "مواقيت الفجر والشروق والضحى",
+    duhaStarts: "الضحى تقريبًا",
     hidePrayerTimes: "إخفاء المواقيت",
     showPrayerTimes: "إظهار المواقيت",
     prayerRecorded: "مسجّلة",

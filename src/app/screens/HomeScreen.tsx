@@ -45,7 +45,7 @@ import {
 import { CATEGORIES } from "../content/categories";
 import { type PrayerName } from "../content/prayerTimes";
 import { type PrayerTrackingWrite } from "../components/PrayerTrackerCards";
-import { buildPrayerCardModels } from "../prayerCardModels";
+import { buildPrayerCardModels, getMorningPrayerSchedule } from "../prayerCardModels";
 import { useNow } from "../hooks/useNow";
 import { useQuickRoutineShare } from "../hooks/useQuickRoutineShare";
 import { formatDisplayDate, formatNumerals } from "../formatting";
@@ -582,6 +582,7 @@ export function HomeScreen({
     () => buildPrayerCardModels(now, language, locationSettings),
     [now, language, locationSettings],
   );
+  const morningPrayerSchedule = useMemo(() => getMorningPrayerSchedule(now, locationSettings), [now, locationSettings]);
   const elapsedPercent = useMemo(
     () => 100 - getPrayerTimeline(now, locationSettings).remainingPercent,
     [now, locationSettings],
@@ -907,6 +908,7 @@ export function HomeScreen({
                     onGlass={homeVisualEffects}
                     selectedPrayer={selectedPrayer}
                     records={prayerTracking}
+                    morningSchedule={morningPrayerSchedule}
                   />
                 </section>
               </div>
