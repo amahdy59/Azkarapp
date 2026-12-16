@@ -1344,27 +1344,50 @@ const en = {
       "Material policy changes should be reviewed and published before account sign-in is enabled for production.",
   },
   sources: {
+    collectionsGroup: "Azkar and Hadith",
+    quranGroup: "Qur’an resources",
+    audioGroup: "Audio",
+    hisnLink: "Hisn al-Muslim",
+    saheehLink: "Saheeh International",
+    pickthallLink: "Pickthall",
+    reviewGroup: "Review and corrections",
+    nawawiCollectionLink: "Forty Hadith collection",
+    hadithEncyclopediaLink: "Hadith Encyclopedia",
+    nawawiCommentaryLink: "Hadith commentary",
     quranFontsTitle: "Quran lettering",
-    quranFontsBody:
-      "Quran fonts provided by Quran Foundation. Verified passages use the same QCF v2 lettering as the Mushaf; daily-reading fonts are included for offline reading.",
+    quranFontsBody: "Mushaf lettering from Quran Foundation, with daily reading fonts available offline.",
     quranFontsAction: "Quran Foundation",
     title: "Content sources & corrections",
     approachTitle: "Source-led content",
-    approachBody:
-      "The current collections are based on Hisn al-Muslim and display supporting Qur’an and hadith references with each zikr.",
+    approachBody: "Supporting Qur’an and hadith references appear with each zikr.",
+    devotionalBooksTitle: "Devotional books and collections",
+    devotionalBooksBody: "Open an available book edition for its source and review details.",
+    nawawiTitle: "Forty Hadith of al-Nawawi",
+    nawawiBody:
+      "Hadith text and references from the collection, with translated explanations from the Hadith Encyclopedia and selected commentary.",
+    quranTranslationsTitle: "Qur’an translations",
+    quranTranslationsBody: "English meanings are attributed where available.",
+    tafsirTitle: "Qur’an tafsir",
+    tafsirBody: "Optional Al-Tafsir Al-Muyassar, with source and edition details in the Mushaf reader.",
     referencesTitle: "Benefits and sources in the Reader",
     referencesBody:
       "Open Benefit on any zikr to see localized supporting content, its explanatory benefit, and the reviewed source.",
     reviewTitle: "Editorial safeguards",
     reviewBody:
       "New collections should not be published until Arabic text, count, translation, citation, and authenticity notes have been reviewed together.",
+    reviewCadenceTitle: "Ongoing content review",
+    reviewCadenceBody: "We review the app before release and check changed content sources with each release.",
+    coverageTitle: "Coverage and status",
+    coverageBody:
+      "Sources span devotional books, Hadith, Qur’an text and lettering, translations, tafsir, word meanings, audio, Tajweed and learning. Individual books and downloadable resources show their edition and availability in their readers.",
+    correctionTemplate:
+      "Screen or feature:\nCollection or book:\nHadith number or surah and ayah:\nLanguage:\nCurrent wording or source:\nSuggested correction and supporting reference:\nApp version or release:",
     quranWordMeaningsTitle: "Al-Muyassar fi Ghareeb Al-Qur'an",
     quranWordMeaningsBody:
-      "Unfamiliar Qur'anic word meanings are faithfully sourced from 'Al-Muyassar fi Ghareeb Al-Qur'an' published by the King Fahd Glorious Qur'an Printing Complex in Madinah, providing concise glosses during recitation.",
+      "Brief word meanings from Al-Muyassar fi Ghareeb Al-Qur'an, published by the King Fahd Complex.",
     quranWordMeaningsAction: "Visit King Fahd Complex",
     hamadAudioTitle: "Hisn al-Muslim audio — Sheikh Hamad Al-Durailem",
-    hamadAudioBody:
-      "Offered as an optional recitation voice for exact-matching Hisn al-Muslim adhkar from the Adhkar-json collection, hosted on the app's audio storage.",
+    hamadAudioBody: "Optional Hisn al-Muslim recitations from the Adhkar-json collection.",
     hamadAudioAction: "View Adhkar-json source",
     interpretationTitle: "Transparent wording",
     interpretationBody:
