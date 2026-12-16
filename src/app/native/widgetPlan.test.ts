@@ -19,6 +19,7 @@ describe("native widget v2 projection", () => {
     for (const day of plan.prayerDays) {
       expect(day.sunrise?.id).toBe("shrouk");
       expect(day.sunrise?.route).toBe("#/prayer/fajr");
+      expect(day.sunrise?.time).toBeTruthy();
       expect(day.sunrise!.at).toBeGreaterThan(day.prayers[0]!.at);
       expect(day.sunrise!.at).toBeLessThan(day.prayers[1]!.at);
       expect(day.duha!.at).toBeGreaterThan(day.sunrise!.at);

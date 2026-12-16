@@ -10,4 +10,6 @@ These screenshots are actual Android `RemoteViews` rendered in the isolated `m.a
 | Prayer overview · 344 × 168 dp    | [capture](ar-prayer-overview-dark.png)  | [capture](en-prayer-overview-dark.png)  |
 | Expanded timetable · 344 × 252 dp | [capture](ar-prayer-timetable-dark.png) | [capture](en-prayer-timetable-dark.png) |
 
-The phone `CPH2663` accepted the normal debug APK and launched `m.azkar.com`, but the preview instrumentation activity did not stay foregrounded on that launcher. A device widget placement and TalkBack pass remain unverified. The local phone launch screenshot is kept out of committed visual evidence because it contains the owner's real home screen.
+At 344 × 236 dp, the same timetable test host renders three per-widget live-text choices: [device font](ar-prayer-timetable-font-native.png), [IBM Plex Sans Arabic](ar-prayer-timetable-font-ibm.png), and [Noto Sans Arabic](ar-prayer-timetable-font-noto.png). The deterministic fixture includes both Shorouk and Duha labels and times. These images show an Android test host, not the ColorOS launcher.
+
+The phone `CPH2663` launched a normal debug APK with freshly synchronized web assets. Its packaged `index.html` matched the current Android build. The custom font choices have not yet been captured in a placed ColorOS widget, and TalkBack remains unverified. Phone captures with the owner's home screen stay outside committed evidence.

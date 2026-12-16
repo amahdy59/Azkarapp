@@ -16,6 +16,11 @@
     <string name="widget_gregorian">Gregorian</string>
     <string name="widget_hijri">Hijri</string>
     <string name="widget_theme">Theme</string>
+    <string name="widget_font">Widget font</string>
+    <string name="widget_font_native">Device font</string>
+    <string name="widget_font_ibm">IBM Plex Sans Arabic</string>
+    <string name="widget_font_noto">Noto Sans Arabic (app font)</string>
+    <string name="widget_font_hint">The device launcher may render bundled fonts differently. Check the widget on your home screen after applying.</string>
     <string name="widget_hijri_hint">Hijri uses Umm al-Qura and the app’s date adjustment. The date is hidden in compact sizes.</string>
     <string name="widget_follow_app">Follow app</string>
     <string name="widget_midnight">Midnight</string>
@@ -28,6 +33,7 @@
     <string name="widget_quran_short">Quran</string>
     <string name="widget_hadith">Relevant hadith</string>
     <string name="widget_configure">Widget settings</string>
+    <string name="widget_preview">Preview</string>
     <string name="widget_light">Light</string>
     <string name="widget_dark">Dark</string>
     <string name="widget_system">Follow device</string>

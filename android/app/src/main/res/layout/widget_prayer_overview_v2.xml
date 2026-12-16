@@ -41,10 +41,10 @@
       android:orientation="vertical" android:gravity="center" android:focusable="true">
       <ImageView android:id="@+id/prayer_icon_0" android:layout_width="16dp" android:layout_height="16dp"
         android:src="@drawable/widget_icon_sunrise" android:importantForAccessibility="no"/>
-      <TextView android:id="@+id/prayer_label_0" android:fontFamily="@font/ibm_plex_sans_arabic"
+      <TextView android:id="@+id/prayer_label_0" android:fontFamily="sans-serif"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp"
         android:gravity="center" android:singleLine="true" android:includeFontPadding="false"/>
-      <TextView android:id="@+id/prayer_time_0" android:fontFamily="@font/ibm_plex_sans_arabic"
+      <TextView android:id="@+id/prayer_time_0" android:fontFamily="sans-serif"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp"
         android:textStyle="bold" android:gravity="center" android:singleLine="true" android:includeFontPadding="false"/>
     </LinearLayout>
@@ -53,10 +53,10 @@
       android:orientation="vertical" android:gravity="center" android:focusable="true">
       <ImageView android:id="@+id/prayer_icon_1" android:layout_width="16dp" android:layout_height="16dp"
         android:src="@drawable/widget_icon_sun" android:importantForAccessibility="no"/>
-      <TextView android:id="@+id/prayer_label_1" android:fontFamily="@font/ibm_plex_sans_arabic"
+      <TextView android:id="@+id/prayer_label_1" android:fontFamily="sans-serif"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp"
         android:gravity="center" android:singleLine="true" android:includeFontPadding="false"/>
-      <TextView android:id="@+id/prayer_time_1" android:fontFamily="@font/ibm_plex_sans_arabic"
+      <TextView android:id="@+id/prayer_time_1" android:fontFamily="sans-serif"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp"
         android:textStyle="bold" android:gravity="center" android:singleLine="true" android:includeFontPadding="false"/>
     </LinearLayout>
@@ -65,10 +65,10 @@
       android:orientation="vertical" android:gravity="center" android:focusable="true">
       <ImageView android:id="@+id/prayer_icon_2" android:layout_width="16dp" android:layout_height="16dp"
         android:src="@drawable/widget_icon_moon" android:importantForAccessibility="no"/>
-      <TextView android:id="@+id/prayer_label_2" android:fontFamily="@font/ibm_plex_sans_arabic"
+      <TextView android:id="@+id/prayer_label_2" android:fontFamily="sans-serif"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp"
         android:gravity="center" android:singleLine="true" android:includeFontPadding="false"/>
-      <TextView android:id="@+id/prayer_time_2" android:fontFamily="@font/ibm_plex_sans_arabic"
+      <TextView android:id="@+id/prayer_time_2" android:fontFamily="sans-serif"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp"
         android:textStyle="bold" android:gravity="center" android:singleLine="true" android:includeFontPadding="false"/>
     </LinearLayout>
@@ -77,10 +77,10 @@
       android:orientation="vertical" android:gravity="center" android:focusable="true">
       <ImageView android:id="@+id/prayer_icon_3" android:layout_width="16dp" android:layout_height="16dp"
         android:src="@drawable/widget_icon_sunset" android:importantForAccessibility="no"/>
-      <TextView android:id="@+id/prayer_label_3" android:fontFamily="@font/ibm_plex_sans_arabic"
+      <TextView android:id="@+id/prayer_label_3" android:fontFamily="sans-serif"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp"
         android:gravity="center" android:singleLine="true" android:includeFontPadding="false"/>
-      <TextView android:id="@+id/prayer_time_3" android:fontFamily="@font/ibm_plex_sans_arabic"
+      <TextView android:id="@+id/prayer_time_3" android:fontFamily="sans-serif"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp"
         android:textStyle="bold" android:gravity="center" android:singleLine="true" android:includeFontPadding="false"/>
     </LinearLayout>
@@ -89,10 +89,10 @@
       android:orientation="vertical" android:gravity="center" android:focusable="true">
       <ImageView android:id="@+id/prayer_icon_4" android:layout_width="16dp" android:layout_height="16dp"
         android:src="@drawable/widget_icon_moon" android:importantForAccessibility="no"/>
-      <TextView android:id="@+id/prayer_label_4" android:fontFamily="@font/ibm_plex_sans_arabic"
+      <TextView android:id="@+id/prayer_label_4" android:fontFamily="sans-serif"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp"
         android:gravity="center" android:singleLine="true" android:includeFontPadding="false"/>
-      <TextView android:id="@+id/prayer_time_4" android:fontFamily="@font/ibm_plex_sans_arabic"
+      <TextView android:id="@+id/prayer_time_4" android:fontFamily="sans-serif"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp"
         android:textStyle="bold" android:gravity="center" android:singleLine="true" android:includeFontPadding="false"/>
     </LinearLayout>

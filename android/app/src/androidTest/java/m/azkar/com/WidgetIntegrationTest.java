@@ -203,13 +203,24 @@ public class WidgetIntegrationTest {
                     assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.timetable_row_0).getVisibility());
                     assertEquals(day.optJSONObject("sunrise").optString("label"),
                             ((TextView) activity.widget.findViewById(R.id.timetable_label_2)).getText().toString());
+                    assertEquals(day.optJSONObject("sunrise").optString("time"),
+                            ((TextView) activity.widget.findViewById(R.id.timetable_time_2)).getText().toString());
                     assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.timetable_cell_2).getVisibility());
                     assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.timetable_cell_4).getVisibility());
                     assertEquals(WidgetAppearance.localized(activity, language).getString(R.string.widget_duha),
                             ((TextView) activity.widget.findViewById(R.id.timetable_label_4)).getText().toString());
+                    assertEquals(day.optJSONObject("duha").optString("time"),
+                            ((TextView) activity.widget.findViewById(R.id.timetable_time_4)).getText().toString());
                     assertEquals(View.GONE, activity.widget.findViewById(R.id.widget_body).getVisibility());
                 });
                 capture(language + "-prayer-timetable-dark");
+            }
+            try (ActivityScenario<WidgetEvidenceActivity> scenario = ActivityScenario.launch(review(8, "dark", 344, 236))) {
+                scenario.onActivity(activity -> {
+                    assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.timetable_row_0).getVisibility());
+                    assertGeometry(activity.widget);
+                });
+                capture(language + "-prayer-timetable-phone-size-dark");
             }
             try (ActivityScenario<WidgetEvidenceActivity> scenario = ActivityScenario.launch(review(8, "midnight", 280, 160))) {
                 scenario.onActivity(activity -> {
@@ -217,6 +228,44 @@ public class WidgetIntegrationTest {
                     assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_body).getVisibility());
                 });
                 capture(language + "-prayer-timetable-compact");
+            }
+        }
+    }
+
+    @Test public void prayerTypefaceChoiceKeepsLiveAccessibleText() throws Exception {
+        JSONObject plan = fixture("ar");
+        JSONObject day = plan.getJSONArray("prayerDays").getJSONObject(0);
+        long fajr = day.getJSONArray("prayers").getJSONObject(0).getLong("at");
+        long dhuhr = day.getJSONArray("prayers").getJSONObject(1).getLong("at");
+        day.put("sunrise", new JSONObject().put("id", "shrouk").put("label", "الشروق")
+                .put("time", "٦:١٢ ص").put("at", fajr + (dhuhr - fajr) / 4).put("route", "#/prayer/fajr"));
+        day.put("duha", new JSONObject().put("at", fajr + (dhuhr - fajr) * 3 / 5)
+                .put("time", "٩:٣٠ ص"));
+        context.getSharedPreferences(WidgetPlanStore.PREFERENCES, 0).edit().remove("plan-v2").commit();
+        assertTrue(WidgetPlanStore.publish(context, plan));
+        try (ActivityScenario<WidgetEvidenceActivity> scenario = ActivityScenario.launch(review(8, "dark", 344, 236))) {
+            for (String choice : new String[]{"native", "ibm", "noto"}) {
+                scenario.onActivity(activity -> {
+                    activity.getSharedPreferences("azkar_widget_instances", 0).edit()
+                            .putString("font-" + activity.widgetId, choice).commit();
+                    assertEquals(choice, WidgetFont.choice(activity, activity.widgetId));
+                    assertEquals("ibm", WidgetFont.choice(activity, activity.widgetId + 10000));
+                    android.os.Bundle options = android.appwidget.AppWidgetManager.getInstance(activity)
+                            .getAppWidgetOptions(activity.widgetId);
+                    WidgetRenderer.render(activity, 8, activity.widgetId, options,
+                            WidgetPlanStore.read(activity).optLong("updatedAt"))
+                            .reapply(activity, activity.widget.findViewById(R.id.widget_root));
+                    TextView label = activity.widget.findViewById(R.id.timetable_label_0);
+                    assertTrue(label.getText().length() > 0);
+                    android.text.style.TypefaceSpan[] spans = label.getText() instanceof android.text.Spanned text
+                            ? text.getSpans(0, text.length(), android.text.style.TypefaceSpan.class)
+                            : new android.text.style.TypefaceSpan[0];
+                    assertEquals("native".equals(choice) ? 0 : 1, spans.length);
+                    if (spans.length > 0) assertNotNull(spans[0].getTypeface());
+                    assertEquals(label.getText().toString(),
+                            activity.widget.findViewById(R.id.timetable_cell_0).getContentDescription().toString().split(",")[0]);
+                });
+                capture("ar-prayer-timetable-font-" + choice);
             }
         }
     }
@@ -799,7 +848,11 @@ public class WidgetIntegrationTest {
                     activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt"));
                 });
                 capture(language + "-prayer-rail-hijri-expanded");
-                host.onActivity(activity -> { assertEquals(View.GONE, activity.widget.findViewById(R.id.widget_rail_footer).getVisibility()); assertGeometry(activity.widget); });
+                host.onActivity(activity -> {
+                    assertNotNull("A resized strip uses the overview composition", activity.widget.findViewById(R.id.widget_countdown_pill));
+                    assertNull(activity.widget.findViewById(R.id.widget_rail_footer));
+                    assertGeometry(activity.widget);
+                });
             }
             assertEquals(saved, WidgetPlanStore.read(context).toString());
         }

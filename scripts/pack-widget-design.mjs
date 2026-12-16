@@ -144,8 +144,8 @@ const railCells = railIcons
     <FrameLayout android:id="@+id/prayer_cell_${i}" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:minHeight="64dp" android:layout_margin="2dp" android:focusable="true">
       <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:padding="1dp" android:orientation="vertical" android:gravity="center">
         <ImageView android:id="@+id/prayer_icon_${i}" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/widget_icon_${icon}" android:importantForAccessibility="no"/>
-        <TextView android:id="@+id/prayer_label_${i}" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp" android:fontFamily="@font/ibm_plex_sans_arabic" android:includeFontPadding="false" android:gravity="center" android:maxLines="1" android:singleLine="true" android:letterSpacing="0"/>
-        <TextView android:id="@+id/prayer_time_${i}" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:fontFamily="@font/ibm_plex_sans_arabic" android:textStyle="bold" android:includeFontPadding="false" android:gravity="center" android:maxLines="1" android:singleLine="true" android:letterSpacing="0"/>
+        <TextView android:id="@+id/prayer_label_${i}" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp" android:fontFamily="sans-serif" android:includeFontPadding="false" android:gravity="center" android:maxLines="1" android:singleLine="true" android:letterSpacing="0"/>
+        <TextView android:id="@+id/prayer_time_${i}" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:fontFamily="sans-serif" android:textStyle="bold" android:includeFontPadding="false" android:gravity="center" android:maxLines="1" android:singleLine="true" android:letterSpacing="0"/>
         <ImageView android:id="@+id/prayer_marker_${i}" android:layout_width="20dp" android:layout_height="3dp" android:visibility="gone" android:importantForAccessibility="no"/>
       </LinearLayout>
       <ImageView android:id="@+id/prayer_next_${i}" android:layout_width="18dp" android:layout_height="18dp" android:layout_gravity="top|right" android:padding="2dp" android:visibility="gone" android:importantForAccessibility="no"/>
@@ -186,10 +186,10 @@ const overviewCells = railIcons
       android:orientation="vertical" android:gravity="center" android:focusable="true">
       <ImageView android:id="@+id/prayer_icon_${i}" android:layout_width="16dp" android:layout_height="16dp"
         android:src="@drawable/widget_icon_${icon}" android:importantForAccessibility="no"/>
-      <TextView android:id="@+id/prayer_label_${i}" android:fontFamily="@font/ibm_plex_sans_arabic"
+      <TextView android:id="@+id/prayer_label_${i}" android:fontFamily="sans-serif"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp"
         android:gravity="center" android:singleLine="true" android:includeFontPadding="false"/>
-      <TextView android:id="@+id/prayer_time_${i}" android:fontFamily="@font/ibm_plex_sans_arabic"
+      <TextView android:id="@+id/prayer_time_${i}" android:fontFamily="sans-serif"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp"
         android:textStyle="bold" android:gravity="center" android:singleLine="true" android:includeFontPadding="false"/>
     </LinearLayout>`,

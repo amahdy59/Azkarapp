@@ -16,6 +16,11 @@
     <string name="widget_gregorian">ميلادي</string>
     <string name="widget_hijri">هجري</string>
     <string name="widget_theme">السمة</string>
+    <string name="widget_font">خط الودجت</string>
+    <string name="widget_font_native">خط الجهاز</string>
+    <string name="widget_font_ibm">IBM Plex Sans Arabic</string>
+    <string name="widget_font_noto">Noto Sans Arabic (خط التطبيق)</string>
+    <string name="widget_font_hint">قد يعرض مشغّل الهاتف الخطوط المضمّنة بشكل مختلف. تحقّق من الودجت على الشاشة الرئيسية بعد التطبيق.</string>
     <string name="widget_hijri_hint">يعتمد التاريخ الهجري على تقويم أم القرى وتعديل التاريخ في التطبيق. يُخفى التاريخ في الأحجام الصغيرة.</string>
     <string name="widget_follow_app">حسب التطبيق</string>
     <string name="widget_midnight">كحلي</string>
@@ -28,6 +33,7 @@
     <string name="widget_quran_short">القرآن</string>
     <string name="widget_hadith">حديث يذكّرك</string>
     <string name="widget_configure">إعدادات الويدجت</string>
+    <string name="widget_preview">معاينة</string>
     <string name="widget_light">فاتح</string>
     <string name="widget_dark">داكن</string>
     <string name="widget_system">حسب الجهاز</string>

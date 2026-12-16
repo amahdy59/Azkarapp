@@ -6421,3 +6421,7 @@ The owner approves removing the unused stored phone number after CodeQL identifi
 ## 2026-12-16 — Figma widget system and native typography
 
 The owner approved implementing the 20-widget Figma handoff and Settings V2, including safe interactive Tasbeeh increment/undo and Quran audio play/pause. The interactive decision supersedes the existing read-only widget contract only after a durable, idempotent command path and focused data-safety tests pass. The owner subsequently corrected the native prayer widgets against the Dark charcoal and gold Figma masters: use the handoff's widget palettes and composition, fill the verified Duha reminder slot before Dhuhr, and place progress at the card edge. At the owner's request, native widget UI text uses IBM Plex Sans Arabic instead of the handoff's Cairo style; this is an explicit typography exception to visual parity. Preserve religious content, application progress ownership, existing provider identities and offline behavior.
+
+## 2026-12-17 — Per-widget font choice
+
+After comparing the emulator fixture with the physical ColorOS launcher, the owner requests three selectable widget fonts: device native, IBM Plex Sans Arabic, and the application's Noto Sans Arabic. Keep the choice per instance and preserve live text, system font scaling and accessible labels. Physical launcher screenshots must verify any claim of exact custom-font rendering; emulator-host captures alone do not establish it.
