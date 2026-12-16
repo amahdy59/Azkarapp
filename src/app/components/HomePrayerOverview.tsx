@@ -330,18 +330,19 @@ export function HomePrayerOverview({
           aria-label={t(language, "home.morningTimes")}
         >
           <span>
-            <Sunrise size={17} aria-hidden="true" />
-            {prayerDisplayName("fajr", language, dayKey)}{" "}
-            <bdi>{formatPrayerTimeLabel(morningSchedule.fajr, language === "ar")}</bdi>
-          </span>
-          <span>
-            <Sunrise size={17} aria-hidden="true" />
-            {t(language, "notifications.shrouk")}{" "}
+            <span className="home-morning-times-label">
+              <Sunrise size={17} aria-hidden="true" />
+              {t(language, "notifications.shrouk")}
+            </span>
             <bdi>{formatPrayerTimeLabel(morningSchedule.sunrise, language === "ar")}</bdi>
           </span>
-          <span>
-            <Sun size={17} aria-hidden="true" />
-            {t(language, "home.duhaStarts")} <bdi>{formatPrayerTimeLabel(morningSchedule.duha, language === "ar")}</bdi>
+          <span title={t(language, "home.duhaEstimateHint")}>
+            <span className="home-morning-times-label">
+              <Sun size={17} aria-hidden="true" />
+              {t(language, "home.duhaStarts")}
+            </span>
+            <bdi>{formatPrayerTimeLabel(morningSchedule.duha, language === "ar")}</bdi>
+            <span className="sr-only">{t(language, "home.duhaEstimateHint")}</span>
           </span>
         </div>
       )}

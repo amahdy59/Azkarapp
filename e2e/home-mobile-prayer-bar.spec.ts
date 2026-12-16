@@ -199,9 +199,18 @@ test("morning times stay beside the prayer schedule on phone, tablet and desktop
     await page.setViewportSize({ width, height: 1000 });
     const strip = page.getByTestId("home-morning-times");
     await expect(strip).toBeVisible();
-    await expect(strip.locator(":scope > span")).toHaveCount(3);
+    await expect(strip.locator(":scope > span")).toHaveCount(2);
+    await expect(strip).not.toContainText("الفجر");
     await expect(strip).toContainText("الشروق");
     await expect(strip).toContainText("الضحى");
+    await expect(strip).not.toContainText("تقريبًا");
+    await expect(strip.locator(":scope > span").last()).toHaveAttribute("title", /تقديرية/);
+    if (width === 390) {
+      const columns = await strip
+        .locator(":scope > span")
+        .evaluateAll((cells) => cells.map((cell) => Math.round(cell.getBoundingClientRect().width)));
+      expect(Math.max(...columns) - Math.min(...columns)).toBeLessThanOrEqual(1);
+    }
     await expect(page.getByTestId("home-all-prayers-row").locator("article")).toHaveCount(5);
     const cardBorders = await page
       .getByTestId("home-all-prayers-row")
