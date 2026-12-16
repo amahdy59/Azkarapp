@@ -18,6 +18,7 @@ public class WidgetPolicyTest {
 
     @Test public void insufficientSpaceUsesCompleteReadingRecovery() {
         assertTrue(WidgetPolicy.showQuotation(320, 260, 1));
+        assertTrue(WidgetPolicy.showQuotation(320, 260, 1.35f));
         assertFalse(WidgetPolicy.showQuotation(240, 260, 1));
         assertFalse(WidgetPolicy.showQuotation(320, 180, 1));
         assertFalse(WidgetPolicy.showQuotation(320, 260, 2));

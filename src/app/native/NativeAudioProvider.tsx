@@ -266,9 +266,17 @@ export function NativeAudioProvider({
           );
           abort.signal.throwIfAborted();
           const pref = preferencesRef.current;
+          const activeTheme =
+            typeof document !== "undefined" &&
+            (document.documentElement.dataset.theme === "light" ||
+              document.documentElement.dataset.theme === "dark" ||
+              document.documentElement.dataset.theme === "midnight")
+              ? document.documentElement.dataset.theme
+              : "midnight";
           const snapshot = await AudioSession.start({
             token: id,
             language: languageRef.current,
+            theme: activeTheme,
             ...queue,
             entries: queue.entries.map((entry) => ({
               ...entry,

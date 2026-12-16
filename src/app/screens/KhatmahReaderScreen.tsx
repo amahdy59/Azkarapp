@@ -1541,11 +1541,11 @@ export function KhatmahReaderScreen({
           className="pointer-events-none absolute inset-x-0 z-20 flex justify-center px-4"
           style={{ bottom: "4.5rem" }}
         >
-          <div className="pointer-events-auto inline-flex w-auto max-w-[calc(100vw-2rem)] items-center gap-3 rounded-full border border-success/45 bg-popover px-4 py-2 text-popover-foreground shadow-overlay">
+          <div className="pointer-events-auto inline-flex w-auto min-w-0 max-w-full items-center gap-3 rounded-2xl border border-border bg-popover px-3 py-2 text-popover-foreground shadow-overlay">
             <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-success/15 text-success">
               <CheckCircle2 size={16} strokeWidth={2.5} aria-hidden="true" />
             </div>
-            <div className="flex flex-col text-start whitespace-nowrap" dir={direction}>
+            <div className="flex min-w-0 flex-col text-start [overflow-wrap:anywhere]" dir={direction}>
               <p className="text-label font-extrabold leading-tight">{t(language, "mushaf.wirdComplete")}</p>
               <p className="text-micro font-medium leading-tight opacity-80">
                 {t(language, "mushaf.wirdCompleteBody", { goal: formatNumerals(wirdGoal, language) })}
@@ -1554,7 +1554,7 @@ export function KhatmahReaderScreen({
             <button
               type="button"
               onClick={() => setCompletionSeen(null)}
-              className="flex size-7 shrink-0 items-center justify-center rounded-full opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+              className="flex size-11 shrink-0 items-center justify-center rounded-full opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
               aria-label={t(language, "common.close")}
             >
               <X size={14} aria-hidden="true" />

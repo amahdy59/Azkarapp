@@ -15,11 +15,11 @@ export function packResponsivePrayer(output) {
       <LinearLayout android:id="@+id/prayer_location_badge" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginRight="6dp" android:gravity="center" android:orientation="horizontal">
         <ImageView android:id="@+id/prayer_location_icon" android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/widget_icon_location" android:importantForAccessibility="no"/>
       </LinearLayout>
-      ${text("prayer_location", 11, 'android:gravity="left|center_vertical" android:textDirection="locale"').replace('android:layout_width="match_parent"', 'android:layout_width="wrap_content"')}
+      ${text("prayer_location", 11, 'android:gravity="start|center_vertical" android:textDirection="inherit"').replace('android:layout_width="match_parent"', 'android:layout_width="wrap_content"')}
     </LinearLayout>
     <ImageButton android:id="@+id/widget_configure" android:layout_width="36dp" android:layout_height="36dp" android:padding="8dp" android:src="@drawable/widget_icon_options" android:contentDescription="@string/widget_configure" android:background="?android:attr/selectableItemBackgroundBorderless"/>
     <LinearLayout android:id="@+id/prayer_date_group" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="right|center_vertical">
-      ${text("prayer_date", 11, 'android:gravity="right|center_vertical" android:textDirection="locale"').replace('android:layout_width="match_parent"', 'android:layout_width="wrap_content"')}
+      ${text("prayer_date", 11, 'android:gravity="end|center_vertical" android:textDirection="inherit"').replace('android:layout_width="match_parent"', 'android:layout_width="wrap_content"')}
       <LinearLayout android:id="@+id/prayer_date_badge" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginLeft="6dp" android:gravity="center" android:orientation="horizontal">
         <ImageView android:id="@+id/prayer_date_icon" android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/widget_icon_calendar" android:importantForAccessibility="no"/>
       </LinearLayout>
@@ -43,7 +43,8 @@ export function packResponsivePrayer(output) {
     overview = false,
     compactRow = false,
     overviewMinimal = false,
-  ) => `<LinearLayout android:id="@+id/prayer_summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
+    fill = false,
+  ) => `<LinearLayout android:id="@+id/prayer_summary" android:layout_width="match_parent" ${fill ? 'android:layout_height="0dp" android:layout_weight="1"' : 'android:layout_height="wrap_content"'} android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
     <LinearLayout android:id="@+id/prayer_summary_text" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="start|center_vertical">
       <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="start|center_vertical" android:baselineAligned="false">
       <ImageView android:id="@+id/prayer_next_icon" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginEnd="6dp" android:importantForAccessibility="no"/>
@@ -59,15 +60,15 @@ export function packResponsivePrayer(output) {
     <ImageView android:id="@+id/prayer_artwork" android:layout_width="${overview ? 96 : 80}dp" android:layout_height="${overview ? 68 : 60}dp" android:layout_gravity="bottom|end" android:layout_marginStart="${overview ? 8 : 6}dp" android:scaleType="fitCenter" android:importantForAccessibility="no" android:visibility="gone"/>
   </LinearLayout>`;
   const stripIcons = ["sunrise", "sun", "cloud_sun", "sunset", "moon"];
-  const strip = (isStandalone = false) =>
-    `<LinearLayout android:id="@+id/prayer_strip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="${isStandalone ? 0 : 8}dp" android:orientation="vertical">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="${isStandalone ? 0 : 4}dp" android:paddingEnd="${isStandalone ? 0 : 4}dp" android:paddingTop="${isStandalone ? 0 : 4}dp" android:paddingBottom="${isStandalone ? 2 : 3}dp" android:orientation="horizontal" android:baselineAligned="false">${Array.from(
+  const strip = (isStandalone = false, fill = false) =>
+    `<LinearLayout android:id="@+id/prayer_strip" android:layout_width="match_parent" ${isStandalone && fill ? 'android:layout_height="match_parent"' : 'android:layout_height="wrap_content"'} android:layout_marginTop="${isStandalone ? 0 : 4}dp" android:orientation="vertical"${isStandalone && fill ? ' android:gravity="center_vertical"' : ""}>
+    <LinearLayout android:layout_width="match_parent" ${isStandalone && fill ? 'android:layout_height="0dp" android:layout_weight="1"' : 'android:layout_height="wrap_content"'} android:paddingStart="${isStandalone ? 0 : 4}dp" android:paddingEnd="${isStandalone ? 0 : 4}dp" android:paddingTop="${isStandalone ? 0 : 4}dp" android:paddingBottom="${isStandalone ? 2 : 3}dp" android:orientation="horizontal" android:baselineAligned="false">${Array.from(
       { length: 5 },
       (_, i) => `
-    <LinearLayout android:id="@+id/countdown_cell_${i}" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="44dp" android:orientation="vertical" android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:gravity="center" android:focusable="true">
+    <LinearLayout android:id="@+id/countdown_cell_${i}" android:layout_width="0dp" android:layout_weight="1" android:layout_height="${isStandalone && fill ? "match_parent" : "wrap_content"}" android:minHeight="${fill ? 52 : 44}dp" android:orientation="vertical" android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="${fill ? 4 : 2}dp" android:paddingBottom="${fill ? 4 : 2}dp" android:gravity="center" android:focusable="true">
       <ImageView android:id="@+id/countdown_icon_${i}" android:layout_width="16dp" android:layout_height="16dp" android:layout_marginBottom="2dp" android:src="@drawable/widget_icon_${stripIcons[i]}" android:visibility="gone" android:importantForAccessibility="no"/>
-      ${text("countdown_label_" + i, 12, 'android:gravity="center" android:maxLines="1"')}
-      ${text("countdown_time_" + i, 14, 'android:textStyle="normal" android:gravity="center" android:maxLines="1" android:layout_marginTop="1dp"')}
+      ${text("countdown_label_" + i, 12, 'android:gravity="center" android:maxLines="1" android:singleLine="true" android:ellipsize="end"')}
+      ${text("countdown_time_" + i, 14, 'android:textStyle="normal" android:gravity="center" android:maxLines="1" android:singleLine="true" android:ellipsize="none" android:layout_marginTop="1dp"')}
     </LinearLayout>`,
     ).join("")}</LinearLayout>${
       isStandalone
@@ -78,14 +79,24 @@ export function packResponsivePrayer(output) {
   </LinearLayout>`;
   const row = (
     i,
-  ) => `<LinearLayout android:id="@+id/timetable_row_${i}" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="36dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false" android:focusable="true">
+    fill = false,
+  ) => `<LinearLayout android:id="@+id/timetable_row_${i}" android:layout_width="0dp" android:layout_weight="1" android:layout_height="${fill ? "match_parent" : "wrap_content"}" android:minHeight="36dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false" android:focusable="true">
     <ImageView android:id="@+id/timetable_icon_${i}" android:layout_width="15dp" android:layout_height="15dp" android:layout_marginEnd="6dp" android:importantForAccessibility="no"/>
-    ${text("timetable_label_" + i, 11, "").replace('android:layout_width="match_parent"', 'android:layout_width="0dp" android:layout_weight="1"')}
-    ${text("timetable_time_" + i, 11.5, 'android:textStyle="bold" android:layout_marginStart="3dp"').replace('android:layout_width="match_parent"', 'android:layout_width="wrap_content"')}
+    ${text("timetable_label_" + i, 13.5, 'android:gravity="start|center_vertical" android:textDirection="inherit" android:maxLines="2" android:ellipsize="end" android:layout_marginEnd="4dp"').replace('android:layout_width="match_parent"', 'android:layout_width="0dp" android:layout_weight="1"')}
+    ${text("timetable_time_" + i, 14.5, 'android:textStyle="bold" android:gravity="end|center_vertical" android:textDirection="inherit" android:maxLines="1" android:singleLine="true" android:ellipsize="none"').replace('android:layout_width="match_parent"', 'android:layout_width="wrap_content"')}
   </LinearLayout>`;
-  const band = (b) =>
-    `<LinearLayout android:id="@+id/timetable_band_${b}" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">${row(b)}${row(b + 4)}</LinearLayout>`;
-  const table = `<LinearLayout android:id="@+id/prayer_timetable" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="3dp" android:paddingEnd="3dp" android:paddingTop="3dp" android:paddingBottom="0dp">${[0, 1, 2, 3].map(band).join("")}<ImageView android:id="@+id/widget_progress" android:layout_width="match_parent" android:layout_height="3dp" android:layout_marginTop="6dp" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:layout_marginBottom="1dp" android:scaleType="fitXY" android:importantForAccessibility="no" android:visibility="gone"/></LinearLayout>`;
+  const band = (b, fill = false) =>
+    `<LinearLayout android:id="@+id/timetable_band_${b}" android:layout_width="match_parent" ${fill ? 'android:layout_height="0dp" android:layout_weight="1"' : 'android:layout_height="wrap_content"'} android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">${row(b, fill)}${row(b + 4, fill)}</LinearLayout>`;
+  const table = (fill = false) =>
+    `<LinearLayout android:id="@+id/prayer_timetable" android:layout_width="match_parent" ${fill ? 'android:layout_height="0dp" android:layout_weight="1"' : 'android:layout_height="wrap_content"'} android:orientation="vertical" android:paddingStart="3dp" android:paddingEnd="3dp" android:paddingTop="3dp" android:paddingBottom="0dp">${[0, 1, 2, 3].map((b) => band(b, fill)).join("")}<ImageView android:id="@+id/widget_progress" android:layout_width="match_parent" android:layout_height="3dp" android:layout_marginTop="6dp" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:layout_marginBottom="1dp" android:scaleType="fitXY" android:importantForAccessibility="no" android:visibility="gone"/></LinearLayout>`;
+  const expandedHero = `<LinearLayout android:id="@+id/prayer_expanded_hero" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false" android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingBottom="6dp">
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="start|center_vertical" android:baselineAligned="false">
+      <ImageView android:id="@+id/prayer_next_icon" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginEnd="6dp" android:importantForAccessibility="no"/>
+      ${text("prayer_next_label", 15, 'android:textStyle="bold" android:gravity="start|center_vertical" android:layout_marginEnd="6dp"').replace('android:layout_width="match_parent"', 'android:layout_width="wrap_content"')}
+      ${text("prayer_next_time", 17, 'android:textStyle="bold" android:gravity="start|center_vertical" android:singleLine="true"').replace('android:layout_width="match_parent"', 'android:layout_width="wrap_content"')}
+    </LinearLayout>
+  </LinearLayout>`;
+  const focusConfigure = `<ImageButton android:id="@+id/widget_configure" android:layout_width="36dp" android:layout_height="36dp" android:padding="8dp" android:layout_gravity="top|end" android:src="@drawable/widget_icon_options" android:contentDescription="@string/widget_configure" android:background="?android:attr/selectableItemBackgroundBorderless"/>`;
   for (const size of ["compact", "compact_row", "focus", "strip", "overview", "overview_minimal", "expanded"]) {
     const isOverview = size === "overview" || size === "overview_minimal";
     const isExpanded = size === "expanded";
@@ -96,17 +107,18 @@ export function packResponsivePrayer(output) {
     for (const fill of [false, true]) {
       const body =
         size === "strip"
-          ? strip(true)
+          ? strip(true, fill)
           : isExpanded
-            ? metadata(6) + table
-            : (isOverview ? metadata(6) : "") +
+            ? metadata(4) + expandedHero + table(fill)
+            : (isOverview ? metadata(6) : size === "focus" ? focusConfigure : "") +
               summary(
                 size === "compact" || size === "compact_row",
                 isOverview,
                 size === "compact_row",
                 size === "overview_minimal",
+                fill,
               ) +
-              (isOverview ? strip(false) : "");
+              (isOverview ? strip(false, fill) : "");
       emit(
         `android/app/src/main/res/layout/widget_countdown_${size}${fill ? "_fill" : ""}.xml`,
         `<?xml version="1.0" encoding="utf-8"?>
@@ -162,7 +174,7 @@ export function packResponsivePrayer(output) {
       "180dp",
       "48dp",
       "570dp",
-      "220dp",
+      "600dp",
       4,
       1,
       "@string/widget_prayer_rail",

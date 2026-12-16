@@ -76,6 +76,25 @@ final class WidgetActivityLayout {
                 1,android.util.TypedValue.COMPLEX_UNIT_PX);
     }
 
+    /** Shared selected, pressed and keyboard focus surfaces for widget settings. */
+    static android.graphics.drawable.StateListDrawable optionBackground(Context context, WidgetAppearance.Palette palette, boolean selected) {
+        android.graphics.drawable.StateListDrawable states = new android.graphics.drawable.StateListDrawable();
+        int fill = selected ? palette.primary : palette.surface;
+        states.addState(new int[]{android.R.attr.state_focused}, optionShape(context, fill, palette.foreground, 3));
+        states.addState(new int[]{android.R.attr.state_pressed}, optionShape(context,
+                androidx.core.graphics.ColorUtils.blendARGB(fill, palette.foreground, 0.16f), palette.primary, 1));
+        states.addState(new int[]{}, optionShape(context, fill, selected ? palette.primary : palette.border, 1));
+        return states;
+    }
+
+    private static android.graphics.drawable.GradientDrawable optionShape(Context context, int fill, int stroke, int width) {
+        android.graphics.drawable.GradientDrawable shape = new android.graphics.drawable.GradientDrawable();
+        shape.setCornerRadius(dp(context, 11));
+        shape.setColor(fill);
+        shape.setStroke(dp(context, width), stroke);
+        return shape;
+    }
+
     static void show(Activity activity, LinearLayout root) {
         show(activity, root, null);
     }
@@ -119,6 +138,20 @@ final class WidgetActivityLayout {
     }
 
     static int dp(Context context, int value) { return Math.round(value * context.getResources().getDisplayMetrics().density); }
+
+    static int widthDp(Context context, android.os.Bundle options, int fallback) {
+        boolean landscape = context.getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
+        int minW = options.getInt(android.appwidget.AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, fallback);
+        int maxW = options.getInt(android.appwidget.AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, minW);
+        return landscape ? Math.max(minW, maxW) : (minW > 0 ? minW : fallback);
+    }
+
+    static int heightDp(Context context, android.os.Bundle options, int fallback) {
+        boolean landscape = context.getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
+        int minH = options.getInt(android.appwidget.AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, fallback);
+        int maxH = options.getInt(android.appwidget.AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, minH);
+        return landscape ? (minH > 0 ? minH : fallback) : Math.max(minH, maxH);
+    }
 
     static int themed(String mode, int light, int dark, int midnight) {
         return "light".equals(mode) ? light : "dark".equals(mode) ? dark : midnight;

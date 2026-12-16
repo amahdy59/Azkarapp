@@ -9,7 +9,7 @@ import android.widget.RemoteViews;
 final class WidgetArtwork {
     private WidgetArtwork() {}
     static void apply(Context context, RemoteViews views, int id, int family, int period, int width, int height, float scale) {
-        boolean show = width >= 280 && height >= 220 && scale <= 1.15f
+        boolean show = width >= 260 && height >= 200 && scale <= 1.3f
                 && !"hide".equals(context.getSharedPreferences("azkar_widget_instances",0).getString("artwork-"+id,"show"));
         views.setViewVisibility(R.id.widget_artwork, show ? View.VISIBLE : View.GONE);
         // The reference's minimal reading cards center their primary reading;

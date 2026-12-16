@@ -10,6 +10,7 @@ export function useScopedListenAudio({
   audioController,
   requestAudioModule,
   audioModuleLoading = false,
+  audioModuleError = false,
 }: {
   scope: CounterAudioScope;
   itemId: string;
@@ -18,6 +19,7 @@ export function useScopedListenAudio({
   audioController?: AudioController | null;
   requestAudioModule?: () => void;
   audioModuleLoading?: boolean;
+  audioModuleError?: boolean;
 }) {
   const [queuedItemId, setQueuedItemId] = useState<string | null>(null);
   const [startingItemId, setStartingItemId] = useState<string | null>(null);
@@ -70,6 +72,8 @@ export function useScopedListenAudio({
           return;
         }
         controller.startPlan(plan, { initialEntryIndex: 0, autoPlay: true });
+      } catch {
+        if (generation === epochRef.current) setUnavailable(true);
       } finally {
         if (generation === epochRef.current) {
           setStartingItemId((current) => (current === target.itemId ? null : current));
@@ -112,6 +116,13 @@ export function useScopedListenAudio({
     void startForItem(audioController, { itemId, titleArabic, titleEnglish }, generation);
   }, [audioController, itemId, queuedItemId, startForItem, titleArabic, titleEnglish]);
 
+  useEffect(() => {
+    if (!audioModuleError || audioModuleLoading || !queuedItemId) return;
+    epochRef.current += 1;
+    setQueuedItemId(null);
+    setUnavailable(true);
+  }, [audioModuleError, audioModuleLoading, queuedItemId]);
+
   useEffect(
     () => () => {
       epochRef.current += 1;
@@ -140,7 +151,11 @@ export function useScopedListenAudio({
       }
       setUnavailable(false);
       setQueuedItemId(itemId);
-      requestAudioModule?.();
+      if (requestAudioModule) requestAudioModule();
+      else {
+        setQueuedItemId(null);
+        setUnavailable(true);
+      }
       return;
     }
 

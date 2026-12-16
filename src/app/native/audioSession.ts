@@ -18,6 +18,7 @@ export interface NativeAudioSession {
   token: string;
   entries: NativeAudioEntry[];
   language?: "ar" | "en";
+  theme?: "light" | "dark" | "midnight";
   entry: number;
   segment: number;
   repetition: number;

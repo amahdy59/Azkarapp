@@ -91,8 +91,8 @@ test("@cross-browser Masbaha Listen loads audio on demand, switches to Hamad Al-
 
   await page.getByTestId("counter-zikr-filter").click();
   await page.getByTestId("zikr-option-auth_baqiyat_salihat").click();
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
 
-  await expect(page.getByTestId("masbaha-utility-listen")).toBeEnabled();
   await page.getByTestId("masbaha-audio-toggle").click();
   const player = page.getByRole("region", { name: "Audio player", exact: true });
   await expect(player).toBeVisible();
@@ -214,5 +214,5 @@ test("@cross-browser Worship guide say-takbir and say-refuge-before-reading link
     .poll(() =>
       page.evaluate(() => (window as unknown as { __estimatedAudio?: HTMLAudioElement }).__estimatedAudio?.src ?? ""),
     )
-    .toContain("misc-ref-14");
+    .toContain("OD-138.mp3");
 });

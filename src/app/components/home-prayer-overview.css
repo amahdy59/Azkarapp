@@ -97,7 +97,7 @@
 }
 .home-prayer-remaining,
 .home-prayer-summary-context > .home-qibla-slot {
-  border-inline-start: 1px solid var(--border);
+  border-inline-start: 0;
   padding-inline: 0.5rem;
 }
 .home-prayer-identity {
@@ -328,14 +328,14 @@
     padding-inline: 0;
     padding-block: 0.25rem;
     border-inline-start: 0;
-    border-block-start: 1px solid var(--border);
+    border-block-start: 0;
   }
   .home-prayer-summary-context > .home-qibla-slot {
     grid-column: 1 / -1;
     padding-inline: 0;
     padding-block-start: 0.25rem;
     border-inline-start: 0;
-    border-block-start: 1px solid var(--border);
+    border-block-start: 0;
   }
   .home-prayer-interval {
     align-items: flex-start;
@@ -1181,7 +1181,7 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
 }
 .home-prayer-interval[data-mobile-compact] .home-prayer-summary-context > .home-qibla-slot::before,
 .home-prayer-interval[data-mobile-compact] .home-prayer-utility-row::before {
-  content: "";
+  content: none;
   position: absolute;
   inset-inline-start: -0.1875rem;
   inset-block-start: 50%;
@@ -1307,7 +1307,7 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
   .home-prayer-interval[data-mobile-compact] .home-prayer-summary-context > .home-qibla-slot,
   .home-prayer-interval[data-mobile-compact] .home-prayer-utility-row {
     border-inline-start: 0;
-    border-block-start: 1px solid var(--border);
+    border-block-start: 0;
     padding-inline-start: 0;
     padding-block: 0.25rem;
   }

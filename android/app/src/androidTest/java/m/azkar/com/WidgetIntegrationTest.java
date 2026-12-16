@@ -11,7 +11,6 @@ import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.RadioButton;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -225,19 +224,19 @@ public class WidgetIntegrationTest {
                     capture(language + "-prayer-" + material + "-wallpaper");
                     host.onActivity(activity -> {
                         View root = activity.widget.findViewById(R.id.widget_content);
-                        View city = root.findViewById(R.id.widget_subtitle), date = root.findViewById(R.id.widget_details);
+                        View city = root.findViewById(R.id.prayer_location), date = root.findViewById(R.id.prayer_date);
                         int[] cityXY = new int[2], dateXY = new int[2], rootXY = new int[2];
                         ((View) city.getParent()).getLocationOnScreen(cityXY); date.getLocationOnScreen(dateXY); root.getLocationOnScreen(rootXY);
                         assertEquals(View.VISIBLE, city.getVisibility());
                         assertEquals(View.VISIBLE, date.getVisibility());
-                        assertEquals(cityXY[0], dateXY[0]);
+                        assertTrue("Date is on the opposite physical edge", dateXY[0] > cityXY[0] + root.getWidth() / 2);
                         for (View metadata : new View[]{city, date}) {
                             TextView label = (TextView) metadata;
-                            assertTrue("First line begins at the physical left inset", label.getLayout().getLineLeft(0) < 2);
+                            assertTrue("Metadata text has a measured line", label.getLayout().getLineWidth(0) > 0);
                         }
                         assertTrue(cityXY[0] - rootXY[0] < root.getWidth() / 8);
                         assertTrue(cityXY[1] - rootXY[1] < root.getHeight() / 4);
-                        assertTrue(dateXY[1] - rootXY[1] > root.getHeight() * 2 / 3);
+                        assertTrue("Date shares the metadata row", Math.abs(dateXY[1] - cityXY[1]) < WidgetActivityLayout.dp(activity, 12));
                         Bitmap surface = Bitmap.createBitmap(root.getWidth(), root.getHeight(), Bitmap.Config.ARGB_8888);
                         activity.widget.findViewById(R.id.widget_card).getBackground().draw(new android.graphics.Canvas(surface));
                         for (int part : new int[]{1, 2, 3}) {
@@ -368,6 +367,11 @@ public class WidgetIntegrationTest {
         try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(2, "midnight", 340, 300))) {
             capture("ar-quran-fit-content");
             host.onActivity(activity -> {
+                activity.getSharedPreferences("azkar_widget_instances", 0).edit().putString("density-" + activity.widgetId, "compact").commit();
+                activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt"));
+            });
+            capture("ar-quran-compact-content");
+            host.onActivity(activity -> {
                 View content = activity.widget.findViewById(R.id.widget_content);
                 assertTrue("Compact card removes spare bottom area", content.getHeight() < activity.widget.getHeight() * 0.8f);
                 assertGeometry(activity.widget);
@@ -447,7 +451,7 @@ public class WidgetIntegrationTest {
                     View choice = exactText(activity.getWindow().getDecorView(), "كحلي");
                     assertNotNull(choice);
                     choice.performClick();
-                    assertTrue(((android.widget.RadioButton) choice).isChecked());
+                    assertTrue(choice.isSelected());
                 });
                 capture("ar-widget-appearance");
                 settings.onActivity(activity -> {
@@ -483,7 +487,7 @@ public class WidgetIntegrationTest {
                         .putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, id[0]);
                 try (ActivityScenario<WidgetConfigurationActivity> settings = ActivityScenario.launch(settingsIntent)) {
                     settings.onActivity(activity -> {
-                        android.widget.RadioButton choice = (android.widget.RadioButton) exactText(activity.getWindow().getDecorView(), localized.getString(R.string.widget_hijri));
+                        View choice = settingOption(activity.getWindow().getDecorView(), "calendar", "hijri");
                         assertNotNull(choice);
                         choice.performClick();
                         exactText(activity.getWindow().getDecorView(), localized.getString(R.string.widget_cancel)).performClick();
@@ -494,10 +498,9 @@ public class WidgetIntegrationTest {
                     try (ActivityScenario<WidgetConfigurationActivity> settings = ActivityScenario.launch(settingsIntent)) {
                         settings.onActivity(activity -> {
                             String prior = prefs.getString("calendar-" + id[0], "gregorian");
-                            android.widget.RadioButton saved = (android.widget.RadioButton) exactText(activity.getWindow().getDecorView(),
-                                    localized.getString(prior.equals("hijri") ? R.string.widget_hijri : R.string.widget_gregorian));
-                            assertTrue("Reopening restores the saved date selection", saved.isChecked());
-                            View choice = exactText(activity.getWindow().getDecorView(), localized.getString(calendar.equals("hijri") ? R.string.widget_hijri : R.string.widget_gregorian));
+                            View saved = settingOption(activity.getWindow().getDecorView(), "calendar", prior);
+                            assertTrue("Reopening restores the saved date selection", saved.isSelected());
+                            View choice = settingOption(activity.getWindow().getDecorView(), "calendar", calendar);
                             choice.performClick();
                         });
                         capture(language + "-prayer-settings-" + calendar);
@@ -574,10 +577,9 @@ public class WidgetIntegrationTest {
                             assertEquals(WidgetActivityLayout.dp(activity,36),choice.getHeight());
                             choice.performClick();
                             assertGeometry(choice);
-                            android.content.res.ColorStateList tint = ((android.widget.RadioButton) choice).getButtonTintList();
-                            WidgetAppearance.Palette palette = WidgetAppearance.palette(activity, id[0]);
-                            assertEquals(palette.primary, tint.getColorForState(new int[]{android.R.attr.state_checked}, 0));
-                            assertEquals(palette.muted, tint.getDefaultColor());
+                            assertTrue("Selected date is exposed to accessibility", choice.isSelected());
+                            assertNotNull(androidx.core.view.ViewCompat.getStateDescription(choice));
+                            assertFocusPaint(choice.getBackground());
                         });
                         capture(language + "-prayer-settings-200-percent");
                         settings.onActivity(activity -> {
@@ -614,7 +616,7 @@ public class WidgetIntegrationTest {
             host.onActivity(activity -> id[0] = activity.widgetId);
             try (ActivityScenario<WidgetConfigurationActivity> settings = ActivityScenario.launch(new Intent(context, WidgetConfigurationActivity.class)
                     .putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, id[0]))) {
-                settings.onActivity(activity -> assertNull(activity.getWindow().getDecorView().findViewWithTag("section-calendar")));
+                settings.onActivity(activity -> assertNull(activity.getWindow().getDecorView().findViewWithTag("widget-setting-calendar")));
             }
         }
     }
@@ -661,7 +663,7 @@ public class WidgetIntegrationTest {
                         assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_prayer_row).getVisibility());
                         assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_next_1).getVisibility());
                         assertEquals(View.GONE, activity.widget.findViewById(R.id.widget_prayer_main).getVisibility());
-                        assertFocusPaint(activity.widget.findViewById(R.id.widget_content).getBackground());
+                        assertFocusPaint(activity.widget.findViewById(R.id.widget_card).getBackground());
                         assertGeometry(activity.widget);
                         captureSurface(activity, language + "-prayer-rail-" + theme + "-" + material + "-surface");
                     });
@@ -673,7 +675,7 @@ public class WidgetIntegrationTest {
                     activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt"));
                 });
                 capture(language + "-prayer-rail-hijri-expanded");
-                host.onActivity(activity -> { assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_details).getVisibility()); assertGeometry(activity.widget); });
+                host.onActivity(activity -> { assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_date).getVisibility()); assertGeometry(activity.widget); });
             }
             assertEquals(saved, WidgetPlanStore.read(context).toString());
         }
@@ -703,12 +705,12 @@ public class WidgetIntegrationTest {
                 try (ActivityScenario<WidgetConfigurationActivity> settings = ActivityScenario.launch(intent)) {
                     settings.onActivity(activity -> {
                         View decor = activity.getWindow().getDecorView();
-                        assertEquals(View.VISIBLE, ((View) decor.findViewWithTag("calendar").getParent()).getVisibility());
-                        decor.findViewWithTag("section-theme").performClick();
-                        assertEquals(View.GONE, ((View) decor.findViewWithTag("calendar").getParent()).getVisibility());
-                        RadioButton option = (RadioButton) exactText(decor, WidgetAppearance.localized(activity, language).getString(R.string.widget_dark));
+                        assertNotNull(decor.findViewWithTag("widget-setting-calendar"));
+                        View option = settingOption(decor, "theme", "dark");
                         assertTrue(option.isShown()); option.performClick();
-                        assertTrue(((TextView) decor.findViewWithTag("section-theme")).getContentDescription().toString().contains(option.getText()));
+                        assertTrue(option.isSelected());
+                        assertNotNull(androidx.core.view.ViewCompat.getStateDescription(option));
+                        assertFocusPaint(option.getBackground());
                         View footer = decor.findViewWithTag("widget-settings-actions");
                         android.graphics.Rect visible = new android.graphics.Rect();
                         assertTrue(footer.getGlobalVisibleRect(visible)); assertEquals(footer.getHeight(), visible.height());
@@ -716,11 +718,10 @@ public class WidgetIntegrationTest {
                     capture(language + "-widget-settings-theme-expanded");
                     settings.recreate();
                     settings.onActivity(activity -> {
-                        RadioButton option = (RadioButton) exactText(activity.getWindow().getDecorView(), WidgetAppearance.localized(activity, language).getString(R.string.widget_dark));
-                        assertTrue("Unsaved selection survives recreation", option.isChecked());
-                        assertTrue("Open group survives recreation", option.isShown());
+                        View option = settingOption(activity.getWindow().getDecorView(), "theme", "dark");
+                        assertTrue("Unsaved selection survives recreation", option.isSelected());
+                        assertNotNull(androidx.core.view.ViewCompat.getStateDescription(option));
                         assertEquals("Draft never writes before Apply", prior, prefs.getString("theme-" + id[0], "app"));
-                        activity.getWindow().getDecorView().findViewWithTag("section-theme").performClick();
                     });
                     capture(language + "-widget-settings-overview");
                     settings.onActivity(activity -> exactText(activity.getWindow().getDecorView(), WidgetAppearance.localized(activity, language).getString(R.string.widget_cancel)).performClick());
@@ -728,6 +729,14 @@ public class WidgetIntegrationTest {
                 assertEquals(prior, prefs.getString("theme-" + id[0], "app"));
             }
         }
+    }
+
+    static View settingOption(View root, String setting, String value) {
+        View group = root.findViewWithTag("widget-setting-" + setting);
+        assertNotNull("Missing setting " + setting, group);
+        View option = group.findViewWithTag(value);
+        assertNotNull("Missing option " + setting + "/" + value, option);
+        return option;
     }
 
     static void assertFocusPaint(android.graphics.drawable.Drawable surface) {

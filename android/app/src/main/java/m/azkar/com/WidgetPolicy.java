@@ -21,6 +21,6 @@ final class WidgetPolicy {
     static boolean showQuotation(int widthDp, int heightDp, float fontScale) {
         // Insufficient space opens the complete offline reading instead of
         // truncating a sacred quotation or hiding its attribution/reference.
-        return widthDp >= 280 && heightDp >= 220 && fontScale <= 1.15f;
+        return widthDp >= 280 && heightDp >= 220 && fontScale <= 1.4f;
     }
 }

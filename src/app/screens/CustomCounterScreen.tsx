@@ -110,6 +110,7 @@ export function CustomCounterScreen({
   audioController,
   requestAudioModule,
   audioModuleLoading,
+  audioModuleError,
 }: {
   isArabic: boolean;
   direction: "ltr" | "rtl";
@@ -134,6 +135,7 @@ export function CustomCounterScreen({
   audioController?: AudioController | null;
   requestAudioModule?: () => void;
   audioModuleLoading?: boolean;
+  audioModuleError?: boolean;
 }) {
   const language: AppLanguage = isArabic ? "ar" : "en";
   const [localAppearance, setLocalAppearance] = useState(appearance);
@@ -233,6 +235,7 @@ export function CustomCounterScreen({
     audioController,
     requestAudioModule,
     audioModuleLoading,
+    audioModuleError,
   });
 
   useWakeLock(true);
@@ -553,6 +556,7 @@ export function CustomCounterScreen({
                     language={language}
                     isPlaying={listenAudio.isPlaying}
                     isLoading={listenAudio.isLoading}
+                    unavailable={listenAudio.unavailable}
                     disabled={nativeBlocked}
                     testId="masbaha-audio-toggle"
                     onClick={listenAudio.toggleListen}

@@ -126,6 +126,7 @@ export function FridaySalawatScreen({
   audioController,
   requestAudioModule,
   audioModuleLoading,
+  audioModuleError,
 }: {
   language: AppLanguage;
   direction: "ltr" | "rtl";
@@ -138,6 +139,7 @@ export function FridaySalawatScreen({
   audioController?: AudioController | null;
   requestAudioModule?: () => void;
   audioModuleLoading?: boolean;
+  audioModuleError?: boolean;
 }) {
   const copy = EVIDENCE[language];
   const { focusMode, setFocusMode, focusToggleRef, readingScrollRef } = useStandaloneReadingFocus();
@@ -185,6 +187,7 @@ export function FridaySalawatScreen({
     audioController,
     requestAudioModule,
     audioModuleLoading,
+    audioModuleError,
   });
 
   const increment = useCallback(() => {
@@ -354,6 +357,7 @@ export function FridaySalawatScreen({
                       language={language}
                       isPlaying={listenAudio.isPlaying}
                       isLoading={listenAudio.isLoading}
+                      unavailable={listenAudio.unavailable}
                       testId="salawat-audio-toggle"
                       onClick={listenAudio.toggleListen}
                     />

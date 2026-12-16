@@ -485,13 +485,14 @@ export function SettingsRootPanel({
         ) : (
           <>
             {[
-              { label: "settings.personalizationSection", ids: ["appearance", "reading", "accessibility"] },
-              { label: "settings.dailyPracticeSection", ids: ["prayer", "audio", "downloads", "progress"] },
+              { label: "settings.personalizationSection", ids: ["appearance", "accessibility", "reading"] },
+              { label: "settings.dailyPracticeSection", ids: ["prayer", "progress", "audio", "downloads"] },
               { label: "settings.accountData", ids: ["account-data"] },
             ].map((group) => (
               <SettingsSection key={group.label} label={t(language, group.label)}>
-                {mainItems
-                  .filter((item) => group.ids.includes(item.id))
+                {group.ids
+                  .map((id) => mainItems.find((item) => item.id === id))
+                  .filter((item): item is (typeof mainItems)[number] => Boolean(item))
                   .map((item, index, items) => (
                     <SettingsRowItem
                       key={item.id}

@@ -1,6 +1,6 @@
 # Generated audio mapping report
 
-Generated: 2026-12-14T23:34:24.261Z
+Generated: 2026-12-16T02:03:18.477Z
 
 | Metric                    |                                              Count |
 | ------------------------- | -------------------------------------------------: |
@@ -9,7 +9,7 @@ Generated: 2026-12-14T23:34:24.261Z
 | Approved audio mappings   |                                                227 |
 | Pending assets            |                                                  0 |
 | Unmatched zikrs           |                                                 30 |
-| Duplicate asset paths     |                                                 20 |
+| Duplicate asset paths     |                                                 23 |
 | Shared canonical groups   |                                                 34 |
 | Qur'anic range errors     |                                                  0 |
 | Licence metadata warnings |                                                  0 |
@@ -22,15 +22,15 @@ These are current explicit, exact-text, complete-segment metadata assignments, n
 
 | Voice                         | Collection instances | Main Mushaf surahs | Unique approved recordings |
 | ----------------------------- | -------------------: | -----------------: | -------------------------: |
-| `abdullah-muhammad`           |                  142 |                  0 |                        109 |
+| `abdullah-muhammad`           |                  142 |                  0 |                        107 |
 | `english-george`              |                  189 |                  0 |                        138 |
 | `hamad-al-durailem`           |                  104 |                  0 |                         77 |
 | `mp3quran-abdullah-al-juhani` |                    4 |                114 |                        114 |
-| `mp3quran-al-hussary`         |                    4 |                112 |                        113 |
-| `mp3quran-al-minshawi`        |                    4 |                112 |                        113 |
+| `mp3quran-al-hussary`         |                    4 |                112 |                        112 |
+| `mp3quran-al-minshawi`        |                    4 |                112 |                        112 |
 | `mp3quran-ali-jaber`          |                    4 |                114 |                        114 |
 | `mp3quran-bandar-baleela`     |                    4 |                114 |                        114 |
-| `mp3quran-yasser-al-dosari`   |                    4 |                114 |                        115 |
+| `mp3quran-yasser-al-dosari`   |                    4 |                114 |                        114 |
 | `muhammad-alshara`            |                    2 |                  0 |                          2 |
 | `opendua-muhammad-jumah`      |                  138 |                  0 |                        104 |
 

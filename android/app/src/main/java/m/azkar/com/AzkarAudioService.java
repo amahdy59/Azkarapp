@@ -19,7 +19,9 @@ import android.media.PlaybackParams;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
 import android.net.Uri;
+import android.net.wifi.WifiManager;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
@@ -84,10 +86,15 @@ public class AzkarAudioService extends Service {
     private AudioQueue queue;
     private JSONObject bookmark;
     private String token = "", status = "idle", error = "";
-    private String language = "ar";
+    private String language = "ar", theme = "midnight";
     private long sequence, completionSequence, sleepDeadline;
     private double rate = 1, volume = 1, pendingSeek;
     private boolean prepared, wantsPlay, foreground, focusHeld, resumeAfterFocus, sleepExpired;
+    private int loadRetries;
+    private double retryPosition;
+    private double lastKnownPosition;
+    private PowerManager.WakeLock wakeLock;
+    private WifiManager.WifiLock wifiLock;
     private final ArrayList<JSONObject> completions = new ArrayList<>();
     private final BroadcastReceiver noisy = new BroadcastReceiver() {
         @Override public void onReceive(Context context, Intent intent) { pause(true); }
@@ -105,11 +112,23 @@ public class AzkarAudioService extends Service {
     private final Runnable tick = new Runnable() {
         @Override public void run() {
             if (expireSleep()) return;
+            if (prepared) lastKnownPosition = position();
             publish(false);
             if (wantsPlay) handler.postDelayed(this, 1000);
         }
     };
-    private final Runnable metadataTimeout = () -> fail("metadata-timeout");
+    private final Runnable retryLoad = () -> {
+        if (wantsPlay && queue != null) load(retryPosition, true);
+    };
+    private final Runnable metadataTimeout = () -> {
+        if (wantsPlay && queue != null && loadRetries < 1) {
+            loadRetries++;
+            retryPosition = lastKnownPosition;
+            handler.postDelayed(retryLoad, 800);
+            return;
+        }
+        fail("metadata-timeout");
+    };
     private final Runnable sleep = this::expireSleep;
 
     @Override public void onCreate() {
@@ -133,6 +152,7 @@ public class AzkarAudioService extends Service {
             @Override public void onSkipToPrevious() { select(-1); }
             @Override public void onFastForward() { seek(position() + 10); }
             @Override public void onRewind() { seek(position() - 10); }
+            @Override public void onCustomAction(String action, Bundle extras) { control(action, 0); }
         }, handler);
         session.setActive(true);
         ContextCompat.registerReceiver(this, noisy, new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY),
@@ -199,20 +219,24 @@ public class AzkarAudioService extends Service {
         releasePlayer(); abandonFocus();
         token = nextToken; queue = nextQueue; bookmark = data.getJSONObject("bookmark");
         language = "en".equals(data.optString("language")) ? "en" : "ar";
+        String requestedTheme = data.optString("theme", WidgetPlanStore.read(this).optString("theme", "midnight"));
+        theme = "light".equals(requestedTheme) || "dark".equals(requestedTheme) ? requestedTheme : "midnight";
         rate = nextRate; volume = nextVolume; sleepDeadline = deadline; sleepExpired = false;
-        completions.clear(); completionSequence = 0; error = ""; activeChecksums = Collections.unmodifiableSet(hashes);
+        completions.clear(); completionSequence = 0; error = ""; loadRetries = 0; activeChecksums = Collections.unmodifiableSet(hashes);
         scheduleSleep();
         load(seconds, data.getBoolean("autoPlay"));
     }
     private void releasePlayer() {
-        handler.removeCallbacks(metadataTimeout); handler.removeCallbacks(tick);
+        handler.removeCallbacks(metadataTimeout); handler.removeCallbacks(tick); handler.removeCallbacks(retryLoad);
         if (player != null) { player.release(); player = null; }
         prepared = false;
     }
     private void load(double seconds, boolean autoPlay) {
-        releasePlayer(); pendingSeek = seconds; wantsPlay = autoPlay; status = "loading"; error = "";
+        releasePlayer(); pendingSeek = seconds; lastKnownPosition = seconds; wantsPlay = autoPlay; status = "loading"; error = "";
         if (expireSleep()) return;
-        ensureForeground(); publish(true);
+        ensureForeground();
+        if (wantsPlay) acquireLocks(); else releaseLocks();
+        publish(true);
         try {
             MediaPlayer next = new MediaPlayer(); player = next;
             next.setAudioAttributes(attributes());
@@ -228,8 +252,17 @@ public class AzkarAudioService extends Service {
             next.setOnSeekCompleteListener(seeked -> { if (player == seeked) publish(false); });
             next.setOnCompletionListener(ended -> { if (player == ended) ended(); });
             next.setOnErrorListener((failed, what, extra) -> {
-                if (player == failed) fail(extra == MediaPlayer.MEDIA_ERROR_IO ? "network" :
-                        extra == MediaPlayer.MEDIA_ERROR_UNSUPPORTED ? "unsupported-format" : "decode");
+                if (player == failed) {
+                    if (extra == MediaPlayer.MEDIA_ERROR_IO && wantsPlay && queue != null && loadRetries < 1) {
+                        loadRetries++;
+                        retryPosition = lastKnownPosition;
+                        handler.removeCallbacks(metadataTimeout);
+                        handler.postDelayed(retryLoad, 800);
+                        return true;
+                    }
+                    fail(extra == MediaPlayer.MEDIA_ERROR_IO ? "network" :
+                            extra == MediaPlayer.MEDIA_ERROR_UNSUPPORTED ? "unsupported-format" : "decode");
+                }
                 return true;
             });
             next.setOnInfoListener((source, what, extra) -> {
@@ -242,7 +275,7 @@ public class AzkarAudioService extends Service {
             File local = queue.source().cached ? AudioPlaybackFiles.find(this, queue.source().sha256) : null;
             if (local != null) next.setDataSource(local.getAbsolutePath());
             else next.setDataSource(this, Uri.parse(queue.source().url));
-            handler.postDelayed(metadataTimeout, 15000);
+            handler.postDelayed(metadataTimeout, 25000);
             next.prepareAsync();
         } catch (Exception failure) { fail("network"); }
     }
@@ -256,16 +289,16 @@ public class AzkarAudioService extends Service {
             catch (Exception ignored) { }
             completions.add(completion);
         }
-        if (advance.moved) load(0, true);
+        if (advance.moved) { loadRetries = 0; load(0, true); }
         else { wantsPlay = false; status = "ended"; abandonFocus(); leaveForeground(); publish(true); }
     }
     private void play() {
         if (queue == null) return;
         if (sleepDeadline > 0 && expireSleep()) return;
         sleepExpired = false; resumeAfterFocus = false; wantsPlay = true;
-        ensureForeground();
-        if ("ended".equals(status)) { queue.select(queue.entry, 0, 0); load(0, true); return; }
-        if (player == null || "error".equals(status)) { load(0, true); return; }
+        ensureForeground(); acquireLocks();
+        if ("ended".equals(status)) { queue.select(queue.entry, 0, 0); loadRetries = 0; load(0, true); return; }
+        if (player == null || "error".equals(status)) { loadRetries = 0; load(0, true); return; }
         if (!prepared) return;
         if (!focusHeld) {
             int result = Build.VERSION.SDK_INT >= 26 ? audioManager.requestAudioFocus(focus) :
@@ -283,10 +316,10 @@ public class AzkarAudioService extends Service {
     private void pause(boolean abandon) {
         wantsPlay = false;
         if (abandon) { resumeAfterFocus = false; abandonFocus(); }
-        handler.removeCallbacks(tick);
+        handler.removeCallbacks(tick); handler.removeCallbacks(retryLoad);
         if (player != null && prepared && player.isPlaying()) player.pause();
         if (queue != null) status = "paused";
-        leaveForeground(); publish(true);
+        releaseLocks(); leaveForeground(); publish(true);
     }
     private void abandonFocus() {
         if (focusHeld) {
@@ -311,7 +344,7 @@ public class AzkarAudioService extends Service {
         int next = queue.entry + delta;
         if (next < 0 || next >= queue.entries.size()) return;
         boolean autoPlay = !"paused".equals(status);
-        queue.select(next, 0, 0); load(0, autoPlay);
+        queue.select(next, 0, 0); loadRetries = 0; load(0, autoPlay);
     }
     private void control(String action, double value) {
         if (action == null) return;
@@ -321,11 +354,13 @@ public class AzkarAudioService extends Service {
             case "stop": stop(); break;
             case "next": select(1); break;
             case "previous": select(-1); break;
+            case "rewind": seek(position() - 10); break;
+            case "forward": seek(position() + 10); break;
             case "seek": seek(value); break;
             case "entry":
                 if (queue != null && value == (int) value && value >= 0 && value < queue.entries.size()) {
                     boolean autoPlay = !"paused".equals(status);
-                    queue.select((int) value, 0, 0); load(0, autoPlay);
+                    queue.select((int) value, 0, 0); loadRetries = 0; load(0, autoPlay);
                 }
                 break;
             case "rate":
@@ -348,6 +383,7 @@ public class AzkarAudioService extends Service {
                 if (Double.isFinite(value) && value >= 0) { sleepDeadline = (long) value; sleepExpired = false; scheduleSleep(); expireSleep(); publish(false); }
                 break;
             case "language": language = value == 1 ? "ar" : "en"; publish(true); break;
+            case "theme": theme = value == 1 ? "light" : value == 2 ? "dark" : "midnight"; publish(true); break;
             default: break;
         }
     }
@@ -361,7 +397,7 @@ public class AzkarAudioService extends Service {
     }
     private void fail(String code) {
         error = code; wantsPlay = false; status = "error";
-        releasePlayer(); abandonFocus(); leaveForeground(); publish(true);
+        releasePlayer(); abandonFocus(); releaseLocks(); leaveForeground(); publish(true);
     }
     private double position() {
         if (!prepared || player == null) return pendingSeek;
@@ -407,13 +443,34 @@ public class AzkarAudioService extends Service {
                     "loading".equals(status) || "buffering".equals(status) ? PlaybackState.STATE_BUFFERING :
                     "error".equals(status) ? PlaybackState.STATE_ERROR :
                     "idle".equals(status) ? PlaybackState.STATE_STOPPED : PlaybackState.STATE_PAUSED;
-            session.setPlaybackState(new PlaybackState.Builder().setActions(actions)
-                    .setState(playback, (long) (position() * 1000), "playing".equals(status) ? (float) rate : 0, SystemClock.elapsedRealtime())
-                    .build());
+            PlaybackState.Builder stateBuilder = new PlaybackState.Builder().setActions(actions)
+                    .setState(playback, (long) (position() * 1000), "playing".equals(status) ? (float) rate : 0, SystemClock.elapsedRealtime());
+            boolean hasPrev = queue != null && queue.entry > 0;
+            boolean hasNext = queue != null && queue.entry + 1 < queue.entries.size();
+            if (!hasPrev) {
+                stateBuilder.addCustomAction(new PlaybackState.CustomAction.Builder(
+                        "rewind", label(R.string.audio_rewind_10), R.drawable.widget_icon_undo).build());
+            }
+            if (!hasNext) {
+                stateBuilder.addCustomAction(new PlaybackState.CustomAction.Builder(
+                        "forward", label(R.string.audio_forward_10), R.drawable.widget_icon_next).build());
+            }
+            stateBuilder.addCustomAction(new PlaybackState.CustomAction.Builder(
+                    "stop", label(R.string.audio_stop), R.drawable.widget_icon_close).build());
+            session.setPlaybackState(stateBuilder.build());
             if (metadata && queue != null) {
-                session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, queue.current().title)
-                        .putString(MediaMetadata.METADATA_KEY_ARTIST, queue.current().artist)
+                android.graphics.Bitmap art = AzkarMediaArtwork.draw(this, theme, language, queue.current());
+                String displayTitle = formatBiDi(queue.current().title);
+                String displaySubtitle = buildSubtitle();
+                session.setMetadata(new MediaMetadata.Builder()
+                        .putString(MediaMetadata.METADATA_KEY_TITLE, displayTitle)
+                        .putString(MediaMetadata.METADATA_KEY_ARTIST, displaySubtitle)
                         .putString(MediaMetadata.METADATA_KEY_ALBUM, label(R.string.app_name))
+                        .putLong(MediaMetadata.METADATA_KEY_TRACK_NUMBER, queue.entry + 1L)
+                        .putLong(MediaMetadata.METADATA_KEY_NUM_TRACKS, queue.entries.size())
+                        .putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, art)
+                        .putBitmap(MediaMetadata.METADATA_KEY_ART, art)
+                        .putBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON, art)
                         .putLong(MediaMetadata.METADATA_KEY_DURATION, (long) (duration() * 1000)).build());
                 getSystemService(NotificationManager.class).notify(NOTIFICATION_ID, notification());
             }
@@ -429,31 +486,81 @@ public class AzkarAudioService extends Service {
     private PendingIntent action(String action) {
         Intent intent = new Intent(this, AzkarAudioService.class).setAction(CONTROL)
                 .setData(Uri.parse("azkar-audio:" + token + "/" + action)).putExtra("token", token).putExtra("control", action);
-        return PendingIntent.getService(this, action.hashCode(), intent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        int flags = PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT;
+        if (Build.VERSION.SDK_INT >= 26) {
+            return PendingIntent.getForegroundService(this, action.hashCode(), intent, flags);
+        }
+        return PendingIntent.getService(this, action.hashCode(), intent, flags);
+    }
+    private String formatBiDi(String text) {
+        if (text == null || text.isEmpty()) return "";
+        return "ar".equals(language) ? "\u200F" + text : text;
+    }
+    private String formatDigits(int number) {
+        String s = String.valueOf(number);
+        if (!"ar".equals(language)) return s;
+        StringBuilder out = new StringBuilder(s.length());
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            out.append(c >= '0' && c <= '9' ? (char) ('\u0660' + (c - '0')) : c);
+        }
+        return out.toString();
+    }
+    private String buildSubtitle() {
+        if (queue == null) return "";
+        StringBuilder sb = new StringBuilder();
+        String artist = queue.current().artist;
+        if (artist != null && !artist.isEmpty()) sb.append(artist);
+        if ("loading".equals(status)) {
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append(label(R.string.audio_loading));
+        } else if ("buffering".equals(status)) {
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append(label(R.string.audio_buffering));
+        } else if (queue.current().repetitions > 1) {
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append(formatDigits(queue.repetition + 1)).append(" / ").append(formatDigits(queue.current().repetitions));
+        } else if (queue.entries.size() > 1) {
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append(formatDigits(queue.entry + 1)).append(" / ").append(formatDigits(queue.entries.size()));
+        }
+        return formatBiDi(sb.toString());
     }
     @SuppressWarnings("deprecation")
     private Notification notification() {
+        WidgetAppearance.Palette palette = WidgetAppearance.palette(this, theme, false);
+        android.graphics.Bitmap art = AzkarMediaArtwork.draw(this, theme, language, queue == null ? null : queue.current());
+        String displayTitle = queue == null ? label(R.string.app_name) : formatBiDi(queue.current().title);
+        String displayArtist = buildSubtitle();
         Notification.Builder builder = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, CHANNEL) : new Notification.Builder(this);
-        builder.setSmallIcon(R.drawable.widget_mark).setContentTitle(queue == null ? label(R.string.app_name) : queue.current().title)
-                .setContentText(queue == null ? "" : queue.current().artist).setContentIntent(openApp())
+        builder.setSmallIcon(R.drawable.widget_mark).setLargeIcon(art)
+                .setColor(palette.surface)
+                .setContentTitle(displayTitle).setContentText(displayArtist).setContentIntent(openApp())
                 .setVisibility(Notification.VISIBILITY_PUBLIC).setOnlyAlertOnce(true)
                 .setShowWhen(false).setCategory(Notification.CATEGORY_TRANSPORT).setOngoing(wantsPlay)
                 .setDeleteIntent(action("stop"));
+        if (Build.VERSION.SDK_INT >= 26) builder.setColorized(true);
         ArrayList<Integer> compact = new ArrayList<>();
         int index = 0;
         if (queue != null && queue.entry > 0) {
-            builder.addAction(android.R.drawable.ic_media_previous, label(R.string.audio_previous), action("previous"));
+            builder.addAction(R.drawable.widget_icon_previous, label(R.string.audio_previous), action("previous"));
+            compact.add(index++);
+        } else {
+            builder.addAction(R.drawable.widget_icon_undo, label(R.string.audio_rewind_10), action("rewind"));
             compact.add(index++);
         }
         boolean active = wantsPlay;
-        builder.addAction(active ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play,
+        builder.addAction(active ? R.drawable.widget_icon_pause : R.drawable.widget_icon_play,
                 label(active ? R.string.audio_pause : R.string.audio_play), action(active ? "pause" : "play"));
         compact.add(index++);
         if (queue != null && queue.entry + 1 < queue.entries.size()) {
-            builder.addAction(android.R.drawable.ic_media_next, label(R.string.audio_next), action("next"));
+            builder.addAction(R.drawable.widget_icon_next, label(R.string.audio_next), action("next"));
+            compact.add(index++);
+        } else {
+            builder.addAction(R.drawable.widget_icon_next, label(R.string.audio_forward_10), action("forward"));
             compact.add(index++);
         }
-        builder.addAction(android.R.drawable.ic_menu_close_clear_cancel, label(R.string.audio_stop), action("stop"));
+        builder.addAction(R.drawable.widget_icon_close, label(R.string.audio_stop), action("stop"));
         int[] visible = new int[compact.size()];
         for (int i = 0; i < compact.size(); i++) visible[i] = compact.get(i);
         builder.setStyle(new Notification.MediaStyle().setMediaSession(session.getSessionToken()).setShowActionsInCompactView(visible));
@@ -470,19 +577,53 @@ public class AzkarAudioService extends Service {
         if (foreground) stopForeground(STOP_FOREGROUND_DETACH);
         foreground = false;
     }
+    private void acquireLocks() {
+        try {
+            if (wakeLock == null) {
+                PowerManager pm = getSystemService(PowerManager.class);
+                if (pm != null) {
+                    wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Azkarapp::AudioService");
+                    wakeLock.setReferenceCounted(false);
+                }
+            }
+            if (wakeLock != null) wakeLock.acquire(30 * 60 * 1000L);
+            if (wifiLock == null) {
+                WifiManager wm = getApplicationContext().getSystemService(WifiManager.class);
+                if (wm != null) {
+                    int mode = Build.VERSION.SDK_INT >= 29 ? WifiManager.WIFI_MODE_FULL_LOW_LATENCY : WifiManager.WIFI_MODE_FULL_HIGH_PERF;
+                    wifiLock = wm.createWifiLock(mode, "Azkarapp::AudioWifi");
+                    wifiLock.setReferenceCounted(false);
+                }
+            }
+            if (wifiLock != null && !wifiLock.isHeld()) wifiLock.acquire();
+        } catch (Exception ignored) { }
+    }
+    private void releaseLocks() {
+        try { if (wakeLock != null && wakeLock.isHeld()) wakeLock.release(); } catch (Exception ignored) { }
+        try { if (wifiLock != null && wifiLock.isHeld()) wifiLock.release(); } catch (Exception ignored) { }
+    }
     private void stop() {
         // Preserve the real clock for a Stop from the system card too.
         pendingSeek = position();
-        wantsPlay = false; status = "idle"; sleepDeadline = 0;
-        releasePlayer(); abandonFocus(); handler.removeCallbacks(sleep);
+        wantsPlay = false; status = "idle"; sleepDeadline = 0; loadRetries = 0;
+        releasePlayer(); abandonFocus(); releaseLocks(); handler.removeCallbacks(sleep);
         publish(false);
         if (session != null) session.setActive(false);
         stopForeground(STOP_FOREGROUND_REMOVE); foreground = false;
         getSystemService(NotificationManager.class).cancel(NOTIFICATION_ID);
         stopSelf();
     }
+    @Override public void onTaskRemoved(Intent rootIntent) {
+        if (wantsPlay && queue != null) {
+            ensureForeground();
+            acquireLocks();
+        } else if (queue == null && !wantsPlay) {
+            stopSelf();
+        }
+        super.onTaskRemoved(rootIntent);
+    }
     @Override public void onDestroy() {
-        releasePlayer(); abandonFocus(); handler.removeCallbacksAndMessages(null);
+        releasePlayer(); abandonFocus(); releaseLocks(); handler.removeCallbacksAndMessages(null);
         unregisterReceiver(noisy);
         if (session != null) session.release();
         activeChecksums = Collections.emptySet();

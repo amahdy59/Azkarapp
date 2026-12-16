@@ -62,7 +62,7 @@ export function SegmentedControl<T extends string>({
         dir={direction}
         value={value}
         onValueChange={(next) => onChange(next as T)}
-        className={`${PILL_GROUP} ${className}`}
+        className={`${PILL_GROUP} choice-pill-segments ${className}`}
         aria-label={ariaLabel}
         aria-describedby={ariaDescribedBy}
       >
@@ -91,7 +91,7 @@ export function SegmentedControl<T extends string>({
                   aria-hidden="true"
                 />
               ))}
-            <span className="relative z-10 flex min-w-0 items-center justify-center gap-2 [&>svg]:block [&>svg]:shrink-0">
+            <span className="relative z-10 flex min-w-0 flex-wrap items-center justify-center gap-2 [overflow-wrap:anywhere] [&>svg]:block [&>svg]:shrink-0">
               {option.label}
             </span>
           </RadioGroupPrimitive.Item>

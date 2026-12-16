@@ -18,15 +18,20 @@ final class WidgetCompanionRenderer {
         JSONObject plan = WidgetNumerals.plan(WidgetPlanStore.read(original));
         String language = plan.optString("language", "ar");
         Context context = WidgetAppearance.localized(original, language);
-        int width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 300);
-        int height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 240);
+        int width = WidgetActivityLayout.widthDp(context, options, 300);
+        int height = WidgetActivityLayout.heightDp(context, options, 240);
         float scale = WidgetAppearance.fontScale(context, id);
         String mode = WidgetAppearance.mode(context, id);
-        WidgetAppearance.Palette palette = WidgetAppearance.palette(context, mode, WidgetAppearance.glass(context, id, plan));
-        boolean fill = "fill".equals(context.getSharedPreferences("azkar_widget_instances", 0).getString("density-" + id, "compact"));
+        WidgetAppearance.Palette palette = WidgetAppearance.palette(context, id, plan);
+        boolean fill = "fill".equals(context.getSharedPreferences("azkar_widget_instances", 0).getString("density-" + id, "fill"));
         RemoteViews views = new RemoteViews(context.getPackageName(), fill ? R.layout.widget_reading : R.layout.widget_reading_dense);
-        views.setInt(R.id.widget_root, "setLayoutDirection", language.equals("ar") ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+        boolean rtl = language.equals("ar");
+        views.setInt(R.id.widget_root, "setLayoutDirection", rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         views.setInt(R.id.widget_card, "setBackgroundResource", palette.paperDrawable);
+        if (WidgetAppearance.isDynamic(context, id)) {
+            int tint = WidgetAppearance.glass(context, id, plan) ? ((palette.surface & 0x00FFFFFF) | 0xCC000000) : palette.surface;
+            WidgetAppearance.applyDynamicTint(views, R.id.widget_card, tint);
+        }
         WidgetActivityLayout.applyCardPadding(context, views, height, scale, false);
         for (int text : new int[]{R.id.widget_body, R.id.widget_subtitle, R.id.widget_details, R.id.widget_source})
             views.setTextColor(text, text == R.id.widget_body ? palette.foreground : palette.muted);
@@ -38,7 +43,7 @@ final class WidgetCompanionRenderer {
         views.setInt(R.id.widget_icon, "setColorFilter", palette.primary);
         WidgetActivityLayout.configureButton(context, views, id, mode, true);
         int title = family == 7 ? R.string.widget_dhikr_now : family == 8 ? R.string.widget_ayah : family == 9 ? R.string.widget_companion : R.string.widget_after_prayer;
-        views.setTextViewText(R.id.widget_title, context.getString(title));
+        WidgetAppearance.setText(views, context, id, R.id.widget_title, context.getString(title), rtl);
         views.setTextViewTextSize(R.id.widget_title, android.util.TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 14));
         views.setTextViewTextSize(R.id.widget_subtitle, android.util.TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 13));
         views.setTextViewTextSize(R.id.widget_details, android.util.TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 12));
@@ -47,7 +52,11 @@ final class WidgetCompanionRenderer {
         for (int text : new int[]{R.id.widget_subtitle, R.id.widget_details, R.id.widget_source}) views.setViewVisibility(text, View.GONE);
         views.setViewVisibility(R.id.widget_artwork, View.GONE);
         views.setViewVisibility(R.id.widget_progress, View.GONE);
-        views.setTextViewTextSize(R.id.widget_body, android.util.TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, scale > 1.3f ? 16 : 22));
+        // A launcher cannot scroll. Reserve room for the action and use a smaller
+        // reading prompt when large system text leaves little space in the card.
+        float bodySize = (width < 240 ? 19 : 22) / Math.max(1f, scale > 1.3f ? scale : 1f);
+        views.setTextViewTextSize(R.id.widget_body, android.util.TypedValue.COMPLEX_UNIT_SP,
+                WidgetAppearance.sp(context, id, Math.max(10f, bodySize)));
         try {
             if (plan.optInt("version") != 2 || now < plan.optLong("updatedAt") - 300000) throw new IllegalStateException();
             JSONObject[] window = WidgetActivityLayout.prayerWindow(plan, now);
@@ -58,16 +67,20 @@ final class WidgetCompanionRenderer {
                 long rotation = context.getSharedPreferences("azkar_widget_instances", 0).getLong("reading-" + id, 0);
                 int index = Math.floorMod((int)(now / (family == 7 ? 7200000L : 86400000L) + rotation), entries.length());
                 JSONObject entry = entries.getJSONObject(index), reading = entry.getJSONObject(language);
-                boolean fits = width >= 280 && height >= 260 && scale <= 1.15f && fits(context, reading.getString("text"), width, height, 22, scale);
-                views.setTextViewText(R.id.widget_body, fits ? reading.getString("text") : context.getString(family == 8 ? R.string.widget_read_ayah : R.string.widget_read_dhikr));
-                views.setTextViewText(R.id.widget_source, WidgetNumerals.text(reading.getString("reference"),language) + (reading.optString("attribution").isEmpty() ? "" : " · " + reading.optString("attribution")));
-                views.setViewVisibility(R.id.widget_source, height / scale >= 200 ? View.VISIBLE : View.GONE);
+                boolean fits = width >= 280 && height >= 260 && scale <= 1.4f && fits(context, reading.getString("text"), width, height, 22, scale, WidgetAppearance.typeface(context, id, android.graphics.Typeface.NORMAL));
+                WidgetAppearance.setText(views, context, id, R.id.widget_body, fits ? reading.getString("text") : context.getString(family == 8 ? R.string.widget_read_ayah : R.string.widget_read_dhikr), rtl);
+                if (!fits) {
+                    views.setTextViewTextSize(R.id.widget_body, android.util.TypedValue.COMPLEX_UNIT_SP,
+                            WidgetAppearance.sp(context, id, scale > 1.3f ? 11 : 14));
+                }
+                WidgetAppearance.setText(views, context, id, R.id.widget_source, WidgetNumerals.text(reading.getString("reference"),language) + (reading.optString("attribution").isEmpty() ? "" : " · " + reading.optString("attribution")), rtl);
+                views.setViewVisibility(R.id.widget_source, height >= 190 ? View.VISIBLE : View.GONE);
                 Intent readingIntent = new Intent(context, WidgetReadingActivity.class)
                         .setData(android.net.Uri.parse("azkar-widget://reading/" + id + "/" + collection + "/" + entry.getString("id")))
                         .putExtra("collection", collection).putExtra("readingId", entry.getString("id")).putExtra("language", language).putExtra("widgetId", id);
                 PendingIntent open = PendingIntent.getActivity(context, id, readingIntent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
                 views.setOnClickPendingIntent(R.id.widget_content, open);
-                views.setTextViewText(R.id.widget_action, context.getString(R.string.widget_another_reading));
+                WidgetAppearance.setText(views, context, id, R.id.widget_action, context.getString(R.string.widget_another_reading), rtl);
                 Intent rotate = new Intent(context, WidgetReadingActionReceiver.class).setAction("m.azkar.com.WIDGET_READING_NEXT")
                         .setData(android.net.Uri.parse("azkar-widget://rotate/" + id)).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
                 views.setOnClickPendingIntent(R.id.widget_action, PendingIntent.getBroadcast(context, id, rotate, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
@@ -80,8 +93,8 @@ final class WidgetCompanionRenderer {
                     if (prayer.getLong("at") <= now) previous = prayer;
                 }
                 if (previous != null) route += "?prayer=" + previous.getString("id");
-                views.setTextViewText(R.id.widget_body, context.getString(R.string.widget_after_prayer));
-                views.setTextViewText(R.id.widget_action, context.getString(R.string.widget_start_after_prayer));
+                WidgetAppearance.setText(views, context, id, R.id.widget_body, context.getString(R.string.widget_after_prayer), rtl);
+                WidgetAppearance.setText(views, context, id, R.id.widget_action, context.getString(R.string.widget_start_after_prayer), rtl);
                 if (family == 9) {
                     JSONArray prayers = today.getJSONArray("prayers");
                     int routine = now < prayers.getJSONObject(0).getLong("at") || now >= prayers.getJSONObject(4).getLong("at") ? 2
@@ -91,10 +104,10 @@ final class WidgetCompanionRenderer {
                     JSONObject item = plan.getJSONArray("routines").getJSONObject(routine);
                     WidgetArtwork.apply(context,views,id,9,routine,width,height,scale);
                     route = item.getString("route");
-                    views.setTextViewText(R.id.widget_body, item.getString("label"));
+                    WidgetAppearance.setText(views, context, id, R.id.widget_body, item.getString("label"), rtl);
                     boolean active = now < item.getLong("validUntil") && java.util.TimeZone.getDefault().getID().equals(plan.getString("deviceTimeZone"));
-                    views.setTextViewText(R.id.widget_action, context.getString(active && item.optBoolean("complete") ? R.string.widget_read_again : R.string.widget_continue));
-                    if (height / scale >= 220) {
+                    WidgetAppearance.setText(views, context, id, R.id.widget_action, context.getString(active && item.optBoolean("complete") ? R.string.widget_read_again : R.string.widget_continue), rtl);
+                    if (height >= 200) {
                         String detail = "";
                         JSONObject progress = item.optJSONObject("progress");
                         if (progress != null && WidgetProgress.apply(context, views, id, active && plan.getBoolean("showProgress"),
@@ -106,33 +119,33 @@ final class WidgetCompanionRenderer {
                             detail = item.optBoolean("complete") ? context.getString(R.string.widget_done)
                                     : context.getString(R.string.widget_routine_progress, WidgetNumerals.text(Integer.toString(progress.optInt("done")),language), WidgetNumerals.text(Integer.toString(progress.optInt("total")),language));
                         }
-                        views.setTextViewText(R.id.widget_details, detail);
+                        WidgetAppearance.setText(views, context, id, R.id.widget_details, detail, rtl);
                         views.setViewVisibility(R.id.widget_details, detail.isEmpty() ? View.GONE : View.VISIBLE);
                     }
                 }
                 if(family == 10) WidgetArtwork.apply(context,views,id,10,0,width,height,scale);
-                if (height / scale >= 220) {
+                if (height >= 200) {
                     views.setViewVisibility(R.id.widget_subtitle, View.VISIBLE);
                     String nextLabel = next.getLong("at") >= today.getLong("until") ? context.getString(R.string.widget_tomorrow, next.getString("label")) : next.getString("label");
-                    views.setTextViewText(R.id.widget_subtitle, context.getString(R.string.widget_next) + " · " + nextLabel + " " + next.getString("time"));
+                    WidgetAppearance.setText(views, context, id, R.id.widget_subtitle, context.getString(R.string.widget_next) + " · " + nextLabel + " " + next.getString("time"), rtl);
                 }
                 PendingIntent open = app(context, id, route);
                 views.setOnClickPendingIntent(R.id.widget_content, open);
                 views.setOnClickPendingIntent(R.id.widget_action, open);
             }
         } catch (Exception unavailable) {
-            views.setTextViewText(R.id.widget_body, context.getString(R.string.widget_refresh));
-            views.setTextViewText(R.id.widget_action, context.getString(R.string.widget_refresh));
+            WidgetAppearance.setText(views, context, id, R.id.widget_body, context.getString(R.string.widget_refresh), rtl);
+            WidgetAppearance.setText(views, context, id, R.id.widget_action, context.getString(R.string.widget_refresh), rtl);
             PendingIntent open = app(context, id, "#/home");
             views.setOnClickPendingIntent(R.id.widget_content, open);
             views.setOnClickPendingIntent(R.id.widget_action, open);
         }
-        if (height / Math.max(1f, scale) < 150) {
+        if (height < 140) {
             views.setViewVisibility(R.id.widget_header, View.GONE);
             views.setViewVisibility(R.id.widget_body, View.GONE);
             views.setViewVisibility(R.id.widget_subtitle, View.GONE);
             views.setViewVisibility(R.id.widget_details, View.GONE);
-            views.setTextViewText(R.id.widget_action, context.getString(title));
+            WidgetAppearance.setText(views, context, id, R.id.widget_action, context.getString(title), rtl);
             views.setViewPadding(R.id.widget_content, WidgetActivityLayout.dp(context, 12), WidgetActivityLayout.dp(context, 8), WidgetActivityLayout.dp(context, 12), WidgetActivityLayout.dp(context, 8));
             views.setViewVisibility(R.id.widget_configure, View.GONE);
         }
@@ -143,8 +156,9 @@ final class WidgetCompanionRenderer {
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra("azkarRoute", WidgetPolicy.validRoute(route) ? route : "#/home");
         return PendingIntent.getActivity(context, id, intent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
-    private static boolean fits(Context context, String text, int width, int height, int size, float fontScale) {
+    private static boolean fits(Context context, String text, int width, int height, int size, float fontScale, android.graphics.Typeface typeface) {
         android.text.TextPaint paint = new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        paint.setTypeface(typeface);
         float density = context.getResources().getDisplayMetrics().density;
         paint.setTextSize(size * density * fontScale);
         android.text.StaticLayout layout = android.text.StaticLayout.Builder.obtain(text, 0, text.length(), paint, WidgetActivityLayout.dp(context, width - 32)).setIncludePad(true).build();

@@ -164,9 +164,8 @@ describe("Persistent prayer summary", () => {
     expect(summary.querySelector("#home-prayer-countdown")).toHaveTextContent(nextModel.countdownCompact!);
     expect(next.querySelector(".home-prayer-summary-time")).toHaveTextContent(/PM/);
     expect(summary.closest("[aria-live]")).toBeNull();
-    const progress = screen.getByRole("progressbar", { name: "Time remaining until Asr" });
-    expect(progress).toHaveAttribute("aria-valuenow", "40");
-    expect(progress).toHaveAttribute("aria-valuetext", nextModel.countdown);
+    const progress = screen.getByRole("progressbar", { name: "Prayer interval elapsed" });
+    expect(progress).toHaveAttribute("aria-valuenow", "60");
     expect(summary).toContainElement(progress);
     expect(progress.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(summary.querySelectorAll("[role=progressbar]")).toHaveLength(1);
@@ -176,9 +175,9 @@ describe("Persistent prayer summary", () => {
     fireEvent.click(button);
     expect(toggle).toHaveBeenCalledOnce();
   });
-  it.each([-10, 0, 100, 120, Number.NaN])("bounds the remaining-time progress for elapsed %s", (elapsedPercent) => {
+  it.each([-10, 0, 20, 100, 120, Number.NaN])("bounds the elapsed-time progress for %s", (elapsedPercent) => {
     render(<HomePrayerSummary {...props} elapsedPercent={elapsedPercent} expanded onToggleExpanded={vi.fn()} />);
-    const expected = Number.isFinite(elapsedPercent) ? Math.max(0, Math.min(100, 100 - elapsedPercent)) : 0;
+    const expected = Number.isFinite(elapsedPercent) ? Math.max(0, Math.min(100, elapsedPercent)) : 0;
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", String(expected));
   });
   it("mounts compact Qiblah once inside the strip only when the host supplies it", () => {

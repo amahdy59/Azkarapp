@@ -578,6 +578,7 @@ const ar = {
     remainingUnderMinute: "أقل من دقيقة",
     remainingBarHint: "الجزء المضيء هو الوقت المتبقي، ويتناقص حتى الأذان.",
     timeRemainingUntil: "الوقت المتبقي حتى صلاة {prayer}",
+    intervalElapsed: "الوقت المنقضي من فترة الصلاة",
     past: "مضت",
     showUpcoming: "عرض {count} من الصلوات القادمة",
     hideUpcoming: "إخفاء الصلوات القادمة",
@@ -1585,6 +1586,7 @@ const ar = {
     translationUnavailable: "المعنى بالإنجليزية غير متاح لهذه الصفحة.",
   },
   audioPlayer: {
+    retryListen: "الصوت غير متاح. حاول الاستماع مرة أخرى.",
     durationUnknown: "مدة التسجيل غير متاحة بعد",
     keepListening: "متابعة الاستماع",
     returnToWord: "العودة إلى الكلمة الحالية",

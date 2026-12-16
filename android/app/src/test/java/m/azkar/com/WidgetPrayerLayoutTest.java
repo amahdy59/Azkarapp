@@ -33,4 +33,11 @@ public class WidgetPrayerLayoutTest {
         assertEquals(WidgetPrayerLayout.Size.OVERVIEW, WidgetPrayerLayout.select(260, 180, 1, false));
         assertEquals(WidgetPrayerLayout.Size.COMPACT, WidgetPrayerLayout.select(180, 80, 1, true));
     }
+    @Test public void largeAndExtraLargeWidgetFontsKeepOverviewOnStandardSizes() {
+        assertEquals(WidgetPrayerLayout.Size.OVERVIEW, WidgetPrayerLayout.select(340, 220, 1.15f, false));
+        assertEquals(WidgetPrayerLayout.Size.OVERVIEW, WidgetPrayerLayout.select(340, 220, 1.35f, false));
+        assertEquals(WidgetPrayerLayout.Size.OVERVIEW, WidgetPrayerLayout.select(340, 220, 1.35f, true));
+        assertEquals(WidgetPrayerLayout.Size.OVERVIEW, WidgetPrayerLayout.select(300, 195, 1.35f, false));
+        assertEquals(WidgetPrayerLayout.Size.EXPANDED, WidgetPrayerLayout.select(340, 290, 1.35f, false));
+    }
 }

@@ -56,6 +56,19 @@
   background-color: var(--muted);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
 }
+.choice-pill-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  border-radius: 1.25rem;
+}
+.choice-pill-segments .choice-pill-option {
+  flex: 1 1 6rem;
+  max-inline-size: 100%;
+  padding-inline: 0.5rem;
+}
 .choice-pill-action {
   color: var(--foreground);
   font-weight: 800;

@@ -43,7 +43,7 @@ export function HomePrayerSummary({
 }: SummaryProps) {
   const next = models.find((model) => model.state === "next");
   const Icon = next ? PRAYER_ICON[next.prayer] : null;
-  const remaining = Number.isFinite(elapsedPercent) ? Math.max(0, Math.min(100, 100 - elapsedPercent)) : 0;
+  const elapsed = Number.isFinite(elapsedPercent) ? Math.max(0, Math.min(100, elapsedPercent)) : 0;
   const nextName = next ? prayerDisplayName(next.prayer, language, dayKey) : "";
   const countdown = next && (
     <span
@@ -98,15 +98,14 @@ export function HomePrayerSummary({
       >
         {next && (
           <ProgressBar
-            value={remaining}
+            value={elapsed}
             max={100}
             height={3}
             direction={language === "ar" ? "rtl" : "ltr"}
             fillColor="var(--overview-accent)"
             trackColor="var(--border)"
             animateOnMount={false}
-            aria-label={t(language, "prayerTracking.timeRemainingUntil", { prayer: nextName })}
-            aria-valuetext={next.countdown}
+            aria-label={t(language, "prayerTracking.intervalElapsed")}
             className="home-prayer-time-progress"
           />
         )}

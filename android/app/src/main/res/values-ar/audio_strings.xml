@@ -5,5 +5,9 @@
     <string name="audio_pause">إيقاف مؤقت</string>
     <string name="audio_previous">التسجيل السابق</string>
     <string name="audio_next">التسجيل التالي</string>
+    <string name="audio_rewind_10">رجوع ١٠ ثوانٍ</string>
+    <string name="audio_forward_10">تقديم ١٠ ثوانٍ</string>
+    <string name="audio_loading">جارٍ التحميل…</string>
+    <string name="audio_buffering">جارٍ التخزين المؤقت…</string>
     <string name="audio_stop">إيقاف</string>
 </resources>

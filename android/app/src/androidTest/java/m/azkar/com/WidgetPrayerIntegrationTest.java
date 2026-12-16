@@ -35,9 +35,9 @@ public class WidgetPrayerIntegrationTest {
                             if (size[1] >= 280) {
                                 View first = activity.widget.findViewById(R.id.timetable_row_0);
                                 View secondColumn = activity.widget.findViewById(R.id.timetable_row_4);
-                                assertEquals(first.getWidth(), secondColumn.getWidth());
+                                assertTrue("Columns differ only by pixel rounding", Math.abs(first.getWidth() - secondColumn.getWidth()) <= 1);
                                 for (int row : new int[]{R.id.timetable_row_1, R.id.timetable_row_2, R.id.timetable_row_3, R.id.timetable_row_4, R.id.timetable_row_5, R.id.timetable_row_6, R.id.timetable_row_7})
-                                    assertEquals("Timetable rows share one height", first.getHeight(), activity.widget.findViewById(row).getHeight());
+                                    assertTrue("Timetable rows differ only by pixel rounding", Math.abs(first.getHeight() - activity.widget.findViewById(row).getHeight()) <= 1);
                                 assertNull(activity.widget.findViewById(R.id.prayer_countdown_group));
                                 int[] a = new int[2], b = new int[2];
                                 first.getLocationOnScreen(a); secondColumn.getLocationOnScreen(b);
@@ -139,7 +139,7 @@ public class WidgetPrayerIntegrationTest {
                 assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_NO, activity.widget.findViewById(R.id.prayer_artwork).getImportantForAccessibility());
                 assertTrue(activity.widget.findViewById(R.id.widget_content).isFocusable());
                 assertTrue(activity.widget.findViewById(R.id.widget_content).requestFocus());
-                assertTrue(((TextView) activity.widget.findViewById(R.id.prayer_next_time)).getText().toString().matches("[٠-٩]{2}:[٠-٩]{2}"));
+                assertTrue(((TextView) activity.widget.findViewById(R.id.prayer_next_time)).getText().toString().replace("\u200F", "").matches("[٠-٩]{2}:[٠-٩]{2}"));
                 WidgetIntegrationTest.assertGeometry(activity.widget);
                 assertHorizontalText(activity.widget);
             });
@@ -228,7 +228,7 @@ public class WidgetPrayerIntegrationTest {
                     host.onActivity(activity -> {
                         assertEquals(View.VISIBLE,activity.widget.findViewById(R.id.prayer_countdown_group).getVisibility());
                         String remaining=((TextView)activity.widget.findViewById(R.id.prayer_countdown)).getText().toString();
-                        assertTrue(remaining,remaining.matches(language.equals("ar")?"[٠-٩]+ دقيقة":"[0-9]+ min"));
+                        assertTrue(remaining,remaining.replace("\u200F", "").matches(language.equals("ar")?"[٠-٩]+ دقيقة":"[0-9]+ min"));
                         assertEquals(View.GONE,activity.widget.findViewById(R.id.prayer_artwork).getVisibility());
                         WidgetIntegrationTest.assertGeometry(activity.widget);assertHorizontalText(activity.widget);
                         harness.captureSurface(activity,name+"-surface");

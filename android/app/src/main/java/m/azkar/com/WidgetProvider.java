@@ -29,7 +29,15 @@ public abstract class WidgetProvider extends AppWidgetProvider {
             android.content.SharedPreferences prefs=context.getSharedPreferences("azkar_widget_instances",0);
             // A delayed pin callback must not overwrite later configuration.
             if (!prefs.contains("pin-configured-"+id)) {
-                prefs.edit().putString("theme-"+id,theme).putString("artwork-"+id,artwork).putBoolean("pin-configured-"+id,true).commit();
+                android.content.SharedPreferences.Editor editor = prefs.edit()
+                        .putString("theme-"+id,theme)
+                        .putString("artwork-"+id,artwork)
+                        .putBoolean("pin-configured-"+id,true);
+                String fontSize = intent.getStringExtra("fontSize");
+                String fontType = intent.getStringExtra("fontType");
+                if (fontSize != null && !fontSize.isEmpty()) editor.putString("font-size-" + id, fontSize);
+                if (fontType != null && !fontType.isEmpty()) editor.putString("font-type-" + id, fontType);
+                editor.commit();
                 render(context,manager,id);
             }
             return;
@@ -98,7 +106,7 @@ public abstract class WidgetProvider extends AppWidgetProvider {
     @Override public void onDeleted(Context context, int[] ids) {
         android.content.SharedPreferences.Editor edit = context.getSharedPreferences("azkar_widget_instances", 0).edit();
         for (int id : ids) {
-            for (String key : new String[]{"theme", "material", "density", "font-size", "calendar", "location", "artwork", "clock", "numerals", "reading", "counter-style", "companion-mode", "pin-configured"}) edit.remove(key + "-" + id);
+            for (String key : new String[]{"theme", "material", "density", "font-size", "font-type", "calendar", "location", "artwork", "clock", "numerals", "reading", "counter-style", "companion-mode", "pin-configured"}) edit.remove(key + "-" + id);
         }
         edit.apply();
         WidgetRefreshReceiver.schedule(context);

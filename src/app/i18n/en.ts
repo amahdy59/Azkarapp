@@ -584,6 +584,7 @@ const en = {
     remainingUnderMinute: "Under 1 min",
     remainingBarHint: "The bright portion is time remaining; it shrinks to zero at adhan.",
     timeRemainingUntil: "Time remaining until {prayer}",
+    intervalElapsed: "Prayer interval elapsed",
     past: "Passed",
     showUpcoming: "Show {count} upcoming",
     hideUpcoming: "Hide upcoming",
@@ -1616,6 +1617,7 @@ const en = {
     translationUnavailable: "The English meaning for this page is unavailable.",
   },
   audioPlayer: {
+    retryListen: "Audio unavailable. Try listening again.",
     durationUnknown: "Recording duration not yet available",
     keepListening: "Keep listening",
     returnToWord: "Return to current word",

@@ -7,6 +7,7 @@ export function ScopedListenButton({
   language,
   isPlaying,
   isLoading,
+  unavailable = false,
   disabled = false,
   testId,
   onClick,
@@ -14,13 +15,16 @@ export function ScopedListenButton({
   language: AppLanguage;
   isPlaying: boolean;
   isLoading: boolean;
+  unavailable?: boolean;
   disabled?: boolean;
   testId: string;
   onClick: () => void;
 }) {
   const label = isPlaying
     ? t(language, "audioPlayer.pause")
-    : isLoading
+    : unavailable
+      ? t(language, "audioPlayer.retryListen")
+      : isLoading
       ? t(language, "audioPlayer.loading")
       : t(language, "reader.listenCurrent");
 

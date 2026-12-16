@@ -5,5 +5,9 @@
     <string name="audio_pause">Pause</string>
     <string name="audio_previous">Previous track</string>
     <string name="audio_next">Next track</string>
+    <string name="audio_rewind_10">Rewind 10 seconds</string>
+    <string name="audio_forward_10">Forward 10 seconds</string>
+    <string name="audio_loading">Loading…</string>
+    <string name="audio_buffering">Buffering…</string>
     <string name="audio_stop">Stop</string>
 </resources>

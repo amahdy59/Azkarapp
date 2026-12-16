@@ -2534,6 +2534,7 @@ function AppContent({
                   audioController={audioController}
                   requestAudioModule={requestAudioModule}
                   audioModuleLoading={audioModuleLoading}
+                  audioModuleError={audioModuleError}
                 />
               )}
               {view === "category" && !routeContentLoading && !routeContentError && (
@@ -3102,6 +3103,7 @@ function AppContent({
                   audioController={audioController}
                   requestAudioModule={requestAudioModule}
                   audioModuleLoading={audioModuleLoading}
+                  audioModuleError={audioModuleError}
                 />
               )}
             </Suspense>

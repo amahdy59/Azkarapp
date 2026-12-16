@@ -8,6 +8,24 @@ describe("FridaySalawatScreen", () => {
   beforeEach(() => localStorage.clear());
   afterEach(cleanup);
 
+  it("recovers a failed lazy audio load with one retry tap", async () => {
+    const user = userEvent.setup();
+    const requestAudioModule = vi.fn();
+    const { rerender } = render(
+      <FridaySalawatScreen language="en" direction="ltr" onBack={vi.fn()} requestAudioModule={requestAudioModule} />,
+    );
+
+    const listen = screen.getByTestId("salawat-audio-toggle");
+    await user.click(listen);
+    expect(requestAudioModule).toHaveBeenCalledOnce();
+    rerender(
+      <FridaySalawatScreen language="en" direction="ltr" onBack={vi.fn()} requestAudioModule={requestAudioModule} audioModuleError />,
+    );
+    expect(await screen.findByRole("button", { name: /try listening again/i })).not.toHaveAttribute("aria-busy", "true");
+    await user.click(listen);
+    expect(requestAudioModule).toHaveBeenCalledTimes(2);
+  });
+
   it("counts across the devotional canvas, supports targets, and resets via the More Options menu", async () => {
     const user = userEvent.setup();
     render(<FridaySalawatScreen language="en" direction="ltr" onBack={() => undefined} />);

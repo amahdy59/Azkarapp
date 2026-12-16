@@ -156,13 +156,16 @@ public class WidgetEcosystemIntegrationTest {
         }
         try(ActivityScenario<WidgetGalleryActivity> gallery=ActivityScenario.launch(WidgetGalleryActivity.class)) {
             gallery.onActivity(activity -> {
-                android.widget.RadioGroup choices=activity.getWindow().getDecorView().findViewWithTag("gallery-design");
-                choices.findViewWithTag("hide").performClick();
+                View choice=activity.getWindow().getDecorView().findViewWithTag("gallery-artwork-hide");
+                assertNotNull(choice);
+                choice.performClick();
             });
             gallery.recreate();
             gallery.onActivity(activity -> {
-                android.widget.RadioGroup choices=activity.getWindow().getDecorView().findViewWithTag("gallery-design");
-                assertEquals("hide",choices.findViewById(choices.getCheckedRadioButtonId()).getTag());
+                View choice=activity.getWindow().getDecorView().findViewWithTag("gallery-artwork-hide");
+                assertNotNull(choice);
+                assertTrue("Gallery artwork choice survives recreation",choice.isSelected());
+                assertNotNull(androidx.core.view.ViewCompat.getStateDescription(choice));
             });
             harness.capture("ecosystem-gallery-minimal");
         }
@@ -179,8 +182,8 @@ public class WidgetEcosystemIntegrationTest {
                         harness.capture("ecosystem-settings-"+language+"-"+theme);
                         menu.onActivity(activity -> {
                             View decor=activity.getWindow().getDecorView();
-                            assertNotNull(decor.findViewWithTag("section-theme"));
-                            assertNotNull(decor.findViewWithTag("section-companion-mode"));
+                            assertTrue(WidgetIntegrationTest.settingOption(decor,"theme",theme).isSelected());
+                            assertTrue(WidgetIntegrationTest.settingOption(decor,"companion-mode","smart").isSelected());
                             View actions=decor.findViewWithTag("widget-settings-actions");
                             assertEquals(View.VISIBLE,actions.getVisibility());
                             assertTrue(actions.getHeight()>=WidgetActivityLayout.dp(activity,48));

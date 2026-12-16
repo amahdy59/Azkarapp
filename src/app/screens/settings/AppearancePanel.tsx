@@ -1,12 +1,13 @@
 import { CategoryCard } from "../../components/CategoryCard";
 import { CATEGORY_ZIKR_IDS } from "../../content/azkarIds";
 import { CATEGORIES } from "../../content/categories";
-import { Calendar, Globe, Moon, Eye, Droplets, SwitchHorizontal, Smartphone } from "../../components/icons";
+import { Calendar, Droplets, Eye, Globe, Moon, Smartphone, Sparkles, SwitchHorizontal } from "../../components/icons";
 import { Button } from "../../components/ui/button";
 import { SegmentedControl } from "../../components/SegmentedControl";
 import { LANGUAGES_LIST } from "../../languageOptions";
 import { formatNumerals } from "../../formatting";
 import { t } from "../../i18n";
+import { nativeWidgetGalleryAvailable, openNativeWidgetGallery } from "../../native/widgets";
 import type { AppLanguage, MasbahaAppearance, ThemeMode, WirdProgressStyle } from "../../types";
 import { homeWirdText } from "../../i18n/homeWird";
 import { MasbahaAppearanceChoices } from "../../components/MasbahaAppearanceChoices";
@@ -416,6 +417,19 @@ export function AppearancePanel({
             </div>
           )}
         </SettingsSection>
+        {nativeWidgetGalleryAvailable() && (
+          <SettingsSection className="mt-3" variant="content">
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full justify-start"
+              onClick={() => void openNativeWidgetGallery()}
+            >
+              <Sparkles size={19} aria-hidden="true" />
+              {t(language, "widgets.gallery")}
+            </Button>
+          </SettingsSection>
+        )}
       </div>
     </div>
   );

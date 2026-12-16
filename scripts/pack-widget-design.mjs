@@ -224,6 +224,9 @@ const names = {
   sun: "Sun",
   cloud_sun: "CloudSun01",
   undo: "ReverseLeft",
+  play: "Play",
+  pause: "PauseCircle",
+  close: "XClose",
 };
 for (const [name, exported] of Object.entries(names)) {
   const { [exported]: Icon } = require(`@untitledui/icons/${exported}`);
