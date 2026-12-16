@@ -67,3 +67,5 @@ Review these spacing changes in the local browser, then continue the widget and 
 After the owner supplied a closer crop, the countdown text group received its own top padding. Live Chromium measurements place the label 14px below the card edge at 390px and 21px below it at 823px. A dedicated desktop Chromium browser test passed for both widths. This is a local visual follow-up; physical device acceptance remains pending.
 
 The subsequent alignment request centers the label and time together vertically and reduces their gap. At 390px and 823px, the measured label-to-time gaps are 0px and 2px, and the group center differs from the card center by 0px. The focused browser regression passed after adding these assertions.
+
+The owner then requested a small downward adjustment. Asymmetric internal padding moves both lines 3px lower without changing their mutual gap or the card's geometry. Live Chromium measurements show label top clearance of 15px at 390px and 22px at 823px; Prettier and diff checks passed.
