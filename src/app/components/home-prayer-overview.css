@@ -106,6 +106,7 @@
 .home-prayer-remaining {
   flex-direction: column;
   gap: 0;
+  padding-block-start: 0.375rem;
   text-align: center;
 }
 .home-prayer-summary-label {
@@ -1154,7 +1155,7 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
 }
 .home-prayer-interval[data-mobile-compact] .home-prayer-remaining {
   border: 0;
-  padding: 0.125rem 0.5rem;
+  padding: 0.5rem 0.5rem 0.125rem;
   flex-direction: column;
   align-items: center;
   justify-content: center;

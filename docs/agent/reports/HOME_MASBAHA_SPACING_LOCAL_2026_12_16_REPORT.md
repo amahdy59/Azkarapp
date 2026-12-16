@@ -61,3 +61,7 @@ The larger widget and Masbaha settings redesign from the earlier screenshots rem
 ## Recommended next step
 
 Review these spacing changes in the local browser, then continue the widget and Masbaha settings phase.
+
+## Follow-up — countdown label clearance
+
+After the owner supplied a closer crop, the countdown text group received its own top padding. Live Chromium measurements place the label 14px below the card edge at 390px and 21px below it at 823px. A dedicated desktop Chromium browser test passed for both widths. This is a local visual follow-up; physical device acceptance remains pending.
