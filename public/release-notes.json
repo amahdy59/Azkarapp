@@ -1,15 +1,15 @@
 {
-  "release": "2026-12-16",
+  "release": "2026-12-17",
   "ar": [
-    "أُعيد تنظيم أزرار مشغّل الصوت في الأذكار والمصحف والأربعين النووية ودروس الطهارة والصلاة بنقل سرعة التشغيل وتوحيد المسافات ومنع تداخل الأزرار.",
-    "أُضيف تبويب مخصّص للتجويد في خيارات المصحف يضم دليل الألوان التفاعلي، والتركيز على الأحكام، وبطاقة موحّدة تجمع المعاني والتجويد مع تحسين ثبات القراءة.",
-    "طُوّرت ودجات أندرويد بمواقيت الصلاة والشريط المختصر المتجاوب، ومعاينات حقيقية في منتقي الأدوات، وضبط مستقل لحجم الخط، مع دعم التسبيح والقرآن والأذكار والآية والحديث.",
-    "حُسّنت واجهة القبلة بتلميح إرشادي أوضح، ووُحّدت شاشة فوائد الذكر بالخط المصحفي وأقوال السلف، مع تسريع الاتصال المبدئي بملفات الوسائط."
+    "اختر من ودجات أندرويد الجديدة للصلاة والأذكار والقرآن والتسبيح، واضبط مظهر كل ودجت وخطه على حدة.",
+    "يعرض جدول الصلاة في الودجت وقت الشروق وبداية الضحى التقريبية، مع تحسين عرض الصلاة القادمة والوقت المتبقي.",
+    "أصبحت مواقيت الصفحة الرئيسية أوضح مع موقعك ومؤشر القبلة المختصر، وتحسّن عرض الشروق والضحى والمسبحة.",
+    "يسهل الوصول إلى إعدادات الودجات والمظهر، وتحسنت أدوات الاستماع وروابط مصادر المحتوى."
   ],
   "en": [
-    "Unified audio player spacing and controls across Adhkar, Mushaf, Forty Hadith, and Worship lessons so playback controls and popovers never overlap.",
-    "Added a dedicated Tajweed tab in Mushaf options with an interactive color guide, rule focus filters, unified word meaning and Tajweed popovers, and steadier Tafsir and page rendering.",
-    "Upgraded Android home-screen widgets with responsive Prayer times and compact rail layouts, real styled picker previews, per-widget font size controls, and updated Tasbih, Quran, and Adhkar cards.",
-    "Streamlined the Qiblah compass dial, unified the Zikr Benefits screen with Mushaf typography and Salaf sayings, and sped up initial media connections."
+    "Choose from new Android prayer, Adhkar, Quran, and Tasbih widgets, and set each widget’s appearance and font separately.",
+    "The prayer timetable widget shows sunrise and the approximate start of Dhuha, with a clearer next prayer and remaining time.",
+    "Home prayer times now bring your city and a compact Qibla dial together, with clearer sunrise, Dhuha, and Tasbih views.",
+    "Widget and appearance settings are easier to find, with improved listening controls and links to content sources."
   ]
 }

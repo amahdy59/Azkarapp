@@ -12,4 +12,6 @@ These screenshots are actual Android `RemoteViews` rendered in the isolated `m.a
 
 At 344 × 236 dp, the same timetable test host renders three per-widget live-text choices: [device font](ar-prayer-timetable-font-native.png), [IBM Plex Sans Arabic](ar-prayer-timetable-font-ibm.png), and [Noto Sans Arabic](ar-prayer-timetable-font-noto.png). The deterministic fixture includes both Shorouk and Duha labels and times. These images show an Android test host, not the ColorOS launcher.
 
+The [merged release candidate](ar-merged-timetable-font-noto.png) was captured after reconciling the Figma timetable with the consolidated widget engine. It shows both supporting times and the compact total-minute remaining value at 344 × 236 dp with Noto Sans Arabic. The focused emulator test also checked the native and IBM text choices in this same candidate.
+
 The phone `CPH2663` launched a normal debug APK with freshly synchronized web assets. Its packaged `index.html` matched the current Android build. The custom font choices have not yet been captured in a placed ColorOS widget, and TalkBack remains unverified. Phone captures with the owner's home screen stay outside committed evidence.

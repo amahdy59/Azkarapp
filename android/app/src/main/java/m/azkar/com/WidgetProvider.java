@@ -14,7 +14,7 @@ import org.json.JSONObject;
 /** Read-only projections. Counting remains in the app's normalized durable state. */
 public abstract class WidgetProvider extends AppWidgetProvider {
     static final String PINNED = "m.azkar.com.WIDGET_PINNED";
-    static final Class<?>[] PROVIDERS = {PrayerWidget.class, AzkarWidget.class, QuranWidget.class, TasbihWidget.class, HadithWidget.class, PrayerRailWidget.class, PrayerCountdownWidget.class, DhikrWidget.class, AyahWidget.class, DailyCompanionWidget.class, AfterPrayerWidget.class};
+    static final Class<?>[] PROVIDERS = {PrayerWidget.class, AzkarWidget.class, QuranWidget.class, TasbihWidget.class, HadithWidget.class, PrayerRailWidget.class, PrayerCountdownWidget.class, DhikrWidget.class, AyahWidget.class, DailyCompanionWidget.class, AfterPrayerWidget.class, NextPrayerWidget.class, PrayerTimetableWidget.class};
     protected abstract int cardIndex();
 
     @Override public void onReceive(Context context, Intent intent) {

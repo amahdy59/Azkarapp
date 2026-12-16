@@ -77,14 +77,14 @@ describe("native widget v2 projection", () => {
     expect(plan.prayerDays).toHaveLength(8);
     expect(plan.prayerDays.every((day) => day.prayers.length === 5)).toBe(true);
     for (const day of plan.prayerDays) {
-      expect(day.sunrise?.id).toBe("shrouk");
-      expect(day.sunrise?.route).toBe("#/prayer/fajr");
+      expect(day.sunrise?.id).toBe("sunrise");
+      expect(day.sunrise?.route).toBe("#/home");
       expect(day.sunrise?.time).toBeTruthy();
       expect(day.sunrise!.at).toBeGreaterThan(day.prayers[0]!.at);
       expect(day.sunrise!.at).toBeLessThan(day.prayers[1]!.at);
-      expect(day.duha!.at).toBeGreaterThan(day.sunrise!.at);
-      expect(day.duha!.at).toBeLessThan(day.prayers[1]!.at - 30 * 60_000);
-      expect(day.duha!.time).toBeTruthy();
+      expect(day.dhuha!.at).toBeGreaterThan(day.sunrise!.at);
+      expect(day.dhuha!.at).toBeLessThan(day.prayers[1]!.at - 30 * 60_000);
+      expect(day.dhuha!.time).toBeTruthy();
     }
     expect(plan.quran.route).toBe("#/quran/42");
     expect(plan.counter.zikrId).toBe("auth_subhanallah_wabihamdihi");

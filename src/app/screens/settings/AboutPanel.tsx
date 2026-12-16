@@ -1,15 +1,6 @@
 import React from "react";
 import { APP_VERSION, APP_RELEASE } from "../../releaseStamp";
-import {
-  BookOpen,
-  ExternalLink,
-  FileText,
-  Globe,
-  HelpCircle,
-  Info,
-  Star,
-  Translate,
-} from "../../components/icons";
+import { BookOpen, ExternalLink, FileText, Globe, HelpCircle, Info, Star, Translate } from "../../components/icons";
 import { CrescentMark } from "../../components/CrescentMark";
 import { Button } from "../../components/ui/button";
 import ahmedPortrait from "../../../assets/team/ahmed-mahdy.webp";

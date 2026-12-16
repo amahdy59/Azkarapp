@@ -17,23 +17,25 @@ public class WidgetGalleryActivity extends Activity {
     private static final int[] TITLES = {
             R.string.widget_prayers, R.string.widget_wirds, R.string.widget_quran, R.string.widget_tasbih,
             R.string.widget_hadith, R.string.widget_prayer_rail, R.string.widget_prayer_countdown,
-            R.string.widget_dhikr_now, R.string.widget_ayah, R.string.widget_companion, R.string.widget_after_prayer
+            R.string.widget_dhikr_now, R.string.widget_ayah, R.string.widget_companion, R.string.widget_after_prayer,
+            R.string.widget_next_prayer, R.string.widget_prayer_timetable
     };
     private static final int[] DESCRIPTIONS = {
             R.string.widget_desc_prayers, R.string.widget_desc_azkar, R.string.widget_desc_quran, R.string.widget_desc_tasbih,
             R.string.widget_desc_hadith, R.string.widget_desc_prayer_rail, R.string.widget_desc_prayer_countdown,
-            R.string.widget_desc_dhikr, R.string.widget_desc_ayah, R.string.widget_desc_dailycompanion, R.string.widget_desc_afterprayer
+            R.string.widget_desc_dhikr, R.string.widget_desc_ayah, R.string.widget_desc_dailycompanion, R.string.widget_desc_afterprayer,
+            R.string.widget_desc_next_prayer, R.string.widget_desc_prayer_timetable
     };
     // 1 = Prayers, 2 = Quran & Adhkar, 3 = Tasbih & Daily
-    private static final int[] CATEGORIES = {1, 2, 2, 3, 2, 1, 1, 2, 2, 3, 3};
+    private static final int[] CATEGORIES = {1, 2, 2, 3, 2, 1, 1, 2, 2, 3, 3, 1, 1};
     // Keep the legacy Ayah provider registered for already placed widgets, but retire it from new discovery.
-    private static final int[] DISPLAY_ORDER = {5, 0, 1, 2, 3, 9, 4, 6, 7, 10};
+    private static final int[] DISPLAY_ORDER = {5, 0, 11, 12, 1, 2, 3, 9, 4, 6, 7, 10};
 
     private String mode = "midnight";
     private int width = 300, height = 220;
     private String artwork = "show";
     private String fontSize = "standard";
-    private String fontType = "system";
+    private String fontType = android.os.Build.VERSION.SDK_INT >= 28 ? "ibm" : "system";
     private int category = 0;
     private boolean showAll = false;
     private boolean previewOptionsExpanded = false;
@@ -48,7 +50,7 @@ public class WidgetGalleryActivity extends Activity {
             height = saved.getInt("height", 220);
             artwork = saved.getString("artwork", "show");
             fontSize = saved.getString("fontSize", "standard");
-            fontType = saved.getString("fontType", "system");
+            fontType = saved.getString("fontType", android.os.Build.VERSION.SDK_INT >= 28 ? "ibm" : "system");
             category = saved.getInt("category", 0);
             showAll = saved.getBoolean("showAll", false);
             previewOptionsExpanded = saved.getBoolean("previewOptionsExpanded", false);
@@ -183,8 +185,8 @@ public class WidgetGalleryActivity extends Activity {
                 fontSize, value -> { fontSize = value; show(); });
 
         chipRow(root, strings, palette, "font-type", R.string.widget_font_type,
-                new String[]{"system", "classic"},
-                new int[]{R.string.widget_font_type_system, R.string.widget_font_type_classic},
+                android.os.Build.VERSION.SDK_INT >= 28 ? new String[]{"system", "ibm", "noto", "classic"} : new String[]{"system", "classic"},
+                android.os.Build.VERSION.SDK_INT >= 28 ? new int[]{R.string.widget_font_type_system, R.string.widget_font_type_ibm, R.string.widget_font_type_noto, R.string.widget_font_type_classic} : new int[]{R.string.widget_font_type_system, R.string.widget_font_type_classic},
                 fontType, value -> { fontType = value; show(); });
 
         chipRow(root, strings, palette, "artwork", R.string.widget_artwork_preview,

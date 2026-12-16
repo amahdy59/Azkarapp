@@ -65,8 +65,10 @@ final class WidgetAppearance {
         if (widgetId < 0 && !context.getSharedPreferences("azkar_widget_instances", 0).contains("font-type-" + widgetId)) {
             return "system";
         }
-        String pref = context.getSharedPreferences("azkar_widget_instances", 0).getString("font-type-" + widgetId, "system");
-        return ("classic".equals(pref) || "condensed".equals(pref) || "mono".equals(pref)) ? pref : "system";
+        String pref = context.getSharedPreferences("azkar_widget_instances", 0).getString("font-type-" + widgetId,
+                android.os.Build.VERSION.SDK_INT >= 28 ? "ibm" : "system");
+        if (android.os.Build.VERSION.SDK_INT < 28 && ("ibm".equals(pref) || "noto".equals(pref))) return "system";
+        return ("classic".equals(pref) || "condensed".equals(pref) || "mono".equals(pref) || "ibm".equals(pref) || "noto".equals(pref)) ? pref : "system";
     }
 
     static String fontFamily(String pref) {
@@ -77,7 +79,12 @@ final class WidgetAppearance {
     }
 
     static android.graphics.Typeface typeface(Context context, int widgetId, int style) {
-        return android.graphics.Typeface.create(fontFamily(fontTypePref(context, widgetId)), style);
+        String pref = fontTypePref(context, widgetId);
+        if ("ibm".equals(pref) || "noto".equals(pref)) {
+            android.graphics.Typeface bundled = WidgetFont.typeface(context, pref);
+            if (bundled != null) return android.graphics.Typeface.create(bundled, style);
+        }
+        return android.graphics.Typeface.create(fontFamily(pref), style);
     }
 
     static CharSequence stylizedText(Context context, int widgetId, CharSequence value) {
@@ -85,7 +92,12 @@ final class WidgetAppearance {
         String pref = fontTypePref(context, widgetId);
         if ("system".equals(pref) || value.length() == 0) return value;
         android.text.SpannableStringBuilder styled = new android.text.SpannableStringBuilder(value);
-        styled.setSpan(new android.text.style.TypefaceSpan(fontFamily(pref)), 0, styled.length(), android.text.Spanned.SPAN_INCLUSIVE_INCLUSIVE);
+        if ("ibm".equals(pref) || "noto".equals(pref)) {
+            if (android.os.Build.VERSION.SDK_INT < 28) return value;
+            android.graphics.Typeface bundled = WidgetFont.typeface(context, pref);
+            if (bundled == null) return value;
+            styled.setSpan(new android.text.style.TypefaceSpan(bundled), 0, styled.length(), android.text.Spanned.SPAN_INCLUSIVE_INCLUSIVE);
+        } else styled.setSpan(new android.text.style.TypefaceSpan(fontFamily(pref)), 0, styled.length(), android.text.Spanned.SPAN_INCLUSIVE_INCLUSIVE);
         return styled;
     }
 
@@ -166,9 +178,7 @@ final class WidgetAppearance {
             muted = ContextCompat.getColor(context, colors[2]); tile = ContextCompat.getColor(context, colors[3]);
             primary = ContextCompat.getColor(context, colors[4]); onPrimary = ContextCompat.getColor(context, colors[5]);
             accent = ContextCompat.getColor(context, colors[6]); border = ContextCompat.getColor(context, colors[7]);
-            track = ContextCompat.getColor(context, dark
-                    ? (colors[0] == R.color.widget_dark_surface ? R.color.widget_dark_track : R.color.widget_midnight_track)
-                    : R.color.widget_light_track);
+            track = (primary & 0x00ffffff) | 0x55000000;
             paperDrawable = drawables[0]; tileDrawable = drawables[1]; selectedDrawable = drawables[2]; actionDrawable = drawables[3];
         }
     }

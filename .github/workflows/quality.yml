@@ -130,7 +130,7 @@ jobs:
       - name: Download uploaded browser build for verification
         uses: actions/download-artifact@v8
         with:
-          artifact-ids: ${{ steps.upload-browser-build.outputs.artifact-id }}
+          name: browser-build
           github-token: ${{ github.token }}
           digest-mismatch: error
           path: output/browser-upload-check
@@ -168,7 +168,7 @@ jobs:
       - name: Download exact-commit browser build
         uses: actions/download-artifact@v8
         with:
-          artifact-ids: ${{ needs.prepare-browser.outputs.browser_build_id }}
+          name: browser-build
           github-token: ${{ github.token }}
           digest-mismatch: error
           path: output/browser-build

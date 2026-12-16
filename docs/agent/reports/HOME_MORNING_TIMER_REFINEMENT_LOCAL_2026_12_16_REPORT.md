@@ -30,18 +30,18 @@ Added boundary tests for the morning strip and extended the Home browser spec fo
 
 ## Commands run
 
-| Command | Result |
-| --- | --- |
-| Focused Home Vitest files | 61 tests passed |
-| `pnpm typecheck` | Passed |
-| `pnpm exec playwright test e2e/home-mobile-prayer-bar.spec.ts --project=desktop-chromium` | 13 passed across Arabic/English, Glass/solid and phone widths |
-| `pnpm exec playwright test e2e/home-prayer-overview.spec.ts --project=desktop-chromium` | 20 passed after updating the mobile location assertion |
-| Enlarged morning-strip browser rerun | 1 passed at phone, tablet, desktop and 320px/200% text |
-| `pnpm android:sync` | Passed |
-| Android `assembleDebug -PwidgetPreview` | Passed |
-| `pnpm check` | Failed in unit tests with two `mushafOfflineCache.test.ts` timeouts. Other reported stages passed. |
-| Isolated `mushafOfflineCache.test.ts` rerun | 9 passed in 7.83 seconds |
-| `git diff --check` | Passed |
+| Command                                                                                   | Result                                                                                             |
+| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Focused Home Vitest files                                                                 | 61 tests passed                                                                                    |
+| `pnpm typecheck`                                                                          | Passed                                                                                             |
+| `pnpm exec playwright test e2e/home-mobile-prayer-bar.spec.ts --project=desktop-chromium` | 13 passed across Arabic/English, Glass/solid and phone widths                                      |
+| `pnpm exec playwright test e2e/home-prayer-overview.spec.ts --project=desktop-chromium`   | 20 passed after updating the mobile location assertion                                             |
+| Enlarged morning-strip browser rerun                                                      | 1 passed at phone, tablet, desktop and 320px/200% text                                             |
+| `pnpm android:sync`                                                                       | Passed                                                                                             |
+| Android `assembleDebug -PwidgetPreview`                                                   | Passed                                                                                             |
+| `pnpm check`                                                                              | Failed in unit tests with two `mushafOfflineCache.test.ts` timeouts. Other reported stages passed. |
+| Isolated `mushafOfflineCache.test.ts` rerun                                               | 9 passed in 7.83 seconds                                                                           |
+| `git diff --check`                                                                        | Passed                                                                                             |
 
 ## Visual/manual evidence
 

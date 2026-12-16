@@ -1,5 +1,20 @@
 [
   {
+    "release": "2026-12-17",
+    "ar": [
+      "اختر من ودجات أندرويد الجديدة للصلاة والأذكار والقرآن والتسبيح، واضبط مظهر كل ودجت وخطه على حدة.",
+      "يعرض جدول الصلاة في الودجت وقت الشروق وبداية الضحى التقريبية، مع تحسين عرض الصلاة القادمة والوقت المتبقي.",
+      "أصبحت مواقيت الصفحة الرئيسية أوضح مع موقعك ومؤشر القبلة المختصر، وتحسّن عرض الشروق والضحى والمسبحة.",
+      "يسهل الوصول إلى إعدادات الودجات والمظهر، وتحسنت أدوات الاستماع وروابط مصادر المحتوى."
+    ],
+    "en": [
+      "Choose from new Android prayer, Adhkar, Quran, and Tasbih widgets, and set each widget’s appearance and font separately.",
+      "The prayer timetable widget shows sunrise and the approximate start of Dhuha, with a clearer next prayer and remaining time.",
+      "Home prayer times now bring your city and a compact Qibla dial together, with clearer sunrise, Dhuha, and Tasbih views.",
+      "Widget and appearance settings are easier to find, with improved listening controls and links to content sources."
+    ]
+  },
+  {
     "release": "2026-12-16",
     "ar": [
       "أُعيد تنظيم أزرار مشغّل الصوت في الأذكار والمصحف والأربعين النووية ودروس الطهارة والصلاة بنقل سرعة التشغيل وتوحيد المسافات ومنع تداخل الأزرار.",

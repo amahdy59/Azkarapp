@@ -29,6 +29,7 @@ final class WidgetRenderer {
     }
 
     static RemoteViews renderWithPlan(Context original, int family, int id, Bundle options, long now, JSONObject customPlan) {
+        if (family == 11 || family == 12) return WidgetFigmaPrayerRenderer.renderWithPlan(original, family, id, options, now, customPlan);
         if (family >= 7) return WidgetCompanionRenderer.renderWithPlan(original, family, id, options, now, customPlan);
         android.appwidget.AppWidgetProviderInfo provider = id > 0 ? AppWidgetManager.getInstance(original).getAppWidgetInfo(id) : null;
         boolean rail = family == 5 || provider != null && PrayerRailWidget.class.getName().equals(provider.provider.getClassName());

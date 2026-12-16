@@ -87,10 +87,6 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_next_prayer" />
         </receiver>
-        <receiver android:name=".PrayerCountdownWidget" android:label="@string/widget_prayer_countdown" android:exported="false">
-            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_prayer_countdown" />
-        </receiver>
         <receiver android:name=".PrayerTimetableWidget" android:label="@string/widget_prayer_timetable" android:exported="false">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_prayer_timetable" />

@@ -14,7 +14,7 @@ final class WidgetFont {
     private WidgetFont() {}
 
     static String choice(Context context, int id) {
-        String saved = context.getSharedPreferences("azkar_widget_instances", 0).getString("font-" + id, "ibm");
+        String saved = WidgetAppearance.fontTypePref(context, id);
         return "ibm".equals(saved) || "noto".equals(saved) ? saved : "native";
     }
 

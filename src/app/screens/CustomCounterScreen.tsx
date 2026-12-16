@@ -766,7 +766,9 @@ export function CustomCounterScreen({
                     onClick={() => setFocusMode((value) => !value)}
                   >
                     {focusMode ? <Minimize size={24} aria-hidden="true" /> : <Maximize size={24} aria-hidden="true" />}
-                    <span className="sr-only">{t(language, focusMode ? "reader.exitFocusShort" : "counter.expandShort")}</span>
+                    <span className="sr-only">
+                      {t(language, focusMode ? "reader.exitFocusShort" : "counter.expandShort")}
+                    </span>
                   </DevotionalAction>
                 </div>
                 {!focusMode && (

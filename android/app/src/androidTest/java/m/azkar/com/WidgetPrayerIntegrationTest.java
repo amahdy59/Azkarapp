@@ -16,6 +16,32 @@ public class WidgetPrayerIntegrationTest {
     private final WidgetIntegrationTest harness = new WidgetIntegrationTest();
     @Before public void prepare() throws Exception { harness.prepare(); }
 
+    @Test public void figmaTimetableShowsSunriseAndDhuhaAndOffersThreeFonts() throws Exception {
+        harness.publish("ar");
+        JSONObject day = WidgetPlanStore.read(harness.context).getJSONArray("prayerDays").getJSONObject(0);
+        try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(harness.review(12, "dark", 344, 236))) {
+            host.onActivity(activity -> {
+                assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.timetable_row_1).getVisibility());
+                assertEquals(WidgetNumerals.text(day.optJSONObject("sunrise").optString("time"), "ar"), ((TextView) activity.widget.findViewById(R.id.timetable_time_2)).getText().toString().replace("\u200F", ""));
+                assertEquals(WidgetNumerals.text(day.optJSONObject("dhuha").optString("time"), "ar"), ((TextView) activity.widget.findViewById(R.id.timetable_time_4)).getText().toString().replace("\u200F", ""));
+                WidgetIntegrationTest.assertGeometry(activity.widget);
+            });
+            for (String font : new String[]{"system", "ibm", "noto"}) {
+                host.onActivity(activity -> {
+                    activity.getSharedPreferences("azkar_widget_instances", 0).edit().putString("font-type-" + activity.widgetId, font).commit();
+                    activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt"));
+                    TextView text = activity.widget.findViewById(R.id.timetable_label_2);
+                    assertTrue(text.getText().length() > 0);
+                    if (android.os.Build.VERSION.SDK_INT >= 28 && !"system".equals(font)) {
+                        assertTrue(text.getText() instanceof android.text.Spanned);
+                        assertTrue(((android.text.Spanned) text.getText()).getSpans(0, text.length(), android.text.style.TypefaceSpan.class).length > 0);
+                    }
+                });
+            }
+            harness.capture("ar-figma-timetable-font-noto");
+        }
+    }
+
     @Test public void responsivePrayerSizesShareGeometryAcrossThemesAndDirections() throws Exception {
         int[][] sizes = {{128, 80}, {160, 100}, {180, 100}, {160, 180}, {340, 100}, {340, 240}, {300, 280}, {340, 280}, {340, 340}};
         for (String language : new String[]{"ar", "en"}) {

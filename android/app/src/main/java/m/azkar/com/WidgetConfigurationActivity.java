@@ -63,7 +63,7 @@ public class WidgetConfigurationActivity extends Activity {
         boolean countdown = PrayerCountdownWidget.class.getName().equals(info.provider.getClassName());
         boolean prayerCard = PrayerWidget.class.getName().equals(info.provider.getClassName());
         boolean prayerRail = PrayerRailWidget.class.getName().equals(info.provider.getClassName());
-        boolean prayers = countdown || prayerCard || prayerRail;
+        boolean prayers = countdown || prayerCard || prayerRail || NextPrayerWidget.class.getName().equals(info.provider.getClassName()) || PrayerTimetableWidget.class.getName().equals(info.provider.getClassName());
         language = WidgetPlanStore.read(this).optString("language", getResources().getConfiguration().getLocales().get(0).getLanguage());
         localized = WidgetAppearance.localized(this, language);
         palette = WidgetAppearance.palette(this, widgetId);
@@ -133,7 +133,7 @@ public class WidgetConfigurationActivity extends Activity {
         reset.setTextColor(palette.primary);
         reset.setOnClickListener(v -> {
             draft.put("font-size", "system");
-            draft.put("font-type", "system");
+            draft.put("font-type", android.os.Build.VERSION.SDK_INT >= 28 ? "ibm" : "system");
             draft.put("density", "fill");
             draft.put("theme", "app");
             draft.put("material", "app");
@@ -257,10 +257,17 @@ public class WidgetConfigurationActivity extends Activity {
                 new String[]{"system", "compact", "standard", "large", "xlarge"},
                 new int[]{R.string.widget_font_follow_system, R.string.widget_font_compact, R.string.widget_font_standard, R.string.widget_font_large, R.string.widget_font_xlarge},
                 3, 0);
-        addSetting(sizeCard, "font-type", R.string.widget_font_type,
-                new String[]{"system", "classic"},
-                new int[]{R.string.widget_font_type_system, R.string.widget_font_type_classic},
-                2, 0);
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
+            addSetting(sizeCard, "font-type", R.string.widget_font_type,
+                    new String[]{"system", "ibm", "noto", "classic"},
+                    new int[]{R.string.widget_font_type_system, R.string.widget_font_type_ibm, R.string.widget_font_type_noto, R.string.widget_font_type_classic},
+                    2, 0);
+        } else {
+            addSetting(sizeCard, "font-type", R.string.widget_font_type,
+                    new String[]{"system", "classic"},
+                    new int[]{R.string.widget_font_type_system, R.string.widget_font_type_classic},
+                    2, 0);
+        }
         addSetting(sizeCard, "density", R.string.widget_spacing,
                 new String[]{"fill", "compact"},
                 new int[]{R.string.widget_fill, R.string.widget_compact},

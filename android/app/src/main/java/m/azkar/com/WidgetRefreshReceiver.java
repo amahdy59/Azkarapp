@@ -16,7 +16,7 @@ public class WidgetRefreshReceiver extends BroadcastReceiver {
         String action = intent == null ? null : intent.getAction();
         if ("m.azkar.com.WIDGET_MINUTE".equals(action)) {
             AppWidgetManager manager=AppWidgetManager.getInstance(context);
-            for(int family:new int[]{0,5,6})for(int id:manager.getAppWidgetIds(new ComponentName(context,WidgetProvider.PROVIDERS[family])))
+            for(int family:new int[]{0,5,6,11,12})for(int id:manager.getAppWidgetIds(new ComponentName(context,WidgetProvider.PROVIDERS[family])))
                 manager.updateAppWidget(id,WidgetRenderer.render(context,family,id,manager.getAppWidgetOptions(id),System.currentTimeMillis()));
             scheduleMinute(context,manager);
             return;
@@ -75,7 +75,7 @@ public class WidgetRefreshReceiver extends BroadcastReceiver {
         AlarmManager alarms=(AlarmManager)context.getSystemService(Context.ALARM_SERVICE);
         if(alarms==null)return;
         PendingIntent pending=PendingIntent.getBroadcast(context,1,new Intent(context,WidgetRefreshReceiver.class).setAction("m.azkar.com.WIDGET_MINUTE"),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
-        boolean placed=false;for(int family:new int[]{0,5,6})if(manager.getAppWidgetIds(new ComponentName(context,WidgetProvider.PROVIDERS[family])).length>0)placed=true;
+        boolean placed=false;for(int family:new int[]{0,5,6,11,12})if(manager.getAppWidgetIds(new ComponentName(context,WidgetProvider.PROVIDERS[family])).length>0)placed=true;
         if(!placed){alarms.cancel(pending);return;}
         long now=System.currentTimeMillis();
         org.json.JSONObject plan=WidgetPlanStore.read(context);

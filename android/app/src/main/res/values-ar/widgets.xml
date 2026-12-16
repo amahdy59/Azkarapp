@@ -111,7 +111,16 @@
     <string name="widget_font_large">كبير</string>
     <string name="widget_font_xlarge">كبير جداً</string>
     <string name="widget_font_type">نوع الخط</string>
-    <string name="widget_font_type_system">حديث (افتراضي)</string>
+    <string name="widget_font_type_system">خط التطبيق الأصلي</string>
+    <string name="widget_font_type_ibm">آي بي إم بليكس عربي</string>
+    <string name="widget_font_type_noto">نوتو سانس عربي</string>
+    <string name="widget_next_prayer">الصلاة القادمة</string>
+    <string name="widget_prayer_timetable">جدول الصلاة</string>
+    <string name="widget_desc_next_prayer">الصلاة القادمة والوقت المتبقي</string>
+    <string name="widget_desc_prayer_timetable">مواقيت الصلاة مع الشروق والضحى</string>
+    <string name="widget_minutes_short">د</string>
+    <string name="widget_timetable_remaining">المتبقي</string>
+    <string name="widget_duha">الضحى</string>
     <string name="widget_font_type_classic">نسخ كلاسيكي</string>
     <string name="widget_font_type_condensed">مضغوط</string>
     <string name="widget_font_type_mono">رقمي متساوي</string>

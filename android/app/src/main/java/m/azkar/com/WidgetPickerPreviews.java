@@ -15,7 +15,7 @@ import org.json.JSONObject;
 /** Publishes real non-personal RemoteViews previews to the Android 15+ widget picker. */
 final class WidgetPickerPreviews {
     private static final String PREF_KEY = "picker-preview-signature-v2";
-    private static final int[] PREVIEW_FAMILIES = {0, 1, 2, 3, 4, 5, 6, 7, 9, 10};
+    private static final int[] PREVIEW_FAMILIES = {0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12};
 
     private WidgetPickerPreviews() {}
 
@@ -52,13 +52,13 @@ final class WidgetPickerPreviews {
                         .putString("material-" + previewId, forceSolid ? "solid" : material)
                         .putString("density-" + previewId, "fill")
                         .putString("font-size-" + previewId, "standard")
-                        .putString("font-type-" + previewId, "system")
+                        .putString("font-type-" + previewId, "ibm")
                         .putString("artwork-" + previewId, family == 0 || family == 5 || family == 6 ? "hide" : "show")
                         .commit();
                 try {
                     Bundle opts = new Bundle();
-                    int w = (family == 0 || family == 1 || family == 4 || family == 5) ? 320 : 180;
-                    int h = family == 5 ? 92 : (family == 4 ? 260 : (family == 0 || family == 1 ? 210 : 185));
+                    int w = family == 12 ? 344 : (family == 0 || family == 1 || family == 4 || family == 5) ? 320 : 180;
+                    int h = family == 5 || family == 11 ? 92 : (family == 12 ? 236 : family == 4 ? 260 : (family == 0 || family == 1 ? 210 : 185));
                     opts.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, w);
                     opts.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, h);
                     RemoteViews preview = WidgetRenderer.renderWithPlan(original, family, previewId, opts, sampleRenderNow, sample);

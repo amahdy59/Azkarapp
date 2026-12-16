@@ -30,15 +30,15 @@ The native integration test verifies all three live text choices, per-instance i
 
 ## Commands run
 
-| Command | Result |
-| ------- | ------ |
-| `pnpm exec vitest run src/app/native/widgetPlan.test.ts` | 1 file, 6 tests passed |
-| `node scripts/pack-widget-design.mjs --check` | Passed after regeneration |
-| `:app:assembleDebug :app:testDebugUnitTest` with `-PwidgetPreview` | Passed |
-| `:app:lintDebug` with `-PwidgetPreview` | Passed; report generated |
-| Two focused `connectedDebugAndroidTest` cases with `ANDROID_SERIAL=emulator-5554` | Passed |
-| `pnpm android:sync`, then normal `:app:assembleDebug` | Passed; web assets copied from the current branch |
-| `git diff --check` | Passed |
+| Command                                                                           | Result                                            |
+| --------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `pnpm exec vitest run src/app/native/widgetPlan.test.ts`                          | 1 file, 6 tests passed                            |
+| `node scripts/pack-widget-design.mjs --check`                                     | Passed after regeneration                         |
+| `:app:assembleDebug :app:testDebugUnitTest` with `-PwidgetPreview`                | Passed                                            |
+| `:app:lintDebug` with `-PwidgetPreview`                                           | Passed; report generated                          |
+| Two focused `connectedDebugAndroidTest` cases with `ANDROID_SERIAL=emulator-5554` | Passed                                            |
+| `pnpm android:sync`, then normal `:app:assembleDebug`                             | Passed; web assets copied from the current branch |
+| `git diff --check`                                                                | Passed                                            |
 
 ## Visual/manual evidence
 

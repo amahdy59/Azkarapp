@@ -111,7 +111,16 @@
     <string name="widget_font_large">Large</string>
     <string name="widget_font_xlarge">Extra large</string>
     <string name="widget_font_type">Font style</string>
-    <string name="widget_font_type_system">Modern (Default)</string>
+    <string name="widget_font_type_system">Native app font</string>
+    <string name="widget_font_type_ibm">IBM Plex Sans Arabic</string>
+    <string name="widget_font_type_noto">Noto Sans Arabic</string>
+    <string name="widget_next_prayer">Next prayer</string>
+    <string name="widget_prayer_timetable">Prayer timetable</string>
+    <string name="widget_desc_next_prayer">The upcoming prayer and remaining time</string>
+    <string name="widget_desc_prayer_timetable">Prayer times with sunrise and Dhuha</string>
+    <string name="widget_minutes_short">min</string>
+    <string name="widget_timetable_remaining">Remaining</string>
+    <string name="widget_duha">Dhuha</string>
     <string name="widget_font_type_classic">Classic Naskh</string>
     <string name="widget_font_type_condensed">Condensed</string>
     <string name="widget_font_type_mono">Monospace</string>
