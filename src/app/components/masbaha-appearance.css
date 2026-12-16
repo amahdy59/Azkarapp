@@ -6,7 +6,7 @@
   margin: 0 auto;
 }
 .masbaha-screen[data-reading-focus="false"] .masbaha-counter-frame {
-  width: min(100%, 20rem, max(160px, calc(var(--masbaha-reading-height, 100cqh) - 29rem)));
+  width: min(100%, 20rem, max(160px, calc(var(--masbaha-reading-height, 100cqh) - 22rem)));
 }
 .masbaha-look-beads .masbaha-counter-frame {
   margin-bottom: 44px;

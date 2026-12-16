@@ -207,6 +207,7 @@ export function SettingsScreen({
               direction={direction}
               themeMode={themeMode}
               highContrast={highContrast}
+              reduceMotion={reduceMotion}
               onThemeModeChange={onThemeModeChange}
               onDisableHighContrast={() => onHighContrastChange(false)}
               onLanguageChange={onLanguageChange}
@@ -251,6 +252,7 @@ export function SettingsScreen({
                 direction={direction}
                 themeMode={themeMode}
                 highContrast={highContrast}
+                reduceMotion={reduceMotion}
                 onThemeModeChange={onThemeModeChange}
                 onDisableHighContrast={() => onHighContrastChange(false)}
                 onLanguageChange={onLanguageChange}

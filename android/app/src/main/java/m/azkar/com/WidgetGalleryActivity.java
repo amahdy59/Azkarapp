@@ -8,6 +8,7 @@ import android.util.TypedValue;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import java.util.UUID;
 
@@ -25,6 +26,8 @@ public class WidgetGalleryActivity extends Activity {
     };
     // 1 = Prayers, 2 = Quran & Adhkar, 3 = Tasbih & Daily
     private static final int[] CATEGORIES = {1, 2, 2, 3, 2, 1, 1, 2, 2, 3, 3};
+    // Keep the legacy Ayah provider registered for already placed widgets, but retire it from new discovery.
+    private static final int[] DISPLAY_ORDER = {5, 0, 1, 2, 3, 9, 4, 6, 7, 10};
 
     private String mode = "midnight";
     private int width = 300, height = 220;
@@ -32,6 +35,10 @@ public class WidgetGalleryActivity extends Activity {
     private String fontSize = "standard";
     private String fontType = "system";
     private int category = 0;
+    private boolean showAll = false;
+    private boolean previewOptionsExpanded = false;
+    private int scrollOffset = 0;
+    private boolean resetScroll = false;
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -43,6 +50,9 @@ public class WidgetGalleryActivity extends Activity {
             fontSize = saved.getString("fontSize", "standard");
             fontType = saved.getString("fontType", "system");
             category = saved.getInt("category", 0);
+            showAll = saved.getBoolean("showAll", false);
+            previewOptionsExpanded = saved.getBoolean("previewOptionsExpanded", false);
+            scrollOffset = saved.getInt("scrollOffset", 0);
         }
         show();
     }
@@ -56,58 +66,30 @@ public class WidgetGalleryActivity extends Activity {
         out.putString("fontSize", fontSize);
         out.putString("fontType", fontType);
         out.putInt("category", category);
+        out.putBoolean("showAll", showAll);
+        out.putBoolean("previewOptionsExpanded", previewOptionsExpanded);
+        out.putInt("scrollOffset", scrollOffset);
     }
 
     private void show() {
+        View content = findViewById(android.R.id.content);
+        if (content instanceof android.view.ViewGroup && ((android.view.ViewGroup) content).getChildCount() > 0) {
+            View first = ((android.view.ViewGroup) content).getChildAt(0);
+            if (first instanceof ScrollView && !resetScroll) scrollOffset = first.getScrollY();
+        }
+        if (resetScroll) { scrollOffset = 0; resetScroll = false; }
         String language = WidgetPlanStore.read(this).optString("language", "ar");
         android.content.Context strings = WidgetAppearance.localized(this, language);
         WidgetAppearance.Palette palette = WidgetAppearance.palette(this, mode);
         LinearLayout root = WidgetActivityLayout.root(this, language, palette);
         WidgetActivityLayout.text(this, root, strings.getString(R.string.widget_gallery), 22, palette.dark, true);
-
-        // Organized filter & preview controls
-        chipRow(root, strings, palette, "theme", R.string.widget_theme,
-                new String[]{"midnight", "light", "dark"},
-                new int[]{R.string.widget_midnight, R.string.widget_light, R.string.widget_dark},
-                mode, value -> { mode = value; show(); });
-
-        String[] sizeLabels = {
-                WidgetNumerals.text("2×2", language),
-                WidgetNumerals.text("4×2", language),
-                WidgetNumerals.text("4×3", language)
-        };
-        int[] widths = {160, 300, 300}, heights = {180, 220, 300};
-        String currentSizeKey = width == 160 ? "0" : (height == 300 ? "2" : "1");
-        chipRowTexts(root, strings, "size", strings.getString(R.string.widget_preview_size), palette,
-                new String[]{"0", "1", "2"}, sizeLabels, currentSizeKey, value -> {
-                    int idx = Integer.parseInt(value);
-                    width = widths[idx]; height = heights[idx]; show();
-                });
-
-        chipRow(root, strings, palette, "font-size", R.string.widget_font_size,
-                new String[]{"standard", "large", "xlarge"},
-                new int[]{R.string.widget_font_standard, R.string.widget_font_large, R.string.widget_font_xlarge},
-                fontSize, value -> { fontSize = value; show(); });
-
-        chipRow(root, strings, palette, "font-type", R.string.widget_font_type,
-                new String[]{"system", "classic", "condensed", "mono"},
-                new int[]{R.string.widget_font_type_system, R.string.widget_font_type_classic, R.string.widget_font_type_condensed, R.string.widget_font_type_mono},
-                fontType, value -> { fontType = value; show(); });
-
-        chipRow(root, strings, palette, "artwork", R.string.widget_artwork_preview,
-                new String[]{"hide", "show"},
-                new int[]{R.string.widget_minimal, R.string.widget_with_artwork},
-                artwork, value -> { artwork = value; show(); });
-
-        chipRow(root, strings, palette, "category", R.string.widget_category_filter,
-                new String[]{"0", "1", "2", "3"},
-                new int[]{R.string.widget_category_all, R.string.widget_category_prayers, R.string.widget_category_adhkar, R.string.widget_category_tools},
-                String.valueOf(category), value -> { category = Integer.parseInt(value); show(); });
+        WidgetActivityLayout.text(this, root, strings.getString(showAll ? R.string.widget_all_widgets : R.string.widget_featured_widgets), 16, palette.dark, true);
 
         int screenDp = (int) (getResources().getDisplayMetrics().widthPixels / getResources().getDisplayMetrics().density);
         int maxPreviewW = Math.max(160, screenDp - 48);
-        for (int family = 0; family < WidgetProvider.PROVIDERS.length; family++) {
-            if (category != 0 && CATEGORIES[family] != category) continue;
+        for (int family : DISPLAY_ORDER) {
+            if (!showAll && family != 5 && family != 1 && family != 2) continue;
+            if (showAll && category != 0 && CATEGORIES[family] != category) continue;
             int current = family;
             WidgetActivityLayout.text(this, root, strings.getString(TITLES[family]), 17, palette.dark, true);
             TextView desc = new TextView(this);
@@ -165,8 +147,64 @@ public class WidgetGalleryActivity extends Activity {
             actionLayout.bottomMargin = dp(18);
             root.addView(pin, actionLayout);
         }
+        Button allWidgets = WidgetActivityLayout.button(this, strings.getString(showAll ? R.string.widget_featured_widgets : R.string.widget_all_widgets), palette, false);
+        allWidgets.setTag("gallery-all-widgets");
+        allWidgets.setOnClickListener(view -> { showAll = !showAll; category = 0; resetScroll = true; show(); });
+        root.addView(allWidgets);
+        Button previewOptions = WidgetActivityLayout.button(this, strings.getString(R.string.widget_preview_options), palette, false);
+        previewOptions.setTag("gallery-preview-options");
+        previewOptions.setContentDescription(strings.getString(R.string.widget_preview_options));
+        androidx.core.view.ViewCompat.setStateDescription(previewOptions, previewOptionsExpanded ? strings.getString(R.string.widget_expanded) : strings.getString(R.string.widget_collapsed));
+        previewOptions.setOnClickListener(view -> { previewOptionsExpanded = !previewOptionsExpanded; show(); });
+        root.addView(previewOptions);
+        if (previewOptionsExpanded) {
+        // Optional preview controls appear after the default widget examples.
+        chipRow(root, strings, palette, "theme", R.string.widget_theme,
+                new String[]{"midnight", "light", "dark"},
+                new int[]{R.string.widget_midnight, R.string.widget_light, R.string.widget_dark},
+                mode, value -> { mode = value; show(); });
+
+        String[] sizeLabels = {
+                WidgetNumerals.text("2×2", language),
+                WidgetNumerals.text("4×2", language),
+                WidgetNumerals.text("4×3", language)
+        };
+        int[] widths = {160, 300, 300}, heights = {180, 220, 300};
+        String currentSizeKey = width == 160 ? "0" : (height == 300 ? "2" : "1");
+        chipRowTexts(root, strings, "size", strings.getString(R.string.widget_preview_size), palette,
+                new String[]{"0", "1", "2"}, sizeLabels, currentSizeKey, value -> {
+                    int idx = Integer.parseInt(value);
+                    width = widths[idx]; height = heights[idx]; show();
+                });
+
+        chipRow(root, strings, palette, "font-size", R.string.widget_font_size,
+                new String[]{"standard", "large", "xlarge"},
+                new int[]{R.string.widget_font_standard, R.string.widget_font_large, R.string.widget_font_xlarge},
+                fontSize, value -> { fontSize = value; show(); });
+
+        chipRow(root, strings, palette, "font-type", R.string.widget_font_type,
+                new String[]{"system", "classic"},
+                new int[]{R.string.widget_font_type_system, R.string.widget_font_type_classic},
+                fontType, value -> { fontType = value; show(); });
+
+        chipRow(root, strings, palette, "artwork", R.string.widget_artwork_preview,
+                new String[]{"hide", "show"},
+                new int[]{R.string.widget_minimal, R.string.widget_with_artwork},
+                artwork, value -> { artwork = value; show(); });
+
+        chipRow(root, strings, palette, "category", R.string.widget_category_filter,
+                new String[]{"0", "1", "2", "3"},
+                new int[]{R.string.widget_category_all, R.string.widget_category_prayers, R.string.widget_category_adhkar, R.string.widget_category_tools},
+                String.valueOf(category), value -> { category = Integer.parseInt(value); showAll = true; show(); });
+
+        }
         WidgetActivityLayout.text(this, root, strings.getString(R.string.widget_launcher_sizes), 14, palette.dark, false);
         WidgetActivityLayout.show(this, root);
+        View nextContent = findViewById(android.R.id.content);
+        if (nextContent instanceof android.view.ViewGroup && ((android.view.ViewGroup) nextContent).getChildCount() > 0) {
+            View first = ((android.view.ViewGroup) nextContent).getChildAt(0);
+            if (first instanceof ScrollView) first.post(() -> ((ScrollView) first).scrollTo(0, scrollOffset));
+        }
     }
 
     private interface Select { void accept(String value); }

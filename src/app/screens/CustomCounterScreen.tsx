@@ -30,7 +30,6 @@ import {
 } from "../components/icons";
 import { useSwipeGestures } from "../hooks/useSwipeGestures";
 import { ReadingHeaderSurface, READING_HEADER_ACTION_CLASS } from "../components/ReadingHeaderSurface";
-import { ScopedListenButton } from "../components/ScopedListenButton";
 import { Modal, ResponsiveSheet, SheetHeader } from "../components/ResponsiveSheet";
 import { useScopedListenAudio } from "../hooks/useScopedListenAudio";
 import type { AudioController } from "../audio/AudioProvider";
@@ -43,7 +42,6 @@ import { formatNumerals } from "../formatting";
 import { useCounterClickFeedback } from "../hooks/useCounterClickFeedback";
 import { t } from "../i18n";
 import { shouldReduceMotion, vibrateIfEnabled } from "../motionPreferences";
-import { getMasbahaBeadCount } from "../components/masbahaControls";
 import { getProgressDayKey, shiftProgressDayKey } from "../progress";
 import { useWakeLock } from "../hooks/useWakeLock";
 import { COMPACT_TOUCH_KEYBOARD_HELP_QUERY, isCounterShortcutBlocked } from "../keyboardShortcuts";
@@ -188,7 +186,6 @@ export function CustomCounterScreen({
   const roundId = useRef("");
   if (!roundId.current) roundId.current = initialZikrSaved?.roundId ?? crypto.randomUUID();
   const [progressOpen, setProgressOpen] = useState(false);
-  const progressTrigger = useRef<HTMLButtonElement>(null);
   const recordedRounds = useMemo(() => Object.values(completions).filter((item) => !item.undone), [completions]);
   const todaysRounds = useMemo(
     () => recordedRounds.filter((item) => item.dayKey === currentDayKey),
@@ -273,7 +270,6 @@ export function CustomCounterScreen({
   }, [count, target, laps, selectedAuthentic.id, savedItems, currentDayKey, onSaveMasbahaState, completions]);
 
   const activeText = selectedAuthentic.textAr;
-  const beadCount = getMasbahaBeadCount(target);
   const isTargetComplete = count >= target;
   const counterAnnouncement = useCounterAnnouncement(count, target, language, selectedAuthentic.id);
   const [sessionHaptics, setSessionHaptics] = useState(hapticFeedback);
@@ -551,16 +547,17 @@ export function CustomCounterScreen({
               </IconButton>
               <h1 className="text-xl font-bold">{t(language, "counter.tasbeehTitle")}</h1>
               <div className="masbaha-header-actions">
-                {listenAudio.hasAudio && (
-                  <ScopedListenButton
-                    language={language}
-                    isPlaying={listenAudio.isPlaying}
-                    isLoading={listenAudio.isLoading}
-                    unavailable={listenAudio.unavailable}
+                {!focusMode && (
+                  <IconButton
+                    label={t(language, "counter.todayRounds", {
+                      count: formatNumerals(todaysRounds.length, language),
+                    })}
+                    onClick={() => setProgressOpen(true)}
+                    className={READING_HEADER_ACTION_CLASS}
                     disabled={nativeBlocked}
-                    testId="masbaha-audio-toggle"
-                    onClick={listenAudio.toggleListen}
-                  />
+                  >
+                    <BarChart3 size={20} aria-hidden="true" />
+                  </IconButton>
                 )}
                 <button
                   ref={moreTriggerRef}
@@ -654,7 +651,7 @@ export function CustomCounterScreen({
                 suppressTapRef.current = true;
               }}
             >
-              <div className="masbaha-dhikr" data-testid="custom-counter-content" style={pressStyle}>
+              <div className="masbaha-dhikr" data-testid="custom-counter-content">
                 {!focusMode ? (
                   <button
                     type="button"
@@ -663,7 +660,7 @@ export function CustomCounterScreen({
                     title={activeText}
                     data-testid="counter-zikr-filter"
                     data-prevent-count="true"
-                    aria-label={t(language, "counter.chooseDhikr")}
+                    aria-label={`${t(language, "counter.chooseDhikr")}: ${activeText}`}
                     aria-haspopup="dialog"
                     aria-expanded={panel === "dhikr"}
                     onClick={(event) => {
@@ -691,7 +688,7 @@ export function CustomCounterScreen({
                 )}
               </div>
               <div className="masbaha-counter-area">
-                <div ref={counterFrameRef} className="masbaha-counter-frame">
+                <div ref={counterFrameRef} className="masbaha-counter-frame" style={pressStyle}>
                   <ZikrCounterSurface
                     presentation="masbaha"
                     masbahaProgress={activeAppearance === "beads" ? "beads" : "ring"}
@@ -707,131 +704,108 @@ export function CustomCounterScreen({
                   />
                 </div>
               </div>
-              {!focusMode && activeAppearance === "beads" && (
-                <p className="masbaha-bead-scale">
-                  {target > beadCount &&
-                    (target % beadCount === 0
-                      ? t(language, "counter.repetitionsPerBead", {
-                          count: formatNumerals(target / beadCount, language),
-                        })
-                      : t(language, "counter.beadScale", {
-                          beads: formatNumerals(beadCount, language),
-                          target: formatNumerals(target, language),
-                        }))}
-                </p>
-              )}
-
-              {!focusMode && (
-                <button
-                  ref={progressTrigger}
-                  type="button"
-                  className="masbaha-daily-summary"
-                  onClick={() => setProgressOpen(true)}
-                  aria-haspopup="dialog"
-                  data-prevent-count="true"
-                >
-                  <BarChart3 size={20} aria-hidden="true" />
-                  <span>
-                    {t(language, "counter.todayRounds", { count: formatNumerals(todaysRounds.length, language) })}
-                  </span>
-                </button>
-              )}
-              <div className="masbaha-utilities" data-prevent-count="true" data-testid="masbaha-support-actions">
+              <div className="masbaha-bottom-controls">
+                <div className="masbaha-utilities" data-prevent-count="true" data-testid="masbaha-support-actions">
+                  {!focusMode && (
+                    <>
+                      <DevotionalAction
+                        data-testid="masbaha-reference-direct"
+                        aria-label={t(language, "counter.informationShort")}
+                        aria-haspopup="dialog"
+                        onClick={(event) => {
+                          event.currentTarget.focus();
+                          utilityTriggerRef.current = event.currentTarget;
+                          setPanel("reference");
+                        }}
+                      >
+                        <Lightbulb aria-hidden="true" size={24} />
+                        <span className="sr-only">{t(language, "counter.informationShort")}</span>
+                      </DevotionalAction>
+                      {listenAudio.hasAudio && (audioController || requestAudioModule) ? (
+                        <DevotionalAction
+                          data-testid="masbaha-utility-listen"
+                          aria-label={t(language, "counter.listenShort")}
+                          disabled={nativeBlocked || listenAudio.isLoading}
+                          aria-pressed={listenAudio.isPlaying}
+                          onClick={() => void listenAudio.toggleListen()}
+                        >
+                          <Headphones aria-hidden="true" size={24} />
+                          <span className="sr-only">{t(language, "counter.listenShort")}</span>
+                        </DevotionalAction>
+                      ) : (
+                        <DevotionalAction
+                          aria-disabled="true"
+                          aria-label={t(language, "counter.listenShort")}
+                          aria-describedby="masbaha-audio-availability"
+                          onClick={() => setAudioNotice((value) => !value)}
+                        >
+                          <Headphones aria-hidden="true" size={24} />
+                          <span className="sr-only">{t(language, "counter.listenShort")}</span>
+                        </DevotionalAction>
+                      )}
+                      <DevotionalAction
+                        data-testid="masbaha-share-direct"
+                        aria-label={t(language, "reader.shareAction")}
+                        aria-haspopup="dialog"
+                        onClick={(event) => {
+                          event.currentTarget.focus();
+                          utilityTriggerRef.current = event.currentTarget;
+                          setPanel("share");
+                        }}
+                      >
+                        <Share2 aria-hidden="true" size={24} />
+                        <span className="sr-only">{t(language, "reader.shareAction")}</span>
+                      </DevotionalAction>
+                    </>
+                  )}
+                  <DevotionalAction
+                    ref={focusToggleRef}
+                    data-testid="reader-tools-toggle"
+                    aria-label={t(language, focusMode ? "reader.exitFocus" : "reader.enterFocus")}
+                    aria-pressed={focusMode}
+                    onClick={() => setFocusMode((value) => !value)}
+                  >
+                    {focusMode ? <Minimize size={24} aria-hidden="true" /> : <Maximize size={24} aria-hidden="true" />}
+                    <span className="sr-only">{t(language, focusMode ? "reader.exitFocusShort" : "counter.expandShort")}</span>
+                  </DevotionalAction>
+                </div>
                 {!focusMode && (
                   <>
-                    <DevotionalAction
-                      data-testid="masbaha-reference-direct"
-                      aria-haspopup="dialog"
-                      onClick={(event) => {
-                        event.currentTarget.focus();
-                        utilityTriggerRef.current = event.currentTarget;
-                        setPanel("reference");
-                      }}
-                    >
-                      <Lightbulb aria-hidden="true" size={24} />
-                      <span>{t(language, "counter.informationShort")}</span>
-                    </DevotionalAction>
-                    {listenAudio.hasAudio && (audioController || requestAudioModule) ? (
-                      <DevotionalAction
-                        data-testid="masbaha-utility-listen"
-                        disabled={nativeBlocked || listenAudio.isLoading}
-                        aria-pressed={listenAudio.isPlaying}
-                        onClick={() => void listenAudio.toggleListen()}
+                    {!(listenAudio.hasAudio && (audioController || requestAudioModule)) && (
+                      <p
+                        id="masbaha-audio-availability"
+                        className={audioNotice ? "masbaha-audio-notice" : "sr-only"}
+                        role={audioNotice ? "status" : undefined}
                       >
-                        <Headphones aria-hidden="true" size={24} />
-                        <span>{t(language, "counter.listenShort")}</span>
-                      </DevotionalAction>
-                    ) : (
-                      <DevotionalAction
-                        aria-disabled="true"
-                        aria-describedby="masbaha-audio-availability"
-                        onClick={() => setAudioNotice((value) => !value)}
-                      >
-                        <Headphones aria-hidden="true" size={24} />
-                        <span>{t(language, "counter.listenShort")}</span>
-                      </DevotionalAction>
+                        {t(language, "counter.noVerifiedRecording")}
+                      </p>
                     )}
-                    <DevotionalAction
-                      data-testid="masbaha-share-direct"
-                      aria-haspopup="dialog"
-                      onClick={(event) => {
-                        event.currentTarget.focus();
-                        utilityTriggerRef.current = event.currentTarget;
-                        setPanel("share");
-                      }}
-                    >
-                      <Share2 aria-hidden="true" size={24} />
-                      <span>{t(language, "reader.shareAction")}</span>
-                    </DevotionalAction>
+                    <div className="masbaha-actions" data-prevent-count="true">
+                      <DevotionalAction
+                        onClick={undoCount}
+                        disabled={count === 0}
+                        aria-label={t(language, "counter.undoCount")}
+                      >
+                        <Undo size={24} aria-hidden="true" />
+                        <span>{t(language, "common.undo")}</span>
+                      </DevotionalAction>
+                      <DevotionalAction
+                        disabled={count === 0 && laps === 0}
+                        data-testid="masbaha-reset-direct"
+                        aria-label={t(language, "reader.resetCounter")}
+                        onClick={(event) => {
+                          event.currentTarget.focus();
+                          utilityTriggerRef.current = event.currentTarget;
+                          requestReset();
+                        }}
+                      >
+                        <RotateCcw size={24} aria-hidden="true" />
+                        <span>{t(language, "counter.reset")}</span>
+                      </DevotionalAction>
+                    </div>
                   </>
                 )}
-                <DevotionalAction
-                  ref={focusToggleRef}
-                  data-testid="reader-tools-toggle"
-                  aria-label={t(language, focusMode ? "reader.exitFocus" : "reader.enterFocus")}
-                  aria-pressed={focusMode}
-                  onClick={() => setFocusMode((value) => !value)}
-                >
-                  {focusMode ? <Minimize size={24} aria-hidden="true" /> : <Maximize size={24} aria-hidden="true" />}
-                  <span>{t(language, focusMode ? "reader.exitFocusShort" : "counter.expandShort")}</span>
-                </DevotionalAction>
               </div>
-              {!focusMode && (
-                <>
-                  {!(listenAudio.hasAudio && (audioController || requestAudioModule)) && (
-                    <p
-                      id="masbaha-audio-availability"
-                      className={audioNotice ? "masbaha-audio-notice" : "sr-only"}
-                      role={audioNotice ? "status" : undefined}
-                    >
-                      {t(language, "counter.noVerifiedRecording")}
-                    </p>
-                  )}
-                  <div className="masbaha-actions" data-prevent-count="true">
-                    <DevotionalAction
-                      onClick={undoCount}
-                      disabled={count === 0}
-                      aria-label={t(language, "counter.undoCount")}
-                    >
-                      <Undo size={24} aria-hidden="true" />
-                      <span>{t(language, "common.undo")}</span>
-                    </DevotionalAction>
-                    <DevotionalAction
-                      disabled={count === 0 && laps === 0}
-                      data-testid="masbaha-reset-direct"
-                      aria-label={t(language, "reader.resetCounter")}
-                      onClick={(event) => {
-                        event.currentTarget.focus();
-                        utilityTriggerRef.current = event.currentTarget;
-                        requestReset();
-                      }}
-                    >
-                      <RotateCcw size={24} aria-hidden="true" />
-                      <span>{t(language, "counter.reset")}</span>
-                    </DevotionalAction>
-                  </div>
-                </>
-              )}
             </div>
           </div>
         </div>

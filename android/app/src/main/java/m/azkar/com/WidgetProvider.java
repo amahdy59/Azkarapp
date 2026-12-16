@@ -106,7 +106,7 @@ public abstract class WidgetProvider extends AppWidgetProvider {
     @Override public void onDeleted(Context context, int[] ids) {
         android.content.SharedPreferences.Editor edit = context.getSharedPreferences("azkar_widget_instances", 0).edit();
         for (int id : ids) {
-            for (String key : new String[]{"theme", "material", "density", "font-size", "font-type", "calendar", "location", "artwork", "clock", "numerals", "reading", "counter-style", "companion-mode", "pin-configured"}) edit.remove(key + "-" + id);
+            for (String key : new String[]{"theme", "material", "density", "font-size", "font-type", "calendar", "location", "artwork", "morning-strip", "clock", "numerals", "reading", "counter-style", "companion-mode", "pin-configured"}) edit.remove(key + "-" + id);
         }
         edit.apply();
         WidgetRefreshReceiver.schedule(context);
@@ -119,6 +119,7 @@ public abstract class WidgetProvider extends AppWidgetProvider {
         WidgetProvider[] providers = {new PrayerWidget(), new AzkarWidget(), new QuranWidget(), new TasbihWidget(), new HadithWidget(), new PrayerRailWidget(), new PrayerCountdownWidget(), new DhikrWidget(), new AyahWidget(), new DailyCompanionWidget(), new AfterPrayerWidget()};
         for (WidgetProvider provider : providers) provider.onUpdate(context, manager,
                 manager.getAppWidgetIds(new ComponentName(context, provider.getClass())));
+        WidgetPickerPreviews.publish(context);
     }
     static void refreshCounter(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);

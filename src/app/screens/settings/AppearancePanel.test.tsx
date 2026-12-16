@@ -22,6 +22,25 @@ function renderPanel() {
 }
 
 describe("AppearancePanel", () => {
+  it("puts language and calendar before appearance choices", () => {
+    render(
+      <AppearancePanel
+        language="ar"
+        direction="rtl"
+        themeMode="midnight"
+        highContrast={false}
+        onThemeModeChange={vi.fn()}
+        onDisableHighContrast={vi.fn()}
+        onLanguageChange={vi.fn()}
+        onCalendarTypeChange={vi.fn()}
+        onMasbahaAppearanceChange={vi.fn()}
+        onBack={vi.fn()}
+      />,
+    );
+    const headings = screen.getAllByRole("heading").map((heading) => heading.textContent);
+    expect(headings.indexOf("اللغة والتقويم")).toBeLessThan(headings.indexOf("مظهر التطبيق"));
+    expect(headings.indexOf("اللغة والتقويم")).toBeLessThan(headings.indexOf("تصميم المسبحة"));
+  });
   it.each(["ar", "en"] as const)("offers one image switch for categories and Home in %s", (language) => {
     const categories = vi.fn();
     const home = vi.fn();
@@ -140,6 +159,7 @@ describe("AppearancePanel", () => {
     };
     const { rerender } = render(<AppearancePanel {...props} appMaterial="solid" homeMaterial="inherit" />);
     const global = within(screen.getByRole("radiogroup", { name: "App appearance" }));
+    expect(screen.getByRole("heading", { name: "App material" })).toBeVisible();
     expect(global.getAllByRole("radio")).toHaveLength(2);
     fireEvent.click(global.getByRole("radio", { name: "Glass" }));
     expect(app).toHaveBeenCalledWith("glass");

@@ -10,6 +10,7 @@ export function InformationCard({
   actionLabel,
   actionIcon,
   onAction,
+  links,
 }: {
   icon: ReactNode;
   title: string;
@@ -19,6 +20,7 @@ export function InformationCard({
   actionLabel?: string;
   actionIcon?: ReactNode;
   onAction?: () => void;
+  links?: ReadonlyArray<{ label: string; href: string }>;
 }) {
   const Heading = headingLevel === 3 ? "h3" : "h2";
   return (
@@ -37,6 +39,17 @@ export function InformationCard({
           {actionLabel}
           {actionIcon}
         </Button>
+      )}
+      {links && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {links.map(({ label, href }) => (
+            <Button key={href} asChild variant="outline" size="sm">
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                {label}
+              </a>
+            </Button>
+          ))}
+        </div>
       )}
     </Card>
   );

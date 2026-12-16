@@ -70,7 +70,8 @@ public class WidgetConsistencyIntegrationTest {
         for(String language:new String[]{"ar","en"}) {
             harness.publish(language);
             String original=WidgetPlanStore.read(harness.context).toString();
-            assertEquals(language.equals("ar")?"٧٧ دقيقة":"77 min",WidgetNumerals.remaining(WidgetAppearance.localized(harness.context,language),77000L*60L,1L,language));
+            assertEquals(language.equals("ar")?"١ س ١٧ د":"1h 17m",WidgetNumerals.remaining(WidgetAppearance.localized(harness.context,language),77000L*60L,1L,language));
+            assertEquals(language.equals("ar")?"٤٥ دقيقة":"45 min",WidgetNumerals.remaining(WidgetAppearance.localized(harness.context,language),45000L*60L,1L,language));
             try(ActivityScenario<WidgetEvidenceActivity> host=ActivityScenario.launch(harness.review(6,"midnight",340,240))) {
                 host.onActivity(activity->{
                     activity.getSharedPreferences("azkar_widget_instances",0).edit().putString("numerals-"+activity.widgetId,language.equals("ar")?"latin":"arabic").commit();
@@ -157,14 +158,13 @@ public class WidgetConsistencyIntegrationTest {
                                 assertEquals(View.VISIBLE,time.getVisibility());
                                 boolean minimalOverview=size[0]==340 && size[1]==240 && variant.equals("hide");
                                 android.graphics.Rect rIcon=screenRect(icon),rLabel=screenRect(label),rTime=screenRect(time);
-                                if(language.equals("ar")) {
+                                if(minimalOverview) {
+                                    int innerCenter=(inner.left+inner.right)/2;
+                                    assertTrue("Minimal overview countdown centers horizontally ("+size[0]+"x"+size[1]+")",Math.abs((rCountdown.left+rCountdown.right)/2-innerCenter)<=tolerance);
+                                } else if(language.equals("ar")) {
                                     int maxRight=Math.max(rIcon.right,Math.max(rLabel.right,rTime.right));
                                     assertTrue("Arabic headline aligns to right inner edge ("+size[0]+"x"+size[1]+"): "+maxRight+" vs "+inner.right,Math.abs(inner.right-maxRight)<=tolerance);
-                                    if(minimalOverview) {
-                                        assertTrue("Arabic minimal overview countdown aligns to trailing left inner edge ("+size[0]+"x"+size[1]+"): "+rCountdown.left+" vs "+inner.left,Math.abs(rCountdown.left-inner.left)<=tolerance);
-                                    } else {
-                                        assertTrue("Arabic countdown aligns to right inner edge ("+size[0]+"x"+size[1]+"): "+rCountdown.right+" vs "+inner.right,Math.abs(inner.right-rCountdown.right)<=tolerance);
-                                    }
+                                    assertTrue("Arabic countdown aligns to right inner edge ("+size[0]+"x"+size[1]+"): "+rCountdown.right+" vs "+inner.right,Math.abs(inner.right-rCountdown.right)<=tolerance);
                                     if(size[0]==180 && size[1]==180 && ((TextView)time).getLayout()!=null) {
                                         TextView tv=(TextView)time;
                                         int lineRight=rTime.left+tv.getCompoundPaddingLeft()+Math.round(tv.getLayout().getLineRight(0));
@@ -173,11 +173,7 @@ public class WidgetConsistencyIntegrationTest {
                                 } else {
                                     int minLeft=Math.min(rIcon.left,Math.min(rLabel.left,rTime.left));
                                     assertTrue("English headline aligns to left inner edge ("+size[0]+"x"+size[1]+"): "+minLeft+" vs "+inner.left,Math.abs(minLeft-inner.left)<=tolerance);
-                                    if(minimalOverview) {
-                                        assertTrue("English minimal overview countdown aligns to trailing right inner edge ("+size[0]+"x"+size[1]+"): "+rCountdown.right+" vs "+inner.right,Math.abs(inner.right-rCountdown.right)<=tolerance);
-                                    } else {
-                                        assertTrue("English countdown aligns to left inner edge ("+size[0]+"x"+size[1]+"): "+rCountdown.left+" vs "+inner.left,Math.abs(rCountdown.left-inner.left)<=tolerance);
-                                    }
+                                    assertTrue("English countdown aligns to left inner edge ("+size[0]+"x"+size[1]+"): "+rCountdown.left+" vs "+inner.left,Math.abs(rCountdown.left-inner.left)<=tolerance);
                                     if(size[0]==180 && size[1]==180 && ((TextView)time).getLayout()!=null) {
                                         TextView tv=(TextView)time;
                                         int lineLeft=rTime.left+tv.getCompoundPaddingLeft()+Math.round(tv.getLayout().getLineLeft(0));
@@ -185,7 +181,8 @@ public class WidgetConsistencyIntegrationTest {
                                     }
                                 }
                             } else {
-                                assertNull("Expanded timetable keeps Option A pure single-line cells without countdown", countdown);
+                                assertNotNull(countdown);
+                                assertEquals("Expanded hero keeps countdown pill beside next prayer", View.VISIBLE, countdown.getVisibility());
                                 View firstRow=activity.widget.findViewById(R.id.timetable_row_0);
                                 for(int rowId:new int[]{R.id.timetable_row_1,R.id.timetable_row_2,R.id.timetable_row_3,R.id.timetable_row_4,R.id.timetable_row_5,R.id.timetable_row_6,R.id.timetable_row_7})
                                     assertEquals("Expanded timetable rows share one height",firstRow.getHeight(),activity.widget.findViewById(rowId).getHeight());

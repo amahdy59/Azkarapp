@@ -10,7 +10,7 @@ final class WidgetPrayerLayout {
     }
 
     static Size select(int width, int height, float scale, boolean rail) {
-        float safeScale = scale <= 1.45f ? 1f : scale;
+        float safeScale = scale <= 1.55f ? 1f : scale;
         float w = width / safeScale, h = height / safeScale;
         if (w >= 290 && h >= 275) return Size.EXPANDED;
         if (w >= 230 && h >= 175) return Size.OVERVIEW;

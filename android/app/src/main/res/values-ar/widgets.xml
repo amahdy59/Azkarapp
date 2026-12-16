@@ -3,6 +3,10 @@
     <string name="widget_preview_size">حجم المعاينة</string>
     <string name="widget_counter_unlimited">عد مفتوح</string>
     <string name="widget_gallery">أدوات الشاشة الرئيسية</string>
+    <string name="widget_featured_widgets">أدوات مميزة</string>
+    <string name="widget_all_widgets">كل الأدوات</string>
+    <string name="widget_preview_options">خيارات المعاينة</string>
+    <string name="widget_advanced_options">خيارات متقدمة</string>
     <string name="widget_pin">إضافة إلى الشاشة الرئيسية</string>
     <string name="widget_launcher_sizes">يمكن تغيير الحجم والإعدادات من مشغّل الشاشة الرئيسية. تتكيف الأدوات مع المساحة وحجم الخط.</string>
     <string name="widget_read_again">قراءة مرة أخرى</string>
@@ -53,6 +57,7 @@
     <string name="widget_done">✓ مكتمل</string>
     <string name="widget_start">ابدأ القراءة</string>
     <string name="widget_continue">متابعة القراءة</string>
+    <string name="widget_open_short">فتح</string>
     <string name="widget_saved">العدد المحفوظ</string>
     <string name="widget_read_full">اقرأ الحديث كاملًا</string>
     <string name="widget_read_ayah">اقرأ الآية كاملة</string>
@@ -65,7 +70,7 @@
     <string name="widget_configure_hint">تُطبّق التغييرات على هذه الأداة فقط.</string>
     <string name="widget_open">افتح التطبيق لإعداد الأدوات</string>
     <string name="widget_prayers">مواقيت الصلاة · لوحة كاملة</string>
-    <string name="widget_azkar">أورادي الأربعة</string>
+    <string name="widget_azkar">أورادي اليوم</string>
     <string name="widget_quran">تابع قراءة القرآن</string>
     <string name="widget_tasbih">المسبحة</string>
     <string name="widget_material">مظهر السطح</string>
@@ -131,4 +136,14 @@
     <string name="widget_reset">إعادة ضبط</string>
     <string name="widget_preview_backdrop_dark">خلفية داكنة</string>
     <string name="widget_preview_backdrop_light">خلفية فاتحة</string>
+    <string name="widget_tab_style">المظهر</string>
+    <string name="widget_tab_text">الخط والحجم</string>
+    <string name="widget_tab_details">التفاصيل</string>
+    <string name="widget_morning_strip">شريط الشروق والضحى</string>
+    <string name="widget_morning_strip_auto">تلقائي (قبل الظهر بساعة)</string>
+    <string name="widget_morning_strip_hint">يظهر أسفل شريط الصلوات من الفجر حتى ساعة قبل أذان الظهر.</string>
+    <string name="widget_remaining_hours_minutes">%1$s س %2$s د</string>
+    <string name="widget_remaining_hours">%1$s س</string>
+    <string name="widget_dhuha_short">الضحى ≈</string>
+    <string name="widget_now_badge">الآن</string>
 </resources>

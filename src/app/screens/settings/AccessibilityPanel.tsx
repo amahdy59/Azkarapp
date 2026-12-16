@@ -3,7 +3,7 @@ import { AlignRight, Contrast, Droplets, Eye, Info, Pause, Smartphone, TypeIcon 
 import { ChoiceRadioItem } from "../../components/ChoiceRadioItem";
 import { t } from "../../i18n";
 import type { AppLanguage, ColorBlindSupport } from "../../types";
-import { SectionLabel, SettingsToggleRow, SubHeader } from "./SettingsPrimitives";
+import { RowChevron, SectionLabel, SettingsToggleRow, SubHeader } from "./SettingsPrimitives";
 
 function formatColorBlindSupport(value: ColorBlindSupport, language: AppLanguage) {
   switch (value) {
@@ -78,7 +78,16 @@ export function AccessibilityPanel({
     <div className="slide-in-from-right flex h-full flex-col bg-background/50 backdrop-blur-md">
       <SubHeader title={t(language, "settings.accessibility")} onBack={onBack} language={language} />
       <div className="flex-1 overflow-y-auto pb-8">
-        <SectionLabel label={t(language, "settings.visual")} />
+        <div className="mx-4 mt-4 rounded-2xl border border-border/40 bg-card p-4">
+          <h3 className="text-base font-semibold text-foreground">{t(language, "settings.currentSetup")}</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {t(language, "settings.accessibilitySummary", {
+              contrast: t(language, highContrast ? "settings.enabled" : "settings.disabled"),
+              motion: t(language, reduceMotion ? "settings.enabled" : "settings.disabled"),
+            })}
+          </p>
+        </div>
+        <SectionLabel label={t(language, "settings.legibility")} />
 
         {/* Calendar system used to sit here, first in this panel and under the
             "Visual" label. It is a locale preference, not an accessibility aid,
@@ -88,9 +97,14 @@ export function AccessibilityPanel({
           <button
             type="button"
             onClick={onOpenReading}
-            className="flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-border bg-card p-3 text-start text-sm font-bold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+            aria-label={t(language, "settings.readingControlsLink")}
+            className="flex min-h-14 w-full items-center justify-between gap-3 rounded-xl border border-border bg-card p-3 text-start text-sm font-bold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
           >
-            {t(language, "settings.readingControlsLink")}
+            <span className="flex flex-col gap-1">
+              <span>{t(language, "settings.readingControlsLink")}</span>
+              <span className="text-xs font-normal text-muted-foreground">{t(language, "settings.opensReading")}</span>
+            </span>
+            <RowChevron />
           </button>
         </div>
         <div className="mx-4 overflow-hidden rounded-3xl border border-border/40 bg-card shadow-raised">
@@ -146,7 +160,7 @@ export function AccessibilityPanel({
           </div>
         </div>
 
-        <SectionLabel label={t(language, "settings.motion")} />
+        <SectionLabel label={t(language, "settings.motionFeedback")} />
         <div className="mx-4 overflow-hidden rounded-3xl border border-border/40 bg-card shadow-raised">
           <SettingsToggleRow
             iconBg="color-mix(in srgb, var(--primary) 12%, transparent)"

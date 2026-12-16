@@ -25,13 +25,17 @@ final class WidgetRenderer {
         return WidgetNumerals.text(Integer.toString(value),context.getResources().getConfiguration().getLocales().get(0).getLanguage());
     }
     static RemoteViews render(Context original, int family, int id, Bundle options, long now) {
-        if (family >= 7) return WidgetCompanionRenderer.render(original, family, id, options, now);
-        android.appwidget.AppWidgetProviderInfo provider = AppWidgetManager.getInstance(original).getAppWidgetInfo(id);
+        return renderWithPlan(original, family, id, options, now, null);
+    }
+
+    static RemoteViews renderWithPlan(Context original, int family, int id, Bundle options, long now, JSONObject customPlan) {
+        if (family >= 7) return WidgetCompanionRenderer.renderWithPlan(original, family, id, options, now, customPlan);
+        android.appwidget.AppWidgetProviderInfo provider = id > 0 ? AppWidgetManager.getInstance(original).getAppWidgetInfo(id) : null;
         boolean rail = family == 5 || provider != null && PrayerRailWidget.class.getName().equals(provider.provider.getClassName());
         if (family == 0 || family == 5 || family == 6) {
-            return WidgetPrayerRenderer.render(original, id, options, now, rail);
+            return WidgetPrayerRenderer.renderWithPlan(original, id, options, now, rail, customPlan);
         }
-        JSONObject plan = WidgetNumerals.plan(WidgetPlanStore.read(original));
+        JSONObject plan = WidgetNumerals.plan(customPlan != null ? customPlan : WidgetPlanStore.read(original));
         String language = plan.optString("language", original.getResources().getConfiguration().getLocales().get(0).getLanguage());
         Context context = WidgetAppearance.localized(original, language);
         String modeName = WidgetAppearance.mode(context, id);
@@ -86,6 +90,8 @@ final class WidgetRenderer {
                     views.setTextViewTextSize(ROUTINE_STATUSES[i], TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 12));
                     views.setTextColor(ROUTINE_LABELS[i], palette.foreground);
                     views.setTextColor(ROUTINE_STATUSES[i], palette.muted);
+                    views.setViewVisibility(ROUTINE_COUNTS[i], View.GONE);
+                    views.setViewVisibility(ROUTINE_PROGRESS[i], View.GONE);
                     views.setInt(ROUTINE_CELLS[i], "setBackgroundResource", palette.tileDrawable);
                     views.setInt(ROUTINE_ICONS[i], "setColorFilter", palette.primary);
                 }
@@ -162,20 +168,62 @@ final class WidgetRenderer {
         boolean rtl = "ar".equals(plan.optString("language", "ar"));
         WidgetAppearance.setText(views, context, id, R.id.widget_title, context.getString(R.string.widget_wirds), rtl);
         boolean sameZone = TimeZone.getDefault().getID().equals(plan.getString("deviceTimeZone"));
-        boolean compact = height < 190;
-        boolean shortLabels = height < 145;
+        boolean compact = (height / Math.max(1f, scale)) < 190;
+        boolean shortLabels = (height / Math.max(1f, scale)) < 145;
+        boolean showBars = (height / Math.max(1f, scale)) >= 165;
+        int suggested = -1;
+        try {
+            JSONObject[] window = WidgetActivityLayout.prayerWindow(plan, now);
+            JSONArray todayPrayers = window[0].getJSONArray("prayers");
+            long fajr = todayPrayers.getJSONObject(0).getLong("at");
+            long asr = todayPrayers.getJSONObject(2).getLong("at");
+            long isha = todayPrayers.getJSONObject(4).getLong("at");
+            suggested = (now < fajr || now >= isha) ? 2 : (now >= asr ? 1 : 0);
+        } catch (Exception ignored) {
+        }
+        String mode = WidgetAppearance.mode(context, id);
+        int progressRes = mode.equals("light") ? R.drawable.widget_progress_light : mode.equals("dark") ? R.drawable.widget_progress_dark : R.drawable.widget_progress_midnight;
+        int badgeRes = mode.equals("light") ? R.drawable.widget_meta_badge_light : mode.equals("dark") ? R.drawable.widget_meta_badge_dark : R.drawable.widget_meta_badge_midnight;
         JSONArray items = plan.getJSONArray("routines");
+        JSONObject quran = plan.optJSONObject("quran");
         int[] labels = {R.string.widget_morning, R.string.widget_evening, R.string.widget_sleep, R.string.widget_quran_short};
         for (int i = 0; i < 4; i++) {
             JSONObject item = items.getJSONObject(i);
-            boolean complete = plan.getBoolean("showProgress") && sameZone && now < item.getLong("validUntil") && item.getBoolean("complete");
-            String status = context.getString(complete ? R.string.widget_done : i == 3 ? R.string.widget_continue : R.string.widget_start);
-            if (!complete && now < item.getLong("validUntil") && item.optBoolean("started")) status = context.getString(R.string.widget_continue);
+            boolean valid = now < item.getLong("validUntil");
+            boolean showProgress = plan.getBoolean("showProgress") && sameZone && valid;
+            boolean complete = showProgress && item.getBoolean("complete");
             JSONObject progress = item.optJSONObject("progress");
-            boolean inProgress = !complete && plan.getBoolean("showProgress") && sameZone && now < item.getLong("validUntil")
-                    && progress != null && progress.optInt("done") > 0;
-            if (inProgress) {
-                status = context.getString(R.string.widget_continue) + " · " + number(progress.optInt("done"), context) + "/" + number(progress.optInt("total"), context);
+            int done = progress == null ? 0 : progress.optInt("done");
+            int total = progress == null ? 0 : progress.optInt("total");
+            boolean inProgress = !complete && showProgress && done > 0 && total > 0;
+            String status = context.getString(complete ? R.string.widget_done : i == 3 ? R.string.widget_continue : R.string.widget_start);
+            if (!complete && valid && item.optBoolean("started")) status = context.getString(R.string.widget_continue);
+            if (i == 3 && !complete && quran != null && !compact && !shortLabels) {
+                String surah = quran.optString("title", "");
+                String page = quran.optString("page", "");
+                if (!surah.isEmpty()) {
+                    String combined = page.isEmpty() ? surah : surah + " · " + page;
+                    android.text.TextPaint tp = new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                    tp.setTypeface(WidgetAppearance.typeface(context, id, android.graphics.Typeface.NORMAL));
+                    tp.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 12), context.getResources().getDisplayMetrics()));
+                    float maxPx = WidgetActivityLayout.dp(context, 122);
+                    status = tp.measureText(combined) <= maxPx ? combined : surah;
+                }
+            }
+            if (shortLabels && inProgress) {
+                status = context.getString(R.string.widget_continue) + " · " + number(done, context) + "/" + number(total, context);
+            }
+            String countBadge = "";
+            if (!shortLabels && !compact) {
+                if (complete) countBadge = "✓";
+                else if (showProgress && total > 0) countBadge = number(done, context) + "/" + number(total, context);
+                else if (i == suggested && valid) countBadge = context.getString(R.string.widget_now_badge);
+            }
+            views.setViewVisibility(ROUTINE_COUNTS[i], countBadge.isEmpty() ? View.GONE : View.VISIBLE);
+            if (!countBadge.isEmpty()) {
+                WidgetAppearance.setText(views, context, id, ROUTINE_COUNTS[i], countBadge, rtl);
+                views.setTextViewTextSize(ROUTINE_COUNTS[i], TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 11.5f));
+                views.setTextColor(ROUTINE_COUNTS[i], complete || inProgress || i == suggested ? palette.primary : palette.muted);
             }
             String label = context.getString(labels[i]);
             if (shortLabels && complete) {
@@ -184,24 +232,32 @@ final class WidgetRenderer {
                 WidgetAppearance.setText(views, context, id, ROUTINE_LABELS[i], marked, rtl);
             } else WidgetAppearance.setText(views, context, id, ROUTINE_LABELS[i], label, rtl);
             WidgetAppearance.setText(views, context, id, ROUTINE_STATUSES[i], status, rtl);
-            views.setTextViewTextSize(ROUTINE_LABELS[i], TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 14));
+            views.setTextViewTextSize(ROUTINE_LABELS[i], TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 14.5f));
             views.setTextViewTextSize(ROUTINE_STATUSES[i], TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 12));
             views.setViewVisibility(ROUTINE_STATUSES[i], shortLabels ? View.GONE : View.VISIBLE);
             views.setViewVisibility(ROUTINE_ICONS[i], compact ? View.GONE : View.VISIBLE);
             views.setViewVisibility(ROUTINE_BADGES[i], compact ? View.GONE : View.VISIBLE);
-            String mode = WidgetAppearance.mode(context, id);
-            views.setInt(ROUTINE_BADGES[i], "setBackgroundResource", mode.equals("light") ? R.drawable.widget_meta_badge_light : mode.equals("dark") ? R.drawable.widget_meta_badge_dark : R.drawable.widget_meta_badge_midnight);
+            views.setInt(ROUTINE_BADGES[i], "setBackgroundResource", badgeRes);
             views.setTextColor(ROUTINE_LABELS[i], palette.foreground);
             views.setTextColor(ROUTINE_STATUSES[i], complete || inProgress ? palette.primary : palette.muted);
             views.setInt(ROUTINE_ICONS[i], "setColorFilter", palette.primary);
-            views.setInt(ROUTINE_CELLS[i], "setBackgroundResource", complete ? palette.selectedDrawable : palette.tileDrawable);
+            boolean emphasized = i == suggested && valid && !complete && !shortLabels;
+            views.setInt(ROUTINE_CELLS[i], "setBackgroundResource", emphasized ? palette.selectedDrawable : palette.tileDrawable);
             if (WidgetAppearance.isDynamic(context, id)) {
                 WidgetAppearance.applyDynamicTint(views, ROUTINE_CELLS[i], palette.tile);
             }
+            boolean showBar = showBars && showProgress && total > 0;
+            views.setViewVisibility(ROUTINE_PROGRESS[i], showBar ? View.VISIBLE : View.GONE);
+            if (showBar) {
+                views.setImageViewResource(ROUTINE_PROGRESS[i], progressRes);
+                int level = complete ? 10000 : (int) Math.min(10000, Math.max(0, 10000L * done / total));
+                views.setInt(ROUTINE_PROGRESS[i], "setImageLevel", level);
+            }
             int inset = WidgetActivityLayout.dp(context, shortLabels ? 6 : compact ? 8 : 10);
-            int verticalInset = WidgetActivityLayout.dp(context, shortLabels ? 2 : 4);
+            int verticalInset = WidgetActivityLayout.dp(context, shortLabels ? 2 : height < 260 ? 5 : 7);
             views.setViewPadding(ROUTINE_CELLS[i], inset, verticalInset, inset, verticalInset);
-            views.setContentDescription(ROUTINE_CELLS[i], item.getString("label") + ", " + status);
+            String desc = item.getString("label") + ", " + status + (showProgress && total > 0 && !complete ? ", " + number(done, context) + "/" + number(total, context) : "");
+            views.setContentDescription(ROUTINE_CELLS[i], desc);
             open(context, views, ROUTINE_CELLS[i], id, item.getString("route"));
         }
     }
@@ -223,10 +279,16 @@ final class WidgetRenderer {
             views.setViewVisibility(R.id.widget_configure, height < 150 ? View.GONE : View.VISIBLE);
             WidgetAppearance.setText(views, context, id, R.id.widget_title, context.getString(R.string.widget_quran_short), rtl);
             boolean minimal = height < 150 && width < 220;
-            WidgetAppearance.setText(views, context, id, R.id.widget_body, minimal ? quran.getString("page") : quran.getString("title"), rtl);
-            views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, height < 170 ? 19 : width < 240 ? 22 : 24));
+            boolean largeCompact = enlarged && height < 200;
+            WidgetAppearance.setText(views, context, id, R.id.widget_body, minimal || largeCompact ? quran.getString("page") : quran.getString("title"), rtl);
+            if (largeCompact) views.setContentDescription(R.id.widget_body,
+                    quran.getString("title") + ", " + quran.getString("page"));
+            views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, height < 170 || largeCompact ? 19 : width < 240 ? 22 : 24));
             views.setTextViewTextSize(R.id.widget_details, TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, enlarged ? 10 : 12));
             views.setTextViewTextSize(R.id.widget_action, TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 13));
+            if (largeCompact) {
+                views.setContentDescription(R.id.widget_action, context.getString(R.string.widget_continue));
+            }
             WidgetAppearance.setText(views, context, id, R.id.widget_details, quran.getString("page") + " · " + quran.getString("juz"), rtl);
             JSONObject progress = quran.optJSONObject("progress");
             if (height >= 170 && WidgetProgress.apply(context, views, id, !minimal && !compact && plan.getBoolean("showProgress") && now < quran.optLong("validUntil"),
@@ -242,8 +304,12 @@ final class WidgetRenderer {
                         enlarged ? pageDetails : pageDetails + "\n" + progressText, rtl);
                 views.setContentDescription(R.id.widget_details, pageDetails + ", " + progressText);
             }
-            views.setViewVisibility(R.id.widget_details, minimal ? View.GONE : View.VISIBLE);
+            // A launcher cannot scroll; at large system text, omit the secondary
+            // page/juz line in short cards and keep the continuation action clear.
+            views.setViewVisibility(R.id.widget_details, minimal || (enlarged && height < 200) ? View.GONE : View.VISIBLE);
             WidgetAppearance.setText(views, context, id, R.id.widget_action, context.getString(R.string.widget_continue), rtl);
+            if (largeCompact) WidgetAppearance.setText(views, context, id, R.id.widget_action,
+                    context.getString(R.string.widget_open_short), rtl);
             open(context, views, R.id.widget_root, id, quran.getString("route"));
             open(context, views, R.id.widget_action, id, quran.getString("route"));
         } else if (family == 3) {
@@ -264,17 +330,30 @@ final class WidgetRenderer {
             views.setTextViewTextSize(R.id.widget_subtitle, TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 14));
             WidgetAppearance.setText(views, context, id, R.id.widget_body, counter.getString("count"), rtl);
             int ringBoxDp = width >= 300 && height >= 210 && height < 300 ? 108 : Math.min(Math.max(72, width - 48), Math.max(72, height - 118));
-            float countSp = Math.min(WidgetAppearance.sp(context, id, compact ? 24 : 26), ringBoxDp * 0.28f / Math.max(1f, scale));
-            float targetSp = Math.min(WidgetAppearance.sp(context, id, 12), ringBoxDp * 0.14f / Math.max(1f, scale));
-            views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, countSp);
+            // Use pixel sizes derived from the physical ring bounds: SP is scaled
+            // again by Android when RemoteViews is applied, which clipped the
+            // count at large system text despite the earlier scale adjustment.
+            float countPx = android.util.TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
+                    Math.min(compact ? 24 : 26, ringBoxDp * 0.24f), context.getResources().getDisplayMetrics());
+            float targetPx = android.util.TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
+                    Math.min(12, ringBoxDp * 0.12f), context.getResources().getDisplayMetrics());
+            views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_PX, countPx);
             if (height < 165) {
                 views.setViewVisibility(R.id.widget_header, View.GONE);
                 views.setViewVisibility(R.id.widget_configure, View.GONE);
             }
-            views.setTextViewTextSize(R.id.widget_target, TypedValue.COMPLEX_UNIT_SP, targetSp);
+            views.setTextViewTextSize(R.id.widget_target, TypedValue.COMPLEX_UNIT_PX, targetPx);
             views.setTextViewTextSize(R.id.widget_action, TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 13));
             WidgetAppearance.setText(views, context, id, R.id.widget_target, context.getString(R.string.widget_of_target, counter.getString("target")), rtl);
             if (counter.optInt("rawTarget", 1) == 0) WidgetAppearance.setText(views, context, id, R.id.widget_target, context.getString(R.string.widget_counter_unlimited), rtl);
+            if (enlarged && (height < 210 || width < 240 || scale > 1.6f)) {
+                // Keep the counter's goal available to assistive technology while
+                // giving the count and primary action the compact card's space.
+                views.setContentDescription(R.id.widget_counter_frame,
+                        counter.optInt("rawTarget", 1) == 0 ? context.getString(R.string.widget_counter_unlimited)
+                                : context.getString(R.string.widget_of_target, counter.getString("target")));
+                views.setViewVisibility(R.id.widget_target, View.GONE);
+            }
             views.setTextColor(R.id.widget_target, palette.muted);
             String style = context.getSharedPreferences("azkar_widget_instances", 0).getString("counter-style-" + id, "app");
             if ("app".equals(style)) style = counter.optString("style", "minimal");
@@ -374,4 +453,6 @@ final class WidgetRenderer {
     private static final int[] ROUTINE_LABELS = {R.id.routine_label_0, R.id.routine_label_1, R.id.routine_label_2, R.id.routine_label_3};
     private static final int[] ROUTINE_STATUSES = {R.id.routine_status_0, R.id.routine_status_1, R.id.routine_status_2, R.id.routine_status_3};
     private static final int[] ROUTINE_ICONS = {R.id.routine_icon_0, R.id.routine_icon_1, R.id.routine_icon_2, R.id.routine_icon_3};
+    private static final int[] ROUTINE_COUNTS = {R.id.routine_count_0, R.id.routine_count_1, R.id.routine_count_2, R.id.routine_count_3};
+    private static final int[] ROUTINE_PROGRESS = {R.id.routine_progress_0, R.id.routine_progress_1, R.id.routine_progress_2, R.id.routine_progress_3};
 }

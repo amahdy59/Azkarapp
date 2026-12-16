@@ -59,7 +59,7 @@ test("all product themes apply atomically and remain accessible", async ({ page 
 test("high contrast explains why a selected theme is visually overridden", async ({ page }) => {
   await enterEnglishGuestMode(page);
   await openSettings(page);
-  await page.getByRole("button", { name: "Accessibility", exact: true }).click();
+  await page.getByTestId("settings-sub-accessibility").click();
   await page.getByRole("switch", { name: "High contrast mode" }).click();
   const backBtn3 = page.getByRole("button", { name: "Back", exact: true });
   if (await backBtn3.isVisible()) {
@@ -158,7 +158,7 @@ test("forced RTL updates settings controls and their keyboard direction", async 
   const themePicker = page.getByRole("radiogroup", { name: "Choose a color theme" });
   await expect(themePicker).toHaveAttribute("dir", "ltr");
 
-  await page.getByRole("button", { name: "Accessibility", exact: true }).click();
+  await page.getByTestId("settings-sub-accessibility").click();
   const colorPicker = page.getByRole("radiogroup", { name: "Color-blind support" });
   await expect(colorPicker).toHaveAttribute("dir", "ltr");
 

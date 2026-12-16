@@ -53,8 +53,13 @@ public class WidgetRefreshReceiver extends BroadcastReceiver {
                 }
                 JSONArray prayers = entry.optJSONArray("prayers");
                 if (prayers != null) for (int p = 0; p < prayers.length(); p++) {
-                    long at = prayers.optJSONObject(p).optLong("at");
+                    JSONObject prayer = prayers.optJSONObject(p);
+                    long at = prayer.optLong("at");
                     if (at > now) next = Math.min(next, at);
+                    // Auto-hide the morning Shorouk/Dhuha sub-strip 1 hour before Dhuhr.
+                    if ("dhuhr".equals(prayer.optString("id")) && at - 3_600_000L > now) {
+                        next = Math.min(next, at - 3_600_000L);
+                    }
                 }
             }
         }

@@ -487,20 +487,25 @@ public class WidgetIntegrationTest {
                         .putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, id[0]);
                 try (ActivityScenario<WidgetConfigurationActivity> settings = ActivityScenario.launch(settingsIntent)) {
                     settings.onActivity(activity -> {
-                        View choice = settingOption(activity.getWindow().getDecorView(), "calendar", "hijri");
+                        View decor = activity.getWindow().getDecorView();
+                        assertNull(decor.findViewWithTag("widget-setting-calendar"));
+                        decor.findViewWithTag("widget-tab-details").performClick();
+                        View choice = settingOption(decor, "calendar", "hijri");
                         assertNotNull(choice);
                         choice.performClick();
-                        exactText(activity.getWindow().getDecorView(), localized.getString(R.string.widget_cancel)).performClick();
+                        exactText(decor, localized.getString(R.string.widget_cancel)).performClick();
                     });
                 }
                 assertEquals("Cancel discards the calendar draft", "gregorian", prefs.getString("calendar-" + id[0], "gregorian"));
                 for (String calendar : new String[]{"hijri", "gregorian"}) {
                     try (ActivityScenario<WidgetConfigurationActivity> settings = ActivityScenario.launch(settingsIntent)) {
                         settings.onActivity(activity -> {
+                            View decor = activity.getWindow().getDecorView();
+                            decor.findViewWithTag("widget-tab-details").performClick();
                             String prior = prefs.getString("calendar-" + id[0], "gregorian");
-                            View saved = settingOption(activity.getWindow().getDecorView(), "calendar", prior);
+                            View saved = settingOption(decor, "calendar", prior);
                             assertTrue("Reopening restores the saved date selection", saved.isSelected());
-                            View choice = settingOption(activity.getWindow().getDecorView(), "calendar", calendar);
+                            View choice = settingOption(decor, "calendar", calendar);
                             choice.performClick();
                         });
                         capture(language + "-prayer-settings-" + calendar);
@@ -573,8 +578,9 @@ public class WidgetIntegrationTest {
                             .putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, id[0]);
                     try (ActivityScenario<WidgetConfigurationActivity> settings = ActivityScenario.launch(intent)) {
                         settings.onActivity(activity -> {
+                            activity.getWindow().getDecorView().findViewWithTag("widget-tab-details").performClick();
                             View choice = exactText(activity.getWindow().getDecorView(), localized.getString(R.string.widget_hijri));
-                            assertEquals(WidgetActivityLayout.dp(activity,36),choice.getHeight());
+                            assertTrue("Enlarged option keeps at least the compact target height", choice.getHeight() >= WidgetActivityLayout.dp(activity,36));
                             choice.performClick();
                             assertGeometry(choice);
                             assertTrue("Selected date is exposed to accessibility", choice.isSelected());
@@ -593,14 +599,15 @@ public class WidgetIntegrationTest {
                             View apply = exactText(activity.getWindow().getDecorView(), localized.getString(R.string.widget_apply));
                             android.graphics.Rect visible = new android.graphics.Rect();
                             assertTrue("Apply remains reachable through native scrolling", apply.getGlobalVisibleRect(visible));
-                            assertEquals("Apply uses owner-approved compact height",WidgetActivityLayout.dp(activity,36),visible.height());
+                            assertTrue("Apply grows to fit enlarged text", visible.height() >= WidgetActivityLayout.dp(activity,36));
                             apply.performClick();
                         });
                     }
                     host.onActivity(activity -> activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt")));
                     capture(language + "-prayer-date-hijri-200-percent");
                     host.onActivity(activity -> {
-                        assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_details).getVisibility());
+                        assertEquals("At 200% the compact next-prayer summary remains readable", View.VISIBLE,
+                                activity.widget.findViewById(R.id.prayer_summary).getVisibility());
                         assertGeometry(activity.widget);
                         captureSurface(activity, language + "-prayer-date-hijri-200-percent-surface");
                     });
@@ -622,15 +629,15 @@ public class WidgetIntegrationTest {
     }
 
     @Test public void prayerNamesAndTimesStayOnOneLineInBothProviderStyles() throws Exception {
-        int[] labels = {R.id.prayer_label_0, R.id.prayer_label_1, R.id.prayer_label_2, R.id.prayer_label_3, R.id.prayer_label_4};
-        int[] times = {R.id.prayer_time_0, R.id.prayer_time_1, R.id.prayer_time_2, R.id.prayer_time_3, R.id.prayer_time_4};
+        int[] labels = {R.id.countdown_label_0, R.id.countdown_label_1, R.id.countdown_label_2, R.id.countdown_label_3, R.id.countdown_label_4};
+        int[] times = {R.id.countdown_time_0, R.id.countdown_time_1, R.id.countdown_time_2, R.id.countdown_time_3, R.id.countdown_time_4};
         for (String language : new String[]{"ar", "en"}) {
             publish(language);
             for (int family : new int[]{0, 5}) for (int width : new int[]{300, 320, 340, 400}) {
                 try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(family, "midnight", width, family == 0 ? 260 : 112))) {
                     capture(language + "-prayer-style-" + family + "-width-" + width);
                     host.onActivity(activity -> {
-                        assertEquals("All five prayers remain visible at ordinary width " + width, View.VISIBLE, activity.widget.findViewById(R.id.widget_prayer_row).getVisibility());
+                        assertEquals("All five prayers remain visible at ordinary width " + width, View.VISIBLE, activity.widget.findViewById(R.id.prayer_strip).getVisibility());
                         for (int i = 0; i < 5; i++) for (int textId : new int[]{labels[i], times[i]}) {
                             TextView text = activity.widget.findViewById(textId);
                             assertEquals("One line for " + text.getText(), 1, text.getLineCount());
@@ -705,7 +712,10 @@ public class WidgetIntegrationTest {
                 try (ActivityScenario<WidgetConfigurationActivity> settings = ActivityScenario.launch(intent)) {
                     settings.onActivity(activity -> {
                         View decor = activity.getWindow().getDecorView();
+                        decor.findViewWithTag("widget-tab-details").performClick();
                         assertNotNull(decor.findViewWithTag("widget-setting-calendar"));
+                        assertNotNull(decor.findViewWithTag("widget-setting-morning-strip"));
+                        decor.findViewWithTag("widget-tab-style").performClick();
                         View option = settingOption(decor, "theme", "dark");
                         assertTrue(option.isShown()); option.performClick();
                         assertTrue(option.isSelected());

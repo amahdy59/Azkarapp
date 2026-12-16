@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -101,12 +101,24 @@ for (const [mode, colors] of Object.entries(palettes)) {
     ["quiet", "#00000000", null, 16],
     ["quiet_pressed", (mode === "light" ? "#1f" : "#28") + colors.primary.slice(1), null, 10],
     ["button_focus", colors.primary, colors.on_primary, 12],
-    ["prayer_tile", colors.primary, null, 14],
-    ["prayer_tile_pressed", mixColor(colors.primary, "#000000", 0.14), null, 14],
-    ["prayer_tile_focus", colors.primary, colors.on_primary, 14],
-    ["prayer_table_tile", colors.primary, null, 10],
-    ["prayer_table_tile_pressed", mixColor(colors.primary, "#000000", 0.14), null, 10],
-    ["prayer_table_tile_focus", colors.primary, colors.on_primary, 10],
+    ["prayer_tile", mode === "light" ? mixColor(colors.surface, colors.accent, 0.18) : mixColor(colors.tile, colors.primary, 0.2), colors.primary, 14],
+    ["prayer_tile_pressed", mode === "light" ? mixColor(colors.surface, colors.accent, 0.3) : mixColor(colors.tile, colors.primary, 0.32), colors.primary, 14],
+    ["prayer_tile_focus", mode === "light" ? mixColor(colors.surface, colors.accent, 0.22) : mixColor(colors.tile, colors.primary, 0.24), colors.foreground, 14],
+    ["prayer_table_tile", mode === "light" ? mixColor(colors.surface, colors.accent, 0.18) : mixColor(colors.tile, colors.primary, 0.2), colors.primary, 10],
+    ["prayer_table_tile_pressed", mode === "light" ? mixColor(colors.surface, colors.accent, 0.3) : mixColor(colors.tile, colors.primary, 0.32), colors.primary, 10],
+    ["prayer_table_tile_focus", mode === "light" ? mixColor(colors.surface, colors.accent, 0.22) : mixColor(colors.tile, colors.primary, 0.24), colors.foreground, 10],
+    [
+      "options_pill",
+      (mode === "light" ? "#0d" : "#14") + colors.foreground.slice(1),
+      (mode === "light" ? "#1e" : "#22") + colors.border.slice(1),
+      11,
+    ],
+    [
+      "morning_strip",
+      mode === "light" ? "#aa" + colors.tile.slice(1) : "#66" + colors.background.slice(1),
+      (mode === "light" ? "#2e" : "#38") + colors.border.slice(1),
+      12,
+    ],
     [
       "meta_badge",
       (mode === "light" ? "#1e" : "#22") + colors.accent.slice(1),
@@ -128,21 +140,15 @@ for (const [mode, colors] of Object.entries(palettes)) {
       8,
     ],
   ]) {
-    const isButton =
-      name === "button" ||
-      name === "button_focus" ||
-      name === "prayer_tile" ||
-      name === "prayer_tile_focus" ||
-      name === "prayer_table_tile" ||
-      name === "prayer_table_tile_focus";
+    const isButton = name === "button" || name === "button_focus";
     const fillXml = isButton
       ? `<gradient android:angle="270" android:startColor="${mixColor(colors.primary, colors.accent, mode === "light" ? 0.34 : 0.22)}" android:endColor="${mixColor(colors.primary, colors.accent, mode === "light" ? 0.06 : 0)}"/>`
       : `<solid android:color="${fill}"/>`;
     const strokeWidth = name.includes("focus")
       ? 3
-      : name.includes("selected") || name === "countdown_pill"
+      : name.includes("selected") || name === "countdown_pill" || name === "morning_strip"
         ? 1
-        : name === "meta_badge"
+        : name === "meta_badge" || name === "options_pill"
           ? 0.75
           : 1.5;
     output(
@@ -162,6 +168,7 @@ for (const [mode, colors] of Object.entries(palettes)) {
     ["glass_tile_action", "glass_tile", "glass_tile_pressed", "focus"],
     ["glass_selected_action", "glass_selected", "glass_selected_pressed", "focus"],
     ["quiet_action", "quiet", "quiet_pressed", "focus"],
+    ["options_action", "options_pill", "quiet_pressed", "focus"],
     ["paper_action", "paper", "paper", "paper_focus"],
     ["prayer_active", "prayer_tile", "prayer_tile_pressed", "prayer_tile_focus"],
     ["prayer_table_active", "prayer_table_tile", "prayer_table_tile_pressed", "prayer_table_tile_focus"],
@@ -241,6 +248,11 @@ for (const [name, exported] of Object.entries(names)) {
     `android/app/src/main/res/drawable/widget_icon_${name}.xml`,
     `<?xml version="1.0" encoding="utf-8"?>\n<!-- Official Untitled UI ${exported}; see src/app/components/icons.ts. -->\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">${paths.join("")}</vector>\n`,
   );
+  const nightPaths = paths.map((p) => p.replace("#6d4800", palettes.midnight.primary));
+  output(
+    `android/app/src/main/res/drawable/widget_icon_${name}_night.xml`,
+    `<?xml version="1.0" encoding="utf-8"?>\n<!-- Official Untitled UI ${exported}; midnight preview tint. -->\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">${nightPaths.join("")}</vector>\n`,
+  );
 }
 console.log(
   `Verified native widget Light, Dark and Midnight app colours and ${Object.keys(names).length} product icons.`,
@@ -300,6 +312,14 @@ const applyPreviewTag = (tag, additions) => {
   }
   return out;
 };
+const toNightPreview = (xml) =>
+  xml
+    .replaceAll("@drawable/widget_ring_preview", "@drawable/widget_ring_preview_night")
+    .replace(/@drawable\/widget_icon_([a-z0-9_]+)"/g, '@drawable/widget_icon_$1_night"')
+    .replaceAll("@color/widget_light_", "@color/widget_midnight_")
+    .replaceAll("_light\"", "_midnight\"")
+    .replaceAll("#171717", "#f5f0e8");
+mkdirSync("android/app/src/main/res/layout-night", { recursive: true });
 const content = JSON.parse(readFileSync("android/app/src/main/assets/widget-content.json", "utf8"));
 const example = content.hadith.find((entry) => entry.id === "N02");
 const ayahExample = content.ayah[0];
@@ -315,11 +335,15 @@ for (const [family, layout, fields, hidden] of [
       routine_label_2: "@string/widget_sleep",
       routine_label_3: "@string/widget_quran_short",
       routine_status_0: "@string/widget_done",
-      routine_status_1: "@string/widget_start",
+      routine_status_1: "@string/widget_continue",
       routine_status_2: "@string/widget_start",
-      routine_status_3: "@string/widget_continue",
+      routine_status_3: "@string/widget_preview_surah",
+      routine_count_0: "@string/widget_preview_done_check",
+      routine_count_1: "@string/widget_preview_routine_progress",
+      routine_count_2: "@string/widget_preview_routine_empty",
+      routine_count_3: "@string/widget_preview_quran_goal",
     },
-    ["routine_icon_0", "routine_icon_1", "routine_icon_2", "routine_icon_3"],
+    [],
   ],
   [
     "quran",
@@ -412,6 +436,20 @@ for (const [family, layout, fields, hidden] of [
         updates["android:src"] = `@drawable/widget_icon_${icon}`;
       }
       if (fields[id]) updates["android:text"] = fields[id];
+      if (id === "widget_title" && family === "azkar") updates["android:textColor"] = "@color/widget_light_primary";
+      if (/^routine_badge_\d$/.test(id)) updates["android:background"] = "@drawable/widget_meta_badge_light";
+      if (/^routine_cell_0$/.test(id)) updates["android:background"] = "@drawable/widget_selected_light";
+      if (/^routine_count_\d$/.test(id)) {
+        updates["android:visibility"] = "visible";
+        updates["android:textColor"] = id === "routine_count_2" ? "@color/widget_light_muted" : "@color/widget_light_primary";
+      }
+      if (/^routine_status_\d$/.test(id)) {
+        updates["android:textColor"] = id === "routine_status_0" || id === "routine_status_1" ? "@color/widget_light_primary" : "@color/widget_light_muted";
+      }
+      if (/^routine_progress_\d$/.test(id)) {
+        updates["android:visibility"] = "visible";
+        updates["android:src"] = "@drawable/widget_progress_light";
+      }
       if (id === "widget_configure" || hidden.includes(id)) updates["android:visibility"] = "gone";
       if (id === "widget_ring") updates["android:src"] = "@drawable/widget_ring_preview";
       if ((family === "dhikr" || family === "ayah") && id === "widget_body") updates["android:textSize"] = "15sp";
@@ -419,6 +457,7 @@ for (const [family, layout, fields, hidden] of [
     },
   );
   output(`android/app/src/main/res/layout/widget_preview_${family}.xml`, layoutXml);
+  output(`android/app/src/main/res/layout-night/widget_preview_${family}.xml`, toNightPreview(layoutXml));
 }
 for (const language of ["ar", "en"]) {
   const fields = {
@@ -451,6 +490,10 @@ for (const language of ["ar", "en"]) {
     widget_preview_ayah_ref: ayahExample[language].reference,
     widget_preview_hadith: example[language].text,
     widget_preview_source: example[language].reference,
+    widget_preview_done_check: "✓",
+    widget_preview_routine_progress: language === "ar" ? "١٢/٢٤" : "12/24",
+    widget_preview_routine_empty: language === "ar" ? "٠/١٥" : "0/15",
+    widget_preview_quran_goal: language === "ar" ? "٢/٤" : "2/4",
   };
   output(
     `android/app/src/main/res/${language === "ar" ? "values-ar" : "values"}/widget_previews.xml`,
@@ -503,30 +546,27 @@ const fillPrayerPreview = (source, isRail) =>
     if (label) {
       const idx = Number(label[1]);
       updates["android:text"] = `@string/widget_preview_${names5[idx]}`;
-      updates["android:textColor"] = idx === 1 ? "@color/widget_light_on_primary" : "@color/widget_light_muted";
+      updates["android:textColor"] = idx === 1 ? "@color/widget_light_primary" : "@color/widget_light_muted";
     }
     if (time) {
       const idx = Number(time[1]);
       updates["android:text"] = `@string/widget_preview_prayer_time_${idx}`;
-      updates["android:textColor"] = idx === 1 ? "@color/widget_light_on_primary" : "@color/widget_light_foreground";
+      updates["android:textColor"] = "@color/widget_light_foreground";
     }
     if (icon && isRail) updates["android:visibility"] = "visible";
     if (cell && Number(cell[1]) === 1) updates["android:background"] = "@drawable/widget_prayer_active_light";
     return Object.keys(updates).length ? applyPreviewTag(tag, updates) : tag;
   });
 
-output(
-  "android/app/src/main/res/layout/widget_preview_prayers.xml",
-  fillPrayerPreview(readFileSync("android/app/src/main/res/layout/widget_countdown_overview.xml", "utf8"), false),
-);
-output(
-  "android/app/src/main/res/layout/widget_preview_prayer_countdown.xml",
-  fillPrayerPreview(readFileSync("android/app/src/main/res/layout/widget_countdown_focus.xml", "utf8"), false),
-);
-output(
-  "android/app/src/main/res/layout/widget_preview_prayer_rail.xml",
-  fillPrayerPreview(readFileSync("android/app/src/main/res/layout/widget_countdown_strip.xml", "utf8"), true),
-);
+const prayersPreview = fillPrayerPreview(readFileSync("android/app/src/main/res/layout/widget_countdown_overview_minimal.xml", "utf8"), false);
+const countdownPreview = fillPrayerPreview(readFileSync("android/app/src/main/res/layout/widget_countdown_focus.xml", "utf8"), false);
+const railPreview = fillPrayerPreview(readFileSync("android/app/src/main/res/layout/widget_countdown_strip.xml", "utf8"), true);
+output("android/app/src/main/res/layout/widget_preview_prayers.xml", prayersPreview);
+output("android/app/src/main/res/layout-night/widget_preview_prayers.xml", toNightPreview(prayersPreview));
+output("android/app/src/main/res/layout/widget_preview_prayer_countdown.xml", countdownPreview);
+output("android/app/src/main/res/layout-night/widget_preview_prayer_countdown.xml", toNightPreview(countdownPreview));
+output("android/app/src/main/res/layout/widget_preview_prayer_rail.xml", railPreview);
+output("android/app/src/main/res/layout-night/widget_preview_prayer_rail.xml", toNightPreview(railPreview));
 
 const x = (128 + 102 * Math.cos(angle)).toFixed(2);
 const y = (128 + 102 * Math.sin(angle)).toFixed(2);
@@ -536,6 +576,15 @@ output(
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="100dp" android:height="100dp" android:viewportWidth="256" android:viewportHeight="256">
 <path android:pathData="M128,26 a102,102 0 1,1 -0.1,0" android:fillColor="@android:color/transparent" android:strokeColor="#c4bcb0" android:strokeWidth="10"/>
 <path android:pathData="M128,26 A102,102 0 0,1 ${x},${y}" android:fillColor="@android:color/transparent" android:strokeColor="#6d4800" android:strokeWidth="10" android:strokeLineCap="round"/>
+</vector>
+`,
+);
+output(
+  "android/app/src/main/res/drawable/widget_ring_preview_night.xml",
+  `<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="100dp" android:height="100dp" android:viewportWidth="256" android:viewportHeight="256">
+<path android:pathData="M128,26 a102,102 0 1,1 -0.1,0" android:fillColor="@android:color/transparent" android:strokeColor="#334a75" android:strokeWidth="10"/>
+<path android:pathData="M128,26 A102,102 0 0,1 ${x},${y}" android:fillColor="@android:color/transparent" android:strokeColor="#d4a020" android:strokeWidth="10" android:strokeLineCap="round"/>
 </vector>
 `,
 );

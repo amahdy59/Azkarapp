@@ -8,7 +8,7 @@ import { Button } from "./ui/button";
 import { ChoiceRadioItem } from "./ChoiceRadioItem";
 import { FormField } from "./FormField";
 import { ToggleTrack } from "./SettingsRow";
-import { parseMasbahaTarget } from "./masbahaControls";
+import { getMasbahaBeadCount, parseMasbahaTarget } from "./masbahaControls";
 import { MasbahaAppearanceChoices } from "./MasbahaAppearanceChoices";
 import "./masbaha.css";
 
@@ -199,6 +199,18 @@ export function MasbahaSettingsSheet({
               </div>
             </div>
           </details>
+          {draftAppearance === "beads" && value !== null && value > getMasbahaBeadCount(value) && (
+            <p className="masbaha-scale-tip">
+              {value % getMasbahaBeadCount(value) === 0
+                ? t(language, "counter.repetitionsPerBead", {
+                    count: formatNumerals(value / getMasbahaBeadCount(value), language),
+                  })
+                : t(language, "counter.beadScale", {
+                    beads: formatNumerals(getMasbahaBeadCount(value), language),
+                    target: formatNumerals(value, language),
+                  })}
+            </p>
+          )}
         </div>
         <div className="masbaha-sheet-footer masbaha-draft-actions">
           <Button type="button" variant="outline" onClick={onClose}>

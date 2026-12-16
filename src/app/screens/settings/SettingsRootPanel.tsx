@@ -7,6 +7,7 @@ import {
   Database,
   Download,
   FileText,
+  Grid,
   Headphones,
   HelpCircle,
   Info,
@@ -19,6 +20,7 @@ import {
   X,
 } from "../../components/icons";
 import { t } from "../../i18n";
+import { nativeWidgetGalleryAvailable, openNativeWidgetGallery } from "../../native/widgets";
 
 import type { AppLanguage, LocationSettings, TextSizeOption, ThemeMode, ZikrFontOption } from "../../types";
 
@@ -36,6 +38,8 @@ export function SettingsRootPanel({
   language,
   direction,
   themeMode,
+  highContrast,
+  reduceMotion = false,
   isGuest,
   isSyncing,
   syncError,
@@ -50,6 +54,7 @@ export function SettingsRootPanel({
   direction: "ltr" | "rtl";
   themeMode: ThemeMode;
   highContrast: boolean;
+  reduceMotion?: boolean;
   onThemeModeChange: (value: ThemeMode) => void;
   onDisableHighContrast: () => void;
   onLanguageChange: (value: AppLanguage) => void;
@@ -70,6 +75,9 @@ export function SettingsRootPanel({
   focusOnMount?: SettingsSubScreen;
 }) {
   const [searchQuery, setSearchQuery] = useState("");
+  const [widgetFallback, setWidgetFallback] = useState(false);
+  const widgetsAvailable = nativeWidgetGalleryAvailable();
+  const openWidgets = () => void openNativeWidgetGallery().then((opened) => setWidgetFallback(!opened));
   const panelRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!focusOnMount) return;
@@ -79,18 +87,31 @@ export function SettingsRootPanel({
     return () => cancelAnimationFrame(frame);
   }, [focusOnMount]);
 
-  const itemProps = (screen: SettingsSubScreen) => ({
+  type MenuItemId = SettingsSubScreen | "widgets";
+  const activateItem = (id: MenuItemId) => (id === "widgets" ? openWidgets() : onNav(id));
+  const itemProps = (screen: MenuItemId) => ({
     current: activeSub === screen,
     testId: `settings-sub-${screen}`,
   });
 
   const searchableItems: Array<{
-    id: SettingsSubScreen;
+    id: MenuItemId;
     icon: ReactNode;
     title: string;
     description: string;
     keywords: string[];
   }> = [
+    ...(widgetsAvailable
+      ? [
+          {
+            id: "widgets" as const,
+            icon: <Grid size={20} className="text-primary" />,
+            title: t(language, "widgets.gallery"),
+            description: t(language, "widgets.settingsDescription"),
+            keywords: ["widget", "widgets", "home screen", "launcher", "أداة", "أدوات", "الشاشة الرئيسية", "ودجت"],
+          },
+        ]
+      : []),
     {
       id: "notifications",
       icon: <Bell size={20} className="text-primary" />,
@@ -309,7 +330,7 @@ export function SettingsRootPanel({
     },
   ];
 
-  const mainItems: Array<{ id: SettingsSubScreen; title: string; icon: ReactNode; value?: string }> = [
+  const mainItems: Array<{ id: MenuItemId; title: string; icon: ReactNode; value?: string }> = [
     {
       id: "appearance",
       title: t(language, "settings.appearanceLanguage"),
@@ -344,6 +365,16 @@ export function SettingsRootPanel({
       icon: <Bell size={20} className="text-primary" />,
       value: [displayLocationName(locationSettings, language), summaries?.reminders].filter(Boolean).join(" · "),
     },
+    ...(widgetsAvailable
+      ? [
+          {
+            id: "widgets" as const,
+            title: t(language, "widgets.gallery"),
+            icon: <Grid size={20} className="text-primary" />,
+            value: t(language, "widgets.settingsDescription"),
+          },
+        ]
+      : []),
     {
       id: "audio",
       title: t(language, "settings.audioRecitations"),
@@ -366,6 +397,10 @@ export function SettingsRootPanel({
       id: "accessibility",
       title: t(language, "settings.accessibility"),
       icon: <User size={20} className="text-primary" />,
+      value: t(language, "settings.accessibilitySummary", {
+        contrast: t(language, highContrast ? "settings.enabled" : "settings.disabled"),
+        motion: t(language, reduceMotion ? "settings.enabled" : "settings.disabled"),
+      }),
     },
     {
       id: "account-data",
@@ -468,8 +503,9 @@ export function SettingsRootPanel({
                     iconBg={iconBackground}
                     icon={item.icon}
                     label={item.title}
+                    description={mainItems.find((mainItem) => mainItem.id === item.id)?.value}
                     right={<RowChevron />}
-                    onPress={() => onNav(item.id)}
+                    onPress={() => activateItem(item.id)}
                     hasDivider={idx < filteredItems.length - 1}
                     {...itemProps(item.id)}
                   />
@@ -485,8 +521,8 @@ export function SettingsRootPanel({
         ) : (
           <>
             {[
-              { label: "settings.personalizationSection", ids: ["appearance", "accessibility", "reading"] },
-              { label: "settings.dailyPracticeSection", ids: ["prayer", "progress", "audio", "downloads"] },
+              { label: "settings.personalizationSection", ids: ["appearance", "reading", "accessibility"] },
+              { label: "settings.dailyPracticeSection", ids: ["prayer", "widgets", "progress", "audio", "downloads"] },
               { label: "settings.accountData", ids: ["account-data"] },
             ].map((group) => (
               <SettingsSection key={group.label} label={t(language, group.label)}>
@@ -501,7 +537,7 @@ export function SettingsRootPanel({
                       label={item.title}
                       description={item.value}
                       right={<RowChevron />}
-                      onPress={() => onNav(item.id)}
+                      onPress={() => activateItem(item.id)}
                       hasDivider={index < items.length - 1}
                       {...itemProps(item.id)}
                     />
@@ -518,12 +554,17 @@ export function SettingsRootPanel({
                     icon={item.icon}
                     label={item.title}
                     right={<RowChevron />}
-                    onPress={() => onNav(item.id)}
+                    onPress={() => activateItem(item.id)}
                     hasDivider={index < 3}
                     {...itemProps(item.id)}
                   />
                 ))}
             </SettingsSection>
+            {widgetFallback && (
+              <p role="status" className="mx-4 mt-2 text-sm text-muted-foreground">
+                {t(language, "widgets.galleryFallback")}
+              </p>
+            )}
           </>
         )}
       </div>

@@ -521,7 +521,7 @@ describe("CustomCounterScreen", () => {
       />,
     );
 
-    await user.click(screen.getByTestId("masbaha-audio-toggle"));
+    await user.click(screen.getByTestId("masbaha-utility-listen"));
     expect(requestAudioModule).toHaveBeenCalledOnce();
 
     rerender(
@@ -549,12 +549,12 @@ describe("CustomCounterScreen", () => {
         audioController={controller}
       />,
     );
-    await user.click(screen.getByTestId("masbaha-audio-toggle"));
+    await user.click(screen.getByTestId("masbaha-utility-listen"));
     expect(pause).toHaveBeenCalledOnce();
 
     await choose(user, "auth_baqiyat_salihat");
     expect(pause).toHaveBeenCalledTimes(2);
-    await user.click(screen.getByTestId("masbaha-audio-toggle"));
+    await user.click(screen.getByTestId("masbaha-utility-listen"));
     await waitFor(() => expect(startPlan).toHaveBeenCalledTimes(2), { timeout: 10_000 });
     const baqiyatPlan = (startPlan.mock.calls as unknown[][])[1]![0] as NonNullable<typeof controller.state.plan>;
     expect(baqiyatPlan.entries[0]?.audioAssetId).toBe("masbaha-baqiyat-salihat");

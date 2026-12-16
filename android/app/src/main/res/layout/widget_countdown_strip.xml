@@ -29,10 +29,19 @@
       <ImageView android:id="@+id/countdown_icon_4" android:layout_width="16dp" android:layout_height="16dp" android:layout_marginBottom="2dp" android:src="@drawable/widget_icon_moon" android:visibility="gone" android:importantForAccessibility="no"/>
       <TextView android:id="@+id/countdown_label_4" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:fontFamily="sans-serif" android:includeFontPadding="false" android:importantForAccessibility="yes" android:gravity="center" android:maxLines="1" android:singleLine="true" android:ellipsize="end"/>
       <TextView android:id="@+id/countdown_time_4" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:fontFamily="sans-serif" android:includeFontPadding="false" android:importantForAccessibility="yes" android:textStyle="normal" android:gravity="center" android:maxLines="1" android:singleLine="true" android:ellipsize="none" android:layout_marginTop="1dp"/>
-    </LinearLayout></LinearLayout>
+    </LinearLayout></LinearLayout><LinearLayout android:id="@+id/prayer_morning_strip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:orientation="horizontal" android:gravity="center" android:baselineAligned="false" android:visibility="gone">
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:baselineAligned="false">
+      <ImageView android:id="@+id/prayer_sunrise_icon" android:layout_width="13dp" android:layout_height="13dp" android:layout_marginEnd="5dp" android:src="@drawable/widget_icon_sunrise" android:importantForAccessibility="no"/>
+      <TextView android:id="@+id/prayer_sunrise_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11.5sp" android:fontFamily="sans-serif" android:includeFontPadding="false" android:importantForAccessibility="yes" android:gravity="center_vertical" android:textDirection="inherit" android:maxLines="1" android:singleLine="true" android:ellipsize="end"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:baselineAligned="false">
+      <ImageView android:id="@+id/prayer_dhuha_icon" android:layout_width="13dp" android:layout_height="13dp" android:layout_marginEnd="5dp" android:src="@drawable/widget_icon_sun" android:importantForAccessibility="no"/>
+      <TextView android:id="@+id/prayer_dhuha_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11.5sp" android:fontFamily="sans-serif" android:includeFontPadding="false" android:importantForAccessibility="yes" android:gravity="center_vertical" android:textDirection="inherit" android:maxLines="1" android:singleLine="true" android:ellipsize="end"/>
+    </LinearLayout>
+  </LinearLayout>
   </LinearLayout>
       <TextView android:id="@+id/prayer_recovery" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:fontFamily="sans-serif" android:includeFontPadding="false" android:importantForAccessibility="yes" android:visibility="gone" android:padding="8dp" android:minHeight="48dp" android:text="@string/widget_prayer_refresh"/>
     </LinearLayout>
-    <ImageView android:id="@+id/widget_progress" android:layout_width="match_parent" android:layout_height="3dp" android:layout_gravity="bottom" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" android:layout_marginBottom="1dp" android:scaleType="fitXY" android:importantForAccessibility="no" android:visibility="gone"/>
+    <ImageView android:id="@+id/widget_progress" android:layout_width="match_parent" android:layout_height="3dp" android:layout_gravity="bottom" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_marginBottom="2dp" android:scaleType="fitXY" android:importantForAccessibility="no" android:visibility="gone"/>
   </FrameLayout>
 </FrameLayout>

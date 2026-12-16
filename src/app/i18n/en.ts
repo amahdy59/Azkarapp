@@ -771,6 +771,7 @@ const en = {
     hint: "Try Arabic, English, or transliteration",
   },
   widgets: {
+    settingsDescription: "Choose and preview widgets",
     galleryFallback:
       "Open your launcher’s widget picker to add or configure widgets. This app version needs a native update for the gallery.",
     gallery: "Home-screen widgets",
@@ -1157,6 +1158,12 @@ const en = {
     reportBugSubject: "wa-zaker — bug report",
     suggestFeatureSubject: "wa-zaker — feature suggestion",
     subtitle: "Daily Islamic Remembrance",
+    releaseSummaryTitle: "This release",
+    releaseSummaryBody:
+      "Version {version} · Release {release}. Review the latest changes and check for an available update.",
+    versionLabel: "Version",
+    releaseLabel: "Release",
+    releaseUnknown: "Release details are unavailable in this build.",
     contentSource: "Content source",
     openDuaAudio: "OpenDua recordings",
     openDuaCredit: "Recitation by Muhammad Jumah for OpenDua.",
@@ -2713,6 +2720,7 @@ const en = {
     resumeRound: "Resume",
     noUnfinishedRounds: "No unfinished rounds today.",
     todayRounds: "Completed rounds today · {count}",
+    roundsButton: "Rounds · {count}",
     completedRepetitions: "{count} recitations in completed rounds",
     dailyProgress: "Today's Masbaha",
     completedRounds: "Completed rounds",
@@ -2832,6 +2840,15 @@ const en = {
     skip: "Skip",
   },
   settings: {
+    languageCalendar: "Language & calendar",
+    homeCardsAppearance: "Home & cards",
+    accessibilitySummary: "High contrast {contrast} · Reduce motion {motion}",
+    currentSetup: "Your current setup",
+    opensReading: "Opens Reading",
+    legibility: "Legibility",
+    motionFeedback: "Motion & feedback",
+    enabled: "on",
+    disabled: "off",
     categoryImages: "Card images",
     cardImages: "Images",
     cardIcons: "Icons",
@@ -2844,6 +2861,7 @@ const en = {
     iconsWithLabels: "Icons with labels",
     iconsOnly: "Icons only",
     appMaterial: "App appearance",
+    materialSection: "App material",
     appMaterialHint:
       "Choose Glass or Opaque for screens outside Home. Glass uses the current Home background; reading text keeps a stronger surface.",
     customizeHome: "Customize Home",

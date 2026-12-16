@@ -26,4 +26,8 @@
     <string name="widget_preview_ayah_ref" formatted="false">"Qur'an 4:103"</string>
     <string name="widget_preview_hadith" formatted="false">"Do not dismiss any good deed, even meeting your brother with a cheerful face."</string>
     <string name="widget_preview_source" formatted="false">"Sahih Muslim 2626"</string>
+    <string name="widget_preview_done_check" formatted="false">"✓"</string>
+    <string name="widget_preview_routine_progress" formatted="false">"12/24"</string>
+    <string name="widget_preview_routine_empty" formatted="false">"0/15"</string>
+    <string name="widget_preview_quran_goal" formatted="false">"2/4"</string>
 </resources>

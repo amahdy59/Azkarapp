@@ -5,6 +5,22 @@ import { test } from "vitest";
 import assert from "node:assert/strict";
 import { loadTypeScriptModule } from "./load-typescript-module.mjs";
 
+test("prayer overview keeps its next-prayer and countdown hierarchy in both densities", () => {
+  for (const suffix of ["", "_fill"]) {
+    const layout = readFileSync(
+      `android/app/src/main/res/layout/widget_countdown_overview_minimal${suffix}.xml`,
+      "utf8",
+    );
+    assert.match(layout, /id="@\+id\/prayer_summary"[^>]*orientation="vertical"[^>]*gravity="center"/);
+    assert.match(layout, /id="@\+id\/prayer_summary_text"[^>]*orientation="horizontal"[^>]*gravity="center"/);
+    assert.match(layout, /id="@\+id\/prayer_countdown_group"[^>]*layout_gravity="center_horizontal"/);
+  }
+  const strip = readFileSync("android/app/src/main/res/layout/widget_countdown_strip.xml", "utf8");
+  assert.match(strip, /id="@\+id\/prayer_morning_strip"/);
+  const expanded = readFileSync("android/app/src/main/res/layout/widget_countdown_expanded.xml", "utf8");
+  assert.match(expanded, /id="@\+id\/prayer_expanded_hero"[\s\S]*id="@\+id\/prayer_countdown_group"/);
+});
+
 test("owner artwork retains source SVGs and gradient vectors without runtime raster exports", () => {
   const manifest = JSON.parse(
     readFileSync("docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/manifest.json", "utf8"),

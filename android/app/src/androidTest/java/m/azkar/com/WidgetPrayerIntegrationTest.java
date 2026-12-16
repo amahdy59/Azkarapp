@@ -38,7 +38,7 @@ public class WidgetPrayerIntegrationTest {
                                 assertTrue("Columns differ only by pixel rounding", Math.abs(first.getWidth() - secondColumn.getWidth()) <= 1);
                                 for (int row : new int[]{R.id.timetable_row_1, R.id.timetable_row_2, R.id.timetable_row_3, R.id.timetable_row_4, R.id.timetable_row_5, R.id.timetable_row_6, R.id.timetable_row_7})
                                     assertTrue("Timetable rows differ only by pixel rounding", Math.abs(first.getHeight() - activity.widget.findViewById(row).getHeight()) <= 1);
-                                assertNull(activity.widget.findViewById(R.id.prayer_countdown_group));
+                                assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_countdown_group).getVisibility());
                                 int[] a = new int[2], b = new int[2];
                                 first.getLocationOnScreen(a); secondColumn.getLocationOnScreen(b);
                                 assertTrue(language.equals("ar") ? a[0] > b[0] : a[0] < b[0]);
@@ -78,7 +78,7 @@ public class WidgetPrayerIntegrationTest {
             host.onActivity(activity -> activity.rerender(afterIsha));
             harness.capture("responsive-expanded-next-day-fajr");
             host.onActivity(activity -> {
-                assertNull(activity.widget.findViewById(R.id.prayer_countdown_group));
+                assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_countdown_group).getVisibility());
                 assertFalse(((TextView) activity.widget.findViewById(R.id.timetable_time_7)).getText().toString().contains("—"));
                 WidgetIntegrationTest.assertGeometry(activity.widget);
             });
@@ -228,11 +228,41 @@ public class WidgetPrayerIntegrationTest {
                     host.onActivity(activity -> {
                         assertEquals(View.VISIBLE,activity.widget.findViewById(R.id.prayer_countdown_group).getVisibility());
                         String remaining=((TextView)activity.widget.findViewById(R.id.prayer_countdown)).getText().toString();
-                        assertTrue(remaining,remaining.replace("\u200F", "").matches(language.equals("ar")?"[٠-٩]+ دقيقة":"[0-9]+ min"));
+                        assertTrue(remaining,remaining.replace("\u200F", "").matches(language.equals("ar")?"([٠-٩]+ س( [٠-٩]+ د)?|[٠-٩]+ دقيقة)":"([0-9]+h( [0-9]+m)?|[0-9]+ min)"));
                         assertEquals(View.GONE,activity.widget.findViewById(R.id.prayer_artwork).getVisibility());
                         WidgetIntegrationTest.assertGeometry(activity.widget);assertHorizontalText(activity.widget);
                         harness.captureSurface(activity,name+"-surface");
                     });
+                }
+            }
+        }
+    }
+
+    @Test public void morningSubStripShowsAfterFajrAndAutohidesOneHourBeforeDhuhr() throws Exception {
+        for (String language : new String[]{"ar", "en"}) {
+            harness.publish(language);
+            JSONObject plan = WidgetPlanStore.read(harness.context);
+            long dhuhrAt = plan.getJSONArray("prayerDays").getJSONObject(0).getJSONArray("prayers").getJSONObject(1).getLong("at");
+            long updatedAt = plan.optLong("updatedAt");
+            long beforeCutoff = Math.max(updatedAt, dhuhrAt - 3_600_000L - 60_000L);
+            for (int[] spec : new int[][]{{5, 340, 108}, {6, 340, 240}}) {
+                try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(harness.review(spec[0], "midnight", spec[1], spec[2]))) {
+                    host.onActivity(activity -> activity.rerender(beforeCutoff));
+                    host.onActivity(activity -> {
+                        assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_morning_strip).getVisibility());
+                        WidgetIntegrationTest.assertGeometry(activity.widget);
+                        assertHorizontalText(activity.widget);
+                    });
+                    host.onActivity(activity -> activity.rerender(dhuhrAt - 3600_000L));
+                    host.onActivity(activity -> assertEquals(View.GONE, activity.widget.findViewById(R.id.prayer_morning_strip).getVisibility()));
+                    host.onActivity(activity -> activity.rerender(dhuhrAt + 60_000L));
+                    host.onActivity(activity -> assertEquals(View.GONE, activity.widget.findViewById(R.id.prayer_morning_strip).getVisibility()));
+                    host.onActivity(activity -> {
+                        activity.getSharedPreferences("azkar_widget_instances", 0).edit()
+                                .putString("morning-strip-" + activity.widgetId, "hide").commit();
+                        activity.rerender(beforeCutoff);
+                    });
+                    host.onActivity(activity -> assertEquals(View.GONE, activity.widget.findViewById(R.id.prayer_morning_strip).getVisibility()));
                 }
             }
         }

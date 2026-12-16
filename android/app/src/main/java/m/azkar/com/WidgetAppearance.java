@@ -49,8 +49,8 @@ final class WidgetAppearance {
     static float scaleForPref(String pref, float system) {
         if ("compact".equals(pref)) return 0.85f;
         if ("standard".equals(pref)) return 1.0f;
-        if ("large".equals(pref)) return 1.15f;
-        if ("xlarge".equals(pref)) return 1.35f;
+        if ("large".equals(pref)) return 1.25f;
+        if ("xlarge".equals(pref)) return 1.55f;
         return Math.max(0.85f, system);
     }
 

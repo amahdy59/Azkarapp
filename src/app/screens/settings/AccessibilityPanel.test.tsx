@@ -36,6 +36,11 @@ describe("AccessibilityPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Text size, fonts & reading options" }));
     expect(onOpenReading).toHaveBeenCalledOnce();
   });
+  it("summarizes current accommodations and identifies Reading as the text-size destination", () => {
+    renderPanel({ highContrast: true, reduceMotion: false });
+    expect(screen.getByText("High contrast on · Reduce motion off")).toBeInTheDocument();
+    expect(screen.getByText("Opens Reading")).toBeInTheDocument();
+  });
   it("exposes colour-blind support as one exclusive radio group, not four toggles", () => {
     renderPanel({ colorBlindSupport: "deuteranopia" });
 

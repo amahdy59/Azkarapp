@@ -3,6 +3,10 @@
     <string name="widget_preview_size">Preview size</string>
     <string name="widget_counter_unlimited">Open count</string>
     <string name="widget_gallery">Home-screen widgets</string>
+    <string name="widget_featured_widgets">Featured widgets</string>
+    <string name="widget_all_widgets">All widgets</string>
+    <string name="widget_preview_options">Preview options</string>
+    <string name="widget_advanced_options">Advanced options</string>
     <string name="widget_pin">Add to home screen</string>
     <string name="widget_launcher_sizes">Resize or reconfigure widgets from your home screen. Layouts adapt to space and text size.</string>
     <string name="widget_read_again">Read again</string>
@@ -53,6 +57,7 @@
     <string name="widget_done">✓ Completed</string>
     <string name="widget_start">Read</string>
     <string name="widget_continue">Continue reading</string>
+    <string name="widget_open_short">Open</string>
     <string name="widget_saved">Saved count</string>
     <string name="widget_read_full">Read complete narration</string>
     <string name="widget_read_ayah">Read complete verse</string>
@@ -131,4 +136,14 @@
     <string name="widget_reset">Reset</string>
     <string name="widget_preview_backdrop_dark">Dark backdrop</string>
     <string name="widget_preview_backdrop_light">Light backdrop</string>
+    <string name="widget_tab_style">Style</string>
+    <string name="widget_tab_text">Text &amp; layout</string>
+    <string name="widget_tab_details">Details</string>
+    <string name="widget_morning_strip">Sunrise &amp; Dhuha bar</string>
+    <string name="widget_morning_strip_auto">Auto (until 1h before Dhuhr)</string>
+    <string name="widget_morning_strip_hint">Shown below the prayer strip from Fajr until 1 hour before Dhuhr.</string>
+    <string name="widget_remaining_hours_minutes">%1$sh %2$sm</string>
+    <string name="widget_remaining_hours">%1$sh</string>
+    <string name="widget_dhuha_short">Dhuha ≈</string>
+    <string name="widget_now_badge">Now</string>
 </resources>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { APP_VERSION, APP_RELEASE } from "../../releaseStamp";
 import {
   BookOpen,
@@ -7,7 +7,6 @@ import {
   Globe,
   HelpCircle,
   Info,
-  Sparkles,
   Star,
   Translate,
 } from "../../components/icons";
@@ -17,7 +16,6 @@ import ahmedPortrait from "../../../assets/team/ahmed-mahdy.webp";
 import mohamedPortrait from "../../../assets/team/mohamed-hussien.webp";
 import { SUPPORT_EMAILS, supportEmailHref } from "../../supportContact";
 import { t } from "../../i18n";
-import { nativeWidgetGalleryAvailable, openNativeWidgetGallery } from "../../native/widgets";
 import type { AppLanguage } from "../../types";
 import { RowChevron, SectionLabel, SettingsRowItem, SubHeader } from "./SettingsPrimitives";
 
@@ -64,7 +62,6 @@ export function AboutPanel({
   onWhatsNew: () => void;
   onBack: () => void;
 }) {
-  const [widgetFallback, setWidgetFallback] = useState(false);
   return (
     <div className="slide-in-from-right flex h-full flex-col bg-background/50 backdrop-blur-md">
       <SubHeader title={t(language, "about.title")} onBack={onBack} language={language} />
@@ -80,26 +77,40 @@ export function AboutPanel({
           </div>
         </div>
 
+        <div className="rounded-2xl border border-border/40 bg-card p-4 shadow-xs" data-testid="about-release-summary">
+          <p className="text-sm font-semibold text-foreground">{t(language, "about.releaseSummaryTitle")}</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+            {[
+              APP_VERSION && `${t(language, "about.versionLabel")} ${APP_VERSION}`,
+              APP_RELEASE && `${t(language, "about.releaseLabel")} ${APP_RELEASE}`,
+            ]
+              .filter(Boolean)
+              .join(" · ") || t(language, "about.releaseUnknown")}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button type="button" variant="outline" size="sm" onClick={onWhatsNew}>
+              {t(language, "about.whatsNew")}
+            </Button>
+            {onReviewUpdate && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={(event) => {
+                  event.currentTarget.focus();
+                  onReviewUpdate();
+                }}
+              >
+                {t(language, "pwa.reviewUpdate")}
+              </Button>
+            )}
+          </div>
+        </div>
+
         <Button type="button" variant="outline" className="w-full justify-start" onClick={onHelp}>
           <HelpCircle size={19} aria-hidden="true" />
           {t(language, "about.faq")}
         </Button>
-        {nativeWidgetGalleryAvailable() && (
-          <Button
-            type="button"
-            variant="outline"
-            className="w-full justify-start"
-            onClick={() => void openNativeWidgetGallery().then((opened) => setWidgetFallback(!opened))}
-          >
-            <Sparkles size={19} aria-hidden="true" />
-            {t(language, "widgets.gallery")}
-          </Button>
-        )}
-        {widgetFallback && (
-          <p role="status" className="text-sm text-muted-foreground">
-            {t(language, "widgets.galleryFallback")}
-          </p>
-        )}
 
         <section aria-label={t(language, "about.programmers")} data-testid="about-programmers">
           <SectionLabel label={t(language, "about.programmers")} />
@@ -244,21 +255,6 @@ export function AboutPanel({
                 </Button>
               ))}
             </div>
-            {onReviewUpdate && (
-              <SupportRow
-                icon={<Sparkles size={18} className="text-background" />}
-                label={t(language, "pwa.reviewUpdate")}
-                onPress={(event) => {
-                  event.currentTarget.focus();
-                  onReviewUpdate();
-                }}
-              />
-            )}
-            <SupportRow
-              icon={<Sparkles size={18} className="text-background" />}
-              label={t(language, "about.whatsNew")}
-              onPress={onWhatsNew}
-            />
             <SupportRow
               icon={<Globe size={18} className="text-background" />}
               label={t(language, "about.website")}

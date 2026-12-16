@@ -46,17 +46,30 @@
   container: masbaha-reading / size;
 }
 .masbaha-stage {
-  display: flex;
+  display: grid;
   flex-shrink: 0;
   min-height: 100%;
-  flex-direction: column;
+  grid-template-rows: minmax(160px, 1fr) auto minmax(160px, 1fr);
   align-items: center;
   gap: clamp(8px, 1.5cqh, 16px);
-  justify-content: safe center;
+  justify-items: center;
   width: 100%;
   max-width: 34rem;
   margin-inline: auto;
   -webkit-tap-highlight-color: transparent;
+}
+.masbaha-bottom-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  padding-top: 44px;
+  align-self: stretch;
+}
+.masbaha-screen.masbaha-look-beads .masbaha-counter-frame {
+  margin-bottom: 0;
 }
 .masbaha-dhikr {
   display: grid;
@@ -207,10 +220,33 @@
   background: transparent;
   text-align: start;
 }
+.masbaha-dhikr-choice-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  font-size: 1rem;
+}
+.masbaha-dhikr-choice > span:nth-child(2) {
+  width: auto;
+  flex: 1 1 auto;
+}
+.masbaha-dhikr-choice {
+  min-height: 48px;
+}
 .masbaha-dhikr-choice[data-state="checked"] {
   box-shadow: inset 3px 0 var(--primary);
 }
+.masbaha-dhikr-choice[aria-current="true"] {
+  background: color-mix(in srgb, var(--primary) 10%, var(--card));
+  box-shadow: inset 3px 0 var(--primary);
+}
 .masbaha-dhikr-choice:dir(rtl)[data-state="checked"] {
+  box-shadow: inset -3px 0 var(--primary);
+}
+.masbaha-dhikr-choice:dir(rtl)[aria-current="true"] {
   box-shadow: inset -3px 0 var(--primary);
 }
 @container masbaha (max-width: 19rem) {
@@ -281,7 +317,7 @@
 /* Owner's selected Masbaha composition. */
 .masbaha-dhikr-selector {
   display: grid;
-  grid-template-columns: 22px minmax(0, 1fr) 22px;
+  grid-template-columns: minmax(0, 1fr) 22px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -394,6 +430,63 @@
 }
 .masbaha-selected-text {
   font-size: 1.25rem;
+}
+
+/* Final Masbaha composition: compact selector, calm utility row, stable geometry. */
+.masbaha-dhikr-selector {
+  grid-template-columns: 28px minmax(0, 1fr);
+  direction: ltr;
+  min-height: 72px;
+  padding: 10px 14px;
+  gap: 10px;
+  border-width: 1px;
+  border-radius: 1.25rem;
+}
+.masbaha-dhikr-selector > svg {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+}
+.masbaha-dhikr-selector > span {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+.masbaha-selected-text {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: clamp(1rem, 2.8cqw, 1.18rem);
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
+}
+.masbaha-utilities {
+  gap: clamp(4px, 1.8cqw, 8px);
+}
+.masbaha-utilities > button {
+  min-height: 52px;
+  padding: 0;
+  gap: 0;
+}
+.masbaha-utilities > button > svg {
+  width: 24px;
+  height: 24px;
+  padding: 13px;
+}
+.masbaha-actions {
+  gap: 10px;
+  margin-top: 10px;
+}
+
+@container masbaha (width < 20rem) {
+  .masbaha-dhikr-selector {
+    min-height: 64px;
+    padding-inline: 10px;
+  }
+  .masbaha-selected-text {
+    font-size: 1rem;
+  }
 }
 
 .masbaha-dhikr-choice[aria-current="true"] {
@@ -541,21 +634,84 @@
 }
 
 .masbaha-dhikr-selector {
-  block-size: calc(4.5rem + 28px);
+  block-size: calc(3.375rem + 22px);
   flex-shrink: 0;
+  border-width: 1px;
+  border-color: color-mix(in srgb, var(--primary) 58%, var(--border));
+  border-radius: 18px;
+  padding: 10px 12px;
+  gap: 8px;
 }
 .masbaha-dhikr-selector > span {
   grid-column: 2;
+  grid-row: 1;
   min-width: 0;
+  justify-self: stretch;
+  text-align: center;
 }
 .masbaha-selected-text {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 1.125rem;
+  line-height: 1.5;
 }
-.masbaha-dhikr-selector:dir(ltr) .masbaha-selected-text {
-  -webkit-line-clamp: 1;
+.masbaha-dhikr-selector > span {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+.masbaha-utilities {
+  display: flex;
+  flex-wrap: nowrap;
+  width: fit-content;
+  max-width: 100%;
+  gap: 8px;
+}
+.masbaha-utilities > button {
+  min-height: 52px;
+  width: 52px;
+  padding: 2px;
+}
+.masbaha-utilities > button > svg {
+  padding: 12px;
+}
+.masbaha-utilities > button > span {
+  display: none;
+}
+.masbaha-progress-space {
+  flex: 0 0 44px;
+}
+.masbaha-progress-summary {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+.masbaha-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.masbaha-actions button {
+  min-width: 0;
+  padding-inline: 4px;
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+.masbaha-actions button:first-child {
+  border-color: var(--border);
+}
+.masbaha-scale-tip {
+  padding: 12px 4px 4px;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: var(--text-xs);
+  text-align: center;
 }
 .masbaha-selected-translation {
   white-space: nowrap;

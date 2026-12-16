@@ -161,7 +161,8 @@ final class WidgetActivityLayout {
         views.setViewVisibility(R.id.widget_configure, visible ? View.VISIBLE : View.GONE);
         views.setImageViewResource(R.id.widget_configure, themed(mode, R.drawable.widget_icon_options_light, R.drawable.widget_icon_options_dark, R.drawable.widget_icon_options_midnight));
         views.setInt(R.id.widget_configure, "setColorFilter", Color.TRANSPARENT);
-        views.setInt(R.id.widget_configure, "setImageAlpha", 220);
+        views.setInt(R.id.widget_configure, "setImageAlpha", 230);
+        views.setInt(R.id.widget_configure, "setBackgroundResource", themed(mode, R.drawable.widget_options_action_light, R.drawable.widget_options_action_dark, R.drawable.widget_options_action_midnight));
         views.setContentDescription(R.id.widget_configure, context.getString(R.string.widget_configure));
         views.setOnClickPendingIntent(R.id.widget_configure, android.app.PendingIntent.getActivity(context, id,
                 new android.content.Intent(context, WidgetConfigurationActivity.class).putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, id),

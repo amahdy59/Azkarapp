@@ -86,14 +86,13 @@ test("@cross-browser Masbaha Listen loads audio on demand, switches to Hamad Al-
   });
 
   await page.goto("/#/counter");
-  await expect(page.getByTestId("masbaha-audio-toggle")).toBeVisible();
+  await expect(page.getByTestId("masbaha-utility-listen")).toBeVisible();
   expect(timingRequests).toHaveLength(0);
 
   await page.getByTestId("counter-zikr-filter").click();
   await page.getByTestId("zikr-option-auth_baqiyat_salihat").click();
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
 
-  await page.getByTestId("masbaha-audio-toggle").click();
+  await page.getByTestId("masbaha-utility-listen").click();
   const player = page.getByRole("region", { name: "Audio player", exact: true });
   await expect(player).toBeVisible();
 

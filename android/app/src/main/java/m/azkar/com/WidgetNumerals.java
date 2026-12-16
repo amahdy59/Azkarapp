@@ -14,6 +14,12 @@ final class WidgetNumerals {
     }
     static String remaining(android.content.Context context,long at,long now,String language) {
         long minutes=Math.max(0,(at-now+59999L)/60000L);
+        if(minutes>=60) {
+            long hours=minutes/60, rest=minutes%60;
+            if(rest==0) return context.getString(R.string.widget_remaining_hours,text(Long.toString(hours),language));
+            return context.getString(R.string.widget_remaining_hours_minutes,
+                    text(Long.toString(hours),language),text(Long.toString(rest),language));
+        }
         return context.getString(R.string.widget_remaining_minutes,text(Long.toString(minutes),language));
     }
     static org.json.JSONObject plan(org.json.JSONObject source) {

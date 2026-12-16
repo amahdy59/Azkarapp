@@ -124,7 +124,7 @@ export function MasbahaDhikrSheet({
                 >
                   {item.id === current.id && <Check aria-hidden="true" size={18} className="text-primary shrink-0" />}
                   <span className="min-w-0 w-full text-start">
-                    <span className="block leading-relaxed" lang={language} dir="auto">
+                    <span className="masbaha-dhikr-choice-title" lang={language} dir="auto" title={label}>
                       {label}
                     </span>
                     <span className="mt-1 flex flex-wrap gap-x-2 text-xs text-muted-foreground">

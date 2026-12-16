@@ -82,12 +82,44 @@ public class WidgetEcosystemIntegrationTest {
             SystemClock.sleep(500);
             gallery.onActivity(activity -> assertNotNull(activity.getWindow().getDecorView()));
             gallery.onActivity(activity -> {
+                activity.getWindow().getDecorView().findViewWithTag("gallery-preview-options").performClick();
+            });
+            gallery.onActivity(activity -> {
                 View light = WidgetIntegrationTest.exactText(activity.getWindow().getDecorView(), WidgetAppearance.localized(activity,"ar").getString(R.string.widget_light));
                 assertNotNull(light);light.performClick();
             });
             gallery.recreate();
             harness.capture("ecosystem-native-gallery");
         }
+    }
+
+    @Test public void galleryShowsFeaturedWidgetsBeforePreviewControls() throws Exception {
+        harness.publish("en");
+        try(ActivityScenario<WidgetGalleryActivity> gallery=ActivityScenario.launch(WidgetGalleryActivity.class)) {
+            gallery.onActivity(activity -> {
+                View decor=activity.getWindow().getDecorView();
+                assertNotNull(WidgetIntegrationTest.exactText(decor, activity.getString(R.string.widget_prayer_rail)));
+                assertNotNull(WidgetIntegrationTest.exactText(decor, activity.getString(R.string.widget_wirds)));
+                assertNotNull(WidgetIntegrationTest.exactText(decor, activity.getString(R.string.widget_quran)));
+                assertNull(WidgetIntegrationTest.exactText(decor, activity.getString(R.string.widget_ayah)));
+                assertNull(decor.findViewWithTag("gallery-setting-theme"));
+                assertNotNull(decor.findViewWithTag("gallery-all-widgets"));
+                decor.findViewWithTag("gallery-preview-options").performClick();
+            });
+            gallery.onActivity(activity -> assertNotNull(activity.getWindow().getDecorView().findViewWithTag("gallery-setting-theme")));
+        }
+    }
+
+    @Test public void ayahProviderRemainsAvailableToPlacedWidgetsButIsRetiredFromPicker() throws Exception {
+        android.appwidget.AppWidgetManager manager = android.appwidget.AppWidgetManager.getInstance(harness.context);
+        android.content.ComponentName name = new android.content.ComponentName(harness.context, AyahWidget.class);
+        android.appwidget.AppWidgetProviderInfo info = null;
+        for (android.appwidget.AppWidgetProviderInfo candidate : manager.getInstalledProviders()) {
+            if (name.equals(candidate.provider)) { info = candidate; break; }
+        }
+        assertNotNull("Existing Ayah provider identity must remain installed", info);
+        assertTrue("Launcher may hide retired Ayah from new picker choices",
+                (info.widgetFeatures & android.appwidget.AppWidgetProviderInfo.WIDGET_FEATURE_HIDE_FROM_PICKER) != 0);
     }
 
     @Test public void tasbihPrimaryActionRemainsVisibleAtCompactAndEnlargedSizes() throws Exception {
@@ -156,6 +188,9 @@ public class WidgetEcosystemIntegrationTest {
         }
         try(ActivityScenario<WidgetGalleryActivity> gallery=ActivityScenario.launch(WidgetGalleryActivity.class)) {
             gallery.onActivity(activity -> {
+                activity.getWindow().getDecorView().findViewWithTag("gallery-preview-options").performClick();
+            });
+            gallery.onActivity(activity -> {
                 View choice=activity.getWindow().getDecorView().findViewWithTag("gallery-artwork-hide");
                 assertNotNull(choice);
                 choice.performClick();
@@ -183,6 +218,7 @@ public class WidgetEcosystemIntegrationTest {
                         menu.onActivity(activity -> {
                             View decor=activity.getWindow().getDecorView();
                             assertTrue(WidgetIntegrationTest.settingOption(decor,"theme",theme).isSelected());
+                            decor.findViewWithTag("widget-tab-details").performClick();
                             assertTrue(WidgetIntegrationTest.settingOption(decor,"companion-mode","smart").isSelected());
                             View actions=decor.findViewWithTag("widget-settings-actions");
                             assertEquals(View.VISIBLE,actions.getVisibility());
@@ -222,6 +258,31 @@ public class WidgetEcosystemIntegrationTest {
                     assertEquals(View.GONE,activity.widget.findViewById(R.id.widget_progress).getVisibility());
                     WidgetIntegrationTest.assertGeometry(activity.widget);
                 } catch(Exception error) {throw new AssertionError(error);}
+            });
+        }
+    }
+
+    @Test public void xlargeFontScaleGrowsVisiblyAndRoutinesSurfaceProgressBars() throws Exception {
+        harness.publish("ar");
+        final float[] standardBody = {0f};
+        try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(harness.review(7, "midnight", 300, 280))) {
+            host.onActivity(activity -> {
+                standardBody[0] = ((android.widget.TextView) activity.widget.findViewById(R.id.widget_body)).getTextSize();
+                activity.getSharedPreferences("azkar_widget_instances", 0).edit().putString("font-size-" + activity.widgetId, "xlarge").commit();
+                activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt"));
+            });
+            host.onActivity(activity -> {
+                float xlargeBody = ((android.widget.TextView) activity.widget.findViewById(R.id.widget_body)).getTextSize();
+                assertTrue("Extra large font (" + xlargeBody + ") must visibly exceed standard (" + standardBody[0] + ")",
+                        xlargeBody >= standardBody[0] * 1.35f);
+                WidgetIntegrationTest.assertGeometry(activity.widget);
+            });
+        }
+        try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(harness.review(1, "midnight", 340, 240))) {
+            host.onActivity(activity -> {
+                assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.routine_count_0).getVisibility());
+                assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.routine_progress_0).getVisibility());
+                WidgetIntegrationTest.assertGeometry(activity.widget);
             });
         }
     }
