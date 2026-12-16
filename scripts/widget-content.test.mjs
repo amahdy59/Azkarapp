@@ -28,6 +28,7 @@ test("native widget palettes and product icons remain bound to the app design sy
   execFileSync(process.execPath, ["scripts/pack-widget-design.mjs", "--check"], { stdio: "pipe" });
   const resources = readFileSync("android/app/src/main/res/values/widget_colors.xml", "utf8");
   const color = (mode, role) => resources.match(new RegExp(`name="widget_${mode}_${role}">(#[a-fA-F0-9]+)<`))[1];
+  const design = JSON.parse(readFileSync("docs/agent/specs/widget-design-tokens-v2.json", "utf8"));
   const luminance = (hex) => {
     const linear = hex
       .slice(1)
@@ -37,6 +38,12 @@ test("native widget palettes and product icons remain bound to the app design sy
     return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
   };
   for (const mode of ["light", "dark", "midnight"]) {
+    const sourceMode = mode === "midnight" ? "night" : mode;
+    assert.equal(color(mode, "surface").toLowerCase(), design.colors.surface[sourceMode].toLowerCase());
+    assert.equal(
+      color(mode, "primary").toLowerCase(),
+      design.colors[mode === "light" ? "goldLight" : "gold"][sourceMode].toLowerCase(),
+    );
     // Composite actual Android ARGB fills over both wallpaper extremes.
     // Every channel is monotone between these bounds.
     const rgb = (hex) => hex.match(/[a-f0-9]{2}/gi).map((pair) => parseInt(pair, 16));
@@ -53,14 +60,14 @@ test("native widget palettes and product icons remain bound to the app design sy
       [255, 255, 255],
     ]) {
       const surface = composite(wallpaper, fill("glass"));
-      for (const ground of [
-        surface,
-        composite(surface, fill("glass_tile")),
-        composite(surface, fill("glass_selected")),
+      for (const [ground, roles] of [
+        [surface, [mode === "light" ? "primary" : "accent", "foreground", "muted"]],
+        [composite(surface, fill("glass_tile")), [mode === "light" ? "primary" : "accent", "foreground", "muted"]],
+        [composite(surface, fill("glass_selected")), ["on_primary"]],
       ]) {
         const background = luminance("#" + ground.map((v) => v.toString(16).padStart(2, "0")).join(""));
-        for (const role of ["primary", "foreground", "muted"]) {
-          const ink = luminance(color(mode, mode !== "light" ? (role === "primary" ? "accent" : "foreground") : role));
+        for (const role of roles) {
+          const ink = luminance(color(mode, role));
           assert.ok((Math.max(ink, background) + 0.05) / (Math.min(ink, background) + 0.05) >= 4.5, mode + "/" + role);
         }
       }
@@ -70,7 +77,7 @@ test("native widget palettes and product icons remain bound to the app design sy
       ["muted", "surface"],
       ["foreground", "tile"],
       ["primary", "tile"],
-      ["on_primary", "primary"],
+      ["on_primary", "active_fill"],
     ]) {
       const a = luminance(color(mode, foreground)),
         b = luminance(color(mode, background));

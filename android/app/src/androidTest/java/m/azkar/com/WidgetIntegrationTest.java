@@ -71,8 +71,13 @@ public class WidgetIntegrationTest {
         assertNotNull(bitmap);
         File directory = new File(context.getExternalFilesDir(null), "widget-evidence");
         assertTrue(directory.isDirectory() || directory.mkdirs());
-        try (FileOutputStream output = new FileOutputStream(new File(directory, name + ".png"))) { assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, output)); }
+        File screenshot = new File(directory, name + ".png");
+        try (FileOutputStream output = new FileOutputStream(screenshot)) { assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, output)); }
         bitmap.recycle();
+        if ("true".equals(InstrumentationRegistry.getArguments().getString("exportEvidence"))) {
+            shell("mkdir -p /sdcard/Download/azkar-widget-evidence");
+            shell("cp " + screenshot.getAbsolutePath() + " /sdcard/Download/azkar-widget-evidence/" + name + ".png");
+        }
     }
 
     @Test public void capturesAllFiveRealProviderFamiliesInAllAppThemes() throws Exception {
@@ -86,6 +91,132 @@ public class WidgetIntegrationTest {
                 });
                 capture("ar-" + names[family] + "-" + theme);
                 scenario.onActivity(activity -> { assertTrue(activity.widget.getHeight() > 0); assertGeometry(activity.widget); captureSurface(activity, "family-" + activity.family + "-" + WidgetAppearance.mode(activity, activity.widgetId) + "-surface"); });
+            }
+        }
+    }
+
+    @Test public void nextPrayerUsesValidLocalTimesAndRecoversAtSmallSizes() throws Exception {
+        assertEquals(NextPrayerWidget.class, WidgetProvider.PROVIDERS[6]);
+        for (String language : new String[]{"ar", "en"}) {
+            publish(language);
+            for (String theme : new String[]{"light", "dark", "midnight"}) {
+                try (ActivityScenario<WidgetEvidenceActivity> scenario = ActivityScenario.launch(review(6, theme, 168, 84))) {
+                    scenario.onActivity(activity -> {
+                        TextView title = activity.widget.findViewById(R.id.widget_title);
+                        TextView time = activity.widget.findViewById(R.id.widget_body);
+                        TextView remaining = activity.widget.findViewById(R.id.widget_details);
+                        assertEquals(View.VISIBLE, title.getVisibility());
+                        assertTrue(title.getText().length() > 0);
+                        assertTrue(time.getText().length() > 0);
+                        assertTrue("Remaining label uses the projected language", remaining.getText().toString().contains(
+                                WidgetAppearance.localized(activity, language).getString(R.string.widget_remaining, "").trim()));
+                        assertTrue(activity.widget.findViewById(R.id.widget_root).getContentDescription().toString().contains(time.getText()));
+                        assertEquals("Valid Fajr-to-Dhuhr interval shows a progress cue", View.VISIBLE,
+                                activity.widget.findViewById(R.id.widget_progress).getVisibility());
+                        assertGeometry(activity.widget.findViewById(R.id.widget_root));
+                    });
+                    capture(language + "-next-prayer-" + theme);
+                }
+            }
+            try (ActivityScenario<WidgetEvidenceActivity> scenario = ActivityScenario.launch(review(6, "midnight", 140, 84))) {
+                scenario.onActivity(activity -> {
+                    assertEquals(View.GONE, activity.widget.findViewById(R.id.widget_title).getVisibility());
+                    assertTrue(((TextView) activity.widget.findViewById(R.id.widget_body)).getText().toString().contains("\n"));
+                    assertEquals(View.GONE, activity.widget.findViewById(R.id.widget_progress).getVisibility());
+                });
+                capture(language + "-next-prayer-compact");
+                scenario.onActivity(activity -> activity.rerender(WidgetPlanStore.read(activity).optJSONArray("prayerDays").optJSONObject(6).optLong("until")));
+                scenario.onActivity(activity -> assertEquals(WidgetAppearance.localized(activity, language).getString(R.string.widget_prayer_refresh),
+                        ((TextView) activity.widget.findViewById(R.id.widget_body)).getText().toString()));
+            }
+        }
+    }
+
+    @Test public void prayerCountdownUsesSameWindowWithDistinctHierarchy() throws Exception {
+        assertEquals(PrayerCountdownWidget.class, WidgetProvider.PROVIDERS[7]);
+        for (String language : new String[]{"ar", "en"}) {
+            publish(language);
+            try (ActivityScenario<WidgetEvidenceActivity> scenario = ActivityScenario.launch(review(7, "dark", 168, 168))) {
+                scenario.onActivity(activity -> {
+                    TextView name = activity.widget.findViewById(R.id.widget_title);
+                    TextView time = activity.widget.findViewById(R.id.widget_body);
+                    TextView remaining = activity.widget.findViewById(R.id.widget_details);
+                    assertEquals(View.VISIBLE, name.getVisibility());
+                    assertTrue(name.getText().length() > 0);
+                    assertTrue(time.getText().toString().contains(":"));
+                    assertTrue(remaining.getText().length() > 0);
+                });
+                capture(language + "-prayer-countdown-dark");
+            }
+        }
+    }
+
+    @Test public void capturesPrayerStripAndOverviewAgainstDarkMasters() throws Exception {
+        for (String language : new String[]{"ar", "en"}) {
+            publish(language);
+            try (ActivityScenario<WidgetEvidenceActivity> strip = ActivityScenario.launch(review(5, "dark", 344, 84))) {
+                capture(language + "-prayer-strip-dark");
+            }
+            try (ActivityScenario<WidgetEvidenceActivity> overview = ActivityScenario.launch(review(0, "dark", 344, 168))) {
+                overview.onActivity(activity -> {
+                    assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_prayer_row).getVisibility());
+                    assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_countdown_pill).getVisibility());
+                    assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_progress).getVisibility());
+                    assertEquals(View.GONE, activity.widget.findViewById(R.id.widget_icon).getVisibility());
+                    assertGeometry(activity.widget.findViewById(R.id.widget_root));
+                });
+                capture(language + "-prayer-overview-dark");
+            }
+        }
+    }
+
+    @Test public void optionalSunriseIsValidatedWithoutBreakingOlderSnapshots() throws Exception {
+        JSONObject older = fixture("en");
+        assertTrue(WidgetPlanStore.valid(context, older));
+        JSONObject first = older.getJSONArray("prayerDays").getJSONObject(0);
+        JSONObject sunrise = new JSONObject().put("id", "shrouk").put("label", "Sunrise")
+                .put("time", "6:12 AM").put("at", first.getJSONArray("prayers").getJSONObject(0).getLong("at") + 3600000)
+                .put("route", "#/prayer/fajr");
+        first.put("sunrise", sunrise);
+        assertTrue(WidgetPlanStore.valid(context, older));
+        sunrise.put("route", "#/counter");
+        assertFalse(WidgetPlanStore.valid(context, older));
+    }
+
+    @Test public void timetableShowsVerifiedSunriseAndKeepsCompactRecovery() throws Exception {
+        assertEquals(PrayerTimetableWidget.class, WidgetProvider.PROVIDERS[8]);
+        for (String language : new String[]{"ar", "en"}) {
+            JSONObject plan = fixture(language);
+            JSONObject day = plan.getJSONArray("prayerDays").getJSONObject(0);
+            long fajr = day.getJSONArray("prayers").getJSONObject(0).getLong("at");
+            long dhuhr = day.getJSONArray("prayers").getJSONObject(1).getLong("at");
+            day.put("sunrise", new JSONObject().put("id", "shrouk")
+                    .put("label", language.equals("ar") ? "الشروق" : "Sunrise")
+                    .put("time", language.equals("ar") ? "٦:١٢ ص" : "6:12 AM")
+                    .put("at", fajr + (dhuhr - fajr) / 4).put("route", "#/prayer/fajr"));
+            day.put("duha", new JSONObject().put("at", fajr + (dhuhr - fajr) * 3 / 5)
+                    .put("time", language.equals("ar") ? "٩:٣٠ ص" : "9:30 AM"));
+            context.getSharedPreferences(WidgetPlanStore.PREFERENCES, 0).edit().remove("plan-v2").commit();
+            assertTrue(WidgetPlanStore.publish(context, plan));
+            try (ActivityScenario<WidgetEvidenceActivity> scenario = ActivityScenario.launch(review(8, "dark", 344, 252))) {
+                scenario.onActivity(activity -> {
+                    assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.timetable_row_0).getVisibility());
+                    assertEquals(day.optJSONObject("sunrise").optString("label"),
+                            ((TextView) activity.widget.findViewById(R.id.timetable_label_2)).getText().toString());
+                    assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.timetable_cell_2).getVisibility());
+                    assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.timetable_cell_4).getVisibility());
+                    assertEquals(WidgetAppearance.localized(activity, language).getString(R.string.widget_duha),
+                            ((TextView) activity.widget.findViewById(R.id.timetable_label_4)).getText().toString());
+                    assertEquals(View.GONE, activity.widget.findViewById(R.id.widget_body).getVisibility());
+                });
+                capture(language + "-prayer-timetable-dark");
+            }
+            try (ActivityScenario<WidgetEvidenceActivity> scenario = ActivityScenario.launch(review(8, "midnight", 280, 160))) {
+                scenario.onActivity(activity -> {
+                    assertEquals(View.GONE, activity.widget.findViewById(R.id.timetable_row_0).getVisibility());
+                    assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_body).getVisibility());
+                });
+                capture(language + "-prayer-timetable-compact");
             }
         }
     }
@@ -466,6 +597,8 @@ public class WidgetIntegrationTest {
                 final int[] id = {0};
                 host.onActivity(activity -> {
                     id[0] = activity.widgetId;
+                    assertTrue("Only a registered instance can be refreshed", WidgetProvider.refreshOne(activity, id[0]));
+                    assertFalse("An unknown widget cannot receive another instance's configuration", WidgetProvider.refreshOne(activity, -1));
                     assertEquals(WidgetPlanStore.read(activity).optJSONArray("prayerDays").optJSONObject(0).optString("date"),
                             ((TextView) activity.widget.findViewById(R.id.widget_details)).getText().toString());
                 });
@@ -652,9 +785,9 @@ public class WidgetIntegrationTest {
                     host.onActivity(activity -> {
                         assertNotNull(android.appwidget.AppWidgetManager.getInstance(activity).getAppWidgetInfo(activity.widgetId));
                         assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_prayer_row).getVisibility());
-                        assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_next_1).getVisibility());
+                        assertEquals(View.GONE, activity.widget.findViewById(R.id.prayer_next_1).getVisibility());
                         assertEquals(View.GONE, activity.widget.findViewById(R.id.widget_prayer_main).getVisibility());
-                        assertFocusPaint(activity.widget.findViewById(R.id.widget_content).getBackground());
+                        assertFocusPaint(activity.widget.findViewById(R.id.widget_root).getBackground());
                         assertGeometry(activity.widget);
                         captureSurface(activity, language + "-prayer-rail-" + theme + "-" + material + "-surface");
                     });
@@ -666,7 +799,7 @@ public class WidgetIntegrationTest {
                     activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt"));
                 });
                 capture(language + "-prayer-rail-hijri-expanded");
-                host.onActivity(activity -> { assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_details).getVisibility()); assertGeometry(activity.widget); });
+                host.onActivity(activity -> { assertEquals(View.GONE, activity.widget.findViewById(R.id.widget_rail_footer).getVisibility()); assertGeometry(activity.widget); });
             }
             assertEquals(saved, WidgetPlanStore.read(context).toString());
         }
@@ -682,6 +815,28 @@ public class WidgetIntegrationTest {
                 });
             }
         } finally { shell("settings put system font_scale 1.0"); }
+    }
+
+    @Test public void overnightPrayerCardsShowTomorrowAndHighlightItsFajr() throws Exception {
+        publish("en");
+        JSONObject plan = WidgetPlanStore.read(context);
+        JSONObject today = plan.getJSONArray("prayerDays").getJSONObject(0);
+        JSONObject tomorrow = plan.getJSONArray("prayerDays").getJSONObject(1);
+        long afterIsha = today.getJSONArray("prayers").getJSONObject(4).getLong("at") + 60000;
+        String tomorrowFajr = tomorrow.getJSONArray("prayers").getJSONObject(0).getString("time");
+        assertTrue(afterIsha < today.getLong("until"));
+        for (int family : new int[]{5, 0, 8}) {
+            int height = family == 5 ? 84 : family == 0 ? 168 : 252;
+            try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(family, "dark", 344, height))) {
+                host.onActivity(activity -> {
+                    activity.rerender(afterIsha);
+                    View fajr = activity.widget.findViewById(R.id.prayer_cell_0);
+                    if (family == 8) fajr = activity.widget.findViewById(R.id.timetable_cell_0);
+                    assertTrue(fajr.getContentDescription().toString().contains(tomorrowFajr));
+                    assertTrue(fajr.getContentDescription().toString().contains(activity.getString(R.string.widget_next)));
+                });
+            }
+        }
     }
 
     @Test public void widgetSettingsGroupChoicesKeepActionsVisibleAndRestoreDrafts() throws Exception {

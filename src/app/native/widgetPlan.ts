@@ -1,4 +1,4 @@
-import { getEstimatedPrayerTimes, PRAYER_NAMES, formatPrayerTimeLabel } from "../content/prayerTimes";
+import { getEstimatedPrayerTimes, PRAYER_NAMES, formatPrayerTimeLabel, timeToMinutes } from "../content/prayerTimes";
 import { DEFAULT_LOCATION } from "../content/prayerCalculation";
 import { locationCalendarDate, locationTime } from "../content/locationTime";
 import { displayLocationName } from "../content/prayerLocations";
@@ -35,7 +35,15 @@ export interface WidgetPlan {
   timeZone: string;
   deviceTimeZone: string;
   location: string;
-  prayerDays: { from: number; until: number; date: string; hijriDate?: string; prayers: WidgetPrayer[] }[];
+  prayerDays: {
+    from: number;
+    until: number;
+    date: string;
+    hijriDate?: string;
+    sunrise?: WidgetPrayer;
+    duha?: { at: number; time: string };
+    prayers: WidgetPrayer[];
+  }[];
   routines: WidgetRoutine[];
   showProgress: boolean;
   quran: { title: string; page: string; juz: string; route: string };
@@ -128,6 +136,12 @@ export async function buildWidgetPlan(
     const tomorrow = new Date(date);
     tomorrow.setDate(tomorrow.getDate() + 1);
     const times = getEstimatedPrayerTimes(date, location);
+    // The timetable uses the same preferred Duha reminder opening as homeTime.
+    // It is a reminder window, not an obligatory prayer calculation.
+    const duhaMinute = Math.ceil(
+      timeToMinutes(times.fajr) + (timeToMinutes(times.dhuhr) - timeToMinutes(times.fajr)) * 0.6,
+    );
+    const duhaClock = `${String(Math.floor(duhaMinute / 60)).padStart(2, "0")}:${String(duhaMinute % 60).padStart(2, "0")}`;
     const from = locationTime(date, "00:00", zone);
     const until = locationTime(tomorrow, "00:00", zone);
     plan.prayerDays.push({
@@ -146,6 +160,25 @@ export async function buildWidgetPlan(
         day: "numeric",
         month: "short",
       }).format(new Date(from + 12 * 60 * 60_000 + (state.settings.hijriDateOffset ?? 0) * 86_400_000)),
+      ...(times.shrouk && times.shrouk > times.fajr && times.shrouk < times.dhuhr
+        ? {
+            sunrise: {
+              id: "shrouk",
+              label: t(language, "notifications.shrouk"),
+              time: formatPrayerTimeLabel(times.shrouk, language === "ar"),
+              at: locationTime(date, times.shrouk, zone),
+              route: "#/prayer/fajr",
+            },
+          }
+        : {}),
+      ...(times.shrouk && duhaClock > times.shrouk && duhaMinute < timeToMinutes(times.dhuhr) - 30
+        ? {
+            duha: {
+              at: locationTime(date, duhaClock, zone),
+              time: formatPrayerTimeLabel(duhaClock, language === "ar"),
+            },
+          }
+        : {}),
       prayers: PRAYER_NAMES.map((id) => ({
         id,
         label: t(language, `notifications.${id}`),

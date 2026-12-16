@@ -53,7 +53,7 @@ final class WidgetAppearance {
 
     static final class Palette {
         final boolean dark;
-        final int surface, foreground, muted, tile, primary, onPrimary, accent, border;
+        final int surface, foreground, muted, tile, primary, onPrimary, accent, border, track;
         final int paperDrawable, tileDrawable, selectedDrawable, actionDrawable;
         Palette(Context context, boolean dark, int[] colors, int[] drawables) {
             this.dark = dark;
@@ -61,6 +61,9 @@ final class WidgetAppearance {
             muted = ContextCompat.getColor(context, colors[2]); tile = ContextCompat.getColor(context, colors[3]);
             primary = ContextCompat.getColor(context, colors[4]); onPrimary = ContextCompat.getColor(context, colors[5]);
             accent = ContextCompat.getColor(context, colors[6]); border = ContextCompat.getColor(context, colors[7]);
+            track = ContextCompat.getColor(context, dark
+                    ? (colors[0] == R.color.widget_dark_surface ? R.color.widget_dark_track : R.color.widget_midnight_track)
+                    : R.color.widget_light_track);
             paperDrawable = drawables[0]; tileDrawable = drawables[1]; selectedDrawable = drawables[2]; actionDrawable = drawables[3];
         }
     }

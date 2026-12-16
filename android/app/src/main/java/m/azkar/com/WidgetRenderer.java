@@ -19,7 +19,10 @@ final class WidgetRenderer {
     static RemoteViews render(Context original, int family, int id, Bundle options, long now) {
         android.appwidget.AppWidgetProviderInfo provider = AppWidgetManager.getInstance(original).getAppWidgetInfo(id);
         boolean rail = family == 5 || provider != null && PrayerRailWidget.class.getName().equals(provider.provider.getClassName());
-        if (family == 5) family = 0;
+        boolean nextOnly = family == 6 || provider != null && NextPrayerWidget.class.getName().equals(provider.provider.getClassName());
+        boolean countdown = family == 7 || provider != null && PrayerCountdownWidget.class.getName().equals(provider.provider.getClassName());
+        boolean timetable = family == 8 || provider != null && PrayerTimetableWidget.class.getName().equals(provider.provider.getClassName());
+        if (family == 5 || family == 6 || family == 7 || family == 8) family = 0;
         JSONObject plan = WidgetPlanStore.read(original);
         String language = plan.optString("language", original.getResources().getConfiguration().getLocales().get(0).getLanguage());
         Context context = WidgetAppearance.localized(original, language);
@@ -27,20 +30,26 @@ final class WidgetRenderer {
         int width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320);
         int height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 240);
         float scale = context.getResources().getConfiguration().fontScale;
+        boolean overview = family == 0 && !rail && width / scale >= 300 && height >= 150 * scale && height < 200 * scale;
         int[] layouts = {R.layout.widget_prayer, R.layout.widget_routines, R.layout.widget_reading, R.layout.widget_tasbih, R.layout.widget_hadith};
         int layout = family == 2 && height < 170 ? R.layout.widget_quran_compact
                 : family == 3 && width >= 300 && height >= 210 && height < 300 && scale <= 1.3f ? R.layout.widget_tasbih_wide : layouts[family];
         if (rail) layout = R.layout.widget_prayer_rail;
+        if (nextOnly) layout = R.layout.widget_next_prayer;
+        if (countdown) layout = R.layout.widget_prayer_countdown;
+        if (timetable) layout = R.layout.widget_prayer_timetable;
+        if (overview) layout = R.layout.widget_prayer_overview_v2;
         boolean dense = !"fill".equals(context.getSharedPreferences("azkar_widget_instances", 0).getString("density-" + id, "compact"));
-        if (family == 0 && height < 140 * scale && !rail) dense = false;
-        if (dense) {
+        if (rail || family == 0 && height < 140 * scale) dense = false;
+        if (dense && !nextOnly && !countdown && !timetable && !overview) {
             if (rail) layout = R.layout.widget_prayer_rail_dense;
             else if (layout == R.layout.widget_quran_compact) layout = R.layout.widget_quran_compact_dense;
             else if (layout == R.layout.widget_tasbih_wide) layout = R.layout.widget_tasbih_wide_dense;
             else layout = new int[]{R.layout.widget_prayer_dense, R.layout.widget_routines_dense, R.layout.widget_reading_dense, R.layout.widget_tasbih_dense, R.layout.widget_hadith_dense}[family];
         }
         RemoteViews views = new RemoteViews(context.getPackageName(), layout);
-        views.setInt(dense ? R.id.widget_content : R.id.widget_root, "setBackgroundResource", palette.paperDrawable);
+        views.setInt(nextOnly || countdown || timetable || overview ? R.id.widget_root : dense ? R.id.widget_content : R.id.widget_root,
+                "setBackgroundResource", palette.paperDrawable);
         if (rail && !WidgetAppearance.glass(context, id, plan)) {
             String mode = WidgetAppearance.mode(context, id);
             views.setInt(dense ? R.id.widget_content : R.id.widget_root, "setBackgroundResource",
@@ -50,6 +59,8 @@ final class WidgetRenderer {
         int pad = WidgetActivityLayout.dp(context, height < 200 || scale > 1.3f ? 12 : 16);
         int verticalPad = WidgetActivityLayout.dp(context, 8);
         views.setViewPadding(R.id.widget_content, pad, verticalPad, pad, verticalPad);
+        if (nextOnly) views.setViewPadding(R.id.widget_content, pad, WidgetActivityLayout.dp(context, 2), pad, WidgetActivityLayout.dp(context, 2));
+        if (overview) views.setViewPadding(R.id.widget_content, pad, WidgetActivityLayout.dp(context, 8), pad, WidgetActivityLayout.dp(context, 4));
         if (family == 2 && height < 170) views.setViewPadding(R.id.widget_content, WidgetActivityLayout.dp(context, 12), WidgetActivityLayout.dp(context, 8), WidgetActivityLayout.dp(context, 12), WidgetActivityLayout.dp(context, 8));
         views.setTextColor(R.id.widget_title, palette.primary);
         int[] icons = {R.drawable.widget_icon_clock, R.drawable.widget_icon_sunrise, R.drawable.widget_icon_book, R.drawable.widget_icon_repeat, R.drawable.widget_icon_book};
@@ -57,6 +68,7 @@ final class WidgetRenderer {
         views.setInt(R.id.widget_icon, "setColorFilter", palette.primary);
         views.setInt(R.id.widget_configure, "setColorFilter", palette.muted);
         views.setViewVisibility(R.id.widget_icon, width / scale < 160 ? View.GONE : View.VISIBLE);
+        if (overview || timetable) views.setViewVisibility(R.id.widget_icon, View.GONE);
         Intent configure = new Intent(context, WidgetConfigurationActivity.class).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
         views.setOnClickPendingIntent(R.id.widget_configure, PendingIntent.getActivity(context, id, configure, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         views.setContentDescription(R.id.widget_configure, context.getString(R.string.widget_configure));
@@ -65,13 +77,25 @@ final class WidgetRenderer {
         }
         try {
             if (plan.optInt("version") != 2 || now < plan.optLong("updatedAt") - 300000) throw new IllegalStateException();
-            if (family == 0) prayer(context, views, plan, id, now, palette, width, height, scale, rail);
+            if (nextOnly || countdown) nextPrayer(context, views, plan, id, now, palette, width, height, scale, countdown);
+            else if (timetable) timetable(context, views, plan, id, now, palette, width, height, scale);
+            else if (overview) overview(context, views, plan, id, now, palette);
+            else if (family == 0) prayer(context, views, plan, id, now, palette, width, height, scale, rail);
             else if (family == 1) routines(context, views, plan, id, now, palette, height, scale);
             else reading(context, views, plan, family, id, now, palette, width, height, scale);
         } catch (Exception ignored) {
             int[] titles = {R.string.widget_prayers, R.string.widget_wirds, R.string.widget_quran, R.string.widget_tasbih, R.string.widget_hadith};
             views.setTextViewText(R.id.widget_title, context.getString(titles[family]));
-            if (family == 1) {
+            if (nextOnly || countdown || timetable || overview) {
+                views.setTextViewText(R.id.widget_title, context.getString(timetable ? R.string.widget_prayer_timetable : countdown ? R.string.widget_prayer_countdown : R.string.widget_next_prayer));
+                views.setTextViewText(R.id.widget_body, context.getString(R.string.widget_prayer_refresh));
+                views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, 14);
+                views.setViewVisibility(R.id.widget_body, View.VISIBLE);
+                views.setViewVisibility(R.id.widget_details, View.GONE);
+                views.setViewVisibility(R.id.widget_progress, View.GONE);
+                if (timetable) for (int row : TIMETABLE_ROWS) views.setViewVisibility(row, View.GONE);
+                if (overview) views.setViewVisibility(R.id.widget_prayer_row, View.GONE);
+            } else if (family == 1) {
                 int[] labels = {R.string.widget_morning, R.string.widget_evening, R.string.widget_sleep, R.string.widget_quran_short};
                 for (int i = 0; i < 4; i++) {
                     views.setTextViewText(ROUTINE_LABELS[i], context.getString(labels[i]));
@@ -99,12 +123,238 @@ final class WidgetRenderer {
         return views;
     }
 
-    private static void prayer(Context context, RemoteViews views, JSONObject plan, int id, long now, WidgetAppearance.Palette palette, int width, int height, float scale, boolean rail) throws Exception {
-        JSONObject today = null, next = null;
+    private static void overview(Context context, RemoteViews views, JSONObject plan, int id, long now,
+            WidgetAppearance.Palette palette) throws Exception {
         JSONArray days = plan.getJSONArray("prayerDays");
+        JSONObject today = null, next = null, previous = null;
+        int todayIndex = -1;
+        for (int d = 0; d < days.length(); d++) {
+            JSONObject day = days.getJSONObject(d);
+            if (WidgetPolicy.active(day.getLong("from"), day.getLong("until"), now)) { today = day; todayIndex = d; }
+            JSONArray prayers = day.getJSONArray("prayers");
+            for (int p = 0; p < prayers.length(); p++) {
+                JSONObject prayer = prayers.getJSONObject(p);
+                long at = prayer.getLong("at");
+                if (at > now && (next == null || at < next.getLong("at"))) next = prayer;
+                if (at <= now && (previous == null || at > previous.getLong("at"))) previous = prayer;
+            }
+        }
+        if (today == null || next == null || now >= days.getJSONObject(6).getLong("until")) throw new IllegalStateException();
+        JSONObject scheduleDay = next.getLong("at") >= today.getLong("until") && todayIndex + 1 < days.length()
+                ? days.getJSONObject(todayIndex + 1) : today;
+        String mode = WidgetAppearance.mode(context, id);
+        int pill = mode.equals("light") ? R.drawable.widget_tile_light
+                : mode.equals("dark") ? R.drawable.widget_tile_dark : R.drawable.widget_tile_midnight;
+        views.setInt(R.id.widget_countdown_pill, "setBackgroundResource", pill);
+        views.setInt(R.id.widget_date_icon, "setColorFilter", palette.primary);
+        views.setInt(R.id.widget_location_icon, "setColorFilter", palette.muted);
+        views.setInt(R.id.widget_remaining_icon, "setColorFilter", palette.primary);
+        boolean hijri = "hijri".equals(context.getSharedPreferences("azkar_widget_instances", 0).getString("calendar-" + id, "gregorian"));
+        views.setTextViewText(R.id.widget_title, hijri ? scheduleDay.optString("hijriDate", context.getString(R.string.widget_refresh)) : scheduleDay.getString("date"));
+        views.setTextColor(R.id.widget_title, palette.foreground);
+        views.setTextViewText(R.id.widget_subtitle, plan.getString("location"));
+        views.setTextViewText(R.id.widget_next_label, context.getString(R.string.widget_next_prayer) + " · " + next.getString("label"));
+        views.setTextColor(R.id.widget_next_label, palette.primary);
+        views.setTextViewText(R.id.widget_body, next.getString("time"));
+        long minutes = Math.max(1, (next.getLong("at") - now + 59999) / 60000);
+        java.util.Locale locale = context.getResources().getConfiguration().getLocales().get(0);
+        android.icu.text.MeasureFormat measure = android.icu.text.MeasureFormat.getInstance(locale, android.icu.text.MeasureFormat.FormatWidth.SHORT);
+        String duration = minutes >= 60
+                ? measure.formatMeasures(new android.icu.util.Measure(minutes / 60, android.icu.util.MeasureUnit.HOUR),
+                        new android.icu.util.Measure(minutes % 60, android.icu.util.MeasureUnit.MINUTE))
+                : measure.format(new android.icu.util.Measure(minutes, android.icu.util.MeasureUnit.MINUTE));
+        views.setTextViewText(R.id.widget_details, context.getString(R.string.widget_left_after, duration));
+        views.setTextColor(R.id.widget_details, palette.primary);
+        JSONArray prayers = scheduleDay.getJSONArray("prayers");
+        for (int i = 0; i < 5; i++) {
+            JSONObject prayer = prayers.getJSONObject(i);
+            boolean selected = next.getLong("at") == prayer.getLong("at");
+            views.setTextViewText(PRAYER_LABELS[i], prayer.getString("label"));
+            views.setTextViewText(PRAYER_TIMES[i], prayerTimeLabel(prayer.getString("time"), true));
+            views.setTextColor(PRAYER_LABELS[i], selected ? palette.onPrimary : palette.foreground);
+            views.setTextColor(PRAYER_TIMES[i], selected ? palette.onPrimary : palette.foreground);
+            views.setInt(PRAYER_ICONS[i], "setColorFilter", selected ? palette.onPrimary : palette.primary);
+            if (selected) views.setInt(PRAYER_CELLS[i], "setBackgroundResource", palette.selectedDrawable);
+            views.setContentDescription(PRAYER_CELLS[i], prayer.getString("label") + ", " + prayer.getString("time")
+                    + (selected ? ", " + context.getString(R.string.widget_next) : ""));
+            open(context, views, PRAYER_CELLS[i], id, prayer.getString("route"));
+        }
+        if (previous != null && next.getLong("at") > previous.getLong("at")) {
+            long total = next.getLong("at") - previous.getLong("at");
+            int progress = (int) Math.max(0, Math.min(10000, (now - previous.getLong("at")) * 10000 / total));
+            views.setImageViewResource(R.id.widget_progress_fill, locale.getLanguage().equals("ar") ? R.drawable.widget_progress_rtl : R.drawable.widget_progress_ltr);
+            views.setInt(R.id.widget_progress_fill, "setImageLevel", progress);
+            views.setInt(R.id.widget_progress_fill, "setColorFilter", palette.primary);
+            views.setInt(R.id.widget_progress_track, "setColorFilter", palette.track);
+            views.setViewVisibility(R.id.widget_progress, View.VISIBLE);
+        } else views.setViewVisibility(R.id.widget_progress, View.GONE);
+        views.setContentDescription(R.id.widget_root, context.getString(R.string.widget_next_prayer) + ", " + next.getString("label") + ", " + next.getString("time"));
+        open(context, views, R.id.widget_root, id, next.getString("route"));
+    }
+
+    private static void timetable(Context context, RemoteViews views, JSONObject plan, int id, long now,
+            WidgetAppearance.Palette palette, int width, int height, float scale) throws Exception {
+        JSONArray days = plan.getJSONArray("prayerDays");
+        JSONObject today = null, next = null, previous = null;
+        int todayIndex = -1;
+        for (int d = 0; d < days.length(); d++) {
+            JSONObject day = days.getJSONObject(d);
+            if (WidgetPolicy.active(day.getLong("from"), day.getLong("until"), now)) { today = day; todayIndex = d; }
+            JSONArray prayers = day.getJSONArray("prayers");
+            for (int p = 0; p < prayers.length(); p++) {
+                JSONObject prayer = prayers.getJSONObject(p);
+                long at = prayer.getLong("at");
+                if (at > now && (next == null || at < next.getLong("at"))) next = prayer;
+                if (at <= now && (previous == null || at > previous.getLong("at"))) previous = prayer;
+            }
+        }
+        if (today == null || next == null || now >= days.getJSONObject(6).getLong("until")) throw new IllegalStateException();
+        JSONObject scheduleDay = next.getLong("at") >= today.getLong("until") && todayIndex + 1 < days.length()
+                ? days.getJSONObject(todayIndex + 1) : today;
+        boolean compact = height < 208 * scale || width / scale < 300;
+        views.setTextViewText(R.id.widget_details, plan.getString("location"));
+        boolean hijri = "hijri".equals(context.getSharedPreferences("azkar_widget_instances", 0).getString("calendar-" + id, "gregorian"));
+        views.setTextViewText(R.id.widget_title, hijri ? scheduleDay.optString("hijriDate", context.getString(R.string.widget_refresh)) : scheduleDay.getString("date"));
+        views.setTextColor(R.id.widget_title, palette.foreground);
+        views.setInt(R.id.widget_date_icon, "setColorFilter", palette.primary);
+        views.setInt(R.id.widget_location_icon, "setColorFilter", palette.muted);
+        views.setViewVisibility(R.id.widget_details, compact ? View.GONE : View.VISIBLE);
+        views.setViewVisibility(R.id.widget_location_icon, compact ? View.GONE : View.VISIBLE);
+        views.setContentDescription(R.id.widget_root, context.getString(R.string.widget_prayer_timetable) + ", " + plan.getString("location"));
+        if (compact) {
+            for (int row : TIMETABLE_ROWS) views.setViewVisibility(row, View.GONE);
+            views.setTextViewText(R.id.widget_body, context.getString(R.string.widget_next_prayer) + " · " + next.getString("label") + "\n" + next.getString("time"));
+            views.setViewVisibility(R.id.widget_body, View.VISIBLE);
+            views.setViewVisibility(R.id.widget_progress, View.GONE);
+            open(context, views, R.id.widget_root, id, next.getString("route"));
+            return;
+        }
+        views.setViewVisibility(R.id.widget_body, View.GONE);
+        for (int row : TIMETABLE_ROWS) views.setViewVisibility(row, View.VISIBLE);
+        String mode = WidgetAppearance.mode(context, id);
+        int band = mode.equals("light") ? R.drawable.widget_timetable_band_light
+                : mode.equals("dark") ? R.drawable.widget_timetable_band_dark : R.drawable.widget_timetable_band_midnight;
+        int active = mode.equals("light") ? R.drawable.widget_timetable_active_light
+                : mode.equals("dark") ? R.drawable.widget_timetable_active_dark : R.drawable.widget_timetable_active_midnight;
+        views.setInt(R.id.timetable_row_1, "setBackgroundResource", band);
+        views.setInt(R.id.timetable_row_3, "setBackgroundResource", band);
+        JSONArray prayers = scheduleDay.getJSONArray("prayers");
+        JSONObject sunrise = scheduleDay.optJSONObject("sunrise");
+        for (int i = 0; i < 8; i++) {
+            JSONObject item = switch (i) {
+                case 0 -> prayers.getJSONObject(0);
+                case 1 -> prayers.getJSONObject(2);
+                case 2 -> sunrise;
+                case 3 -> prayers.getJSONObject(3);
+                case 4 -> scheduleDay.has("duha") ? new JSONObject(scheduleDay.getJSONObject("duha").toString())
+                        .put("label", context.getString(R.string.widget_duha)).put("route", "#/home") : null;
+                case 5 -> prayers.getJSONObject(4);
+                case 6 -> prayers.getJSONObject(1);
+                default -> new JSONObject().put("label", context.getString(R.string.widget_left))
+                        .put("time", Math.max(1, (next.getLong("at") - now + 59999) / 60000) + " " + context.getString(R.string.widget_minutes_short))
+                        .put("route", next.getString("route"));
+            };
+            if (item == null) {
+                views.setViewVisibility(TIMETABLE_CELLS[i], View.INVISIBLE);
+                continue;
+            }
+            views.setViewVisibility(TIMETABLE_CELLS[i], View.VISIBLE);
+            boolean selected = i != 7 && next.getLong("at") == item.getLong("at") && i != 2;
+            views.setTextViewText(TIMETABLE_LABELS[i], item.getString("label"));
+            views.setTextViewText(TIMETABLE_TIMES[i], item.getString("time"));
+            views.setTextColor(TIMETABLE_LABELS[i], selected ? palette.onPrimary : i == 7 ? palette.primary : palette.foreground);
+            views.setTextColor(TIMETABLE_TIMES[i], selected ? palette.onPrimary : i == 7 ? palette.primary : palette.foreground);
+            views.setInt(TIMETABLE_ICONS[i], "setColorFilter", selected ? palette.onPrimary : palette.primary);
+            if (selected) views.setInt(TIMETABLE_CELLS[i], "setBackgroundResource", active);
+            views.setContentDescription(TIMETABLE_CELLS[i], item.getString("label") + ", " + item.getString("time")
+                    + (selected ? ", " + context.getString(R.string.widget_next) : ""));
+            open(context, views, TIMETABLE_CELLS[i], id, item.getString("route"));
+        }
+        if (previous != null && next.getLong("at") > previous.getLong("at")) {
+            long elapsed = now - previous.getLong("at"), total = next.getLong("at") - previous.getLong("at");
+            int progress = (int) Math.max(0, Math.min(10000, elapsed * 10000 / total));
+            views.setImageViewResource(R.id.widget_progress_fill, plan.getString("language").equals("ar") ? R.drawable.widget_progress_rtl : R.drawable.widget_progress_ltr);
+            views.setInt(R.id.widget_progress_fill, "setImageLevel", progress);
+            views.setInt(R.id.widget_progress_fill, "setColorFilter", palette.primary);
+            views.setInt(R.id.widget_progress_track, "setColorFilter", palette.track);
+            views.setViewVisibility(R.id.widget_progress, View.VISIBLE);
+        } else views.setViewVisibility(R.id.widget_progress, View.GONE);
+        open(context, views, R.id.widget_root, id, next.getString("route"));
+    }
+
+    private static void nextPrayer(Context context, RemoteViews views, JSONObject plan, int id, long now, WidgetAppearance.Palette palette, int width, int height, float scale, boolean countdown) throws Exception {
+        JSONArray days = plan.getJSONArray("prayerDays");
+        JSONObject today = null, next = null, previous = null;
         for (int d = 0; d < days.length(); d++) {
             JSONObject day = days.getJSONObject(d);
             if (WidgetPolicy.active(day.getLong("from"), day.getLong("until"), now)) today = day;
+            JSONArray prayers = day.getJSONArray("prayers");
+            for (int p = 0; p < prayers.length(); p++) {
+                JSONObject prayer = prayers.getJSONObject(p);
+                long at = prayer.getLong("at");
+                if (at > now && (next == null || at < next.getLong("at"))) next = prayer;
+                if (at <= now
+                        && (previous == null || at > previous.getLong("at"))) previous = prayer;
+            }
+        }
+        if (today == null || next == null || now >= days.getJSONObject(6).getLong("until")) throw new IllegalStateException();
+        String name = next.getString("label");
+        if (next.getLong("at") >= today.getLong("until")) name = context.getString(R.string.widget_tomorrow, name);
+        String time = next.getString("time");
+        long minutes = Math.max(1, (next.getLong("at") - now + 59999) / 60000);
+        java.util.Locale locale = context.getResources().getConfiguration().getLocales().get(0);
+        android.icu.text.MeasureFormat measure = android.icu.text.MeasureFormat.getInstance(locale, android.icu.text.MeasureFormat.FormatWidth.SHORT);
+        String duration = minutes >= 60
+                ? measure.formatMeasures(new android.icu.util.Measure(minutes / 60, android.icu.util.MeasureUnit.HOUR),
+                        new android.icu.util.Measure(minutes % 60, android.icu.util.MeasureUnit.MINUTE))
+                : measure.format(new android.icu.util.Measure(minutes, android.icu.util.MeasureUnit.MINUTE));
+        String remaining = context.getString(R.string.widget_remaining, duration);
+        views.setTextViewText(R.id.widget_title, name);
+        views.setTextViewText(R.id.widget_body, time);
+        views.setTextViewText(R.id.widget_details, remaining);
+        views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, countdown ? 28 : 20);
+        if (!countdown) views.setTextViewTextSize(R.id.widget_details, TypedValue.COMPLEX_UNIT_SP, 10);
+        if (countdown) {
+            String mode = WidgetAppearance.mode(context, id);
+            views.setInt(R.id.widget_countdown_pill, "setBackgroundResource",
+                    mode.equals("light") ? R.drawable.widget_countdown_pill_light
+                            : mode.equals("dark") ? R.drawable.widget_countdown_pill_dark : R.drawable.widget_countdown_pill_midnight);
+            views.setInt(R.id.widget_remaining_icon, "setColorFilter", palette.primary);
+        }
+        views.setContentDescription(R.id.widget_root, context.getString(R.string.widget_next_prayer) + ", " + name + ", " + time + ", " + remaining);
+        boolean compact = scale > 1.3f || width / scale < 160 || height < (countdown ? 140 : 84) * scale;
+        if (compact) {
+            views.setViewVisibility(R.id.widget_title, View.GONE);
+            views.setViewVisibility(R.id.widget_icon, View.GONE);
+            views.setViewVisibility(R.id.widget_details, View.GONE);
+            if (countdown) views.setViewVisibility(R.id.widget_countdown_pill, View.GONE);
+            views.setTextViewText(R.id.widget_body, name + "\n" + time);
+            views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, 14);
+            views.setInt(R.id.widget_body, "setMaxLines", 2);
+            views.setViewVisibility(R.id.widget_progress, View.GONE);
+            open(context, views, R.id.widget_root, id, next.getString("route"));
+            return;
+        }
+        views.setInt(R.id.widget_body, "setMaxLines", 1);
+        if (previous != null && next.getLong("at") > previous.getLong("at")) {
+            long elapsed = now - previous.getLong("at"), total = next.getLong("at") - previous.getLong("at");
+            int progress = (int) Math.max(0, Math.min(10000, elapsed * 10000 / total));
+            views.setImageViewResource(R.id.widget_progress_fill, locale.getLanguage().equals("ar") ? R.drawable.widget_progress_rtl : R.drawable.widget_progress_ltr);
+            views.setInt(R.id.widget_progress_fill, "setImageLevel", progress);
+            views.setInt(R.id.widget_progress_fill, "setColorFilter", palette.primary);
+            views.setInt(R.id.widget_progress_track, "setColorFilter", palette.track);
+            views.setViewVisibility(R.id.widget_progress, View.VISIBLE);
+        } else views.setViewVisibility(R.id.widget_progress, View.GONE);
+        open(context, views, R.id.widget_root, id, next.getString("route"));
+    }
+
+    private static void prayer(Context context, RemoteViews views, JSONObject plan, int id, long now, WidgetAppearance.Palette palette, int width, int height, float scale, boolean rail) throws Exception {
+        JSONObject today = null, next = null;
+        int todayIndex = -1;
+        JSONArray days = plan.getJSONArray("prayerDays");
+        for (int d = 0; d < days.length(); d++) {
+            JSONObject day = days.getJSONObject(d);
+            if (WidgetPolicy.active(day.getLong("from"), day.getLong("until"), now)) { today = day; todayIndex = d; }
             JSONArray prayers = day.getJSONArray("prayers");
             for (int p = 0; p < prayers.length(); p++) {
                 JSONObject prayer = prayers.getJSONObject(p);
@@ -113,16 +363,19 @@ final class WidgetRenderer {
         }
         if (today == null || next == null || now >= days.getJSONObject(6).getLong("until")) throw new IllegalStateException();
         boolean tiny = height < 140 * scale;
-        JSONArray prayers = today.getJSONArray("prayers");
+        JSONObject scheduleDay = next.getLong("at") >= today.getLong("until") && todayIndex + 1 < days.length()
+                ? days.getJSONObject(todayIndex + 1) : today;
+        JSONArray prayers = scheduleDay.getJSONArray("prayers");
         int outerInset = WidgetActivityLayout.dp(context, height < 200 || scale > 1.3f ? 12 : 16);
         int cellInset = WidgetActivityLayout.dp(context, 2);
         // Match Android's separately rounded margins/padding and use the
         // smallest weighted cell's actual pixel allowance.
         int cellPixels = (WidgetActivityLayout.dp(context, width) - 2 * outerInset - 10 * cellInset) / 5 - 2 * cellInset;
         float cellWidth = cellPixels / context.getResources().getDisplayMetrics().density;
-        float labelSize = prayerTextSize(context, prayers, false, rail, rail ? 13 : 14, cellWidth, false);
-        float timeSize = prayerTextSize(context, prayers, true, true, rail ? 14 : 16, cellWidth, rail);
-        boolean full = height >= (rail ? 96 : 200 * scale) && width / scale >= 300 && labelSize >= 12 && timeSize >= 12;
+        float labelSize = prayerTextSize(context, prayers, false, false, rail ? 11 : 14, cellWidth, false);
+        float timeSize = prayerTextSize(context, prayers, true, true, rail ? 12 : 16, cellWidth, rail);
+        boolean full = height >= (rail ? 80 : 200 * scale) && width / scale >= 300
+                && labelSize >= (rail ? 10 : 12) && timeSize >= (rail ? 10 : 12);
         // RemoteViews can reapply the same layout after a font/size change.
         views.setViewVisibility(R.id.widget_header, View.VISIBLE);
         views.setViewPadding(R.id.widget_body, 0, 0, 0, 0);
@@ -162,14 +415,13 @@ final class WidgetRenderer {
         views.setViewVisibility(R.id.widget_prayer_row, full ? View.VISIBLE : View.GONE);
         views.setViewVisibility(R.id.widget_details, height >= 210 * scale ? View.VISIBLE : View.GONE);
         if (rail) {
-            views.setViewVisibility(R.id.widget_header, full || tiny && scale > 1.3f ? View.GONE : View.VISIBLE);
+            views.setViewVisibility(R.id.widget_header, full ? View.GONE : View.VISIBLE);
             views.setViewVisibility(R.id.widget_subtitle, View.GONE);
             views.setViewVisibility(R.id.widget_location_icon, View.GONE);
             views.setViewVisibility(R.id.widget_prayer_main, full ? View.GONE : View.VISIBLE);
-            boolean footer = height >= 160 * scale;
-            views.setViewVisibility(R.id.widget_rail_footer, footer ? View.VISIBLE : View.GONE);
-            views.setViewVisibility(R.id.widget_details, footer ? View.VISIBLE : View.GONE);
-            views.setViewVisibility(R.id.widget_configure, footer ? View.VISIBLE : View.GONE);
+            views.setViewVisibility(R.id.widget_rail_footer, View.GONE);
+            views.setViewVisibility(R.id.widget_details, View.GONE);
+            views.setViewVisibility(R.id.widget_configure, View.GONE);
         }
         boolean hijri = "hijri".equals(context.getSharedPreferences("azkar_widget_instances", 0).getString("calendar-" + id, "gregorian"));
         views.setTextViewText(R.id.widget_details, hijri ? today.optString("hijriDate", context.getString(R.string.widget_refresh)) : today.getString("date"));
@@ -180,16 +432,16 @@ final class WidgetRenderer {
             views.setTextViewText(PRAYER_TIMES[p], prayerTimeLabel(prayer.getString("time"), rail));
             views.setTextViewTextSize(PRAYER_LABELS[p], TypedValue.COMPLEX_UNIT_SP, labelSize);
             views.setTextViewTextSize(PRAYER_TIMES[p], TypedValue.COMPLEX_UNIT_SP, timeSize);
-            views.setTextColor(PRAYER_LABELS[p], selected ? palette.primary : palette.muted);
-            views.setTextColor(PRAYER_TIMES[p], rail && selected ? palette.primary : palette.foreground);
+            views.setTextColor(PRAYER_LABELS[p], selected ? (rail ? palette.onPrimary : palette.primary) : palette.foreground);
+            views.setTextColor(PRAYER_TIMES[p], rail && selected ? palette.onPrimary : palette.foreground);
             views.setInt(PRAYER_CELLS[p], "setBackgroundResource", selected ? (rail ? palette.selectedDrawable : palette.tileDrawable) : android.R.color.transparent);
             views.setViewVisibility(PRAYER_MARKERS[p], selected && !rail ? View.VISIBLE : View.GONE);
             views.setImageViewResource(PRAYER_MARKERS[p], R.drawable.widget_prayer_indicator);
             views.setInt(PRAYER_MARKERS[p], "setBackgroundColor", android.graphics.Color.TRANSPARENT);
             views.setInt(PRAYER_MARKERS[p], "setColorFilter", palette.primary);
             if (rail) {
-                views.setInt(PRAYER_ICONS[p], "setColorFilter", selected ? palette.primary : palette.muted);
-                views.setViewVisibility(PRAYER_NEXT[p], selected ? View.VISIBLE : View.GONE);
+                views.setInt(PRAYER_ICONS[p], "setColorFilter", selected ? palette.onPrimary : palette.foreground);
+                views.setViewVisibility(PRAYER_NEXT[p], View.GONE);
                 views.setImageViewResource(PRAYER_NEXT[p], plan.getString("language").equals("ar") ? R.drawable.widget_icon_previous : R.drawable.widget_icon_next);
                 views.setInt(PRAYER_NEXT[p], "setColorFilter", palette.primary);
                 views.setInt(PRAYER_NEXT[p], "setBackgroundResource", palette.selectedDrawable);
@@ -365,4 +617,9 @@ final class WidgetRenderer {
     private static final int[] PRAYER_CELLS = {R.id.prayer_cell_0, R.id.prayer_cell_1, R.id.prayer_cell_2, R.id.prayer_cell_3, R.id.prayer_cell_4};
     private static final int[] PRAYER_LABELS = {R.id.prayer_label_0, R.id.prayer_label_1, R.id.prayer_label_2, R.id.prayer_label_3, R.id.prayer_label_4};
     private static final int[] PRAYER_TIMES = {R.id.prayer_time_0, R.id.prayer_time_1, R.id.prayer_time_2, R.id.prayer_time_3, R.id.prayer_time_4};
+    private static final int[] TIMETABLE_ROWS = {R.id.timetable_row_0, R.id.timetable_row_1, R.id.timetable_row_2, R.id.timetable_row_3};
+    private static final int[] TIMETABLE_CELLS = {R.id.timetable_cell_0, R.id.timetable_cell_1, R.id.timetable_cell_2, R.id.timetable_cell_3, R.id.timetable_cell_4, R.id.timetable_cell_5, R.id.timetable_cell_6, R.id.timetable_cell_7};
+    private static final int[] TIMETABLE_LABELS = {R.id.timetable_label_0, R.id.timetable_label_1, R.id.timetable_label_2, R.id.timetable_label_3, R.id.timetable_label_4, R.id.timetable_label_5, R.id.timetable_label_6, R.id.timetable_label_7};
+    private static final int[] TIMETABLE_TIMES = {R.id.timetable_time_0, R.id.timetable_time_1, R.id.timetable_time_2, R.id.timetable_time_3, R.id.timetable_time_4, R.id.timetable_time_5, R.id.timetable_time_6, R.id.timetable_time_7};
+    private static final int[] TIMETABLE_ICONS = {R.id.timetable_icon_0, R.id.timetable_icon_1, R.id.timetable_icon_2, R.id.timetable_icon_3, R.id.timetable_icon_4, R.id.timetable_icon_5, R.id.timetable_icon_6, R.id.timetable_icon_7};
 }

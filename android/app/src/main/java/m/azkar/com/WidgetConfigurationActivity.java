@@ -30,7 +30,7 @@ public class WidgetConfigurationActivity extends Activity {
         int id = getIntent().getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID);
         AppWidgetProviderInfo info = AppWidgetManager.getInstance(this).getAppWidgetInfo(id);
         if (info == null || !getPackageName().equals(info.provider.getPackageName())) { finish(); return; }
-        boolean prayers = PrayerWidget.class.getName().equals(info.provider.getClassName()) || PrayerRailWidget.class.getName().equals(info.provider.getClassName());
+        boolean prayers = PrayerWidget.class.getName().equals(info.provider.getClassName()) || PrayerRailWidget.class.getName().equals(info.provider.getClassName()) || NextPrayerWidget.class.getName().equals(info.provider.getClassName()) || PrayerCountdownWidget.class.getName().equals(info.provider.getClassName()) || PrayerTimetableWidget.class.getName().equals(info.provider.getClassName());
         String language = WidgetPlanStore.read(this).optString("language", getResources().getConfiguration().getLocales().get(0).getLanguage());
         localized = WidgetAppearance.localized(this, language);
         palette = WidgetAppearance.palette(this, id);
@@ -72,8 +72,14 @@ public class WidgetConfigurationActivity extends Activity {
         apply.setOnClickListener(view -> {
             android.content.SharedPreferences.Editor edit = prefs.edit();
             for (Section item : sections) edit.putString(item.key + "-" + id, selected(item));
-            edit.apply();
-            WidgetProvider.refreshAll(this);
+            if (!edit.commit()) {
+                android.widget.Toast.makeText(this, localized.getString(R.string.widget_save_failed), android.widget.Toast.LENGTH_LONG).show();
+                return;
+            }
+            if (!WidgetProvider.refreshOne(this, id)) {
+                android.widget.Toast.makeText(this, localized.getString(R.string.widget_save_failed), android.widget.Toast.LENGTH_LONG).show();
+                return;
+            }
             setResult(RESULT_OK, new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id));
             finish();
         });
