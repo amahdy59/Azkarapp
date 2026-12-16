@@ -30,13 +30,13 @@ The Masbaha browser suite checks selector position and height at 390×844. The H
 
 ## Commands run
 
-| Command | Result |
-| ------- | ------ |
-| Focused Vitest, three files | 48 tests passed |
-| Prettier check of changed code and tests | Passed |
-| `git diff --check` | Passed |
-| Masbaha ordinary viewport browser case, Chromium | Passed |
-| Home corner disclosure browser case, Chromium | Disclosure geometry passed; later existing city-caption expectation failed |
+| Command                                          | Result                                                                     |
+| ------------------------------------------------ | -------------------------------------------------------------------------- |
+| Focused Vitest, three files                      | 48 tests passed                                                            |
+| Prettier check of changed code and tests         | Passed                                                                     |
+| `git diff --check`                               | Passed                                                                     |
+| Masbaha ordinary viewport browser case, Chromium | Passed                                                                     |
+| Home corner disclosure browser case, Chromium    | Disclosure geometry passed; later existing city-caption expectation failed |
 
 ## Visual/manual evidence
 

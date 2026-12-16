@@ -30,13 +30,13 @@ The morning browser case asserts two cells, excludes duplicate Fajr, verifies th
 
 ## Commands run
 
-| Command | Result |
-| ------- | ------ |
-| `pnpm typecheck` | Passed |
-| Focused Vitest | 27 tests passed |
+| Command                                     | Result                                                             |
+| ------------------------------------------- | ------------------------------------------------------------------ |
+| `pnpm typecheck`                            | Passed                                                             |
+| Focused Vitest                              | 27 tests passed                                                    |
 | Morning Home browser case, desktop Chromium | Passed, including phone, tablet, desktop and 320px enlarged checks |
-| Prettier on affected source and test | Passed |
-| `git diff --check` | Passed |
+| Prettier on affected source and test        | Passed                                                             |
+| `git diff --check`                          | Passed                                                             |
 
 ## Visual/manual evidence
 
