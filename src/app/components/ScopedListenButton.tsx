@@ -25,8 +25,8 @@ export function ScopedListenButton({
     : unavailable
       ? t(language, "audioPlayer.retryListen")
       : isLoading
-      ? t(language, "audioPlayer.loading")
-      : t(language, "reader.listenCurrent");
+        ? t(language, "audioPlayer.loading")
+        : t(language, "reader.listenCurrent");
 
   return (
     <button

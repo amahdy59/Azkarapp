@@ -19,9 +19,18 @@ describe("FridaySalawatScreen", () => {
     await user.click(listen);
     expect(requestAudioModule).toHaveBeenCalledOnce();
     rerender(
-      <FridaySalawatScreen language="en" direction="ltr" onBack={vi.fn()} requestAudioModule={requestAudioModule} audioModuleError />,
+      <FridaySalawatScreen
+        language="en"
+        direction="ltr"
+        onBack={vi.fn()}
+        requestAudioModule={requestAudioModule}
+        audioModuleError
+      />,
     );
-    expect(await screen.findByRole("button", { name: /try listening again/i })).not.toHaveAttribute("aria-busy", "true");
+    expect(await screen.findByRole("button", { name: /try listening again/i })).not.toHaveAttribute(
+      "aria-busy",
+      "true",
+    );
     await user.click(listen);
     expect(requestAudioModule).toHaveBeenCalledTimes(2);
   });
