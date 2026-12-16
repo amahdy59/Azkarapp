@@ -35,7 +35,7 @@ describe("Hamad Al-Durailem verified recordings and word timings", () => {
       expect(variant.reviewStatus).toBe("approved");
       expect(variant.mimeType).toBe("audio/mpeg");
       expect(variant.embeddedRepetitions).toBe(1);
-      expect(variant.relativePath).toMatch(/^dua\/hamad-al-durailem\/v[12]\/\d+\.mp3$/);
+      expect(variant.relativePath).toMatch(/^audio\/devotional\/.+\/hamad-al-durailem\/[a-f0-9]{64}\.mp3$/);
       const resolution = resolveAudioAssetById(asset.id)!;
       expect(resolution.availableVoiceIds).toContain("hamad-al-durailem");
       expect(resolution.availableVoiceIds).toContain(asset.defaultVoiceId);
