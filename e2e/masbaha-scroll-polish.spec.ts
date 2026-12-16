@@ -123,6 +123,12 @@ for (const language of ["ar", "en"] as const) {
             clearance,
           );
         const reading = page.locator(".masbaha-reading");
+        if (width === 390) {
+          const selector = await page.getByTestId("counter-zikr-filter").boundingBox();
+          const area = await reading.boundingBox();
+          expect(selector!.y - area!.y).toBeLessThanOrEqual(48);
+          expect(selector!.height).toBeLessThanOrEqual(60);
+        }
         await expect
           .poll(
             () => reading.evaluate((node) => node.scrollHeight - node.clientHeight),

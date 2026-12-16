@@ -173,8 +173,8 @@ async function assertSummary(page: Page, singleLine = false) {
           : [],
     };
   });
-  expect(corner.verticalEdge).toBeCloseTo(1, 0);
-  expect(corner.side).toBeCloseTo(1, 0);
+  expect(corner.verticalEdge).toBeCloseTo(7, 0);
+  expect(corner.side).toBeCloseTo(11, 0);
   expect(corner.width).toBeGreaterThanOrEqual(44);
   expect(corner.height).toBeGreaterThanOrEqual(44);
   expect(corner.symmetry).toBeLessThanOrEqual(1);
