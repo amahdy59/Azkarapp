@@ -113,11 +113,20 @@ test("Home prayer countdown label clears the top progress edge @cross-browser", 
   for (const width of [390, 823]) {
     await page.setViewportSize({ width, height: 900 });
     await page.evaluate(() => document.fonts.ready);
-    const gap = await page.getByTestId("home-prayer-interval").evaluate((card) => {
+    const spacing = await page.getByTestId("home-prayer-interval").evaluate((card) => {
       const label = card.querySelector(".home-prayer-summary-label")!.getBoundingClientRect();
-      return label.top - card.getBoundingClientRect().top;
+      const time = card.querySelector(".home-prayer-summary-countdown")!.getBoundingClientRect();
+      const group = card.querySelector(".home-prayer-remaining")!.getBoundingClientRect();
+      const bounds = card.getBoundingClientRect();
+      return {
+        top: label.top - bounds.top,
+        between: time.top - label.bottom,
+        center: (group.top + group.bottom - bounds.top - bounds.bottom) / 2,
+      };
     });
-    expect(gap).toBeGreaterThanOrEqual(12);
+    expect(spacing.top).toBeGreaterThanOrEqual(12);
+    expect(spacing.between).toBeLessThanOrEqual(3);
+    expect(Math.abs(spacing.center)).toBeLessThanOrEqual(1);
   }
 });
 
