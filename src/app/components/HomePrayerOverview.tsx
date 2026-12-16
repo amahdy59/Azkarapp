@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowCircleRight, CheckCircle2, ChevronDown } from "./icons";
+import { ArrowCircleRight, CheckCircle2, ChevronDown, Sunrise, Sun } from "./icons";
 import { PRAYER_ICON, type PrayerCardModel } from "./PrayerTrackerCards";
 import { formatPrayerTimeLabel } from "../content/prayerTimes";
 import { prayerDisplayName } from "../prayerPresentation";
@@ -52,7 +52,9 @@ export function HomePrayerSummary({
       data-summary-cell="countdown"
     >
       <span className="home-prayer-summary-label">
-        {t(language, compactMobile ? "home.remainingCompact" : "prayerTracking.remainingLabel")}
+        {t(language, compactMobile ? "home.remainingForNextPrayer" : "prayerTracking.remainingLabel", {
+          prayer: nextName,
+        })}
       </span>
       {compactMobile || nextPrayerAt === undefined ? (
         <bdi
@@ -202,6 +204,7 @@ export function HomePrayerOverview({
   onGlass = false,
   location,
   records = [],
+  morningSchedule,
 }: {
   models: readonly PrayerCardModel[];
   language: AppLanguage;
@@ -211,6 +214,7 @@ export function HomePrayerOverview({
   onGlass?: boolean;
   location?: ReactNode;
   records?: readonly PrayerTrackingRecord[];
+  morningSchedule?: { fajr: string; sunrise: string; duha: string } | null;
 }) {
   const individualCards = useMediaQuery("(min-width: 768px)");
   const glassClass = onGlass ? "hero-glass home-glass-surface" : "";
@@ -318,6 +322,29 @@ export function HomePrayerOverview({
           );
         })}
       </div>
+      {morningSchedule && (
+        <div
+          className={`home-morning-times ${glassClass}`}
+          data-testid="home-morning-times"
+          role="group"
+          aria-label={t(language, "home.morningTimes")}
+        >
+          <span>
+            <Sunrise size={17} aria-hidden="true" />
+            {prayerDisplayName("fajr", language, dayKey)}{" "}
+            <bdi>{formatPrayerTimeLabel(morningSchedule.fajr, language === "ar")}</bdi>
+          </span>
+          <span>
+            <Sunrise size={17} aria-hidden="true" />
+            {t(language, "notifications.shrouk")}{" "}
+            <bdi>{formatPrayerTimeLabel(morningSchedule.sunrise, language === "ar")}</bdi>
+          </span>
+          <span>
+            <Sun size={17} aria-hidden="true" />
+            {t(language, "home.duhaStarts")} <bdi>{formatPrayerTimeLabel(morningSchedule.duha, language === "ar")}</bdi>
+          </span>
+        </div>
+      )}
       {location && (
         <div className={`home-prayer-location ${onGlass ? "hero-glass home-glass-surface" : ""}`}>{location}</div>
       )}

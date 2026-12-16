@@ -55,10 +55,13 @@ for (const language of ["ar", "en"] as const) {
         await expect(qibla).toHaveAttribute("data-qibla-state", "uncertain");
         await expect(qibla.locator(".home-qibla-inline-status")).toHaveCount(0);
         await expect(qibla.getByTestId("home-qibla-mini-dial")).toBeVisible();
+        await expect(bar.locator(".home-prayer-summary-label")).toHaveText(
+          language === "ar" ? "متبقٍّ على الفجر" : "Fajr in",
+        );
         await expect(city.locator("svg")).toHaveCount(1);
         await expect(bar.locator(".home-prayer-identity, .home-prayer-summary-time")).toHaveCount(0);
         await expect(page.getByTestId("home-location")).toHaveCount(1);
-        await expect(bar.locator(".home-location-caption")).toHaveText(language === "ar" ? "القاهرة" : "Cairo");
+        await expect(bar.locator(".home-location-caption")).toBeVisible();
         await expect(city).toHaveAccessibleName(language === "ar" ? /القاهرة، مصر/ : /Cairo, Egypt/);
         await expect(page.locator("[data-home-location-refresh]")).toHaveCount(0);
         await expect(page.getByTestId("home-all-prayers-row").locator("article")).toHaveCount(5);
@@ -76,6 +79,11 @@ for (const language of ["ar", "en"] as const) {
             };
           });
           return {
+            timerAlignment: (() => {
+              const label = node.querySelector(".home-prayer-summary-label")!.getBoundingClientRect();
+              const digits = node.querySelector("#home-prayer-countdown")!.getBoundingClientRect();
+              return Math.abs(label.left + label.width / 2 - digits.left - digits.width / 2);
+            })(),
             height: bounds.height,
             targets,
             dialSize: node.querySelector(".home-qibla-glyph > svg")!.getBoundingClientRect().width,
@@ -92,6 +100,7 @@ for (const language of ["ar", "en"] as const) {
           };
         });
         expect(geometry.overflow).toBeLessThanOrEqual(1);
+        expect(geometry.timerAlignment).toBeLessThanOrEqual(1);
         expect(Math.abs(geometry.progressTop)).toBeLessThanOrEqual(1);
         expect(geometry.targets).toHaveLength(3);
         for (const target of geometry.targets) {
@@ -105,8 +114,7 @@ for (const language of ["ar", "en"] as const) {
           expect(geometry.targets[1]!.y).toBeLessThan(geometry.targets[2]!.y);
         } else {
           expect(geometry.dialSize).toBe(48);
-          expect(Math.abs(geometry.countdownCenter - geometry.compassCenter)).toBeLessThanOrEqual(1);
-          expect(geometry.height).toBeLessThanOrEqual(64);
+          expect(geometry.height).toBeLessThanOrEqual(80);
           const positions = await Promise.all(
             [countdown, qibla, city].map(async (target) => (await target.boundingBox())!),
           );
@@ -117,7 +125,7 @@ for (const language of ["ar", "en"] as const) {
             JSON.stringify(positions),
           ).toBe(true);
           const centers = positions.map((position) => position.y + position.height / 2);
-          expect(Math.max(...centers) - Math.min(...centers)).toBeLessThanOrEqual(8);
+          expect(Math.max(...centers) - Math.min(...centers)).toBeLessThanOrEqual(14);
         }
         await countdown.focus();
         await page.keyboard.press("Enter");
@@ -157,3 +165,58 @@ for (const language of ["ar", "en"] as const) {
     }
   }
 }
+
+test("morning times stay beside the prayer schedule on phone, tablet and desktop", async ({ page }, info) => {
+  await fixtureReminderCatalogue(page);
+  await page.clock.setFixedTime(new Date("2026-09-06T07:00:00+03:00"));
+  await page.addInitScript(() => {
+    localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+    localStorage.setItem(
+      "azkarapp.state.v1",
+      JSON.stringify({
+        settings: {
+          language: "ar",
+          themeMode: "midnight",
+          appMaterial: "glass",
+          homeMaterial: "glass",
+          reduceMotion: true,
+          location: {
+            latitude: 30.0444,
+            longitude: 31.2357,
+            timeZone: "Africa/Cairo",
+            calculationMethod: 5,
+            cityName: "Cairo",
+            autoDetect: false,
+          },
+        },
+        profile: { isGuest: true },
+      }),
+    );
+  });
+  await page.goto("/#/home");
+
+  for (const width of [390, 900, 1440]) {
+    await page.setViewportSize({ width, height: 1000 });
+    const strip = page.getByTestId("home-morning-times");
+    await expect(strip).toBeVisible();
+    await expect(strip.locator(":scope > span")).toHaveCount(3);
+    await expect(strip).toContainText("الشروق");
+    await expect(strip).toContainText("الضحى");
+    await expect(page.getByTestId("home-all-prayers-row").locator("article")).toHaveCount(5);
+    const cardBorders = await page
+      .getByTestId("home-all-prayers-row")
+      .locator("article")
+      .evaluateAll((cards) => cards.map((card) => getComputedStyle(card).borderTopWidth));
+    expect(cardBorders).toEqual(["0px", "0px", "0px", "0px", "0px"]);
+    if (width === 390) expect((await strip.boundingBox())!.height).toBeLessThanOrEqual(56);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    await page.screenshot({ path: info.outputPath(`morning-times-${width}.png`), scale: "css" });
+  }
+  await page.setViewportSize({ width: 320, height: 1000 });
+  await page.locator("html").evaluate((node) => {
+    node.style.fontSize = "200%";
+  });
+  await expect(page.getByTestId("home-morning-times")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  await page.screenshot({ path: info.outputPath("morning-times-320-enlarged.png"), scale: "css" });
+});

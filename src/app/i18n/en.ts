@@ -308,6 +308,9 @@ const en = {
   },
   home: {
     remainingCompact: "Left",
+    remainingForNextPrayer: "{prayer} in",
+    morningTimes: "Fajr, sunrise and Duha times",
+    duhaStarts: "Duha ≈",
     hidePrayerTimes: "Hide timings",
     showPrayerTimes: "Show timings",
     prayerRecorded: "Recorded",

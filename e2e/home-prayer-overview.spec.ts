@@ -255,7 +255,7 @@ async function assertLocationFooter(page: Page) {
     await expect(group.getByRole("button")).toHaveCount(1);
     await expect(group.locator("svg")).toHaveCount(1);
     await expect(group.locator(".home-location-pin")).toBeVisible();
-    await expect(group.getByTestId("home-location-caption")).toBeVisible();
+    await expect(group.getByTestId("home-location-caption")).toBeHidden();
     await expect(change).toHaveAccessibleName(/.+/);
     const disclosure = page.getByTestId("home-prayer-disclosure");
     await expect(disclosure.locator(".home-prayer-summary-label")).toBeHidden();
