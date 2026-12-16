@@ -1,0 +1,175 @@
+{
+  "status": "Figma design snapshot including shared architecture reference dimensions; proposed motion values, not measured Android dp",
+  "modes": ["night", "light", "dark"],
+  "colors": {
+    "bg": {
+      "night": "#111D32",
+      "light": "#F8F5EF",
+      "dark": "#1D1E1E"
+    },
+    "surface": {
+      "night": "#17243A",
+      "light": "#F5EFE6",
+      "dark": "#252626"
+    },
+    "raised": {
+      "night": "#202F46",
+      "light": "#EEE6D9",
+      "dark": "#2E2F2F"
+    },
+    "border": {
+      "night": "#72849E",
+      "light": "#8B7C69",
+      "dark": "#818383"
+    },
+    "subtle": {
+      "night": "#35465F",
+      "light": "#D8CCBD",
+      "dark": "#494B4B"
+    },
+    "text": {
+      "night": "#F7F4EF",
+      "light": "#201B17",
+      "dark": "#F6F4EF"
+    },
+    "muted": {
+      "night": "#BBC7D8",
+      "light": "#62574B",
+      "dark": "#C7C6C2"
+    },
+    "gold": {
+      "night": "#E7B552",
+      "light": "#EBC16B",
+      "dark": "#E8B447"
+    },
+    "goldLight": {
+      "night": "#F0C66E",
+      "light": "#805318",
+      "dark": "#F0C66E"
+    },
+    "ink": {
+      "night": "#171B22",
+      "light": "#201B17",
+      "dark": "#1A1A1A"
+    },
+    "track": {
+      "night": "#45566E",
+      "light": "#D8CCBD",
+      "dark": "#555757"
+    },
+    "scrim": {
+      "night": "#091321",
+      "light": "#30251C",
+      "dark": "#101113"
+    },
+    "progressFill": {
+      "night": "#E7B552",
+      "light": "#805318",
+      "dark": "#E8B447"
+    },
+    "timetable/activeFill": {
+      "night": "#DFB260",
+      "light": "#E7BF78",
+      "dark": "#DDB05C"
+    },
+    "timetable/activeOutline": {
+      "night": "#DFB260",
+      "light": "#805318",
+      "dark": "#DDB05C"
+    },
+    "timetable/alternateBand": {
+      "night": "#1D2A3E",
+      "light": "#EFE7DB",
+      "dark": "#2B2C2C"
+    },
+    "timetable/progressTrack": {
+      "night": "#3C495B",
+      "light": "#E3D8CB",
+      "dark": "#4C4E4E"
+    }
+  },
+  "spacing_design_units": {
+    "tight": 4,
+    "dense_icon_gap": 6,
+    "standard": 8,
+    "control_gap": 12,
+    "comfortable": 16,
+    "screen_margin": 20,
+    "section_gap": 24,
+    "major_gap": 32,
+    "micro_inset": 2
+  },
+  "radii_design_units": {
+    "widget_reference": 16,
+    "settings_group": 12,
+    "choice": 10,
+    "timetable_highlight": 6,
+    "overview_cell_highlight": 8
+  },
+  "dimensions_design_units": {
+    "widget_action_height": 48,
+    "settings_row_height": 64,
+    "option_row_height": 48,
+    "input_height": 52,
+    "progress_height": 4,
+    "timetable_row_width": 159,
+    "timetable_row_height": 46,
+    "timetable_highlight_width": 155,
+    "timetable_highlight_height": 40,
+    "timetable_highlight_inset_x": 2,
+    "timetable_highlight_inset_y": 3,
+    "timetable_icon_stroke_source": 1.5,
+    "overview_width": 344,
+    "overview_height": 168,
+    "overview_header_height": 20,
+    "overview_hero_height": 44,
+    "overview_schedule_height": 62,
+    "overview_section_gap": 8,
+    "overview_hero_group_gap": 12,
+    "overview_cell_width_at_reference": 60.4,
+    "overview_cell_gap": 4,
+    "overview_icon_size": 16,
+    "overview_icon_stroke_source": 1.5,
+    "overview_countdown_width": 118,
+    "overview_countdown_height": 28,
+    "overview_countdown_horizontal_padding": 8,
+    "overview_countdown_icon_gap": 6,
+    "overview_progress_clearance": 9
+  },
+  "motion_ms": {
+    "press": 100,
+    "switch": 150,
+    "selection_min": 150,
+    "selection_max": 180,
+    "preview_crossfade": 200,
+    "expansion": 220,
+    "sheet_min": 250,
+    "sheet_max": 300,
+    "counter_feedback_min": 120,
+    "counter_feedback_max": 150,
+    "success": 200
+  },
+  "android_notes": "Use actual dp available from host; 16 is design reference only, use system widget radius where required. Never convert Figma px into fixed device pixels. Use native system motion when available. No continuous animations in RemoteViews/Glance.",
+  "overview_type_reference": {
+    "next_label": {
+      "font": "Cairo Medium",
+      "size": 12,
+      "line_height": 18
+    },
+    "hero_time": {
+      "font": "Cairo SemiBold",
+      "size": 22,
+      "line_height": 26
+    },
+    "cell_label": {
+      "font": "Cairo Medium",
+      "size": 11,
+      "line_height": 14
+    },
+    "cell_time": {
+      "font": "Cairo SemiBold",
+      "size": 12,
+      "line_height": 16
+    }
+  }
+}

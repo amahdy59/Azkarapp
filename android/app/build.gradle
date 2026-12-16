@@ -76,3 +76,12 @@ try {
 } catch(Exception e) {
     logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
 }
+
+// Connected widget-preview tests install/uninstall their target package. Require an
+// explicit emulator target so a connected personal phone is never included.
+if (project.hasProperty('widgetPreview') && gradle.startParameter.taskNames.any { it.contains('connected') }) {
+    def serial = System.getenv('ANDROID_SERIAL')
+    if (serial == null || !serial.startsWith('emulator-')) {
+        throw new GradleException('Widget preview connected tests require ANDROID_SERIAL=emulator-...')
+    }
+}

@@ -76,6 +76,16 @@ describe("native widget v2 projection", () => {
     expect(plan.forceSolid).toBe(true);
     expect(plan.prayerDays).toHaveLength(8);
     expect(plan.prayerDays.every((day) => day.prayers.length === 5)).toBe(true);
+    for (const day of plan.prayerDays) {
+      expect(day.sunrise?.id).toBe("shrouk");
+      expect(day.sunrise?.route).toBe("#/prayer/fajr");
+      expect(day.sunrise?.time).toBeTruthy();
+      expect(day.sunrise!.at).toBeGreaterThan(day.prayers[0]!.at);
+      expect(day.sunrise!.at).toBeLessThan(day.prayers[1]!.at);
+      expect(day.duha!.at).toBeGreaterThan(day.sunrise!.at);
+      expect(day.duha!.at).toBeLessThan(day.prayers[1]!.at - 30 * 60_000);
+      expect(day.duha!.time).toBeTruthy();
+    }
     expect(plan.quran.route).toBe("#/quran/42");
     expect(plan.counter.zikrId).toBe("auth_subhanallah_wabihamdihi");
     expect(plan.readings.length).toBeGreaterThan(0);
@@ -102,6 +112,8 @@ describe("native widget v2 projection", () => {
     for (let i = 1; i < plan.prayerDays.length; i++)
       expect(plan.prayerDays[i]!.from).toBe(plan.prayerDays[i - 1]!.until);
     expect(change.prayers[0]!.at).toBeGreaterThan(change.from);
+    expect(change.sunrise!.at).toBeGreaterThan(change.prayers[0]!.at);
+    expect(change.sunrise!.at).toBeLessThan(change.prayers[1]!.at);
     expect(change.prayers[4]!.at).toBeLessThan(change.until);
   });
 

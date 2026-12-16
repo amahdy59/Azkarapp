@@ -917,6 +917,9 @@ This is the implementation source of truth for visual and interaction decisions.
 
 The app uses offline system-family stacks so first render, installed-PWA use, and privacy do not depend on a third-party font service.
 
+Android widget settings offer a per-instance device font, IBM Plex Sans Arabic, or Noto Sans Arabic (the Arabic app interface face). Live RemoteViews text uses a bundled typeface span for the latter two on Android 9 and newer, with native text as the fallback. The configuration preview is an in-app view; exact font appearance on a launcher requires a capture of that launcher. The prayer timetable's emulator review fixture is evidence of layout and span application, not proof of ColorOS font rendering.
+New widget instances default to IBM Plex Sans Arabic, matching the owner's earlier widget typography choice. Existing per-instance selections remain independent.
+
 | Content                                                   | Typeface                               | CSS contract                                                                           | Direction                    |
 | --------------------------------------------------------- | -------------------------------------- | -------------------------------------------------------------------------------------- | ---------------------------- |
 | English UI                                                | Native sans-serif stack                | Default `body` family; `font-sans` or `latin-ui` for explicit mixed-language fragments | LTR                          |

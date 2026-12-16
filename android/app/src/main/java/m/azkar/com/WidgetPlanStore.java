@@ -46,6 +46,20 @@ final class WidgetPlanStore {
                             || prayer.getString("label").length() > 100 || prayer.getString("time").length() > 60
                             || prayer.getLong("at") < from || prayer.getLong("at") >= until) return false;
                 }
+                if (day.has("sunrise")) {
+                    JSONObject sunrise = day.getJSONObject("sunrise");
+                    if (!"shrouk".equals(sunrise.getString("id")) || !"#/prayer/fajr".equals(sunrise.getString("route"))
+                            || sunrise.getString("label").length() > 100 || sunrise.getString("time").length() > 60
+                            || sunrise.getLong("at") <= prayers.getJSONObject(0).getLong("at")
+                            || sunrise.getLong("at") >= prayers.getJSONObject(1).getLong("at")) return false;
+                }
+                if (day.has("duha")) {
+                    JSONObject duha = day.getJSONObject("duha");
+                    long opening = duha.getLong("at");
+                    if (duha.getString("time").isEmpty() || duha.getString("time").length() > 60
+                            || opening <= (day.has("sunrise") ? day.getJSONObject("sunrise").getLong("at") : prayers.getJSONObject(0).getLong("at"))
+                            || opening >= prayers.getJSONObject(1).getLong("at") - 30 * 60000L) return false;
+                }
                 previous = until;
                 for (String supporting : new String[]{"sunrise", "dhuha"}) if (day.has(supporting)) {
                     JSONObject sunrise = day.getJSONObject(supporting);

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_paper_midnight"
+    android:focusable="true" android:clipToOutline="true">
+    <LinearLayout android:id="@+id/widget_content"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:paddingStart="12dp" android:paddingEnd="12dp"
+        android:paddingTop="3dp" android:paddingBottom="3dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:fontFamily="sans-serif" android:id="@+id/widget_title" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:textSize="14sp" android:textStyle="bold" android:includeFontPadding="false"/>
+            <ImageView android:id="@+id/widget_icon" android:layout_width="16dp" android:layout_height="16dp"
+                android:src="@drawable/widget_icon_clock" android:importantForAccessibility="no"/>
+        </LinearLayout>
+        <TextView android:fontFamily="sans-serif" android:id="@+id/widget_body" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center" android:textSize="22sp" android:textStyle="bold" android:includeFontPadding="false" android:maxLines="2"/>
+        <TextView android:fontFamily="sans-serif" android:id="@+id/widget_details" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center" android:textSize="10sp" android:includeFontPadding="false" android:singleLine="true"/>
+        <TextView android:fontFamily="sans-serif" android:id="@+id/widget_subtitle" android:layout_width="1dp" android:layout_height="1dp" android:visibility="gone"/>
+    </LinearLayout>
+        <FrameLayout android:id="@+id/widget_progress" android:layout_width="match_parent"
+            android:layout_height="4dp" android:layout_gravity="bottom" android:importantForAccessibility="no"
+            android:visibility="gone">
+            <ImageView android:id="@+id/widget_progress_track" android:layout_width="match_parent"
+                android:layout_height="match_parent" android:src="@drawable/widget_progress_track"
+                android:importantForAccessibility="no"/>
+            <ImageView android:id="@+id/widget_progress_fill" android:layout_width="match_parent"
+                android:layout_height="match_parent" android:src="@drawable/widget_progress_ltr"
+                android:importantForAccessibility="no"/>
+        </FrameLayout>
+    <ImageButton android:id="@+id/widget_configure" android:layout_width="48dp" android:layout_height="48dp"
+        android:layout_gravity="top|end" android:src="@drawable/widget_icon_options"
+        android:contentDescription="@string/widget_configure" android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:visibility="gone"/>
+</FrameLayout>
