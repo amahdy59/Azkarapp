@@ -132,7 +132,7 @@ test("Library Benefits entry shares complete evidence and attribution through th
   await expect(page.locator('#main-content[data-view="benefits"]')).toBeVisible();
   await expect(page.getByTestId("benefits-list")).toBeVisible();
   const tabs = page.getByRole("tab");
-  await expect(tabs).toHaveText(["Qur’an (7)", "Hadith (21)"]);
+  await expect(tabs).toHaveText(["Qur’an (7)", "Hadith (21)", "Salaf & scholars (5)"]);
   await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
   await expect(page.getByText("Evening testimony of faith.", { exact: true })).toHaveCount(0);
 

@@ -216,7 +216,7 @@ test("one request replaces the running build even when its worker download excee
   await page.getByRole("button", { name: "About wa-zaker", exact: true }).click();
   await page.getByRole("button", { name: "Review available update", exact: true }).click();
   await expect(notice(page)).toBeVisible();
-  await expect(page.getByText(OLD_RELEASE, { exact: false })).toBeVisible();
+  await expect(page.getByText(`Version 0.0.1 · Release ${OLD_RELEASE}`, { exact: true })).toBeVisible();
 
   /* Chunks the old document may still ask for. Publishing deleted them, so a
      404 here is the symptom of the page being left running after its worker
@@ -235,7 +235,9 @@ test("one request replaces the running build even when its worker download excee
      deployed one. */
   await expect(notice(page)).toBeHidden({ timeout: 120_000 });
   expect(delayedUpdateScript).toBe(true);
-  await expect(page.getByText(NEW_RELEASE, { exact: false })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(`Version 0.0.1 · Release ${NEW_RELEASE}`, { exact: true })).toBeVisible({
+    timeout: 30_000,
+  });
 
   /* Cleared deliberately. Some 404s during the changeover are inherent to any
      deployment: publishing deletes the old hashed chunks, and a document still

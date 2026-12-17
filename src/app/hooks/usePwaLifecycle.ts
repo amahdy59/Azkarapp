@@ -66,7 +66,15 @@ export function usePwaLifecycle(language: AppLanguage) {
       const request = ++updateRequest.current;
       setPwaError("");
       void loadReleaseNotes().then((notes) => {
-        if (active && request === updateRequest.current) showWaitingUpdate(notes);
+        if (!active || request !== updateRequest.current) return;
+        // A worker can report a replacement during overlapping first-load
+        // registrations. Matching release notes already describe this bundle.
+        if (APP_RELEASE && notes?.release === APP_RELEASE) {
+          ready.current = false;
+          setUpdateReady(false);
+          return;
+        }
+        showWaitingUpdate(notes);
       });
     };
     const handleInstallPrompt = (event: Event) => {

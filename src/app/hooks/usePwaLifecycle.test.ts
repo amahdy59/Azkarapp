@@ -35,6 +35,16 @@ beforeEach(() => {
 });
 
 describe("usePwaLifecycle", () => {
+  it("does not offer the running release again after a worker refresh event", async () => {
+    runningRelease.value = "current";
+    loadReleaseNotes.mockResolvedValue({ release: "current", ar: [], en: [] });
+    const view = renderHook(() => usePwaLifecycle("en"));
+    await act(async () => window.dispatchEvent(new Event("azkar-update-available")));
+    expect(view.result.current.updateAvailable).toBe(false);
+    expect(view.result.current.hasWaitingUpdate).toBe(false);
+    expect(view.result.current.updateReady).toBe(false);
+    view.unmount();
+  });
   it("prepares a discovered release without activating and respects Later after readiness", async () => {
     runningRelease.value = "old";
     loadReleaseNotes.mockResolvedValue({ release: "new", ar: [], en: [] });

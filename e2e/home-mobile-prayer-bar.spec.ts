@@ -12,6 +12,18 @@ for (const language of ["ar", "en"] as const) {
         await page.clock.setFixedTime(new Date("2026-12-07T04:30:00+02:00"));
         await page.addInitScript(
           ({ language, material }) => {
+            Object.defineProperty(window, "DeviceOrientationEvent", {
+              configurable: true,
+              value: class extends Event {},
+            });
+            window.setInterval(() => {
+              window.dispatchEvent(
+                Object.assign(new Event("deviceorientation"), {
+                  webkitCompassHeading: 100,
+                  webkitCompassAccuracy: 40,
+                }),
+              );
+            }, 100);
             localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
             localStorage.setItem(
               "azkarapp.state.v1",
@@ -49,8 +61,8 @@ for (const language of ["ar", "en"] as const) {
         const qibla = bar.getByTestId("home-qibla-control");
         const city = bar.locator(".home-location-change");
         await expect(qibla.locator(".home-qibla-copy")).toHaveClass(/sr-only/);
-        // Without sensor data in headless Chromium the dial enters `uncertain`
-        // calibration state, keeps the dial icon-only inline, and surfaces
+        // Poor simulated compass accuracy enters the same calibration state
+        // across engines, keeps the dial icon-only inline, and surfaces
         // the concise guidance in its tooltip on focus.
         await expect(qibla).toHaveAttribute("data-qibla-state", "uncertain");
         await expect(qibla.locator(".home-qibla-inline-status")).toHaveCount(0);

@@ -22,6 +22,7 @@ allowBuilds:
 
 # Narrow build-tool security repairs; retain parent APIs and test the PWA build.
 overrides:
+  "semver@6.3.1": "6.3.2"
   # Axe's Page API must come from the same browser runtime as the test runner.
   "@axe-core/playwright@4.12.1>playwright-core": "1.61.1"
   "brace-expansion@2.1.1": "2.1.7"
