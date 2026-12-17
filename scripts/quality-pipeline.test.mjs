@@ -40,7 +40,9 @@ test("shards use a verified shared build and preserve original failure traces wi
   expect(quality).toContain("run: node scripts/verify-browser-upload.mjs output/browser-upload-check");
   expect(quality).toMatch(/name: browser-build\s+path: output\/browser-build\/\s+include-hidden-files: true/);
   expect(quality).toContain("browser_build_id: ${{ steps.upload-browser-build.outputs.artifact-id }}");
-  expect(quality.match(/name: browser-build\s+github-token: \$\{\{ github\.token \}\}\s+digest-mismatch: error/g)).toHaveLength(2);
+  expect(
+    quality.match(/name: browser-build\s+github-token: \$\{\{ github\.token \}\}\s+digest-mismatch: error/g),
+  ).toHaveLength(2);
   expect(quality).toContain('gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100"');
   expect(quality).toContain("BROWSER_BUILD_DIGEST: ${{ steps.upload-browser-build.outputs.artifact-digest }}");
   expect(quality).toContain('.id == $id and .name == "browser-build" and .digest == $digest and .expired == false');
