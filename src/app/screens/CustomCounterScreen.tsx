@@ -552,6 +552,7 @@ export function CustomCounterScreen({
                     label={t(language, "counter.todayRounds", {
                       count: formatNumerals(todaysRounds.length, language),
                     })}
+                    data-testid="masbaha-daily-summary"
                     onClick={() => setProgressOpen(true)}
                     className={READING_HEADER_ACTION_CLASS}
                     disabled={nativeBlocked}

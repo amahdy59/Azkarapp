@@ -34,7 +34,7 @@ for (const language of ["ar", "en"] as const)
     expect(Math.abs(geometry[0]!.y - geometry[1]!.y)).toBeLessThanOrEqual(1);
     await page.screenshot({ path: info.outputPath("completion-" + language + ".png") });
     await modal.getByRole("button", { name: t(language, "counter.newRoundShort"), exact: true }).click();
-    await page.locator(".masbaha-daily-summary").click();
+    await page.getByTestId("masbaha-daily-summary").click();
     const progress = page.getByTestId("masbaha-daily-progress");
     await expect(progress.locator(".masbaha-daily-totals strong").first()).toHaveText(language === "ar" ? "١" : "1");
     await expect(progress.locator(".masbaha-daily-totals strong").last()).toHaveText(language === "ar" ? "٢" : "2");
@@ -45,7 +45,7 @@ for (const language of ["ar", "en"] as const)
     await expect(progress.locator(".masbaha-weekly-bars > div")).toHaveCount(7);
     await expect(progress.locator(".masbaha-unfinished button")).toHaveCount(1);
     await page.keyboard.press("Escape");
-    await expect(page.locator(".masbaha-daily-summary")).toBeFocused();
+    await expect(page.getByTestId("masbaha-daily-summary")).toBeFocused();
     await expect
       .poll(() =>
         page.evaluate(
@@ -55,7 +55,7 @@ for (const language of ["ar", "en"] as const)
       )
       .toBe(1);
     await page.reload();
-    await page.locator(".masbaha-daily-summary").click();
+    await page.getByTestId("masbaha-daily-summary").click();
     await expect(progress.locator(".masbaha-daily-totals strong").first()).toHaveText(language === "ar" ? "١" : "1");
     await page.setViewportSize({ width: 320, height: 568 });
     await page.locator("html").evaluate((el) => {
@@ -66,7 +66,7 @@ for (const language of ["ar", "en"] as const)
       .getByTestId("masbaha-daily-progress")
       .getByRole("button", { name: t(language, "common.close"), exact: true })
       .click();
-    await page.locator(".masbaha-daily-summary").click();
+    await page.getByTestId("masbaha-daily-summary").click();
     await progress.locator(".masbaha-unfinished button").click();
     await expect(page.getByTestId("counter-zikr-filter")).toBeFocused();
     await expect(counter).toHaveAttribute("aria-label", language === "ar" ? /٢.*٥/ : /2.*5/);
@@ -94,15 +94,14 @@ for (const language of ["ar", "en"] as const)
       const before = await page.locator(".masbaha-counter-frame").boundingBox();
       const selectorBefore = await selector.boundingBox();
       const label = await selector.locator(".masbaha-selected-text").boundingBox();
-      expect(Math.abs(label!.x + label!.width / 2 - selectorBefore!.x - selectorBefore!.width / 2)).toBeLessThanOrEqual(
-        1,
-      );
-      const summaryBefore = await page.locator(".masbaha-daily-summary").boundingBox();
+      const textColumn = await selector.locator(":scope > span").boundingBox();
+      expect(Math.abs(label!.x + label!.width / 2 - textColumn!.x - textColumn!.width / 2)).toBeLessThanOrEqual(1);
+      const summaryBefore = await page.getByTestId("masbaha-daily-summary").boundingBox();
       await selector.click();
       await page.getByTestId("zikr-option-auth_sayyid_al_istighfar").click();
       const after = await page.locator(".masbaha-counter-frame").boundingBox();
-      await expect(page.locator(".masbaha-bead-scale")).toBeEmpty();
-      const summaryAfter = await page.locator(".masbaha-daily-summary").boundingBox();
+      await expect(page.locator(".masbaha-bead-scale")).toHaveCount(0);
+      const summaryAfter = await page.getByTestId("masbaha-daily-summary").boundingBox();
       expect(Math.abs(summaryAfter!.y - summaryBefore!.y)).toBeLessThanOrEqual(1);
       expect(Math.abs(after!.y - before!.y)).toBeLessThanOrEqual(1);
       expect(Math.abs(after!.height - before!.height)).toBeLessThanOrEqual(1);

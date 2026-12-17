@@ -634,13 +634,13 @@
 }
 
 .masbaha-dhikr-selector {
-  block-size: auto;
+  block-size: max(60px, 3.75rem);
   flex-shrink: 0;
   border-width: 1px;
   border-color: color-mix(in srgb, var(--primary) 58%, var(--border));
   border-radius: 18px;
   min-height: 56px;
-  padding: 8px 12px;
+  padding: 5px 12px;
   gap: 8px;
 }
 .masbaha-dhikr-selector > span {
@@ -657,7 +657,7 @@
   overflow: hidden;
   overflow-wrap: anywhere;
   font-size: 1.125rem;
-  line-height: 1.5;
+  line-height: 1.3;
 }
 .masbaha-dhikr-selector > span {
   grid-column: 2;

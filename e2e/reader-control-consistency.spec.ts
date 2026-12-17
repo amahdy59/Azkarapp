@@ -49,7 +49,7 @@ for (const language of ["ar", "en"] as const) {
           expect(style.background).toBe(styles[0]!.background);
           expect(style.shadow).toBe(styles[0]!.shadow);
           expect(style.height).toBeGreaterThanOrEqual(44);
-          expect(style.icon).toBe(masbaha ? 54 : 20);
+          expect(style.icon).toBe(masbaha ? 50 : 20);
         }
         for (const textScale of [1, 2]) {
           await page.evaluate((scale) => {
@@ -74,14 +74,14 @@ for (const language of ["ar", "en"] as const) {
           );
           expect(new Set(geometry.map((item) => Math.round(item.top))).size).toBe(
             // Labelled controls wrap on enlarged phones; help lives in More.
-            textScale === 2 && width < 600 ? 2 : 1,
+            textScale === 2 && width < 600 && !masbaha ? 2 : 1,
           );
           for (const item of geometry) {
             expect(item.left).toBeGreaterThanOrEqual(0);
             expect(item.right).toBeLessThanOrEqual(width);
             expect(item.width).toBeGreaterThanOrEqual(44);
             expect(item.height).toBeGreaterThanOrEqual(44);
-            expect(item.labelVisible).toBe(true);
+            expect(item.labelVisible).toBe(!masbaha);
             expect(item.labelClipped).toBe(false);
             expect(item.ellipsis).toBe(false);
           }

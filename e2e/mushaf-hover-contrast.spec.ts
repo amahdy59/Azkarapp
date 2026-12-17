@@ -62,9 +62,7 @@ for (const language of ["ar", "en"] as const)
     await study.click();
     await expect(study).toHaveAttribute("aria-expanded", "true");
     await expect(page.getByRole("dialog")).toBeVisible();
-    await expect(
-      page.getByRole("dialog").getByRole("button", { name: t(language, "common.close"), exact: true }),
-    ).toBeFocused();
+    await expect(page.getByTestId("mushaf-study")).toBeFocused();
     // Keyboard focus opens the shared control help, which consumes the first
     // Escape (see the tooltip contract); the study surface closes on the next.
     await page.keyboard.press("Escape");

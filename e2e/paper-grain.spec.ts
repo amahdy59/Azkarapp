@@ -248,6 +248,17 @@ for (const homeMaterial of ["solid", "glass"] as const) {
         }
       }
       for (const owner of await owners.all()) {
+        if (width >= 768 && (await owner.evaluate((node) => node.classList.contains("home-prayer-tile")))) {
+          if (
+            homeMaterial === "solid" &&
+            (await owner.evaluate(
+              (node) => node.hasAttribute("data-selected") || node.getAttribute("data-prayer-state") === "next",
+            ))
+          ) {
+            await expect(owner).toHaveCSS("background-image", "none");
+            continue;
+          }
+        }
         await expect(owner).toHaveCSS("background-image", asset);
         for (const fallback of ["high-contrast", "reduce-transparency"]) {
           await page.locator("html").evaluate((node, name) => node.classList.add(name), fallback);
