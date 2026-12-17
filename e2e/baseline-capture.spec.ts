@@ -116,10 +116,10 @@ test.describe("Baseline Capture Suite", () => {
     } else {
       await page.getByTestId("nav-settings").click();
     }
-    await expect(page.getByRole("heading", { name: "Preferences" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Settings", exact: true })).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath("baseline-settings.png"), fullPage: true });
 
-    await page.getByRole("button", { name: "Accessibility", exact: true }).click();
+    await page.getByTestId("settings-sub-accessibility").click();
     await expect(page.getByRole("heading", { name: "Accessibility", exact: true }).first()).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath("baseline-accessibility-settings.png"), fullPage: true });
   });

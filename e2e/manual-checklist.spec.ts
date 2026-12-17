@@ -280,7 +280,7 @@ test("text reflow: 400% zoom equivalent keeps core actions reachable", async ({ 
   } else {
     await page.getByTestId("nav-settings").click();
   }
-  await expect(page.getByRole("button", { name: "Accessibility", exact: true })).toBeVisible();
+  await expect(page.getByTestId("settings-sub-accessibility")).toBeVisible();
   await expectNoHorizontalOverflow(page, "400% zoom Settings");
 });
 
@@ -308,7 +308,7 @@ test("text spacing overrides do not clip core content or actions", async ({ page
   } else {
     await page.getByTestId("nav-settings").click();
   }
-  await expect(page.getByRole("button", { name: "Accessibility", exact: true })).toBeVisible();
+  await expect(page.getByTestId("settings-sub-accessibility")).toBeVisible();
   await expectNoHorizontalOverflow(page, "text spacing Settings");
 });
 

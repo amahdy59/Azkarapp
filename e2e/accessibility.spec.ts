@@ -254,7 +254,7 @@ test("home and settings flows have no automatically detectable WCAG A/AA violati
   await expect(page.getByTestId("settings-sub-appearance")).toBeVisible();
   await expectNoWcagViolations(page);
 
-  await page.getByRole("button", { name: "Accessibility", exact: true }).click();
+  await page.getByTestId("settings-sub-accessibility").click();
   await expect(page.getByRole("heading", { name: /^Accessibility(?: settings)?$/ })).toBeVisible();
   await expectNoWcagViolations(page);
 });
@@ -267,7 +267,7 @@ test("visible settings controls meet the 44px minimum touch target", async ({ pa
   } else {
     await page.getByTestId("nav-settings").click();
   }
-  await page.getByRole("button", { name: "Accessibility", exact: true }).click();
+  await page.getByTestId("settings-sub-accessibility").click();
   await expect(page.getByRole("heading", { name: /^Accessibility(?: settings)?$/ })).toBeVisible();
 
   const undersized = await page
