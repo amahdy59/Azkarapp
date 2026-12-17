@@ -81,3 +81,9 @@ Finish focused reproduction, repair confirmed causes, run release gates, push an
 - Affected desktop Chromium suite: 68 passed (4.8m), log output/affected-locator-rerun.log.
 - Release-note validation and focused formatting passed; git diff --check passed.
 - The mandatory pre-push hook and exact-commit CI/deployment follow this commit; their final results will be reported with run links.
+
+## Hosted WebKit follow-up
+
+Commit 98002ac0 passed Security and Quality checks, including the Pages build and production dependency audit. Fifteen of sixteen browser shards passed. The remaining WebKit shard failed the 1920px English Light Mushaf index case on all three attempts. Cloudflare deployment was skipped. The live metadata still identified 7a49ff1a and returned HTTP 200.
+
+The failing traces show screenshots taking 8–14 seconds each and using around 50–60 seconds of the 90-second test budget. The responsive index captures now use CSS-pixel output while retaining the WebKit device profile, the viewport, the full set of evidence captures and all geometry, keyboard and axe checks. No timeout or CI gate changed. The focused repeat run writes to output/webkit-index-css-scale.log.

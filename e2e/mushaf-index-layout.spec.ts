@@ -50,7 +50,11 @@ for (const scenario of [
     const capture = async (name: string) => {
       const directory = info.outputPath("captures");
       await mkdir(directory, { recursive: true });
-      await page.screenshot({ path: path.join(directory, `${scenario.width}-${scenario.language}-${name}.png`) });
+      // Keep the viewport and device scale for layout checks. Capture one pixel per CSS pixel.
+      await page.screenshot({
+        path: path.join(directory, `${scenario.width}-${scenario.language}-${name}.png`),
+        scale: "css",
+      });
     };
     const geometry = async () => {
       expect(await index.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
