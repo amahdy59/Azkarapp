@@ -108,6 +108,7 @@ export function HomePrayerSummary({
             trackColor="var(--border)"
             animateOnMount={false}
             aria-label={t(language, "prayerTracking.intervalElapsed")}
+            aria-valuetext={`${formatNumerals(Math.round(elapsed), language)}%`}
             className="home-prayer-time-progress"
           />
         )}

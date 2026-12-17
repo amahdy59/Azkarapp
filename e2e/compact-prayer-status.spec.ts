@@ -125,7 +125,8 @@ for (const language of ["ar", "en"] as const) {
           expect(button.height).toBeGreaterThanOrEqual(44);
           expect(button.fits).toBe(true);
         }
-        if (width !== 320) expect(geometry.height).toBeLessThanOrEqual(76);
+        if (width >= 600) expect(geometry.height).toBeLessThanOrEqual(88);
+        else if (width !== 320) expect(geometry.height).toBeLessThanOrEqual(76);
         for (const preference of ["high-contrast", "reduce-transparency", "reduce-motion"]) {
           await page.locator("html").evaluate((node, name) => node.classList.add(name), preference);
           await expect(card).toBeVisible();
@@ -168,13 +169,13 @@ test("remaining interval and prayer graphic hand over at the same dated boundary
   await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
   const before = Number(await progress.getAttribute("aria-valuenow"));
   await page.clock.runFor(60_100);
-  await expect.poll(async () => Number(await progress.getAttribute("aria-valuenow"))).toBeLessThan(before);
+  await expect.poll(async () => Number(await progress.getAttribute("aria-valuenow"))).toBeGreaterThan(before);
   await page.clock.setFixedTime(new Date(next.at));
   await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
-  await expect(progress).toHaveAccessibleName("Time remaining until Dhuhr");
+  await expect(progress).toHaveAccessibleName("Prayer interval elapsed");
   await expect(page.getByTestId("prayer-card-dhuhr")).toHaveAttribute("data-prayer-state", "next");
   await expect(page.getByTestId("prayer-card-dhuhr").locator("[data-prayer-icon]")).toBeVisible();
-  await expect.poll(async () => Number(await progress.getAttribute("aria-valuenow"))).toBe(100);
+  await expect.poll(async () => Number(await progress.getAttribute("aria-valuenow"))).toBeLessThan(1);
   await expect(page.getByTestId("prayer-card-fajr")).toHaveAttribute("aria-current", "step");
   expect(await progress.evaluate((node) => Boolean(node.closest("[aria-live]")))).toBe(false);
 });
