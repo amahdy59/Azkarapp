@@ -386,7 +386,7 @@ export function AppearancePanel({
               aria-describedby="wird-progress-style-hint"
               className="flex flex-wrap gap-1 bg-muted/80 p-1 rounded-xl"
               itemClassName={(selected) =>
-                `min-h-11 flex-[1_1_10rem] rounded-lg px-1 py-2.5 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
+                `min-h-11 flex-[1_1_10rem] rounded-lg px-1 py-2.5 text-[max(14px,0.75rem)] font-bold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
                   selected ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                 }`
               }
