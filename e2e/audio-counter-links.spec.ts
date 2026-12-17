@@ -213,5 +213,7 @@ test("@cross-browser Worship guide say-takbir and say-refuge-before-reading link
     .poll(() =>
       page.evaluate(() => (window as unknown as { __estimatedAudio?: HTMLAudioElement }).__estimatedAudio?.src ?? ""),
     )
-    .toContain("OD-138.mp3");
+    .toMatch(
+      /\/audio\/devotional\/opendua-misc-ref-14\/opendua-muhammad-jumah\/98fc6347d9d25f2b095cfb006eb6ead5f237301da560dd1e31bddd613766be4b\.mp3\?sha256=98fc6347d9d25f2b095cfb006eb6ead5f237301da560dd1e31bddd613766be4b$/,
+    );
 });
