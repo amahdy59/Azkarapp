@@ -18,6 +18,7 @@ for (const layout of ["single", "spread"] as const) {
     const canvas = page.locator("[data-mushaf-page]").first();
     const innerFrame = canvas.locator(".mushaf-page-frame, .mushaf-opening").first();
     await expect(canvas).toBeVisible();
+    await expect(canvas).toHaveAttribute("data-mushaf-rendering", "qcf-v2");
     await expect(innerFrame).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     const before = await canvas.boundingBox();
