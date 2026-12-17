@@ -36,7 +36,8 @@ async function expectAligned(page: Page) {
   const panel = page.getByTestId("home-prayer-moment");
   const selected = page.getByTestId("home-all-prayers-row").locator('[data-selected="true"]');
   await expect(selected).toHaveCount(1);
-  await expect(selected).toHaveCSS("outline-width", "2px");
+  await expect(selected).toHaveCSS("outline-style", "none");
+  expect(await selected.evaluate((node) => getComputedStyle(node).backgroundColor)).not.toBe("rgba(0, 0, 0, 0)");
   await expect(selected.locator("button")).toHaveAttribute("aria-haspopup", "dialog");
   await expect(panel.locator(".prayer-tracking-body")).toHaveAttribute(
     "data-prayer",

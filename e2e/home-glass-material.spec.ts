@@ -6,14 +6,24 @@ async function assertPrayerMaterials(page: Page) {
     ".home-prayer-overview-v2 .hero-glass.home-glass-surface, .home-prayer-utility-row .hero-glass.home-glass-surface, .home-prayer-interval.hero-glass",
   );
   const width = page.viewportSize()!.width;
-  await expect(surfaces).toHaveCount((width < 768 ? 1 : 5) + (width >= 600 && width < 900 ? 1 : 0) + 1);
+  const morningSchedule = await page.getByTestId("home-morning-times").count();
+  expect(morningSchedule).toBeLessThanOrEqual(1);
+  await expect(surfaces).toHaveCount(
+    (width < 768 ? 1 : 5) + (width >= 600 && width < 900 ? 1 : 0) + 1 + morningSchedule,
+  );
   for (const surface of await surfaces.all()) {
     await expect(surface).toHaveClass(/hero-glass/);
-    if (width < 600 && (await surface.evaluate((node) => node.classList.contains("home-prayer-location")))) {
-      await expect(surface).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    if (await surface.evaluate((node) => node.classList.contains("home-prayer-location"))) {
+      await expect(surface).toHaveCSS("background-color", width < 600 ? "rgba(0, 0, 0, 0)" : "rgba(15, 23, 42, 0.24)");
       await expect(surface).toHaveCSS("backdrop-filter", "none");
     } else {
-      await expect(surface).toHaveCSS("background-color", "rgba(15, 23, 42, 0.24)");
+      if (
+        await surface.evaluate((node) =>
+          node.matches('.home-prayer-tile[data-prayer-state="next"], .home-prayer-tile[data-selected]'),
+        )
+      )
+        await expect(surface).toHaveCSS("background-color", /^color\(srgb .+ \/ 0\.12\)$/);
+      else await expect(surface).toHaveCSS("background-color", "rgba(15, 23, 42, 0.24)");
       await expect(surface).toHaveCSS("backdrop-filter", "blur(22px) saturate(1.35)");
     }
   }
@@ -81,7 +91,7 @@ for (const width of [390, 1440]) {
       page
         .getByTestId("home-prayer-status")
         .getByRole("progressbar")
-        .evaluate((node) => 100 - Number(node.getAttribute("aria-valuenow")));
+        .evaluate((node) => Number(node.getAttribute("aria-valuenow")));
     await expect(current).toHaveAttribute("data-prayer-state", "current");
     const originalTextColors = await next
       .locator("h3, [data-prayer-time]")
@@ -166,7 +176,7 @@ for (const width of [390, 834, 1440]) {
         await expect(page.getByTestId(id).first()).toHaveClass(/hero-glass/);
       }
       for (const surface of await surfaces.all()) {
-        if (width < 600 && (await surface.evaluate((node) => node.classList.contains("home-prayer-location")))) {
+        if (await surface.evaluate((node) => node.classList.contains("home-prayer-location"))) {
           await expect(surface).toHaveCSS("backdrop-filter", "none");
           continue;
         }
@@ -181,6 +191,16 @@ for (const width of [390, 834, 1440]) {
           const style = getComputedStyle(node);
           return { fill: style.backgroundColor, sheen: style.backgroundImage };
         });
+        if (
+          await surface.evaluate(
+            (node) =>
+              node.classList.contains("home-prayer-tile") &&
+              (node.hasAttribute("data-selected") || node.getAttribute("data-prayer-state") === "next"),
+          )
+        ) {
+          await expect(surface).toHaveCSS("background-color", /^color\(srgb .+ \/ 0\.12\)$/);
+          continue;
+        }
         expect(material.fill).toMatch(/^rgba\(/);
         const peak = Number(material.sheen.match(/rgba\([^)]*,\s*([\d.]+)\)/)?.[1]);
         expect(peak).toBeGreaterThanOrEqual(0.035);
@@ -328,7 +348,8 @@ test("localized prayer accent edges preserve selection at phone and desktop widt
     const selected = page.getByTestId("prayer-card-dhuhr");
 
     await expect(selected).toHaveAttribute("data-selected", "true");
-    await expect(selected).toHaveCSS("outline-width", "2px");
+    await expect(selected).toHaveCSS("outline-style", "none");
+    expect(await selected.evaluate((node) => getComputedStyle(node).backgroundColor)).not.toBe("rgba(0, 0, 0, 0)");
     const panel = page.getByTestId("home-prayer-moment");
     await expect(panel.locator(".prayer-tracking-body")).toHaveAttribute("data-prayer", "dhuhr");
     await expect(panel).toHaveAttribute("data-dropdown-surface", "");
@@ -362,10 +383,7 @@ for (const themeMode of ["light", "dark", "midnight"]) {
           .poll(() =>
             surfaces.evaluateAll((nodes) => {
               const styles = nodes
-                .filter(
-                  (node) =>
-                    node.tagName !== "HEADER" && !(innerWidth < 600 && node.classList.contains("home-prayer-location")),
-                )
+                .filter((node) => node.tagName !== "HEADER" && !node.classList.contains("home-prayer-location"))
                 .map((node) => getComputedStyle(node));
               const headers = nodes.filter((node) => node.tagName === "HEADER").map((node) => getComputedStyle(node));
               return {
@@ -382,7 +400,10 @@ for (const themeMode of ["light", "dark", "midnight"]) {
                 filters: [...new Set(styles.map((style) => style.backdropFilter))],
                 nonTranslucent: nodes
                   .filter(
-                    (node) => node.tagName !== "HEADER" && !/^rgba\(/.test(getComputedStyle(node).backgroundColor),
+                    (node) =>
+                      node.tagName !== "HEADER" &&
+                      !node.classList.contains("home-prayer-location") &&
+                      !/^(rgba\(|color\(srgb .+ \/ 0\.12\)$)/.test(getComputedStyle(node).backgroundColor),
                   )
                   .map((node) => ({
                     surface: node.getAttribute("data-testid") ?? node.className,
