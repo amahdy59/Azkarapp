@@ -91,9 +91,14 @@ for (const language of ["ar", "en"] as const) {
         }
         await expect(page.getByTestId("prayer-card-dhuhr")).toHaveAttribute("aria-current", "step");
         const next = page.getByTestId("prayer-card-asr");
+        await expect(next).toHaveAttribute("data-prayer-state", "next");
         const nextInk = await next.locator("h3").evaluate((node) => getComputedStyle(node).color);
-        if (width >= 768) expect(await next.evaluate((node) => getComputedStyle(node).borderTopColor)).toBe(nextInk);
-        else expect(await next.evaluate((node) => getComputedStyle(node).backgroundColor)).not.toBe("rgba(0, 0, 0, 0)");
+        const upcomingInk = await page
+          .getByTestId("prayer-card-maghrib")
+          .locator("h3")
+          .evaluate((node) => getComputedStyle(node).color);
+        expect(nextInk).not.toBe(upcomingInk);
+        if (width < 768) await expect(next).toHaveCSS("background-color", /^color\(srgb .+ \/ 0\.12\)$/);
         if (width < 768) await expect(page.getByTestId("prayer-tracker-cards")).toHaveAttribute("data-grouped", "true");
         else await expect(page.getByTestId("prayer-tracker-cards")).not.toHaveAttribute("data-grouped");
         expect(
