@@ -16,14 +16,188 @@ public class WidgetPrayerIntegrationTest {
     private final WidgetIntegrationTest harness = new WidgetIntegrationTest();
     @Before public void prepare() throws Exception { harness.prepare(); }
 
+    @Test public void hybridOverviewKeepsNativePrayerCellsAndTomorrowSelection() throws Exception {
+        for (String language : new String[]{"ar", "en"}) {
+            harness.publish(language);
+            for (String theme : new String[]{"light", "dark", "midnight"}) {
+                try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(harness.review(6, theme, 344, 168))) {
+                    host.onActivity(activity -> {
+                        assertNotNull(activity.widget.findViewById(R.id.hybrid_graphics));
+                        assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_NO,
+                                activity.widget.findViewById(R.id.hybrid_graphics).getImportantForAccessibility());
+                        android.widget.ImageView graphic = activity.widget.findViewById(R.id.hybrid_graphics);
+                        assertNotNull("Scalable surface is present", graphic.getDrawable());
+                        assertFalse("Surface does not allocate a widget-sized bitmap",
+                                graphic.getDrawable() instanceof android.graphics.drawable.BitmapDrawable);
+                        assertNotNull(activity.widget.findViewById(R.id.widget_configure));
+                        assertProgressEdge(activity);
+                        assertTrue(activity.widget.findViewById(R.id.hybrid_hero).isClickable());
+                        assertTrue(activity.widget.findViewById(R.id.hybrid_hero).getContentDescription().length() > 0);
+                        int[] location = new int[2], date = new int[2];
+                        activity.widget.findViewById(R.id.hybrid_location).getLocationOnScreen(location);
+                        activity.widget.findViewById(R.id.hybrid_date).getLocationOnScreen(date);
+                        assertTrue("Location stays at physical left", location[0] < date[0]);
+                        for (int p = 0; p < 5; p++) {
+                            int cell = activity.getResources().getIdentifier("hybrid_cell_" + p, "id", activity.getPackageName());
+                            View target = activity.widget.findViewById(cell);
+                            assertNotNull(target);
+                            assertTrue(target.isFocusable());
+                            assertTrue(target.getContentDescription().length() > 0);
+                        }
+                        WidgetIntegrationTest.assertGeometry(activity.widget);
+                    });
+                    harness.capture("hybrid-overview-" + language + "-" + theme);
+                    JSONObject plan = WidgetPlanStore.read(harness.context);
+                    long afterIsha = plan.getJSONArray("prayerDays").getJSONObject(0)
+                            .getJSONArray("prayers").getJSONObject(4).getLong("at") + 1000L;
+                    host.onActivity(activity -> activity.rerender(afterIsha));
+                    host.onActivity(activity -> {
+                        assertNotNull(activity.widget.findViewById(R.id.hybrid_graphics));
+                        assertTrue(activity.widget.findViewById(R.id.hybrid_cell_0).getContentDescription()
+                                .toString().contains(WidgetAppearance.localized(activity, language)
+                                        .getString(R.string.widget_next)));
+                        WidgetIntegrationTest.assertGeometry(activity.widget);
+                    });
+                    if ("dark".equals(theme)) harness.capture("hybrid-overview-" + language + "-tomorrow");
+                    if ("dark".equals(theme)) {
+                        host.onActivity(activity -> {
+                            activity.getSharedPreferences("azkar_widget_instances", 0).edit()
+                                    .putString("font-type-" + activity.widgetId, "cairo")
+                                    .putString("font-size-" + activity.widgetId, "standard").commit();
+                            activity.rerender(afterIsha);
+                        });
+                        host.onActivity(activity -> {
+                            TextView prayer = activity.widget.findViewById(R.id.hybrid_name_0);
+                            assertFontMetricsMatch(prayer, WidgetFont.typeface(activity, "cairo"));
+                            WidgetIntegrationTest.assertGeometry(activity.widget);
+                            assertHorizontalText(activity.widget);
+                        });
+                        harness.capture("hybrid-overview-" + language + "-cairo-standard");
+                        host.onActivity(activity -> {
+                            activity.getSharedPreferences("azkar_widget_instances", 0).edit()
+                                    .putString("font-size-" + activity.widgetId, "large").commit();
+                            activity.rerender(afterIsha);
+                            assertNull("Enlarged Cairo uses the existing responsive layout",
+                                    activity.widget.findViewById(R.id.hybrid_graphics));
+                            WidgetIntegrationTest.assertGeometry(activity.widget);
+                            assertHorizontalText(activity.widget);
+                        });
+                    }
+                    host.onActivity(activity -> activity.rerender(plan.optLong("updatedAt") + 8 * 86400000L));
+                    host.onActivity(activity -> {
+                        assertNull(activity.widget.findViewById(R.id.hybrid_graphics));
+                        assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_recovery).getVisibility());
+                    });
+                }
+            }
+        }
+    }
+
+    @Test public void hybridOverviewUsesHostDimensions() throws Exception {
+        for (String language : new String[]{"ar", "en"}) {
+        harness.publish(language);
+        for (int[] size : new int[][]{{320, 150}, {320, 160}, {320, 168}, {344, 168}, {400, 180}, {440, 190}, {380, 240}, {410, 294}}) {
+            try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(
+                    harness.review(6, "dark", size[0], size[1]))) {
+                host.onActivity(activity -> {
+                    if (size[1] < 168) {
+                        assertNull(activity.widget.findViewById(R.id.hybrid_graphics));
+                        assertNotNull(activity.widget.findViewById(R.id.prayer_next_time));
+                        return;
+                    }
+                    assertNotNull(activity.widget.findViewById(R.id.hybrid_graphics));
+                    View options = activity.widget.findViewById(R.id.widget_configure);
+                    assertEquals(WidgetActivityLayout.dp(activity, 36), options.getWidth());
+                    assertEquals(WidgetActivityLayout.dp(activity, 36), options.getHeight());
+                    WidgetIntegrationTest.assertGeometry(activity.widget);
+                    assertHorizontalText(activity.widget);
+                    View next = activity.widget.findViewById(R.id.hybrid_next);
+                    View time = activity.widget.findViewById(R.id.hybrid_time);
+                    View countdown = activity.widget.findViewById(R.id.hybrid_countdown_pill);
+                    android.graphics.Rect n = localBounds(activity.widget, next), t = localBounds(activity.widget, time);
+                    android.graphics.Rect c = localBounds(activity.widget, countdown);
+                    assertTrue("Prayer label sits above its time", n.bottom <= t.top);
+                    assertTrue("Countdown sits opposite the headline",
+                            n.right <= c.left && t.right <= c.left || c.right <= n.left && c.right <= t.left);
+                    View schedule = activity.widget.findViewById(R.id.hybrid_schedule);
+                    android.graphics.Rect s = localBounds(activity.widget, schedule);
+                    assertTrue("Countdown remains visible above the schedule",
+                            c.bottom <= s.top);
+                });
+            }
+        }
+        }
+    }
+
+    @Test public void scheduleReferenceSizesCaptureBothRenderers() throws Exception {
+        for (String language : new String[]{"ar", "en"}) {
+            harness.publish(language);
+            for (int[] size : new int[][]{{344, 168}, {410, 294}}) {
+                try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(
+                        harness.review(6, "midnight", size[0], size[1]))) {
+                    host.onActivity(activity -> {
+                        activity.getSharedPreferences("azkar_widget_instances", 0).edit()
+                                .putString("font-type-" + activity.widgetId, "cairo")
+                                .putString("font-size-" + activity.widgetId, "standard")
+                                .putString("font-renderer-" + activity.widgetId, "live").commit();
+                        activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt"));
+                    });
+                    harness.capture("schedule-" + language + "-" + size[0] + "-live");
+                    host.onActivity(activity -> {
+                        activity.getSharedPreferences("azkar_widget_instances", 0).edit()
+                                .putString("font-renderer-" + activity.widgetId, "exact").commit();
+                        activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt"));
+                        assertNotNull(activity.widget.findViewById(R.id.widget_exact_image));
+                        WidgetIntegrationTest.assertGeometry(activity.widget);
+                    });
+                    harness.capture("schedule-" + language + "-" + size[0] + "-exact");
+                }
+            }
+        }
+    }
+
+    private static void assertProgressEdge(WidgetEvidenceActivity host) {
+        View bar = host.widget.findViewById(R.id.widget_progress);
+        assertEquals(View.VISIBLE, bar.getVisibility());
+        assertEquals(WidgetActivityLayout.dp(host, 3), bar.getHeight());
+        assertEquals(host.widget.getHeight(), bar.getBottom());
+        assertEquals(WidgetActivityLayout.dp(host, 10), bar.getLeft());
+    }
+
+    @Test public void timetableUsesTheSameEdgeAndFitsBothLanguages() throws Exception {
+        for (String language : new String[]{"ar", "en"}) {
+            harness.publish(language);
+            try (ActivityScenario<WidgetEvidenceActivity> scenario = ActivityScenario.launch(
+                    harness.review(12, "midnight", 344, 252))) {
+                scenario.onActivity(activity -> {
+                    assertProgressEdge(activity);
+                    TextView lastThird = activity.widget.findViewById(R.id.timetable_label_7);
+                    assertTrue(lastThird.getText().toString().contains(
+                            WidgetAppearance.localized(activity, language).getString(R.string.widget_last_third)));
+                    WidgetIntegrationTest.assertGeometry(activity.widget);
+                    assertHorizontalText(activity.widget);
+                });
+                harness.capture("comparison-timetable-" + language);
+            }
+        }
+    }
+
     @Test public void figmaTimetableShowsSunriseAndDhuhaAndOffersThreeFonts() throws Exception {
         harness.publish("ar");
         JSONObject day = WidgetPlanStore.read(harness.context).getJSONArray("prayerDays").getJSONObject(0);
         try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(harness.review(12, "dark", 344, 236))) {
             host.onActivity(activity -> {
                 assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.timetable_row_1).getVisibility());
-                assertEquals(WidgetNumerals.text(day.optJSONObject("sunrise").optString("time"), "ar"), ((TextView) activity.widget.findViewById(R.id.timetable_time_2)).getText().toString().replace("\u200F", ""));
-                assertEquals(WidgetNumerals.text(day.optJSONObject("dhuha").optString("time"), "ar"), ((TextView) activity.widget.findViewById(R.id.timetable_time_4)).getText().toString().replace("\u200F", ""));
+                assertEquals(WidgetNumerals.text(day.optJSONObject("sunrise").optString("time"), "ar"), ((TextView) activity.widget.findViewById(R.id.timetable_time_2)).getText().toString().replace("\u200F", "").replace('\u00a0', ' '));
+                assertEquals(WidgetNumerals.text(day.optJSONObject("dhuha").optString("time"), "ar"), ((TextView) activity.widget.findViewById(R.id.timetable_time_4)).getText().toString().replace("\u200F", "").replace('\u00a0', ' '));
+                android.widget.ImageView asrIcon = activity.widget.findViewById(R.id.timetable_icon_1);
+                assertEquals(View.VISIBLE, asrIcon.getVisibility());
+                android.graphics.drawable.Drawable actual = asrIcon.getDrawable().getConstantState().newDrawable().mutate();
+                android.graphics.drawable.Drawable expected = androidx.core.content.ContextCompat
+                        .getDrawable(activity, R.drawable.widget_icon_cloud_sun).mutate();
+                android.graphics.Bitmap actualShape = iconShape(actual), expectedShape = iconShape(expected);
+                assertTrue("Asr uses the cloud and sun icon", actualShape.sameAs(expectedShape));
+                actualShape.recycle(); expectedShape.recycle();
                 WidgetIntegrationTest.assertGeometry(activity.widget);
             });
             for (String font : new String[]{"system", "ibm", "noto"}) {
@@ -33,13 +207,20 @@ public class WidgetPrayerIntegrationTest {
                     TextView text = activity.widget.findViewById(R.id.timetable_label_2);
                     assertTrue(text.getText().length() > 0);
                     if (android.os.Build.VERSION.SDK_INT >= 28 && !"system".equals(font)) {
-                        assertTrue(text.getText() instanceof android.text.Spanned);
-                        assertTrue(((android.text.Spanned) text.getText()).getSpans(0, text.length(), android.text.style.TypefaceSpan.class).length > 0);
+                        assertFontMetricsMatch(text, WidgetFont.typeface(activity, font));
                     }
                 });
             }
             harness.capture("ar-figma-timetable-font-noto");
         }
+    }
+
+    private static android.graphics.Bitmap iconShape(android.graphics.drawable.Drawable drawable) {
+        android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(32, 32, android.graphics.Bitmap.Config.ARGB_8888);
+        drawable.setColorFilter(android.graphics.Color.BLACK, android.graphics.PorterDuff.Mode.SRC_IN);
+        drawable.setBounds(0, 0, 32, 32);
+        drawable.draw(new android.graphics.Canvas(bitmap));
+        return bitmap;
     }
 
     @Test public void responsivePrayerSizesShareGeometryAcrossThemesAndDirections() throws Exception {
@@ -141,6 +322,13 @@ public class WidgetPrayerIntegrationTest {
             android.view.ViewGroup group = (android.view.ViewGroup) view;
             for (int i = 0; i < group.getChildCount(); i++) assertHorizontalText(group.getChildAt(i));
         }
+    }
+
+    private static android.graphics.Rect localBounds(android.view.ViewGroup root, View view) {
+        android.graphics.Rect bounds = new android.graphics.Rect();
+        view.getDrawingRect(bounds);
+        root.offsetDescendantRectToMyCoords(view, bounds);
+        return bounds;
     }
 
     @Test public void instancePrivacyClockAndArtworkUseNativeResourcesWithoutChangingThePlan() throws Exception {
@@ -293,4 +481,17 @@ public class WidgetPrayerIntegrationTest {
             }
         }
     }
+    private static void assertFontMetricsMatch(TextView text, android.graphics.Typeface expected) {
+        android.text.TextPaint actualPaint = new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        android.text.TextPaint expectedPaint = new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        actualPaint.setTypeface(text.getTypeface());
+        expectedPaint.setTypeface(expected);
+        actualPaint.setTextSize(36);
+        expectedPaint.setTextSize(36);
+        for (String sample : new String[]{"الصلاة القادمة", "الفجر", "Cairo 11:46 AM"}) {
+            assertEquals("Selected font glyph metrics for " + sample,
+                    expectedPaint.measureText(sample), actualPaint.measureText(sample), 0.5f);
+        }
+    }
+
 }

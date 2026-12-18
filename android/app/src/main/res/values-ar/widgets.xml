@@ -110,10 +110,14 @@
     <string name="widget_font_standard">قياسي</string>
     <string name="widget_font_large">كبير</string>
     <string name="widget_font_xlarge">كبير جداً</string>
+    <string name="widget_font_renderer">طريقة العرض</string>
+    <string name="widget_font_renderer_live">تخطيط متكيف (نص مباشر)</string>
+    <string name="widget_font_renderer_exact">التصميم الدقيق (صورة)</string>
     <string name="widget_font_type">نوع الخط</string>
     <string name="widget_font_type_system">خط التطبيق الأصلي</string>
     <string name="widget_font_type_ibm">آي بي إم بليكس عربي</string>
     <string name="widget_font_type_noto">نوتو سانس عربي</string>
+    <string name="widget_font_type_cairo">كايرو</string>
     <string name="widget_next_prayer">الصلاة القادمة</string>
     <string name="widget_prayer_timetable">جدول الصلاة</string>
     <string name="widget_desc_next_prayer">الصلاة القادمة والوقت المتبقي</string>
@@ -158,4 +162,5 @@
     <string name="widget_remaining_hours">%1$s س</string>
     <string name="widget_dhuha_short">الضحى ≈</string>
     <string name="widget_now_badge">الآن</string>
+    <string name="widget_countdown_remaining">باقٍ %1$s</string>
 </resources>

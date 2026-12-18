@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/hybrid_root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/hybrid_graphics" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:scaleType="fitXY"
+        android:importantForAccessibility="no" />
+    <include layout="@layout/widget_prayer_progress_edge" />
+    <LinearLayout android:id="@+id/hybrid_content" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:orientation="vertical"
+        android:paddingStart="14dp" android:paddingEnd="14dp"
+        android:gravity="center_vertical" android:paddingTop="8dp" android:paddingBottom="10dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="30dp"
+            android:orientation="horizontal" android:layoutDirection="ltr" android:gravity="center_vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="horizontal" android:gravity="center_vertical" android:paddingRight="20dp">
+                <ImageView android:id="@+id/hybrid_location_icon" android:layout_width="16dp" android:layout_height="16dp"
+                    android:src="@drawable/widget_icon_location" android:importantForAccessibility="no" />
+                <TextView android:id="@+id/hybrid_location" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:gravity="left" android:textSize="11sp"
+                    android:includeFontPadding="true" android:singleLine="true" android:ellipsize="end" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="horizontal" android:gravity="center_vertical" android:paddingLeft="20dp">
+                <TextView android:id="@+id/hybrid_date" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:gravity="right" android:textSize="11sp"
+                    android:includeFontPadding="true" android:singleLine="true" android:ellipsize="end" />
+                <ImageView android:id="@+id/hybrid_date_icon" android:layout_width="16dp" android:layout_height="16dp"
+                    android:src="@drawable/widget_icon_calendar" android:importantForAccessibility="no" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/hybrid_hero" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:orientation="vertical" android:gravity="start|center_vertical">
+                <TextView android:id="@+id/hybrid_next" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:includeFontPadding="false" android:singleLine="true" />
+                <TextView android:id="@+id/hybrid_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:includeFontPadding="false" android:singleLine="true" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/hybrid_countdown_pill" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:orientation="horizontal" android:gravity="center_vertical">
+                <ImageView android:id="@+id/hybrid_countdown_icon" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginEnd="4dp" android:src="@drawable/widget_icon_clock" android:importantForAccessibility="no" />
+                <TextView android:id="@+id/hybrid_remaining" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="true" android:singleLine="true" />
+            </LinearLayout>
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="56dp">
+        <ImageView android:id="@+id/hybrid_schedule_graphics" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:scaleType="fitXY"
+            android:importantForAccessibility="no" />
+        <LinearLayout android:id="@+id/hybrid_schedule" android:layout_width="match_parent" android:layout_height="56dp" android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <LinearLayout android:id="@+id/hybrid_cell_0" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="match_parent" android:orientation="vertical" android:gravity="center"
+                android:focusable="true">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:baselineAligned="false">
+                    <ImageView android:id="@+id/hybrid_icon_0" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginEnd="2dp" android:importantForAccessibility="no" />
+                    <TextView android:id="@+id/hybrid_name_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:textSize="11sp" android:includeFontPadding="false" android:singleLine="true" />
+                </LinearLayout>
+                <TextView android:id="@+id/hybrid_value_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="12sp" android:includeFontPadding="false" android:singleLine="true" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/hybrid_cell_1" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="match_parent" android:orientation="vertical" android:gravity="center"
+                android:focusable="true">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:baselineAligned="false">
+                    <ImageView android:id="@+id/hybrid_icon_1" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginEnd="2dp" android:importantForAccessibility="no" />
+                    <TextView android:id="@+id/hybrid_name_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:textSize="11sp" android:includeFontPadding="false" android:singleLine="true" />
+                </LinearLayout>
+                <TextView android:id="@+id/hybrid_value_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="12sp" android:includeFontPadding="false" android:singleLine="true" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/hybrid_cell_2" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="match_parent" android:orientation="vertical" android:gravity="center"
+                android:focusable="true">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:baselineAligned="false">
+                    <ImageView android:id="@+id/hybrid_icon_2" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginEnd="2dp" android:importantForAccessibility="no" />
+                    <TextView android:id="@+id/hybrid_name_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:textSize="11sp" android:includeFontPadding="false" android:singleLine="true" />
+                </LinearLayout>
+                <TextView android:id="@+id/hybrid_value_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="12sp" android:includeFontPadding="false" android:singleLine="true" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/hybrid_cell_3" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="match_parent" android:orientation="vertical" android:gravity="center"
+                android:focusable="true">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:baselineAligned="false">
+                    <ImageView android:id="@+id/hybrid_icon_3" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginEnd="2dp" android:importantForAccessibility="no" />
+                    <TextView android:id="@+id/hybrid_name_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:textSize="11sp" android:includeFontPadding="false" android:singleLine="true" />
+                </LinearLayout>
+                <TextView android:id="@+id/hybrid_value_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="12sp" android:includeFontPadding="false" android:singleLine="true" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/hybrid_cell_4" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="match_parent" android:orientation="vertical" android:gravity="center"
+                android:focusable="true">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:baselineAligned="false">
+                    <ImageView android:id="@+id/hybrid_icon_4" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginEnd="2dp" android:importantForAccessibility="no" />
+                    <TextView android:id="@+id/hybrid_name_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:textSize="11sp" android:includeFontPadding="false" android:singleLine="true" />
+                </LinearLayout>
+                <TextView android:id="@+id/hybrid_value_4" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="12sp" android:includeFontPadding="false" android:singleLine="true" />
+            </LinearLayout>
+        </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+    <ImageButton android:id="@+id/widget_configure" android:layout_width="36dp"
+        android:layout_height="36dp" android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="1dp" android:padding="6dp"
+        android:src="@drawable/widget_icon_options" android:contentDescription="@string/widget_configure"
+        android:background="?android:attr/selectableItemBackgroundBorderless" />
+</FrameLayout>

@@ -11,7 +11,7 @@
         <TextView android:id="@+id/widget_body" android:layout_width="match_parent" android:textSize="19sp" android:fontFamily="sans-serif" android:textColor="#171717" android:layout_height="wrap_content" android:gravity="start" android:lineSpacingExtra="2dp" android:includeFontPadding="true"/>
         <TextView android:id="@+id/widget_details" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:fontFamily="sans-serif" android:textColor="#171717" android:gravity="start" android:includeFontPadding="false" android:visibility="gone"/>
         <TextView android:id="@+id/widget_source" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:fontFamily="sans-serif" android:textColor="#171717" android:includeFontPadding="false" android:layout_marginTop="1dp" android:gravity="start"/>
-        <Button style="@style/WidgetCompactButton" android:id="@+id/widget_action" android:layout_gravity="start" android:layout_width="match_parent" android:layout_marginTop="6dp" android:background="@drawable/widget_action_light"/>
+        <Button style="@style/WidgetCompactButton" android:autoSizeTextType="none" android:id="@+id/widget_action" android:layout_gravity="start" android:layout_width="match_parent" android:layout_marginTop="6dp" android:background="@drawable/widget_action_light"/>
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

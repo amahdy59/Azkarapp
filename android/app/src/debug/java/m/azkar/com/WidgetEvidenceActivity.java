@@ -61,7 +61,23 @@ public class WidgetEvidenceActivity extends Activity {
         if (getIntent().getBooleanExtra("listen", false)) host.startListening();
         widget = host.createView(this, widgetId, info);
         widget.setPadding(0, 0, 0, 0);
-        root.addView(widget, new LinearLayout.LayoutParams(WidgetActivityLayout.dp(this, width), WidgetActivityLayout.dp(this, height)));
+        int widgetWidth = WidgetActivityLayout.dp(this, width), widgetHeight = WidgetActivityLayout.dp(this, height);
+        int availableWidth = getResources().getDisplayMetrics().widthPixels - root.getPaddingLeft() - root.getPaddingRight();
+        if (widgetWidth > availableWidth && availableWidth > 0) {
+            // Keep the host's reported dp size intact while fitting the review capture on screen.
+            float scale = (float) availableWidth / widgetWidth;
+            label.append(" · capture scaled " + String.format(java.util.Locale.ROOT, "%.2f", scale) + "×");
+            android.widget.FrameLayout viewport = new android.widget.FrameLayout(this);
+            android.widget.FrameLayout.LayoutParams child = new android.widget.FrameLayout.LayoutParams(
+                    widgetWidth, widgetHeight, android.view.Gravity.CENTER);
+            widget.setScaleX(scale);
+            widget.setScaleY(scale);
+            viewport.addView(widget, child);
+            root.addView(viewport, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
+                    Math.round(widgetHeight * scale)));
+        } else {
+            root.addView(widget, new LinearLayout.LayoutParams(widgetWidth, widgetHeight));
+        }
         WidgetActivityLayout.show(this, root);
         rerender(WidgetPlanStore.read(this).optLong("updatedAt", System.currentTimeMillis()));
     }

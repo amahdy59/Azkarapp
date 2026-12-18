@@ -110,10 +110,14 @@
     <string name="widget_font_standard">Standard</string>
     <string name="widget_font_large">Large</string>
     <string name="widget_font_xlarge">Extra large</string>
+    <string name="widget_font_renderer">Rendering mode</string>
+    <string name="widget_font_renderer_live">Adaptive (live text)</string>
+    <string name="widget_font_renderer_exact">Exact design (image)</string>
     <string name="widget_font_type">Font style</string>
     <string name="widget_font_type_system">Native app font</string>
     <string name="widget_font_type_ibm">IBM Plex Sans Arabic</string>
     <string name="widget_font_type_noto">Noto Sans Arabic</string>
+    <string name="widget_font_type_cairo">Cairo</string>
     <string name="widget_next_prayer">Next prayer</string>
     <string name="widget_prayer_timetable">Prayer timetable</string>
     <string name="widget_desc_next_prayer">The upcoming prayer and remaining time</string>
@@ -158,4 +162,5 @@
     <string name="widget_remaining_hours">%1$sh</string>
     <string name="widget_dhuha_short">Dhuha ≈</string>
     <string name="widget_now_badge">Now</string>
+    <string name="widget_countdown_remaining">Remaining %1$s</string>
 </resources>

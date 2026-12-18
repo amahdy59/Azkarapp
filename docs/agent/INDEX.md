@@ -25,3 +25,7 @@
 ## Additional final UX phase — planning only
 
 The owner requested refinement of sharing consistency, repeatable group progress and optional card images without implementation. [Phase 7 brief](phases/SHARING_REPEAT_PROGRESS_IMAGES_PLANNED_2026_12_12.md) follows the six existing UX checkpoints and includes review stops.
+
+## Independent Android widget phase
+
+[Adaptive and exact-design widgets](phases/ANDROID_WIDGET_DUAL_DESIGN_2026_12_18.md) records the owner-approved local widget scope and its device verification boundary. See the [phase report](reports/ANDROID_WIDGET_DUAL_DESIGN_2026_12_18_REPORT.md) for verification results.

@@ -28,7 +28,7 @@ final class WidgetCompanionRenderer {
         String mode = WidgetAppearance.mode(context, id);
         WidgetAppearance.Palette palette = WidgetAppearance.palette(context, id, plan);
         boolean fill = "fill".equals(context.getSharedPreferences("azkar_widget_instances", 0).getString("density-" + id, "fill"));
-        RemoteViews views = new RemoteViews(context.getPackageName(), fill ? R.layout.widget_reading : R.layout.widget_reading_dense);
+        RemoteViews views = new RemoteViews(context.getPackageName(), WidgetFont.layout(context, id, fill ? R.layout.widget_reading : R.layout.widget_reading_dense));
         boolean rtl = language.equals("ar");
         views.setInt(R.id.widget_root, "setLayoutDirection", rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         views.setInt(R.id.widget_card, "setBackgroundResource", palette.paperDrawable);
@@ -50,6 +50,9 @@ final class WidgetCompanionRenderer {
         views.setInt(R.id.widget_action, "setBackgroundResource", palette.actionDrawable);
         WidgetActionStyle.primary(context,views,id,palette);
         views.setImageViewResource(R.id.widget_icon, family == 7 ? R.drawable.widget_icon_repeat : family == 8 ? R.drawable.widget_icon_book : R.drawable.widget_icon_sunrise);
+        views.setViewVisibility(R.id.widget_icon, View.VISIBLE);
+        views.setViewVisibility(R.id.widget_body, View.VISIBLE);
+        views.setContentDescription(R.id.widget_content, null);
         views.setInt(R.id.widget_icon, "setColorFilter", palette.primary);
         WidgetActivityLayout.configureButton(context, views, id, mode, true);
         int title = family == 7 ? R.string.widget_dhikr_now : family == 8 ? R.string.widget_ayah : family == 9 ? R.string.widget_companion : R.string.widget_after_prayer;
@@ -114,7 +117,12 @@ final class WidgetCompanionRenderer {
                     if (prayer.getLong("at") <= now) previous = prayer;
                 }
                 if (previous != null) route += "?prayer=" + previous.getString("id");
-                WidgetAppearance.setText(views, context, id, R.id.widget_body, context.getString(R.string.widget_after_prayer), rtl);
+                if (family == 10) {
+                    views.setViewVisibility(R.id.widget_body, previous == null ? View.GONE : View.VISIBLE);
+                    if (previous != null) WidgetAppearance.setText(views, context, id, R.id.widget_body, previous.getString("label"), rtl);
+                } else {
+                    WidgetAppearance.setText(views, context, id, R.id.widget_body, context.getString(R.string.widget_after_prayer), rtl);
+                }
                 if (family == 10 && height < 190 && scale > 1.3f) {
                     views.setViewVisibility(R.id.widget_body, View.GONE);
                     views.setContentDescription(R.id.widget_content, context.getString(R.string.widget_after_prayer));
@@ -143,7 +151,7 @@ final class WidgetCompanionRenderer {
                         String detail = "";
                         JSONObject progress = item.optJSONObject("progress");
                         if (progress != null && WidgetProgress.apply(context, views, id, active && plan.getBoolean("showProgress"),
-                                item.optBoolean("complete") ? progress.optInt("total") : progress.optInt("done"), progress.optInt("total"))) {
+                                item.optBoolean("complete") ? progress.optInt("total") : progress.optInt("done"), progress.optInt("total"), palette)) {
                             WidgetActivityLayout.applyCardPadding(context, views, height, scale, true);
                         }
                         if (active && plan.getBoolean("showProgress") && progress != null && progress.optInt("total") > 0) {
@@ -176,6 +184,18 @@ final class WidgetCompanionRenderer {
             PendingIntent open = app(context, id, "#/home");
             views.setOnClickPendingIntent(R.id.widget_content, open);
             views.setOnClickPendingIntent(R.id.widget_action, open);
+        }
+        if (width < 260 && height < 280 && scale > 1.3f) {
+            // Keep large-text cards within the launcher bounds. The header,
+            // selected reading and action take priority over secondary chrome.
+            views.setViewVisibility(R.id.widget_icon, View.GONE);
+            views.setViewVisibility(R.id.widget_subtitle, View.GONE);
+            views.setViewVisibility(R.id.widget_artwork, View.GONE);
+            views.setViewVisibility(R.id.widget_details, View.GONE);
+            views.setViewVisibility(R.id.widget_progress, View.GONE);
+            views.setTextViewTextSize(R.id.widget_title, android.util.TypedValue.COMPLEX_UNIT_DIP, 16);
+            views.setTextViewTextSize(R.id.widget_body, android.util.TypedValue.COMPLEX_UNIT_DIP, 20);
+            views.setTextViewTextSize(R.id.widget_action, android.util.TypedValue.COMPLEX_UNIT_DIP, 16);
         }
         if (height < 190 && scale > 1.3f) {
             WidgetAppearance.setText(views, context, id, R.id.widget_action,

@@ -29,8 +29,17 @@ final class WidgetRenderer {
     }
 
     static RemoteViews renderWithPlan(Context original, int family, int id, Bundle options, long now, JSONObject customPlan) {
+        return WidgetExactRenderer.applyIfSelected(original, id, options,
+                renderAdaptive(original, family, id, options, now, customPlan));
+    }
+
+    private static RemoteViews renderAdaptive(Context original, int family, int id, Bundle options, long now, JSONObject customPlan) {
         if (family == 11 || family == 12) return WidgetFigmaPrayerRenderer.renderWithPlan(original, family, id, options, now, customPlan);
         if (family >= 7) return WidgetCompanionRenderer.renderWithPlan(original, family, id, options, now, customPlan);
+        if (family == 6) {
+            RemoteViews hybrid = WidgetPrayerHybridOverview.render(original, id, options, now, customPlan);
+            if (hybrid != null) return hybrid;
+        }
         android.appwidget.AppWidgetProviderInfo provider = id > 0 ? AppWidgetManager.getInstance(original).getAppWidgetInfo(id) : null;
         boolean rail = family == 5 || provider != null && PrayerRailWidget.class.getName().equals(provider.provider.getClassName());
         if (family == 0 || family == 5 || family == 6) {
@@ -53,7 +62,7 @@ final class WidgetRenderer {
             else if (layout == R.layout.widget_tasbih_wide) layout = R.layout.widget_tasbih_wide_dense;
             else layout = new int[]{R.layout.widget_prayer_dense, R.layout.widget_routines_dense, R.layout.widget_reading_dense, R.layout.widget_tasbih_dense, R.layout.widget_hadith_dense}[family];
         }
-        RemoteViews views = new RemoteViews(context.getPackageName(), layout);
+        RemoteViews views = new RemoteViews(context.getPackageName(), WidgetFont.layout(context, id, layout));
         boolean hasCard = family == 2 && height >= 170;
         int surfaceId = hasCard ? R.id.widget_card : (dense ? R.id.widget_content : R.id.widget_root);
         views.setInt(surfaceId, "setBackgroundResource", palette.paperDrawable);
@@ -183,7 +192,6 @@ final class WidgetRenderer {
         } catch (Exception ignored) {
         }
         String mode = WidgetAppearance.mode(context, id);
-        int progressRes = mode.equals("light") ? R.drawable.widget_progress_light : mode.equals("dark") ? R.drawable.widget_progress_dark : R.drawable.widget_progress_midnight;
         int badgeRes = mode.equals("light") ? R.drawable.widget_meta_badge_light : mode.equals("dark") ? R.drawable.widget_meta_badge_dark : R.drawable.widget_meta_badge_midnight;
         JSONArray items = plan.getJSONArray("routines");
         JSONObject quran = plan.optJSONObject("quran");
@@ -250,9 +258,8 @@ final class WidgetRenderer {
             boolean showBar = showBars && showProgress && total > 0;
             views.setViewVisibility(ROUTINE_PROGRESS[i], showBar ? View.VISIBLE : View.GONE);
             if (showBar) {
-                views.setImageViewResource(ROUTINE_PROGRESS[i], progressRes);
                 int level = complete ? 10000 : (int) Math.min(10000, Math.max(0, 10000L * done / total));
-                views.setInt(ROUTINE_PROGRESS[i], "setImageLevel", level);
+                WidgetProgress.bindImage(context, views, id, ROUTINE_PROGRESS[i], level);
             }
             int inset = WidgetActivityLayout.dp(context, shortLabels ? 6 : compact ? 8 : 10);
             int verticalInset = WidgetActivityLayout.dp(context, shortLabels ? 2 : height < 260 ? 5 : 7);
@@ -271,6 +278,11 @@ final class WidgetRenderer {
         WidgetActionStyle.primary(context,views,id,palette);
         boolean compact = height < 190;
         boolean enlarged = scale > 1.3f;
+        // Compact launcher actions occupy a fixed-height row. Keep a single
+        // size action so the same geometry is used on inflation and reapplication.
+        boolean constrainedAction = width < 240 || enlarged;
+        views.setTextViewTextSize(R.id.widget_action, constrainedAction ? TypedValue.COMPLEX_UNIT_DIP : TypedValue.COMPLEX_UNIT_SP,
+                width < 240 ? 16 : enlarged ? 18 : WidgetAppearance.sp(context, id, 13));
         String language = plan.getString("language");
         boolean rtl = language.equals("ar");
         if (family == 2) {
@@ -285,15 +297,17 @@ final class WidgetRenderer {
             if (largeCompact) views.setContentDescription(R.id.widget_body,
                     quran.getString("title") + ", " + quran.getString("page"));
             views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, height < 170 || largeCompact ? 19 : width < 240 ? 22 : 24));
-            views.setTextViewTextSize(R.id.widget_details, TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, enlarged ? 10 : 12));
-            views.setTextViewTextSize(R.id.widget_action, TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 13));
+            if (width < 240) views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_DIP, largeCompact ? 18 : 20);
+            else views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, height < 170 || largeCompact ? 19 : 24));
+            views.setTextViewTextSize(R.id.widget_details, width < 240 ? TypedValue.COMPLEX_UNIT_DIP : TypedValue.COMPLEX_UNIT_SP,
+                    width < 240 ? 13 : WidgetAppearance.sp(context, id, enlarged ? 10 : 12));
             if (largeCompact) {
                 views.setContentDescription(R.id.widget_action, context.getString(R.string.widget_continue));
             }
             WidgetAppearance.setText(views, context, id, R.id.widget_details, quran.getString("page") + " · " + quran.getString("juz"), rtl);
             JSONObject progress = quran.optJSONObject("progress");
             if (height >= 170 && WidgetProgress.apply(context, views, id, !minimal && !compact && plan.getBoolean("showProgress") && now < quran.optLong("validUntil"),
-                    progress == null ? 0 : progress.optInt("done"), progress == null ? 0 : progress.optInt("total"))) {
+                    progress == null ? 0 : progress.optInt("done"), progress == null ? 0 : progress.optInt("total"), palette)) {
                 WidgetActivityLayout.applyCardPadding(context, views, height, scale, true);
             }
             if (!minimal && !compact && plan.getBoolean("showProgress") && now < quran.optLong("validUntil")
@@ -307,7 +321,8 @@ final class WidgetRenderer {
             }
             // A launcher cannot scroll; at large system text, omit the secondary
             // page/juz line in short cards and keep the continuation action clear.
-            views.setViewVisibility(R.id.widget_details, minimal || (enlarged && height < 200) ? View.GONE : View.VISIBLE);
+            views.setViewVisibility(R.id.widget_details, minimal || (enlarged && height < 200)
+                    || (width < 220 && height <= 180) ? View.GONE : View.VISIBLE);
             WidgetAppearance.setText(views, context, id, R.id.widget_action, context.getString(R.string.widget_continue), rtl);
             if (largeCompact) WidgetAppearance.setText(views, context, id, R.id.widget_action,
                     context.getString(R.string.widget_open_short), rtl);
@@ -324,11 +339,22 @@ final class WidgetRenderer {
                 counter.put("target", number(session.getInt("target"), context));
             }
             JSONObject source = WidgetContent.find(context, "counters", counter.getString("zikrId"));
+            views.setContentDescription(R.id.widget_counter_frame, null);
             views.setTextColor(R.id.widget_subtitle, palette.foreground);
             WidgetAppearance.setText(views, context, id, R.id.widget_title, context.getString(R.string.widget_tasbih), rtl);
             WidgetAppearance.setText(views, context, id, R.id.widget_subtitle, source == null ? context.getString(R.string.widget_saved) : source.getString(language), rtl);
             views.setViewVisibility(R.id.widget_subtitle, height < 165 ? View.GONE : View.VISIBLE);
             views.setTextViewTextSize(R.id.widget_subtitle, TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 14));
+            boolean narrowEnlarged = enlarged && width < 240 && height < 280;
+            if (narrowEnlarged) {
+                // Preserve the count, ring and action at large text sizes.
+                // The complete selected dhikr remains available to accessibility services.
+                views.setViewVisibility(R.id.widget_subtitle, View.GONE);
+                views.setViewVisibility(R.id.widget_icon, View.GONE);
+                views.setTextViewTextSize(R.id.widget_title, TypedValue.COMPLEX_UNIT_DIP, 16);
+                views.setContentDescription(R.id.widget_counter_frame,
+                        source == null ? context.getString(R.string.widget_saved) : source.getString(language));
+            }
             WidgetAppearance.setText(views, context, id, R.id.widget_body, counter.getString("count"), rtl);
             int ringBoxDp = width >= 300 && height >= 210 && height < 300 ? 108 : Math.min(Math.max(72, width - 48), Math.max(72, height - 118));
             // Use pixel sizes derived from the physical ring bounds: SP is scaled
@@ -344,15 +370,15 @@ final class WidgetRenderer {
                 views.setViewVisibility(R.id.widget_configure, View.GONE);
             }
             views.setTextViewTextSize(R.id.widget_target, TypedValue.COMPLEX_UNIT_PX, targetPx);
-            views.setTextViewTextSize(R.id.widget_action, TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 13));
             WidgetAppearance.setText(views, context, id, R.id.widget_target, context.getString(R.string.widget_of_target, counter.getString("target")), rtl);
             if (counter.optInt("rawTarget", 1) == 0) WidgetAppearance.setText(views, context, id, R.id.widget_target, context.getString(R.string.widget_counter_unlimited), rtl);
             if (enlarged && (height < 210 || width < 240 || scale > 1.6f)) {
                 // Keep the counter's goal available to assistive technology while
                 // giving the count and primary action the compact card's space.
                 views.setContentDescription(R.id.widget_counter_frame,
-                        counter.optInt("rawTarget", 1) == 0 ? context.getString(R.string.widget_counter_unlimited)
-                                : context.getString(R.string.widget_of_target, counter.getString("target")));
+                        (source == null ? context.getString(R.string.widget_saved) : source.getString(language)) + ", "
+                                + (counter.optInt("rawTarget", 1) == 0 ? context.getString(R.string.widget_counter_unlimited)
+                                : context.getString(R.string.widget_of_target, counter.getString("target"))));
                 views.setViewVisibility(R.id.widget_target, View.GONE);
             }
             views.setTextColor(R.id.widget_target, palette.muted);
@@ -390,7 +416,6 @@ final class WidgetRenderer {
                 views.setInt(R.id.widget_counter_frame, "setMinimumHeight", WidgetActivityLayout.dp(context, 56));
                 WidgetAppearance.setText(views, context, id, R.id.widget_body, counter.getString("count") + " / " + counter.getString("target"), rtl);
                 views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 18));
-                views.setTextViewTextSize(R.id.widget_action, TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 13));
                 views.setViewVisibility(R.id.widget_configure, View.GONE);
                 views.setViewPadding(R.id.widget_content, WidgetActivityLayout.dp(context, 12), WidgetActivityLayout.dp(context, 8), WidgetActivityLayout.dp(context, 12), WidgetActivityLayout.dp(context, 8));
             }
@@ -418,8 +443,10 @@ final class WidgetRenderer {
             boolean fits = quoteSize > 0;
             WidgetAppearance.setText(views, context, id, R.id.widget_body, fits ? text.getString("text") : "", rtl);
             views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, Math.max(16, quoteSize)));
-            views.setTextViewTextSize(R.id.widget_source, TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 12));
-            views.setTextViewTextSize(R.id.widget_action, TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 13));
+            boolean compactSource = enlarged && width < 240 && height < 240;
+            views.setTextViewTextSize(R.id.widget_source, compactSource ? TypedValue.COMPLEX_UNIT_DIP : TypedValue.COMPLEX_UNIT_SP,
+                    compactSource ? 13 : WidgetAppearance.sp(context, id, 12));
+            if (compactSource) views.setTextViewTextSize(R.id.widget_title, TypedValue.COMPLEX_UNIT_DIP, 16);
             views.setViewVisibility(R.id.widget_body, fits ? View.VISIBLE : View.GONE);
             String reference = WidgetNumerals.text(text.getString("reference"),language);
             boolean repeatedGrade = (grade.equals("صحيح") && reference.contains("صحيح")) || (grade.equals("Sahih") && reference.contains("Sahih"));
@@ -431,6 +458,16 @@ final class WidgetRenderer {
                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
             views.setOnClickPendingIntent(R.id.widget_content, openReading);
             views.setOnClickPendingIntent(R.id.widget_action, openReading);
+        }
+        if (width < 240) {
+            // A launcher action has a fixed one-line height. Fit the label to
+            // that height at large system text sizes, retaining its full name
+            // for accessibility when the shorter label is needed.
+            if (family == 4 || (family == 2 && width < 180)) {
+                WidgetAppearance.setText(views, context, id, R.id.widget_action, context.getString(R.string.widget_open_short), rtl);
+                views.setContentDescription(R.id.widget_action, context.getString(
+                        family == 4 ? R.string.widget_read_full : R.string.widget_continue));
+            }
         }
         views.setViewVisibility(R.id.widget_action, family == 4 || family == 3 || family == 2 && height >= 160 || !compact ? View.VISIBLE : View.GONE);
     }

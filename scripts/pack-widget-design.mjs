@@ -220,6 +220,10 @@ for (const [mode, colors] of Object.entries(palettes)) {
     `android/app/src/main/res/drawable/widget_progress_${mode}.xml`,
     `<?xml version="1.0" encoding="utf-8"?>\n<layer-list xmlns:android="http://schemas.android.com/apk/res/android"><item><shape><corners android:radius="2dp"/><solid android:color="${track}"/></shape></item><item><clip android:clipOrientation="horizontal" android:gravity="start"><shape><corners android:radius="2dp"/><gradient android:angle="0" android:startColor="${start}" android:endColor="${end}"/></shape></clip></item></layer-list>\n`,
   );
+  output(
+    `android/app/src/main/res/drawable/widget_progress_preview_${mode}.xml`,
+    `<?xml version="1.0" encoding="utf-8"?>\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="100dp" android:height="3dp" android:viewportWidth="100" android:viewportHeight="3" android:autoMirrored="true"><path android:fillColor="${track}" android:pathData="M1.5,0 H98.5 A1.5,1.5 0,0 1,98.5 3 H1.5 A1.5,1.5 0,0 1,1.5 0 Z"/><path android:fillColor="${colors.primary}" android:pathData="M1.5,0 H62 V3 H1.5 A1.5,1.5 0,0 1,1.5 0 Z"/></vector>\n`,
+  );
   const { DotsHorizontal } = require("@untitledui/icons/DotsHorizontal");
   const dotsSvg = renderToStaticMarkup(createElement(DotsHorizontal));
   const dotsMatch = dotsSvg.match(/<path\b[^>]*\bd="([^"]+)"/);
@@ -452,9 +456,12 @@ for (const [family, layout, fields, hidden] of [
     ["widget_subtitle", "widget_details"],
   ],
 ]) {
-  let layoutXml = readFileSync(`android/app/src/main/res/layout/${layout}.xml`, "utf8").replace(
-    /<([A-Za-z]+)\b[^>]*android:id="@\+id\/([^"]+)"[^>]*>/g,
-    (tag, type, id) => {
+  let layoutXml = readFileSync(`android/app/src/main/res/layout/${layout}.xml`, "utf8")
+    .replace(
+      '<include layout="@layout/widget_prayer_progress_edge" />',
+      `<ImageView android:id="@+id/widget_progress" android:layout_width="match_parent" android:layout_height="3dp" android:layout_gravity="bottom" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" android:scaleType="fitXY" android:importantForAccessibility="no" android:visibility="${["prayers", "prayer_countdown", "quran"].includes(family) ? "visible" : "gone"}" android:src="@drawable/widget_progress_preview_light" />`,
+    )
+    .replace(/<([A-Za-z]+)\b[^>]*android:id="@\+id\/([^"]+)"[^>]*>/g, (tag, type, id) => {
       const updates = {};
       if (id === "widget_icon") {
         const icon =
@@ -488,8 +495,7 @@ for (const [family, layout, fields, hidden] of [
       if (id === "widget_ring") updates["android:src"] = "@drawable/widget_ring_preview";
       if ((family === "dhikr" || family === "ayah") && id === "widget_body") updates["android:textSize"] = "15sp";
       return Object.keys(updates).length ? applyPreviewTag(tag, updates) : tag;
-    },
-  );
+    });
   output(`android/app/src/main/res/layout/widget_preview_${family}.xml`, layoutXml);
   output(`android/app/src/main/res/layout-night/widget_preview_${family}.xml`, toNightPreview(layoutXml));
 }

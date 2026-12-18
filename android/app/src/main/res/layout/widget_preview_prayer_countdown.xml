@@ -11,7 +11,7 @@
 
       <LinearLayout android:id="@+id/prayer_countdown_group" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="start" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:layout_marginTop="4dp" android:background="@drawable/widget_countdown_pill_light">
         <ImageView android:id="@+id/prayer_countdown_clock" android:layout_width="12dp" android:layout_height="12dp" android:layout_marginEnd="5dp" android:src="@drawable/widget_icon_clock" android:importantForAccessibility="no"/>
-        <TextView android:id="@+id/prayer_remaining_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/widget_remaining" android:textSize="11sp" android:layout_marginEnd="5dp" android:fontFamily="sans-serif" android:includeFontPadding="false" android:importantForAccessibility="yes" android:textColor="@color/widget_light_muted"/><TextView android:id="@+id/prayer_countdown" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textStyle="bold" android:fontFamily="sans-serif" android:includeFontPadding="false" android:accessibilityLiveRegion="none"  android:text="@string/widget_preview_remaining_time" android:textColor="@color/widget_light_primary"/>
+        <TextView android:id="@+id/prayer_remaining_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/widget_remaining" android:textSize="11sp" android:layout_marginEnd="5dp" android:fontFamily="sans-serif" android:includeFontPadding="false" android:importantForAccessibility="yes" android:textColor="@color/widget_light_muted"/><TextView android:id="@+id/prayer_countdown" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textStyle="bold" android:fontFamily="sans-serif" android:includeFontPadding="false" android:singleLine="true" android:accessibilityLiveRegion="none"  android:text="@string/widget_preview_remaining_time" android:textColor="@color/widget_light_primary"/>
       </LinearLayout>
     </LinearLayout>
 
@@ -19,6 +19,6 @@
   </LinearLayout>
       <TextView android:id="@+id/prayer_recovery" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:fontFamily="sans-serif" android:includeFontPadding="false" android:importantForAccessibility="yes" android:visibility="gone" android:padding="8dp" android:minHeight="48dp" android:text="@string/widget_prayer_refresh"/>
     </LinearLayout>
-    <ImageView android:id="@+id/widget_progress" android:layout_width="match_parent" android:layout_height="3dp" android:layout_gravity="bottom" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_marginBottom="2dp" android:scaleType="fitXY" android:importantForAccessibility="no" android:visibility="gone"/>
+    <include layout="@layout/widget_prayer_progress_edge" />
   </FrameLayout>
 </FrameLayout>

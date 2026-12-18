@@ -15,6 +15,55 @@ public class WidgetEcosystemIntegrationTest {
     private final WidgetIntegrationTest harness = new WidgetIntegrationTest();
     @Before public void prepare() throws Exception { harness.prepare(); }
 
+    @Test public void enlargedNarrowReadingActionsFitWithoutClipping() throws Exception {
+        try {
+            harness.shell("settings put system font_scale 2.0");
+            for (String language : new String[]{"ar", "en"}) {
+                harness.publish(language);
+                for (int family : new int[]{2, 3, 4}) for (int[] size : new int[][]{{160,180},{180,240},{220,280}}) {
+                    try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(
+                            harness.review(family, "midnight", size[0], size[1]))) {
+                        host.onActivity(activity -> {
+                            assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_action).getVisibility());
+                            try {
+                                WidgetIntegrationTest.assertGeometry(activity.widget);
+                            } catch (AssertionError error) {
+                                throw new AssertionError("family=" + family + " size=" + size[0] + "x" + size[1] + " language=" + language, error);
+                            }
+                        });
+                    }
+                }
+            }
+        } finally { harness.shell("settings put system font_scale 1.0"); }
+    }
+
+    @Test public void afterPrayerCardShowsThePreviousPrayerWithoutRepeatingItsTitle() throws Exception {
+        for (String language : new String[]{"ar", "en"}) {
+            harness.publish(language);
+            JSONObject plan = WidgetPlanStore.read(harness.context);
+            JSONObject day = plan.getJSONArray("prayerDays").getJSONObject(1);
+            JSONObject first = day.getJSONArray("prayers").getJSONObject(0);
+            JSONObject last = day.getJSONArray("prayers").getJSONObject(4);
+            try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(
+                    harness.review(10, "midnight", 340, 300))) {
+                host.onActivity(activity -> activity.rerender(last.optLong("at") + 1000));
+                host.onActivity(activity -> {
+                    android.widget.TextView body = activity.widget.findViewById(R.id.widget_body);
+                    assertEquals(View.VISIBLE, body.getVisibility());
+                    assertEquals(last.optString("label"), body.getText().toString().replace("\u200F", ""));
+                    assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_action).getVisibility());
+                    WidgetIntegrationTest.assertGeometry(activity.widget);
+                    activity.rerender(first.optLong("at") - 1000);
+                });
+                host.onActivity(activity -> {
+                    assertEquals(View.GONE, activity.widget.findViewById(R.id.widget_body).getVisibility());
+                    assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_action).getVisibility());
+                    WidgetIntegrationTest.assertGeometry(activity.widget);
+                });
+            }
+        }
+    }
+
     @Test public void newFamiliesUseNativeThemesDirectionsAndReadableCompactRecovery() throws Exception {
         for (String language : new String[]{"ar","en"}) {
             harness.publish(language);
@@ -250,7 +299,7 @@ public class WidgetEcosystemIntegrationTest {
         try(ActivityScenario<WidgetEvidenceActivity> host=ActivityScenario.launch(harness.review(9,"midnight",300,240))) {
             host.onActivity(activity -> {
                 assertEquals(View.VISIBLE,activity.widget.findViewById(R.id.widget_progress).getVisibility());
-                assertEquals(10000,((android.widget.ImageView)activity.widget.findViewById(R.id.widget_progress)).getDrawable().getLevel());
+                assertEquals(10000,((android.widget.ImageView)activity.widget.findViewById(R.id.widget_progress_fill)).getDrawable().getLevel());
                 try {
                     JSONObject plan=WidgetPlanStore.read(activity).put("showProgress",false);
                     assertTrue(WidgetPlanStore.publish(activity,plan));

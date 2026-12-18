@@ -35,6 +35,8 @@ public abstract class WidgetProvider extends AppWidgetProvider {
                         .putBoolean("pin-configured-"+id,true);
                 String fontSize = intent.getStringExtra("fontSize");
                 String fontType = intent.getStringExtra("fontType");
+                String renderer = intent.getStringExtra("fontRenderer");
+                if ("live".equals(renderer) || "exact".equals(renderer)) editor.putString("font-renderer-" + id, renderer);
                 if (fontSize != null && !fontSize.isEmpty()) editor.putString("font-size-" + id, fontSize);
                 if (fontType != null && !fontType.isEmpty()) editor.putString("font-type-" + id, fontType);
                 editor.commit();
@@ -88,10 +90,10 @@ public abstract class WidgetProvider extends AppWidgetProvider {
             // A missing/corrupt projection never affects the application's durable data.
         }
         if (!validRoute(route)) route = "#/home";
-        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.azkar_widget);
-        views.setTextViewText(R.id.widget_title, title);
-        views.setTextViewText(R.id.widget_body, body);
-        views.setTextViewText(R.id.widget_action, action);
+        RemoteViews views = new RemoteViews(context.getPackageName(), WidgetFont.layout(context, id, R.layout.azkar_widget));
+        WidgetAppearance.setText(views, context, id, R.id.widget_title, title, arabic);
+        WidgetAppearance.setText(views, context, id, R.id.widget_body, body, arabic);
+        WidgetAppearance.setText(views, context, id, R.id.widget_action, action, arabic);
         views.setInt(R.id.widget_root, "setLayoutDirection", arabic ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         int height = manager.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 180);
         views.setInt(R.id.widget_body, "setMaxLines", height < 180 ? 2 : 6);
@@ -100,13 +102,13 @@ public abstract class WidgetProvider extends AppWidgetProvider {
                 .putExtra("azkarRoute", route);
         views.setOnClickPendingIntent(R.id.widget_root, PendingIntent.getActivity(context, id, launch,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-        manager.updateAppWidget(id, views);
+        manager.updateAppWidget(id, WidgetExactRenderer.applyIfSelected(context, id, manager.getAppWidgetOptions(id), views));
     }
 
     @Override public void onDeleted(Context context, int[] ids) {
         android.content.SharedPreferences.Editor edit = context.getSharedPreferences("azkar_widget_instances", 0).edit();
         for (int id : ids) {
-            for (String key : new String[]{"theme", "material", "density", "font-size", "font-type", "calendar", "location", "artwork", "morning-strip", "clock", "numerals", "reading", "counter-style", "companion-mode", "pin-configured"}) edit.remove(key + "-" + id);
+            for (String key : new String[]{"theme", "material", "density", "font-size", "font-type", "font-renderer", "calendar", "location", "artwork", "morning-strip", "clock", "numerals", "reading", "counter-style", "companion-mode", "pin-configured"}) edit.remove(key + "-" + id);
         }
         edit.apply();
         WidgetRefreshReceiver.schedule(context);
@@ -116,7 +118,7 @@ public abstract class WidgetProvider extends AppWidgetProvider {
 
     static void refreshAll(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
-        WidgetProvider[] providers = {new PrayerWidget(), new AzkarWidget(), new QuranWidget(), new TasbihWidget(), new HadithWidget(), new PrayerRailWidget(), new PrayerCountdownWidget(), new DhikrWidget(), new AyahWidget(), new DailyCompanionWidget(), new AfterPrayerWidget()};
+        WidgetProvider[] providers = {new PrayerWidget(), new AzkarWidget(), new QuranWidget(), new TasbihWidget(), new HadithWidget(), new PrayerRailWidget(), new PrayerCountdownWidget(), new DhikrWidget(), new AyahWidget(), new DailyCompanionWidget(), new AfterPrayerWidget(), new NextPrayerWidget(), new PrayerTimetableWidget()};
         for (WidgetProvider provider : providers) provider.onUpdate(context, manager,
                 manager.getAppWidgetIds(new ComponentName(context, provider.getClass())));
         WidgetPickerPreviews.publish(context);
@@ -127,7 +129,7 @@ public abstract class WidgetProvider extends AppWidgetProvider {
         if (info == null || !context.getPackageName().equals(info.provider.getPackageName())) {
             throw new IllegalArgumentException("Widget instance is unavailable");
         }
-        WidgetProvider[] providers = {new PrayerWidget(), new AzkarWidget(), new QuranWidget(), new TasbihWidget(), new HadithWidget(), new PrayerRailWidget(), new PrayerCountdownWidget(), new DhikrWidget(), new AyahWidget(), new DailyCompanionWidget(), new AfterPrayerWidget()};
+        WidgetProvider[] providers = {new PrayerWidget(), new AzkarWidget(), new QuranWidget(), new TasbihWidget(), new HadithWidget(), new PrayerRailWidget(), new PrayerCountdownWidget(), new DhikrWidget(), new AyahWidget(), new DailyCompanionWidget(), new AfterPrayerWidget(), new NextPrayerWidget(), new PrayerTimetableWidget()};
         for (WidgetProvider provider : providers) {
             if (provider.getClass().getName().equals(info.provider.getClassName())) {
                 provider.onUpdate(context, manager, new int[]{id});

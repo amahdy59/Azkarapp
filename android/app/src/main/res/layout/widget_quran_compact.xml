@@ -13,6 +13,6 @@
         </LinearLayout>
         <TextView android:id="@+id/widget_source" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:fontFamily="sans-serif" android:textColor="#171717" android:gravity="start" android:includeFontPadding="false" android:layout_marginTop="8dp"/>
         </LinearLayout><ImageView android:id="@+id/widget_artwork" android:layout_width="84dp" android:layout_height="56dp" android:layout_gravity="bottom|end" android:scaleType="fitCenter" android:importantForAccessibility="no" android:visibility="gone"/></LinearLayout>
-        <Button style="@style/WidgetCompactButton" android:id="@+id/widget_action" android:layout_width="match_parent" android:layout_marginTop="6dp" android:background="@drawable/widget_action_light"/>
+        <Button style="@style/WidgetCompactButton" android:autoSizeTextType="none" android:id="@+id/widget_action" android:layout_width="match_parent" android:layout_marginTop="6dp" android:background="@drawable/widget_action_light"/>
     </LinearLayout>
 </FrameLayout>

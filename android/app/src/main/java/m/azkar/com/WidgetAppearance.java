@@ -67,8 +67,8 @@ final class WidgetAppearance {
         }
         String pref = context.getSharedPreferences("azkar_widget_instances", 0).getString("font-type-" + widgetId,
                 android.os.Build.VERSION.SDK_INT >= 28 ? "ibm" : "system");
-        if (android.os.Build.VERSION.SDK_INT < 28 && ("ibm".equals(pref) || "noto".equals(pref))) return "system";
-        return ("classic".equals(pref) || "condensed".equals(pref) || "mono".equals(pref) || "ibm".equals(pref) || "noto".equals(pref)) ? pref : "system";
+        if (android.os.Build.VERSION.SDK_INT < 28 && ("ibm".equals(pref) || "noto".equals(pref) || "cairo".equals(pref))) return "system";
+        return ("classic".equals(pref) || "condensed".equals(pref) || "mono".equals(pref) || "ibm".equals(pref) || "noto".equals(pref) || "cairo".equals(pref)) ? pref : "system";
     }
 
     static String fontFamily(String pref) {
@@ -80,7 +80,7 @@ final class WidgetAppearance {
 
     static android.graphics.Typeface typeface(Context context, int widgetId, int style) {
         String pref = fontTypePref(context, widgetId);
-        if ("ibm".equals(pref) || "noto".equals(pref)) {
+        if ("ibm".equals(pref) || "noto".equals(pref) || "cairo".equals(pref)) {
             android.graphics.Typeface bundled = WidgetFont.typeface(context, pref);
             if (bundled != null) return android.graphics.Typeface.create(bundled, style);
         }
@@ -92,11 +92,10 @@ final class WidgetAppearance {
         String pref = fontTypePref(context, widgetId);
         if ("system".equals(pref) || value.length() == 0) return value;
         android.text.SpannableStringBuilder styled = new android.text.SpannableStringBuilder(value);
-        if ("ibm".equals(pref) || "noto".equals(pref)) {
-            if (android.os.Build.VERSION.SDK_INT < 28) return value;
-            android.graphics.Typeface bundled = WidgetFont.typeface(context, pref);
-            if (bundled == null) return value;
-            styled.setSpan(new android.text.style.TypefaceSpan(bundled), 0, styled.length(), android.text.Spanned.SPAN_INCLUSIVE_INCLUSIVE);
+        if ("ibm".equals(pref) || "noto".equals(pref) || "cairo".equals(pref)) {
+            // Bundled fonts are resolved by the inflated layout in the launcher.
+            // Typeface spans can lose their resource identity across RemoteViews.
+            return value;
         } else styled.setSpan(new android.text.style.TypefaceSpan(fontFamily(pref)), 0, styled.length(), android.text.Spanned.SPAN_INCLUSIVE_INCLUSIVE);
         return styled;
     }

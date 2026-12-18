@@ -88,7 +88,7 @@ public class WidgetIntegrationTest {
         for (int family = 0; family < 5; family++) for (String theme : new String[]{"light", "dark", "midnight"}) {
             try (ActivityScenario<WidgetEvidenceActivity> scenario = ActivityScenario.launch(review(family, theme, 340, new int[]{220, 300, 240, 240, 300}[family]))) {
                 scenario.onActivity(activity -> {
-                    assertNotNull(activity.widget.findViewById(R.id.widget_title));
+                    assertNotNull(activity.widget.findViewById(activity.family == 0 ? R.id.prayer_next_label : R.id.widget_title));
                     assertTrue(activity.widget.findViewById(R.id.widget_configure).getContentDescription().length() > 0);
                 });
                 capture("ar-" + names[family] + "-" + theme);
@@ -97,62 +97,56 @@ public class WidgetIntegrationTest {
         }
     }
 
-    @Test public void prayerUnderlineIsRoundedInsetAndOnlyMarksTheNextPrayer() throws Exception {
-        int[] markers = {R.id.prayer_marker_0, R.id.prayer_marker_1, R.id.prayer_marker_2, R.id.prayer_marker_3, R.id.prayer_marker_4};
+    @Test public void prayerSelectionIsInsetAndOnlyMarksTheNextPrayer() throws Exception {
+        int[] cells = {R.id.countdown_cell_0, R.id.countdown_cell_1, R.id.countdown_cell_2,
+                R.id.countdown_cell_3, R.id.countdown_cell_4};
         for (String language : new String[]{"ar", "en"}) {
             publish(language);
             for (String theme : new String[]{"light", "dark", "midnight"}) for (String material : new String[]{"solid", "glass"}) {
                 try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(0, theme, 340, 240)
                         .putExtra("material", material).putExtra("wallpaper", material.equals("glass")))) {
                     host.onActivity(activity -> {
-                        android.widget.ImageView oldMarker = activity.widget.findViewById(R.id.prayer_marker_1);
-                        oldMarker.setBackgroundColor(android.graphics.Color.RED);
-                        oldMarker.setImageDrawable(null);
-                        android.os.Bundle options = android.appwidget.AppWidgetManager.getInstance(activity).getAppWidgetOptions(activity.widgetId);
-                        WidgetRenderer.render(activity, 0, activity.widgetId, options, WidgetPlanStore.read(activity).optLong("updatedAt"))
-                                .reapply(activity, activity.widget.findViewById(R.id.widget_root));
+                        View oldCell = activity.widget.findViewById(cells[1]);
+                        assertNotNull(oldCell);
+                        oldCell.setBackgroundColor(android.graphics.Color.RED);
+                        android.os.Bundle options = android.appwidget.AppWidgetManager.getInstance(activity)
+                                .getAppWidgetOptions(activity.widgetId);
+                        WidgetRenderer.render(activity, 0, activity.widgetId, options,
+                                WidgetPlanStore.read(activity).optLong("updatedAt")).reapply(activity,
+                                activity.widget.findViewById(R.id.widget_root));
                     });
-                    capture(language + "-prayer-underline-" + theme + "-" + material);
+                    capture(language + "-prayer-selection-" + theme + "-" + material);
                     host.onActivity(activity -> {
-                        int visible = 0;
-                        for (int markerId : markers) {
-                            android.widget.ImageView marker = activity.widget.findViewById(markerId);
-                            if (marker.getVisibility() != View.VISIBLE) continue;
-                            visible++;
-                            assertEquals("Existing marker slot width stays stable", WidgetActivityLayout.dp(activity, 20), marker.getWidth());
-                            assertEquals("Existing marker slot height stays stable", WidgetActivityLayout.dp(activity, 3), marker.getHeight());
-                            android.graphics.drawable.Drawable line = marker.getDrawable();
-                            assertNotNull(line);
-                            android.graphics.Rect bounds = new android.graphics.Rect(line.getBounds());
-                            line.setBounds(0, 0, 200, 30);
-                            Bitmap bitmap = Bitmap.createBitmap(200, 30, Bitmap.Config.ARGB_8888);
-                            line.draw(new android.graphics.Canvas(bitmap));
-                            assertEquals("Underline uses the active primary ink", WidgetAppearance.palette(activity, theme, material.equals("glass")).primary, bitmap.getPixel(100, 15));
-                            assertEquals("Shorter underline keeps transparent outer space", 0, android.graphics.Color.alpha(bitmap.getPixel(0, 15)));
-                            assertEquals("Left end is rounded", 0, android.graphics.Color.alpha(bitmap.getPixel(21, 6)));
-                            assertEquals("Right end is rounded", 0, android.graphics.Color.alpha(bitmap.getPixel(178, 6)));
-                            line.setBounds(bounds);
-                            bitmap.recycle();
-                            Bitmap nativeSlot = Bitmap.createBitmap(marker.getWidth(), marker.getHeight(), Bitmap.Config.ARGB_8888);
-                            marker.draw(new android.graphics.Canvas(nativeSlot));
-                            assertEquals("Reapplication clears the old rectangular background", 0, android.graphics.Color.alpha(nativeSlot.getPixel(0, nativeSlot.getHeight()/2)));
-                            nativeSlot.recycle();
+                        android.graphics.Bitmap selected = null, ordinary = null;
+                        for (int i = 0; i < cells.length; i++) {
+                            View cell = activity.widget.findViewById(cells[i]);
+                            assertNotNull(cell);
+                            assertTrue(cell.isClickable());
+                            assertTrue(cell.getContentDescription().length() > 0);
+                            assertNotNull(cell.getBackground());
+                            android.graphics.Bitmap surface = android.graphics.Bitmap.createBitmap(
+                                    cell.getWidth(), cell.getHeight(), android.graphics.Bitmap.Config.ARGB_8888);
+                            cell.getBackground().draw(new android.graphics.Canvas(surface));
+                            if (i == 1) selected = surface;
+                            else if (ordinary == null) ordinary = surface;
+                            else surface.recycle();
                         }
-                        assertEquals("Only the next prayer is underlined", 1, visible);
-                        assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_marker_1).getVisibility());
+                        assertNotNull(selected);
+                        assertNotNull(ordinary);
+                        assertFalse("Only the upcoming prayer has the selected surface", selected.sameAs(ordinary));
+                        selected.recycle();
+                        ordinary.recycle();
                         assertGeometry(activity.widget);
-                        captureSurface(activity, language + "-prayer-underline-" + theme + "-" + material + "-surface");
                     });
                 }
             }
         }
     }
-
     @Test public void enlargedEnglishAndCompactPrayerRecoverWithoutClipping() throws Exception {
         publish("en");
         try (ActivityScenario<WidgetEvidenceActivity> scenario = ActivityScenario.launch(review(0, "light", 320, 100))) {
             scenario.onActivity(activity -> {
-                assertEquals(View.GONE, activity.widget.findViewById(R.id.widget_prayer_row).getVisibility());
+                assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_strip).getVisibility());
                 assertGeometry(activity.widget);
             });
             capture("en-prayer-compact");
@@ -206,7 +200,12 @@ public class WidgetIntegrationTest {
         try (ActivityScenario<WidgetEvidenceActivity> scenario = ActivityScenario.launch(review(0, "dark", 340, 300))) {
             scenario.onActivity(activity -> activity.rerender(expiry));
             InstrumentationRegistry.getInstrumentation().waitForIdleSync();
-            scenario.onActivity(activity -> assertEquals(View.GONE, activity.widget.findViewById(R.id.widget_prayer_row).getVisibility()));
+            scenario.onActivity(activity -> {
+                assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_recovery).getVisibility());
+                assertEquals(View.GONE, activity.widget.findViewById(R.id.prayer_expanded_hero).getVisibility());
+                assertEquals(View.GONE, activity.widget.findViewById(R.id.prayer_timetable).getVisibility());
+                assertGeometry(activity.widget);
+            });
             capture("ar-prayer-expired");
         }
         try (ActivityScenario<WidgetEvidenceActivity> scenario = ActivityScenario.launch(review(1, "light", 340, 300))) {
@@ -349,19 +348,22 @@ public class WidgetIntegrationTest {
         enlargedConfiguration.fontScale = 2f;
         Context enlarged = context.createConfigurationContext(enlargedConfiguration);
         android.os.Bundle options = new android.os.Bundle();
-        options.putInt(android.appwidget.AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320);
+        options.putInt(android.appwidget.AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 120);
         options.putInt(android.appwidget.AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 100);
         long now = WidgetPlanStore.read(context).optLong("updatedAt");
         View root = WidgetRenderer.render(enlarged, 0, -300, options, now).apply(normal, new android.widget.FrameLayout(normal));
-        TextView headline = root.findViewById(R.id.widget_body);
-        assertEquals(View.GONE, root.findViewById(R.id.widget_header).getVisibility());
-        assertTrue(headline.getPaddingRight() > 0);
-        assertNotNull(headline.getContentDescription());
+        TextView headline = root.findViewById(R.id.prayer_next_time);
+        TextView label = root.findViewById(R.id.prayer_next_label);
+        assertEquals(View.GONE, label.getVisibility());
+        assertTrue("Large text keeps the prayer and time together", headline.getText().toString().contains("\n"));
+        int enlargedPadding = root.findViewById(R.id.widget_content).getPaddingTop();
         WidgetRenderer.render(normal, 0, -300, options, now).reapply(normal, root);
-        assertEquals("Reusing RemoteViews restores ordinary header", View.VISIBLE, root.findViewById(R.id.widget_header).getVisibility());
-        assertEquals(0, headline.getPaddingRight());
-        assertNull("Stale enlarged announcement is cleared", headline.getContentDescription());
-        assertEquals(android.view.Gravity.BOTTOM, ((android.widget.LinearLayout) root.findViewById(R.id.widget_prayer_main)).getGravity() & android.view.Gravity.VERTICAL_GRAVITY_MASK);
+        assertEquals("Reusing RemoteViews restores the separate prayer label", View.VISIBLE, label.getVisibility());
+        assertFalse("The time returns to one line", headline.getText().toString().contains("\n"));
+        View fresh = WidgetRenderer.render(normal, 0, -300, options, now).apply(normal, new android.widget.FrameLayout(normal));
+        assertEquals("Reapplied padding matches the ordinary layout, previously " + enlargedPadding,
+                fresh.findViewById(R.id.widget_content).getPaddingTop(), root.findViewById(R.id.widget_content).getPaddingTop());
+        assertTrue(label.getText().length() > 0);
     }
 
     @Test public void compactSurfaceFitsContentAndExpandedOptionFillsSlot() throws Exception {
@@ -480,7 +482,7 @@ public class WidgetIntegrationTest {
                 host.onActivity(activity -> {
                     id[0] = activity.widgetId;
                     assertEquals(WidgetNumerals.text(WidgetPlanStore.read(activity).optJSONArray("prayerDays").optJSONObject(0).optString("date"),language),
-                            ((TextView) activity.widget.findViewById(R.id.widget_details)).getText().toString());
+                            ((TextView) activity.widget.findViewById(R.id.prayer_date)).getText().toString().replace("\u200F", ""));
                 });
                 Intent settingsIntent = new Intent(context, WidgetConfigurationActivity.class)
                         // ActivityScenario clears its launch task. Isolate the
@@ -490,7 +492,8 @@ public class WidgetIntegrationTest {
                 try (ActivityScenario<WidgetConfigurationActivity> settings = ActivityScenario.launch(settingsIntent)) {
                     settings.onActivity(activity -> {
                         View decor = activity.getWindow().getDecorView();
-                        assertNull(decor.findViewWithTag("widget-setting-calendar"));
+                        View calendarSetting = decor.findViewWithTag("widget-setting-calendar");
+                        assertTrue("Calendar controls are hidden on the appearance tab", calendarSetting == null || !calendarSetting.isShown());
                         decor.findViewWithTag("widget-tab-details").performClick();
                         View choice = settingOption(decor, "calendar", "hijri");
                         assertNotNull(choice);
@@ -520,7 +523,7 @@ public class WidgetIntegrationTest {
                     host.onActivity(activity -> {
                         JSONObject day = WidgetPlanStore.read(activity).optJSONArray("prayerDays").optJSONObject(0);
                         assertEquals(WidgetNumerals.text(day.optString(calendar.equals("hijri") ? "hijriDate" : "date"),language),
-                                ((TextView) activity.widget.findViewById(R.id.widget_details)).getText().toString());
+                                ((TextView) activity.widget.findViewById(R.id.prayer_date)).getText().toString().replace("\u200F", ""));
                         assertGeometry(activity.widget);
                         captureSurface(activity, language + "-prayer-date-" + calendar + "-surface");
                     });
@@ -593,7 +596,7 @@ public class WidgetIntegrationTest {
             });
             InstrumentationRegistry.getInstrumentation().waitForIdleSync();
             host.onActivity(activity -> assertEquals(WidgetPlanStore.read(activity).optJSONArray("prayerDays").optJSONObject(1).optString("hijriDate"),
-                    ((TextView) activity.widget.findViewById(R.id.widget_details)).getText().toString()));
+                    ((TextView) activity.widget.findViewById(R.id.prayer_date)).getText().toString()));
             JSONObject older = fixture("en");
             for (int i = 0; i < older.getJSONArray("prayerDays").length(); i++) older.getJSONArray("prayerDays").getJSONObject(i).remove("hijriDate");
             assertTrue("Optional date keeps older v2 snapshots valid", WidgetPlanStore.publish(context, older));
@@ -601,8 +604,8 @@ public class WidgetIntegrationTest {
             InstrumentationRegistry.getInstrumentation().waitForIdleSync();
             host.onActivity(activity -> {
                 assertEquals("Missing Hijri date asks for fresh app projection", activity.getString(R.string.widget_refresh),
-                        ((TextView) activity.widget.findViewById(R.id.widget_details)).getText().toString());
-                assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_prayer_row).getVisibility());
+                        ((TextView) activity.widget.findViewById(R.id.prayer_date)).getText().toString());
+                assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_strip).getVisibility());
                 assertGeometry(activity.widget);
             });
             capture("en-prayer-old-snapshot-refresh");
@@ -629,9 +632,11 @@ public class WidgetIntegrationTest {
                     Intent intent = new Intent(context, WidgetConfigurationActivity.class).addFlags(Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
                             .putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, id[0]);
                     try (ActivityScenario<WidgetConfigurationActivity> settings = ActivityScenario.launch(intent)) {
+                        settings.onActivity(activity -> activity.getWindow().getDecorView()
+                                .findViewWithTag("widget-tab-details").performClick());
+                        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
                         settings.onActivity(activity -> {
-                            activity.getWindow().getDecorView().findViewWithTag("widget-tab-details").performClick();
-                            View choice = exactText(activity.getWindow().getDecorView(), localized.getString(R.string.widget_hijri));
+                            View choice = settingOption(activity.getWindow().getDecorView(), "calendar", "hijri");
                             assertTrue("Enlarged option keeps at least the compact target height", choice.getHeight() >= WidgetActivityLayout.dp(activity,36));
                             choice.performClick();
                             assertGeometry(choice);
@@ -719,9 +724,9 @@ public class WidgetIntegrationTest {
                     capture(language + "-prayer-rail-" + theme + "-" + material);
                     host.onActivity(activity -> {
                         assertNotNull(android.appwidget.AppWidgetManager.getInstance(activity).getAppWidgetInfo(activity.widgetId));
-                        assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_prayer_row).getVisibility());
-                        assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_next_1).getVisibility());
-                        assertEquals(View.GONE, activity.widget.findViewById(R.id.widget_prayer_main).getVisibility());
+                        assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_strip).getVisibility());
+                        assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.countdown_cell_1).getVisibility());
+                        assertTrue("A prayer rail omits the separate hero", activity.widget.findViewById(R.id.prayer_summary) == null);
                         assertFocusPaint(activity.widget.findViewById(R.id.widget_card).getBackground());
                         assertGeometry(activity.widget);
                         captureSurface(activity, language + "-prayer-rail-" + theme + "-" + material + "-surface");
@@ -744,8 +749,8 @@ public class WidgetIntegrationTest {
             try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(5, "midnight", 340, 180))) {
                 capture("en-prayer-rail-200-percent");
                 host.onActivity(activity -> {
-                    assertEquals(View.GONE, activity.widget.findViewById(R.id.widget_prayer_row).getVisibility());
-                    assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_body).getVisibility());
+                    assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_next_time).getVisibility());
+                    assertNull("Enlarged rail removes the five-cell strip", activity.widget.findViewById(R.id.prayer_strip));
                     assertGeometry(activity.widget);
                 });
             }
@@ -817,8 +822,15 @@ public class WidgetIntegrationTest {
     }
 
     static void assertCompactPrayerClearance(WidgetEvidenceActivity activity) {
-        TextView headline = activity.widget.findViewById(R.id.widget_body);
+        TextView headline = activity.widget.findViewById(R.id.prayer_next_time);
         View configure = activity.widget.findViewById(R.id.widget_configure);
+        assertNotNull("Compact prayer retains its native headline", headline);
+        if (configure == null || configure.getVisibility() != View.VISIBLE) {
+            assertEquals(View.VISIBLE, headline.getVisibility());
+            assertTrue("Next prayer and time remain visible together", headline.getText().toString().contains("\n"));
+            assertGeometry(activity.widget);
+            return;
+        }
         int[] headlineXY = new int[2], configureXY = new int[2];
         headline.getLocationOnScreen(headlineXY); configure.getLocationOnScreen(configureXY);
         for (int line = 0; line < headline.getLineCount(); line++) {
@@ -862,8 +874,8 @@ public class WidgetIntegrationTest {
         if (view instanceof TextView) {
             TextView text = (TextView) view;
             if (text.length() > 0 && text.getLayout() != null) {
-                assertTrue("Text clips: " + text.getText() + " layout=" + text.getLayout().getHeight() + " height=" + text.getHeight(), text.getLayout().getHeight() <= text.getHeight() - text.getCompoundPaddingTop() - text.getCompoundPaddingBottom());
-                for (int line = 0; line < text.getLineCount(); line++) assertEquals("No clipped quotation/label: " + text.getText(), 0, text.getLayout().getEllipsisCount(line));
+                assertTrue("Text clips id=" + describeViewId(text) + " width=" + text.getWidth() + ": " + text.getText() + " sizePx=" + text.getTextSize() + " lines=" + text.getLineCount() + " layout=" + text.getLayout().getHeight() + " height=" + text.getHeight(), text.getLayout().getHeight() <= text.getHeight() - text.getCompoundPaddingTop() - text.getCompoundPaddingBottom());
+                for (int line = 0; line < text.getLineCount(); line++) assertEquals("No clipped quotation/label id=" + describeViewId(text) + ": " + text.getText(), 0, text.getLayout().getEllipsisCount(line));
             }
         }
         if (view instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) view).getChildCount(); i++) {
@@ -871,5 +883,11 @@ public class WidgetIntegrationTest {
             if (child.getVisibility() == View.VISIBLE) assertTrue("Widget child exceeds its native surface: id=" + child.getId() + " class=" + child.getClass().getSimpleName() + " bottom=" + child.getBottom() + " parentHeight=" + view.getHeight(), child.getBottom() <= view.getHeight() + 1);
             assertGeometry(child);
         }
+    }
+
+    private static String describeViewId(View view) {
+        if (view.getId() == View.NO_ID) return "unassigned";
+        try { return view.getResources().getResourceEntryName(view.getId()); }
+        catch (android.content.res.Resources.NotFoundException missing) { return Integer.toString(view.getId()); }
     }
 }

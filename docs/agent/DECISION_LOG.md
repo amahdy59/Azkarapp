@@ -6463,3 +6463,7 @@ The owner then approved three follow-up refinements: overview rows order Appeara
 ## 2026-12-17 — Combined release and Home prayer-bar selection
 
 The owner requests proper testing, merging of recent local changes, and a release to remote main before another widget review. The owner explicitly selected the compact Home prayer bar with city at the language-end side, an icon-only central Qibla dial, and the countdown at the language-start side; the expanded Qibla text panel from the competing screenshot must not replace it. The native timetable must include the validated Shorouk and approximate Dhuha times. Offer per-widget native app font, IBM Plex Sans Arabic, and Noto Sans Arabic choices, with IBM as the default for new instances; preserve explicit saved font choices. Keep connected native tests on the emulator-only preview package to protect the installed phone app and data.
+
+## 2026-12-18 — Adaptive and exact-design Android widgets
+
+The owner requests the complete widget improvement plan and emulator and connected-device testing. Keep live native text as the default, offer an individual exact-design image option and share the approved 3dp progress edge. Use the checked-in design references for the local preview. Physical launcher appearance, resizing, taps and TalkBack remain subject to device review before rollout. The [phase brief](phases/ANDROID_WIDGET_DUAL_DESIGN_2026_12_18.md) records the scope.

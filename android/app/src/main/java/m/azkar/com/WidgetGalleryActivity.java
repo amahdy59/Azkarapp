@@ -35,6 +35,7 @@ public class WidgetGalleryActivity extends Activity {
     private int width = 300, height = 220;
     private String artwork = "show";
     private String fontSize = "standard";
+    private String fontRenderer = "live";
     private String fontType = android.os.Build.VERSION.SDK_INT >= 28 ? "ibm" : "system";
     private int category = 0;
     private boolean showAll = false;
@@ -50,6 +51,7 @@ public class WidgetGalleryActivity extends Activity {
             height = saved.getInt("height", 220);
             artwork = saved.getString("artwork", "show");
             fontSize = saved.getString("fontSize", "standard");
+            fontRenderer = saved.getString("fontRenderer", "live");
             fontType = saved.getString("fontType", android.os.Build.VERSION.SDK_INT >= 28 ? "ibm" : "system");
             category = saved.getInt("category", 0);
             showAll = saved.getBoolean("showAll", false);
@@ -66,6 +68,7 @@ public class WidgetGalleryActivity extends Activity {
         out.putInt("height", height);
         out.putString("artwork", artwork);
         out.putString("fontSize", fontSize);
+        out.putString("fontRenderer", fontRenderer);
         out.putString("fontType", fontType);
         out.putInt("category", category);
         out.putBoolean("showAll", showAll);
@@ -112,6 +115,7 @@ public class WidgetGalleryActivity extends Activity {
                     .putString("artwork-" + previewId, artwork)
                     .putString("font-size-" + previewId, fontSize)
                     .putString("font-type-" + previewId, fontType)
+                    .putString("font-renderer-" + previewId, fontRenderer)
                     .putString("density-" + previewId, "fill")
                     .apply();
             try {
@@ -126,6 +130,7 @@ public class WidgetGalleryActivity extends Activity {
                         .remove("artwork-" + previewId)
                         .remove("font-size-" + previewId)
                         .remove("font-type-" + previewId)
+                        .remove("font-renderer-" + previewId)
                         .remove("density-" + previewId)
                         .apply();
             }
@@ -139,7 +144,8 @@ public class WidgetGalleryActivity extends Activity {
                         .setAction(WidgetProvider.PINNED)
                         .setData(android.net.Uri.parse("azkar-widget://pin/" + UUID.randomUUID()))
                         .putExtra("theme", mode).putExtra("artwork", artwork)
-                        .putExtra("fontSize", fontSize).putExtra("fontType", fontType);
+                        .putExtra("fontSize", fontSize).putExtra("fontType", fontType)
+                        .putExtra("fontRenderer", fontRenderer);
                 int flags = android.app.PendingIntent.FLAG_ONE_SHOT | (android.os.Build.VERSION.SDK_INT >= 31 ? android.app.PendingIntent.FLAG_MUTABLE : 0);
                 manager.requestPinAppWidget(new ComponentName(this, WidgetProvider.PROVIDERS[current]), null,
                         android.app.PendingIntent.getBroadcast(this, 0, pinned, flags));
@@ -185,9 +191,14 @@ public class WidgetGalleryActivity extends Activity {
                 fontSize, value -> { fontSize = value; show(); });
 
         chipRow(root, strings, palette, "font-type", R.string.widget_font_type,
-                android.os.Build.VERSION.SDK_INT >= 28 ? new String[]{"system", "ibm", "noto", "classic"} : new String[]{"system", "classic"},
-                android.os.Build.VERSION.SDK_INT >= 28 ? new int[]{R.string.widget_font_type_system, R.string.widget_font_type_ibm, R.string.widget_font_type_noto, R.string.widget_font_type_classic} : new int[]{R.string.widget_font_type_system, R.string.widget_font_type_classic},
+                android.os.Build.VERSION.SDK_INT >= 28 ? new String[]{"system", "ibm", "noto", "cairo", "classic"} : new String[]{"system", "classic"},
+                android.os.Build.VERSION.SDK_INT >= 28 ? new int[]{R.string.widget_font_type_system, R.string.widget_font_type_ibm, R.string.widget_font_type_noto, R.string.widget_font_type_cairo, R.string.widget_font_type_classic} : new int[]{R.string.widget_font_type_system, R.string.widget_font_type_classic},
                 fontType, value -> { fontType = value; show(); });
+
+        chipRow(root, strings, palette, "font-renderer", R.string.widget_font_renderer,
+                new String[]{"live", "exact"},
+                new int[]{R.string.widget_font_renderer_live, R.string.widget_font_renderer_exact},
+                fontRenderer, value -> { fontRenderer = value; show(); });
 
         chipRow(root, strings, palette, "artwork", R.string.widget_artwork_preview,
                 new String[]{"hide", "show"},

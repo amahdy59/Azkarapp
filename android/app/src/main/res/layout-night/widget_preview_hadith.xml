@@ -11,7 +11,7 @@
         <TextView android:id="@+id/widget_body" android:layout_width="match_parent" android:textSize="19sp" android:fontFamily="sans-serif" android:textColor="#f5f0e8" android:layout_height="wrap_content" android:gravity="start" android:lineSpacingExtra="2dp" android:includeFontPadding="true" android:text="@string/widget_preview_hadith"/>
         <TextView android:id="@+id/widget_details" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:fontFamily="sans-serif" android:textColor="#f5f0e8" android:gravity="start" android:includeFontPadding="false" android:visibility="gone"/>
         <TextView android:id="@+id/widget_source" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:fontFamily="sans-serif" android:textColor="#f5f0e8" android:includeFontPadding="false" android:layout_marginTop="1dp" android:gravity="start" android:text="@string/widget_preview_source"/>
-        <Button style="@style/WidgetCompactButton" android:id="@+id/widget_action" android:layout_gravity="start" android:layout_width="match_parent" android:layout_marginTop="6dp" android:background="@drawable/widget_action_midnight" android:text="@string/widget_read_full"/>
+        <Button style="@style/WidgetCompactButton" android:autoSizeTextType="none" android:id="@+id/widget_action" android:layout_gravity="start" android:layout_width="match_parent" android:layout_marginTop="6dp" android:background="@drawable/widget_action_midnight" android:text="@string/widget_read_full"/>
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

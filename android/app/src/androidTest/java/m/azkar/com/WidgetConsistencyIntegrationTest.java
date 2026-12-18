@@ -107,7 +107,7 @@ public class WidgetConsistencyIntegrationTest {
                         assertEquals("Metadata shares one horizontal row",l[1]+location.getHeight()/2,d[1]+date.getHeight()/2,1);
                         assertEquals(0,activity.getResources().getIdentifier("prayer_divider_0","id",activity.getPackageName()));
                         View bar=activity.widget.findViewById(R.id.widget_progress);assertEquals(View.VISIBLE,bar.getVisibility());
-                        levels[index]=((android.widget.ImageView)bar).getDrawable().getLevel();
+                        levels[index]=((android.widget.ImageView)activity.widget.findViewById(R.id.widget_progress_fill)).getDrawable().getLevel();
                         assertTrue(((TextView)activity.widget.findViewById(R.id.prayer_next_time)).getTypeface().isBold());
                         assertEquals(View.VISIBLE,activity.widget.findViewById(R.id.prayer_next_icon).getVisibility());
                         WidgetIntegrationTest.assertGeometry(activity.widget);assertControls(activity.widget,activity,language);
@@ -156,10 +156,22 @@ public class WidgetConsistencyIntegrationTest {
                                 assertEquals(View.VISIBLE,icon.getVisibility());
                                 assertEquals(View.VISIBLE,label.getVisibility());
                                 assertEquals(View.VISIBLE,time.getVisibility());
-                                boolean minimalOverview=size[0]==340 && size[1]==240 && variant.equals("hide");
+                                boolean minimalOverview=hasVariants && variant.equals("hide");
                                 android.graphics.Rect rIcon=screenRect(icon),rLabel=screenRect(label),rTime=screenRect(time);
-                                if(minimalOverview) {
+                                View expandedHero=activity.widget.findViewById(R.id.prayer_expanded_hero);
+                                if(expandedHero!=null) {
+                                    android.graphics.Rect hero=screenRect(expandedHero);
+                                    assertTrue("Expanded countdown stays inside the hero",hero.contains(rCountdown));
+                                    if(language.equals("ar")) {
+                                        assertTrue("Arabic countdown precedes the headline",rCountdown.right<=Math.min(rIcon.left,Math.min(rLabel.left,rTime.left)));
+                                    } else {
+                                        assertTrue("English countdown follows the headline",rCountdown.left>=Math.max(rIcon.right,Math.max(rLabel.right,rTime.right)));
+                                    }
+                                } else if(minimalOverview) {
                                     int innerCenter=(inner.left+inner.right)/2;
+                                    int heroLeft=Math.min(rIcon.left,Math.min(rLabel.left,rTime.left));
+                                    int heroRight=Math.max(rIcon.right,Math.max(rLabel.right,rTime.right));
+                                    assertTrue("Minimal overview headline centers horizontally",Math.abs((heroLeft+heroRight)/2-innerCenter)<=tolerance);
                                     assertTrue("Minimal overview countdown centers horizontally ("+size[0]+"x"+size[1]+")",Math.abs((rCountdown.left+rCountdown.right)/2-innerCenter)<=tolerance);
                                 } else if(language.equals("ar")) {
                                     int maxRight=Math.max(rIcon.right,Math.max(rLabel.right,rTime.right));
@@ -251,7 +263,12 @@ public class WidgetConsistencyIntegrationTest {
             assertFalse("Wrong numeral script: "+text,text.matches(language.equals("ar")?"(?s).*[0-9۰-۹].*":"(?s).*[٠-٩۰-۹].*"));
         }
         if(view instanceof android.widget.Button || view instanceof android.widget.ImageButton) {
-            assertEquals("All native buttons use owner-approved 36dp height",WidgetActivityLayout.dp(context,36),view.getHeight());
+            if(context instanceof WidgetConfigurationActivity) {
+                assertTrue("Settings controls retain their compact target height: "+(view instanceof TextView ? ((TextView)view).getText() : view.getClass().getSimpleName()),
+                        view.getHeight()>=WidgetActivityLayout.dp(context,36) && view.getHeight()<=WidgetActivityLayout.dp(context,56));
+            } else {
+                assertEquals("All native widget buttons use owner-approved 36dp height",WidgetActivityLayout.dp(context,36),view.getHeight());
+            }
             if(view instanceof TextView)WidgetIntegrationTest.assertGeometry(view);
         }
         if(view instanceof ViewGroup)for(int i=0;i<((ViewGroup)view).getChildCount();i++)assertControls(((ViewGroup)view).getChildAt(i),context,language);

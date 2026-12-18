@@ -29,7 +29,7 @@ import java.util.Map;
 /** Per-instance live configurator with compact live stage and non-scrolling tabs. */
 public class WidgetConfigurationActivity extends Activity {
     private static final String[] PREF_KEYS = {
-            "font-size", "font-type", "density", "theme", "material", "calendar",
+            "font-size", "font-type", "font-renderer", "density", "theme", "material", "calendar",
             "clock", "location", "artwork", "morning-strip", "counter-style", "companion-mode"
     };
     private final LinkedHashMap<String, String> draft = new LinkedHashMap<>();
@@ -73,6 +73,7 @@ public class WidgetConfigurationActivity extends Activity {
 
         initDraft(state, "font-size", WidgetAppearance.fontSizePref(this, widgetId));
         initDraft(state, "font-type", WidgetAppearance.fontTypePref(this, widgetId));
+        initDraft(state, "font-renderer", prefs.getString("font-renderer-" + widgetId, "live"));
         initDraft(state, "density", prefs.getString("density-" + widgetId, "fill"));
         initDraft(state, "theme", prefs.getString("theme-" + widgetId, "app"));
         initDraft(state, "material", prefs.getString("material-" + widgetId, "app"));
@@ -134,6 +135,7 @@ public class WidgetConfigurationActivity extends Activity {
         reset.setOnClickListener(v -> {
             draft.put("font-size", "system");
             draft.put("font-type", android.os.Build.VERSION.SDK_INT >= 28 ? "ibm" : "system");
+            draft.put("font-renderer", "live");
             draft.put("density", "fill");
             draft.put("theme", "app");
             draft.put("material", "app");
@@ -167,9 +169,9 @@ public class WidgetConfigurationActivity extends Activity {
         backdropToggle = new Button(this);
         backdropToggle.setAllCaps(false);
         backdropToggle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
-        backdropToggle.setMinHeight(dp(28));
-        backdropToggle.setMinimumHeight(dp(28));
-        backdropToggle.setHeight(dp(28));
+        backdropToggle.setMinHeight(dp(44));
+        backdropToggle.setMinimumHeight(dp(44));
+        backdropToggle.setHeight(dp(44));
         backdropToggle.setIncludeFontPadding(false);
         backdropToggle.setPadding(dp(10), 0, dp(10), 0);
         backdropToggle.setStateListAnimator(null);
@@ -259,8 +261,8 @@ public class WidgetConfigurationActivity extends Activity {
                 3, 0);
         if (android.os.Build.VERSION.SDK_INT >= 28) {
             addSetting(sizeCard, "font-type", R.string.widget_font_type,
-                    new String[]{"system", "ibm", "noto", "classic"},
-                    new int[]{R.string.widget_font_type_system, R.string.widget_font_type_ibm, R.string.widget_font_type_noto, R.string.widget_font_type_classic},
+                    new String[]{"system", "ibm", "noto", "cairo", "classic"},
+                    new int[]{R.string.widget_font_type_system, R.string.widget_font_type_ibm, R.string.widget_font_type_noto, R.string.widget_font_type_cairo, R.string.widget_font_type_classic},
                     2, 0);
         } else {
             addSetting(sizeCard, "font-type", R.string.widget_font_type,
@@ -268,6 +270,9 @@ public class WidgetConfigurationActivity extends Activity {
                     new int[]{R.string.widget_font_type_system, R.string.widget_font_type_classic},
                     2, 0);
         }
+        addSetting(sizeCard, "font-renderer", R.string.widget_font_renderer,
+                new String[]{"live", "exact"},
+                new int[]{R.string.widget_font_renderer_live, R.string.widget_font_renderer_exact}, 2, 0);
         addSetting(sizeCard, "density", R.string.widget_spacing,
                 new String[]{"fill", "compact"},
                 new int[]{R.string.widget_fill, R.string.widget_compact},
@@ -520,7 +525,14 @@ public class WidgetConfigurationActivity extends Activity {
                 boolean selected = chip.getTag().equals(active);
                 chip.setBackground(WidgetActivityLayout.optionBackground(this, palette, selected));
                 chip.setTextColor(selected ? palette.onPrimary : palette.foreground);
-                chip.setTypeface(null, selected ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+                int style = selected ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL;
+                String font = (String) chip.getTag();
+                if ("font-type".equals(group.key) && ("ibm".equals(font) || "noto".equals(font) || "cairo".equals(font))) {
+                    android.graphics.Typeface face = WidgetFont.typeface(this, font);
+                    chip.setTypeface(face, style);
+                } else {
+                    chip.setTypeface(null, style);
+                }
                 chip.setSelected(selected);
                 ViewCompat.setStateDescription(chip, selected ? localized.getString(R.string.widget_selected_option, chip.getText()) : null);
             }
@@ -561,11 +573,13 @@ public class WidgetConfigurationActivity extends Activity {
         try {
             View rendered = WidgetRenderer.render(this, family, previewId, previewOptions, System.currentTimeMillis()).apply(this, previewSlot);
             disableTree(rendered);
-            int maxStageHeightDp = 164;
+            int maxStageHeightDp = 150;
             float fitScale = Math.min(1f, Math.min(maxStageWidthDp / (float) previewW, maxStageHeightDp / (float) previewH));
             if (fitScale < 1f) {
                 FrameLayout scaler = new FrameLayout(this);
+                scaler.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                 FrameLayout.LayoutParams innerLp = new FrameLayout.LayoutParams(dp(previewW), dp(previewH));
+                innerLp.gravity = Gravity.TOP | Gravity.LEFT;
                 rendered.setPivotX(0);
                 rendered.setPivotY(0);
                 rendered.setScaleX(fitScale);

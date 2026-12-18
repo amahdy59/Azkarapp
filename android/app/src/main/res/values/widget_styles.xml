@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="WidgetCompactButtonBase">
+        <item name="android:autoSizeTextType">none</item>
         <item name="android:layout_height">36dp</item>
         <item name="android:minHeight">36dp</item>
         <item name="android:paddingTop">0dp</item>

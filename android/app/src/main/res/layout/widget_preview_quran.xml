@@ -16,8 +16,8 @@
             <ImageView android:id="@+id/widget_artwork" android:layout_width="112dp" android:layout_height="72dp" android:layout_gravity="bottom|end" android:layout_marginStart="8dp" android:scaleType="fitCenter" android:importantForAccessibility="no" android:visibility="gone"/>
         </LinearLayout>
         <TextView android:id="@+id/widget_source" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:fontFamily="sans-serif" android:textColor="@color/widget_light_foreground" android:gravity="start" android:includeFontPadding="false" android:layout_marginBottom="0dp" android:visibility="gone"/>
-        <Button style="@style/WidgetCompactButton" android:id="@+id/widget_action" android:layout_width="match_parent" android:layout_marginTop="2dp" android:background="@drawable/widget_action_light" android:visibility="gone"/>
+        <Button style="@style/WidgetCompactButton" android:autoSizeTextType="none" android:id="@+id/widget_action" android:layout_width="match_parent" android:layout_marginTop="2dp" android:background="@drawable/widget_action_light" android:visibility="gone"/>
     </LinearLayout>
-    <ImageView android:id="@+id/widget_progress" android:layout_width="match_parent" android:layout_height="3dp" android:layout_gravity="bottom" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" android:layout_marginBottom="1dp" android:scaleType="fitXY" android:importantForAccessibility="no" android:visibility="gone"/>
+    <ImageView android:id="@+id/widget_progress" android:layout_width="match_parent" android:layout_height="3dp" android:layout_gravity="bottom" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" android:scaleType="fitXY" android:importantForAccessibility="no" android:visibility="visible" android:src="@drawable/widget_progress_preview_light" />
     </FrameLayout>
 </FrameLayout>
