@@ -1,15 +1,13 @@
 {
-  "release": "2026-12-17-4",
+  "release": "2026-12-19-1",
   "ar": [
-    "أضف ودجات الصلاة والأذكار والقرآن والتسبيح إلى شاشة أندرويد، واختر مظهر كل ودجت وخطه.",
-    "تابع الصلاة القادمة والوقت المتبقي والشروق وبداية الضحى التقريبية من الودجت أو الصفحة الرئيسية.",
-    "اقرأ القرآن مع ثبات النص أثناء تحميل الخط، ومعانٍ ضمن حدود الشاشة وأدوات استماع أوضح.",
-    "تبقى خيارات التقدم واضحة عند تكبير النص، ولا يظهر تنبيه تحديث جديد للإصدار الذي تستخدمه بالفعل."
+    "يعرض ودجت الصلاة الوقت المتبقي للصلاة القادمة بخط أوضح، مع مؤشر تقدّم أهدأ.",
+    "يتكيّف جدول الصلوات مع حجم الودجت، وتظهر أوقات الشروق والضحى في صف مستقل عند توفر المساحة.",
+    "يمكنك اختيار خط الودجت ومظهره، مع عرض مرن أو تصميم دقيق لكل ودجت على حدة."
   ],
   "en": [
-    "Add prayer, Adhkar, Quran and Tasbih widgets to your Android home screen, with separate appearance and font choices.",
-    "Follow the next prayer, remaining time, sunrise and approximate start of Dhuha from widgets or Home.",
-    "Read Quran with steady text while fonts load, meanings that fit the screen and clearer listening controls.",
-    "Progress choices remain readable with enlarged text, and the app avoids offering the release you are already using as a new update."
+    "The prayer widget shows the time until the next prayer more clearly, with a quieter progress indicator.",
+    "The prayer schedule adapts to widget size, with a separate sunrise and Dhuha row when space allows.",
+    "Choose the font, appearance and adaptive or exact design for each widget separately."
   ]
 }
