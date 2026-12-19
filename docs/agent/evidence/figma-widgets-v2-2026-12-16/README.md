@@ -1,5 +1,7 @@
 # Figma prayer widgets: native evidence
 
+The owner supplied the [full Figma prayer-widget board](owner-figma-board-2026-12-19.png) on 19 December 2026 and identified it as the visual reference for the next pass. This is a saved copy of the supplied image, independent of the live Figma connection. It shows preparation, Shorouk and Dhuha, compact and circular formats, and prayer-window transitions in Light, Night and Dark themes. Its sample clock times are illustrative; the app's validated prayer projection remains the source of live times. The existing captures below are implementation evidence and do not establish a visual match to this board.
+
 These screenshots are actual Android `RemoteViews` rendered in the isolated `m.azkar.com.widgets.preview` package on an Android 15 emulator. The schedule is a deterministic test fixture. The screenshots are full device captures, so the surrounding gray review activity is not part of a widget.
 
 | Reference size                    | Arabic Dark                             | English Dark                            |

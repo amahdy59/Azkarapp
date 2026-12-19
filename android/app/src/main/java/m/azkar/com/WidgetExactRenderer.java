@@ -5,6 +5,7 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Rect;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.Layout;
 import android.text.SpannableString;
@@ -48,6 +49,16 @@ final class WidgetExactRenderer {
 
     static RemoteViews applyIfSelected(Context context, int id, Bundle options, RemoteViews content) {
         if (!selected(context, id)) return content;
+        boolean textOnly = "outline".equals(context.getSharedPreferences("azkar_widget_instances", 0)
+                .getString("font-renderer-" + id, "live"));
+        return render(context, id, options, content, textOnly);
+    }
+
+    static RemoteViews applyTextOverlay(Context context, int id, Bundle options, RemoteViews content) {
+        return render(context, id, options, content, true);
+    }
+
+    private static RemoteViews render(Context context, int id, Bundle options, RemoteViews content, boolean textOnly) {
         int width = WidgetActivityLayout.dp(context, WidgetActivityLayout.widthDp(context, options, 320));
         int height = WidgetActivityLayout.dp(context, WidgetActivityLayout.heightDp(context, options, 240));
         if (!fitsBudget(context, width, height)) {
@@ -62,20 +73,22 @@ final class WidgetExactRenderer {
                     View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
             host.layout(0, 0, width, height);
             // A running clock must remain live on the launcher.
-            if (containsClock(clone)) return content;
+            if (!textOnly && containsClock(clone)) return content;
             List<TextLayer> text = new ArrayList<>();
-            collectText(clone, 0, 0, new Rect(0, 0, width, height), text);
+            collectText(context, id, clone, 0, 0, new Rect(0, 0, width, height), text, textOnly);
             RemoteViews accessible = content.clone();
-            suppressVisuals(clone, accessible);
+            if (textOnly) suppressTextVisuals(text, accessible);
+            else suppressVisuals(clone, accessible);
             // Unattached TextViews can omit text when a whole tree is drawn on a
             // software canvas. Shape each text layer explicitly at its measured
             // position, retaining the original paint, line breaks and gravity.
             for (TextLayer layer : text) layer.view.setText("");
             Bitmap image = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(image);
-            clone.draw(canvas);
+            if (!textOnly) clone.draw(canvas);
             for (TextLayer layer : text) layer.draw(canvas);
-            RemoteViews wrapper = new RemoteViews(context.getPackageName(), R.layout.widget_exact_wrapper);
+            RemoteViews wrapper = new RemoteViews(context.getPackageName(), textOnly
+                    ? R.layout.widget_text_overlay_wrapper : R.layout.widget_exact_wrapper);
             wrapper.removeAllViews(R.id.widget_exact_content);
             wrapper.addView(R.id.widget_exact_content, accessible);
             wrapper.setImageViewBitmap(R.id.widget_exact_image, image);
@@ -92,15 +105,24 @@ final class WidgetExactRenderer {
         final int x, y;
         final StaticLayout layout;
 
-        TextLayer(TextView view, int left, int top, Rect clip) {
+        TextLayer(Context context, int widgetId, TextView view, int left, int top, Rect clip) {
             this.view = view;
             this.clip = clip;
             x = left + view.getCompoundPaddingLeft() - view.getScrollX();
             y = top + view.getTotalPaddingTop() - view.getScrollY();
             CharSequence value = view.getText();
             TextPaint paint = new TextPaint(view.getPaint());
+            Typeface nativeFace = view.getTypeface();
+            paint.setTypeface(WidgetAppearance.typeface(context, widgetId,
+                    nativeFace == null ? Typeface.NORMAL : nativeFace.getStyle()));
             paint.setColor(view.getCurrentTextColor());
             int width = Math.max(1, view.getWidth() - view.getCompoundPaddingLeft() - view.getCompoundPaddingRight());
+            if (view.getMaxLines() == 1 && value.length() > 0) {
+                float measured = paint.measureText(value.toString());
+                if (measured > width - 2f) {
+                    paint.setTextSize(paint.getTextSize() * Math.max(0.5f, (width - 2f) / measured));
+                }
+            }
             Layout current = view.getLayout();
             StaticLayout.Builder builder = StaticLayout.Builder.obtain(value, 0, value.length(), paint, width)
                     .setAlignment(current == null ? Layout.Alignment.ALIGN_NORMAL : current.getAlignment())
@@ -125,21 +147,37 @@ final class WidgetExactRenderer {
         }
     }
 
-    private static void collectText(View view, int left, int top, Rect parentClip, List<TextLayer> layers) {
+    private static void collectText(Context context, int widgetId, View view, int left, int top, Rect parentClip, List<TextLayer> layers,
+                                    boolean skipClock) {
         if (view.getVisibility() != View.VISIBLE) return;
         Rect clip = new Rect(left, top, left + view.getWidth(), top + view.getHeight());
         if (!clip.intersect(parentClip)) return;
-        if (view instanceof TextView) {
+        if (view instanceof TextView && !(skipClock && view instanceof Chronometer)) {
             TextView text = (TextView) view;
             if (text.getText() != null && text.getText().length() > 0)
-                layers.add(new TextLayer(text, left, top, clip));
+                layers.add(new TextLayer(context, widgetId, text, left, top,
+                        new Rect(clip.left, parentClip.top, clip.right, parentClip.bottom)));
         } else if (view instanceof ViewGroup) {
             ViewGroup group = (ViewGroup) view;
             for (int i = 0; i < group.getChildCount(); i++) {
                 View child = group.getChildAt(i);
-                collectText(child, left + child.getLeft() - group.getScrollX(),
-                        top + child.getTop() - group.getScrollY(), clip, layers);
+                collectText(context, widgetId, child, left + child.getLeft() - group.getScrollX(),
+                        top + child.getTop() - group.getScrollY(), clip, layers, skipClock);
             }
+        }
+    }
+
+    private static void suppressTextVisuals(List<TextLayer> layers, RemoteViews content) {
+        for (TextLayer layer : layers) {
+            int id = layer.view.getId();
+            if (id == View.NO_ID) continue;
+            CharSequence value = layer.view.getText();
+            SpannableString hidden = new SpannableString(value);
+            for (ForegroundColorSpan span : hidden.getSpans(0, hidden.length(), ForegroundColorSpan.class))
+                hidden.removeSpan(span);
+            hidden.setSpan(new ForegroundColorSpan(Color.TRANSPARENT), 0, hidden.length(),
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            content.setTextViewText(id, hidden);
         }
     }
 

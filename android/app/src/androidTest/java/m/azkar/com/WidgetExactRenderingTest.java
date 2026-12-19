@@ -74,9 +74,14 @@ public class WidgetExactRenderingTest {
                             activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt"));
                         });
                         host.onActivity(activity -> {
-                            assertNull(activity.widget.findViewById(R.id.widget_exact_image));
+                            ImageView liveImage = activity.widget.findViewById(R.id.widget_exact_image);
+                            if (activity.family == 6) {
+                                assertNotNull("Prayer overview renders bundled text over native actions", liveImage);
+                                assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_NO,
+                                        liveImage.getImportantForAccessibility());
+                            } else assertNull(liveImage);
                             collect(activity.widget, liveText, actions);
-                            assertFalse("Visible native text for family " + activity.family, liveText.isEmpty());
+                            assertFalse("Accessible native text for family " + activity.family, liveText.isEmpty());
                             assertTrue("Native action for family " + activity.family, actions[0] > 0);
                             int layout = WidgetFont.layout(activity, activity.widgetId, R.layout.widget_reading);
                             assertTrue(activity.getResources().getResourceEntryName(layout).endsWith("_font_" + font));
@@ -126,7 +131,7 @@ public class WidgetExactRenderingTest {
                 Bitmap nativeImage = Bitmap.createBitmap(activity.widget.getWidth(), activity.widget.getHeight(), Bitmap.Config.ARGB_8888);
                 activity.widget.draw(new android.graphics.Canvas(nativeImage));
                 WidgetAppearance.Palette palette = WidgetAppearance.palette(activity, activity.widgetId);
-                colors[0] = palette.primary;
+                colors[0] = palette.foreground;
                 colors[1] = palette.foreground;
                 int[] ids = {R.id.hybrid_next, R.id.hybrid_time};
                 for (int i = 0; i < ids.length; i++) {

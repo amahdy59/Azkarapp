@@ -6467,3 +6467,7 @@ The owner requests proper testing, merging of recent local changes, and a releas
 ## 2026-12-18 — Adaptive and exact-design Android widgets
 
 The owner requests the complete widget improvement plan and emulator and connected-device testing. Keep live native text as the default, offer an individual exact-design image option and share the approved 3dp progress edge. Use the checked-in design references for the local preview. Physical launcher appearance, resizing, taps and TalkBack remain subject to device review before rollout. The [phase brief](phases/ANDROID_WIDGET_DUAL_DESIGN_2026_12_18.md) records the scope.
+
+## 2026-12-19 — Figma prayer-board correction and hybrid widget rendering
+
+The owner supplied the full prayer-widget board and identified it as the durable visual reference. Save the image in repository evidence. The owner corrected the RemoteViews-only approach: use native RemoteViews for the host, interactions, live elements and accessibility while Canvas/StaticLayout render the visual elements, particularly bundled Cairo text, that a launcher may substitute. The new board's inset progress track and marker supersede the earlier flush-edge treatment for the Figma-aligned prayer overview and compact variants. Keep other widget families unchanged until their references are reviewed. Do not capture or inspect the connected phone without explicit approval; finish emulator work first and reserve the phone for final validation. See [the alignment phase](phases/ANDROID_WIDGET_FIGMA_ALIGNMENT_2026_12_19.md).

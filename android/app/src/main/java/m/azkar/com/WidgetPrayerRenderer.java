@@ -66,6 +66,7 @@ final class WidgetPrayerRenderer {
         boolean stackedArtwork = size == WidgetPrayerLayout.Size.OVERVIEW && art && width < 330;
         if (stackedArtwork) layoutId = fill ? R.layout.widget_countdown_overview_fill_art_stacked
                 : R.layout.widget_countdown_overview_art_stacked;
+        boolean shortOverview = size == WidgetPrayerLayout.Size.OVERVIEW && !art && height < 210;
         boolean rtl = language.equals("ar");
         RemoteViews views = new RemoteViews(context.getPackageName(), WidgetFont.layout(context, id, layoutId));
         views.setInt(R.id.widget_root, "setLayoutDirection", rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
@@ -92,6 +93,11 @@ final class WidgetPrayerRenderer {
             int horizontalPadding = dp(context, metadata ? 14 : 12);
             views.setViewPadding(R.id.widget_content, horizontalPadding, dp(context, 8),
                     horizontalPadding, dp(context, 10));
+            if (shortOverview) {
+                // Reserve a complete countdown line below the hero on short launcher rows.
+                views.setViewPadding(R.id.widget_content, horizontalPadding, dp(context, 4),
+                        horizontalPadding, dp(context, 6));
+            }
             if (!metadata && !showBar) {
                 views.setViewPadding(R.id.widget_content, dp(context, 12), dp(context, 8), dp(context, 12), dp(context, 8));
             }
@@ -210,7 +216,7 @@ final class WidgetPrayerRenderer {
                     views.setImageViewResource(R.id.prayer_next_icon,nextIcon);
                     views.setInt(R.id.prayer_next_icon,"setColorFilter",palette.primary);
                     views.setViewVisibility(R.id.prayer_next_icon,size!=WidgetPrayerLayout.Size.COMPACT || width/Math.max(1f,scale)>=180?View.VISIBLE:View.GONE);
-                    views.setTextViewTextSize(R.id.prayer_next_label, android.util.TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, compactRow ? 12 : size == WidgetPrayerLayout.Size.OVERVIEW ? (art ? 15 : 16) : size == WidgetPrayerLayout.Size.FOCUS ? 18 : 14));
+                    views.setTextViewTextSize(R.id.prayer_next_label, android.util.TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, compactRow ? 12 : size == WidgetPrayerLayout.Size.OVERVIEW ? (art ? 15 : 12) : size == WidgetPrayerLayout.Size.FOCUS ? 18 : 14));
                     views.setTextViewTextSize(R.id.prayer_next_time, android.util.TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, compactRow ? 20 : size == WidgetPrayerLayout.Size.OVERVIEW ? (art ? 23 : 22) : size == WidgetPrayerLayout.Size.FOCUS ? 30 : 24));
                     if (size == WidgetPrayerLayout.Size.COMPACT && height / Math.max(1f, scale) < 90) {
                         views.setViewPadding(R.id.widget_content, dp(context, 12), dp(context, 8), dp(context, 12), dp(context, 8));
@@ -235,7 +241,7 @@ final class WidgetPrayerRenderer {
                             : 0);
                     views.setViewPadding(R.id.prayer_summary_text, 0, 0, 0, 0);
                     if (size == WidgetPrayerLayout.Size.OVERVIEW && !art && isTomorrow) {
-                        views.setTextViewTextSize(R.id.prayer_next_label, android.util.TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 14));
+                        views.setTextViewTextSize(R.id.prayer_next_label, android.util.TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 12));
                         views.setTextViewTextSize(R.id.prayer_next_time, android.util.TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 20));
                         views.setTextViewTextSize(R.id.prayer_remaining_label, android.util.TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 12));
                         views.setTextViewTextSize(R.id.prayer_countdown, android.util.TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 13));
@@ -255,9 +261,16 @@ final class WidgetPrayerRenderer {
                     android.graphics.Typeface stripTimeFace = WidgetAppearance.typeface(context, id, android.graphics.Typeface.BOLD);
                     float labelSize = WidgetRenderer.prayerTextSize(context, measured, false, false, 12.5f * scaleFactor, cellWidth, true, stripLabelFace);
                     float timeWithPeriodSize = WidgetRenderer.prayerTextSize(context, measured, true, true, 14.5f * scaleFactor, cellWidth, true, stripTimeFace);
-                    boolean showStripPeriod = timeWithPeriodSize >= 12.5f * Math.min(scaleFactor, 1.35f);
+                    // ColorOS can grant a one-row rail only 87dp high. Its five
+                    // time cells need the full width for the clock digits.
+                    boolean showStripPeriod = !(rail && size == WidgetPrayerLayout.Size.STRIP && height < 100)
+                            && timeWithPeriodSize >= 12.5f * Math.min(scaleFactor, 1.35f);
                     float timeSize = showStripPeriod ? timeWithPeriodSize
                             : WidgetRenderer.prayerTextSize(context, measured, true, true, 14.5f * scaleFactor, cellWidth, false, stripTimeFace);
+                    if (rail && size == WidgetPrayerLayout.Size.STRIP && height < 100) {
+                        labelSize = Math.min(labelSize, WidgetAppearance.sp(context, id, 10.5f));
+                        timeSize = Math.min(timeSize, WidgetAppearance.sp(context, id, 10.5f));
+                    }
                     int emphRes = WidgetActivityLayout.themed(mode, R.drawable.widget_prayer_active_light, R.drawable.widget_prayer_active_dark, R.drawable.widget_prayer_active_midnight);
                     int stripRowActionRes = WidgetActivityLayout.themed(mode, R.drawable.widget_table_row_action_light, R.drawable.widget_table_row_action_dark, R.drawable.widget_table_row_action_midnight);
                     JSONObject sunrise = today.optJSONObject("sunrise");
@@ -296,28 +309,29 @@ final class WidgetPrayerRenderer {
                     boolean dynamic = WidgetAppearance.isDynamic(context, id);
                     for (int p = 0; p < 5; p++) {
                         JSONObject entry = prayers.getJSONObject(p);
-                        boolean selected = next.getLong("at") == entry.getLong("at");
-                        String time = format(context, plan, prefs, id, entry);
+                        boolean selected = next.optString("id").equals(entry.optString("id"));
+                        JSONObject displayed = selected && isTomorrow ? next : entry;
+                        String time = format(context, plan, prefs, id, displayed);
                         boolean showIcon = rail && size == WidgetPrayerLayout.Size.STRIP && (!showMorningStrip || height >= 115);
                         views.setViewVisibility(STRIP_ICONS[p], showIcon ? View.VISIBLE : View.GONE);
                         if (showIcon) {
                             views.setImageViewResource(STRIP_ICONS[p], STRIP_PHASE_ICONS[p]);
-                            views.setInt(STRIP_ICONS[p], "setColorFilter", selected ? (dynamic ? palette.onPrimary : palette.primary) : palette.muted);
+                            views.setInt(STRIP_ICONS[p], "setColorFilter", selected ? palette.onPrimary : palette.muted);
                         }
-                        views.setViewPadding(CELLS[p], dp(context, horizontalPad), dp(context, 4), dp(context, horizontalPad), dp(context, 4));
+                        views.setViewPadding(CELLS[p], dp(context, horizontalPad), dp(context, shortOverview ? 2 : 4), dp(context, horizontalPad), dp(context, shortOverview ? 2 : 4));
                         WidgetAppearance.setText(views, context, id, LABELS[p], entry.getString("label"), rtl);
                         WidgetAppearance.setText(views, context, id, TIMES[p], WidgetRenderer.prayerTimeLabel(time, showStripPeriod, 0.65f, selected && dynamic ? ((palette.onPrimary & 0x00FFFFFF) | 0xD8000000) : palette.muted), rtl);
                         views.setTextViewTextSize(LABELS[p], android.util.TypedValue.COMPLEX_UNIT_SP, labelSize);
                         views.setTextViewTextSize(TIMES[p], android.util.TypedValue.COMPLEX_UNIT_SP, timeSize);
                         views.setInt(TIMES[p],"setPaintFlags",android.graphics.Paint.ANTI_ALIAS_FLAG | (selected?android.graphics.Paint.FAKE_BOLD_TEXT_FLAG:0));
-                        views.setTextColor(LABELS[p], selected ? (dynamic ? palette.onPrimary : palette.primary) : palette.muted);
-                        views.setTextColor(TIMES[p], selected ? (dynamic ? palette.onPrimary : palette.foreground) : palette.foreground);
+                        views.setTextColor(LABELS[p], selected ? palette.onPrimary : palette.muted);
+                        views.setTextColor(TIMES[p], selected ? palette.onPrimary : palette.foreground);
                         views.setInt(CELLS[p], "setBackgroundResource", selected ? emphRes : stripRowActionRes);
                         if (selected && dynamic) {
                             WidgetAppearance.applyDynamicTint(views, CELLS[p], palette.primary);
                         }
                         views.setContentDescription(CELLS[p], entry.getString("label") + ", " + time + (selected ? ", " + context.getString(R.string.widget_next) : ""));
-                        open(context, views, CELLS[p], id, entry.getString("route"));
+                        open(context, views, CELLS[p], id, displayed.getString("route"));
                     }
                 }
             }
@@ -326,10 +340,17 @@ final class WidgetPrayerRenderer {
                 // complete time, including the period, before measuring the vertical stack.
                 float heroSp = WidgetAppearance.sp(context, id, size == WidgetPrayerLayout.Size.FOCUS
                         ? 30 : art ? 23 : isTomorrow ? 20 : 22);
+                if (shortOverview) {
+                    heroSp = WidgetAppearance.sp(context, id, 20);
+                    views.setTextViewTextSize(R.id.prayer_next_label, android.util.TypedValue.COMPLEX_UNIT_SP, WidgetAppearance.sp(context, id, 12));
+                }
                 CharSequence heroTime = WidgetRenderer.prayerTimeLabel(format(context, plan, prefs, id, next),
                         true, 0.7f, palette.muted);
                 float available = width - 28f - (art ? (size == WidgetPrayerLayout.Size.OVERVIEW ? 104f : 86f) : 0f);
-                if (size == WidgetPrayerLayout.Size.OVERVIEW && !stackedArtwork) {
+                if (size == WidgetPrayerLayout.Size.OVERVIEW && !art) {
+                    // The Figma overview keeps the time on its own line beside a compact countdown pill.
+                    available -= 124f;
+                } else if (size == WidgetPrayerLayout.Size.OVERVIEW && !stackedArtwork) {
                     String label = isTomorrow ? context.getString(R.string.widget_tomorrow, next.getString("label")) : next.getString("label");
                     float labelSp = WidgetAppearance.sp(context, id, isTomorrow ? 14 : art ? 15 : 16);
                     available -= 32f + 1.12f * WidgetFont.widthDp(context, id, label, labelSp);
@@ -341,7 +362,12 @@ final class WidgetPrayerRenderer {
                 views.setInt(R.id.prayer_next_time, "setMaxLines", 1);
             }
             if (size != WidgetPrayerLayout.Size.STRIP) {
-                views.setInt(R.id.prayer_countdown_group, "setBackgroundResource", WidgetActivityLayout.themed(mode, R.drawable.widget_countdown_pill_light, R.drawable.widget_countdown_pill_dark, R.drawable.widget_countdown_pill_midnight));
+                views.setInt(R.id.prayer_countdown_group, "setBackgroundResource", (size == WidgetPrayerLayout.Size.OVERVIEW && !art) || size == WidgetPrayerLayout.Size.FOCUS
+                        ? WidgetActivityLayout.themed(mode, R.drawable.widget_countdown_tonal_light, R.drawable.widget_countdown_tonal_dark, R.drawable.widget_countdown_tonal_midnight)
+                        : WidgetActivityLayout.themed(mode, R.drawable.widget_countdown_pill_light, R.drawable.widget_countdown_pill_dark, R.drawable.widget_countdown_pill_midnight));
+                if (size == WidgetPrayerLayout.Size.FOCUS)
+                    views.setViewPadding(R.id.prayer_countdown_group, dp(context, 10), dp(context, 8),
+                            dp(context, 10), dp(context, 8));
                 if (WidgetAppearance.isDynamic(context, id)) {
                     WidgetAppearance.applyDynamicTint(views, R.id.prayer_countdown_group, palette.tile);
                 }

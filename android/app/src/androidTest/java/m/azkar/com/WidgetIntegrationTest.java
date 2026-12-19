@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.appwidget.AppWidgetManager;
 import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.ParcelFileDescriptor;
@@ -13,6 +14,7 @@ import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.ImageView;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -712,6 +714,108 @@ public class WidgetIntegrationTest {
         }
     }
 
+    @Test public void shortPrayerOverviewKeepsCountdownAfterLastPrayer() throws Exception {
+        for (String language : new String[]{"ar", "en"}) {
+            publish(language);
+            JSONObject plan = WidgetPlanStore.read(context);
+            long afterIsha = plan.getJSONArray("prayerDays").getJSONObject(0).getJSONArray("prayers").getJSONObject(4).getLong("at") + 60_000L;
+            for (String mode : new String[]{"live", "exact"}) {
+                try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(5, "midnight", 336, 180))) {
+                    host.onActivity(activity -> {
+                        activity.getSharedPreferences("azkar_widget_instances", 0).edit()
+                                .putString("font-type-" + activity.widgetId, "cairo")
+                                .putString("font-renderer-" + activity.widgetId, mode).commit();
+                        activity.rerender(afterIsha);
+                    });
+                    InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+                    host.onActivity(activity -> {
+                        assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_countdown_group).getVisibility());
+                        assertGeometry(activity.widget);
+                    });
+                }
+            }
+        }
+    }
+
+    @Test public void focusPrayerOptionsShareTheHeroRowWithoutTakingItsHeight() throws Exception {
+        for (String language : new String[]{"ar", "en"}) {
+            publish(language);
+            try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(0, "midnight", 180, 180))) {
+                host.onActivity(activity -> {
+                    View card = activity.widget.findViewById(R.id.widget_card);
+                    View options = activity.widget.findViewById(R.id.widget_configure);
+                    View hero = activity.widget.findViewById(R.id.prayer_summary);
+                    assertNotNull(options);
+                    assertEquals(View.VISIBLE, options.getVisibility());
+                    assertEquals("Compact widget keeps the 36dp options target", WidgetActivityLayout.dp(activity, 36), options.getHeight());
+                    assertTrue("Options share the top of the prayer content", options.getTop() < hero.getBottom());
+                    assertTrue("Options stay within the card", options.getBottom() <= card.getHeight());
+                    assertGeometry(activity.widget);
+                });
+            }
+        }
+    }
+
+    @Test public void cairoTextOverlayKeepsNativeCardAndAccessiblePrayerText() throws Exception {
+        publish("ar");
+        try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(0, "midnight", 180, 180))) {
+            host.onActivity(activity -> {
+                activity.getSharedPreferences("azkar_widget_instances", 0).edit()
+                        .putString("font-type-" + activity.widgetId, "cairo")
+                        .putString("font-renderer-" + activity.widgetId, "live").commit();
+                activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt", System.currentTimeMillis()));
+            });
+            InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+            host.onActivity(activity -> captureSurface(activity, "ar-cairo-native-prototype"));
+            host.onActivity(activity -> {
+                activity.getSharedPreferences("azkar_widget_instances", 0).edit()
+                        .putString("font-renderer-" + activity.widgetId, "outline").commit();
+                activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt", System.currentTimeMillis()));
+                ImageView overlay = activity.widget.findViewById(R.id.widget_exact_image);
+                assertNotNull("Hybrid renderer supplies an image layer", overlay);
+                Bitmap bitmap = ((BitmapDrawable) overlay.getDrawable()).getBitmap();
+                boolean hasInk = false;
+                for (int y = 0; y < bitmap.getHeight() && !hasInk; y += 2)
+                    for (int x = 0; x < bitmap.getWidth(); x += 2)
+                        if (android.graphics.Color.alpha(bitmap.getPixel(x, y)) > 0) { hasInk = true; break; }
+                assertTrue("Text overlay has actual ink", hasInk);
+                assertNotNull("Native background remains", activity.widget.findViewById(R.id.widget_card).getBackground());
+                TextView label = activity.widget.findViewById(R.id.prayer_next_label);
+                assertTrue("Accessible native prayer text remains", label.getText().length() > 0);
+                android.text.style.ForegroundColorSpan[] hidden = ((android.text.Spanned) label.getText())
+                        .getSpans(0, label.getText().length(), android.text.style.ForegroundColorSpan.class);
+                assertTrue("Native label is visually hidden", hidden.length > 0);
+                assertEquals(android.graphics.Color.TRANSPARENT, hidden[hidden.length - 1].getForegroundColor());
+                assertGeometry(activity.widget);
+            });
+            InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+            host.onActivity(activity -> captureSurface(activity, "ar-cairo-text-overlay-prototype"));
+        }
+    }
+
+    @Test public void colorOsPrayerRailFitsTheActualOneRowHost() throws Exception {
+        for (String language : new String[]{"ar", "en"}) {
+            publish(language);
+            long afterIsha = WidgetPlanStore.read(context).getJSONArray("prayerDays").getJSONObject(0)
+                    .getJSONArray("prayers").getJSONObject(4).getLong("at") + 60_000L;
+            try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(5, "midnight", 324, 87))) {
+                host.onActivity(activity -> {
+                    activity.getSharedPreferences("azkar_widget_instances", 0).edit()
+                            .putString("font-type-" + activity.widgetId, "cairo").commit();
+                    activity.rerender(afterIsha);
+                });
+                InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+                host.onActivity(activity -> {
+                    assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_strip).getVisibility());
+                    assertTrue("Tomorrow's Fajr is the highlighted next prayer",
+                            String.valueOf(activity.widget.findViewById(R.id.countdown_cell_0).getContentDescription())
+                                    .contains(WidgetAppearance.localized(activity, language).getString(R.string.widget_next)));
+                    assertGeometry(activity.widget);
+                });
+            }
+        }
+    }
+
     @Test public void additionalPrayerRailHasIndependentProviderThemesAndSafeRecovery() throws Exception {
         assertEquals(PrayerWidget.class, WidgetProvider.PROVIDERS[0]);
         assertEquals(PrayerRailWidget.class, WidgetProvider.PROVIDERS[5]);
@@ -843,6 +947,8 @@ public class WidgetIntegrationTest {
     void captureSurface(WidgetEvidenceActivity activity, String name) {
         View decor = activity.getWindow().getDecorView();
         View card = activity.widget.findViewById(R.id.widget_content);
+        if (card == null) card = activity.widget.findViewById(R.id.hybrid_root);
+        if (card == null) card = activity.widget;
         int[] widgetXY = new int[2], decorXY = new int[2];
         card.getLocationOnScreen(widgetXY);
         decor.getLocationOnScreen(decorXY);

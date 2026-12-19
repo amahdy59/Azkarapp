@@ -163,4 +163,11 @@
     <string name="widget_dhuha_short">Dhuha ≈</string>
     <string name="widget_now_badge">Now</string>
     <string name="widget_countdown_remaining">Remaining %1$s</string>
+    <string name="widget_figma_now">Now · %1$s</string>
+    <string name="widget_figma_between">Between prayers</string>
+    <string name="widget_figma_duha_window">Dhuha window</string>
+    <string name="widget_figma_next">Next</string>
+    <string name="widget_figma_upcoming">Upcoming</string>
+    <string name="widget_figma_get_ready">Get ready</string>
+    <string name="widget_figma_starting_soon">Starting soon</string>
 </resources>

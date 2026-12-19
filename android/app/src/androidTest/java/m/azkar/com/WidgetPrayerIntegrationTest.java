@@ -21,6 +21,14 @@ public class WidgetPrayerIntegrationTest {
             harness.publish(language);
             for (String theme : new String[]{"light", "dark", "midnight"}) {
                 try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(harness.review(6, theme, 344, 168))) {
+                    JSONObject plan = WidgetPlanStore.read(harness.context);
+                    long asr = plan.getJSONArray("prayerDays").getJSONObject(0)
+                            .getJSONArray("prayers").getJSONObject(2).getLong("at");
+                    host.onActivity(activity -> {
+                        activity.getSharedPreferences("azkar_widget_instances", 0).edit()
+                                .putString("font-type-" + activity.widgetId, "cairo").commit();
+                        activity.rerender(asr - 47 * 60_000L);
+                    });
                     host.onActivity(activity -> {
                         assertNotNull(activity.widget.findViewById(R.id.hybrid_graphics));
                         assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_NO,
@@ -29,14 +37,19 @@ public class WidgetPrayerIntegrationTest {
                         assertNotNull("Scalable surface is present", graphic.getDrawable());
                         assertFalse("Surface does not allocate a widget-sized bitmap",
                                 graphic.getDrawable() instanceof android.graphics.drawable.BitmapDrawable);
-                        assertNotNull(activity.widget.findViewById(R.id.widget_configure));
-                        assertProgressEdge(activity);
+                        assertEquals(View.GONE, activity.widget.findViewById(R.id.widget_configure).getVisibility());
+                        assertTrue("Current-state pill opens widget configuration",
+                                activity.widget.findViewById(R.id.hybrid_location).isClickable());
+                        android.widget.ImageView interval = activity.widget.findViewById(R.id.hybrid_progress_graphics);
+                        assertNotNull("Figma interval track is inset above prayer cells", interval);
+                        assertNotNull(interval.getDrawable());
                         assertTrue(activity.widget.findViewById(R.id.hybrid_hero).isClickable());
                         assertTrue(activity.widget.findViewById(R.id.hybrid_hero).getContentDescription().length() > 0);
                         int[] location = new int[2], date = new int[2];
                         activity.widget.findViewById(R.id.hybrid_location).getLocationOnScreen(location);
                         activity.widget.findViewById(R.id.hybrid_date).getLocationOnScreen(date);
-                        assertTrue("Location stays at physical left", location[0] < date[0]);
+                        assertTrue("Current state follows language start", "ar".equals(language)
+                                ? location[0] > date[0] : location[0] < date[0]);
                         for (int p = 0; p < 5; p++) {
                             int cell = activity.getResources().getIdentifier("hybrid_cell_" + p, "id", activity.getPackageName());
                             View target = activity.widget.findViewById(cell);
@@ -47,7 +60,6 @@ public class WidgetPrayerIntegrationTest {
                         WidgetIntegrationTest.assertGeometry(activity.widget);
                     });
                     harness.capture("hybrid-overview-" + language + "-" + theme);
-                    JSONObject plan = WidgetPlanStore.read(harness.context);
                     long afterIsha = plan.getJSONArray("prayerDays").getJSONObject(0)
                             .getJSONArray("prayers").getJSONObject(4).getLong("at") + 1000L;
                     host.onActivity(activity -> activity.rerender(afterIsha));
@@ -68,7 +80,10 @@ public class WidgetPrayerIntegrationTest {
                         });
                         host.onActivity(activity -> {
                             TextView prayer = activity.widget.findViewById(R.id.hybrid_name_0);
-                            assertFontMetricsMatch(prayer, WidgetFont.typeface(activity, "cairo"));
+                            assertNotNull(WidgetFont.typeface(activity, "cairo"));
+                            assertTrue("Native prayer label remains for accessibility", prayer.getText().length() > 0);
+                            assertNotNull("Bundled Cairo is delivered by the overlay",
+                                    activity.widget.findViewById(R.id.widget_exact_image));
                             WidgetIntegrationTest.assertGeometry(activity.widget);
                             assertHorizontalText(activity.widget);
                         });
@@ -96,7 +111,7 @@ public class WidgetPrayerIntegrationTest {
     @Test public void hybridOverviewUsesHostDimensions() throws Exception {
         for (String language : new String[]{"ar", "en"}) {
         harness.publish(language);
-        for (int[] size : new int[][]{{320, 150}, {320, 160}, {320, 168}, {344, 168}, {400, 180}, {440, 190}, {380, 240}, {410, 294}}) {
+        for (int[] size : new int[][]{{320, 150}, {320, 160}, {320, 168}, {344, 168}, {400, 180}, {440, 190}, {344, 252}, {410, 294}}) {
             try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(
                     harness.review(6, "dark", size[0], size[1]))) {
                 host.onActivity(activity -> {
@@ -107,8 +122,7 @@ public class WidgetPrayerIntegrationTest {
                     }
                     assertNotNull(activity.widget.findViewById(R.id.hybrid_graphics));
                     View options = activity.widget.findViewById(R.id.widget_configure);
-                    assertEquals(WidgetActivityLayout.dp(activity, 36), options.getWidth());
-                    assertEquals(WidgetActivityLayout.dp(activity, 36), options.getHeight());
+                    assertEquals(View.GONE, options.getVisibility());
                     WidgetIntegrationTest.assertGeometry(activity.widget);
                     assertHorizontalText(activity.widget);
                     View next = activity.widget.findViewById(R.id.hybrid_next);
@@ -116,23 +130,68 @@ public class WidgetPrayerIntegrationTest {
                     View countdown = activity.widget.findViewById(R.id.hybrid_countdown_pill);
                     android.graphics.Rect n = localBounds(activity.widget, next), t = localBounds(activity.widget, time);
                     android.graphics.Rect c = localBounds(activity.widget, countdown);
-                    assertTrue("Prayer label sits above its time", n.bottom <= t.top);
+                    assertTrue("Prayer and time share the Figma hero row",
+                            n.top < t.bottom && t.top < n.bottom);
                     assertTrue("Countdown sits opposite the headline",
                             n.right <= c.left && t.right <= c.left || c.right <= n.left && c.right <= t.left);
                     View schedule = activity.widget.findViewById(R.id.hybrid_schedule);
                     android.graphics.Rect s = localBounds(activity.widget, schedule);
                     assertTrue("Countdown remains visible above the schedule",
                             c.bottom <= s.top);
+                    if (size[1] >= 252) {
+                        TextView shorouk = activity.widget.findViewById(R.id.hybrid_sunrise);
+                        TextView duha = activity.widget.findViewById(R.id.hybrid_duha);
+                        assertNotNull(shorouk);
+                        assertNotNull(duha);
+                        assertTrue(shorouk.getText().length() > 0);
+                        assertTrue(duha.getText().length() > 0);
+                        View morning = activity.widget.findViewById(R.id.hybrid_morning_strip);
+                        assertTrue(localBounds(activity.widget, morning).top >= s.bottom);
+                        assertNotNull(activity.widget.findViewById(R.id.hybrid_footer_date));
+                    }
                 });
             }
         }
         }
     }
 
+    @Test public void figmaOverviewChangesUrgencyAndProgressFromDatedPrayerState() throws Exception {
+        for (String language : new String[]{"ar", "en"}) {
+            harness.publish(language);
+            JSONObject plan = WidgetPlanStore.read(harness.context);
+            long asr = plan.getJSONArray("prayerDays").getJSONObject(0).getJSONArray("prayers")
+                    .getJSONObject(2).getLong("at");
+            try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(
+                    harness.review(6, "light", 344, 168))) {
+                android.graphics.Bitmap previous = null;
+                int[] remaining = {47, 22, 8};
+                int[] labels = {R.string.widget_figma_upcoming, R.string.widget_figma_get_ready,
+                        R.string.widget_figma_starting_soon};
+                for (int state = 0; state < remaining.length; state++) {
+                    final int index = state;
+                    host.onActivity(activity -> activity.rerender(asr - remaining[index] * 60_000L));
+                    host.onActivity(activity -> {
+                        TextView status = activity.widget.findViewById(R.id.hybrid_date);
+                        assertEquals(WidgetAppearance.localized(activity, language).getString(labels[index]),
+                                status.getText().toString().replace("\u200f", ""));
+                        assertNotNull(activity.widget.findViewById(R.id.hybrid_progress_graphics));
+                        WidgetIntegrationTest.assertGeometry(activity.widget);
+                    });
+                    final android.graphics.Bitmap[] current = new android.graphics.Bitmap[1];
+                    host.onActivity(activity -> current[0] = ((android.graphics.drawable.BitmapDrawable)
+                            ((android.widget.ImageView) activity.widget.findViewById(R.id.hybrid_progress_graphics))
+                                    .getDrawable()).getBitmap());
+                    if (previous != null) assertFalse("Progress marker moves with elapsed time", previous.sameAs(current[0]));
+                    previous = current[0];
+                }
+            }
+        }
+    }
+
     @Test public void scheduleReferenceSizesCaptureBothRenderers() throws Exception {
         for (String language : new String[]{"ar", "en"}) {
             harness.publish(language);
-            for (int[] size : new int[][]{{344, 168}, {410, 294}}) {
+            for (int[] size : new int[][]{{320, 168}, {344, 168}, {344, 252}, {410, 294}}) {
                 try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(
                         harness.review(6, "midnight", size[0], size[1]))) {
                     host.onActivity(activity -> {
@@ -142,15 +201,28 @@ public class WidgetPrayerIntegrationTest {
                                 .putString("font-renderer-" + activity.widgetId, "live").commit();
                         activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt"));
                     });
-                    harness.capture("schedule-" + language + "-" + size[0] + "-live");
+                    String liveName = "schedule-" + language + "-" + size[0] + "x" + size[1] + "-live";
+                    harness.capture(liveName);
+                    host.onActivity(activity -> {
+                        WidgetIntegrationTest.assertGeometry(activity.widget);
+                        if (size[1] >= 252) assertFigmaSpacing(activity.widget, activity);
+                        assertNoVisibleEllipsis(activity.widget);
+                        harness.captureSurface(activity, liveName + "-surface");
+                    });
                     host.onActivity(activity -> {
                         activity.getSharedPreferences("azkar_widget_instances", 0).edit()
                                 .putString("font-renderer-" + activity.widgetId, "exact").commit();
                         activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt"));
                         assertNotNull(activity.widget.findViewById(R.id.widget_exact_image));
                         WidgetIntegrationTest.assertGeometry(activity.widget);
+                        assertNoVisibleEllipsis(activity.widget);
                     });
-                    harness.capture("schedule-" + language + "-" + size[0] + "-exact");
+                    String exactName = "schedule-" + language + "-" + size[0] + "x" + size[1] + "-exact";
+                    harness.capture(exactName);
+                    host.onActivity(activity -> {
+                        if (size[1] >= 252) assertFigmaSpacing(activity.widget, activity);
+                        harness.captureSurface(activity, exactName + "-surface");
+                    });
                 }
             }
         }
@@ -233,13 +305,16 @@ public class WidgetPrayerIntegrationTest {
                         String name = "responsive-" + language + "-" + theme + "-" + size[0] + "x" + size[1];
                         harness.capture(name);
                         host.onActivity(activity -> {
-                            assertEquals(View.GONE, activity.widget.findViewById(R.id.prayer_recovery).getVisibility());
+                            View recovery = activity.widget.findViewById(R.id.prayer_recovery);
+                            if (recovery != null) assertEquals(View.GONE, recovery.getVisibility());
                             WidgetIntegrationTest.assertGeometry(activity.widget);
                             assertHorizontalText(activity.widget);
+                            assertNoVisibleEllipsis(activity.widget);
+                            if (size[1] >= 252) assertFigmaSpacing(activity.widget, activity);
                             View configure = activity.widget.findViewById(R.id.widget_configure);
                             if (configure != null) assertEquals(WidgetAppearance.localized(activity, language).getString(R.string.widget_configure), configure.getContentDescription().toString());
                             harness.captureSurface(activity, name + "-surface");
-                            if (size[1] >= 280) {
+                            if (size[1] >= 280 && activity.widget.findViewById(R.id.hybrid_graphics) == null) {
                                 View first = activity.widget.findViewById(R.id.timetable_row_0);
                                 View secondColumn = activity.widget.findViewById(R.id.timetable_row_4);
                                 assertTrue("Columns differ only by pixel rounding", Math.abs(first.getWidth() - secondColumn.getWidth()) <= 1);
@@ -285,8 +360,10 @@ public class WidgetPrayerIntegrationTest {
             host.onActivity(activity -> activity.rerender(afterIsha));
             harness.capture("responsive-expanded-next-day-fajr");
             host.onActivity(activity -> {
-                assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_countdown_group).getVisibility());
-                assertFalse(((TextView) activity.widget.findViewById(R.id.timetable_time_7)).getText().toString().contains("—"));
+                assertTrue(((TextView) activity.widget.findViewById(R.id.hybrid_next)).getText().toString()
+                        .contains("tomorrow"));
+                assertFalse(((TextView) activity.widget.findViewById(R.id.hybrid_sunrise)).getText().toString()
+                        .contains("—"));
                 WidgetIntegrationTest.assertGeometry(activity.widget);
             });
         }
@@ -297,12 +374,17 @@ public class WidgetPrayerIntegrationTest {
             harness.shell("settings put system font_scale 2.0");
             for (String language : new String[]{"ar", "en"}) {
                 harness.publish(language);
-                for (int[] size : new int[][]{{128, 80}, {160, 100}, {340, 240}, {340, 340}}) {
+                for (int[] size : new int[][]{{128, 80}, {160, 100}, {344, 252}, {410, 294}, {340, 340}}) {
                     try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(harness.review(6, "midnight", size[0], size[1]))) {
                         harness.capture("responsive-" + language + "-200-" + size[0] + "x" + size[1]);
                         host.onActivity(activity -> {
                             WidgetIntegrationTest.assertGeometry(activity.widget);
                             assertHorizontalText(activity.widget);
+                            assertNoVisibleEllipsis(activity.widget);
+                            if (size[1] >= 252) {
+                                assertNull("Large text uses the established safe non-hybrid layout",
+                                        activity.widget.findViewById(R.id.hybrid_graphics));
+                            }
                             assertEquals(View.GONE, activity.widget.findViewById(R.id.prayer_artwork).getVisibility());
                         });
                     }
@@ -322,6 +404,43 @@ public class WidgetPrayerIntegrationTest {
             android.view.ViewGroup group = (android.view.ViewGroup) view;
             for (int i = 0; i < group.getChildCount(); i++) assertHorizontalText(group.getChildAt(i));
         }
+    }
+
+    private static void assertNoVisibleEllipsis(View view) {
+        if (view.getVisibility() != View.VISIBLE) return;
+        if (view instanceof TextView) {
+            TextView text = (TextView) view;
+            if (text.getLayout() != null) for (int line = 0; line < text.getLineCount(); line++)
+                assertEquals("Visible text is truncated: " + text.getText(), 0,
+                        text.getLayout().getEllipsisCount(line));
+        }
+        if (view instanceof android.view.ViewGroup) {
+            android.view.ViewGroup group = (android.view.ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) assertNoVisibleEllipsis(group.getChildAt(i));
+        }
+    }
+
+    private static void assertFigmaSpacing(View root, android.content.Context context) {
+        if (root.findViewById(R.id.hybrid_graphics) == null) return;
+        View content = root.findViewById(R.id.hybrid_content);
+        TextView status = root.findViewById(R.id.hybrid_location);
+        View hero = root.findViewById(R.id.hybrid_hero);
+        assertEquals("Figma card keeps deliberate side insets", WidgetActivityLayout.dp(context, 16),
+                content.getPaddingStart());
+        assertEquals("Figma card keeps deliberate top inset", WidgetActivityLayout.dp(context, 12),
+                content.getPaddingTop());
+        assertEquals("Figma card keeps deliberate bottom inset", WidgetActivityLayout.dp(context, 12),
+                content.getPaddingBottom());
+        assertTrue("Status pill retains breathing room: actual=" + status.getWidth() + "px, expected at least="
+                + WidgetActivityLayout.dp(context, 116) + "px", status.getWidth() >= WidgetActivityLayout.dp(context, 116));
+        assertEquals("Status pill has 14dp side padding", WidgetActivityLayout.dp(context, 14),
+                status.getPaddingStart());
+        assertEquals("Status pill has 14dp end padding", WidgetActivityLayout.dp(context, 14),
+                status.getPaddingEnd());
+        assertNotNull("Status pill has a rendered surface", status.getBackground());
+        assertHorizontalText(status);
+        assertNoVisibleEllipsis(status);
+        assertEquals("Hero keeps its vertical rhythm", WidgetActivityLayout.dp(context, 44), hero.getHeight());
     }
 
     private static android.graphics.Rect localBounds(android.view.ViewGroup root, View view) {

@@ -11,9 +11,12 @@ test("prayer overview keeps its next-prayer and countdown hierarchy in both dens
       `android/app/src/main/res/layout/widget_countdown_overview_minimal${suffix}.xml`,
       "utf8",
     );
-    assert.match(layout, /id="@\+id\/prayer_summary"[^>]*orientation="vertical"[^>]*gravity="center"/);
-    assert.match(layout, /id="@\+id\/prayer_summary_text"[^>]*orientation="horizontal"[^>]*gravity="center"/);
-    assert.match(layout, /id="@\+id\/prayer_countdown_group"[^>]*layout_gravity="center_horizontal"/);
+    assert.match(layout, /id="@\+id\/prayer_summary"[^>]*orientation="horizontal"[^>]*gravity="center_vertical"/);
+    assert.match(
+      layout,
+      /id="@\+id\/prayer_summary_text"[^>]*orientation="vertical"[^>]*gravity="start\|center_vertical"/,
+    );
+    assert.match(layout, /id="@\+id\/prayer_countdown_group"[^>]*layout_marginStart="6dp"/);
   }
   const strip = readFileSync("android/app/src/main/res/layout/widget_countdown_strip.xml", "utf8");
   assert.match(strip, /id="@\+id\/prayer_morning_strip"/);

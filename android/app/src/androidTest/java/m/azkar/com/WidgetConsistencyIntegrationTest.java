@@ -76,8 +76,9 @@ public class WidgetConsistencyIntegrationTest {
                 host.onActivity(activity->{
                     activity.getSharedPreferences("azkar_widget_instances",0).edit().putString("numerals-"+activity.widgetId,language.equals("ar")?"latin":"arabic").commit();
                     activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt"));
-                    assertControls(activity.widget,activity,language);
                 });
+                harness.capture("numeral-override-"+language);
+                host.onActivity(activity->assertControls(activity.widget,activity,language));
             }
             assertEquals("Presentation never rewrites the projection",original,WidgetPlanStore.read(harness.context).toString());
         }
@@ -168,11 +169,15 @@ public class WidgetConsistencyIntegrationTest {
                                         assertTrue("English countdown follows the headline",rCountdown.left>=Math.max(rIcon.right,Math.max(rLabel.right,rTime.right)));
                                     }
                                 } else if(minimalOverview) {
-                                    int innerCenter=(inner.left+inner.right)/2;
                                     int heroLeft=Math.min(rIcon.left,Math.min(rLabel.left,rTime.left));
                                     int heroRight=Math.max(rIcon.right,Math.max(rLabel.right,rTime.right));
-                                    assertTrue("Minimal overview headline centers horizontally",Math.abs((heroLeft+heroRight)/2-innerCenter)<=tolerance);
-                                    assertTrue("Minimal overview countdown centers horizontally ("+size[0]+"x"+size[1]+")",Math.abs((rCountdown.left+rCountdown.right)/2-innerCenter)<=tolerance);
+                                    if(language.equals("ar")) {
+                                        assertTrue("Arabic minimal headline starts at the right edge",Math.abs(inner.right-heroRight)<=tolerance);
+                                        assertTrue("Arabic minimal countdown opposes the headline",rCountdown.right<=heroLeft);
+                                    } else {
+                                        assertTrue("English minimal headline starts at the left edge",Math.abs(heroLeft-inner.left)<=tolerance);
+                                        assertTrue("English minimal countdown opposes the headline",rCountdown.left>=heroRight);
+                                    }
                                 } else if(language.equals("ar")) {
                                     int maxRight=Math.max(rIcon.right,Math.max(rLabel.right,rTime.right));
                                     assertTrue("Arabic headline aligns to right inner edge ("+size[0]+"x"+size[1]+"): "+maxRight+" vs "+inner.right,Math.abs(inner.right-maxRight)<=tolerance);
@@ -248,7 +253,7 @@ public class WidgetConsistencyIntegrationTest {
     }
 
     private static void assertNoArtworkOverlap(View view,View art,android.graphics.Rect artRect) {
-        if(view==art || view.getVisibility()!=View.VISIBLE)return;
+        if(view==art || view.getVisibility()!=View.VISIBLE || view.getId()==R.id.widget_exact_image)return;
         if(view instanceof TextView || view instanceof android.widget.Button || view instanceof android.widget.ImageButton || view instanceof android.widget.ImageView) {
             android.graphics.Rect other=screenRect(view);
             assertFalse("Artwork "+artRect+" overlaps view "+view.getClass().getSimpleName()+"("+view.getId()+") "+other,android.graphics.Rect.intersects(artRect,other));

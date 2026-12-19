@@ -163,4 +163,11 @@
     <string name="widget_dhuha_short">الضحى ≈</string>
     <string name="widget_now_badge">الآن</string>
     <string name="widget_countdown_remaining">باقٍ %1$s</string>
+    <string name="widget_figma_now">الآن · %1$s</string>
+    <string name="widget_figma_between">بين الصلوات</string>
+    <string name="widget_figma_duha_window">وقت الضحى</string>
+    <string name="widget_figma_next">التالي</string>
+    <string name="widget_figma_upcoming">القادمة</string>
+    <string name="widget_figma_get_ready">استعد</string>
+    <string name="widget_figma_starting_soon">يقترب الأذان</string>
 </resources>

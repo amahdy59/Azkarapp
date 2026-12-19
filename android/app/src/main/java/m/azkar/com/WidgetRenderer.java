@@ -29,8 +29,12 @@ final class WidgetRenderer {
     }
 
     static RemoteViews renderWithPlan(Context original, int family, int id, Bundle options, long now, JSONObject customPlan) {
-        return WidgetExactRenderer.applyIfSelected(original, id, options,
-                renderAdaptive(original, family, id, options, now, customPlan));
+        RemoteViews content = renderAdaptive(original, family, id, options, now, customPlan);
+        if (WidgetExactRenderer.selected(original, id))
+            return WidgetExactRenderer.applyIfSelected(original, id, options, content);
+        if (family == 6 && !"native".equals(WidgetFont.choice(original, id)))
+            return WidgetExactRenderer.applyTextOverlay(original, id, options, content);
+        return content;
     }
 
     private static RemoteViews renderAdaptive(Context original, int family, int id, Bundle options, long now, JSONObject customPlan) {

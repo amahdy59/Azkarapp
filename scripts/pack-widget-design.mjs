@@ -101,12 +101,7 @@ for (const [mode, colors] of Object.entries(palettes)) {
     ["quiet", "#00000000", null, 16],
     ["quiet_pressed", (mode === "light" ? "#1f" : "#28") + colors.primary.slice(1), null, 10],
     ["button_focus", colors.primary, colors.on_primary, 12],
-    [
-      "prayer_tile",
-      mode === "light" ? mixColor(colors.surface, colors.accent, 0.18) : mixColor(colors.tile, colors.primary, 0.2),
-      colors.primary,
-      14,
-    ],
+    ["prayer_tile", mode === "light" ? colors.primary : colors.accent, mixColor(colors.accent, "#ffffff", 0.32), 10],
     [
       "prayer_tile_pressed",
       mode === "light" ? mixColor(colors.surface, colors.accent, 0.3) : mixColor(colors.tile, colors.primary, 0.32),
@@ -558,7 +553,12 @@ const fillPrayerPreview = (source, isRail) =>
     const updates = {};
     if (id === "widget_configure") updates["android:visibility"] = "gone";
     if (id === "prayer_strip" && !isRail) updates["android:background"] = "@drawable/widget_strip_tray_light";
-    if (id === "prayer_countdown_group") updates["android:background"] = "@drawable/widget_countdown_pill_light";
+    if (id === "prayer_countdown_group")
+      updates["android:background"] = isRail
+        ? "@drawable/widget_countdown_pill_light"
+        : source.includes('android:id="@+id/prayer_summary"') && source.includes('android:minHeight="48dp"')
+          ? "@drawable/widget_countdown_tonal_light"
+          : "@drawable/widget_countdown_pill_light";
     if (id === "prayer_location_badge" || id === "prayer_date_badge")
       updates["android:background"] = "@drawable/widget_meta_badge_light";
     if (id === "prayer_location") {
