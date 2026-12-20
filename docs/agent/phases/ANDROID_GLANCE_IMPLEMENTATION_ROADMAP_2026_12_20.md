@@ -6,6 +6,8 @@ The owner approved strict Jetpack Glance with best-effort minute updates and the
 
 The [Figma board](https://www.figma.com/design/eDFbB6jvZYFvARG0Qn4M9y/ChatGPT-Design?node-id=167-17328) provides the visual reference. The [feasibility report](../reports/ANDROID_GLANCE_FEASIBILITY_2026_12_19_REPORT.md) records the original scope and decisions. The original brief's phase numbering starts at 1. This roadmap adds the preliminary feasibility phase as 0.
 
+A [later Wird board](https://www.figma.com/design/eDFbB6jvZYFvARG0Qn4M9y/ChatGPT-Design?node-id=210-17690) adds a focused Qur'an provider and changes the approved Widget E design. The [coverage audit](../reports/ANDROID_GLANCE_WIRD_DESIGN_AUDIT_2026_12_20.md) records its gaps. The completed labels below refer to the original board; the later board is pending an owner decision under `AGENTS.md` section 12.
+
 ## Phases
 
 | Phase | Deliverable                                                                  | Acceptance and review                                                                                                                                                              |

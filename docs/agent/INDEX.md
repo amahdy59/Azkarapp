@@ -32,6 +32,8 @@ The owner requested refinement of sharing consistency, repeatable group progress
 
 ## Independent Android Glance feasibility
 
+The [new Wird design audit](reports/ANDROID_GLANCE_WIRD_DESIGN_AUDIT_2026_12_20.md) compares the later Today's Wird and focused Qur'an board with the completed preview. It records the design gap and decision needed before changing the approved Phase 7 contract.
+
 The [Widget B–E brief](phases/ANDROID_GLANCE_WIDGETS_B_C_D_E_2026_12_20.md), [implementation roadmap](phases/ANDROID_GLANCE_IMPLEMENTATION_ROADMAP_2026_12_20.md) and [family evidence gallery](evidence/android-glance-families-20261220/README.md) cover the complete remaining widget sequence.
 
 Phase 4 prayer strip report: [report](reports/ANDROID_GLANCE_PRAYER_STRIP_2026_12_20_REPORT.md), [brief](phases/ANDROID_GLANCE_WIDGET_B_2026_12_20.md).
