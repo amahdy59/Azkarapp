@@ -45,7 +45,15 @@ internal object FeasibilityData {
         val start = calendar.timeInMillis
         val target = (calendar.clone() as Calendar).apply { set(Calendar.HOUR_OF_DAY, 14); set(Calendar.MINUTE, 54) }.timeInMillis
         val elapsed = max(0L, System.currentTimeMillis() - prefs.getLong("setAt", System.currentTimeMillis()))
-        val now = target - minutes * 60_000L + if (prefs.getBoolean("frozen", false)) 0L else elapsed
+        val clock = when (prefs.getString("scene", null)) {
+            "before-sunrise" -> instantForFixture(calendar, 6, 30)
+            "after-sunrise" -> instantForFixture(calendar, 6, 50)
+            "duha" -> instantForFixture(calendar, 8, 5)
+            "after-duha" -> instantForFixture(calendar, 11, 58)
+            "next-morning" -> instantForFixture(calendar, 14, 7)
+            else -> null
+        }
+        val now = clock ?: (target - minutes * 60_000L + if (prefs.getBoolean("frozen", false)) 0L else elapsed)
         val times = listOf(5 to 12, 12 to 5, 14 to 54, 17 to 1, 18 to 33)
         val ids = listOf("fajr", "dhuhr", "asr", "maghrib", "isha")
         fun instant(day: Int, hour: Int, minute: Int): Long =
@@ -63,7 +71,24 @@ internal object FeasibilityData {
                 .put("dhuha", JSONObject().put("at", instant(day, 7, 7)))
                 .put("supportingTimes", JSONObject().put("dhuhaEnd", instant(day, 11, 55))))
         }
+        val scene = prefs.getString("scene", null)
+        val routines = JSONArray()
+        val routineIds = listOf("morning", "evening", "before_sleep")
+        val paths = listOf("morning", "evening", "before-sleep")
+        for (index in routineIds.indices) {
+            val complete = scene == "complete" || (scene != "expired" && index == 1)
+            routines.put(JSONObject().put("id", routineIds[index])
+                .put("route", "#/azkar/${paths[index]}/1?mode=complete")
+                .put("validUntil", if (scene == "expired") now - 1 else instant(1, 0, 0))
+                .put("complete", complete).put("progress", JSONObject()
+                    .put("done", if (complete) 12 else if (index == 0) 5 else 0).put("total", 12)))
+        }
+        routines.put(JSONObject().put("id", "quran").put("route", "#/quran/2")
+            .put("validUntil", if (scene == "expired") now - 1 else instant(1, 0, 0))
+            .put("complete", false).put("progress", JSONObject().put("done", 1).put("total", 2)))
         return JSONObject().put("version", 2).put("language", language).put("theme", theme)
+            .put("updatedAt", start).put("deviceTimeZone", TimeZone.getDefault().id)
+            .put("showProgress", true).put("routines", routines)
             .put("timeZone", zone.id).put("location", local.getString(R.string.glance_fixture_location))
             .put("prayerDays", days).put("previousPrayerAt", start - 6 * 3_600_000L) to now
     }
@@ -78,6 +103,9 @@ internal object FeasibilityData {
             else -> null
         } else null
     }
+
+    private fun instantForFixture(day: Calendar, hour: Int, minute: Int): Long =
+        (day.clone() as Calendar).apply { set(Calendar.HOUR_OF_DAY, hour); set(Calendar.MINUTE, minute) }.timeInMillis
 }
 
 internal object FeasibilitySignals {
@@ -105,7 +133,15 @@ class GlanceFeasibilityWidget : GlanceAppWidget() {
             val language = plan.optString("language", "en")
             val local = WidgetAppearance.localized(context, language)
             val state = remember(plan, now) { GlancePrayerData.presentation(local, plan, now) }
-            if (state == null) Text(local.getString(R.string.widget_prayer_refresh))
+            val family = context.getSharedPreferences(FeasibilityData.PREFS, Context.MODE_PRIVATE)
+                .getString("family", null)?.let { name -> GlanceFamily.entries.firstOrNull { it.name == name } }
+            if (family != null) {
+                val variant = context.getSharedPreferences(FeasibilityData.PREFS, Context.MODE_PRIVATE).getString("variant", "") ?: ""
+                val mirrored = (language == "ar") != (context.applicationContext.resources.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL)
+                FamilySpecimen(family, local, m.azkar.com.widget.ui.WidgetTheme.forMode(plan.optString("theme", "midnight")),
+                    state, plan, now, language, mirrored, widgetId, variant)
+            }
+            else if (state == null) Text(local.getString(R.string.widget_prayer_refresh))
             else PrayerCard(local, widgetId, language, plan.optString("theme", "midnight"), state, now,
                 plan.optString("location"), FeasibilityData.specimenSize(context))
         }
@@ -134,14 +170,17 @@ class GlanceFeasibilityFixtureActivity : android.app.Activity() {
         getSharedPreferences(FeasibilityData.PREFS, MODE_PRIVATE).edit()
             .putBoolean("fixture", intent.getBooleanExtra("fixture", true))
             .putString("language", language).putString("theme", theme)
+            .putString("family", intent.getStringExtra("family")?.uppercase(Locale.ROOT))
+            .putString("variant", intent.getStringExtra("variant"))
+            .putString("scene", intent.getStringExtra("scene"))
             .putString("size", intent.getStringExtra("size")).putBoolean("frozen", intent.getBooleanExtra("frozen", false))
-            .putInt("minutes", minutes).putLong("setAt", System.currentTimeMillis()).apply()
+            .putInt("minutes", minutes).putLong("setAt", System.currentTimeMillis()).commit()
         val app = applicationContext
         try {
             // Keep this no-display test activity alive until the update is queued.
             runBlocking(Dispatchers.IO) {
                 FeasibilitySignals.changed()
-                GlanceFeasibilityWidget().updateAll(app)
+                updatePreviewWidgets(app)
                 GlancePrayerRefreshReceiver.schedule(app)
             }
         } catch (failure: Exception) {

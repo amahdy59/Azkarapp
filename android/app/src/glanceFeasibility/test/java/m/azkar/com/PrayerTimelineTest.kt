@@ -95,4 +95,11 @@ class PrayerTimelineTest {
         assertEquals(now - now % minute + minute, schedule.minute)
         assertTrue(schedule.boundary!! > now)
     }
+
+    @Test fun routineExpirySchedulesWithoutPrayerData() {
+        assertEquals(PrayerRefreshPolicy.Schedule(base + minute, null),
+            PrayerRefreshPolicy.next(null, base, true, listOf(base - 1, base + minute)))
+        assertEquals(PrayerRefreshPolicy.Schedule(null, null),
+            PrayerRefreshPolicy.next(null, base, false, listOf(base + minute)))
+    }
 }

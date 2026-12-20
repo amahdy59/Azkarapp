@@ -24,7 +24,7 @@ class GlancePrayerRefreshReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.Default).launch {
             try {
                 FeasibilitySignals.changed()
-                if (hasWidgets(app)) GlanceFeasibilityWidget().updateAll(app)
+                if (hasWidgets(app)) updatePreviewWidgets(app)
             } catch (failure: Exception) {
                 android.util.Log.w("GlancePreview", "Prayer update failed", failure)
             } finally {
@@ -39,14 +39,19 @@ class GlancePrayerRefreshReceiver : BroadcastReceiver() {
         private const val MINUTE = "m.azkar.com.GLANCE_PRAYER_MINUTE"
 
         private fun hasWidgets(context: Context): Boolean = AppWidgetManager.getInstance(context)
-            .getAppWidgetIds(ComponentName(context, GlanceFeasibilityReceiver::class.java)).isNotEmpty()
+            .let { manager -> previewReceivers().any { manager.getAppWidgetIds(ComponentName(context, it)).isNotEmpty() } }
 
         fun schedule(context: Context) {
             val alarms = context.getSystemService(AlarmManager::class.java) ?: return
             val (plan, now) = FeasibilityData.read(context)
             val realNow = System.currentTimeMillis()
             val timetable = GlancePrayerData.timetable(plan, now)
-            val schedule = PrayerRefreshPolicy.next(timetable, now, hasWidgets(context))
+            val routines = plan.optJSONArray("routines")
+            val expiries = if (plan.optInt("version") == 2 && routines != null)
+                (0 until routines.length()).mapNotNull { routines.optJSONObject(it)?.optLong("validUntil") }
+                    .filter { it > now && it - now <= 27 * 3_600_000L }
+                else emptyList()
+            val schedule = PrayerRefreshPolicy.next(timetable, now, hasWidgets(context), expiries)
             fun operation(action: String) = PendingIntent.getBroadcast(context, 0,
                 Intent(context, GlancePrayerRefreshReceiver::class.java).setAction(action),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)

@@ -6479,3 +6479,11 @@ The owner supplied the full prayer-widget board and identified it as the durable
 ## 2026-12-20 — Independent strict Glance preview
 
 The owner approved Kotlin and Compose build plugins and Glance 1.2.0 dependencies in the isolated preview. Use Glance text and decorative graphics with best-effort minute updates. Keep the existing permission set and production widgets unchanged. Review each phase before starting the next. This decision applies to the independent preview and leaves the production hybrid widgets in place. The [implementation roadmap](phases/ANDROID_GLANCE_IMPLEMENTATION_ROADMAP_2026_12_20.md) records the complete sequence.
+
+## 2026-12-20 — Widget B–E implementation authorization
+
+After reviewing Phase 3, the owner approved implementation of all remaining widgets in order: prayer strip, compact countdown/ring, Shorouk/Duha and daily adhkar. Continue in the isolated preview with per-family evidence. The Figma board does not depict the daily adhkar grid. The source is the existing validated routine/Quran projection, without adding or changing religious text. Phase 8 remains the separate hardware, TalkBack, picker/configuration and release acceptance phase.
+
+## 2026-12-20 — Prayer strip follows the Figma strip anatomy
+
+During Widgets B–E implementation, the approved roadmap's Phase 4 text was corrected to match Figma: Widget B shows current interval, next prayer, countdown, urgency and progress; Widget A's timetable card retains the row of all five prayer times. This keeps the small strip readable at its declared 84 dp height and records the distinction in the plan.

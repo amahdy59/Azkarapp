@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="glance_strip_name">شريط الصلاة · معاينة غلانس</string>
+    <string name="glance_countdown_name">عدّاد الصلاة · معاينة غلانس</string>
+    <string name="glance_next_short">التالي %1$s</string>
+    <string name="glance_morning_name">الشروق والضحى · معاينة غلانس</string>
+    <string name="glance_adhkar_name">الأذكار اليومية</string>
+    <string name="glance_sleep_adhkar">قبل النوم</string>
+    <string name="glance_quran_wird">وِرد القرآن</string>
+    <string name="glance_adhkar_open">افتح الأذكار اليومية</string>
+    <string name="glance_adhkar_recovery">افتح الأذكار اليومية للتحديث</string>
+    <string name="glance_progress_short">%1$s / %2$s</string>
+    <string name="glance_morning_summary">أوقات الصباح، %1$s. الشروق %2$s، الضحى تقريبًا %3$s، الظهر %4$s</string>
+    <string name="glance_before_sunrise">قبل الشروق</string>
+    <string name="glance_after_sunrise">بعد الشروق</string>
+    <string name="glance_after_duha">بعد الضحى</string>
+    <string name="glance_next_morning">الصباح التالي</string>
+    <string name="glance_location_date">%1$s · %2$s</string>
     <plurals name="glance_countdown_minutes">
         <item quantity="zero">%1$s دقيقة</item>
         <item quantity="one">دقيقة واحدة</item>
@@ -14,7 +30,7 @@
     <string name="glance_feasibility_next">الصلاة القادمة · %1$s</string>
     <string name="glance_fixture_location">القاهرة، مصر</string>
     <string name="glance_shorouk">الشروق</string>
-    <string name="glance_duha_from">بداية الضحى</string>
+    <string name="glance_duha_from">الضحى ≈</string>
     <string name="glance_feasibility_summary">الصلاة القادمة %1$s الساعة %2$s، متبقٍ %3$s</string>
     <string name="glance_feasibility_compact">%1$s · %2$s</string>
     <string name="glance_feasibility_prayer">%1$s، %2$s</string>

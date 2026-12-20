@@ -13,6 +13,26 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_feasibility_widget" />
         </receiver>
+        <receiver android:name="m.azkar.com.GlanceStripReceiver" android:exported="true"
+            android:label="@string/glance_strip_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_strip_widget" />
+        </receiver>
+        <receiver android:name="m.azkar.com.GlanceCountdownReceiver" android:exported="true"
+            android:label="@string/glance_countdown_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_countdown_widget" />
+        </receiver>
+        <receiver android:name="m.azkar.com.GlanceMorningReceiver" android:exported="true"
+            android:label="@string/glance_morning_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_morning_widget" />
+        </receiver>
+        <receiver android:name="m.azkar.com.GlanceAdhkarReceiver" android:exported="true"
+            android:label="@string/glance_adhkar_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_adhkar_widget" />
+        </receiver>
         <receiver android:name="m.azkar.com.GlancePrayerRefreshReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="m.azkar.com.WIDGET_TIMETABLE_CHANGED" />

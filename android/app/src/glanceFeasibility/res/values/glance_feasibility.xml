@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="glance_strip_name">Prayer strip · Glance preview</string>
+    <string name="glance_countdown_name">Prayer countdown · Glance preview</string>
+    <string name="glance_next_short">Next %1$s</string>
+    <string name="glance_morning_name">Shorouk and Duha · Glance preview</string>
+    <string name="glance_adhkar_name">Daily adhkar</string>
+    <string name="glance_sleep_adhkar">Before sleep</string>
+    <string name="glance_quran_wird">Quran wird</string>
+    <string name="glance_adhkar_open">Open daily adhkar</string>
+    <string name="glance_adhkar_recovery">Open daily adhkar to refresh</string>
+    <string name="glance_progress_short">%1$s / %2$s</string>
+    <string name="glance_morning_summary">Morning times, %1$s. Shorouk %2$s, estimated Duha from %3$s, Dhuhr %4$s</string>
+    <string name="glance_before_sunrise">Before sunrise</string>
+    <string name="glance_after_sunrise">After sunrise</string>
+    <string name="glance_after_duha">After Duha</string>
+    <string name="glance_next_morning">Next morning</string>
+    <string name="glance_location_date">%1$s · %2$s</string>
     <plurals name="glance_countdown_minutes">
         <item quantity="one">%1$s min</item>
         <item quantity="other">%1$s min</item>
@@ -10,7 +26,7 @@
     <string name="glance_feasibility_next">Next %1$s</string>
     <string name="glance_fixture_location">Cairo, Egypt</string>
     <string name="glance_shorouk">Shorouk</string>
-    <string name="glance_duha_from">Duha from</string>
+    <string name="glance_duha_from">Duha ≈</string>
     <color name="glance_surface_light">#F5EFE6</color>
     <color name="glance_surface_night">#17243A</color>
     <color name="glance_surface_dark">#252626</color>

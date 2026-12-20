@@ -32,6 +32,16 @@ The owner requested refinement of sharing consistency, repeatable group progress
 
 ## Independent Android Glance feasibility
 
+The [Widget B–E brief](phases/ANDROID_GLANCE_WIDGETS_B_C_D_E_2026_12_20.md), [implementation roadmap](phases/ANDROID_GLANCE_IMPLEMENTATION_ROADMAP_2026_12_20.md) and [family evidence gallery](evidence/android-glance-families-20261220/README.md) cover the complete remaining widget sequence.
+
+Phase 4 prayer strip report: [report](reports/ANDROID_GLANCE_PRAYER_STRIP_2026_12_20_REPORT.md), [brief](phases/ANDROID_GLANCE_WIDGET_B_2026_12_20.md).
+
+Phase 5 compact countdown and ring report: [report](reports/ANDROID_GLANCE_COUNTDOWN_RING_2026_12_20_REPORT.md), [brief](phases/ANDROID_GLANCE_WIDGET_C_2026_12_20.md).
+
+Phase 6 Shorouk and Duha report: [report](reports/ANDROID_GLANCE_SHOROUK_DUHA_2026_12_20_REPORT.md), [brief](phases/ANDROID_GLANCE_WIDGET_D_2026_12_20.md).
+
+Phase 7 daily adhkar report: [report](reports/ANDROID_GLANCE_DAILY_ADHKAR_2026_12_20_REPORT.md), [brief](phases/ANDROID_GLANCE_WIDGET_E_2026_12_20.md).
+
 The [Phase 3 prayer card](phases/ANDROID_GLANCE_PRAYER_CARD_2026_12_20.md) and its [report](reports/ANDROID_GLANCE_PRAYER_CARD_2026_12_20_REPORT.md) cover both card sizes and all urgency, theme and language combinations.
 
 The [Android Glance implementation roadmap](phases/ANDROID_GLANCE_IMPLEMENTATION_ROADMAP_2026_12_20.md) records all nine phases, acceptance criteria and review gates.
@@ -40,4 +50,4 @@ The [Android Glance implementation roadmap](phases/ANDROID_GLANCE_IMPLEMENTATION
 
 [Phase 1 data and refresh](phases/ANDROID_GLANCE_DATA_REFRESH_2026_12_20.md) and its [report](reports/ANDROID_GLANCE_DATA_REFRESH_2026_12_20_REPORT.md) cover the timestamp-based preview contract.
 
-[Phase 0 brief](phases/ANDROID_GLANCE_FEASIBILITY_2026_12_19.md) and [report](reports/ANDROID_GLANCE_FEASIBILITY_2026_12_19_REPORT.md) cover the isolated strict Glance preview. Review the Phase 3 card evidence before beginning Widget B.
+[Phase 0 brief](phases/ANDROID_GLANCE_FEASIBILITY_2026_12_19.md) and [report](reports/ANDROID_GLANCE_FEASIBILITY_2026_12_19_REPORT.md) cover the isolated strict Glance preview. Review the Phase 3 and Widget B–E evidence before Phase 8 device and release validation.

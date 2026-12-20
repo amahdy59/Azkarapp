@@ -6,14 +6,14 @@ import m.azkar.com.widget.domain.PrayerTimetable
 object PrayerRefreshPolicy {
     data class Schedule(val boundary: Long?, val minute: Long?)
 
-    fun next(timetable: PrayerTimetable?, now: Long, hasWidgets: Boolean): Schedule {
-        if (!hasWidgets || timetable == null || timetable.days.none { now >= it.from && now < it.until })
-            return Schedule(null, null)
-        val boundaries = timetable.days.flatMap { day ->
+    fun next(timetable: PrayerTimetable?, now: Long, hasWidgets: Boolean, extraBoundaries: List<Long> = emptyList()): Schedule {
+        if (!hasWidgets) return Schedule(null, null)
+        val active = timetable?.takeIf { it.days.any { day -> now >= day.from && now < day.until } }
+        val boundaries = active?.days.orEmpty().flatMap { day ->
             listOfNotNull(day.from, day.until, day.sunrise, day.duha, day.duhaEnd) + day.prayers.map { it.at }
-        }
+        } + extraBoundaries
         val boundary = boundaries.filter { it > now }.minOrNull()
-        val hasNext = timetable.days.any { day -> day.prayers.any { it.at > now } }
+        val hasNext = active?.days?.any { day -> day.prayers.any { it.at > now } } == true
         val minute = if (hasNext) now - now % 60_000L + 60_000L else null
         return Schedule(boundary, minute)
     }

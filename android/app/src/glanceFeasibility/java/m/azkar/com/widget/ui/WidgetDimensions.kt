@@ -38,6 +38,11 @@ object WidgetDimensions {
     val overviewSize = DpSize(344.dp, 168.dp)
     val overviewBreakpoint = DpSize(344.dp, fullHeight)
     val expandedSize = DpSize(344.dp, expandedHeight)
+    val ringDiameter = 106.dp
+    val ringHeight = 168.dp
+    val morningRingDiameter = 130.dp
+    val adhkarTileHeight = 72.dp
+    val adhkarCompactTileHeight = 52.dp
     val sizes = setOf(compactSize, overviewBreakpoint, expandedSize)
 
     fun graphicSize(widthDp: Float, heightDp: Float, density: Float): Pair<Int, Int> =
