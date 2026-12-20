@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="glance_time_am">AM</string>
+    <string name="glance_time_pm">PM</string>
     <string name="glance_feasibility_name">Prayer card · Glance preview</string>
     <string name="glance_feasibility_next">Next %1$s</string>
     <string-array name="glance_fixture_prayers">

@@ -1,0 +1,75 @@
+package m.azkar.com
+
+import android.content.Context
+import m.azkar.com.widget.domain.*
+import org.json.JSONObject
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
+/** Reads the app's validated projection without using its cached labels or clock strings. */
+internal object GlancePrayerData {
+    private val ids = listOf("fajr", "dhuhr", "asr", "maghrib", "isha")
+
+    fun timetable(plan: JSONObject, now: Long): PrayerTimetable? = try {
+        require(plan.getInt("version") == 2)
+        require(plan.getString("language") in setOf("ar", "en"))
+        require(plan.getString("timeZone") in TimeZone.getAvailableIDs())
+        require(now >= plan.optLong("updatedAt", 0L) - 300_000L)
+        val array = plan.getJSONArray("prayerDays")
+        require(array.length() in 1..8)
+        val days = (0 until array.length()).map { index ->
+            val day = array.getJSONObject(index)
+            val from = day.getLong("from")
+            val until = day.getLong("until")
+            require(until > from && until - from <= 26 * 3_600_000L)
+            val prayers = day.getJSONArray("prayers")
+            require(prayers.length() == ids.size)
+            val points = ids.mapIndexed { p, id ->
+                val item = prayers.getJSONObject(p)
+                val at = item.getLong("at")
+                require(item.getString("id") == id && at in from until until)
+                PrayerPoint(id, at)
+            }
+            require(points.zipWithNext().all { (a, b) -> a.at < b.at })
+            fun instant(key: String): Long? = day.optJSONObject(key)?.optLong("at")?.takeIf { it in from until until }
+            val end = day.optJSONObject("supportingTimes")?.optLong("dhuhaEnd")?.takeIf { it in from until until }
+            PrayerDay(from, until, points, instant("sunrise"), instant("dhuha"), end)
+        }
+        require(days.zipWithNext().all { (a, b) -> a.until == b.from })
+        PrayerTimetable(days, plan.optLong("previousPrayerAt").takeIf { it > 0 && it < days.first().from })
+    } catch (_: Exception) { null }
+
+    private fun label(context: Context, id: String): String = context.getString(when (id) {
+        "fajr" -> R.string.widget_preview_fajr
+        "dhuhr" -> R.string.widget_preview_dhuhr
+        "asr" -> R.string.widget_preview_asr
+        "maghrib" -> R.string.widget_preview_maghrib
+        else -> R.string.widget_preview_isha
+    })
+
+    fun presentation(context: Context, plan: JSONObject, now: Long): FeasibilityState? {
+        val timetable = timetable(plan, now) ?: return null
+        val state = PrayerTimeline.stateAt(timetable, now) ?: return null
+        val language = plan.optString("language", "en")
+        val local = WidgetAppearance.localized(context, language)
+        val zone = TimeZone.getTimeZone(plan.getString("timeZone"))
+        fun time(at: Long): String {
+            val clock = Calendar.getInstance(zone, Locale.ROOT).apply { timeInMillis = at }
+            val hour = clock.get(Calendar.HOUR).let { if (it == 0) 12 else it }
+            val period = if (clock.get(Calendar.AM_PM) == Calendar.AM) local.getString(R.string.glance_time_am)
+                else local.getString(R.string.glance_time_pm)
+            return WidgetNumerals.text("%d:%02d %s".format(Locale.ROOT, hour, clock.get(Calendar.MINUTE), period), language)
+        }
+        fun point(p: PrayerPoint) = FeasibilityPrayer(p.id, label(local, p.id), time(p.at), p.at)
+        val day = state.displayDay
+        val date = SimpleDateFormat("EEE, d MMM", Locale.forLanguageTag(language)).apply { timeZone = zone }
+        val display = FeasibilityDay(day.from, day.until, day.prayers.map(::point), day.sunrise, day.duha, day.duhaEnd,
+            day.sunrise?.let(::time), day.duha?.let(::time),
+            WidgetNumerals.text(date.format(Date(day.from + (day.until - day.from) / 2)), language))
+        return FeasibilityState(display, state.previous?.let(::point), point(state.next), state.minutes, state.progress,
+            state.urgency.ordinal, state.morning.ordinal, state.tomorrow)
+    }
+}

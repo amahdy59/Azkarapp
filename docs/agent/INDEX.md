@@ -32,4 +32,6 @@ The owner requested refinement of sharing consistency, repeatable group progress
 
 ## Independent Android Glance feasibility
 
+[Phase 1 data and refresh](phases/ANDROID_GLANCE_DATA_REFRESH_2026_12_20.md) and its [report](reports/ANDROID_GLANCE_DATA_REFRESH_2026_12_20_REPORT.md) cover the timestamp-based preview contract.
+
 [Phase 0 brief](phases/ANDROID_GLANCE_FEASIBILITY_2026_12_19.md) and [report](reports/ANDROID_GLANCE_FEASIBILITY_2026_12_19_REPORT.md) cover the isolated strict Glance preview. Review is required before Phase 1.

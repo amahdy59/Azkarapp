@@ -74,28 +74,7 @@ internal data class FeasibilityState(
     val minutes: Long, val progress: Float, val urgency: Int, val morning: Int, val tomorrow: Boolean
 )
 
-internal object FeasibilitySelection {
-    // Urgency uses the same rounded-up minute boundaries as the current native preview.
-    fun select(days: List<FeasibilityDay>, previous: FeasibilityPrayer?, now: Long): FeasibilityState? {
-        val lastSupported = days.getOrNull(6) ?: days.lastOrNull() ?: return null
-        if (now >= lastSupported.until) return null
-        val today = days.firstOrNull { now >= it.from && now < it.until } ?: return null
-        val prayers = days.flatMap { it.prayers }.sortedBy { it.at }
-        val next = prayers.firstOrNull { it.at > now } ?: return null
-        val nextDay = days.firstOrNull { next.at >= it.from && next.at < it.until } ?: return null
-        val last = prayers.lastOrNull { it.at <= now } ?: previous
-        val minutes = max(0L, (next.at - now + 59_999L) / 60_000L)
-        val progress = if (last == null || next.at <= last.at) 0f
-            else ((now - last.at).toFloat() / (next.at - last.at)).coerceIn(0f, 1f)
-        val morning = if (next.id == "dhuhr" && today.sunrise != null && now >= today.sunrise) {
-            if (today.duha != null && today.duhaEnd != null && now >= today.duha && now < today.duhaEnd) 2 else 1
-        } else 0
-        return FeasibilityState(nextDay, last, next, minutes, progress,
-            if (minutes < 15) 2 else if (minutes <= 30) 1 else 0, morning, nextDay != today)
-    }
-}
-
-private object FeasibilityData {
+internal object FeasibilityData {
     const val PREFS = "glance_feasibility_preview"
     fun read(context: Context): Pair<JSONObject, Long> {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -141,29 +120,10 @@ private object FeasibilityData {
             .put("previousPrayerAt", start - 6 * 3_600_000L) to now
     }
 
-    fun select(plan: JSONObject, now: Long): FeasibilityState? = try {
-        if (plan.optInt("version") != 2 || (plan.optLong("updatedAt") > 0 && now < plan.optLong("updatedAt") - 300_000L)) null else {
-            val array = plan.getJSONArray("prayerDays")
-            val days = (0 until array.length()).map { index ->
-                val day = array.getJSONObject(index)
-                val prayers = day.getJSONArray("prayers")
-                FeasibilityDay(day.getLong("from"), day.getLong("until"),
-                    (0 until prayers.length()).map { p ->
-                        val item = prayers.getJSONObject(p)
-                        FeasibilityPrayer(item.getString("id"), item.getString("label"), item.getString("time"), item.getLong("at"))
-                    }, day.optJSONObject("sunrise")?.optLong("at"), day.optJSONObject("dhuha")?.optLong("at"),
-                    day.optJSONObject("supportingTimes")?.takeIf { it.has("dhuhaEnd") }?.optLong("dhuhaEnd"),
-                    day.optJSONObject("sunrise")?.optString("time"), day.optJSONObject("dhuha")?.optString("time"), day.optString("date"))
-            }
-            val previousAt = plan.optLong("previousPrayerAt")
-            val previous = if (previousAt > 0) FeasibilityPrayer("isha", "", "", previousAt) else null
-            FeasibilitySelection.select(days, previous, now)
-        }
-    } catch (_: Exception) { null }
 }
 
 /** A signal also refreshes an already running Glance composition. */
-private object FeasibilitySignals {
+internal object FeasibilitySignals {
     val revision = MutableStateFlow(0L)
     fun changed() = revision.update { it + 1 }
 }
@@ -187,7 +147,7 @@ class GlanceFeasibilityWidget : GlanceAppWidget() {
             val (plan, now) = remember(revision) { FeasibilityData.read(context) }
             val language = plan.optString("language", "en")
             val local = WidgetAppearance.localized(context, language)
-            val state = remember(plan, now) { FeasibilityData.select(plan, now) }
+            val state = remember(plan, now) { GlancePrayerData.presentation(local, plan, now) }
             val mode = plan.optString("theme", "midnight")
             if (state == null) {
                 Text(local.getString(R.string.widget_prayer_refresh), style = TextStyle(
@@ -387,44 +347,11 @@ class GlanceFeasibilityReceiver : GlanceAppWidgetReceiver() {
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
         FeasibilitySignals.changed()
         super.onUpdate(context, appWidgetManager, appWidgetIds)
-        GlanceFeasibilityTickReceiver.schedule(context)
+        GlancePrayerRefreshReceiver.schedule(context)
     }
     override fun onDisabled(context: Context) {
         super.onDisabled(context)
-        GlanceFeasibilityTickReceiver.schedule(context)
-    }
-}
-
-/** Inexact, non-wakeup and limited to the preview provider. Android may defer delivery. */
-class GlanceFeasibilityTickReceiver : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) {
-        val pending = goAsync()
-        CoroutineScope(Dispatchers.Default).launch {
-            try {
-                FeasibilitySignals.changed()
-                GlanceFeasibilityWidget().updateAll(context)
-            } catch (failure: Exception) {
-                android.util.Log.w("GlancePreview", "Preview update failed", failure)
-            } finally {
-                try { schedule(context) } finally { pending.finish() }
-            }
-        }
-    }
-    companion object {
-        fun schedule(context: Context) {
-            val alarms = context.getSystemService(AlarmManager::class.java) ?: return
-            val manager = AppWidgetManager.getInstance(context)
-            val ids = manager.getAppWidgetIds(ComponentName(context, GlanceFeasibilityReceiver::class.java))
-            val pending = PendingIntent.getBroadcast(context, 0,
-                Intent(context, GlanceFeasibilityTickReceiver::class.java),
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-            val (plan, now) = FeasibilityData.read(context)
-            if (ids.isEmpty() || FeasibilityData.select(plan, now) == null) alarms.cancel(pending)
-            else {
-                val realNow = System.currentTimeMillis()
-                alarms.set(AlarmManager.RTC, realNow - realNow % 60_000L + 60_000L, pending)
-            }
-        }
+        GlancePrayerRefreshReceiver.schedule(context)
     }
 }
 
@@ -442,7 +369,7 @@ class GlanceFeasibilityFixtureActivity : android.app.Activity() {
         CoroutineScope(Dispatchers.Default).launch {
             FeasibilitySignals.changed()
             GlanceFeasibilityWidget().updateAll(app)
-            GlanceFeasibilityTickReceiver.schedule(app)
+            GlancePrayerRefreshReceiver.schedule(app)
         }
         finish()
     }
