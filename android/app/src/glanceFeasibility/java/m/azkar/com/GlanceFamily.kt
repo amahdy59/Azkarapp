@@ -39,18 +39,20 @@ import m.azkar.com.widget.ui.WidgetTheme
 import org.json.JSONObject
 import androidx.glance.appwidget.updateAll
 
-enum class GlanceFamily { STRIP, COUNTDOWN, MORNING, ADHKAR }
+enum class GlanceFamily { STRIP, COUNTDOWN, MORNING, ADHKAR, QURAN }
 
 object FamilySizes {
     val strip = setOf(DpSize(300.dp, 84.dp), DpSize(344.dp, 84.dp))
     val countdown = setOf(DpSize(168.dp, 84.dp), DpSize(168.dp, 168.dp))
     val morning = setOf(DpSize(300.dp, 132.dp), DpSize(344.dp, 168.dp))
-    val adhkar = setOf(DpSize(168.dp, 132.dp), DpSize(300.dp, 168.dp), DpSize(344.dp, 252.dp))
+    val adhkar = setOf(DpSize(168.dp, 168.dp), DpSize(300.dp, 168.dp), DpSize(344.dp, 276.dp))
+    val quran = setOf(DpSize(344.dp, 202.dp))
     fun forFamily(family: GlanceFamily) = when (family) {
         GlanceFamily.STRIP -> strip
         GlanceFamily.COUNTDOWN -> countdown
         GlanceFamily.MORNING -> morning
         GlanceFamily.ADHKAR -> adhkar
+        GlanceFamily.QURAN -> quran
     }
 }
 
@@ -84,6 +86,7 @@ fun FamilyContent(family: GlanceFamily, context: Context, theme: WidgetTheme,
             CountdownWidget(context, theme, state, now, language, mirrored, widgetId, size)
         GlanceFamily.MORNING -> MorningWidget(context, theme, plan, now, language, mirrored, widgetId, size)
         GlanceFamily.ADHKAR -> AdhkarWidget(context, theme, plan, now, language, mirrored, widgetId, size)
+        GlanceFamily.QURAN -> QuranWirdWidget(context, theme, plan, now, language, mirrored, widgetId)
     }
 }
 
@@ -97,10 +100,11 @@ fun FamilySpecimen(family: GlanceFamily, context: Context, theme: WidgetTheme,
         GlanceFamily.COUNTDOWN -> if (variant == "ring") DpSize(168.dp, 168.dp) else DpSize(168.dp, 84.dp)
         GlanceFamily.MORNING -> if (variant == "compact") DpSize(300.dp, 132.dp) else DpSize(344.dp, 168.dp)
         GlanceFamily.ADHKAR -> when (variant) {
-            "expanded" -> DpSize(344.dp, 252.dp)
-            "compact" -> DpSize(168.dp, 132.dp)
+            "expanded" -> DpSize(344.dp, 276.dp)
+            "compact" -> DpSize(168.dp, 168.dp)
             else -> DpSize(300.dp, 168.dp)
         }
+        GlanceFamily.QURAN -> DpSize(344.dp, 202.dp)
     }
     Box(GlanceModifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Box(GlanceModifier.width(size.width).height(size.height)) {
@@ -109,13 +113,22 @@ fun FamilySpecimen(family: GlanceFamily, context: Context, theme: WidgetTheme,
     }
 }
 
-fun previewWidgets(): List<GlanceAppWidget> = listOf(GlanceFeasibilityWidget(), GlanceStripWidget(), GlanceCountdownWidget(), GlanceMorningWidget(), GlanceAdhkarWidget())
-fun previewReceivers(): List<Class<*>> = listOf(GlanceFeasibilityReceiver::class.java, GlanceStripReceiver::class.java, GlanceCountdownReceiver::class.java, GlanceMorningReceiver::class.java, GlanceAdhkarReceiver::class.java)
+fun previewWidgets(): List<GlanceAppWidget> = listOf(GlanceFeasibilityWidget(), GlanceStripWidget(), GlanceCountdownWidget(), GlanceMorningWidget(), GlanceAdhkarWidget(), GlanceQuranWidget())
+fun previewReceivers(): List<Class<*>> = listOf(GlanceFeasibilityReceiver::class.java, GlanceStripReceiver::class.java, GlanceCountdownReceiver::class.java, GlanceMorningReceiver::class.java, GlanceAdhkarReceiver::class.java, GlanceQuranReceiver::class.java)
 suspend fun updatePreviewWidgets(context: Context) {
     for (widget in previewWidgets()) widget.updateAll(context)
 }
 
 class GlanceStripWidget : FamilyWidget(GlanceFamily.STRIP)
+class GlanceQuranWidget : FamilyWidget(GlanceFamily.QURAN)
+class GlanceQuranReceiver : GlanceAppWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = GlanceQuranWidget()
+    override fun onUpdate(context: Context, appWidgetManager: android.appwidget.AppWidgetManager, appWidgetIds: IntArray) {
+        super.onUpdate(context, appWidgetManager, appWidgetIds)
+        GlancePrayerRefreshReceiver.schedule(context)
+    }
+    override fun onDisabled(context: Context) { super.onDisabled(context); GlancePrayerRefreshReceiver.schedule(context) }
+}
 class GlanceAdhkarWidget : FamilyWidget(GlanceFamily.ADHKAR)
 class GlanceAdhkarReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = GlanceAdhkarWidget()

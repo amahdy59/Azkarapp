@@ -1,6 +1,6 @@
 param(
     [string]$Serial = 'emulator-5554',
-    [ValidateSet('strip','countdown','morning','adhkar')][string]$Family = 'strip',
+    [ValidateSet('strip','countdown','morning','adhkar','quran')][string]$Family = 'strip',
     [string[]]$Variants = @('default'),
     [string[]]$Scenes = @('upcoming','ready','soon'),
     [string[]]$Languages = @('en','ar'),
@@ -63,6 +63,7 @@ function Wait-FamilyFixture([string]$Variant, [string]$Scene, [string]$Language,
             if ($Language -eq 'ar') { "أوقات الصباح، $stage" } else { "Morning times, $stage" }
         }
         'adhkar' { if ($Language -eq 'ar') { 'الأذكار اليومية' } else { 'Daily adhkar' } }
+        'quran' { if ($Language -eq 'ar') { 'وِرد القرآن' } else { 'Quran wird' } }
         default { if ($Language -eq 'ar') { 'الصلاة القادمة' } else { 'Next prayer' } }
     }
     $number = if ($Language -eq 'ar') {
@@ -77,7 +78,7 @@ function Wait-FamilyFixture([string]$Variant, [string]$Scene, [string]$Language,
         foreach ($node in $tree.SelectNodes('//node')) {
             $description = $node.GetAttribute('content-desc')
             if ($description.Contains($expected) -and
-                ($Family -in @('morning','adhkar') -or $description.Contains("$number "))) { return }
+                ($Family -in @('morning','adhkar','quran') -or $description.Contains("$number "))) { return }
         }
         Write-Output "Waiting for $Family $Variant $Scene $Language $Theme, attempt $attempt"
     }
@@ -90,7 +91,8 @@ $crops = @{
     ring = [System.Drawing.Rectangle]::new(213, 694, 294, 294)
     morning = [System.Drawing.Rectangle]::new(59, 694, 602, 294)
     adhkar = [System.Drawing.Rectangle]::new(97, 694, 525, 294)
-    expanded = [System.Drawing.Rectangle]::new(59, 620, 602, 441)
+    expanded = [System.Drawing.Rectangle]::new(59, 600, 602, 483)
+    quran = [System.Drawing.Rectangle]::new(59, 664, 602, 354)
 }
 $differences = @()
 foreach ($variant in $Variants) {
@@ -98,7 +100,8 @@ foreach ($variant in $Variants) {
         'strip' { 'strip' }
         'countdown' { if ($variant -eq 'ring') { 'ring' } else { 'compact' } }
         'morning' { 'morning' }
-        'adhkar' { if ($variant -eq 'expanded') { 'expanded' } else { 'adhkar' } }
+        'adhkar' { if ($variant -eq 'expanded') { 'expanded' } elseif ($variant -eq 'compact') { 'ring' } else { 'adhkar' } }
+        'quran' { 'quran' }
     }
     foreach ($language in $Languages) {
         foreach ($theme in $Themes) {

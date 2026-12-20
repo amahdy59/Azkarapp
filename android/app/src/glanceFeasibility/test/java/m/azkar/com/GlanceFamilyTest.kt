@@ -9,7 +9,7 @@ class GlanceFamilyTest {
     @Test fun declaredSizesAreBoundedAndDistinct() {
         for (family in GlanceFamily.entries) {
             val sizes = FamilySizes.forFamily(family)
-            assertTrue(sizes.size in 2..3)
+            assertTrue(sizes.size in 1..3)
             assertTrue(sizes.all { it.width >= 168.dp && it.height >= 84.dp })
         }
     }

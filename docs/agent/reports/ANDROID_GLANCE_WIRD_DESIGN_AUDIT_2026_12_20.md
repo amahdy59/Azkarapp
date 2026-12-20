@@ -29,3 +29,9 @@ The approved Phase 7 brief and report describe the earlier four-tile design as c
 ## Verification performed for this audit
 
 Read the new Figma node's design context and screenshot, the current Glance family registration, adhkar renderer, projection and prior evidence. No Android build or new screenshot run is claimed for this review.
+
+## Implemented follow-up
+
+The owner approved the new board. The isolated preview now registers a focused Qur'an Glance provider, adds the expanded Today's Wird count, track and next action, and offers the compact count and ring. The validated widget projection remains the source of progress, route, timezone and expiry. The earlier four-tile overview remains available at its existing size. State dots and the separate single-practice cards remain visual differences from this board; they are not separate registered widget families.
+
+The final command `gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug -PwidgetPreview -PglanceFeasibility --console=plain` passed. The Qur'an screenshot matrix captured 24 states (two languages, three palettes, four progress scenes) and the compact Today's Wird matrix captured 24. The expanded Today’s Wird layout was captured and visually inspected in English light; earlier capture runs included the other expanded language and palette variants, before the last compact-only copy edit. The screenshot script verifies each fixture's accessible summary before saving pixels. Manual TalkBack, physical-device resizing, older Android, Xiaomi/HyperOS and overnight refresh remain open.

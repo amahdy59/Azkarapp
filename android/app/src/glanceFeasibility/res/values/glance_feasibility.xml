@@ -9,6 +9,22 @@
     <string name="glance_quran_wird">Quran wird</string>
     <string name="glance_adhkar_open">Open daily adhkar</string>
     <string name="glance_adhkar_recovery">Open daily adhkar to refresh</string>
+    <string name="glance_today_wird">TODAY’S WIRD</string>
+    <string name="glance_wird_count">%1$s of %2$s complete</string>
+    <string name="glance_wird_compact_count">%1$s of %2$s</string>
+    <string name="glance_wird_complete">Complete</string>
+    <string name="glance_wird_practices_complete">done</string>
+    <string name="glance_wird_all_complete">All practices complete</string>
+    <string name="glance_wird_not_started">Not started</string>
+    <string name="glance_wird_in_progress">In progress</string>
+    <string name="glance_wird_encouragement">Keep your rhythm, one step at a time</string>
+    <string name="glance_wird_next">NEXT  Continue %1$s →</string>
+    <string name="glance_quran_open">Open Qur’an reading</string>
+    <string name="glance_quran_continue">Continue reading →</string>
+    <plurals name="glance_quran_pages_remaining">
+        <item quantity="one">%1$s page to today’s goal</item>
+        <item quantity="other">%1$s pages to today’s goal</item>
+    </plurals>
     <string name="glance_progress_short">%1$s / %2$s</string>
     <string name="glance_morning_summary">Morning times, %1$s. Shorouk %2$s, estimated Duha from %3$s, Dhuhr %4$s</string>
     <string name="glance_before_sunrise">Before sunrise</string>

@@ -83,12 +83,17 @@ internal object FeasibilityData {
                 .put("complete", complete).put("progress", JSONObject()
                     .put("done", if (complete) 12 else if (index == 0) 5 else 0).put("total", 12)))
         }
-        routines.put(JSONObject().put("id", "quran").put("route", "#/quran/2")
+        val quranDone = if (scene == "complete") 2 else if (scene == "not-started") 0 else 1
+        routines.put(JSONObject().put("id", "quran").put("route", "#/quran/3")
             .put("validUntil", if (scene == "expired") now - 1 else instant(1, 0, 0))
-            .put("complete", false).put("progress", JSONObject().put("done", 1).put("total", 2)))
+            .put("complete", quranDone == 2).put("progress", JSONObject().put("done", quranDone).put("total", 2)))
         return JSONObject().put("version", 2).put("language", language).put("theme", theme)
             .put("updatedAt", start).put("deviceTimeZone", TimeZone.getDefault().id)
             .put("showProgress", true).put("routines", routines)
+            .put("quran", JSONObject().put("title", if (language == "ar") "سورة البقرة" else "Al-Baqarah")
+                .put("page", if (language == "ar") "صفحة ٣" else "page 3")
+                .put("route", "#/quran/3").put("validUntil", if (scene == "expired") now - 1 else instant(1, 0, 0))
+                .put("progress", JSONObject().put("done", quranDone).put("total", 2)))
             .put("timeZone", zone.id).put("location", local.getString(R.string.glance_fixture_location))
             .put("prayerDays", days).put("previousPrayerAt", start - 6 * 3_600_000L) to now
     }

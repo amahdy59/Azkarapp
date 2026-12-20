@@ -9,6 +9,26 @@
     <string name="glance_quran_wird">وِرد القرآن</string>
     <string name="glance_adhkar_open">افتح الأذكار اليومية</string>
     <string name="glance_adhkar_recovery">افتح الأذكار اليومية للتحديث</string>
+    <string name="glance_today_wird">وِرْدُ اليَوْم</string>
+    <string name="glance_wird_count">%1$s من %2$s مكتمل</string>
+    <string name="glance_wird_compact_count">%1$s من %2$s</string>
+    <string name="glance_wird_complete">مكتمل</string>
+    <string name="glance_wird_practices_complete">مكتمل</string>
+    <string name="glance_wird_all_complete">اكتملت أوراد اليوم</string>
+    <string name="glance_wird_not_started">لم يبدأ</string>
+    <string name="glance_wird_in_progress">قيد التقدم</string>
+    <string name="glance_wird_encouragement">خُطوة واحدة تكفي اليوم</string>
+    <string name="glance_wird_next">التالي: أكمل %1$s ←</string>
+    <string name="glance_quran_open">افتح قراءة القرآن</string>
+    <string name="glance_quran_continue">متابعة القراءة</string>
+    <plurals name="glance_quran_pages_remaining">
+        <item quantity="zero">اكتمل هدف اليوم</item>
+        <item quantity="one">صفحة واحدة متبقية</item>
+        <item quantity="two">صفحتان متبقيتان</item>
+        <item quantity="few">%1$s صفحات متبقية</item>
+        <item quantity="many">%1$s صفحة متبقية</item>
+        <item quantity="other">%1$s صفحة متبقية</item>
+    </plurals>
     <string name="glance_progress_short">%1$s / %2$s</string>
     <string name="glance_morning_summary">أوقات الصباح، %1$s. الشروق %2$s، الضحى تقريبًا %3$s، الظهر %4$s</string>
     <string name="glance_before_sunrise">قبل الشروق</string>

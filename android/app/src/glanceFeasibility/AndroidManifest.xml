@@ -33,6 +33,11 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_adhkar_widget" />
         </receiver>
+        <receiver android:name="m.azkar.com.GlanceQuranReceiver" android:exported="true"
+            android:label="@string/glance_quran_wird">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_quran_widget" />
+        </receiver>
         <receiver android:name="m.azkar.com.GlancePrayerRefreshReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="m.azkar.com.WIDGET_TIMETABLE_CHANGED" />
