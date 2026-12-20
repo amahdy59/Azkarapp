@@ -8,6 +8,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.unit.DpSize
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
@@ -15,11 +16,10 @@ import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.updateAll
 import androidx.glance.text.Text
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import m.azkar.com.widget.ui.WidgetDimensions
 import org.json.JSONArray
 import org.json.JSONObject
@@ -45,7 +45,7 @@ internal object FeasibilityData {
         val start = calendar.timeInMillis
         val target = (calendar.clone() as Calendar).apply { set(Calendar.HOUR_OF_DAY, 14); set(Calendar.MINUTE, 54) }.timeInMillis
         val elapsed = max(0L, System.currentTimeMillis() - prefs.getLong("setAt", System.currentTimeMillis()))
-        val now = target - minutes * 60_000L + elapsed
+        val now = target - minutes * 60_000L + if (prefs.getBoolean("frozen", false)) 0L else elapsed
         val times = listOf(5 to 12, 12 to 5, 14 to 54, 17 to 1, 18 to 33)
         val ids = listOf("fajr", "dhuhr", "asr", "maghrib", "isha")
         fun instant(day: Int, hour: Int, minute: Int): Long =
@@ -66,6 +66,17 @@ internal object FeasibilityData {
         return JSONObject().put("version", 2).put("language", language).put("theme", theme)
             .put("timeZone", zone.id).put("location", local.getString(R.string.glance_fixture_location))
             .put("prayerDays", days).put("previousPrayerAt", start - 6 * 3_600_000L) to now
+    }
+
+    fun specimenSize(context: Context): DpSize? {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        return if (prefs.getBoolean("fixture", false)) when (prefs.getString("size", null)) {
+            "compact" -> WidgetDimensions.compactSize
+            "dense" -> WidgetDimensions.overviewBreakpoint
+            "overview" -> WidgetDimensions.overviewSize
+            "expanded" -> WidgetDimensions.expandedSize
+            else -> null
+        } else null
     }
 }
 
@@ -95,7 +106,8 @@ class GlanceFeasibilityWidget : GlanceAppWidget() {
             val local = WidgetAppearance.localized(context, language)
             val state = remember(plan, now) { GlancePrayerData.presentation(local, plan, now) }
             if (state == null) Text(local.getString(R.string.widget_prayer_refresh))
-            else PrayerCardPreview(local, widgetId, language, plan.optString("theme", "midnight"), state, now, plan.optString("location"))
+            else PrayerCard(local, widgetId, language, plan.optString("theme", "midnight"), state, now,
+                plan.optString("location"), FeasibilityData.specimenSize(context))
         }
     }
 }
@@ -122,13 +134,20 @@ class GlanceFeasibilityFixtureActivity : android.app.Activity() {
         getSharedPreferences(FeasibilityData.PREFS, MODE_PRIVATE).edit()
             .putBoolean("fixture", intent.getBooleanExtra("fixture", true))
             .putString("language", language).putString("theme", theme)
+            .putString("size", intent.getStringExtra("size")).putBoolean("frozen", intent.getBooleanExtra("frozen", false))
             .putInt("minutes", minutes).putLong("setAt", System.currentTimeMillis()).apply()
         val app = applicationContext
-        CoroutineScope(Dispatchers.Default).launch {
-            FeasibilitySignals.changed()
-            GlanceFeasibilityWidget().updateAll(app)
-            GlancePrayerRefreshReceiver.schedule(app)
+        try {
+            // Keep this no-display test activity alive until the update is queued.
+            runBlocking(Dispatchers.IO) {
+                FeasibilitySignals.changed()
+                GlanceFeasibilityWidget().updateAll(app)
+                GlancePrayerRefreshReceiver.schedule(app)
+            }
+        } catch (failure: Exception) {
+            android.util.Log.w("GlancePreview", "Fixture update failed", failure)
+        } finally {
+            finish()
         }
-        finish()
     }
 }

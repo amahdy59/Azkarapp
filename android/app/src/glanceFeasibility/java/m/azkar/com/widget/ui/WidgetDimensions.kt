@@ -25,9 +25,20 @@ object WidgetDimensions {
     val hero = 22.sp
     val countdown = 28.sp
     val fullWidth = 300.dp
-    val fullHeight = 150.dp
+    val fullHeight = 132.dp
     val expandedHeight = 252.dp
-    val sizes = setOf(DpSize(168.dp, 84.dp), DpSize(344.dp, 168.dp), DpSize(344.dp, 252.dp))
+    val denseInset = 6.dp
+    val denseGap = 3.dp
+    val densePillInset = 1.dp
+    val denseTrack = 8.dp
+    val denseChip = 48.dp
+    val denseHero = 18.sp
+    val denseCountdown = 22.sp
+    val compactSize = DpSize(168.dp, 84.dp)
+    val overviewSize = DpSize(344.dp, 168.dp)
+    val overviewBreakpoint = DpSize(344.dp, fullHeight)
+    val expandedSize = DpSize(344.dp, expandedHeight)
+    val sizes = setOf(compactSize, overviewBreakpoint, expandedSize)
 
     fun graphicSize(widthDp: Float, heightDp: Float, density: Float): Pair<Int, Int> =
         (widthDp * density * 2).toInt().coerceIn(1, 2048) to

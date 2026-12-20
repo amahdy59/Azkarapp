@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
+import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.Composable
 import androidx.glance.GlanceModifier
 import androidx.glance.Image
@@ -42,13 +43,17 @@ fun DirectionalPair(mirrored: Boolean, start: @Composable () -> Unit, end: @Comp
     }
 }
 
-@Composable
-fun CountdownHeader(context: Context, theme: WidgetTheme, state: PrayerDisplayState, remaining: String, mirrored: Boolean) {
-    val status = context.getString(when (state.urgency) {
+fun urgencyLabel(context: Context, urgency: PrayerUrgency): String =
+    context.getString(when (urgency) {
         PrayerUrgency.UPCOMING -> R.string.widget_figma_upcoming
         PrayerUrgency.GET_READY -> R.string.widget_figma_get_ready
         PrayerUrgency.STARTING_SOON -> R.string.widget_figma_starting_soon
     })
+
+@Composable
+fun CountdownHeader(context: Context, theme: WidgetTheme, state: PrayerDisplayState, remaining: String, mirrored: Boolean,
+    dense: Boolean = false) {
+    val status = urgencyLabel(context, state.urgency)
     val current = when (state.morning) {
         MorningPeriod.AFTER_SUNRISE -> context.getString(R.string.widget_figma_between)
         MorningPeriod.DUHA -> context.getString(R.string.widget_figma_duha_window)
@@ -59,7 +64,7 @@ fun CountdownHeader(context: Context, theme: WidgetTheme, state: PrayerDisplaySt
     Column(GlanceModifier.fillMaxWidth()) {
         DirectionalPair(mirrored, {
             Column(GlanceModifier.background(theme.color(context, theme.raised)).cornerRadius(WidgetDimensions.pillRadius)
-                .padding(horizontal = WidgetDimensions.pillInset, vertical = WidgetDimensions.markerHeight),
+                .padding(horizontal = WidgetDimensions.pillInset, vertical = if (dense) WidgetDimensions.densePillInset else WidgetDimensions.markerHeight),
                 horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(current, style = TextStyle(color = theme.color(context, theme.goldText),
                     fontSize = WidgetDimensions.label, fontWeight = FontWeight.Bold), maxLines = 1)
@@ -68,7 +73,7 @@ fun CountdownHeader(context: Context, theme: WidgetTheme, state: PrayerDisplaySt
             Text(status, style = TextStyle(color = theme.color(context, theme.urgency(state.urgency)),
                 fontSize = WidgetDimensions.label, fontWeight = FontWeight.Bold), maxLines = 1)
         })
-        Spacer(GlanceModifier.height(WidgetDimensions.headerGap))
+        Spacer(GlanceModifier.height(if (dense) WidgetDimensions.denseGap else WidgetDimensions.headerGap))
         DirectionalPair(mirrored, {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (mirrored) {
@@ -76,22 +81,23 @@ fun CountdownHeader(context: Context, theme: WidgetTheme, state: PrayerDisplaySt
                     Spacer(GlanceModifier.width(WidgetDimensions.headerGap))
                 }
                 Text(context.getString(R.string.glance_feasibility_next, next), style = TextStyle(
-                    color = theme.color(context, theme.text), fontSize = WidgetDimensions.hero, fontWeight = FontWeight.Bold), maxLines = 1)
+                    color = theme.color(context, theme.text), fontSize = if (dense) WidgetDimensions.denseHero else WidgetDimensions.hero, fontWeight = FontWeight.Bold), maxLines = 1)
                 if (!mirrored) {
                     Spacer(GlanceModifier.width(WidgetDimensions.headerGap))
                     Text(state.next.time, style = TextStyle(color = theme.color(context, theme.muted), fontSize = WidgetDimensions.time), maxLines = 1)
                 }
             }
         }, {
-            Text(remaining, style = TextStyle(color = theme.color(context, theme.text), fontSize = WidgetDimensions.countdown,
+            Text(remaining, style = TextStyle(color = theme.color(context, theme.text), fontSize = if (dense) WidgetDimensions.denseCountdown else WidgetDimensions.countdown,
                 fontWeight = FontWeight.Bold), maxLines = 1)
         })
     }
 }
 
 @Composable
-fun PrayerChip(context: Context, theme: WidgetTheme, prayer: PrayerDisplayPoint, selected: Boolean, current: Boolean, action: Action, modifier: GlanceModifier) {
-    val base = modifier.height(WidgetDimensions.chipHeight)
+fun PrayerChip(context: Context, theme: WidgetTheme, prayer: PrayerDisplayPoint, selected: Boolean, current: Boolean, action: Action, modifier: GlanceModifier,
+    dense: Boolean = false) {
+    val base = modifier.height(if (dense) WidgetDimensions.denseChip else WidgetDimensions.chipHeight)
         .semantics { contentDescription = context.getString(R.string.glance_feasibility_prayer, prayer.label, prayer.time) }
         .clickable(action)
     val modifier = if (selected) base.background(theme.color(context, theme.selected)).cornerRadius(WidgetDimensions.chipRadius) else base
@@ -109,11 +115,12 @@ fun PrayerChip(context: Context, theme: WidgetTheme, prayer: PrayerDisplayPoint,
 }
 
 @Composable
-fun PrayerStrip(context: Context, theme: WidgetTheme, state: PrayerDisplayState, mirrored: Boolean, action: (String) -> Action) {
+fun PrayerStrip(context: Context, theme: WidgetTheme, state: PrayerDisplayState, mirrored: Boolean, action: (String) -> Action,
+    dense: Boolean = false) {
     Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         val prayers = if (mirrored) state.day.prayers.reversed() else state.day.prayers
         for (prayer in prayers) PrayerChip(context, theme, prayer, prayer.id == state.next.id,
-            prayer.id == state.previous?.id, action(prayer.id), GlanceModifier.defaultWeight())
+            prayer.id == state.previous?.id, action(prayer.id), GlanceModifier.defaultWeight(), dense)
     }
 }
 
@@ -153,9 +160,11 @@ fun WidgetFooter(context: Context, theme: WidgetTheme, location: String, date: S
 }
 
 @Composable
-fun IntervalTrack(context: Context, theme: WidgetTheme, progress: Float, urgency: PrayerUrgency, rtl: Boolean) {
-    val widthDp = (LocalSize.current.width.value - 2 * WidgetDimensions.horizontalInset.value).coerceAtLeast(1f)
-    val (width, height) = WidgetDimensions.graphicSize(widthDp, WidgetDimensions.trackHeight.value, context.resources.displayMetrics.density)
+fun IntervalTrack(context: Context, theme: WidgetTheme, progress: Float, urgency: PrayerUrgency, rtl: Boolean,
+    cardWidth: Dp = LocalSize.current.width, dense: Boolean = false) {
+    val widthDp = (cardWidth.value - 2 * WidgetDimensions.horizontalInset.value).coerceAtLeast(1f)
+    val trackHeight = if (dense) WidgetDimensions.denseTrack else WidgetDimensions.trackHeight
+    val (width, height) = WidgetDimensions.graphicSize(widthDp, trackHeight.value, context.resources.displayMetrics.density)
     val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -171,5 +180,5 @@ fun IntervalTrack(context: Context, theme: WidgetTheme, progress: Float, urgency
     paint.color = context.getColor(theme.surface)
     canvas.drawCircle(x, y, radius / 3f, paint)
     Image(ImageProvider(bitmap), contentDescription = null,
-        modifier = GlanceModifier.fillMaxWidth().height(WidgetDimensions.trackHeight), contentScale = ContentScale.FillBounds)
+        modifier = GlanceModifier.fillMaxWidth().height(trackHeight), contentScale = ContentScale.FillBounds)
 }

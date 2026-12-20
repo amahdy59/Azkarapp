@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <plurals name="glance_countdown_minutes">
+        <item quantity="one">%1$s min</item>
+        <item quantity="other">%1$s min</item>
+    </plurals>
     <string name="glance_time_am">AM</string>
     <string name="glance_time_pm">PM</string>
     <string name="glance_feasibility_name">Prayer card · Glance preview</string>
@@ -37,5 +41,4 @@
     <string name="glance_feasibility_summary">Next prayer %1$s at %2$s, %3$s remaining</string>
     <string name="glance_feasibility_compact">%1$s · %2$s</string>
     <string name="glance_feasibility_prayer">%1$s, %2$s</string>
-    <string name="glance_feasibility_support">%1$s  %2$s</string>
 </resources>

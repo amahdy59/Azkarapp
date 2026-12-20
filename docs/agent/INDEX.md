@@ -32,8 +32,12 @@ The owner requested refinement of sharing consistency, repeatable group progress
 
 ## Independent Android Glance feasibility
 
+The [Phase 3 prayer card](phases/ANDROID_GLANCE_PRAYER_CARD_2026_12_20.md) and its [report](reports/ANDROID_GLANCE_PRAYER_CARD_2026_12_20_REPORT.md) cover both card sizes and all urgency, theme and language combinations.
+
+The [Android Glance implementation roadmap](phases/ANDROID_GLANCE_IMPLEMENTATION_ROADMAP_2026_12_20.md) records all nine phases, acceptance criteria and review gates.
+
 [Phase 2 shared theme](phases/ANDROID_GLANCE_SHARED_THEME_2026_12_20.md) and its [report](reports/ANDROID_GLANCE_SHARED_THEME_2026_12_20_REPORT.md) include the bilingual, three-theme launcher specimens.
 
 [Phase 1 data and refresh](phases/ANDROID_GLANCE_DATA_REFRESH_2026_12_20.md) and its [report](reports/ANDROID_GLANCE_DATA_REFRESH_2026_12_20_REPORT.md) cover the timestamp-based preview contract.
 
-[Phase 0 brief](phases/ANDROID_GLANCE_FEASIBILITY_2026_12_19.md) and [report](reports/ANDROID_GLANCE_FEASIBILITY_2026_12_19_REPORT.md) cover the isolated strict Glance preview. Phases 1 and 2 are complete on the isolated branch. Review the shared theme evidence before Phase 3.
+[Phase 0 brief](phases/ANDROID_GLANCE_FEASIBILITY_2026_12_19.md) and [report](reports/ANDROID_GLANCE_FEASIBILITY_2026_12_19_REPORT.md) cover the isolated strict Glance preview. Review the Phase 3 card evidence before beginning Widget B.

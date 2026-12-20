@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <plurals name="glance_countdown_minutes">
+        <item quantity="zero">%1$s دقيقة</item>
+        <item quantity="one">دقيقة واحدة</item>
+        <item quantity="two">دقيقتان</item>
+        <item quantity="few">%1$s دقائق</item>
+        <item quantity="many">%1$s دقيقة</item>
+        <item quantity="other">%1$s دقيقة</item>
+    </plurals>
     <string name="glance_time_am">ص</string>
     <string name="glance_time_pm">م</string>
     <string name="glance_feasibility_name">بطاقة الصلاة · معاينة غلانس</string>
@@ -10,5 +18,4 @@
     <string name="glance_feasibility_summary">الصلاة القادمة %1$s الساعة %2$s، متبقٍ %3$s</string>
     <string name="glance_feasibility_compact">%1$s · %2$s</string>
     <string name="glance_feasibility_prayer">%1$s، %2$s</string>
-    <string name="glance_feasibility_support">%1$s  %2$s</string>
 </resources>
