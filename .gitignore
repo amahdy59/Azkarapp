@@ -39,6 +39,7 @@ __pycache__/
 .wrangler/
 .wrangler-dry-run/
 android/.gradle/
+android/.kotlin/
 android/local.properties
 android/**/build/
 android/app/src/main/assets/public/

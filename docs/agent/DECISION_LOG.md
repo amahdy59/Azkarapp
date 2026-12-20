@@ -1,3 +1,6 @@
+## 2026-12-19 — Android Glance feasibility
+
+The owner approved Kotlin, the Compose compiler plugin, and Glance 1.2.0 app widget and Material 3 dependencies in an isolated preview. The owner selected strict Glance text with best-effort minute updates and requested review after each phase. The preview adds no runtime permission. See the [phase brief](phases/ANDROID_GLANCE_FEASIBILITY_2026_12_19.md) and [report](reports/ANDROID_GLANCE_FEASIBILITY_2026_12_19_REPORT.md).
 ## 2026-12-15 — Local multi-wave integration and release assembly
 
 Following the 2026-12-15 cross-worktree audit and owner authorization (`apply recommendations`), assembled Wave 1 (`fix/tajweed-v4-rendering`, `codex/r2-organization-20261214` `7a49ff1a`, `codex/audio-player-consistency-20261215`) and Wave 2 (`codex/widget-merge-candidate-20261215` `347fe7c8`, `feat/tajweed-learning-ux` with owner-approved `13.25 MiB` `totalOutput` budget and dedicated `Tajweed` options tab) in clean release worktree `codex/local-integration-20261215` off `origin/main` (`bd71726d` + `7a49ff1a`). Rewrote `public/release-notes.json` (`2026-12-15-combined`) and archived it before running the full local pre-push release gates and pushing to `origin/main`. See [Local integration phase](phases/LOCAL_INTEGRATION_2026_12_15.md).

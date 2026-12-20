@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="glance_feasibility_name">Prayer card · Glance preview</string>
+    <string name="glance_feasibility_next">Next %1$s</string>
+    <string-array name="glance_fixture_prayers">
+        <item>Fajr</item><item>Dhuhr</item><item>Asr</item><item>Maghrib</item><item>Isha</item>
+    </string-array>
+    <color name="glance_surface_light">#F5EFE6</color>
+    <color name="glance_surface_night">#17243A</color>
+    <color name="glance_surface_dark">#252626</color>
+    <color name="glance_track_light">#D8CCBD</color>
+    <color name="glance_track_night">#45566E</color>
+    <color name="glance_track_dark">#555757</color>
+    <color name="glance_upcoming_light">#08664F</color>
+    <color name="glance_prepare_light">#805318</color>
+    <color name="glance_soon_light">#B3263A</color>
+    <color name="glance_upcoming_dark">#5CE0BB</color>
+    <color name="glance_prepare_dark">#E7B552</color>
+    <color name="glance_soon_dark">#FF918D</color>
+    <color name="glance_selected">#E9BD64</color>
+    <color name="glance_selected_text">#201B17</color>
+    <string name="glance_feasibility_summary">Next prayer %1$s at %2$s, %3$s remaining</string>
+    <string name="glance_feasibility_compact">%1$s · %2$s</string>
+    <string name="glance_feasibility_prayer">%1$s, %2$s</string>
+    <string name="glance_feasibility_support">%1$s  %2$s</string>
+</resources>

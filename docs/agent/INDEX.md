@@ -29,3 +29,7 @@ The owner requested refinement of sharing consistency, repeatable group progress
 ## Independent Android widget phase
 
 [Adaptive and exact-design widgets](phases/ANDROID_WIDGET_DUAL_DESIGN_2026_12_18.md) records the owner-approved local widget scope and its device verification boundary. See the [phase report](reports/ANDROID_WIDGET_DUAL_DESIGN_2026_12_18_REPORT.md) for verification results.
+
+## Independent Android Glance feasibility
+
+[Phase 0 brief](phases/ANDROID_GLANCE_FEASIBILITY_2026_12_19.md) and [report](reports/ANDROID_GLANCE_FEASIBILITY_2026_12_19_REPORT.md) cover the isolated strict Glance preview. Review is required before Phase 1.
