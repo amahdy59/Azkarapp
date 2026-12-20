@@ -1,0 +1,175 @@
+package m.azkar.com.widget.ui
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import androidx.compose.runtime.Composable
+import androidx.glance.GlanceModifier
+import androidx.glance.Image
+import androidx.glance.ImageProvider
+import androidx.glance.LocalSize
+import androidx.glance.action.Action
+import androidx.glance.action.clickable
+import androidx.glance.appwidget.cornerRadius
+import androidx.glance.background
+import androidx.glance.layout.Alignment
+import androidx.glance.layout.Column
+import androidx.glance.layout.ContentScale
+import androidx.glance.layout.Row
+import androidx.glance.layout.Spacer
+import androidx.glance.layout.fillMaxWidth
+import androidx.glance.layout.height
+import androidx.glance.layout.padding
+import androidx.glance.layout.width
+import androidx.glance.semantics.contentDescription
+import androidx.glance.semantics.semantics
+import androidx.glance.text.FontWeight
+import androidx.glance.text.Text
+import androidx.glance.text.TextAlign
+import androidx.glance.text.TextStyle
+import m.azkar.com.R
+import m.azkar.com.widget.domain.MorningPeriod
+import m.azkar.com.widget.domain.PrayerUrgency
+
+/** Mirrors logical start/end when the widget language differs from the host direction. */
+@Composable
+fun DirectionalPair(mirrored: Boolean, start: @Composable () -> Unit, end: @Composable () -> Unit) {
+    Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        if (mirrored) end() else start()
+        Spacer(GlanceModifier.defaultWeight())
+        if (mirrored) start() else end()
+    }
+}
+
+@Composable
+fun CountdownHeader(context: Context, theme: WidgetTheme, state: PrayerDisplayState, remaining: String, mirrored: Boolean) {
+    val status = context.getString(when (state.urgency) {
+        PrayerUrgency.UPCOMING -> R.string.widget_figma_upcoming
+        PrayerUrgency.GET_READY -> R.string.widget_figma_get_ready
+        PrayerUrgency.STARTING_SOON -> R.string.widget_figma_starting_soon
+    })
+    val current = when (state.morning) {
+        MorningPeriod.AFTER_SUNRISE -> context.getString(R.string.widget_figma_between)
+        MorningPeriod.DUHA -> context.getString(R.string.widget_figma_duha_window)
+        MorningPeriod.NONE -> state.previous?.let { context.getString(R.string.widget_figma_now, it.label) }
+            ?: context.getString(R.string.widget_figma_between)
+    }
+    val next = if (state.tomorrow) context.getString(R.string.widget_tomorrow, state.next.label) else state.next.label
+    Column(GlanceModifier.fillMaxWidth()) {
+        DirectionalPair(mirrored, {
+            Column(GlanceModifier.background(theme.color(context, theme.raised)).cornerRadius(WidgetDimensions.pillRadius)
+                .padding(horizontal = WidgetDimensions.pillInset, vertical = WidgetDimensions.markerHeight),
+                horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(current, style = TextStyle(color = theme.color(context, theme.goldText),
+                    fontSize = WidgetDimensions.label, fontWeight = FontWeight.Bold), maxLines = 1)
+            }
+        }, {
+            Text(status, style = TextStyle(color = theme.color(context, theme.urgency(state.urgency)),
+                fontSize = WidgetDimensions.label, fontWeight = FontWeight.Bold), maxLines = 1)
+        })
+        Spacer(GlanceModifier.height(WidgetDimensions.headerGap))
+        DirectionalPair(mirrored, {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (mirrored) {
+                    Text(state.next.time, style = TextStyle(color = theme.color(context, theme.muted), fontSize = WidgetDimensions.time), maxLines = 1)
+                    Spacer(GlanceModifier.width(WidgetDimensions.headerGap))
+                }
+                Text(context.getString(R.string.glance_feasibility_next, next), style = TextStyle(
+                    color = theme.color(context, theme.text), fontSize = WidgetDimensions.hero, fontWeight = FontWeight.Bold), maxLines = 1)
+                if (!mirrored) {
+                    Spacer(GlanceModifier.width(WidgetDimensions.headerGap))
+                    Text(state.next.time, style = TextStyle(color = theme.color(context, theme.muted), fontSize = WidgetDimensions.time), maxLines = 1)
+                }
+            }
+        }, {
+            Text(remaining, style = TextStyle(color = theme.color(context, theme.text), fontSize = WidgetDimensions.countdown,
+                fontWeight = FontWeight.Bold), maxLines = 1)
+        })
+    }
+}
+
+@Composable
+fun PrayerChip(context: Context, theme: WidgetTheme, prayer: PrayerDisplayPoint, selected: Boolean, current: Boolean, action: Action, modifier: GlanceModifier) {
+    val base = modifier.height(WidgetDimensions.chipHeight)
+        .semantics { contentDescription = context.getString(R.string.glance_feasibility_prayer, prayer.label, prayer.time) }
+        .clickable(action)
+    val modifier = if (selected) base.background(theme.color(context, theme.selected)).cornerRadius(WidgetDimensions.chipRadius) else base
+    val ink = theme.color(context, when { selected -> theme.selectedText; current -> theme.goldText; else -> theme.text })
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalAlignment = Alignment.CenterVertically) {
+        Text(prayer.label, style = TextStyle(color = ink, fontSize = WidgetDimensions.small,
+            fontWeight = if (selected || current) FontWeight.Bold else FontWeight.Normal, textAlign = TextAlign.Center), maxLines = 1)
+        Text(prayer.time.substringBeforeLast(' '), style = TextStyle(color = ink, fontSize = WidgetDimensions.time,
+            fontWeight = FontWeight.Bold, textAlign = TextAlign.Center), maxLines = 1)
+        if (current && !selected) {
+            Spacer(GlanceModifier.width(WidgetDimensions.markerWidth).height(WidgetDimensions.markerHeight)
+                .background(theme.color(context, theme.goldText)).cornerRadius(WidgetDimensions.markerHeight))
+        }
+    }
+}
+
+@Composable
+fun PrayerStrip(context: Context, theme: WidgetTheme, state: PrayerDisplayState, mirrored: Boolean, action: (String) -> Action) {
+    Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        val prayers = if (mirrored) state.day.prayers.reversed() else state.day.prayers
+        for (prayer in prayers) PrayerChip(context, theme, prayer, prayer.id == state.next.id,
+            prayer.id == state.previous?.id, action(prayer.id), GlanceModifier.defaultWeight())
+    }
+}
+
+@Composable
+fun MorningRow(context: Context, theme: WidgetTheme, day: PrayerDisplayDay, mirrored: Boolean) {
+    Column(GlanceModifier.fillMaxWidth().background(theme.color(context, theme.raised))
+        .cornerRadius(WidgetDimensions.chipRadius).padding(WidgetDimensions.pillInset)) {
+        DirectionalPair(mirrored, {
+            day.sunriseTime?.let { MorningTime(context, theme, R.string.glance_shorouk, it, mirrored) }
+        }, {
+            day.duhaTime?.let { MorningTime(context, theme, R.string.glance_duha_from, it, mirrored) }
+        })
+    }
+}
+
+@Composable
+private fun MorningTime(context: Context, theme: WidgetTheme, label: Int, time: String, mirrored: Boolean) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        val labelStyle = TextStyle(color = theme.color(context, theme.muted), fontSize = WidgetDimensions.small)
+        val timeStyle = TextStyle(color = theme.color(context, theme.text), fontSize = WidgetDimensions.small, fontWeight = FontWeight.Bold)
+        if (mirrored) {
+            Text(time, style = timeStyle, maxLines = 1)
+            Spacer(GlanceModifier.width(WidgetDimensions.headerGap))
+            Text(context.getString(label), style = labelStyle, maxLines = 1)
+        } else {
+            Text(context.getString(label), style = labelStyle, maxLines = 1)
+            Spacer(GlanceModifier.width(WidgetDimensions.headerGap))
+            Text(time, style = timeStyle, maxLines = 1)
+        }
+    }
+}
+
+@Composable
+fun WidgetFooter(context: Context, theme: WidgetTheme, location: String, date: String, mirrored: Boolean) {
+    val style = TextStyle(color = theme.color(context, theme.muted), fontSize = WidgetDimensions.small)
+    DirectionalPair(mirrored, { Text(location, style = style, maxLines = 1) }, { Text(date, style = style, maxLines = 1) })
+}
+
+@Composable
+fun IntervalTrack(context: Context, theme: WidgetTheme, progress: Float, urgency: PrayerUrgency, rtl: Boolean) {
+    val widthDp = (LocalSize.current.width.value - 2 * WidgetDimensions.horizontalInset.value).coerceAtLeast(1f)
+    val (width, height) = WidgetDimensions.graphicSize(widthDp, WidgetDimensions.trackHeight.value, context.resources.displayMetrics.density)
+    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bitmap)
+    val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    val y = height / 2f
+    val radius = height / 2.5f
+    val bar = height / 5f
+    paint.color = context.getColor(theme.track)
+    canvas.drawRoundRect(0f, y - bar, width.toFloat(), y + bar, bar, bar, paint)
+    val x = (if (rtl) 1f - progress else progress) * (width - 2 * radius) + radius
+    paint.color = context.getColor(theme.urgency(urgency))
+    canvas.drawRoundRect(if (rtl) x else 0f, y - bar, if (rtl) width.toFloat() else x, y + bar, bar, bar, paint)
+    canvas.drawCircle(x, y, radius, paint)
+    paint.color = context.getColor(theme.surface)
+    canvas.drawCircle(x, y, radius / 3f, paint)
+    Image(ImageProvider(bitmap), contentDescription = null,
+        modifier = GlanceModifier.fillMaxWidth().height(WidgetDimensions.trackHeight), contentScale = ContentScale.FillBounds)
+}

@@ -1,79 +1,34 @@
 package m.azkar.com
 
-import android.app.AlarmManager
-import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
-import android.content.BroadcastReceiver
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.Paint
-import android.net.Uri
 import android.os.Bundle
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.Color
-import androidx.glance.ColorFilter
-import androidx.glance.GlanceModifier
-import androidx.glance.Image
-import androidx.glance.ImageProvider
-import androidx.glance.LocalSize
-import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
-import androidx.glance.appwidget.action.actionStartActivity
-import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.updateAll
-import androidx.glance.background
-import androidx.glance.layout.Alignment
-import androidx.glance.layout.Column
-import androidx.glance.layout.ContentScale
-import androidx.glance.layout.Row
-import androidx.glance.layout.Spacer
-import androidx.glance.layout.fillMaxSize
-import androidx.glance.layout.fillMaxWidth
-import androidx.glance.layout.height
-import androidx.glance.layout.padding
-import androidx.glance.layout.width
-import androidx.glance.semantics.contentDescription
-import androidx.glance.semantics.semantics
-import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
-import androidx.glance.text.TextAlign
-import androidx.glance.text.TextStyle
-import androidx.glance.unit.ColorProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import m.azkar.com.widget.ui.WidgetDimensions
+import org.json.JSONArray
 import org.json.JSONObject
-import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 import java.util.TimeZone
 import kotlin.math.max
 
-/** Preview-only. The production providers and their stored configuration remain untouched. */
-internal data class FeasibilityPrayer(val id: String, val label: String, val time: String, val at: Long)
-internal data class FeasibilityDay(
-    val from: Long, val until: Long, val prayers: List<FeasibilityPrayer>,
-    val sunrise: Long?, val duha: Long?, val duhaEnd: Long?,
-    val sunriseTime: String? = null, val duhaTime: String? = null, val date: String = ""
-)
-internal data class FeasibilityState(
-    val day: FeasibilityDay, val previous: FeasibilityPrayer?, val next: FeasibilityPrayer,
-    val minutes: Long, val progress: Float, val urgency: Int, val morning: Int, val tomorrow: Boolean
-)
-
+/** Preview-only fixture and the app's existing validated timetable share the same adapter. */
 internal object FeasibilityData {
     const val PREFS = "glance_feasibility_preview"
     fun read(context: Context): Pair<JSONObject, Long> {
@@ -91,45 +46,36 @@ internal object FeasibilityData {
         val target = (calendar.clone() as Calendar).apply { set(Calendar.HOUR_OF_DAY, 14); set(Calendar.MINUTE, 54) }.timeInMillis
         val elapsed = max(0L, System.currentTimeMillis() - prefs.getLong("setAt", System.currentTimeMillis()))
         val now = target - minutes * 60_000L + elapsed
-        val names = local.resources.getStringArray(R.array.glance_fixture_prayers)
         val times = listOf(5 to 12, 12 to 5, 14 to 54, 17 to 1, 18 to 33)
         val ids = listOf("fajr", "dhuhr", "asr", "maghrib", "isha")
-        val format = SimpleDateFormat("h:mm a", Locale.forLanguageTag(language)).apply { timeZone = zone }
         fun instant(day: Int, hour: Int, minute: Int): Long =
             (calendar.clone() as Calendar).apply {
                 add(Calendar.DAY_OF_MONTH, day); set(Calendar.HOUR_OF_DAY, hour); set(Calendar.MINUTE, minute)
             }.timeInMillis
-        fun timeText(at: Long) = WidgetNumerals.text(format.format(java.util.Date(at)), language)
-        val days = org.json.JSONArray()
+        val days = JSONArray()
         for (day in 0..7) {
-            val prayers = org.json.JSONArray()
+            val prayers = JSONArray()
             for (index in ids.indices) {
-                val at = instant(day, times[index].first, times[index].second)
-                prayers.put(JSONObject().put("id", ids[index]).put("label", names[index])
-                    .put("time", WidgetNumerals.text(format.format(java.util.Date(at)), language))
-                    .put("at", at).put("route", "#/prayer/" + ids[index]))
+                prayers.put(JSONObject().put("id", ids[index]).put("at", instant(day, times[index].first, times[index].second)))
             }
             days.put(JSONObject().put("from", instant(day, 0, 0)).put("until", instant(day + 1, 0, 0))
-                .put("prayers", prayers).put("date", WidgetNumerals.text(SimpleDateFormat("EEE, d MMM", Locale.forLanguageTag(language)).apply { timeZone = zone }.format(java.util.Date(instant(day, 12, 0))), language))
-                .put("sunrise", JSONObject().put("at", instant(day, 6, 42)).put("time", timeText(instant(day, 6, 42))))
-                .put("dhuha", JSONObject().put("at", instant(day, 7, 2)).put("time", timeText(instant(day, 7, 2))))
+                .put("prayers", prayers).put("sunrise", JSONObject().put("at", instant(day, 6, 42)))
+                .put("dhuha", JSONObject().put("at", instant(day, 7, 7)))
                 .put("supportingTimes", JSONObject().put("dhuhaEnd", instant(day, 11, 55))))
         }
         return JSONObject().put("version", 2).put("language", language).put("theme", theme)
-            .put("timeZone", zone.id).put("location", if (language == "ar") "القاهرة، مصر" else "Cairo, Egypt").put("prayerDays", days)
-            .put("previousPrayerAt", start - 6 * 3_600_000L) to now
+            .put("timeZone", zone.id).put("location", local.getString(R.string.glance_fixture_location))
+            .put("prayerDays", days).put("previousPrayerAt", start - 6 * 3_600_000L) to now
     }
-
 }
 
-/** A signal also refreshes an already running Glance composition. */
 internal object FeasibilitySignals {
     val revision = MutableStateFlow(0L)
     fun changed() = revision.update { it + 1 }
 }
 
 class GlanceFeasibilityWidget : GlanceAppWidget() {
-    override val sizeMode: SizeMode = SizeMode.Responsive(FeasibilityDimensions.sizes)
+    override val sizeMode: SizeMode = SizeMode.Responsive(WidgetDimensions.sizes)
 
     override suspend fun provideGlance(context: Context, id: androidx.glance.GlanceId) {
         val widgetId = GlanceAppWidgetManager(context).getAppWidgetId(id)
@@ -148,198 +94,10 @@ class GlanceFeasibilityWidget : GlanceAppWidget() {
             val language = plan.optString("language", "en")
             val local = WidgetAppearance.localized(context, language)
             val state = remember(plan, now) { GlancePrayerData.presentation(local, plan, now) }
-            val mode = plan.optString("theme", "midnight")
-            if (state == null) {
-                Text(local.getString(R.string.widget_prayer_refresh), style = TextStyle(
-                    color = ColorProvider(Color(WidgetAppearance.palette(local, mode).foreground)),
-                    fontSize = FeasibilityDimensions.label))
-            } else PrayerCard(local, widgetId, language, mode, state, now, plan.optString("location"))
+            if (state == null) Text(local.getString(R.string.widget_prayer_refresh))
+            else PrayerCardPreview(local, widgetId, language, plan.optString("theme", "midnight"), state, now, plan.optString("location"))
         }
     }
-}
-@Composable
-private fun DirectionalPair(
-    mirrored: Boolean,
-    leading: @Composable () -> Unit,
-    trailing: @Composable () -> Unit
-) {
-    Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        if (mirrored) trailing() else leading()
-        Spacer(GlanceModifier.defaultWeight())
-        if (mirrored) leading() else trailing()
-    }
-}
-
-@Composable
-private fun PrayerCard(
-    context: Context, widgetId: Int, language: String, mode: String,
-    state: FeasibilityState, now: Long, location: String
-) {
-    val size = LocalSize.current
-    val palette = WidgetAppearance.palette(context, mode)
-    val night = mode != "light"
-    val hostRtl = context.applicationContext.resources.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL
-    val mirrored = (language == "ar") != hostRtl
-    fun color(resource: Int) = ColorProvider(Color(context.getColor(resource)))
-    val surface = color(when (mode) {
-        "light" -> R.color.glance_surface_light
-        "dark" -> R.color.glance_surface_dark
-        else -> R.color.glance_surface_night
-    })
-    val accentResource = when (state.urgency) {
-        2 -> if (night) R.color.glance_soon_dark else R.color.glance_soon_light
-        1 -> if (night) R.color.glance_prepare_dark else R.color.glance_prepare_light
-        else -> if (night) R.color.glance_upcoming_dark else R.color.glance_upcoming_light
-    }
-    val accent = color(accentResource)
-    val ink = ColorProvider(Color(palette.foreground))
-    val muted = ColorProvider(Color(palette.muted))
-    val gold = ColorProvider(Color(palette.primary))
-    val status = context.getString(when (state.urgency) {
-        2 -> R.string.widget_figma_starting_soon
-        1 -> R.string.widget_figma_get_ready
-        else -> R.string.widget_figma_upcoming
-    })
-    val current = when (state.morning) {
-        1 -> context.getString(R.string.widget_figma_between)
-        2 -> context.getString(R.string.widget_figma_duha_window)
-        else -> state.previous?.label?.takeIf { it.isNotBlank() }?.let {
-            context.getString(R.string.widget_figma_now, it)
-        } ?: if (state.previous?.id == "isha") context.getString(R.string.widget_figma_now, context.getString(R.string.widget_preview_isha))
-            else context.getString(R.string.widget_figma_between)
-    }
-    val nextLabel = if (state.tomorrow) context.getString(R.string.widget_tomorrow, state.next.label) else state.next.label
-    val next = context.getString(R.string.glance_feasibility_next, nextLabel)
-    val remaining = WidgetNumerals.remaining(context, state.next.at, now, language)
-    val compact = size.width < FeasibilityDimensions.fullWidth || size.height < FeasibilityDimensions.fullHeight ||
-        context.resources.configuration.fontScale > 1.4f
-    fun action(route: String) = actionStartActivity(Intent(context, MainActivity::class.java)
-        .setData(Uri.Builder().scheme("azkar-widget").authority("glance").appendPath(widgetId.toString())
-            .appendPath(route).build())
-        .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-        .putExtra("azkarRoute", if (WidgetPolicy.validRoute(route)) route else "#/home"))
-    Column(GlanceModifier.fillMaxSize().background(surface)
-        .cornerRadius(FeasibilityDimensions.cardRadius).padding(FeasibilityDimensions.inset)
-        .semantics { contentDescription = context.getString(R.string.glance_feasibility_summary, nextLabel, state.next.time, remaining) }
-        .clickable(action("#/prayer/" + state.next.id))) {
-        if (compact) {
-            Text(next, style = TextStyle(color = gold, fontSize = FeasibilityDimensions.label,
-                fontWeight = FontWeight.Bold), maxLines = 1)
-            Text(context.getString(R.string.glance_feasibility_compact, state.next.time, remaining),
-                style = TextStyle(color = ink, fontSize = FeasibilityDimensions.hero,
-                    fontWeight = FontWeight.Bold), maxLines = 2)
-        } else {
-            Column(GlanceModifier.fillMaxWidth()) {
-                DirectionalPair(mirrored, {
-                    Text(current, style = TextStyle(color = gold, fontSize = FeasibilityDimensions.label,
-                        fontWeight = FontWeight.Bold), maxLines = 1)
-                }, {
-                    Text(status, style = TextStyle(color = accent, fontSize = FeasibilityDimensions.small,
-                        fontWeight = FontWeight.Bold), maxLines = 1)
-                })
-                Spacer(GlanceModifier.height(FeasibilityDimensions.gap))
-                DirectionalPair(mirrored, {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        if (mirrored) {
-                            Text(state.next.time, style = TextStyle(color = muted, fontSize = FeasibilityDimensions.label), maxLines = 1)
-                            Spacer(GlanceModifier.width(FeasibilityDimensions.gap))
-                        }
-                        Text(next, style = TextStyle(color = ink, fontSize = FeasibilityDimensions.hero,
-                            fontWeight = FontWeight.Bold), maxLines = 1)
-                        if (!mirrored) {
-                            Spacer(GlanceModifier.width(FeasibilityDimensions.gap))
-                            Text(state.next.time, style = TextStyle(color = muted, fontSize = FeasibilityDimensions.label), maxLines = 1)
-                        }
-                    }
-                }, {
-                    Text(remaining, style = TextStyle(color = ink, fontSize = FeasibilityDimensions.countdown,
-                        fontWeight = FontWeight.Bold), maxLines = 1)
-                })
-            }
-            Spacer(GlanceModifier.height(FeasibilityDimensions.gap))
-            val trackColor = context.getColor(when (mode) {
-                "light" -> R.color.glance_track_light
-                "dark" -> R.color.glance_track_dark
-                else -> R.color.glance_track_night
-            })
-            val (width, height) = FeasibilityDimensions.graphicSize(size.width.value,
-                FeasibilityDimensions.trackHeight.value, context.resources.displayMetrics.density)
-            val graphic = progressGraphic(width, height, state.progress, trackColor,
-                context.getColor(accentResource), context.getColor(R.color.glance_selected_text), language == "ar")
-            Image(ImageProvider(graphic), contentDescription = null,
-                modifier = GlanceModifier.fillMaxWidth().height(FeasibilityDimensions.trackHeight),
-                contentScale = ContentScale.FillBounds)
-            Spacer(GlanceModifier.height(FeasibilityDimensions.gap))
-            val prayers = if (mirrored) state.day.prayers.reversed() else state.day.prayers
-            Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                for (prayer in prayers) {
-                    val selected = prayer.id == state.next.id
-                    val cell = GlanceModifier.defaultWeight().height(FeasibilityDimensions.cellHeight)
-                        .semantics { contentDescription = context.getString(R.string.glance_feasibility_prayer, prayer.label, prayer.time) }
-                        .clickable(action("#/prayer/" + prayer.id))
-                    Column(if (selected) cell.background(color(R.color.glance_selected))
-                        .cornerRadius(FeasibilityDimensions.cellRadius) else cell,
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalAlignment = Alignment.CenterVertically) {
-                        val cellInk = if (selected) color(R.color.glance_selected_text) else ink
-                        val icon = when (prayer.id) {
-                            "fajr" -> R.drawable.widget_icon_sunrise
-                            "dhuhr" -> R.drawable.widget_icon_sun
-                            "asr" -> R.drawable.widget_icon_cloud_sun
-                            "maghrib" -> R.drawable.widget_icon_sunset
-                            else -> R.drawable.widget_icon_moon
-                        }
-                        Image(ImageProvider(icon), contentDescription = null,
-                            modifier = GlanceModifier.width(FeasibilityDimensions.iconSize).height(FeasibilityDimensions.iconSize),
-                            colorFilter = ColorFilter.tint(if (selected) cellInk else gold))
-                        Text(prayer.label, style = TextStyle(color = cellInk, fontSize = FeasibilityDimensions.small,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-                            textAlign = TextAlign.Center), maxLines = 1)
-                        Text(prayer.time, style = TextStyle(color = cellInk, fontSize = FeasibilityDimensions.small,
-                            fontWeight = FontWeight.Bold, textAlign = TextAlign.Center), maxLines = 1)
-                    }
-                }
-            }
-            if (size.height >= FeasibilityDimensions.expandedHeight) {
-                Spacer(GlanceModifier.height(FeasibilityDimensions.inset))
-                DirectionalPair(mirrored, {
-                    state.day.sunriseTime?.let {
-                        Text(context.getString(R.string.glance_feasibility_support, context.getString(R.string.widget_sunrise), it),
-                            style = TextStyle(color = ink, fontSize = FeasibilityDimensions.small), maxLines = 1)
-                    }
-                }, {
-                    state.day.duhaTime?.let {
-                        Text(context.getString(R.string.glance_feasibility_support, context.getString(R.string.widget_duha), it),
-                            style = TextStyle(color = ink, fontSize = FeasibilityDimensions.small), maxLines = 1)
-                    }
-                })
-                Spacer(GlanceModifier.defaultWeight())
-                DirectionalPair(mirrored, {
-                    Text(location, style = TextStyle(color = muted, fontSize = FeasibilityDimensions.small), maxLines = 1)
-                }, {
-                    Text(state.day.date, style = TextStyle(color = muted, fontSize = FeasibilityDimensions.small), maxLines = 1)
-                })
-            }
-        }
-    }
-}
-private fun progressGraphic(width: Int, height: Int, progress: Float, track: Int, accent: Int,
-    center: Int, rtl: Boolean): Bitmap {
-    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-    val canvas = Canvas(bitmap)
-    val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-    val y = height / 2f
-    val radius = height / 2.5f
-    val bar = height / 5f
-    paint.color = track
-    canvas.drawRoundRect(0f, y - bar, width.toFloat(), y + bar, bar, bar, paint)
-    val x = (if (rtl) 1f - progress else progress) * (width - 2 * radius) + radius
-    paint.color = accent
-    canvas.drawRoundRect(if (rtl) x else 0f, y - bar, if (rtl) width.toFloat() else x, y + bar, bar, bar, paint)
-    canvas.drawCircle(x, y, radius, paint)
-    paint.color = center
-    canvas.drawCircle(x, y, radius / 3f, paint)
-    return bitmap
 }
 
 class GlanceFeasibilityReceiver : GlanceAppWidgetReceiver() {

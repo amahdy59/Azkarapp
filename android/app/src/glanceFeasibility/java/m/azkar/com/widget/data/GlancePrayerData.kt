@@ -2,6 +2,9 @@ package m.azkar.com
 
 import android.content.Context
 import m.azkar.com.widget.domain.*
+import m.azkar.com.widget.ui.PrayerDisplayDay
+import m.azkar.com.widget.ui.PrayerDisplayPoint
+import m.azkar.com.widget.ui.PrayerDisplayState
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -50,7 +53,7 @@ internal object GlancePrayerData {
         else -> R.string.widget_preview_isha
     })
 
-    fun presentation(context: Context, plan: JSONObject, now: Long): FeasibilityState? {
+    fun presentation(context: Context, plan: JSONObject, now: Long): PrayerDisplayState? {
         val timetable = timetable(plan, now) ?: return null
         val state = PrayerTimeline.stateAt(timetable, now) ?: return null
         val language = plan.optString("language", "en")
@@ -63,13 +66,13 @@ internal object GlancePrayerData {
                 else local.getString(R.string.glance_time_pm)
             return WidgetNumerals.text("%d:%02d %s".format(Locale.ROOT, hour, clock.get(Calendar.MINUTE), period), language)
         }
-        fun point(p: PrayerPoint) = FeasibilityPrayer(p.id, label(local, p.id), time(p.at), p.at)
+        fun point(p: PrayerPoint) = PrayerDisplayPoint(p.id, label(local, p.id), time(p.at), p.at)
         val day = state.displayDay
         val date = SimpleDateFormat("EEE, d MMM", Locale.forLanguageTag(language)).apply { timeZone = zone }
-        val display = FeasibilityDay(day.from, day.until, day.prayers.map(::point), day.sunrise, day.duha, day.duhaEnd,
+        val display = PrayerDisplayDay(day.prayers.map(::point),
             day.sunrise?.let(::time), day.duha?.let(::time),
             WidgetNumerals.text(date.format(Date(day.from + (day.until - day.from) / 2)), language))
-        return FeasibilityState(display, state.previous?.let(::point), point(state.next), state.minutes, state.progress,
-            state.urgency.ordinal, state.morning.ordinal, state.tomorrow)
+        return PrayerDisplayState(display, state.previous?.let(::point), point(state.next), state.minutes, state.progress,
+            state.urgency, state.morning, state.tomorrow)
     }
 }
