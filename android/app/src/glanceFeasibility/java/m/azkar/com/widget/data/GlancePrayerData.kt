@@ -53,10 +53,10 @@ internal object GlancePrayerData {
         else -> R.string.widget_preview_isha
     })
 
-    fun presentation(context: Context, plan: JSONObject, now: Long): PrayerDisplayState? {
+    fun presentation(context: Context, plan: JSONObject, now: Long,
+        language: String = plan.optString("language", "en")): PrayerDisplayState? {
         val timetable = timetable(plan, now) ?: return null
         val state = PrayerTimeline.stateAt(timetable, now) ?: return null
-        val language = plan.optString("language", "en")
         val local = WidgetAppearance.localized(context, language)
         val zone = TimeZone.getTimeZone(plan.getString("timeZone"))
         fun time(at: Long): String {

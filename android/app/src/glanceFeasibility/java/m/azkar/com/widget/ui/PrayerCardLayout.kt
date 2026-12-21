@@ -6,7 +6,8 @@ enum class PrayerCardLayout {
 
     companion object {
         fun select(width: Float, height: Float, fontScale: Float): PrayerCardLayout = when {
-            width < WidgetDimensions.fullWidth.value || height < WidgetDimensions.fullHeight.value || fontScale > 1f -> COMPACT
+            width < WidgetDimensions.fullWidth.value || height < 220f ||
+                fontScale > 1f -> COMPACT
             height >= WidgetDimensions.expandedHeight.value -> EXPANDED
             else -> OVERVIEW
         }

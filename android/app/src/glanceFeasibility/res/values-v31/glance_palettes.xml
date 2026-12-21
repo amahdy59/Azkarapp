@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="glance_surface_material_light">@android:color/system_neutral1_10</color>
+    <color name="glance_raised_material_light">@android:color/system_neutral1_50</color>
+    <color name="glance_text_material_light">@android:color/system_neutral1_900</color>
+    <color name="glance_muted_material_light">@android:color/system_neutral1_800</color>
+    <color name="glance_gold_text_material_light">@android:color/system_accent1_800</color>
+    <color name="glance_selected_material_light">@android:color/system_accent1_200</color>
+    <color name="glance_selected_text_material_light">@android:color/system_accent1_900</color>
+    <color name="glance_track_material_light">@android:color/system_neutral1_200</color>
+    <color name="glance_upcoming_material_light">@android:color/system_accent1_800</color>
+    <color name="glance_prepare_material_light">#805100</color>
+    <color name="glance_soon_material_light">#AC2B36</color>
+    <color name="glance_surface_material_dark">@android:color/system_neutral1_900</color>
+    <color name="glance_raised_material_dark">@android:color/system_neutral1_800</color>
+    <color name="glance_text_material_dark">@android:color/system_neutral1_10</color>
+    <color name="glance_muted_material_dark">@android:color/system_neutral1_200</color>
+    <color name="glance_gold_text_material_dark">@android:color/system_accent1_200</color>
+    <color name="glance_selected_material_dark">@android:color/system_accent1_200</color>
+    <color name="glance_selected_text_material_dark">@android:color/system_accent1_900</color>
+    <color name="glance_track_material_dark">@android:color/system_neutral1_700</color>
+    <color name="glance_upcoming_material_dark">@android:color/system_accent1_200</color>
+    <color name="glance_prepare_material_dark">#F1D38A</color>
+    <color name="glance_soon_material_dark">#FFAAA0</color>
+</resources>

@@ -4,22 +4,19 @@ import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.DpSize
+import androidx.glance.LocalSize
+import androidx.glance.currentState
+import androidx.compose.ui.unit.dp
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
-import androidx.glance.appwidget.updateAll
-import androidx.glance.text.Text
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 import m.azkar.com.widget.ui.WidgetDimensions
 import org.json.JSONArray
 import org.json.JSONObject
@@ -36,7 +33,14 @@ internal object FeasibilityData {
         if (!prefs.getBoolean("fixture", false)) return WidgetPlanStore.read(context) to System.currentTimeMillis()
         val language = prefs.getString("language", "en") ?: "en"
         val theme = prefs.getString("theme", "light") ?: "light"
-        val minutes = prefs.getInt("minutes", 47)
+        val currentTime = System.currentTimeMillis()
+        val elapsed = if (prefs.getBoolean("frozen", false)) 0L
+            else max(0L, currentTime - prefs.getLong("setAt", currentTime))
+        return sample(context, language, theme, prefs.getInt("minutes", 47), prefs.getString("scene", null), elapsed)
+    }
+
+    fun sample(context: Context, language: String, theme: String, minutes: Int = 47,
+        scene: String? = null, elapsed: Long = 0L): Pair<JSONObject, Long> {
         val local = WidgetAppearance.localized(context, language)
         val zone = TimeZone.getTimeZone("Africa/Cairo")
         val calendar = Calendar.getInstance(zone, Locale.ROOT).apply {
@@ -44,16 +48,18 @@ internal object FeasibilityData {
         }
         val start = calendar.timeInMillis
         val target = (calendar.clone() as Calendar).apply { set(Calendar.HOUR_OF_DAY, 14); set(Calendar.MINUTE, 54) }.timeInMillis
-        val elapsed = max(0L, System.currentTimeMillis() - prefs.getLong("setAt", System.currentTimeMillis()))
-        val clock = when (prefs.getString("scene", null)) {
+        val clock = when (scene) {
+            "expired-prayer" -> (calendar.clone() as Calendar).apply { add(Calendar.DAY_OF_MONTH, 8) }.timeInMillis
             "before-sunrise" -> instantForFixture(calendar, 6, 30)
             "after-sunrise" -> instantForFixture(calendar, 6, 50)
             "duha" -> instantForFixture(calendar, 8, 5)
             "after-duha" -> instantForFixture(calendar, 11, 58)
             "next-morning" -> instantForFixture(calendar, 14, 7)
+            "long-countdown" -> instantForFixture(calendar, 19, 0)
+            "rollover" -> instantForFixture(calendar, 23, 50)
             else -> null
         }
-        val now = clock ?: (target - minutes * 60_000L + if (prefs.getBoolean("frozen", false)) 0L else elapsed)
+        val now = clock ?: (target - minutes * 60_000L + elapsed)
         val times = listOf(5 to 12, 12 to 5, 14 to 54, 17 to 1, 18 to 33)
         val ids = listOf("fajr", "dhuhr", "asr", "maghrib", "isha")
         fun instant(day: Int, hour: Int, minute: Int): Long =
@@ -71,7 +77,6 @@ internal object FeasibilityData {
                 .put("dhuha", JSONObject().put("at", instant(day, 7, 7)))
                 .put("supportingTimes", JSONObject().put("dhuhaEnd", instant(day, 11, 55))))
         }
-        val scene = prefs.getString("scene", null)
         val routines = JSONArray()
         val routineIds = listOf("morning", "evening", "before_sleep")
         val paths = listOf("morning", "evening", "before-sleep")
@@ -80,8 +85,8 @@ internal object FeasibilityData {
             routines.put(JSONObject().put("id", routineIds[index])
                 .put("route", "#/azkar/${paths[index]}/1?mode=complete")
                 .put("validUntil", if (scene == "expired") now - 1 else instant(1, 0, 0))
-                .put("complete", complete).put("progress", JSONObject()
-                    .put("done", if (complete) 12 else if (index == 0) 5 else 0).put("total", 12)))
+                .put("complete", complete && scene != "not-started").put("progress", JSONObject()
+                    .put("done", if (scene == "not-started") 0 else if (complete) 12 else if (index == 0) 5 else 0).put("total", 12)))
         }
         val quranDone = if (scene == "complete") 2 else if (scene == "not-started") 0 else 1
         routines.put(JSONObject().put("id", "quran").put("route", "#/quran/3")
@@ -90,7 +95,7 @@ internal object FeasibilityData {
         return JSONObject().put("version", 2).put("language", language).put("theme", theme)
             .put("updatedAt", start).put("deviceTimeZone", TimeZone.getDefault().id)
             .put("showProgress", true).put("routines", routines)
-            .put("quran", JSONObject().put("title", if (language == "ar") "سورة البقرة" else "Al-Baqarah")
+            .put("quran", JSONObject().put("title", if (scene == "long-title") { if (language == "ar") "سورة المجادلة" else "Al-Mujadilah (The Pleading Woman)" } else if (language == "ar") "سورة البقرة" else "Al-Baqarah")
                 .put("page", if (language == "ar") "صفحة ٣" else "page 3")
                 .put("route", "#/quran/3").put("validUntil", if (scene == "expired") now - 1 else instant(1, 0, 0))
                 .put("progress", JSONObject().put("done", quranDone).put("total", 2)))
@@ -102,6 +107,7 @@ internal object FeasibilityData {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         return if (prefs.getBoolean("fixture", false)) when (prefs.getString("size", null)) {
             "compact" -> WidgetDimensions.compactSize
+            "wide" -> DpSize(344.dp, 84.dp)
             "dense" -> WidgetDimensions.overviewBreakpoint
             "overview" -> WidgetDimensions.overviewSize
             "expanded" -> WidgetDimensions.expandedSize
@@ -113,42 +119,34 @@ internal object FeasibilityData {
         (day.clone() as Calendar).apply { set(Calendar.HOUR_OF_DAY, hour); set(Calendar.MINUTE, minute) }.timeInMillis
 }
 
-internal object FeasibilitySignals {
-    val revision = MutableStateFlow(0L)
-    fun changed() = revision.update { it + 1 }
-}
-
 class GlanceFeasibilityWidget : GlanceAppWidget() {
-    override val sizeMode: SizeMode = SizeMode.Responsive(WidgetDimensions.sizes)
+    override suspend fun onDelete(context: Context, glanceId: androidx.glance.GlanceId) {
+        GlanceInstanceSettings.remove(context, GlanceAppWidgetManager(context).getAppWidgetId(glanceId))
+    }
+
+    override val sizeMode: SizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: androidx.glance.GlanceId) {
         val widgetId = GlanceAppWidgetManager(context).getAppWidgetId(id)
         provideContent {
-            val revision by FeasibilitySignals.revision.collectAsState()
-            DisposableEffect(context) {
-                val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-                    FeasibilitySignals.changed()
-                }
-                val stores = listOf(WidgetPlanStore.PREFERENCES, FeasibilityData.PREFS)
-                    .map { context.getSharedPreferences(it, Context.MODE_PRIVATE) }
-                stores.forEach { it.registerOnSharedPreferenceChangeListener(listener) }
-                onDispose { stores.forEach { it.unregisterOnSharedPreferenceChangeListener(listener) } }
-            }
-            val (plan, now) = remember(revision) { FeasibilityData.read(context) }
-            val language = plan.optString("language", "en")
+            val revision = currentState(GlanceInstanceSettings.revision)
+            val (plan, now) = remember(revision, LocalSize.current) { FeasibilityData.read(context) }
+            val settings = remember(revision) { GlanceInstanceSettings.read(context, widgetId) }
+            val language = settings.languageFor(plan.optString("language", "en"))
             val local = WidgetAppearance.localized(context, language)
-            val state = remember(plan, now) { GlancePrayerData.presentation(local, plan, now) }
+            val state = GlancePrayerData.presentation(local, plan, now, language)
             val family = context.getSharedPreferences(FeasibilityData.PREFS, Context.MODE_PRIVATE)
                 .getString("family", null)?.let { name -> GlanceFamily.entries.firstOrNull { it.name == name } }
             if (family != null) {
                 val variant = context.getSharedPreferences(FeasibilityData.PREFS, Context.MODE_PRIVATE).getString("variant", "") ?: ""
                 val mirrored = (language == "ar") != (context.applicationContext.resources.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL)
-                FamilySpecimen(family, local, m.azkar.com.widget.ui.WidgetTheme.forMode(plan.optString("theme", "midnight")),
+                FamilySpecimen(family, local, m.azkar.com.widget.ui.WidgetTheme.forMode(plan.optString("theme", "midnight"), context),
                     state, plan, now, language, mirrored, widgetId, variant)
             }
-            else if (state == null) Text(local.getString(R.string.widget_prayer_refresh))
-            else PrayerCard(local, widgetId, language, plan.optString("theme", "midnight"), state, now,
-                plan.optString("location"), FeasibilityData.specimenSize(context))
+            else if (state == null) FamilyUnavailable(local,
+                m.azkar.com.widget.ui.WidgetTheme.forMode(GlanceInstanceSettings.theme(context, widgetId, plan, settings), context), widgetId)
+            else PrayerCard(local, widgetId, language, GlanceInstanceSettings.theme(context, widgetId, plan, settings),
+                state, now, plan.optString("location"), FeasibilityData.specimenSize(context), minimal = settings.minimal)
         }
     }
 }
@@ -156,7 +154,6 @@ class GlanceFeasibilityWidget : GlanceAppWidget() {
 class GlanceFeasibilityReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = GlanceFeasibilityWidget()
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
-        FeasibilitySignals.changed()
         super.onUpdate(context, appWidgetManager, appWidgetIds)
         GlancePrayerRefreshReceiver.schedule(context)
     }
@@ -181,17 +178,14 @@ class GlanceFeasibilityFixtureActivity : android.app.Activity() {
             .putString("size", intent.getStringExtra("size")).putBoolean("frozen", intent.getBooleanExtra("frozen", false))
             .putInt("minutes", minutes).putLong("setAt", System.currentTimeMillis()).commit()
         val app = applicationContext
-        try {
-            // Keep this no-display test activity alive until the update is queued.
-            runBlocking(Dispatchers.IO) {
-                FeasibilitySignals.changed()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
                 updatePreviewWidgets(app)
                 GlancePrayerRefreshReceiver.schedule(app)
+            } catch (failure: Exception) {
+                android.util.Log.w("GlancePreview", "Fixture update failed", failure)
             }
-        } catch (failure: Exception) {
-            android.util.Log.w("GlancePreview", "Fixture update failed", failure)
-        } finally {
-            finish()
         }
+        finish()
     }
 }

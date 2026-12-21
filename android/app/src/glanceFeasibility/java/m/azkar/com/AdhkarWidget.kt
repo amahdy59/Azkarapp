@@ -32,8 +32,18 @@ import org.json.JSONObject
 import java.util.TimeZone
 
 internal object AdhkarData {
+    fun fresh(plan: JSONObject, now: Long, deviceZone: String = TimeZone.getDefault().id): Boolean = try {
+        if (plan.getInt("version") != 2 || plan.getLong("updatedAt") !in 1..(now + 300_000L) ||
+            plan.optString("deviceTimeZone") != deviceZone) false else {
+            val routines = plan.getJSONArray("routines")
+            routines.length() == AdhkarKind.entries.size && (0 until routines.length()).all {
+                routines.getJSONObject(it).getLong("validUntil") > now
+            }
+        }
+    } catch (_: Exception) { false }
+
     fun tiles(plan: JSONObject, now: Long): List<AdhkarTile>? = try {
-        require(plan.getInt("version") == 2 && plan.getLong("updatedAt") in 1..(now + 300_000L))
+        require(fresh(plan, now))
         val routines = plan.getJSONArray("routines")
         val records = (0 until routines.length()).mapNotNull { index ->
             val item = routines.getJSONObject(index)
@@ -58,7 +68,7 @@ private fun label(context: Context, kind: AdhkarKind) = context.getString(when (
 
 @Composable
 fun AdhkarWidget(context: Context, theme: WidgetTheme, plan: JSONObject, now: Long, language: String,
-    mirrored: Boolean, widgetId: Int, size: DpSize) {
+    mirrored: Boolean, widgetId: Int, size: DpSize, minimal: Boolean = false) {
     val tiles = AdhkarData.tiles(plan, now)
     val title = context.getString(R.string.glance_adhkar_name)
     if (tiles == null) {
@@ -68,61 +78,72 @@ fun AdhkarWidget(context: Context, theme: WidgetTheme, plan: JSONObject, now: Lo
         }
         return
     }
-    val compact = size.width < WidgetDimensions.fullWidth || context.resources.configuration.fontScale > 1f
+    val space = WidgetSpace(size, context.resources.configuration.fontScale)
+    val compact = minimal || space.summaryOnly
+    val enlargedCompact = compact && space.enlarged
     val summary = WirdPolicy.summary(tiles)
     val displayCount = plan.optBoolean("showProgress")
     val countText = context.getString(R.string.glance_wird_count,
         WidgetNumerals.text(summary.complete.toString(), language), WidgetNumerals.text("4", language))
+    val next = summary.next
+    val nextLabel = next?.let { context.getString(R.string.glance_wird_next, label(context, it.kind)) }
+    val showNext = displayCount && compact && !space.enlarged && space.headingFits && size.height >= 156.dp
     val newExpanded = size.height >= 270.dp && !compact
-    FamilySurface(context, theme, if (displayCount) "$title, $countText" else title,
-        if (compact) familyAction(context, widgetId, "#/azkar") else null,
+    FamilySurface(context, theme, listOfNotNull(title, countText.takeIf { displayCount }, nextLabel.takeIf { showNext }).joinToString(", "),
+        if (compact) familyAction(context, widgetId, if (showNext) next?.route ?: "#/azkar" else "#/azkar") else null,
+        inset = space.inset,
+        verticalInset = if (newExpanded) WidgetDimensions.verticalInset else WidgetDimensions.denseInset,
         mirrored = mirrored) {
         if (compact) {
-            Text(context.getString(R.string.glance_today_wird), style = TextStyle(
+            if (!enlargedCompact || space.headingFits) Text(context.getString(R.string.glance_today_wird), style = TextStyle(
                 color = theme.color(context, theme.goldText), fontSize = WidgetDimensions.small,
                 fontWeight = FontWeight.Bold), maxLines = 1)
-            Spacer(GlanceModifier.height(WidgetDimensions.sectionGap))
+            Spacer(GlanceModifier.height(if (showNext) WidgetDimensions.denseGap else WidgetDimensions.sectionGap))
             if (displayCount) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(GlanceModifier.defaultWeight()) {
                         Text(context.getString(R.string.glance_wird_compact_count,
                             WidgetNumerals.text(summary.complete.toString(), language), WidgetNumerals.text("4", language)),
                             style = TextStyle(color = theme.color(context, theme.text),
-                            fontSize = WidgetDimensions.hero, fontWeight = FontWeight.Bold), maxLines = 1)
+                            fontSize = if (enlargedCompact) WidgetDimensions.label else WidgetDimensions.hero,
+                            fontWeight = FontWeight.Bold), maxLines = 1)
                         Text(context.getString(R.string.glance_wird_practices_complete), style = TextStyle(
                             color = theme.color(context, theme.muted), fontSize = WidgetDimensions.small), maxLines = 1)
                     }
+                    if (!enlargedCompact && !showNext) {
+                    Spacer(GlanceModifier.width(12.dp))
                     Box(GlanceModifier.width(46.dp).height(46.dp), contentAlignment = Alignment.Center) {
                         Image(ImageProvider(IntervalRing.draw(context, 46f, summary.complete / 4f,
                             theme.track, theme.upcoming, language == "ar")), contentDescription = null,
                             modifier = GlanceModifier.width(46.dp).height(46.dp))
                     }
+                    }
                 }
-                Spacer(GlanceModifier.height(WidgetDimensions.sectionGap))
-                WirdTrack(context, theme, 136.dp, summary.complete / 4f)
+                Spacer(GlanceModifier.height(WidgetDimensions.denseGap))
+                if (showNext && nextLabel != null) Text(nextLabel, style = TextStyle(
+                    color = theme.color(context, theme.goldText), fontSize = WidgetDimensions.small,
+                    fontWeight = FontWeight.Bold), maxLines = 2)
+                else if (space.headingFits && enlargedCompact) WirdTrack(context, theme,
+                    (size.width.value - 2 * WidgetDimensions.horizontalInset.value).coerceAtLeast(1f).dp,
+                    summary.complete / 4f, rtl = language == "ar")
             } else Text(context.getString(R.string.glance_adhkar_open), style = TextStyle(
                 color = theme.color(context, theme.text), fontSize = WidgetDimensions.label))
         } else {
-            Text(if (newExpanded) context.getString(R.string.glance_today_wird) else title,
+            Text(if (newExpanded && displayCount) countText else title,
                 style = TextStyle(color = theme.color(context, theme.goldText), fontSize = WidgetDimensions.label,
                     fontWeight = FontWeight.Bold), maxLines = 1)
-            if (newExpanded && displayCount) {
-                Text(countText, style = TextStyle(color = theme.color(context, theme.text),
-                    fontSize = WidgetDimensions.hero, fontWeight = FontWeight.Bold), maxLines = 1)
-                Text(context.getString(R.string.glance_wird_encouragement), style = TextStyle(
-                    color = theme.color(context, theme.muted), fontSize = WidgetDimensions.small), maxLines = 1)
-                WirdTrack(context, theme, 312.dp, summary.complete / 4f)
-            }
-            Spacer(GlanceModifier.height(WidgetDimensions.sectionGap))
+            Spacer(GlanceModifier.height(WidgetDimensions.denseGap))
             if (newExpanded) {
-                AdhkarTileRow(context, theme, tiles.take(2), language, mirrored, widgetId, 54.dp)
-                Spacer(GlanceModifier.height(WidgetDimensions.sectionGap))
-                AdhkarTileRow(context, theme, tiles.drop(2), language, mirrored, widgetId, 54.dp)
-                val next = summary.next
-                if (next != null) Text(context.getString(R.string.glance_wird_next, label(context, next.kind)),
-                    modifier = GlanceModifier.clickable(familyAction(context, widgetId, next.route)),
-                    style = TextStyle(color = theme.color(context, theme.goldText),
-                        fontSize = WidgetDimensions.small, fontWeight = FontWeight.Bold), maxLines = 1)
+                AdhkarTileRow(context, theme, tiles.take(2), language, mirrored, widgetId, 82.dp)
+                Spacer(GlanceModifier.height(WidgetDimensions.denseGap))
+                AdhkarTileRow(context, theme, tiles.drop(2), language, mirrored, widgetId, 82.dp)
+                if (next != null) Box(GlanceModifier.fillMaxWidth().height(48.dp)
+                    .clickable(familyAction(context, widgetId, next.route)),
+                    contentAlignment = if (mirrored) Alignment.CenterEnd else Alignment.CenterStart) {
+                    Text(context.getString(R.string.glance_wird_next, label(context, next.kind)),
+                        style = TextStyle(color = theme.color(context, theme.goldText),
+                            fontSize = WidgetDimensions.small, fontWeight = FontWeight.Bold), maxLines = 1)
+                }
                 else Text(context.getString(R.string.glance_wird_all_complete), style = TextStyle(
                     color = theme.color(context, theme.goldText), fontSize = WidgetDimensions.small), maxLines = 1)
             } else if (size.height >= WidgetDimensions.expandedHeight) {
@@ -159,8 +180,10 @@ private fun AdhkarTileRow(context: Context, theme: WidgetTheme, tiles: List<Adhk
             Column(GlanceModifier.defaultWeight().height(tileHeight)
                 .background(theme.color(context, theme.raised)).cornerRadius(WidgetDimensions.chipRadius)
                 .semantics { contentDescription = listOfNotNull(name, detail).joinToString(", ") }
-                .clickable(familyAction(context, widgetId, tile.route)).padding(WidgetDimensions.pillInset),
-                horizontalAlignment = Alignment.CenterHorizontally, verticalAlignment = Alignment.CenterVertically) {
+                .clickable(familyAction(context, widgetId, tile.route))
+                .padding(horizontal = WidgetDimensions.pillInset, vertical = WidgetDimensions.denseGap),
+                horizontalAlignment = if (mirrored) Alignment.End else Alignment.Start,
+                verticalAlignment = Alignment.CenterVertically) {
                 Text(name, style = TextStyle(color = theme.color(context, theme.goldText),
                     fontSize = WidgetDimensions.label, fontWeight = FontWeight.Bold), maxLines = 2)
                 if (visibleDetail != null) Text(visibleDetail, style = TextStyle(color = theme.color(context, theme.muted),

@@ -6,7 +6,7 @@ The owner approved strict Jetpack Glance with best-effort minute updates and the
 
 The [Figma board](https://www.figma.com/design/eDFbB6jvZYFvARG0Qn4M9y/ChatGPT-Design?node-id=167-17328) provides the visual reference. The [feasibility report](../reports/ANDROID_GLANCE_FEASIBILITY_2026_12_19_REPORT.md) records the original scope and decisions. The original brief's phase numbering starts at 1. This roadmap adds the preliminary feasibility phase as 0.
 
-A [later Wird board](https://www.figma.com/design/eDFbB6jvZYFvARG0Qn4M9y/ChatGPT-Design?node-id=210-17690) adds a focused Qur'an provider and changes the approved Widget E design. The [coverage audit](../reports/ANDROID_GLANCE_WIRD_DESIGN_AUDIT_2026_12_20.md) records its gaps. The completed labels below refer to the original board; the later board is pending an owner decision under `AGENTS.md` section 12.
+A [later Wird board](https://www.figma.com/design/eDFbB6jvZYFvARG0Qn4M9y/ChatGPT-Design?node-id=210-17690) adds a focused Qur'an provider and changes the approved Widget E design. The [coverage audit](../reports/ANDROID_GLANCE_WIRD_DESIGN_AUDIT_2026_12_20.md) records its gaps. The completed labels below refer to the original board. The owner subsequently approved the Wird addendum, and the audit records the implemented preview and remaining design gaps. The [visual redesign and device acceptance plan](ANDROID_WIDGET_VISUAL_AND_DEVICE_PLAN_2026_12_20.md) proposes the next Phase 8 checkpoints and includes two before-and-after review boards.
 
 ## Phases
 
@@ -65,6 +65,8 @@ A [later Wird board](https://www.figma.com/design/eDFbB6jvZYFvARG0Qn4M9y/ChatGPT
 3. Test date rollover, progress, actions and long Arabic labels. Capture each size, language and theme for Widget E review.
 
 ### Phase 8 — Configuration, polish and release review
+
+[Master plan and subphases](GLANCE_MASTER_PLAN_2026_12_21.md)
 
 1. Add picker previews and theme and language configuration within the existing app settings and widget contracts. Complete empty and error recovery.
 2. Review all widget sizes, accessibility summaries, enlarged text, tap targets and contrast. Run the API 31+ and older-API launcher checks, the Xiaomi/HyperOS check and overnight refresh observation.

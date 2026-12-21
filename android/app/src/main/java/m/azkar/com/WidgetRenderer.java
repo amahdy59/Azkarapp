@@ -32,12 +32,18 @@ final class WidgetRenderer {
         RemoteViews content = renderAdaptive(original, family, id, options, now, customPlan);
         if (WidgetExactRenderer.selected(original, id))
             return WidgetExactRenderer.applyIfSelected(original, id, options, content);
-        if (family == 6 && !"native".equals(WidgetFont.choice(original, id)))
-            return WidgetExactRenderer.applyTextOverlay(original, id, options, content);
         return content;
     }
 
     private static RemoteViews renderAdaptive(Context original, int family, int id, Bundle options, long now, JSONObject customPlan) {
+        // Preserve the existing countdown receiver and its per-instance settings.
+        // The focused renderer shares the validated prayer projection and recovery path.
+        if (family == 6) return WidgetFigmaPrayerRenderer.renderWithPlan(original, 11, id, options, now, customPlan);
+        // A rail enlarged to timetable dimensions can use the full timetable.
+        if (family == 5 && WidgetActivityLayout.widthDp(original, options, 250) >= 300
+                && WidgetActivityLayout.heightDp(original, options, 56) >= 210) {
+            return WidgetFigmaPrayerRenderer.renderWithPlan(original, 12, id, options, now, customPlan);
+        }
         if (family == 11 || family == 12) return WidgetFigmaPrayerRenderer.renderWithPlan(original, family, id, options, now, customPlan);
         if (family >= 7) return WidgetCompanionRenderer.renderWithPlan(original, family, id, options, now, customPlan);
         if (family == 6) {

@@ -5,4 +5,4 @@
     android:updatePeriodMillis="1800000" android:widgetCategory="home_screen"
     android:description="@string/widget_next_prayer" android:configure="m.azkar.com.WidgetConfigurationActivity"
     android:targetCellWidth="2" android:targetCellHeight="1"
-    android:widgetFeatures="reconfigurable|configuration_optional"/>
+    android:widgetFeatures="reconfigurable|configuration_optional|hide_from_picker"/>

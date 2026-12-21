@@ -1,5 +1,13 @@
 # Agent working index
 
+## Glance visual regression — 21 December 2026
+
+[Phase 8H](phases/GLANCE_VISUAL_REGRESSION_2026_12_21.md) adds a repeatable Android widget screenshot and geometry matrix. See the [phase report](reports/ANDROID_GLANCE_VISUAL_REGRESSION_2026_12_21_REPORT.md) and [gallery](evidence/glance-8h/reference/index.html).
+
+## Glance widget picker preview — 21 December 2026
+
+[Phase 8G](phases/GLANCE_PICKER_PREVIEWS_2026_12_21.md) adds localized picker discovery and previews to the six isolated Glance providers. See the [verification report](reports/ANDROID_GLANCE_PICKER_PREVIEWS_2026_12_21_REPORT.md) and [evidence](evidence/glance-8g/README.md). The [master plan](phases/GLANCE_MASTER_PLAN_2026_12_21.md) retains the remaining review gates.
+
 ## Active phase — Local multi-wave integration, 15 December 2026
 
 [Local multi-wave integration](phases/LOCAL_INTEGRATION_2026_12_15.md) assembles Wave 1 (`fix/tajweed-v4-rendering`, `codex/r2-organization-20261214` `7a49ff1a`, and `codex/audio-player-consistency-20261215`) and Wave 2 (`codex/widget-merge-candidate-20261215` `347fe7c8`, and `feat/tajweed-learning-ux` once its `pnpm check:serial` completes) in an isolated integration worktree off `origin/main` (`7a49ff1a`), with combined verification and release-notes reconciliation prior to pushing to `origin/main`.
@@ -32,6 +40,16 @@ The owner requested refinement of sharing consistency, repeatable group progress
 
 ## Independent Android Glance feasibility
 
+[Widget master plan](phases/GLANCE_MASTER_PLAN_2026_12_21.md) covers the full design, accessibility, configuration and release roadmap. [Phases 8A and 8B](reports/ANDROID_GLANCE_RESPONSIVE_ACCESSIBILITY_2026_12_21_REPORT.md) document the responsive preview work. [Phase 8C](reports/ANDROID_GLANCE_COMPOSITION_POLISH_2026_12_21_REPORT.md) records the six composition refinements and before-and-after gallery. [Phase 8D pilot](reports/ANDROID_GLANCE_CONFIGURATION_PILOT_2026_12_21_REPORT.md) covers per-widget configuration for Prayer Card and Quran Wird.
+
+[Device independent type and spacing calibration](reports/ANDROID_GLANCE_DEVICE_INDEPENDENT_TYPE_2026_12_20_REPORT.md) records the larger default type, shared insets, prayer icons, compact content rules, emulator captures and remaining acceptance work. This is the current preview state.
+
+[Current widget design and device plan](phases/ANDROID_WIDGET_VISUAL_AND_DEVICE_PLAN_2026_12_20.md) and its [visual continuation report](reports/ANDROID_GLANCE_VISUAL_CONTINUATION_2026_12_20_REPORT.md) show the latest preview layouts and launcher captures. Device acceptance and production integration remain open.
+
+[Phone typography and spacing correction](reports/ANDROID_GLANCE_PHONE_VISUAL_AUDIT_2026_12_20.md) records the owner's device findings, the wide prayer-card/countdown revisions, and the still-open physical visual matrix.
+
+[Current Glance and physical-phone review](reports/ANDROID_GLANCE_CURRENT_REVIEW_2026_12_20.md) records the revised Arabic padding and RTL captures, the remaining validation, and the provider-identity migration required for the widgets already placed on the OnePlus launcher. The local preview has not upgraded those placed widgets or entered the production Android build.
+
 The [new Wird design audit](reports/ANDROID_GLANCE_WIRD_DESIGN_AUDIT_2026_12_20.md) compares the later Today's Wird and focused Qur'an board with the completed preview. It records the design gap and decision needed before changing the approved Phase 7 contract.
 
 The [Widget B–E brief](phases/ANDROID_GLANCE_WIDGETS_B_C_D_E_2026_12_20.md), [implementation roadmap](phases/ANDROID_GLANCE_IMPLEMENTATION_ROADMAP_2026_12_20.md) and [family evidence gallery](evidence/android-glance-families-20261220/README.md) cover the complete remaining widget sequence.
@@ -53,3 +71,13 @@ The [Android Glance implementation roadmap](phases/ANDROID_GLANCE_IMPLEMENTATION
 [Phase 1 data and refresh](phases/ANDROID_GLANCE_DATA_REFRESH_2026_12_20.md) and its [report](reports/ANDROID_GLANCE_DATA_REFRESH_2026_12_20_REPORT.md) cover the timestamp-based preview contract.
 
 [Phase 0 brief](phases/ANDROID_GLANCE_FEASIBILITY_2026_12_19.md) and [report](reports/ANDROID_GLANCE_FEASIBILITY_2026_12_19_REPORT.md) cover the isolated strict Glance preview. Review the Phase 3 and Widget B–E evidence before Phase 8 device and release validation.
+
+[Latest pilot settings review](reports/ANDROID_GLANCE_PILOT_REVIEW_FOLLOWUP.md) includes Arabic and English captures at 100% and 200% system text.
+
+[All-provider configuration](reports/ANDROID_GLANCE_ALL_PROVIDER_CONFIGURATION_REPORT.md) extends the shared settings to the remaining four Glance providers.
+[Glance Phase 8E palettes](reports/ANDROID_GLANCE_THEME_PALETTES_2026_12_21_REPORT.md) adds five appearances and measured system-color previews across all six providers.
+[Glance Phase 8F freshness](reports/ANDROID_GLANCE_FRESHNESS_2026_12_21_REPORT.md) records offline recovery, shared scheduling and emulator restart checks for the six preview providers.
+
+## Six Android Glance widgets for release
+
+[Release phase](phases/GLANCE_RELEASE_FINISH_2026_12_22.md) covers the coordinated picker, accessible type, shared settings and Android emulator acceptance.

@@ -363,11 +363,27 @@ for (const themeMode of ["light", "dark", "midnight"]) {
     test(`all Home cards retain glass in ${themeMode}/${language} through responsive resizing`, async ({
       page,
     }, info) => {
+      await page.clock.setFixedTime(new Date("2026-09-06T07:00:00+03:00"));
       await page.addInitScript(
         ({ themeMode, language }) => {
           localStorage.setItem(
             "azkarapp.state.v1",
-            JSON.stringify({ settings: { themeMode, language, reduceMotion: true }, profile: { isGuest: true } }),
+            JSON.stringify({
+              settings: {
+                themeMode,
+                language,
+                reduceMotion: true,
+                location: {
+                  latitude: 30.0444,
+                  longitude: 31.2357,
+                  timeZone: "Africa/Cairo",
+                  calculationMethod: 5,
+                  cityName: "Cairo",
+                  autoDetect: false,
+                },
+              },
+              profile: { isGuest: true },
+            }),
           );
         },
         { themeMode, language },
@@ -375,6 +391,7 @@ for (const themeMode of ["light", "dark", "midnight"]) {
       await page.goto("/#/home");
       for (const width of [320, 390, 834, 1440]) {
         await page.setViewportSize({ width, height: 1000 });
+        await expect(page.getByTestId("home-morning-times")).toBeVisible();
         const surfaces = page.locator(".home-photo-canvas .hero-glass.home-glass-surface");
         // A breakpoint can replace the prayer summary while it is sampled.
         // Check every currently mounted surface in one DOM snapshot rather
@@ -396,7 +413,7 @@ for (const themeMode of ["light", "dark", "midnight"]) {
                   document.querySelectorAll(
                     ".home-prayer-interval.hero-glass, .home-prayer-overview-v2 .hero-glass.home-glass-surface, .home-prayer-utility-row .hero-glass.home-glass-surface",
                   ).length ===
-                    (innerWidth < 768 ? 1 : 5) + (innerWidth >= 600 && innerWidth < 900 ? 1 : 0) + 1,
+                    (innerWidth < 768 ? 1 : 5) + (innerWidth >= 600 && innerWidth < 900 ? 1 : 0) + 2,
                 filters: [...new Set(styles.map((style) => style.backdropFilter))],
                 nonTranslucent: nodes
                   .filter(

@@ -320,7 +320,7 @@ final class WidgetPrayerRenderer {
                         }
                         views.setViewPadding(CELLS[p], dp(context, horizontalPad), dp(context, shortOverview ? 2 : 4), dp(context, horizontalPad), dp(context, shortOverview ? 2 : 4));
                         WidgetAppearance.setText(views, context, id, LABELS[p], entry.getString("label"), rtl);
-                        WidgetAppearance.setText(views, context, id, TIMES[p], WidgetRenderer.prayerTimeLabel(time, showStripPeriod, 0.65f, selected && dynamic ? ((palette.onPrimary & 0x00FFFFFF) | 0xD8000000) : palette.muted), rtl);
+                        WidgetAppearance.setText(views, context, id, TIMES[p], WidgetRenderer.prayerTimeLabel(time, showStripPeriod, 0.65f, selected ? palette.onPrimary : palette.muted), rtl);
                         views.setTextViewTextSize(LABELS[p], android.util.TypedValue.COMPLEX_UNIT_SP, labelSize);
                         views.setTextViewTextSize(TIMES[p], android.util.TypedValue.COMPLEX_UNIT_SP, timeSize);
                         views.setInt(TIMES[p],"setPaintFlags",android.graphics.Paint.ANTI_ALIAS_FLAG | (selected?android.graphics.Paint.FAKE_BOLD_TEXT_FLAG:0));

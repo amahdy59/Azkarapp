@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="glance_picker_prayer">مواقيت الصلاة</string>
+    <string name="glance_picker_prayer_description">تابع الصلاة القادمة وجدول مواقيت اليوم.</string>
+    <string name="glance_picker_strip">شريط الصلاة</string>
+    <string name="glance_picker_strip_description">اعرض الصلاة الحالية والقادمة بنظرة واحدة.</string>
+    <string name="glance_picker_countdown">العد التنازلي للصلاة</string>
+    <string name="glance_picker_countdown_description">اعرف الوقت المتبقي للصلاة القادمة.</string>
+    <string name="glance_picker_morning">الشروق والضحى</string>
+    <string name="glance_picker_morning_description">تابع وقت الشروق ووقت الضحى التقريبي.</string>
+    <string name="glance_picker_adhkar">أذكار اليوم</string>
+    <string name="glance_picker_adhkar_description">تابع تقدم أذكارك وأورادك اليومية وأكمل من حيث توقفت.</string>
+    <string name="glance_picker_quran">متابعة القرآن</string>
+    <string name="glance_picker_quran_description">عُد إلى موضع قراءتك المحفوظ وهدفك اليومي.</string>
+</resources>

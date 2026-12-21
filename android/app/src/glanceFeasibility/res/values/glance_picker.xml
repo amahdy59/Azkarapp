@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="glance_picker_prayer">Prayer times</string>
+    <string name="glance_picker_prayer_description">See the next prayer and the daily timetable.</string>
+    <string name="glance_picker_strip">Prayer strip</string>
+    <string name="glance_picker_strip_description">See the current and next prayer at a glance.</string>
+    <string name="glance_picker_countdown">Prayer countdown</string>
+    <string name="glance_picker_countdown_description">See how long remains until the next prayer.</string>
+    <string name="glance_picker_morning">Sunrise &amp; Duha</string>
+    <string name="glance_picker_morning_description">Follow sunrise and the estimated Duha time.</string>
+    <string name="glance_picker_adhkar">Daily adhkar</string>
+    <string name="glance_picker_adhkar_description">See your daily worship progress and continue a routine.</string>
+    <string name="glance_picker_quran">Continue Quran</string>
+    <string name="glance_picker_quran_description">Return to your saved reading place and daily goal.</string>
+</resources>

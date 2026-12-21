@@ -1,0 +1,34 @@
+12-21 22:19:37.524  3194  3335 I System.out: AZKAR_TEST window=com.android.talkback
+12-21 22:19:37.572  3194  3335 I System.out: AZKAR_TEST window=com.android.launcher3
+12-21 22:19:37.582  3194  3335 I System.out: AZKAR_TEST window=com.android.systemui
+12-21 22:19:37.591  3194  3335 I System.out: AZKAR_TEST window=com.android.launcher3
+12-21 22:19:37.649  3194  3335 I AZKAR_TEST: m.azkar.com:id/countdown_cell_0 | الفجر, ٥:١٥ ص, الصلاة القادمة
+12-21 22:19:37.663   955   955 I AZKAR_FOCUS: الفجر, ٥:١٥ ص, الصلاة القادمة | [‏الفجر, ‏٥:١٥ ص]
+12-21 22:19:37.705   955   955 I AZKAR_SPEECH: الفجر, ٥:١٥ ص, الصلاة القادمة
+12-21 22:19:37.953   955   955 I AZKAR_FOCUS: Home | [Home]
+12-21 22:19:38.002   955   955 I AZKAR_SPEECH: Home, Button, Window Navigation bar
+12-21 22:19:38.155  3194  3335 I AZKAR_TEST: m.azkar.com:id/countdown_cell_1 | الظهر, ١١:٥٥ ص
+12-21 22:19:38.185   955   955 I AZKAR_FOCUS: الظهر, ١١:٥٥ ص | [‏الظهر, ‏١١:٥٥ ص]
+12-21 22:19:38.200   955   955 I AZKAR_SPEECH: الظهر, ١١:٥٥ ص
+12-21 22:19:38.658  3194  3335 I AZKAR_TEST: m.azkar.com:id/countdown_cell_2 | العصر, ٢:٤١ م
+12-21 22:19:38.713   955   955 I AZKAR_FOCUS: العصر, ٢:٤١ م | [‏العصر, ‏٢:٤١ م]
+12-21 22:19:38.722   955   955 I AZKAR_SPEECH: العصر, ٢:٤١ م
+12-21 22:19:39.163  3194  3335 I AZKAR_TEST: m.azkar.com:id/countdown_cell_3 | المغرب, ٤:٥٩ م
+12-21 22:19:39.196   955   955 I AZKAR_FOCUS: المغرب, ٤:٥٩ م | [‏المغرب, ‏٤:٥٩ م]
+12-21 22:19:39.203   955   955 I AZKAR_SPEECH: المغرب, ٤:٥٩ م
+12-21 22:19:39.677  3194  3335 I AZKAR_TEST: m.azkar.com:id/countdown_cell_4 | العشاء, ٦:٢٣ م
+12-21 22:19:39.729   955   955 I AZKAR_FOCUS: العشاء, ٦:٢٣ م | [‏العشاء, ‏٦:٢٣ م]
+12-21 22:19:39.738   955   955 I AZKAR_SPEECH: العشاء, ٦:٢٣ م
+12-21 22:19:40.106   955   955 I AZKAR_FOCUS: Close | [Close]
+12-21 22:19:40.141   955   955 I AZKAR_SPEECH: Close, Button, Window TalkBack
+12-21 22:19:43.307   955   955 I AZKAR_FOCUS: المغرب, ٤:٥٩ م | [‏المغرب, ‏٤:٥٩ م]
+12-21 22:19:43.335   955   955 I AZKAR_SPEECH: المغرب, ٤:٥٩ م, Window Home
+12-21 22:19:45.683   955   955 I AZKAR_FOCUS: الظهر, ١١:٥٥ ص | [‏الظهر, ‏١١:٥٥ ص]
+12-21 22:19:45.705   955   955 I AZKAR_SPEECH: الظهر, ١١:٥٥ ص
+12-21 22:19:46.714   955   955 I AZKAR_FOCUS: الفجر, ٥:١٥ ص, الصلاة القادمة | [‏الفجر, ‏٥:١٥ ص]
+12-21 22:19:46.733   955   955 I AZKAR_SPEECH: الفجر, ٥:١٥ ص, الصلاة القادمة
+12-21 22:19:47.269   955   955 I AZKAR_FOCUS: Home | []
+12-21 22:19:47.287   955   955 I AZKAR_SPEECH: Home
+12-21 22:19:48.161   955   955 I AZKAR_SPEECH: Actions available, swipe up or swipe down and double-tap to activate,
+12-21 22:19:49.093   955   955 I AZKAR_FOCUS: Home | []
+12-21 22:19:49.109   955   955 I AZKAR_SPEECH: Home

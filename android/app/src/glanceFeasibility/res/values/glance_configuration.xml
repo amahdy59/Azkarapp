@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="glance_config_app">Follow app</string>
+    <string name="glance_config_ar">Arabic</string>
+    <string name="glance_config_auto">Automatic</string>
+    <string name="glance_config_compact">Compact</string>
+    <string name="glance_config_dark">Dark</string>
+    <string name="glance_config_en">English</string>
+    <string name="glance_config_expanded">Expanded</string>
+    <string name="glance_config_language">Widget language</string>
+    <string name="glance_config_layout">Layout</string>
+    <string name="glance_config_light">Light</string>
+    <string name="glance_config_midnight">Midnight</string>
+    <string name="glance_config_minimal">Minimal</string>
+    <string name="glance_config_page">Page %1$s</string>
+    <string name="glance_config_prayer">Customize prayer card</string>
+    <string name="glance_config_preview_failed">Preview unavailable. You can still save your choices.</string>
+    <string name="glance_config_quran">Customize Continue Quran</string>
+    <string name="glance_config_sample">Preview with sample data</string>
+    <string name="glance_config_save">Save widget</string>
+    <string name="glance_config_save_failed">Could not save the widget. Try again.</string>
+    <string name="glance_config_saving">Saving widget…</string>
+    <string name="glance_config_size">Preview size</string>
+    <string name="glance_config_theme">Theme</string>
+    <string name="glance_config_emerald">Emerald</string>
+    <string name="glance_config_ivory">Ivory</string>
+    <string name="glance_config_graphite">Graphite</string>
+    <string name="glance_config_amoled">AMOLED black</string>
+    <string name="glance_config_material">System colors</string>
+    <string name="glance_config_adhkar">Customize daily adhkar</string>
+    <string name="glance_config_countdown">Customize countdown</string>
+    <string name="glance_config_morning">Customize sunrise and Duha</string>
+    <string name="glance_config_strip">Customize prayer strip</string>
+    <string name="glance_config_appearance">Appearance</string>
+</resources>

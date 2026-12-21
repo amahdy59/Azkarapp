@@ -2,16 +2,30 @@ package m.azkar.com
 
 import androidx.compose.ui.unit.dp
 import m.azkar.com.widget.render.IntervalRing
+import m.azkar.com.widget.ui.WidgetDimensions
 import org.junit.Assert.*
 import org.junit.Test
 
 class GlanceFamilyTest {
+    @Test fun compactTextLayoutActivatesBeforeDoubleFontSize() {
+        assertFalse(WidgetDimensions.useTextOnlyCompactLayout(1f))
+        assertTrue(WidgetDimensions.useTextOnlyCompactLayout(1.5f))
+        assertTrue(WidgetDimensions.useTextOnlyCompactLayout(2f))
+    }
     @Test fun declaredSizesAreBoundedAndDistinct() {
         for (family in GlanceFamily.entries) {
             val sizes = FamilySizes.forFamily(family)
             assertTrue(sizes.size in 1..3)
             assertTrue(sizes.all { it.width >= 168.dp && it.height >= 84.dp })
         }
+    }
+
+    @Test fun quranSupportsItsDeclaredMinimumHostSize() {
+        assertTrue(FamilySizes.quran.contains(androidx.compose.ui.unit.DpSize(300.dp, 180.dp)))
+    }
+
+    @Test fun countdownSupportsWidePhonePlacement() {
+        assertTrue(FamilySizes.countdown.contains(androidx.compose.ui.unit.DpSize(300.dp, 132.dp)))
     }
 
     @Test fun ringGraphicsAreBoundedAndProgressIsClamped() {

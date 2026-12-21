@@ -6487,3 +6487,7 @@ After reviewing Phase 3, the owner approved implementation of all remaining widg
 ## 2026-12-20 — Prayer strip follows the Figma strip anatomy
 
 During Widgets B–E implementation, the approved roadmap's Phase 4 text was corrected to match Figma: Widget B shows current interval, next prayer, countdown, urgency and progress; Widget A's timetable card retains the row of all five prayer times. This keeps the small strip readable at its declared 84 dp height and records the distinction in the plan.
+
+## 2026-12-22 — Finish and release the six Glance widgets
+
+The owner approves completing the visual and accessibility refinements, sharing every theme and the same organized settings across the six widgets, increasing text substantially and using IBM Plex Sans Arabic where supported. The owner requests emulator testing while the phone is unavailable and authorizes catalogue cleanup. Keep existing receiver identities and settings for placements. Use the public Glance text API for scalable live widget text and IBM Plex Sans Arabic in configuration. See [the release phase](phases/GLANCE_RELEASE_FINISH_2026_12_22.md).

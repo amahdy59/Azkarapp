@@ -1,0 +1,3 @@
+# Phase 8D — All-provider configuration
+
+Extend the polished two-provider pilot to Strip, Countdown, Shorouk and Duha, and Daily Adhkar. Reuse the same settings activity and per-ID persistence. Centralize provider selection, titles and sample sizes. Minimal Strip and Countdown keep prayer and duration. Minimal Morning keeps both time rows. Minimal Adhkar keeps its summary. Preserve system type scaling, validated projections, routes and independent instance settings. Verify unit tests, lint, contrast and native previews for Arabic and English at 100% and 200%. Verify saving, cancellation and edit/reconfigure on launcher instances.

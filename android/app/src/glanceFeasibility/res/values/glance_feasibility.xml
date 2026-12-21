@@ -20,6 +20,8 @@
     <string name="glance_wird_encouragement">Keep your rhythm, one step at a time</string>
     <string name="glance_wird_next">NEXT  Continue %1$s →</string>
     <string name="glance_quran_open">Open Qur’an reading</string>
+    <string name="glance_quran_recovery">Open Quran to refresh reading progress</string>
+    <string name="glance_prayer_recovery_short">Open to refresh</string>
     <string name="glance_quran_continue">Continue reading →</string>
     <plurals name="glance_quran_pages_remaining">
         <item quantity="one">%1$s page to today’s goal</item>
@@ -73,4 +75,8 @@
     <string name="glance_feasibility_summary">Next prayer %1$s at %2$s, %3$s remaining</string>
     <string name="glance_feasibility_compact">%1$s · %2$s</string>
     <string name="glance_feasibility_prayer">%1$s, %2$s</string>
+    <string name="glance_quran_continue_short">Continue</string>
+    <string name="glance_brief_minutes">%1$s min</string>
+    <string name="glance_prayer_chip_next">%1$s, next prayer</string>
+    <string name="glance_prayer_chip_current">%1$s, current prayer</string>
 </resources>

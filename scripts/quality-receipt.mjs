@@ -18,6 +18,7 @@ export async function qualityFingerprint(root = process.cwd(), environment = pro
   const listing = execFileSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard"], {
     cwd: root,
     encoding: "utf8",
+    maxBuffer: 16 * 1024 * 1024,
   });
   for (const name of [...new Set(listing.split("\0").filter(Boolean))].sort()) {
     hash.update(JSON.stringify(name));

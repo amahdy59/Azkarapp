@@ -72,7 +72,7 @@ class PrayerTimelineTest {
         for (at in boundaries) {
             val schedule = PrayerRefreshPolicy.next(timetable, at - 1, true)
             assertEquals(at, schedule.boundary)
-            assertTrue(schedule.minute!! > at - 1)
+            assertNull(schedule.minute)
         }
         assertEquals(PrayerRefreshPolicy.Schedule(null, null), PrayerRefreshPolicy.next(timetable, base, false))
         assertEquals(PrayerRefreshPolicy.Schedule(null, null), PrayerRefreshPolicy.next(null, base, true))
@@ -96,10 +96,26 @@ class PrayerTimelineTest {
         assertTrue(schedule.boundary!! > now)
     }
 
+    @Test fun boundaryReplacesSameMinuteUpdateButNotEarlierMinute() {
+        val now = days.first().prayers[2].at - minute - 1000L
+        val beforeBoundary = PrayerRefreshPolicy.next(timetable, now, true)
+        assertEquals(now - now % minute + minute, beforeBoundary.minute)
+        val nearBoundary = PrayerRefreshPolicy.next(timetable, days.first().prayers[2].at - 1000L, true)
+        assertEquals(days.first().prayers[2].at, nearBoundary.boundary)
+        assertNull(nearBoundary.minute)
+    }
+
     @Test fun routineExpirySchedulesWithoutPrayerData() {
         assertEquals(PrayerRefreshPolicy.Schedule(base + minute, null),
             PrayerRefreshPolicy.next(null, base, true, listOf(base - 1, base + minute)))
         assertEquals(PrayerRefreshPolicy.Schedule(null, null),
             PrayerRefreshPolicy.next(null, base, false, listOf(base + minute)))
+    }
+
+    @Test fun readingOnlyWidgetsDoNotRequestPrayerMinuteAlarms() {
+        val schedule = PrayerRefreshPolicy.next(timetable, base + 15 * hour, true,
+            listOf(base + 16 * hour), hasPrayerWidgets = false)
+        assertEquals(base + 16 * hour, schedule.boundary)
+        assertNull(schedule.minute)
     }
 }

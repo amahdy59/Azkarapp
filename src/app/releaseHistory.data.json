@@ -1,5 +1,18 @@
 [
   {
+    "release": "2026-12-22",
+    "ar": [
+      "تتضمن نسخة أندرويد ست أدوات للشاشة الرئيسية، منها مواقيت الصلاة والشروق والضحى والأذكار اليومية ومتابعة القرآن.",
+      "تُعرض أسماء الصلوات والأوقات بخط أكبر، وتتكيف التفاصيل مع مساحة الأداة وحجم خط النظام.",
+      "اختر الألوان واللغة والتخطيط لكل أداة، وعاين اختياراتك قبل الحفظ."
+    ],
+    "en": [
+      "The Android build includes six home-screen widgets for prayer times, sunrise and Duha, daily adhkar, and Quran continuation.",
+      "Prayer names and times are larger, with layouts that adapt to widget size and your system text size.",
+      "Choose a theme, language, and layout for each widget and preview your choices before saving."
+    ]
+  },
+  {
     "release": "2026-12-19-1",
     "ar": [
       "يعرض ودجت الصلاة الوقت المتبقي للصلاة القادمة بخط أوضح، مع مؤشر تقدّم أهدأ.",

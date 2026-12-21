@@ -3,38 +3,44 @@
     <!-- Glance uses WorkManager without network constraints in this preview. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
     <application>
+        <provider android:name="m.azkar.com.WidgetPickerInitProvider"
+            android:authorities="${applicationId}.glance-picker-init" android:exported="false" />
+        <activity android:name="m.azkar.com.GlanceConfigurationActivity" android:exported="true"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity>
         <activity android:name="m.azkar.com.WidgetEvidenceActivity" android:exported="false"
             android:theme="@android:style/Theme.Material.Light.NoActionBar" />
         <activity android:name="m.azkar.com.GlanceFeasibilityFixtureActivity" android:exported="true"
             android:excludeFromRecents="true" android:noHistory="true"
             android:theme="@android:style/Theme.NoDisplay" />
         <receiver android:name="m.azkar.com.GlanceFeasibilityReceiver" android:exported="true"
-            android:label="@string/glance_feasibility_name">
+            android:label="@string/glance_picker_prayer">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_feasibility_widget" />
         </receiver>
         <receiver android:name="m.azkar.com.GlanceStripReceiver" android:exported="true"
-            android:label="@string/glance_strip_name">
+            android:label="@string/glance_picker_strip">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_strip_widget" />
         </receiver>
         <receiver android:name="m.azkar.com.GlanceCountdownReceiver" android:exported="true"
-            android:label="@string/glance_countdown_name">
+            android:label="@string/glance_picker_countdown">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_countdown_widget" />
         </receiver>
         <receiver android:name="m.azkar.com.GlanceMorningReceiver" android:exported="true"
-            android:label="@string/glance_morning_name">
+            android:label="@string/glance_picker_morning">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_morning_widget" />
         </receiver>
         <receiver android:name="m.azkar.com.GlanceAdhkarReceiver" android:exported="true"
-            android:label="@string/glance_adhkar_name">
+            android:label="@string/glance_picker_adhkar">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_adhkar_widget" />
         </receiver>
         <receiver android:name="m.azkar.com.GlanceQuranReceiver" android:exported="true"
-            android:label="@string/glance_quran_wird">
+            android:label="@string/glance_picker_quran">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_quran_widget" />
         </receiver>

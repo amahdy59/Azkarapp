@@ -51,6 +51,47 @@
         </activity>
         <activity android:name=".WidgetReadingActivity" android:exported="false"
             android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+        <provider android:name=".WidgetPickerInitProvider"
+            android:authorities="${applicationId}.glance-picker-init" android:exported="false" />
+        <activity android:name=".GlanceConfigurationActivity" android:exported="true"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity>
+        <receiver android:name=".GlanceFeasibilityReceiver" android:exported="true" android:label="@string/glance_picker_prayer">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_feasibility_widget" />
+        </receiver>
+        <receiver android:name=".GlanceStripReceiver" android:exported="true" android:label="@string/glance_picker_strip">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_strip_widget" />
+        </receiver>
+        <receiver android:name=".GlanceCountdownReceiver" android:exported="true" android:label="@string/glance_picker_countdown">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_countdown_widget" />
+        </receiver>
+        <receiver android:name=".GlanceMorningReceiver" android:exported="true" android:label="@string/glance_picker_morning">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_morning_widget" />
+        </receiver>
+        <receiver android:name=".GlanceAdhkarReceiver" android:exported="true" android:label="@string/glance_picker_adhkar">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_adhkar_widget" />
+        </receiver>
+        <receiver android:name=".GlanceQuranReceiver" android:exported="true" android:label="@string/glance_picker_quran">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_quran_widget" />
+        </receiver>
+        <receiver android:name=".GlancePrayerRefreshReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="m.azkar.com.WIDGET_TIMETABLE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
         <receiver android:name=".WidgetRefreshReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

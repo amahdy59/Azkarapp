@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/glance_picker_quran_description"
+    android:previewLayout="@layout/glance_picker_quran"
+    android:previewImage="@drawable/glance_picker_quran"
+    android:configure="m.azkar.com.GlanceConfigurationActivity"
+    android:widgetFeatures="reconfigurable"
     android:initialLayout="@layout/glance_default_loading_layout"
     android:minWidth="344dp" android:minHeight="202dp"
     android:targetCellWidth="4" android:targetCellHeight="3"
     android:minResizeWidth="300dp" android:minResizeHeight="180dp"
+    android:maxResizeHeight="280dp"
     android:resizeMode="horizontal|vertical" android:updatePeriodMillis="0"
     android:widgetCategory="home_screen" />

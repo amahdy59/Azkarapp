@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="glance_config_app">حسب التطبيق</string>
+    <string name="glance_config_ar">العربية</string>
+    <string name="glance_config_auto">تلقائي</string>
+    <string name="glance_config_compact">مدمج</string>
+    <string name="glance_config_dark">داكن</string>
+    <string name="glance_config_en">الإنجليزية</string>
+    <string name="glance_config_expanded">موسّع</string>
+    <string name="glance_config_language">لغة الأداة</string>
+    <string name="glance_config_layout">التخطيط</string>
+    <string name="glance_config_light">فاتح</string>
+    <string name="glance_config_midnight">ليلي</string>
+    <string name="glance_config_minimal">مبسّط</string>
+    <string name="glance_config_page">صفحة %1$s</string>
+    <string name="glance_config_prayer">تخصيص بطاقة الصلاة</string>
+    <string name="glance_config_preview_failed">المعاينة غير متاحة. يمكنك حفظ اختياراتك.</string>
+    <string name="glance_config_quran">تخصيص متابعة القرآن</string>
+    <string name="glance_config_sample">معاينة ببيانات تجريبية</string>
+    <string name="glance_config_save">حفظ الأداة</string>
+    <string name="glance_config_save_failed">تعذّر حفظ الأداة. حاول مرة أخرى.</string>
+    <string name="glance_config_saving">جارٍ حفظ الأداة…</string>
+    <string name="glance_config_size">حجم المعاينة</string>
+    <string name="glance_config_theme">المظهر</string>
+    <string name="glance_config_emerald">زمردي</string>
+    <string name="glance_config_ivory">عاجي</string>
+    <string name="glance_config_graphite">غرافيتي</string>
+    <string name="glance_config_amoled">أسود AMOLED</string>
+    <string name="glance_config_material">ألوان النظام</string>
+    <string name="glance_config_adhkar">تخصيص أذكار اليوم</string>
+    <string name="glance_config_countdown">تخصيص العد التنازلي</string>
+    <string name="glance_config_morning">تخصيص الشروق والضحى</string>
+    <string name="glance_config_strip">تخصيص شريط الصلاة</string>
+    <string name="glance_config_appearance">المظهر</string>
+</resources>

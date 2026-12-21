@@ -34,10 +34,7 @@ public class AzkarWidgetsPlugin extends Plugin {
                 return;
             }
             WidgetProvider.refreshAll(getContext());
-            // The optional Glance preview subscribes to this app-scoped debug event.
-            if ((getContext().getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
-                getContext().sendBroadcast(new Intent("m.azkar.com.WIDGET_TIMETABLE_CHANGED").setPackage(getContext().getPackageName()));
-            }
+            getContext().sendBroadcast(new Intent("m.azkar.com.WIDGET_TIMETABLE_CHANGED").setPackage(getContext().getPackageName()));
             call.resolve();
         });
     }
