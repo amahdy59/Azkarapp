@@ -320,6 +320,7 @@ export function packResponsivePrayer(output) {
       "@string/widget_after_prayer",
     ],
   ];
+  const hiddenFromPicker = new Set(["ayah", "prayers", "prayer_countdown", "prayer_rail", "quran"]);
   for (const [
     name,
     initial,
@@ -335,12 +336,13 @@ export function packResponsivePrayer(output) {
     desc,
   ] of providers) {
     const previewImg = `@drawable/widget_picker_preview_${name}`;
+    const hidden = hiddenFromPicker.has(name);
     for (const version of ["xml", "xml-v31"]) {
       const v31 = version === "xml-v31";
       emit(
         `android/app/src/main/res/${version}/widget_${name}.xml`,
         `<?xml version="1.0" encoding="utf-8"?>
-<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:initialLayout="${initial}" android:previewImage="${previewImg}"${v31 ? ` android:previewLayout="${preview}"` : ""} android:minWidth="${minW}" android:minHeight="${minH}" android:minResizeWidth="${minResizeW}" android:minResizeHeight="${minResizeH}"${v31 ? ` android:maxResizeWidth="${maxResizeW}" android:maxResizeHeight="${maxResizeH}"` : ""} android:resizeMode="horizontal|vertical" android:updatePeriodMillis="1800000" android:widgetCategory="home_screen" android:description="${desc}" android:configure="m.azkar.com.WidgetConfigurationActivity"${v31 ? ` android:targetCellWidth="${cols}" android:targetCellHeight="${rows}" android:widgetFeatures="reconfigurable|configuration_optional${name === "ayah" ? "|hide_from_picker" : ""}"` : name === "ayah" ? ' android:widgetFeatures="hide_from_picker"' : ""}/>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:initialLayout="${initial}" android:previewImage="${previewImg}"${v31 ? ` android:previewLayout="${preview}"` : ""} android:minWidth="${minW}" android:minHeight="${minH}" android:minResizeWidth="${minResizeW}" android:minResizeHeight="${minResizeH}"${v31 ? ` android:maxResizeWidth="${maxResizeW}" android:maxResizeHeight="${maxResizeH}"` : ""} android:resizeMode="horizontal|vertical" android:updatePeriodMillis="1800000" android:widgetCategory="home_screen" android:description="${desc}" android:configure="m.azkar.com.WidgetConfigurationActivity"${v31 ? ` android:targetCellWidth="${cols}" android:targetCellHeight="${rows}" android:widgetFeatures="reconfigurable|configuration_optional${hidden ? "|hide_from_picker" : ""}"` : hidden ? ' android:widgetFeatures="hide_from_picker"' : ""}/>
 `,
       );
     }
