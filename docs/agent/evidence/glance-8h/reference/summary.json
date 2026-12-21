@@ -1,13 +1,11 @@
 {
   "cases": 412,
-  "flaggedCases": 15,
-  "findingCounts": {
-    "Clipped line": 48
-  },
+  "flaggedCases": 0,
+  "findingCounts": {},
   "families": {
     "prayer": {
       "cases": 66,
-      "flagged": 2
+      "flagged": 0
     },
     "strip": {
       "cases": 66,
@@ -15,7 +13,7 @@
     },
     "countdown": {
       "cases": 66,
-      "flagged": 1
+      "flagged": 0
     },
     "morning": {
       "cases": 78,
@@ -23,7 +21,7 @@
     },
     "adhkar": {
       "cases": 66,
-      "flagged": 12
+      "flagged": 0
     },
     "quran": {
       "cases": 70,

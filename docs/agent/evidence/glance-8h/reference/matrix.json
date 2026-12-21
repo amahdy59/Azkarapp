@@ -21,13 +21,13 @@
       "text": [
         {
           "value": "Asr",
-          "bounds": [119, 24, 175, 73],
-          "textPx": 36.75
+          "bounds": [115, 19, 178, 73],
+          "textPx": 40.25
         },
         {
           "value": "47 min",
-          "bounds": [91, 73, 203, 122],
-          "textPx": 36.75
+          "bounds": [85, 73, 209, 127],
+          "textPx": 40.25
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -49,13 +49,13 @@
       "text": [
         {
           "value": "Asr",
-          "bounds": [21, 47, 81, 100],
-          "textPx": 39.63750076293945
+          "bounds": [21, 44, 90, 103],
+          "textPx": 44.10000228881836
         },
         {
           "value": "47 min",
-          "bounds": [153, 47, 273, 100],
-          "textPx": 39.63750076293945
+          "bounds": [137, 44, 273, 103],
+          "textPx": 44.10000228881836
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -77,13 +77,13 @@
       "text": [
         {
           "value": "Asr",
-          "bounds": [21, 45, 86, 102],
-          "textPx": 42.52499771118164
+          "bounds": [21, 42, 93, 104],
+          "textPx": 46.20000076293945
         },
         {
           "value": "47 min",
-          "bounds": [144, 45, 273, 102],
-          "textPx": 42.52499771118164
+          "bounds": [132, 42, 273, 104],
+          "textPx": 46.20000076293945
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -105,13 +105,13 @@
       "text": [
         {
           "value": "Asr",
-          "bounds": [21, 42, 93, 104],
-          "textPx": 46.375
+          "bounds": [21, 40, 97, 106],
+          "textPx": 49
         },
         {
           "value": "47 min",
-          "bounds": [132, 42, 273, 104],
-          "textPx": 46.375
+          "bounds": [123, 40, 273, 106],
+          "textPx": 49
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -222,17 +222,17 @@
       "text": [
         {
           "value": "Asr",
-          "bounds": [21, 33, 90, 92],
-          "textPx": 44.10000228881836
+          "bounds": [21, 29, 93, 92],
+          "textPx": 46.900001525878906
         },
         {
           "value": "47 min",
-          "bounds": [21, 92, 157, 151],
-          "textPx": 44.10000228881836
+          "bounds": [21, 92, 162, 155],
+          "textPx": 46.900001525878906
         },
         {
           "value": "2:54 PM",
-          "bounds": [21, 151, 145, 198],
+          "bounds": [21, 155, 145, 202],
           "textPx": 34.64999771118164
         }
       ],
@@ -255,13 +255,13 @@
       "text": [
         {
           "value": "Asr",
-          "bounds": [21, 53, 93, 115],
-          "textPx": 46.20000076293945
+          "bounds": [21, 49, 96, 115],
+          "textPx": 48.29999923706055
         },
         {
           "value": "47 min",
-          "bounds": [21, 115, 162, 177],
-          "textPx": 46.20000076293945
+          "bounds": [21, 115, 171, 181],
+          "textPx": 48.29999923706055
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -283,13 +283,13 @@
       "text": [
         {
           "value": "Asr",
-          "bounds": [21, 84, 93, 146],
-          "textPx": 46.375
+          "bounds": [21, 82, 99, 149],
+          "textPx": 50.166664123535156
         },
         {
           "value": "47 min",
-          "bounds": [363, 84, 504, 146],
-          "textPx": 46.375
+          "bounds": [350, 82, 504, 149],
+          "textPx": 50.166664123535156
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -311,13 +311,13 @@
       "text": [
         {
           "value": "Asr",
-          "bounds": [21, 79, 105, 152],
-          "textPx": 54.77499771118164
+          "bounds": [21, 76, 111, 154],
+          "textPx": 58.56666564941406
         },
         {
           "value": "47 min",
-          "bounds": [338, 79, 504, 152],
-          "textPx": 54.77499771118164
+          "bounds": [326, 76, 504, 154],
+          "textPx": 58.56666564941406
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -339,13 +339,13 @@
       "text": [
         {
           "value": "Asr",
-          "bounds": [21, 75, 114, 156],
-          "textPx": 60.375
+          "bounds": [21, 72, 120, 158],
+          "textPx": 64.16667175292969
         },
         {
           "value": "47 min",
-          "bounds": [319, 75, 504, 156],
-          "textPx": 60.375
+          "bounds": [306, 72, 504, 158],
+          "textPx": 64.16667175292969
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -367,77 +367,55 @@
       "text": [
         {
           "value": "Next Asr",
-          "bounds": [28, 53, 219, 119],
+          "bounds": [28, 46, 219, 112],
           "textPx": 49
         },
         {
           "value": "2:54 PM",
-          "bounds": [28, 132, 160, 181],
+          "bounds": [28, 125, 160, 174],
           "textPx": 36.75
         },
         {
           "value": "47 min",
-          "bounds": [401, 119, 574, 195],
+          "bounds": [401, 112, 574, 188],
           "textPx": 56
         },
         {
-          "value": "Fajr",
-          "bounds": [61, 294, 104, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "5:12",
-          "bounds": [51, 330, 114, 373],
-          "textPx": 31.5
-        },
-        {
           "value": "Dhuhr",
-          "bounds": [155, 287, 227, 323],
-          "textPx": 26.25
+          "bounds": [71, 280, 167, 327],
+          "textPx": 35
         },
         {
-          "value": "12:05",
-          "bounds": [151, 323, 232, 366],
-          "textPx": 31.5
+          "value": "12:05 PM",
+          "bounds": [42, 327, 195, 374],
+          "textPx": 35
         },
         {
           "value": "Asr",
-          "bounds": [280, 294, 320, 330],
-          "textPx": 26.25
+          "bounds": [273, 287, 328, 334],
+          "textPx": 35
         },
         {
-          "value": "2:54",
-          "bounds": [269, 330, 332, 373],
-          "textPx": 31.5
+          "value": "2:54 PM",
+          "bounds": [234, 334, 367, 381],
+          "textPx": 35
         },
         {
           "value": "Maghrib",
-          "bounds": [361, 294, 457, 330],
-          "textPx": 26.25
+          "bounds": [418, 287, 548, 334],
+          "textPx": 35
         },
         {
-          "value": "5:01",
-          "bounds": [378, 330, 441, 373],
-          "textPx": 31.5
-        },
-        {
-          "value": "Isha",
-          "bounds": [495, 294, 543, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "6:33",
-          "bounds": [487, 330, 550, 373],
-          "textPx": 31.5
+          "value": "5:01 PM",
+          "bounds": [416, 334, 549, 381],
+          "textPx": 35
         }
       ],
       "summaries": [
         "Next prayer Asr at 2:54 PM, 47 min remaining",
-        "Fajr, 5:12 AM",
-        "Dhuhr, 12:05 PM",
-        "Asr, 2:54 PM",
-        "Maghrib, 5:01 PM",
-        "Isha, 6:33 PM"
+        "Dhuhr, 12:05 PM, current prayer",
+        "Asr, 2:54 PM, next prayer",
+        "Maghrib, 5:01 PM"
       ],
       "findings": []
     },
@@ -457,17 +435,17 @@
       "text": [
         {
           "value": "Asr",
-          "bounds": [21, 138, 90, 197],
-          "textPx": 44.10000228881836
+          "bounds": [21, 134, 93, 197],
+          "textPx": 46.900001525878906
         },
         {
           "value": "47 min",
-          "bounds": [21, 197, 157, 256],
-          "textPx": 44.10000228881836
+          "bounds": [21, 197, 162, 260],
+          "textPx": 46.900001525878906
         },
         {
           "value": "2:54 PM",
-          "bounds": [21, 256, 145, 303],
+          "bounds": [21, 260, 145, 307],
           "textPx": 34.64999771118164
         }
       ],
@@ -490,17 +468,17 @@
       "text": [
         {
           "value": "Asr",
-          "bounds": [21, 133, 93, 195],
-          "textPx": 46.20000076293945
+          "bounds": [21, 129, 96, 195],
+          "textPx": 48.29999923706055
         },
         {
           "value": "47 min",
-          "bounds": [21, 195, 162, 257],
-          "textPx": 46.20000076293945
+          "bounds": [21, 195, 171, 261],
+          "textPx": 48.29999923706055
         },
         {
           "value": "2:54 PM",
-          "bounds": [21, 257, 157, 308],
+          "bounds": [21, 261, 157, 312],
           "textPx": 37.79999923706055
         }
       ],
@@ -523,17 +501,17 @@
       "text": [
         {
           "value": "Asr",
-          "bounds": [21, 126, 97, 192],
-          "textPx": 49
+          "bounds": [21, 125, 99, 192],
+          "textPx": 50.166664123535156
         },
         {
           "value": "47 min",
-          "bounds": [21, 192, 171, 258],
-          "textPx": 49
+          "bounds": [21, 192, 175, 259],
+          "textPx": 50.166664123535156
         },
         {
           "value": "2:54 PM",
-          "bounds": [21, 258, 177, 315],
+          "bounds": [21, 259, 177, 316],
           "textPx": 42
         }
       ],
@@ -556,17 +534,17 @@
       "text": [
         {
           "value": "Asr",
-          "bounds": [21, 110, 109, 187],
-          "textPx": 57.39999771118164
+          "bounds": [21, 109, 111, 187],
+          "textPx": 58.56666564941406
         },
         {
           "value": "47 min",
-          "bounds": [21, 187, 197, 264],
-          "textPx": 57.39999771118164
+          "bounds": [21, 187, 199, 265],
+          "textPx": 58.56666564941406
         },
         {
           "value": "2:54 PM",
-          "bounds": [21, 264, 198, 330],
+          "bounds": [21, 265, 198, 331],
           "textPx": 48.29999923706055
         }
       ],
@@ -589,17 +567,17 @@
       "text": [
         {
           "value": "Asr",
-          "bounds": [21, 100, 118, 185],
-          "textPx": 63
+          "bounds": [21, 99, 120, 185],
+          "textPx": 64.16667175292969
         },
         {
           "value": "47 min",
-          "bounds": [21, 185, 216, 270],
-          "textPx": 63
+          "bounds": [21, 185, 219, 271],
+          "textPx": 64.16667175292969
         },
         {
           "value": "2:54 PM",
-          "bounds": [21, 270, 212, 341],
+          "bounds": [21, 271, 212, 342],
           "textPx": 52.5
         }
       ],
@@ -622,77 +600,55 @@
       "text": [
         {
           "value": "Next Asr",
-          "bounds": [28, 53, 219, 119],
+          "bounds": [28, 46, 219, 112],
           "textPx": 49
         },
         {
           "value": "2:54 PM",
-          "bounds": [28, 132, 160, 181],
+          "bounds": [28, 125, 160, 174],
           "textPx": 36.75
         },
         {
           "value": "47 min",
-          "bounds": [401, 119, 574, 195],
+          "bounds": [401, 112, 574, 188],
           "textPx": 56
         },
         {
-          "value": "Fajr",
-          "bounds": [61, 294, 104, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "5:12",
-          "bounds": [51, 330, 114, 373],
-          "textPx": 31.5
-        },
-        {
           "value": "Dhuhr",
-          "bounds": [155, 287, 227, 323],
-          "textPx": 26.25
+          "bounds": [71, 280, 167, 327],
+          "textPx": 35
         },
         {
-          "value": "12:05",
-          "bounds": [151, 323, 232, 366],
-          "textPx": 31.5
+          "value": "12:05 PM",
+          "bounds": [42, 327, 195, 374],
+          "textPx": 35
         },
         {
           "value": "Asr",
-          "bounds": [280, 294, 320, 330],
-          "textPx": 26.25
+          "bounds": [273, 287, 328, 334],
+          "textPx": 35
         },
         {
-          "value": "2:54",
-          "bounds": [269, 330, 332, 373],
-          "textPx": 31.5
+          "value": "2:54 PM",
+          "bounds": [234, 334, 367, 381],
+          "textPx": 35
         },
         {
           "value": "Maghrib",
-          "bounds": [361, 294, 457, 330],
-          "textPx": 26.25
+          "bounds": [418, 287, 548, 334],
+          "textPx": 35
         },
         {
-          "value": "5:01",
-          "bounds": [378, 330, 441, 373],
-          "textPx": 31.5
-        },
-        {
-          "value": "Isha",
-          "bounds": [495, 294, 543, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "6:33",
-          "bounds": [487, 330, 550, 373],
-          "textPx": 31.5
+          "value": "5:01 PM",
+          "bounds": [416, 334, 549, 381],
+          "textPx": 35
         }
       ],
       "summaries": [
         "Next prayer Asr at 2:54 PM, 47 min remaining",
-        "Fajr, 5:12 AM",
-        "Dhuhr, 12:05 PM",
-        "Asr, 2:54 PM",
-        "Maghrib, 5:01 PM",
-        "Isha, 6:33 PM"
+        "Dhuhr, 12:05 PM, current prayer",
+        "Asr, 2:54 PM, next prayer",
+        "Maghrib, 5:01 PM"
       ],
       "findings": []
     },
@@ -712,77 +668,55 @@
       "text": [
         {
           "value": "Next Asr",
-          "bounds": [28, 53, 219, 119],
+          "bounds": [28, 46, 219, 112],
           "textPx": 49
         },
         {
           "value": "2:54 PM",
-          "bounds": [28, 132, 160, 181],
+          "bounds": [28, 125, 160, 174],
           "textPx": 36.75
         },
         {
           "value": "47 min",
-          "bounds": [401, 119, 574, 195],
+          "bounds": [401, 112, 574, 188],
           "textPx": 56
         },
         {
-          "value": "Fajr",
-          "bounds": [61, 294, 104, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "5:12",
-          "bounds": [51, 330, 114, 373],
-          "textPx": 31.5
-        },
-        {
           "value": "Dhuhr",
-          "bounds": [155, 287, 227, 323],
-          "textPx": 26.25
+          "bounds": [71, 280, 167, 327],
+          "textPx": 35
         },
         {
-          "value": "12:05",
-          "bounds": [151, 323, 232, 366],
-          "textPx": 31.5
+          "value": "12:05 PM",
+          "bounds": [42, 327, 195, 374],
+          "textPx": 35
         },
         {
           "value": "Asr",
-          "bounds": [280, 294, 320, 330],
-          "textPx": 26.25
+          "bounds": [273, 287, 328, 334],
+          "textPx": 35
         },
         {
-          "value": "2:54",
-          "bounds": [269, 330, 332, 373],
-          "textPx": 31.5
+          "value": "2:54 PM",
+          "bounds": [234, 334, 367, 381],
+          "textPx": 35
         },
         {
           "value": "Maghrib",
-          "bounds": [361, 294, 457, 330],
-          "textPx": 26.25
+          "bounds": [418, 287, 548, 334],
+          "textPx": 35
         },
         {
-          "value": "5:01",
-          "bounds": [378, 330, 441, 373],
-          "textPx": 31.5
-        },
-        {
-          "value": "Isha",
-          "bounds": [495, 294, 543, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "6:33",
-          "bounds": [487, 330, 550, 373],
-          "textPx": 31.5
+          "value": "5:01 PM",
+          "bounds": [416, 334, 549, 381],
+          "textPx": 35
         }
       ],
       "summaries": [
         "Next prayer Asr at 2:54 PM, 47 min remaining",
-        "Fajr, 5:12 AM",
-        "Dhuhr, 12:05 PM",
-        "Asr, 2:54 PM",
-        "Maghrib, 5:01 PM",
-        "Isha, 6:33 PM"
+        "Dhuhr, 12:05 PM, current prayer",
+        "Asr, 2:54 PM, next prayer",
+        "Maghrib, 5:01 PM"
       ],
       "findings": []
     },
@@ -802,77 +736,55 @@
       "text": [
         {
           "value": "Next Asr",
-          "bounds": [28, 53, 219, 119],
+          "bounds": [28, 46, 219, 112],
           "textPx": 49
         },
         {
           "value": "2:54 PM",
-          "bounds": [28, 132, 160, 181],
+          "bounds": [28, 125, 160, 174],
           "textPx": 36.75
         },
         {
           "value": "47 min",
-          "bounds": [401, 119, 574, 195],
+          "bounds": [401, 112, 574, 188],
           "textPx": 56
         },
         {
-          "value": "Fajr",
-          "bounds": [61, 294, 104, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "5:12",
-          "bounds": [51, 330, 114, 373],
-          "textPx": 31.5
-        },
-        {
           "value": "Dhuhr",
-          "bounds": [155, 287, 227, 323],
-          "textPx": 26.25
+          "bounds": [71, 280, 167, 327],
+          "textPx": 35
         },
         {
-          "value": "12:05",
-          "bounds": [151, 323, 232, 366],
-          "textPx": 31.5
+          "value": "12:05 PM",
+          "bounds": [42, 327, 195, 374],
+          "textPx": 35
         },
         {
           "value": "Asr",
-          "bounds": [280, 294, 320, 330],
-          "textPx": 26.25
+          "bounds": [273, 287, 328, 334],
+          "textPx": 35
         },
         {
-          "value": "2:54",
-          "bounds": [269, 330, 332, 373],
-          "textPx": 31.5
+          "value": "2:54 PM",
+          "bounds": [234, 334, 367, 381],
+          "textPx": 35
         },
         {
           "value": "Maghrib",
-          "bounds": [361, 294, 457, 330],
-          "textPx": 26.25
+          "bounds": [418, 287, 548, 334],
+          "textPx": 35
         },
         {
-          "value": "5:01",
-          "bounds": [378, 330, 441, 373],
-          "textPx": 31.5
-        },
-        {
-          "value": "Isha",
-          "bounds": [495, 294, 543, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "6:33",
-          "bounds": [487, 330, 550, 373],
-          "textPx": 31.5
+          "value": "5:01 PM",
+          "bounds": [416, 334, 549, 381],
+          "textPx": 35
         }
       ],
       "summaries": [
         "Next prayer Asr at 2:54 PM, 47 min remaining",
-        "Fajr, 5:12 AM",
-        "Dhuhr, 12:05 PM",
-        "Asr, 2:54 PM",
-        "Maghrib, 5:01 PM",
-        "Isha, 6:33 PM"
+        "Dhuhr, 12:05 PM, current prayer",
+        "Asr, 2:54 PM, next prayer",
+        "Maghrib, 5:01 PM"
       ],
       "findings": []
     },
@@ -892,77 +804,55 @@
       "text": [
         {
           "value": "Next Asr",
-          "bounds": [28, 53, 219, 119],
+          "bounds": [28, 46, 219, 112],
           "textPx": 49
         },
         {
           "value": "2:54 PM",
-          "bounds": [28, 132, 160, 181],
+          "bounds": [28, 125, 160, 174],
           "textPx": 36.75
         },
         {
           "value": "47 min",
-          "bounds": [401, 119, 574, 195],
+          "bounds": [401, 112, 574, 188],
           "textPx": 56
         },
         {
-          "value": "Fajr",
-          "bounds": [61, 294, 104, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "5:12",
-          "bounds": [51, 330, 114, 373],
-          "textPx": 31.5
-        },
-        {
           "value": "Dhuhr",
-          "bounds": [155, 287, 227, 323],
-          "textPx": 26.25
+          "bounds": [71, 280, 167, 327],
+          "textPx": 35
         },
         {
-          "value": "12:05",
-          "bounds": [151, 323, 232, 366],
-          "textPx": 31.5
+          "value": "12:05 PM",
+          "bounds": [42, 327, 195, 374],
+          "textPx": 35
         },
         {
           "value": "Asr",
-          "bounds": [280, 294, 320, 330],
-          "textPx": 26.25
+          "bounds": [273, 287, 328, 334],
+          "textPx": 35
         },
         {
-          "value": "2:54",
-          "bounds": [269, 330, 332, 373],
-          "textPx": 31.5
+          "value": "2:54 PM",
+          "bounds": [234, 334, 367, 381],
+          "textPx": 35
         },
         {
           "value": "Maghrib",
-          "bounds": [361, 294, 457, 330],
-          "textPx": 26.25
+          "bounds": [418, 287, 548, 334],
+          "textPx": 35
         },
         {
-          "value": "5:01",
-          "bounds": [378, 330, 441, 373],
-          "textPx": 31.5
-        },
-        {
-          "value": "Isha",
-          "bounds": [495, 294, 543, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "6:33",
-          "bounds": [487, 330, 550, 373],
-          "textPx": 31.5
+          "value": "5:01 PM",
+          "bounds": [416, 334, 549, 381],
+          "textPx": 35
         }
       ],
       "summaries": [
         "Next prayer Asr at 2:54 PM, 47 min remaining",
-        "Fajr, 5:12 AM",
-        "Dhuhr, 12:05 PM",
-        "Asr, 2:54 PM",
-        "Maghrib, 5:01 PM",
-        "Isha, 6:33 PM"
+        "Dhuhr, 12:05 PM, current prayer",
+        "Asr, 2:54 PM, next prayer",
+        "Maghrib, 5:01 PM"
       ],
       "findings": []
     },
@@ -982,77 +872,55 @@
       "text": [
         {
           "value": "Next Asr",
-          "bounds": [28, 53, 219, 119],
+          "bounds": [28, 46, 219, 112],
           "textPx": 49
         },
         {
           "value": "2:54 PM",
-          "bounds": [28, 132, 160, 181],
+          "bounds": [28, 125, 160, 174],
           "textPx": 36.75
         },
         {
           "value": "47 min",
-          "bounds": [401, 119, 574, 195],
+          "bounds": [401, 112, 574, 188],
           "textPx": 56
         },
         {
-          "value": "Fajr",
-          "bounds": [61, 294, 104, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "5:12",
-          "bounds": [51, 330, 114, 373],
-          "textPx": 31.5
-        },
-        {
           "value": "Dhuhr",
-          "bounds": [155, 287, 227, 323],
-          "textPx": 26.25
+          "bounds": [71, 280, 167, 327],
+          "textPx": 35
         },
         {
-          "value": "12:05",
-          "bounds": [151, 323, 232, 366],
-          "textPx": 31.5
+          "value": "12:05 PM",
+          "bounds": [42, 327, 195, 374],
+          "textPx": 35
         },
         {
           "value": "Asr",
-          "bounds": [280, 294, 320, 330],
-          "textPx": 26.25
+          "bounds": [273, 287, 328, 334],
+          "textPx": 35
         },
         {
-          "value": "2:54",
-          "bounds": [269, 330, 332, 373],
-          "textPx": 31.5
+          "value": "2:54 PM",
+          "bounds": [234, 334, 367, 381],
+          "textPx": 35
         },
         {
           "value": "Maghrib",
-          "bounds": [361, 294, 457, 330],
-          "textPx": 26.25
+          "bounds": [418, 287, 548, 334],
+          "textPx": 35
         },
         {
-          "value": "5:01",
-          "bounds": [378, 330, 441, 373],
-          "textPx": 31.5
-        },
-        {
-          "value": "Isha",
-          "bounds": [495, 294, 543, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "6:33",
-          "bounds": [487, 330, 550, 373],
-          "textPx": 31.5
+          "value": "5:01 PM",
+          "bounds": [416, 334, 549, 381],
+          "textPx": 35
         }
       ],
       "summaries": [
         "Next prayer Asr at 2:54 PM, 47 min remaining",
-        "Fajr, 5:12 AM",
-        "Dhuhr, 12:05 PM",
-        "Asr, 2:54 PM",
-        "Maghrib, 5:01 PM",
-        "Isha, 6:33 PM"
+        "Dhuhr, 12:05 PM, current prayer",
+        "Asr, 2:54 PM, next prayer",
+        "Maghrib, 5:01 PM"
       ],
       "findings": []
     },
@@ -1072,77 +940,55 @@
       "text": [
         {
           "value": "Next Asr",
-          "bounds": [28, 53, 219, 119],
+          "bounds": [28, 46, 219, 112],
           "textPx": 49
         },
         {
           "value": "2:54 PM",
-          "bounds": [28, 132, 160, 181],
+          "bounds": [28, 125, 160, 174],
           "textPx": 36.75
         },
         {
           "value": "47 min",
-          "bounds": [401, 119, 574, 195],
+          "bounds": [401, 112, 574, 188],
           "textPx": 56
         },
         {
-          "value": "Fajr",
-          "bounds": [61, 294, 104, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "5:12",
-          "bounds": [51, 330, 114, 373],
-          "textPx": 31.5
-        },
-        {
           "value": "Dhuhr",
-          "bounds": [155, 287, 227, 323],
-          "textPx": 26.25
+          "bounds": [71, 280, 167, 327],
+          "textPx": 35
         },
         {
-          "value": "12:05",
-          "bounds": [151, 323, 232, 366],
-          "textPx": 31.5
+          "value": "12:05 PM",
+          "bounds": [42, 327, 195, 374],
+          "textPx": 35
         },
         {
           "value": "Asr",
-          "bounds": [280, 294, 320, 330],
-          "textPx": 26.25
+          "bounds": [273, 287, 328, 334],
+          "textPx": 35
         },
         {
-          "value": "2:54",
-          "bounds": [269, 330, 332, 373],
-          "textPx": 31.5
+          "value": "2:54 PM",
+          "bounds": [234, 334, 367, 381],
+          "textPx": 35
         },
         {
           "value": "Maghrib",
-          "bounds": [361, 294, 457, 330],
-          "textPx": 26.25
+          "bounds": [418, 287, 548, 334],
+          "textPx": 35
         },
         {
-          "value": "5:01",
-          "bounds": [378, 330, 441, 373],
-          "textPx": 31.5
-        },
-        {
-          "value": "Isha",
-          "bounds": [495, 294, 543, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "6:33",
-          "bounds": [487, 330, 550, 373],
-          "textPx": 31.5
+          "value": "5:01 PM",
+          "bounds": [416, 334, 549, 381],
+          "textPx": 35
         }
       ],
       "summaries": [
         "Next prayer Asr at 2:54 PM, 47 min remaining",
-        "Fajr, 5:12 AM",
-        "Dhuhr, 12:05 PM",
-        "Asr, 2:54 PM",
-        "Maghrib, 5:01 PM",
-        "Isha, 6:33 PM"
+        "Dhuhr, 12:05 PM, current prayer",
+        "Asr, 2:54 PM, next prayer",
+        "Maghrib, 5:01 PM"
       ],
       "findings": []
     },
@@ -1162,77 +1008,55 @@
       "text": [
         {
           "value": "Next Asr",
-          "bounds": [28, 53, 219, 119],
+          "bounds": [28, 46, 219, 112],
           "textPx": 49
         },
         {
           "value": "2:54 PM",
-          "bounds": [28, 132, 160, 181],
+          "bounds": [28, 125, 160, 174],
           "textPx": 36.75
         },
         {
           "value": "47 min",
-          "bounds": [401, 119, 574, 195],
+          "bounds": [401, 112, 574, 188],
           "textPx": 56
         },
         {
-          "value": "Fajr",
-          "bounds": [61, 294, 104, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "5:12",
-          "bounds": [51, 330, 114, 373],
-          "textPx": 31.5
-        },
-        {
           "value": "Dhuhr",
-          "bounds": [155, 287, 227, 323],
-          "textPx": 26.25
+          "bounds": [71, 280, 167, 327],
+          "textPx": 35
         },
         {
-          "value": "12:05",
-          "bounds": [151, 323, 232, 366],
-          "textPx": 31.5
+          "value": "12:05 PM",
+          "bounds": [42, 327, 195, 374],
+          "textPx": 35
         },
         {
           "value": "Asr",
-          "bounds": [280, 294, 320, 330],
-          "textPx": 26.25
+          "bounds": [273, 287, 328, 334],
+          "textPx": 35
         },
         {
-          "value": "2:54",
-          "bounds": [269, 330, 332, 373],
-          "textPx": 31.5
+          "value": "2:54 PM",
+          "bounds": [234, 334, 367, 381],
+          "textPx": 35
         },
         {
           "value": "Maghrib",
-          "bounds": [361, 294, 457, 330],
-          "textPx": 26.25
+          "bounds": [418, 287, 548, 334],
+          "textPx": 35
         },
         {
-          "value": "5:01",
-          "bounds": [378, 330, 441, 373],
-          "textPx": 31.5
-        },
-        {
-          "value": "Isha",
-          "bounds": [495, 294, 543, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "6:33",
-          "bounds": [487, 330, 550, 373],
-          "textPx": 31.5
+          "value": "5:01 PM",
+          "bounds": [416, 334, 549, 381],
+          "textPx": 35
         }
       ],
       "summaries": [
         "Next prayer Asr at 2:54 PM, 47 min remaining",
-        "Fajr, 5:12 AM",
-        "Dhuhr, 12:05 PM",
-        "Asr, 2:54 PM",
-        "Maghrib, 5:01 PM",
-        "Isha, 6:33 PM"
+        "Dhuhr, 12:05 PM, current prayer",
+        "Asr, 2:54 PM, next prayer",
+        "Maghrib, 5:01 PM"
       ],
       "findings": []
     },
@@ -1252,77 +1076,55 @@
       "text": [
         {
           "value": "Next Asr",
-          "bounds": [28, 53, 219, 119],
+          "bounds": [28, 46, 219, 112],
           "textPx": 49
         },
         {
           "value": "2:54 PM",
-          "bounds": [28, 132, 160, 181],
+          "bounds": [28, 125, 160, 174],
           "textPx": 36.75
         },
         {
           "value": "47 min",
-          "bounds": [401, 119, 574, 195],
+          "bounds": [401, 112, 574, 188],
           "textPx": 56
         },
         {
-          "value": "Fajr",
-          "bounds": [61, 294, 104, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "5:12",
-          "bounds": [51, 330, 114, 373],
-          "textPx": 31.5
-        },
-        {
           "value": "Dhuhr",
-          "bounds": [155, 287, 227, 323],
-          "textPx": 26.25
+          "bounds": [71, 280, 167, 327],
+          "textPx": 35
         },
         {
-          "value": "12:05",
-          "bounds": [151, 323, 232, 366],
-          "textPx": 31.5
+          "value": "12:05 PM",
+          "bounds": [42, 327, 195, 374],
+          "textPx": 35
         },
         {
           "value": "Asr",
-          "bounds": [280, 294, 320, 330],
-          "textPx": 26.25
+          "bounds": [273, 287, 328, 334],
+          "textPx": 35
         },
         {
-          "value": "2:54",
-          "bounds": [269, 330, 332, 373],
-          "textPx": 31.5
+          "value": "2:54 PM",
+          "bounds": [234, 334, 367, 381],
+          "textPx": 35
         },
         {
           "value": "Maghrib",
-          "bounds": [361, 294, 457, 330],
-          "textPx": 26.25
+          "bounds": [418, 287, 548, 334],
+          "textPx": 35
         },
         {
-          "value": "5:01",
-          "bounds": [378, 330, 441, 373],
-          "textPx": 31.5
-        },
-        {
-          "value": "Isha",
-          "bounds": [495, 294, 543, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "6:33",
-          "bounds": [487, 330, 550, 373],
-          "textPx": 31.5
+          "value": "5:01 PM",
+          "bounds": [416, 334, 549, 381],
+          "textPx": 35
         }
       ],
       "summaries": [
         "Next prayer Asr at 2:54 PM, 47 min remaining",
-        "Fajr, 5:12 AM",
-        "Dhuhr, 12:05 PM",
-        "Asr, 2:54 PM",
-        "Maghrib, 5:01 PM",
-        "Isha, 6:33 PM"
+        "Dhuhr, 12:05 PM, current prayer",
+        "Asr, 2:54 PM, next prayer",
+        "Maghrib, 5:01 PM"
       ],
       "findings": []
     },
@@ -1342,13 +1144,13 @@
       "text": [
         {
           "value": "Asr",
-          "bounds": [21, 84, 93, 146],
-          "textPx": 46.375
+          "bounds": [21, 82, 99, 149],
+          "textPx": 50.166664123535156
         },
         {
           "value": "47 min",
-          "bounds": [363, 84, 504, 146],
-          "textPx": 46.375
+          "bounds": [350, 82, 504, 149],
+          "textPx": 50.166664123535156
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -1436,62 +1238,40 @@
         },
         {
           "value": "Fajr",
-          "bounds": [60, 294, 105, 330],
-          "textPx": 26.25
+          "bounds": [89, 287, 149, 334],
+          "textPx": 35
         },
         {
-          "value": "5:12",
-          "bounds": [51, 330, 114, 373],
-          "textPx": 31.5
+          "value": "5:12 AM",
+          "bounds": [52, 334, 186, 381],
+          "textPx": 35
         },
         {
           "value": "Dhuhr",
-          "bounds": [157, 294, 225, 330],
-          "textPx": 26.25
+          "bounds": [255, 287, 347, 334],
+          "textPx": 35
         },
         {
-          "value": "12:05",
-          "bounds": [151, 330, 232, 373],
-          "textPx": 31.5
+          "value": "12:05 PM",
+          "bounds": [224, 334, 377, 381],
+          "textPx": 35
         },
         {
           "value": "Asr",
-          "bounds": [281, 294, 320, 330],
-          "textPx": 26.25
+          "bounds": [456, 287, 509, 334],
+          "textPx": 35
         },
         {
-          "value": "2:54",
-          "bounds": [269, 330, 332, 373],
-          "textPx": 31.5
-        },
-        {
-          "value": "Maghrib",
-          "bounds": [361, 294, 457, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "5:01",
-          "bounds": [378, 330, 441, 373],
-          "textPx": 31.5
-        },
-        {
-          "value": "Isha",
-          "bounds": [494, 287, 544, 323],
-          "textPx": 26.25
-        },
-        {
-          "value": "6:33",
-          "bounds": [487, 323, 550, 366],
-          "textPx": 31.5
+          "value": "2:54 PM",
+          "bounds": [416, 334, 549, 381],
+          "textPx": 35
         }
       ],
       "summaries": [
         "Next prayer Fajr at 5:12 AM, 10h 12m remaining",
-        "Fajr, 5:12 AM",
+        "Fajr, 5:12 AM, next prayer",
         "Dhuhr, 12:05 PM",
-        "Asr, 2:54 PM",
-        "Maghrib, 5:01 PM",
-        "Isha, 6:33 PM"
+        "Asr, 2:54 PM"
       ],
       "findings": []
     },
@@ -1511,17 +1291,17 @@
       "text": [
         {
           "value": "Fajr",
-          "bounds": [21, 100, 128, 185],
-          "textPx": 63
+          "bounds": [21, 99, 129, 185],
+          "textPx": 64.16667175292969
         },
         {
           "value": "10h 12m",
-          "bounds": [21, 185, 271, 270],
-          "textPx": 63
+          "bounds": [21, 185, 276, 271],
+          "textPx": 64.16667175292969
         },
         {
           "value": "5:12 AM",
-          "bounds": [21, 270, 213, 341],
+          "bounds": [21, 271, 213, 342],
           "textPx": 52.5
         }
       ],
@@ -1559,62 +1339,40 @@
         },
         {
           "value": "Fajr",
-          "bounds": [60, 294, 105, 330],
-          "textPx": 26.25
+          "bounds": [89, 287, 149, 334],
+          "textPx": 35
         },
         {
-          "value": "5:12",
-          "bounds": [51, 330, 114, 373],
-          "textPx": 31.5
+          "value": "5:12 AM",
+          "bounds": [52, 334, 186, 381],
+          "textPx": 35
         },
         {
           "value": "Dhuhr",
-          "bounds": [157, 294, 225, 330],
-          "textPx": 26.25
+          "bounds": [255, 287, 347, 334],
+          "textPx": 35
         },
         {
-          "value": "12:05",
-          "bounds": [151, 330, 232, 373],
-          "textPx": 31.5
+          "value": "12:05 PM",
+          "bounds": [224, 334, 377, 381],
+          "textPx": 35
         },
         {
           "value": "Asr",
-          "bounds": [281, 294, 320, 330],
-          "textPx": 26.25
+          "bounds": [456, 287, 509, 334],
+          "textPx": 35
         },
         {
-          "value": "2:54",
-          "bounds": [269, 330, 332, 373],
-          "textPx": 31.5
-        },
-        {
-          "value": "Maghrib",
-          "bounds": [361, 294, 457, 330],
-          "textPx": 26.25
-        },
-        {
-          "value": "5:01",
-          "bounds": [378, 330, 441, 373],
-          "textPx": 31.5
-        },
-        {
-          "value": "Isha",
-          "bounds": [494, 287, 544, 323],
-          "textPx": 26.25
-        },
-        {
-          "value": "6:33",
-          "bounds": [487, 323, 550, 366],
-          "textPx": 31.5
+          "value": "2:54 PM",
+          "bounds": [416, 334, 549, 381],
+          "textPx": 35
         }
       ],
       "summaries": [
         "Next prayer Fajr at 5:12 AM, 5h 22m remaining",
-        "Fajr, 5:12 AM",
+        "Fajr, 5:12 AM, next prayer",
         "Dhuhr, 12:05 PM",
-        "Asr, 2:54 PM",
-        "Maghrib, 5:01 PM",
-        "Isha, 6:33 PM"
+        "Asr, 2:54 PM"
       ],
       "findings": []
     },
@@ -1634,17 +1392,17 @@
       "text": [
         {
           "value": "Fajr",
-          "bounds": [21, 100, 128, 185],
-          "textPx": 63
+          "bounds": [21, 99, 129, 185],
+          "textPx": 64.16667175292969
         },
         {
           "value": "5h 22m",
-          "bounds": [21, 185, 235, 270],
-          "textPx": 63
+          "bounds": [21, 185, 239, 271],
+          "textPx": 64.16667175292969
         },
         {
           "value": "5:12 AM",
-          "bounds": [21, 270, 213, 341],
+          "bounds": [21, 271, 213, 342],
           "textPx": 52.5
         }
       ],
@@ -1667,17 +1425,17 @@
       "text": [
         {
           "value": "العصر",
-          "bounds": [107, 14, 187, 76],
-          "textPx": 36.75
+          "bounds": [112, 19, 182, 73],
+          "textPx": 31.5
         },
         {
           "value": "٤٧ دقيقة",
-          "bounds": [87, 76, 207, 138],
-          "textPx": 36.75
+          "bounds": [95, 73, 198, 127],
+          "textPx": 31.5
         }
       ],
       "summaries": ["الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة"],
-      "findings": ["Clipped line: ٤٧ دقيقة"]
+      "findings": []
     },
     {
       "id": "prayer-ar-168x84-115-midnight-auto-normal",
@@ -1695,13 +1453,13 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [21, 40, 152, 107],
-          "textPx": 39.63750076293945
+          "bounds": [21, 38, 158, 108],
+          "textPx": 41.125
         },
         {
           "value": "العصر",
-          "bounds": [187, 40, 273, 107],
-          "textPx": 39.63750076293945
+          "bounds": [181, 38, 273, 108],
+          "textPx": 41.125
         }
       ],
       "summaries": ["الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة"],
@@ -1751,13 +1509,13 @@
       "text": [
         {
           "value": "٤٧ د",
-          "bounds": [21, 34, 95, 112],
-          "textPx": 46.375
+          "bounds": [21, 32, 100, 115],
+          "textPx": 49
         },
         {
           "value": "العصر",
-          "bounds": [170, 34, 273, 112],
-          "textPx": 46.375
+          "bounds": [164, 32, 273, 115],
+          "textPx": 49
         }
       ],
       "summaries": ["الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة"],
@@ -1779,13 +1537,13 @@
       "text": [
         {
           "value": "٤٧ د",
-          "bounds": [21, 27, 107, 119],
-          "textPx": 54.77499771118164
+          "bounds": [21, 25, 114, 122],
+          "textPx": 57.39999771118164
         },
         {
           "value": "العصر",
-          "bounds": [153, 27, 273, 119],
-          "textPx": 54.77499771118164
+          "bounds": [146, 25, 273, 122],
+          "textPx": 57.39999771118164
         }
       ],
       "summaries": ["الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة"],
@@ -1868,22 +1626,17 @@
       "text": [
         {
           "value": "العصر",
-          "bounds": [406, 14, 504, 89],
-          "textPx": 44.10000228881836
+          "bounds": [401, 36, 504, 115],
+          "textPx": 46.900001525878906
         },
         {
           "value": "٤٧ دقيقة",
-          "bounds": [358, 89, 504, 164],
-          "textPx": 44.10000228881836
-        },
-        {
-          "value": "٢:٥٤ م",
-          "bounds": [431, 164, 504, 223],
-          "textPx": 34.64999771118164
+          "bounds": [351, 115, 504, 194],
+          "textPx": 46.900001525878906
         }
       ],
       "summaries": ["الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة"],
-      "findings": ["Clipped line: ٢:٥٤ م"]
+      "findings": []
     },
     {
       "id": "prayer-ar-300x132-130-midnight-auto-normal",
@@ -1901,13 +1654,13 @@
       "text": [
         {
           "value": "العصر",
-          "bounds": [401, 37, 504, 115],
-          "textPx": 46.20000076293945
+          "bounds": [396, 33, 504, 115],
+          "textPx": 48.29999923706055
         },
         {
           "value": "٤٧ دقيقة",
-          "bounds": [351, 115, 504, 193],
-          "textPx": 46.20000076293945
+          "bounds": [344, 115, 504, 197],
+          "textPx": 48.29999923706055
         }
       ],
       "summaries": ["الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة"],
@@ -1929,13 +1682,13 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [21, 76, 174, 154],
-          "textPx": 46.375
+          "bounds": [21, 73, 187, 158],
+          "textPx": 50.166664123535156
         },
         {
           "value": "العصر",
-          "bounds": [401, 76, 504, 154],
-          "textPx": 46.375
+          "bounds": [393, 73, 504, 158],
+          "textPx": 50.166664123535156
         }
       ],
       "summaries": ["الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة"],
@@ -1957,13 +1710,13 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [21, 69, 198, 161],
-          "textPx": 54.77499771118164
+          "bounds": [21, 66, 213, 165],
+          "textPx": 58.56666564941406
         },
         {
           "value": "العصر",
-          "bounds": [384, 69, 504, 161],
-          "textPx": 54.77499771118164
+          "bounds": [375, 66, 504, 165],
+          "textPx": 58.56666564941406
         }
       ],
       "summaries": ["الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة"],
@@ -1985,13 +1738,13 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [21, 64, 221, 166],
-          "textPx": 60.375
+          "bounds": [21, 61, 233, 170],
+          "textPx": 64.16667175292969
         },
         {
           "value": "العصر",
-          "bounds": [369, 64, 504, 166],
-          "textPx": 60.375
+          "bounds": [361, 61, 504, 170],
+          "textPx": 64.16667175292969
         }
       ],
       "summaries": ["الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة"],
@@ -2027,63 +1780,41 @@
           "textPx": 36.75
         },
         {
-          "value": "العشاء",
-          "bounds": [47, 298, 117, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٦:٣٣",
-          "bounds": [54, 352, 110, 406],
-          "textPx": 31.5
-        },
-        {
           "value": "المغرب",
-          "bounds": [153, 298, 229, 352],
-          "textPx": 31.5
+          "bounds": [77, 293, 161, 352],
+          "textPx": 35
         },
         {
-          "value": "٥:٠١",
-          "bounds": [170, 352, 213, 406],
-          "textPx": 31.5
+          "value": "٥:٠١ م",
+          "bounds": [81, 352, 157, 411],
+          "textPx": 35
         },
         {
           "value": "العصر",
-          "bounds": [265, 298, 335, 352],
-          "textPx": 31.5
+          "bounds": [261, 293, 341, 352],
+          "textPx": 35
         },
         {
-          "value": "٢:٥٤",
-          "bounds": [276, 352, 325, 406],
-          "textPx": 31.5
+          "value": "٢:٥٤ م",
+          "bounds": [259, 352, 342, 411],
+          "textPx": 35
         },
         {
           "value": "الظهر",
-          "bounds": [377, 291, 441, 345],
-          "textPx": 31.5
+          "bounds": [446, 286, 519, 345],
+          "textPx": 35
         },
         {
-          "value": "١٢:٠٥",
-          "bounds": [381, 345, 438, 399],
-          "textPx": 31.5
-        },
-        {
-          "value": "الفجر",
-          "bounds": [488, 298, 549, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٥:١٢",
-          "bounds": [496, 352, 542, 406],
-          "textPx": 31.5
+          "value": "١٢:٠٥ م",
+          "bounds": [437, 345, 529, 404],
+          "textPx": 35
         }
       ],
       "summaries": [
         "الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة",
-        "العشاء، ٦:٣٣ م",
         "المغرب، ٥:٠١ م",
-        "العصر، ٢:٥٤ م",
-        "الظهر، ١٢:٠٥ م",
-        "الفجر، ٥:١٢ ص"
+        "العصر، ٢:٥٤ م، الصلاة القادمة",
+        "الظهر، ١٢:٠٥ م، الصلاة الحالية"
       ],
       "findings": []
     },
@@ -2103,17 +1834,17 @@
       "text": [
         {
           "value": "العصر",
-          "bounds": [483, 116, 581, 191],
-          "textPx": 44.10000228881836
+          "bounds": [478, 112, 581, 191],
+          "textPx": 46.900001525878906
         },
         {
           "value": "٤٧ دقيقة",
-          "bounds": [435, 191, 581, 266],
-          "textPx": 44.10000228881836
+          "bounds": [428, 191, 581, 270],
+          "textPx": 46.900001525878906
         },
         {
           "value": "٢:٥٤ م",
-          "bounds": [508, 266, 581, 325],
+          "bounds": [508, 270, 581, 329],
           "textPx": 34.64999771118164
         }
       ],
@@ -2136,17 +1867,17 @@
       "text": [
         {
           "value": "العصر",
-          "bounds": [478, 111, 581, 189],
-          "textPx": 46.20000076293945
+          "bounds": [473, 107, 581, 189],
+          "textPx": 48.29999923706055
         },
         {
           "value": "٤٧ دقيقة",
-          "bounds": [428, 189, 581, 267],
-          "textPx": 46.20000076293945
+          "bounds": [421, 189, 581, 271],
+          "textPx": 48.29999923706055
         },
         {
           "value": "٢:٥٤ م",
-          "bounds": [501, 267, 581, 330],
+          "bounds": [501, 271, 581, 334],
           "textPx": 37.79999923706055
         }
       ],
@@ -2169,17 +1900,17 @@
       "text": [
         {
           "value": "العصر",
-          "bounds": [472, 101, 581, 184],
-          "textPx": 49
+          "bounds": [470, 99, 581, 184],
+          "textPx": 50.166664123535156
         },
         {
           "value": "٤٧ دقيقة",
-          "bounds": [418, 184, 581, 267],
-          "textPx": 49
+          "bounds": [415, 184, 581, 269],
+          "textPx": 50.166664123535156
         },
         {
           "value": "٢:٥٤ م",
-          "bounds": [490, 267, 581, 339],
+          "bounds": [490, 269, 581, 341],
           "textPx": 42
         }
       ],
@@ -2202,17 +1933,17 @@
       "text": [
         {
           "value": "العصر",
-          "bounds": [454, 82, 581, 179],
-          "textPx": 57.39999771118164
+          "bounds": [452, 80, 581, 179],
+          "textPx": 58.56666564941406
         },
         {
           "value": "٤٧ دقيقة",
-          "bounds": [391, 179, 581, 276],
-          "textPx": 57.39999771118164
+          "bounds": [389, 179, 581, 278],
+          "textPx": 58.56666564941406
         },
         {
           "value": "٢:٥٤ م",
-          "bounds": [478, 276, 581, 358],
+          "bounds": [478, 278, 581, 360],
           "textPx": 48.29999923706055
         }
       ],
@@ -2235,17 +1966,17 @@
       "text": [
         {
           "value": "العصر",
-          "bounds": [440, 69, 581, 176],
-          "textPx": 63
+          "bounds": [438, 67, 581, 176],
+          "textPx": 64.16667175292969
         },
         {
           "value": "٤٧ دقيقة",
-          "bounds": [371, 176, 581, 283],
-          "textPx": 63
+          "bounds": [369, 176, 581, 285],
+          "textPx": 64.16667175292969
         },
         {
           "value": "٢:٥٤ م",
-          "bounds": [469, 283, 581, 372],
+          "bounds": [469, 285, 581, 374],
           "textPx": 52.5
         }
       ],
@@ -2282,63 +2013,41 @@
           "textPx": 36.75
         },
         {
-          "value": "العشاء",
-          "bounds": [47, 298, 117, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٦:٣٣",
-          "bounds": [54, 352, 110, 406],
-          "textPx": 31.5
-        },
-        {
           "value": "المغرب",
-          "bounds": [153, 298, 229, 352],
-          "textPx": 31.5
+          "bounds": [77, 293, 161, 352],
+          "textPx": 35
         },
         {
-          "value": "٥:٠١",
-          "bounds": [170, 352, 213, 406],
-          "textPx": 31.5
+          "value": "٥:٠١ م",
+          "bounds": [81, 352, 157, 411],
+          "textPx": 35
         },
         {
           "value": "العصر",
-          "bounds": [265, 298, 335, 352],
-          "textPx": 31.5
+          "bounds": [261, 293, 341, 352],
+          "textPx": 35
         },
         {
-          "value": "٢:٥٤",
-          "bounds": [276, 352, 325, 406],
-          "textPx": 31.5
+          "value": "٢:٥٤ م",
+          "bounds": [259, 352, 342, 411],
+          "textPx": 35
         },
         {
           "value": "الظهر",
-          "bounds": [377, 291, 441, 345],
-          "textPx": 31.5
+          "bounds": [446, 286, 519, 345],
+          "textPx": 35
         },
         {
-          "value": "١٢:٠٥",
-          "bounds": [381, 345, 438, 399],
-          "textPx": 31.5
-        },
-        {
-          "value": "الفجر",
-          "bounds": [488, 298, 549, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٥:١٢",
-          "bounds": [496, 352, 542, 406],
-          "textPx": 31.5
+          "value": "١٢:٠٥ م",
+          "bounds": [437, 345, 529, 404],
+          "textPx": 35
         }
       ],
       "summaries": [
         "الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة",
-        "العشاء، ٦:٣٣ م",
         "المغرب، ٥:٠١ م",
-        "العصر، ٢:٥٤ م",
-        "الظهر، ١٢:٠٥ م",
-        "الفجر، ٥:١٢ ص"
+        "العصر، ٢:٥٤ م، الصلاة القادمة",
+        "الظهر، ١٢:٠٥ م، الصلاة الحالية"
       ],
       "findings": []
     },
@@ -2372,63 +2081,41 @@
           "textPx": 36.75
         },
         {
-          "value": "العشاء",
-          "bounds": [47, 298, 117, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٦:٣٣",
-          "bounds": [54, 352, 110, 406],
-          "textPx": 31.5
-        },
-        {
           "value": "المغرب",
-          "bounds": [153, 298, 229, 352],
-          "textPx": 31.5
+          "bounds": [77, 293, 161, 352],
+          "textPx": 35
         },
         {
-          "value": "٥:٠١",
-          "bounds": [170, 352, 213, 406],
-          "textPx": 31.5
+          "value": "٥:٠١ م",
+          "bounds": [81, 352, 157, 411],
+          "textPx": 35
         },
         {
           "value": "العصر",
-          "bounds": [265, 298, 335, 352],
-          "textPx": 31.5
+          "bounds": [261, 293, 341, 352],
+          "textPx": 35
         },
         {
-          "value": "٢:٥٤",
-          "bounds": [276, 352, 325, 406],
-          "textPx": 31.5
+          "value": "٢:٥٤ م",
+          "bounds": [259, 352, 342, 411],
+          "textPx": 35
         },
         {
           "value": "الظهر",
-          "bounds": [377, 291, 441, 345],
-          "textPx": 31.5
+          "bounds": [446, 286, 519, 345],
+          "textPx": 35
         },
         {
-          "value": "١٢:٠٥",
-          "bounds": [381, 345, 438, 399],
-          "textPx": 31.5
-        },
-        {
-          "value": "الفجر",
-          "bounds": [488, 298, 549, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٥:١٢",
-          "bounds": [496, 352, 542, 406],
-          "textPx": 31.5
+          "value": "١٢:٠٥ م",
+          "bounds": [437, 345, 529, 404],
+          "textPx": 35
         }
       ],
       "summaries": [
         "الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة",
-        "العشاء، ٦:٣٣ م",
         "المغرب، ٥:٠١ م",
-        "العصر، ٢:٥٤ م",
-        "الظهر، ١٢:٠٥ م",
-        "الفجر، ٥:١٢ ص"
+        "العصر، ٢:٥٤ م، الصلاة القادمة",
+        "الظهر، ١٢:٠٥ م، الصلاة الحالية"
       ],
       "findings": []
     },
@@ -2462,63 +2149,41 @@
           "textPx": 36.75
         },
         {
-          "value": "العشاء",
-          "bounds": [47, 298, 117, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٦:٣٣",
-          "bounds": [54, 352, 110, 406],
-          "textPx": 31.5
-        },
-        {
           "value": "المغرب",
-          "bounds": [153, 298, 229, 352],
-          "textPx": 31.5
+          "bounds": [77, 293, 161, 352],
+          "textPx": 35
         },
         {
-          "value": "٥:٠١",
-          "bounds": [170, 352, 213, 406],
-          "textPx": 31.5
+          "value": "٥:٠١ م",
+          "bounds": [81, 352, 157, 411],
+          "textPx": 35
         },
         {
           "value": "العصر",
-          "bounds": [265, 298, 335, 352],
-          "textPx": 31.5
+          "bounds": [261, 293, 341, 352],
+          "textPx": 35
         },
         {
-          "value": "٢:٥٤",
-          "bounds": [276, 352, 325, 406],
-          "textPx": 31.5
+          "value": "٢:٥٤ م",
+          "bounds": [259, 352, 342, 411],
+          "textPx": 35
         },
         {
           "value": "الظهر",
-          "bounds": [377, 291, 441, 345],
-          "textPx": 31.5
+          "bounds": [446, 286, 519, 345],
+          "textPx": 35
         },
         {
-          "value": "١٢:٠٥",
-          "bounds": [381, 345, 438, 399],
-          "textPx": 31.5
-        },
-        {
-          "value": "الفجر",
-          "bounds": [488, 298, 549, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٥:١٢",
-          "bounds": [496, 352, 542, 406],
-          "textPx": 31.5
+          "value": "١٢:٠٥ م",
+          "bounds": [437, 345, 529, 404],
+          "textPx": 35
         }
       ],
       "summaries": [
         "الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة",
-        "العشاء، ٦:٣٣ م",
         "المغرب، ٥:٠١ م",
-        "العصر، ٢:٥٤ م",
-        "الظهر، ١٢:٠٥ م",
-        "الفجر، ٥:١٢ ص"
+        "العصر، ٢:٥٤ م، الصلاة القادمة",
+        "الظهر، ١٢:٠٥ م، الصلاة الحالية"
       ],
       "findings": []
     },
@@ -2552,63 +2217,41 @@
           "textPx": 36.75
         },
         {
-          "value": "العشاء",
-          "bounds": [47, 298, 117, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٦:٣٣",
-          "bounds": [54, 352, 110, 406],
-          "textPx": 31.5
-        },
-        {
           "value": "المغرب",
-          "bounds": [153, 298, 229, 352],
-          "textPx": 31.5
+          "bounds": [77, 293, 161, 352],
+          "textPx": 35
         },
         {
-          "value": "٥:٠١",
-          "bounds": [170, 352, 213, 406],
-          "textPx": 31.5
+          "value": "٥:٠١ م",
+          "bounds": [81, 352, 157, 411],
+          "textPx": 35
         },
         {
           "value": "العصر",
-          "bounds": [265, 298, 335, 352],
-          "textPx": 31.5
+          "bounds": [261, 293, 341, 352],
+          "textPx": 35
         },
         {
-          "value": "٢:٥٤",
-          "bounds": [276, 352, 325, 406],
-          "textPx": 31.5
+          "value": "٢:٥٤ م",
+          "bounds": [259, 352, 342, 411],
+          "textPx": 35
         },
         {
           "value": "الظهر",
-          "bounds": [377, 291, 441, 345],
-          "textPx": 31.5
+          "bounds": [446, 286, 519, 345],
+          "textPx": 35
         },
         {
-          "value": "١٢:٠٥",
-          "bounds": [381, 345, 438, 399],
-          "textPx": 31.5
-        },
-        {
-          "value": "الفجر",
-          "bounds": [488, 298, 549, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٥:١٢",
-          "bounds": [496, 352, 542, 406],
-          "textPx": 31.5
+          "value": "١٢:٠٥ م",
+          "bounds": [437, 345, 529, 404],
+          "textPx": 35
         }
       ],
       "summaries": [
         "الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة",
-        "العشاء، ٦:٣٣ م",
         "المغرب، ٥:٠١ م",
-        "العصر، ٢:٥٤ م",
-        "الظهر، ١٢:٠٥ م",
-        "الفجر، ٥:١٢ ص"
+        "العصر، ٢:٥٤ م، الصلاة القادمة",
+        "الظهر، ١٢:٠٥ م، الصلاة الحالية"
       ],
       "findings": []
     },
@@ -2642,63 +2285,41 @@
           "textPx": 36.75
         },
         {
-          "value": "العشاء",
-          "bounds": [47, 298, 117, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٦:٣٣",
-          "bounds": [54, 352, 110, 406],
-          "textPx": 31.5
-        },
-        {
           "value": "المغرب",
-          "bounds": [153, 298, 229, 352],
-          "textPx": 31.5
+          "bounds": [77, 293, 161, 352],
+          "textPx": 35
         },
         {
-          "value": "٥:٠١",
-          "bounds": [170, 352, 213, 406],
-          "textPx": 31.5
+          "value": "٥:٠١ م",
+          "bounds": [81, 352, 157, 411],
+          "textPx": 35
         },
         {
           "value": "العصر",
-          "bounds": [265, 298, 335, 352],
-          "textPx": 31.5
+          "bounds": [261, 293, 341, 352],
+          "textPx": 35
         },
         {
-          "value": "٢:٥٤",
-          "bounds": [276, 352, 325, 406],
-          "textPx": 31.5
+          "value": "٢:٥٤ م",
+          "bounds": [259, 352, 342, 411],
+          "textPx": 35
         },
         {
           "value": "الظهر",
-          "bounds": [377, 291, 441, 345],
-          "textPx": 31.5
+          "bounds": [446, 286, 519, 345],
+          "textPx": 35
         },
         {
-          "value": "١٢:٠٥",
-          "bounds": [381, 345, 438, 399],
-          "textPx": 31.5
-        },
-        {
-          "value": "الفجر",
-          "bounds": [488, 298, 549, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٥:١٢",
-          "bounds": [496, 352, 542, 406],
-          "textPx": 31.5
+          "value": "١٢:٠٥ م",
+          "bounds": [437, 345, 529, 404],
+          "textPx": 35
         }
       ],
       "summaries": [
         "الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة",
-        "العشاء، ٦:٣٣ م",
         "المغرب، ٥:٠١ م",
-        "العصر، ٢:٥٤ م",
-        "الظهر، ١٢:٠٥ م",
-        "الفجر، ٥:١٢ ص"
+        "العصر، ٢:٥٤ م، الصلاة القادمة",
+        "الظهر، ١٢:٠٥ م، الصلاة الحالية"
       ],
       "findings": []
     },
@@ -2732,63 +2353,41 @@
           "textPx": 36.75
         },
         {
-          "value": "العشاء",
-          "bounds": [47, 298, 117, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٦:٣٣",
-          "bounds": [54, 352, 110, 406],
-          "textPx": 31.5
-        },
-        {
           "value": "المغرب",
-          "bounds": [153, 298, 229, 352],
-          "textPx": 31.5
+          "bounds": [77, 293, 161, 352],
+          "textPx": 35
         },
         {
-          "value": "٥:٠١",
-          "bounds": [170, 352, 213, 406],
-          "textPx": 31.5
+          "value": "٥:٠١ م",
+          "bounds": [81, 352, 157, 411],
+          "textPx": 35
         },
         {
           "value": "العصر",
-          "bounds": [265, 298, 335, 352],
-          "textPx": 31.5
+          "bounds": [261, 293, 341, 352],
+          "textPx": 35
         },
         {
-          "value": "٢:٥٤",
-          "bounds": [276, 352, 325, 406],
-          "textPx": 31.5
+          "value": "٢:٥٤ م",
+          "bounds": [259, 352, 342, 411],
+          "textPx": 35
         },
         {
           "value": "الظهر",
-          "bounds": [377, 291, 441, 345],
-          "textPx": 31.5
+          "bounds": [446, 286, 519, 345],
+          "textPx": 35
         },
         {
-          "value": "١٢:٠٥",
-          "bounds": [381, 345, 438, 399],
-          "textPx": 31.5
-        },
-        {
-          "value": "الفجر",
-          "bounds": [488, 298, 549, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٥:١٢",
-          "bounds": [496, 352, 542, 406],
-          "textPx": 31.5
+          "value": "١٢:٠٥ م",
+          "bounds": [437, 345, 529, 404],
+          "textPx": 35
         }
       ],
       "summaries": [
         "الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة",
-        "العشاء، ٦:٣٣ م",
         "المغرب، ٥:٠١ م",
-        "العصر، ٢:٥٤ م",
-        "الظهر، ١٢:٠٥ م",
-        "الفجر، ٥:١٢ ص"
+        "العصر، ٢:٥٤ م، الصلاة القادمة",
+        "الظهر، ١٢:٠٥ م، الصلاة الحالية"
       ],
       "findings": []
     },
@@ -2822,63 +2421,41 @@
           "textPx": 36.75
         },
         {
-          "value": "العشاء",
-          "bounds": [47, 298, 117, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٦:٣٣",
-          "bounds": [54, 352, 110, 406],
-          "textPx": 31.5
-        },
-        {
           "value": "المغرب",
-          "bounds": [153, 298, 229, 352],
-          "textPx": 31.5
+          "bounds": [77, 293, 161, 352],
+          "textPx": 35
         },
         {
-          "value": "٥:٠١",
-          "bounds": [170, 352, 213, 406],
-          "textPx": 31.5
+          "value": "٥:٠١ م",
+          "bounds": [81, 352, 157, 411],
+          "textPx": 35
         },
         {
           "value": "العصر",
-          "bounds": [265, 298, 335, 352],
-          "textPx": 31.5
+          "bounds": [261, 293, 341, 352],
+          "textPx": 35
         },
         {
-          "value": "٢:٥٤",
-          "bounds": [276, 352, 325, 406],
-          "textPx": 31.5
+          "value": "٢:٥٤ م",
+          "bounds": [259, 352, 342, 411],
+          "textPx": 35
         },
         {
           "value": "الظهر",
-          "bounds": [377, 291, 441, 345],
-          "textPx": 31.5
+          "bounds": [446, 286, 519, 345],
+          "textPx": 35
         },
         {
-          "value": "١٢:٠٥",
-          "bounds": [381, 345, 438, 399],
-          "textPx": 31.5
-        },
-        {
-          "value": "الفجر",
-          "bounds": [488, 298, 549, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٥:١٢",
-          "bounds": [496, 352, 542, 406],
-          "textPx": 31.5
+          "value": "١٢:٠٥ م",
+          "bounds": [437, 345, 529, 404],
+          "textPx": 35
         }
       ],
       "summaries": [
         "الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة",
-        "العشاء، ٦:٣٣ م",
         "المغرب، ٥:٠١ م",
-        "العصر، ٢:٥٤ م",
-        "الظهر، ١٢:٠٥ م",
-        "الفجر، ٥:١٢ ص"
+        "العصر، ٢:٥٤ م، الصلاة القادمة",
+        "الظهر، ١٢:٠٥ م، الصلاة الحالية"
       ],
       "findings": []
     },
@@ -2912,63 +2489,41 @@
           "textPx": 36.75
         },
         {
-          "value": "العشاء",
-          "bounds": [47, 298, 117, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٦:٣٣",
-          "bounds": [54, 352, 110, 406],
-          "textPx": 31.5
-        },
-        {
           "value": "المغرب",
-          "bounds": [153, 298, 229, 352],
-          "textPx": 31.5
+          "bounds": [77, 293, 161, 352],
+          "textPx": 35
         },
         {
-          "value": "٥:٠١",
-          "bounds": [170, 352, 213, 406],
-          "textPx": 31.5
+          "value": "٥:٠١ م",
+          "bounds": [81, 352, 157, 411],
+          "textPx": 35
         },
         {
           "value": "العصر",
-          "bounds": [265, 298, 335, 352],
-          "textPx": 31.5
+          "bounds": [261, 293, 341, 352],
+          "textPx": 35
         },
         {
-          "value": "٢:٥٤",
-          "bounds": [276, 352, 325, 406],
-          "textPx": 31.5
+          "value": "٢:٥٤ م",
+          "bounds": [259, 352, 342, 411],
+          "textPx": 35
         },
         {
           "value": "الظهر",
-          "bounds": [377, 291, 441, 345],
-          "textPx": 31.5
+          "bounds": [446, 286, 519, 345],
+          "textPx": 35
         },
         {
-          "value": "١٢:٠٥",
-          "bounds": [381, 345, 438, 399],
-          "textPx": 31.5
-        },
-        {
-          "value": "الفجر",
-          "bounds": [488, 298, 549, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٥:١٢",
-          "bounds": [496, 352, 542, 406],
-          "textPx": 31.5
+          "value": "١٢:٠٥ م",
+          "bounds": [437, 345, 529, 404],
+          "textPx": 35
         }
       ],
       "summaries": [
         "الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة",
-        "العشاء، ٦:٣٣ م",
         "المغرب، ٥:٠١ م",
-        "العصر، ٢:٥٤ م",
-        "الظهر، ١٢:٠٥ م",
-        "الفجر، ٥:١٢ ص"
+        "العصر، ٢:٥٤ م، الصلاة القادمة",
+        "الظهر، ١٢:٠٥ م، الصلاة الحالية"
       ],
       "findings": []
     },
@@ -2988,13 +2543,13 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [21, 76, 174, 154],
-          "textPx": 46.375
+          "bounds": [21, 73, 187, 158],
+          "textPx": 50.166664123535156
         },
         {
           "value": "العصر",
-          "bounds": [401, 76, 504, 154],
-          "textPx": 46.375
+          "bounds": [393, 73, 504, 158],
+          "textPx": 50.166664123535156
         }
       ],
       "summaries": ["الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة"],
@@ -3067,77 +2622,55 @@
       "text": [
         {
           "value": "الصلاة القادمة · الفجر غدًا",
-          "bounds": [103, 21, 574, 104],
+          "bounds": [103, 23, 574, 106],
           "textPx": 49
         },
         {
           "value": "١٠ س ١٢ د",
-          "bounds": [28, 104, 236, 199],
+          "bounds": [28, 106, 236, 201],
           "textPx": 56
         },
         {
           "value": "٥:١٢ ص",
-          "bounds": [479, 120, 574, 182],
+          "bounds": [479, 122, 574, 184],
           "textPx": 36.75
         },
         {
-          "value": "العشاء",
-          "bounds": [45, 291, 120, 345],
-          "textPx": 31.5
-        },
-        {
-          "value": "٦:٣٣",
-          "bounds": [54, 345, 110, 399],
-          "textPx": 31.5
-        },
-        {
-          "value": "المغرب",
-          "bounds": [153, 298, 229, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٥:٠١",
-          "bounds": [170, 352, 213, 406],
-          "textPx": 31.5
-        },
-        {
           "value": "العصر",
-          "bounds": [268, 298, 333, 352],
-          "textPx": 31.5
+          "bounds": [83, 293, 155, 352],
+          "textPx": 35
         },
         {
-          "value": "٢:٥٤",
-          "bounds": [276, 352, 325, 406],
-          "textPx": 31.5
+          "value": "٢:٥٤ م",
+          "bounds": [77, 352, 160, 411],
+          "textPx": 35
         },
         {
           "value": "الظهر",
-          "bounds": [379, 298, 439, 352],
-          "textPx": 31.5
+          "bounds": [268, 293, 334, 352],
+          "textPx": 35
         },
         {
-          "value": "١٢:٠٥",
-          "bounds": [381, 352, 438, 406],
-          "textPx": 31.5
+          "value": "١٢:٠٥ م",
+          "bounds": [255, 352, 347, 411],
+          "textPx": 35
         },
         {
           "value": "الفجر",
-          "bounds": [487, 298, 550, 352],
-          "textPx": 31.5
+          "bounds": [447, 293, 518, 352],
+          "textPx": 35
         },
         {
-          "value": "٥:١٢",
-          "bounds": [496, 352, 542, 406],
-          "textPx": 31.5
+          "value": "٥:١٢ ص",
+          "bounds": [432, 352, 533, 411],
+          "textPx": 35
         }
       ],
       "summaries": [
         "الصلاة القادمة الفجر الساعة ٥:١٢ ص، متبقٍ ١٠ س ١٢ د",
-        "العشاء، ٦:٣٣ م",
-        "المغرب، ٥:٠١ م",
         "العصر، ٢:٥٤ م",
         "الظهر، ١٢:٠٥ م",
-        "الفجر، ٥:١٢ ص"
+        "الفجر، ٥:١٢ ص، الصلاة القادمة"
       ],
       "findings": []
     },
@@ -3157,17 +2690,17 @@
       "text": [
         {
           "value": "الفجر",
-          "bounds": [454, 69, 581, 176],
-          "textPx": 63
+          "bounds": [453, 67, 581, 176],
+          "textPx": 64.16667175292969
         },
         {
           "value": "١٠ س ١٢ د",
-          "bounds": [343, 176, 581, 283],
-          "textPx": 63
+          "bounds": [341, 176, 581, 285],
+          "textPx": 64.16667175292969
         },
         {
           "value": "٥:١٢ ص",
-          "bounds": [443, 283, 581, 372],
+          "bounds": [443, 285, 581, 374],
           "textPx": 52.5
         }
       ],
@@ -3190,77 +2723,55 @@
       "text": [
         {
           "value": "الصلاة القادمة · الفجر غدًا",
-          "bounds": [103, 21, 574, 104],
+          "bounds": [103, 23, 574, 106],
           "textPx": 49
         },
         {
           "value": "٥ س ٢٢ د",
-          "bounds": [28, 104, 226, 199],
+          "bounds": [28, 106, 226, 201],
           "textPx": 56
         },
         {
           "value": "٥:١٢ ص",
-          "bounds": [479, 120, 574, 182],
+          "bounds": [479, 122, 574, 184],
           "textPx": 36.75
         },
         {
-          "value": "العشاء",
-          "bounds": [45, 291, 120, 345],
-          "textPx": 31.5
-        },
-        {
-          "value": "٦:٣٣",
-          "bounds": [54, 345, 110, 399],
-          "textPx": 31.5
-        },
-        {
-          "value": "المغرب",
-          "bounds": [153, 298, 229, 352],
-          "textPx": 31.5
-        },
-        {
-          "value": "٥:٠١",
-          "bounds": [170, 352, 213, 406],
-          "textPx": 31.5
-        },
-        {
           "value": "العصر",
-          "bounds": [268, 298, 333, 352],
-          "textPx": 31.5
+          "bounds": [83, 293, 155, 352],
+          "textPx": 35
         },
         {
-          "value": "٢:٥٤",
-          "bounds": [276, 352, 325, 406],
-          "textPx": 31.5
+          "value": "٢:٥٤ م",
+          "bounds": [77, 352, 160, 411],
+          "textPx": 35
         },
         {
           "value": "الظهر",
-          "bounds": [379, 298, 439, 352],
-          "textPx": 31.5
+          "bounds": [268, 293, 334, 352],
+          "textPx": 35
         },
         {
-          "value": "١٢:٠٥",
-          "bounds": [381, 352, 438, 406],
-          "textPx": 31.5
+          "value": "١٢:٠٥ م",
+          "bounds": [255, 352, 347, 411],
+          "textPx": 35
         },
         {
           "value": "الفجر",
-          "bounds": [487, 298, 550, 352],
-          "textPx": 31.5
+          "bounds": [447, 293, 518, 352],
+          "textPx": 35
         },
         {
-          "value": "٥:١٢",
-          "bounds": [496, 352, 542, 406],
-          "textPx": 31.5
+          "value": "٥:١٢ ص",
+          "bounds": [432, 352, 533, 411],
+          "textPx": 35
         }
       ],
       "summaries": [
         "الصلاة القادمة الفجر الساعة ٥:١٢ ص، متبقٍ ٥ س ٢٢ د",
-        "العشاء، ٦:٣٣ م",
-        "المغرب، ٥:٠١ م",
         "العصر، ٢:٥٤ م",
         "الظهر، ١٢:٠٥ م",
-        "الفجر، ٥:١٢ ص"
+        "الفجر، ٥:١٢ ص، الصلاة القادمة"
       ],
       "findings": []
     },
@@ -3280,17 +2791,17 @@
       "text": [
         {
           "value": "الفجر",
-          "bounds": [454, 69, 581, 176],
-          "textPx": 63
+          "bounds": [453, 67, 581, 176],
+          "textPx": 64.16667175292969
         },
         {
           "value": "٥ س ٢٢ د",
-          "bounds": [356, 176, 581, 283],
-          "textPx": 63
+          "bounds": [353, 176, 581, 285],
+          "textPx": 64.16667175292969
         },
         {
           "value": "٥:١٢ ص",
-          "bounds": [443, 283, 581, 372],
+          "bounds": [443, 285, 581, 374],
           "textPx": 52.5
         }
       ],
@@ -3313,13 +2824,13 @@
       "text": [
         {
           "value": "Asr",
-          "bounds": [28, 50, 83, 97],
+          "bounds": [28, 49, 83, 96],
           "textPx": 35
         },
         {
           "value": "47 min",
-          "bounds": [368, 45, 497, 102],
-          "textPx": 42
+          "bounds": [358, 42, 497, 104],
+          "textPx": 45.5
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -3346,8 +2857,8 @@
         },
         {
           "value": "47 min",
-          "bounds": [361, 44, 497, 103],
-          "textPx": 44.10000228881836
+          "bounds": [356, 42, 497, 105],
+          "textPx": 46.900001525878906
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -3374,8 +2885,8 @@
         },
         {
           "value": "47 min",
-          "bounds": [356, 42, 497, 104],
-          "textPx": 46.20000076293945
+          "bounds": [347, 40, 497, 106],
+          "textPx": 48.29999923706055
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -3402,8 +2913,8 @@
         },
         {
           "value": "47 min",
-          "bounds": [347, 40, 497, 106],
-          "textPx": 49
+          "bounds": [343, 40, 497, 107],
+          "textPx": 50.166664123535156
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -3430,8 +2941,8 @@
         },
         {
           "value": "47 min",
-          "bounds": [321, 35, 497, 112],
-          "textPx": 57.39999771118164
+          "bounds": [319, 34, 497, 112],
+          "textPx": 58.56666564941406
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -3458,8 +2969,8 @@
         },
         {
           "value": "47 min",
-          "bounds": [302, 31, 497, 116],
-          "textPx": 63
+          "bounds": [299, 30, 497, 116],
+          "textPx": 64.16667175292969
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -3529,8 +3040,8 @@
         },
         {
           "value": "47 min",
-          "bounds": [396, 65, 532, 124],
-          "textPx": 44.10000228881836
+          "bounds": [391, 63, 532, 126],
+          "textPx": 46.900001525878906
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -3557,8 +3068,8 @@
         },
         {
           "value": "47 min",
-          "bounds": [391, 63, 532, 125],
-          "textPx": 46.20000076293945
+          "bounds": [382, 61, 532, 127],
+          "textPx": 48.29999923706055
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -3585,8 +3096,8 @@
         },
         {
           "value": "47 min",
-          "bounds": [382, 61, 532, 127],
-          "textPx": 49
+          "bounds": [378, 61, 532, 128],
+          "textPx": 50.166664123535156
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -3613,8 +3124,8 @@
         },
         {
           "value": "47 min",
-          "bounds": [356, 56, 532, 133],
-          "textPx": 57.39999771118164
+          "bounds": [354, 55, 532, 133],
+          "textPx": 58.56666564941406
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -3641,8 +3152,8 @@
         },
         {
           "value": "47 min",
-          "bounds": [337, 52, 532, 137],
-          "textPx": 63
+          "bounds": [334, 51, 532, 137],
+          "textPx": 64.16667175292969
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -3768,8 +3279,8 @@
         },
         {
           "value": "47 min",
-          "bounds": [424, 82, 574, 148],
-          "textPx": 49
+          "bounds": [420, 82, 574, 149],
+          "textPx": 50.166664123535156
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -3796,8 +3307,8 @@
         },
         {
           "value": "47 min",
-          "bounds": [398, 77, 574, 154],
-          "textPx": 57.39999771118164
+          "bounds": [396, 76, 574, 154],
+          "textPx": 58.56666564941406
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -3824,8 +3335,8 @@
         },
         {
           "value": "47 min",
-          "bounds": [379, 73, 574, 158],
-          "textPx": 63
+          "bounds": [376, 72, 574, 158],
+          "textPx": 64.16667175292969
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -4196,8 +3707,8 @@
         },
         {
           "value": "47 min",
-          "bounds": [382, 61, 532, 127],
-          "textPx": 49
+          "bounds": [378, 61, 532, 128],
+          "textPx": 50.166664123535156
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -4318,8 +3829,8 @@
         },
         {
           "value": "10h 12m",
-          "bounds": [324, 73, 574, 158],
-          "textPx": 63
+          "bounds": [319, 72, 574, 158],
+          "textPx": 64.16667175292969
         }
       ],
       "summaries": ["Next prayer Fajr at 5:12 AM, 10h 12m remaining"],
@@ -4389,8 +3900,8 @@
         },
         {
           "value": "5h 22m",
-          "bounds": [360, 73, 574, 158],
-          "textPx": 63
+          "bounds": [356, 72, 574, 158],
+          "textPx": 64.16667175292969
         }
       ],
       "summaries": ["Next prayer Fajr at 5:12 AM, 5h 22m remaining"],
@@ -4412,8 +3923,8 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [28, 37, 167, 109],
-          "textPx": 42
+          "bounds": [28, 34, 178, 112],
+          "textPx": 45.5
         },
         {
           "value": "العصر",
@@ -4440,8 +3951,8 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [28, 36, 174, 111],
-          "textPx": 44.10000228881836
+          "bounds": [28, 34, 181, 113],
+          "textPx": 46.900001525878906
         },
         {
           "value": "العصر",
@@ -4468,8 +3979,8 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [28, 34, 181, 112],
-          "textPx": 46.20000076293945
+          "bounds": [28, 32, 188, 114],
+          "textPx": 48.29999923706055
         },
         {
           "value": "العصر",
@@ -4496,8 +4007,8 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [28, 32, 191, 115],
-          "textPx": 49
+          "bounds": [28, 31, 194, 116],
+          "textPx": 50.166664123535156
         },
         {
           "value": "العصر",
@@ -4524,8 +4035,8 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [28, 25, 218, 122],
-          "textPx": 57.39999771118164
+          "bounds": [28, 24, 220, 123],
+          "textPx": 58.56666564941406
         },
         {
           "value": "العصر",
@@ -4552,8 +4063,8 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [28, 20, 238, 127],
-          "textPx": 63
+          "bounds": [28, 19, 240, 128],
+          "textPx": 64.16667175292969
         },
         {
           "value": "العصر",
@@ -4623,8 +4134,8 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [28, 57, 174, 132],
-          "textPx": 44.10000228881836
+          "bounds": [28, 55, 181, 134],
+          "textPx": 46.900001525878906
         },
         {
           "value": "العصر",
@@ -4651,8 +4162,8 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [28, 55, 181, 133],
-          "textPx": 46.20000076293945
+          "bounds": [28, 53, 188, 135],
+          "textPx": 48.29999923706055
         },
         {
           "value": "العصر",
@@ -4679,8 +4190,8 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [28, 53, 191, 136],
-          "textPx": 49
+          "bounds": [28, 52, 194, 137],
+          "textPx": 50.166664123535156
         },
         {
           "value": "العصر",
@@ -4707,8 +4218,8 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [28, 46, 218, 143],
-          "textPx": 57.39999771118164
+          "bounds": [28, 45, 220, 144],
+          "textPx": 58.56666564941406
         },
         {
           "value": "العصر",
@@ -4735,8 +4246,8 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [28, 41, 238, 148],
-          "textPx": 63
+          "bounds": [28, 40, 240, 149],
+          "textPx": 64.16667175292969
         },
         {
           "value": "العصر",
@@ -4862,8 +4373,8 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [28, 74, 191, 157],
-          "textPx": 49
+          "bounds": [28, 73, 194, 158],
+          "textPx": 50.166664123535156
         },
         {
           "value": "العصر",
@@ -4890,8 +4401,8 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [28, 67, 218, 164],
-          "textPx": 57.39999771118164
+          "bounds": [28, 66, 220, 165],
+          "textPx": 58.56666564941406
         },
         {
           "value": "العصر",
@@ -4918,8 +4429,8 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [28, 62, 238, 169],
-          "textPx": 63
+          "bounds": [28, 61, 240, 170],
+          "textPx": 64.16667175292969
         },
         {
           "value": "العصر",
@@ -5290,8 +4801,8 @@
       "text": [
         {
           "value": "٤٧ دقيقة",
-          "bounds": [28, 53, 191, 136],
-          "textPx": 49
+          "bounds": [28, 52, 194, 137],
+          "textPx": 50.166664123535156
         },
         {
           "value": "العصر",
@@ -5412,8 +4923,8 @@
       "text": [
         {
           "value": "١٠ س ١٢ د",
-          "bounds": [28, 62, 266, 169],
-          "textPx": 63
+          "bounds": [28, 61, 268, 170],
+          "textPx": 64.16667175292969
         },
         {
           "value": "الفجر",
@@ -5483,8 +4994,8 @@
       "text": [
         {
           "value": "٥ س ٢٢ د",
-          "bounds": [28, 62, 253, 169],
-          "textPx": 63
+          "bounds": [28, 61, 256, 170],
+          "textPx": 64.16667175292969
         },
         {
           "value": "الفجر",
@@ -5511,13 +5022,13 @@
       "text": [
         {
           "value": "Asr",
-          "bounds": [119, 21, 174, 68],
+          "bounds": [119, 23, 174, 70],
           "textPx": 35
         },
         {
           "value": "47 min",
-          "bounds": [82, 68, 211, 125],
-          "textPx": 42
+          "bounds": [85, 70, 209, 124],
+          "textPx": 40.25
         }
       ],
       "summaries": ["Next prayer Asr at 2:54 PM, 47 min remaining"],
@@ -5914,63 +5425,30 @@
           "textPx": 49.70000076293945
         },
         {
-          "value": "Fajr",
-          "bounds": [56, 267, 93, 297],
-          "textPx": 22.13749885559082
-        },
-        {
-          "value": "5:12",
-          "bounds": [41, 297, 107, 342],
-          "textPx": 33.162498474121094
-        },
-        {
           "value": "Dhuhr",
-          "bounds": [139, 260, 197, 290],
-          "textPx": 22.13749885559082
+          "bounds": [94, 254, 196, 306],
+          "textPx": 38.14999771118164
         },
         {
-          "value": "12:05",
-          "bounds": [125, 290, 210, 335],
-          "textPx": 33.162498474121094
+          "value": "12:05 PM",
+          "bounds": [62, 306, 228, 358],
+          "textPx": 38.14999771118164
         },
         {
           "value": "Asr",
-          "bounds": [245, 267, 279, 297],
-          "textPx": 22.13749885559082
+          "bounds": [349, 260, 409, 312],
+          "textPx": 38.14999771118164
         },
         {
-          "value": "2:54",
-          "bounds": [229, 297, 295, 342],
-          "textPx": 33.162498474121094
-        },
-        {
-          "value": "Maghrib",
-          "bounds": [316, 267, 395, 297],
-          "textPx": 22.13749885559082
-        },
-        {
-          "value": "5:01",
-          "bounds": [323, 297, 389, 342],
-          "textPx": 33.162498474121094
-        },
-        {
-          "value": "Isha",
-          "bounds": [429, 267, 470, 297],
-          "textPx": 22.13749885559082
-        },
-        {
-          "value": "6:33",
-          "bounds": [417, 297, 483, 342],
-          "textPx": 33.162498474121094
+          "value": "2:54 PM",
+          "bounds": [307, 312, 451, 364],
+          "textPx": 38.14999771118164
         }
       ],
       "summaries": [
         "Next prayer Asr at 2:54 PM, 47 min remaining",
-        "Fajr, 5:12 AM",
-        "Dhuhr, 12:05 PM",
-        "Asr, 2:54 PM",
-        "Maghrib, 5:01 PM",
-        "Isha, 6:33 PM"
+        "Dhuhr, 12:05 PM, current prayer",
+        "Asr, 2:54 PM, next prayer"
       ],
       "findings": []
     },
@@ -6009,63 +5487,30 @@
           "textPx": 50.39999771118164
         },
         {
-          "value": "Fajr",
-          "bounds": [53, 274, 96, 308],
-          "textPx": 25.024999618530273
-        },
-        {
-          "value": "5:12",
-          "bounds": [43, 308, 106, 352],
-          "textPx": 32.89999771118164
-        },
-        {
           "value": "Dhuhr",
-          "bounds": [134, 267, 201, 301],
-          "textPx": 25.024999618530273
+          "bounds": [89, 263, 200, 319],
+          "textPx": 41.29999923706055
         },
         {
-          "value": "12:05",
-          "bounds": [127, 301, 208, 345],
-          "textPx": 32.89999771118164
+          "value": "12:05 PM",
+          "bounds": [55, 319, 235, 375],
+          "textPx": 41.29999923706055
         },
         {
           "value": "Asr",
-          "bounds": [242, 274, 281, 308],
-          "textPx": 25.024999618530273
+          "bounds": [347, 269, 411, 325],
+          "textPx": 41.29999923706055
         },
         {
-          "value": "2:54",
-          "bounds": [230, 308, 293, 352],
-          "textPx": 32.89999771118164
-        },
-        {
-          "value": "Maghrib",
-          "bounds": [310, 274, 402, 308],
-          "textPx": 25.024999618530273
-        },
-        {
-          "value": "5:01",
-          "bounds": [324, 308, 387, 352],
-          "textPx": 32.89999771118164
-        },
-        {
-          "value": "Isha",
-          "bounds": [426, 274, 474, 308],
-          "textPx": 25.024999618530273
-        },
-        {
-          "value": "6:33",
-          "bounds": [418, 308, 481, 352],
-          "textPx": 32.89999771118164
+          "value": "2:54 PM",
+          "bounds": [301, 325, 457, 381],
+          "textPx": 41.29999923706055
         }
       ],
       "summaries": [
         "Next prayer Asr at 2:54 PM, 47 min remaining",
-        "Fajr, 5:12 AM",
-        "Dhuhr, 12:05 PM",
-        "Asr, 2:54 PM",
-        "Maghrib, 5:01 PM",
-        "Isha, 6:33 PM"
+        "Dhuhr, 12:05 PM, current prayer",
+        "Asr, 2:54 PM, next prayer"
       ],
       "findings": []
     },
@@ -6582,62 +6027,40 @@
         },
         {
           "value": "Fajr",
-          "bounds": [55, 257, 93, 289],
-          "textPx": 22.75
+          "bounds": [76, 248, 136, 295],
+          "textPx": 35
         },
         {
-          "value": "5:12",
-          "bounds": [43, 289, 106, 332],
-          "textPx": 31.5
+          "value": "5:12 AM",
+          "bounds": [43, 295, 168, 341],
+          "textPx": 33.25
         },
         {
           "value": "Dhuhr",
-          "bounds": [139, 257, 197, 289],
-          "textPx": 22.75
+          "bounds": [216, 248, 308, 295],
+          "textPx": 35
         },
         {
-          "value": "12:05",
-          "bounds": [127, 289, 208, 332],
-          "textPx": 31.5
+          "value": "12:05 PM",
+          "bounds": [190, 295, 333, 341],
+          "textPx": 33.25
         },
         {
           "value": "Asr",
-          "bounds": [245, 257, 278, 289],
-          "textPx": 22.75
+          "bounds": [392, 248, 445, 295],
+          "textPx": 35
         },
         {
-          "value": "2:54",
-          "bounds": [230, 289, 293, 332],
-          "textPx": 31.5
-        },
-        {
-          "value": "Maghrib",
-          "bounds": [316, 257, 395, 289],
-          "textPx": 22.75
-        },
-        {
-          "value": "5:01",
-          "bounds": [324, 289, 387, 332],
-          "textPx": 31.5
-        },
-        {
-          "value": "Isha",
-          "bounds": [429, 250, 470, 282],
-          "textPx": 22.75
-        },
-        {
-          "value": "6:33",
-          "bounds": [418, 282, 481, 325],
-          "textPx": 31.5
+          "value": "2:54 PM",
+          "bounds": [356, 295, 480, 341],
+          "textPx": 33.25
         }
       ],
       "summaries": [
         "Next prayer Fajr at 5:12 AM, 10h 12m remaining",
-        "Fajr, 5:12 AM",
+        "Fajr, 5:12 AM, next prayer",
         "Dhuhr, 12:05 PM",
-        "Asr, 2:54 PM",
-        "Maghrib, 5:01 PM",
-        "Isha, 6:33 PM"
+        "Asr, 2:54 PM"
       ],
       "findings": []
     },
@@ -6705,62 +6128,40 @@
         },
         {
           "value": "Fajr",
-          "bounds": [55, 257, 93, 289],
-          "textPx": 22.75
+          "bounds": [76, 248, 136, 295],
+          "textPx": 35
         },
         {
-          "value": "5:12",
-          "bounds": [43, 289, 106, 332],
-          "textPx": 31.5
+          "value": "5:12 AM",
+          "bounds": [43, 295, 168, 341],
+          "textPx": 33.25
         },
         {
           "value": "Dhuhr",
-          "bounds": [139, 257, 197, 289],
-          "textPx": 22.75
+          "bounds": [216, 248, 308, 295],
+          "textPx": 35
         },
         {
-          "value": "12:05",
-          "bounds": [127, 289, 208, 332],
-          "textPx": 31.5
+          "value": "12:05 PM",
+          "bounds": [190, 295, 333, 341],
+          "textPx": 33.25
         },
         {
           "value": "Asr",
-          "bounds": [245, 257, 278, 289],
-          "textPx": 22.75
+          "bounds": [392, 248, 445, 295],
+          "textPx": 35
         },
         {
-          "value": "2:54",
-          "bounds": [230, 289, 293, 332],
-          "textPx": 31.5
-        },
-        {
-          "value": "Maghrib",
-          "bounds": [316, 257, 395, 289],
-          "textPx": 22.75
-        },
-        {
-          "value": "5:01",
-          "bounds": [324, 289, 387, 332],
-          "textPx": 31.5
-        },
-        {
-          "value": "Isha",
-          "bounds": [429, 250, 470, 282],
-          "textPx": 22.75
-        },
-        {
-          "value": "6:33",
-          "bounds": [418, 282, 481, 325],
-          "textPx": 31.5
+          "value": "2:54 PM",
+          "bounds": [356, 295, 480, 341],
+          "textPx": 33.25
         }
       ],
       "summaries": [
         "Next prayer Fajr at 5:12 AM, 5h 22m remaining",
-        "Fajr, 5:12 AM",
+        "Fajr, 5:12 AM, next prayer",
         "Dhuhr, 12:05 PM",
-        "Asr, 2:54 PM",
-        "Maghrib, 5:01 PM",
-        "Isha, 6:33 PM"
+        "Asr, 2:54 PM"
       ],
       "findings": []
     },
@@ -6808,17 +6209,17 @@
       "text": [
         {
           "value": "العصر",
-          "bounds": [107, 14, 187, 73],
-          "textPx": 35
+          "bounds": [112, 19, 182, 73],
+          "textPx": 31.5
         },
         {
           "value": "٤٧ دقيقة",
-          "bounds": [77, 73, 216, 145],
-          "textPx": 42
+          "bounds": [95, 73, 198, 127],
+          "textPx": 31.5
         }
       ],
       "summaries": ["الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة"],
-      "findings": ["Clipped line: ٤٧ دقيقة"]
+      "findings": []
     },
     {
       "id": "countdown-ar-168x84-115-midnight-auto-normal",
@@ -7211,63 +6612,30 @@
           "textPx": 39.63750076293945
         },
         {
-          "value": "العشاء",
-          "bounds": [36, 303, 112, 362],
-          "textPx": 34.64999771118164
-        },
-        {
-          "value": "٦:٣٣",
-          "bounds": [45, 362, 104, 421],
-          "textPx": 34.64999771118164
-        },
-        {
-          "value": "المغرب",
-          "bounds": [127, 303, 209, 362],
-          "textPx": 34.64999771118164
-        },
-        {
-          "value": "٥:٠١",
-          "bounds": [144, 362, 191, 421],
-          "textPx": 34.64999771118164
-        },
-        {
           "value": "العصر",
-          "bounds": [224, 303, 300, 362],
-          "textPx": 34.64999771118164
+          "bounds": [102, 303, 187, 368],
+          "textPx": 38.14999771118164
         },
         {
-          "value": "٢:٥٤",
-          "bounds": [235, 362, 288, 421],
-          "textPx": 34.64999771118164
+          "value": "٢:٥٤ م",
+          "bounds": [101, 368, 188, 433],
+          "textPx": 38.14999771118164
         },
         {
           "value": "الظهر",
-          "bounds": [321, 296, 391, 355],
-          "textPx": 34.64999771118164
+          "bounds": [340, 296, 418, 361],
+          "textPx": 38.14999771118164
         },
         {
-          "value": "١٢:٠٥",
-          "bounds": [325, 355, 387, 414],
-          "textPx": 34.64999771118164
-        },
-        {
-          "value": "الفجر",
-          "bounds": [417, 303, 483, 362],
-          "textPx": 34.64999771118164
-        },
-        {
-          "value": "٥:١٢",
-          "bounds": [425, 362, 475, 421],
-          "textPx": 34.64999771118164
+          "value": "١٢:٠٥ م",
+          "bounds": [331, 361, 428, 426],
+          "textPx": 38.14999771118164
         }
       ],
       "summaries": [
         "الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة",
-        "العشاء، ٦:٣٣ م",
-        "المغرب، ٥:٠١ م",
-        "العصر، ٢:٥٤ م",
-        "الظهر، ١٢:٠٥ م",
-        "الفجر، ٥:١٢ ص"
+        "العصر، ٢:٥٤ م، الصلاة القادمة",
+        "الظهر، ١٢:٠٥ م، الصلاة الحالية"
       ],
       "findings": []
     },
@@ -7306,63 +6674,30 @@
           "textPx": 42.52499771118164
         },
         {
-          "value": "العشاء",
-          "bounds": [36, 314, 112, 373],
-          "textPx": 34.125
-        },
-        {
-          "value": "٦:٣٣",
-          "bounds": [41, 373, 107, 436],
-          "textPx": 37.79999923706055
-        },
-        {
-          "value": "المغرب",
-          "bounds": [127, 314, 209, 373],
-          "textPx": 34.125
-        },
-        {
-          "value": "٥:٠١",
-          "bounds": [142, 373, 193, 436],
-          "textPx": 37.79999923706055
-        },
-        {
           "value": "العصر",
-          "bounds": [224, 314, 300, 373],
-          "textPx": 34.125
+          "bounds": [99, 314, 191, 384],
+          "textPx": 41.29999923706055
         },
         {
-          "value": "٢:٥٤",
-          "bounds": [232, 373, 291, 436],
-          "textPx": 37.79999923706055
+          "value": "٢:٥٤ م",
+          "bounds": [97, 384, 193, 454],
+          "textPx": 41.29999923706055
         },
         {
           "value": "الظهر",
-          "bounds": [321, 307, 391, 366],
-          "textPx": 34.125
+          "bounds": [337, 307, 421, 377],
+          "textPx": 41.29999923706055
         },
         {
-          "value": "١٢:٠٥",
-          "bounds": [322, 366, 390, 429],
-          "textPx": 37.79999923706055
-        },
-        {
-          "value": "الفجر",
-          "bounds": [417, 314, 483, 373],
-          "textPx": 34.125
-        },
-        {
-          "value": "٥:١٢",
-          "bounds": [422, 373, 477, 436],
-          "textPx": 37.79999923706055
+          "value": "١٢:٠٥ م",
+          "bounds": [326, 377, 433, 447],
+          "textPx": 41.29999923706055
         }
       ],
       "summaries": [
         "الصلاة القادمة العصر الساعة ٢:٥٤ م، متبقٍ ٤٧ دقيقة",
-        "العشاء، ٦:٣٣ م",
-        "المغرب، ٥:٠١ م",
-        "العصر، ٢:٥٤ م",
-        "الظهر، ١٢:٠٥ م",
-        "الفجر، ٥:١٢ ص"
+        "العصر، ٢:٥٤ م، الصلاة القادمة",
+        "الظهر، ١٢:٠٥ م، الصلاة الحالية"
       ],
       "findings": []
     },
@@ -7868,63 +7203,41 @@
           "textPx": 36.75
         },
         {
-          "value": "العشاء",
-          "bounds": [37, 284, 112, 338],
-          "textPx": 31.5
-        },
-        {
-          "value": "٦:٣٣",
-          "bounds": [46, 338, 102, 392],
-          "textPx": 31.5
-        },
-        {
-          "value": "المغرب",
-          "bounds": [130, 291, 206, 345],
-          "textPx": 31.5
-        },
-        {
-          "value": "٥:٠١",
-          "bounds": [146, 345, 189, 399],
-          "textPx": 31.5
-        },
-        {
           "value": "العصر",
-          "bounds": [229, 291, 294, 345],
-          "textPx": 31.5
+          "bounds": [70, 284, 142, 343],
+          "textPx": 35
         },
         {
-          "value": "٢:٥٤",
-          "bounds": [237, 345, 286, 399],
-          "textPx": 31.5
+          "value": "٢:٥٤ م",
+          "bounds": [64, 343, 147, 402],
+          "textPx": 35
         },
         {
           "value": "الظهر",
-          "bounds": [326, 291, 386, 345],
-          "textPx": 31.5
+          "bounds": [229, 284, 295, 343],
+          "textPx": 35
         },
         {
-          "value": "١٢:٠٥",
-          "bounds": [327, 345, 384, 399],
-          "textPx": 31.5
+          "value": "١٢:٠٥ م",
+          "bounds": [216, 343, 308, 402],
+          "textPx": 35
         },
         {
           "value": "الفجر",
-          "bounds": [418, 290, 481, 344],
-          "textPx": 31.5
+          "bounds": [383, 284, 454, 343],
+          "textPx": 35
         },
         {
-          "value": "٥:١٢",
-          "bounds": [427, 344, 473, 398],
-          "textPx": 31.5
+          "value": "٥:١٢ ص",
+          "bounds": [368, 343, 469, 402],
+          "textPx": 35
         }
       ],
       "summaries": [
         "الصلاة القادمة الفجر الساعة ٥:١٢ ص، متبقٍ ١٠ س ١٢ د",
-        "العشاء، ٦:٣٣ م",
-        "المغرب، ٥:٠١ م",
         "العصر، ٢:٥٤ م",
         "الظهر، ١٢:٠٥ م",
-        "الفجر، ٥:١٢ ص"
+        "الفجر، ٥:١٢ ص، الصلاة القادمة"
       ],
       "findings": []
     },
@@ -7991,63 +7304,41 @@
           "textPx": 36.75
         },
         {
-          "value": "العشاء",
-          "bounds": [37, 284, 112, 338],
-          "textPx": 31.5
-        },
-        {
-          "value": "٦:٣٣",
-          "bounds": [46, 338, 102, 392],
-          "textPx": 31.5
-        },
-        {
-          "value": "المغرب",
-          "bounds": [130, 291, 206, 345],
-          "textPx": 31.5
-        },
-        {
-          "value": "٥:٠١",
-          "bounds": [146, 345, 189, 399],
-          "textPx": 31.5
-        },
-        {
           "value": "العصر",
-          "bounds": [229, 291, 294, 345],
-          "textPx": 31.5
+          "bounds": [70, 284, 142, 343],
+          "textPx": 35
         },
         {
-          "value": "٢:٥٤",
-          "bounds": [237, 345, 286, 399],
-          "textPx": 31.5
+          "value": "٢:٥٤ م",
+          "bounds": [64, 343, 147, 402],
+          "textPx": 35
         },
         {
           "value": "الظهر",
-          "bounds": [326, 291, 386, 345],
-          "textPx": 31.5
+          "bounds": [229, 284, 295, 343],
+          "textPx": 35
         },
         {
-          "value": "١٢:٠٥",
-          "bounds": [327, 345, 384, 399],
-          "textPx": 31.5
+          "value": "١٢:٠٥ م",
+          "bounds": [216, 343, 308, 402],
+          "textPx": 35
         },
         {
           "value": "الفجر",
-          "bounds": [418, 290, 481, 344],
-          "textPx": 31.5
+          "bounds": [383, 284, 454, 343],
+          "textPx": 35
         },
         {
-          "value": "٥:١٢",
-          "bounds": [427, 344, 473, 398],
-          "textPx": 31.5
+          "value": "٥:١٢ ص",
+          "bounds": [368, 343, 469, 402],
+          "textPx": 35
         }
       ],
       "summaries": [
         "الصلاة القادمة الفجر الساعة ٥:١٢ ص، متبقٍ ٥ س ٢٢ د",
-        "العشاء، ٦:٣٣ م",
-        "المغرب، ٥:٠١ م",
         "العصر، ٢:٥٤ م",
         "الظهر، ١٢:٠٥ م",
-        "الفجر، ٥:١٢ ص"
+        "الفجر، ٥:١٢ ص، الصلاة القادمة"
       ],
       "findings": []
     },
@@ -11729,17 +11020,17 @@
       "text": [
         {
           "value": "TODAY’S WIRD",
-          "bounds": [21, 57, 229, 100],
+          "bounds": [21, 60, 229, 103],
           "textPx": 31.5
         },
         {
           "value": "1 of 4",
-          "bounds": [21, 114, 147, 180],
+          "bounds": [21, 117, 147, 183],
           "textPx": 49
         },
         {
           "value": "done",
-          "bounds": [21, 180, 89, 223],
+          "bounds": [21, 183, 89, 226],
           "textPx": 31.5
         }
       ],
@@ -11762,12 +11053,12 @@
       "text": [
         {
           "value": "1 of 4",
-          "bounds": [21, 97, 118, 149],
+          "bounds": [21, 101, 118, 153],
           "textPx": 38.14999771118164
         },
         {
           "value": "done",
-          "bounds": [21, 149, 96, 196],
+          "bounds": [21, 153, 96, 200],
           "textPx": 34.64999771118164
         }
       ],
@@ -11790,12 +11081,12 @@
       "text": [
         {
           "value": "1 of 4",
-          "bounds": [21, 93, 127, 149],
+          "bounds": [21, 97, 127, 153],
           "textPx": 41.29999923706055
         },
         {
           "value": "done",
-          "bounds": [21, 149, 103, 200],
+          "bounds": [21, 153, 103, 204],
           "textPx": 37.79999923706055
         }
       ],
@@ -11818,12 +11109,12 @@
       "text": [
         {
           "value": "1 of 4",
-          "bounds": [21, 87, 136, 149],
+          "bounds": [21, 91, 136, 153],
           "textPx": 45.5
         },
         {
           "value": "done",
-          "bounds": [21, 149, 114, 206],
+          "bounds": [21, 153, 114, 210],
           "textPx": 42
         }
       ],
@@ -11846,12 +11137,12 @@
       "text": [
         {
           "value": "1 of 4",
-          "bounds": [21, 78, 156, 150],
+          "bounds": [21, 81, 156, 153],
           "textPx": 53.89999771118164
         },
         {
           "value": "done",
-          "bounds": [21, 150, 127, 216],
+          "bounds": [21, 153, 127, 219],
           "textPx": 48.29999923706055
         }
       ],
@@ -11874,12 +11165,12 @@
       "text": [
         {
           "value": "1 of 4",
-          "bounds": [21, 71, 173, 151],
+          "bounds": [21, 75, 173, 155],
           "textPx": 59.5
         },
         {
           "value": "done",
-          "bounds": [21, 151, 137, 222],
+          "bounds": [21, 155, 137, 226],
           "textPx": 52.5
         }
       ],
@@ -11902,7 +11193,7 @@
       "text": [
         {
           "value": "TODAY’S WIRD",
-          "bounds": [28, 35, 236, 78],
+          "bounds": [28, 42, 236, 85],
           "textPx": 31.5
         },
         {
@@ -11917,7 +11208,7 @@
         },
         {
           "value": "NEXT Continue Quran wird →",
-          "bounds": [28, 215, 435, 259],
+          "bounds": [28, 208, 435, 252],
           "textPx": 31.5
         }
       ],
@@ -11940,17 +11231,17 @@
       "text": [
         {
           "value": "TODAY’S WIRD",
-          "bounds": [28, 54, 256, 101],
+          "bounds": [28, 57, 256, 104],
           "textPx": 34.64999771118164
         },
         {
           "value": "1 of 4",
-          "bounds": [28, 115, 125, 167],
+          "bounds": [28, 118, 125, 170],
           "textPx": 38.14999771118164
         },
         {
           "value": "done",
-          "bounds": [28, 167, 103, 214],
+          "bounds": [28, 170, 103, 217],
           "textPx": 34.64999771118164
         }
       ],
@@ -11973,17 +11264,17 @@
       "text": [
         {
           "value": "TODAY’S WIRD",
-          "bounds": [28, 48, 277, 99],
+          "bounds": [28, 51, 277, 102],
           "textPx": 37.79999923706055
         },
         {
           "value": "1 of 4",
-          "bounds": [28, 113, 134, 169],
+          "bounds": [28, 116, 134, 172],
           "textPx": 41.29999923706055
         },
         {
           "value": "done",
-          "bounds": [28, 169, 110, 220],
+          "bounds": [28, 172, 110, 223],
           "textPx": 37.79999923706055
         }
       ],
@@ -12006,17 +11297,17 @@
       "text": [
         {
           "value": "TODAY’S WIRD",
-          "bounds": [28, 39, 310, 96],
+          "bounds": [28, 42, 310, 99],
           "textPx": 42
         },
         {
           "value": "1 of 4",
-          "bounds": [28, 110, 143, 172],
+          "bounds": [28, 113, 143, 175],
           "textPx": 45.5
         },
         {
           "value": "done",
-          "bounds": [28, 172, 121, 229],
+          "bounds": [28, 175, 121, 232],
           "textPx": 42
         }
       ],
@@ -12039,12 +11330,12 @@
       "text": [
         {
           "value": "1 of 4",
-          "bounds": [28, 78, 163, 150],
+          "bounds": [28, 81, 163, 153],
           "textPx": 53.89999771118164
         },
         {
           "value": "done",
-          "bounds": [28, 150, 134, 216],
+          "bounds": [28, 153, 134, 219],
           "textPx": 48.29999923706055
         }
       ],
@@ -12067,12 +11358,12 @@
       "text": [
         {
           "value": "1 of 4",
-          "bounds": [28, 71, 180, 151],
+          "bounds": [28, 75, 180, 155],
           "textPx": 59.5
         },
         {
           "value": "done",
-          "bounds": [28, 151, 144, 222],
+          "bounds": [28, 155, 144, 226],
           "textPx": 52.5
         }
       ],
@@ -12169,17 +11460,17 @@
       "text": [
         {
           "value": "TODAY’S WIRD",
-          "bounds": [28, 148, 256, 195],
+          "bounds": [28, 152, 256, 199],
           "textPx": 34.64999771118164
         },
         {
           "value": "1 of 4",
-          "bounds": [28, 209, 125, 261],
+          "bounds": [28, 213, 125, 265],
           "textPx": 38.14999771118164
         },
         {
           "value": "done",
-          "bounds": [28, 261, 103, 308],
+          "bounds": [28, 265, 103, 312],
           "textPx": 34.64999771118164
         }
       ],
@@ -12202,17 +11493,17 @@
       "text": [
         {
           "value": "TODAY’S WIRD",
-          "bounds": [28, 142, 277, 193],
+          "bounds": [28, 146, 277, 197],
           "textPx": 37.79999923706055
         },
         {
           "value": "1 of 4",
-          "bounds": [28, 207, 134, 263],
+          "bounds": [28, 211, 134, 267],
           "textPx": 41.29999923706055
         },
         {
           "value": "done",
-          "bounds": [28, 263, 110, 314],
+          "bounds": [28, 267, 110, 318],
           "textPx": 37.79999923706055
         }
       ],
@@ -12235,17 +11526,17 @@
       "text": [
         {
           "value": "TODAY’S WIRD",
-          "bounds": [28, 133, 310, 190],
+          "bounds": [28, 137, 310, 194],
           "textPx": 42
         },
         {
           "value": "1 of 4",
-          "bounds": [28, 204, 143, 266],
+          "bounds": [28, 208, 143, 270],
           "textPx": 45.5
         },
         {
           "value": "done",
-          "bounds": [28, 266, 121, 323],
+          "bounds": [28, 270, 121, 327],
           "textPx": 42
         }
       ],
@@ -12268,17 +11559,17 @@
       "text": [
         {
           "value": "TODAY’S WIRD",
-          "bounds": [28, 119, 351, 185],
+          "bounds": [28, 123, 351, 189],
           "textPx": 48.29999923706055
         },
         {
           "value": "1 of 4",
-          "bounds": [28, 199, 163, 271],
+          "bounds": [28, 203, 163, 275],
           "textPx": 53.89999771118164
         },
         {
           "value": "done",
-          "bounds": [28, 271, 134, 337],
+          "bounds": [28, 275, 134, 341],
           "textPx": 48.29999923706055
         }
       ],
@@ -12301,17 +11592,17 @@
       "text": [
         {
           "value": "TODAY’S WIRD",
-          "bounds": [28, 110, 378, 181],
+          "bounds": [28, 114, 378, 185],
           "textPx": 52.5
         },
         {
           "value": "1 of 4",
-          "bounds": [28, 195, 180, 275],
+          "bounds": [28, 199, 180, 279],
           "textPx": 59.5
         },
         {
           "value": "done",
-          "bounds": [28, 275, 144, 346],
+          "bounds": [28, 279, 144, 350],
           "textPx": 52.5
         }
       ],
@@ -12926,17 +12217,17 @@
       "text": [
         {
           "value": "TODAY’S WIRD",
-          "bounds": [28, 39, 310, 96],
+          "bounds": [28, 42, 310, 99],
           "textPx": 42
         },
         {
           "value": "1 of 4",
-          "bounds": [28, 110, 143, 172],
+          "bounds": [28, 113, 143, 175],
           "textPx": 45.5
         },
         {
           "value": "done",
-          "bounds": [28, 172, 121, 229],
+          "bounds": [28, 175, 121, 232],
           "textPx": 42
         }
       ],
@@ -13084,17 +12375,17 @@
       "text": [
         {
           "value": "TODAY’S WIRD",
-          "bounds": [28, 110, 378, 181],
+          "bounds": [28, 114, 378, 185],
           "textPx": 52.5
         },
         {
           "value": "4 of 4",
-          "bounds": [28, 195, 180, 275],
+          "bounds": [28, 199, 180, 279],
           "textPx": 59.5
         },
         {
           "value": "done",
-          "bounds": [28, 275, 144, 346],
+          "bounds": [28, 279, 144, 350],
           "textPx": 52.5
         }
       ],
@@ -13191,17 +12482,17 @@
       "text": [
         {
           "value": "TODAY’S WIRD",
-          "bounds": [28, 110, 378, 181],
+          "bounds": [28, 114, 378, 185],
           "textPx": 52.5
         },
         {
           "value": "0 of 4",
-          "bounds": [28, 195, 180, 275],
+          "bounds": [28, 199, 180, 279],
           "textPx": 59.5
         },
         {
           "value": "done",
-          "bounds": [28, 275, 144, 346],
+          "bounds": [28, 279, 144, 350],
           "textPx": 52.5
         }
       ],
@@ -13224,17 +12515,17 @@
       "text": [
         {
           "value": "وِرْدُ اليَوْم",
-          "bounds": [167, 37, 273, 91],
+          "bounds": [167, 41, 273, 95],
           "textPx": 31.5
         },
         {
           "value": "١ من ٤",
-          "bounds": [56, 105, 171, 188],
+          "bounds": [56, 109, 171, 192],
           "textPx": 49
         },
         {
           "value": "مكتمل",
-          "bounds": [56, 188, 126, 242],
+          "bounds": [56, 192, 126, 246],
           "textPx": 31.5
         }
       ],
@@ -13257,12 +12548,12 @@
       "text": [
         {
           "value": "١ من ٤",
-          "bounds": [184, 85, 273, 150],
+          "bounds": [184, 88, 273, 153],
           "textPx": 38.14999771118164
         },
         {
           "value": "مكتمل",
-          "bounds": [184, 150, 261, 209],
+          "bounds": [184, 153, 261, 212],
           "textPx": 34.64999771118164
         }
       ],
@@ -13285,12 +12576,12 @@
       "text": [
         {
           "value": "١ من ٤",
-          "bounds": [177, 80, 273, 150],
+          "bounds": [177, 84, 273, 154],
           "textPx": 41.29999923706055
         },
         {
           "value": "مكتمل",
-          "bounds": [177, 150, 261, 213],
+          "bounds": [177, 154, 261, 217],
           "textPx": 37.79999923706055
         }
       ],
@@ -13313,12 +12604,12 @@
       "text": [
         {
           "value": "١ من ٤",
-          "bounds": [168, 72, 273, 150],
+          "bounds": [168, 75, 273, 153],
           "textPx": 45.5
         },
         {
           "value": "مكتمل",
-          "bounds": [168, 150, 263, 222],
+          "bounds": [168, 153, 263, 225],
           "textPx": 42
         }
       ],
@@ -13341,12 +12632,12 @@
       "text": [
         {
           "value": "١ من ٤",
-          "bounds": [148, 60, 273, 151],
+          "bounds": [148, 64, 273, 155],
           "textPx": 53.89999771118164
         },
         {
           "value": "مكتمل",
-          "bounds": [148, 151, 257, 233],
+          "bounds": [148, 155, 257, 237],
           "textPx": 48.29999923706055
         }
       ],
@@ -13369,12 +12660,12 @@
       "text": [
         {
           "value": "١ من ٤",
-          "bounds": [133, 52, 273, 152],
+          "bounds": [133, 56, 273, 156],
           "textPx": 59.5
         },
         {
           "value": "مكتمل",
-          "bounds": [133, 152, 252, 241],
+          "bounds": [133, 156, 252, 245],
           "textPx": 52.5
         }
       ],
@@ -13397,27 +12688,27 @@
       "text": [
         {
           "value": "وِرْدُ اليَوْم",
-          "bounds": [391, 14, 497, 68],
+          "bounds": [391, 17, 497, 71],
           "textPx": 31.5
         },
         {
           "value": "١ من ٤",
-          "bounds": [382, 82, 497, 165],
+          "bounds": [382, 78, 497, 161],
           "textPx": 49
         },
         {
           "value": "مكتمل",
-          "bounds": [382, 165, 452, 219],
+          "bounds": [382, 161, 452, 215],
           "textPx": 31.5
         },
         {
           "value": "التالي: أكمل وِرد القرآن ←",
-          "bounds": [197, 233, 497, 287],
+          "bounds": [197, 222, 497, 276],
           "textPx": 31.5
         }
       ],
       "summaries": ["الأذكار اليومية, ١ من ٤ مكتمل, التالي: أكمل وِرد القرآن ←"],
-      "findings": ["Clipped line: التالي: أكمل وِرد القرآن ←"]
+      "findings": []
     },
     {
       "id": "adhkar-ar-300x168-115-midnight-auto-normal",
@@ -13435,17 +12726,17 @@
       "text": [
         {
           "value": "وِرْدُ اليَوْم",
-          "bounds": [381, 35, 497, 94],
+          "bounds": [381, 39, 497, 98],
           "textPx": 34.64999771118164
         },
         {
           "value": "١ من ٤",
-          "bounds": [408, 108, 497, 173],
+          "bounds": [408, 112, 497, 177],
           "textPx": 38.14999771118164
         },
         {
           "value": "مكتمل",
-          "bounds": [408, 173, 485, 232],
+          "bounds": [408, 177, 485, 236],
           "textPx": 34.64999771118164
         }
       ],
@@ -13468,17 +12759,17 @@
       "text": [
         {
           "value": "وِرْدُ اليَوْم",
-          "bounds": [371, 29, 497, 92],
+          "bounds": [371, 32, 497, 95],
           "textPx": 37.79999923706055
         },
         {
           "value": "١ من ٤",
-          "bounds": [401, 106, 497, 176],
+          "bounds": [401, 109, 497, 179],
           "textPx": 41.29999923706055
         },
         {
           "value": "مكتمل",
-          "bounds": [401, 176, 485, 239],
+          "bounds": [401, 179, 485, 242],
           "textPx": 37.79999923706055
         }
       ],
@@ -13501,17 +12792,17 @@
       "text": [
         {
           "value": "وِرْدُ اليَوْم",
-          "bounds": [354, 16, 497, 88],
+          "bounds": [354, 19, 497, 91],
           "textPx": 42
         },
         {
           "value": "١ من ٤",
-          "bounds": [392, 102, 497, 180],
+          "bounds": [392, 105, 497, 183],
           "textPx": 45.5
         },
         {
           "value": "مكتمل",
-          "bounds": [392, 180, 487, 252],
+          "bounds": [392, 183, 487, 255],
           "textPx": 42
         }
       ],
@@ -13534,12 +12825,12 @@
       "text": [
         {
           "value": "١ من ٤",
-          "bounds": [372, 60, 497, 151],
+          "bounds": [372, 64, 497, 155],
           "textPx": 53.89999771118164
         },
         {
           "value": "مكتمل",
-          "bounds": [372, 151, 481, 233],
+          "bounds": [372, 155, 481, 237],
           "textPx": 48.29999923706055
         }
       ],
@@ -13562,12 +12853,12 @@
       "text": [
         {
           "value": "١ من ٤",
-          "bounds": [357, 52, 497, 152],
+          "bounds": [357, 56, 497, 156],
           "textPx": 59.5
         },
         {
           "value": "مكتمل",
-          "bounds": [357, 152, 476, 241],
+          "bounds": [357, 156, 476, 245],
           "textPx": 52.5
         }
       ],
@@ -13595,42 +12886,42 @@
         },
         {
           "value": "المساء",
-          "bounds": [191, 106, 273, 165],
+          "bounds": [191, 100, 273, 159],
           "textPx": 35
         },
         {
           "value": "✓ مكتمل",
-          "bounds": [169, 165, 273, 219],
+          "bounds": [169, 159, 273, 213],
           "textPx": 31.5
         },
         {
           "value": "الصباح",
-          "bounds": [462, 106, 553, 165],
+          "bounds": [462, 100, 553, 159],
           "textPx": 35
         },
         {
           "value": "٥ \/ ١٢",
-          "bounds": [489, 165, 553, 219],
+          "bounds": [489, 159, 553, 213],
           "textPx": 31.5
         },
         {
           "value": "وِرد القرآن",
-          "bounds": [142, 257, 273, 316],
+          "bounds": [142, 251, 273, 310],
           "textPx": 35
         },
         {
           "value": "١ \/ ٢",
-          "bounds": [221, 316, 273, 370],
+          "bounds": [221, 310, 273, 364],
           "textPx": 31.5
         },
         {
           "value": "قبل النوم",
-          "bounds": [434, 257, 553, 316],
+          "bounds": [434, 251, 553, 310],
           "textPx": 35
         },
         {
           "value": "٠ \/ ١٢",
-          "bounds": [491, 316, 553, 370],
+          "bounds": [491, 310, 553, 364],
           "textPx": 31.5
         },
         {
@@ -13646,7 +12937,7 @@
         "وِرد القرآن, ١ \/ ٢ أذكار مكتملة",
         "قبل النوم, ٠ \/ ١٢ أذكار مكتملة"
       ],
-      "findings": ["Clipped line: ✓ مكتمل", "Clipped line: ٥ \/ ١٢", "Clipped line: ١ \/ ٢", "Clipped line: ٠ \/ ١٢"]
+      "findings": []
     },
     {
       "id": "adhkar-ar-344x276-115-midnight-auto-normal",
@@ -13664,17 +12955,17 @@
       "text": [
         {
           "value": "وِرْدُ اليَوْم",
-          "bounds": [458, 130, 574, 189],
+          "bounds": [458, 133, 574, 192],
           "textPx": 34.64999771118164
         },
         {
           "value": "١ من ٤",
-          "bounds": [485, 203, 574, 268],
+          "bounds": [485, 206, 574, 271],
           "textPx": 38.14999771118164
         },
         {
           "value": "مكتمل",
-          "bounds": [485, 268, 562, 327],
+          "bounds": [485, 271, 562, 330],
           "textPx": 34.64999771118164
         }
       ],
@@ -13697,17 +12988,17 @@
       "text": [
         {
           "value": "وِرْدُ اليَوْم",
-          "bounds": [448, 123, 574, 186],
+          "bounds": [448, 127, 574, 190],
           "textPx": 37.79999923706055
         },
         {
           "value": "١ من ٤",
-          "bounds": [478, 200, 574, 270],
+          "bounds": [478, 204, 574, 274],
           "textPx": 41.29999923706055
         },
         {
           "value": "مكتمل",
-          "bounds": [478, 270, 562, 333],
+          "bounds": [478, 274, 562, 337],
           "textPx": 37.79999923706055
         }
       ],
@@ -13730,17 +13021,17 @@
       "text": [
         {
           "value": "وِرْدُ اليَوْم",
-          "bounds": [431, 110, 574, 182],
+          "bounds": [431, 114, 574, 186],
           "textPx": 42
         },
         {
           "value": "١ من ٤",
-          "bounds": [469, 196, 574, 274],
+          "bounds": [469, 200, 574, 278],
           "textPx": 45.5
         },
         {
           "value": "مكتمل",
-          "bounds": [469, 274, 564, 346],
+          "bounds": [469, 278, 564, 350],
           "textPx": 42
         }
       ],
@@ -13763,17 +13054,17 @@
       "text": [
         {
           "value": "وِرْدُ اليَوْم",
-          "bounds": [411, 94, 574, 176],
+          "bounds": [411, 97, 574, 179],
           "textPx": 48.29999923706055
         },
         {
           "value": "١ من ٤",
-          "bounds": [449, 190, 574, 281],
+          "bounds": [449, 193, 574, 284],
           "textPx": 53.89999771118164
         },
         {
           "value": "مكتمل",
-          "bounds": [449, 281, 558, 363],
+          "bounds": [449, 284, 558, 366],
           "textPx": 48.29999923706055
         }
       ],
@@ -13796,17 +13087,17 @@
       "text": [
         {
           "value": "وِرْدُ اليَوْم",
-          "bounds": [396, 82, 574, 171],
+          "bounds": [396, 86, 574, 175],
           "textPx": 52.5
         },
         {
           "value": "١ من ٤",
-          "bounds": [434, 185, 574, 285],
+          "bounds": [434, 189, 574, 289],
           "textPx": 59.5
         },
         {
           "value": "مكتمل",
-          "bounds": [434, 285, 553, 374],
+          "bounds": [434, 289, 553, 378],
           "textPx": 52.5
         }
       ],
@@ -13834,42 +13125,42 @@
         },
         {
           "value": "المساء",
-          "bounds": [191, 106, 273, 165],
+          "bounds": [191, 100, 273, 159],
           "textPx": 35
         },
         {
           "value": "✓ مكتمل",
-          "bounds": [169, 165, 273, 219],
+          "bounds": [169, 159, 273, 213],
           "textPx": 31.5
         },
         {
           "value": "الصباح",
-          "bounds": [462, 106, 553, 165],
+          "bounds": [462, 100, 553, 159],
           "textPx": 35
         },
         {
           "value": "٥ \/ ١٢",
-          "bounds": [489, 165, 553, 219],
+          "bounds": [489, 159, 553, 213],
           "textPx": 31.5
         },
         {
           "value": "وِرد القرآن",
-          "bounds": [142, 257, 273, 316],
+          "bounds": [142, 251, 273, 310],
           "textPx": 35
         },
         {
           "value": "١ \/ ٢",
-          "bounds": [221, 316, 273, 370],
+          "bounds": [221, 310, 273, 364],
           "textPx": 31.5
         },
         {
           "value": "قبل النوم",
-          "bounds": [434, 257, 553, 316],
+          "bounds": [434, 251, 553, 310],
           "textPx": 35
         },
         {
           "value": "٠ \/ ١٢",
-          "bounds": [491, 316, 553, 370],
+          "bounds": [491, 310, 553, 364],
           "textPx": 31.5
         },
         {
@@ -13885,7 +13176,7 @@
         "وِرد القرآن, ١ \/ ٢ أذكار مكتملة",
         "قبل النوم, ٠ \/ ١٢ أذكار مكتملة"
       ],
-      "findings": ["Clipped line: ✓ مكتمل", "Clipped line: ٥ \/ ١٢", "Clipped line: ١ \/ ٢", "Clipped line: ٠ \/ ١٢"]
+      "findings": []
     },
     {
       "id": "adhkar-ar-344x276-100-dark-auto-normal",
@@ -13908,42 +13199,42 @@
         },
         {
           "value": "المساء",
-          "bounds": [191, 106, 273, 165],
+          "bounds": [191, 100, 273, 159],
           "textPx": 35
         },
         {
           "value": "✓ مكتمل",
-          "bounds": [169, 165, 273, 219],
+          "bounds": [169, 159, 273, 213],
           "textPx": 31.5
         },
         {
           "value": "الصباح",
-          "bounds": [462, 106, 553, 165],
+          "bounds": [462, 100, 553, 159],
           "textPx": 35
         },
         {
           "value": "٥ \/ ١٢",
-          "bounds": [489, 165, 553, 219],
+          "bounds": [489, 159, 553, 213],
           "textPx": 31.5
         },
         {
           "value": "وِرد القرآن",
-          "bounds": [142, 257, 273, 316],
+          "bounds": [142, 251, 273, 310],
           "textPx": 35
         },
         {
           "value": "١ \/ ٢",
-          "bounds": [221, 316, 273, 370],
+          "bounds": [221, 310, 273, 364],
           "textPx": 31.5
         },
         {
           "value": "قبل النوم",
-          "bounds": [434, 257, 553, 316],
+          "bounds": [434, 251, 553, 310],
           "textPx": 35
         },
         {
           "value": "٠ \/ ١٢",
-          "bounds": [491, 316, 553, 370],
+          "bounds": [491, 310, 553, 364],
           "textPx": 31.5
         },
         {
@@ -13959,7 +13250,7 @@
         "وِرد القرآن, ١ \/ ٢ أذكار مكتملة",
         "قبل النوم, ٠ \/ ١٢ أذكار مكتملة"
       ],
-      "findings": ["Clipped line: ✓ مكتمل", "Clipped line: ٥ \/ ١٢", "Clipped line: ١ \/ ٢", "Clipped line: ٠ \/ ١٢"]
+      "findings": []
     },
     {
       "id": "adhkar-ar-344x276-100-emerald-auto-normal",
@@ -13982,42 +13273,42 @@
         },
         {
           "value": "المساء",
-          "bounds": [191, 106, 273, 165],
+          "bounds": [191, 100, 273, 159],
           "textPx": 35
         },
         {
           "value": "✓ مكتمل",
-          "bounds": [169, 165, 273, 219],
+          "bounds": [169, 159, 273, 213],
           "textPx": 31.5
         },
         {
           "value": "الصباح",
-          "bounds": [462, 106, 553, 165],
+          "bounds": [462, 100, 553, 159],
           "textPx": 35
         },
         {
           "value": "٥ \/ ١٢",
-          "bounds": [489, 165, 553, 219],
+          "bounds": [489, 159, 553, 213],
           "textPx": 31.5
         },
         {
           "value": "وِرد القرآن",
-          "bounds": [142, 257, 273, 316],
+          "bounds": [142, 251, 273, 310],
           "textPx": 35
         },
         {
           "value": "١ \/ ٢",
-          "bounds": [221, 316, 273, 370],
+          "bounds": [221, 310, 273, 364],
           "textPx": 31.5
         },
         {
           "value": "قبل النوم",
-          "bounds": [434, 257, 553, 316],
+          "bounds": [434, 251, 553, 310],
           "textPx": 35
         },
         {
           "value": "٠ \/ ١٢",
-          "bounds": [491, 316, 553, 370],
+          "bounds": [491, 310, 553, 364],
           "textPx": 31.5
         },
         {
@@ -14033,7 +13324,7 @@
         "وِرد القرآن, ١ \/ ٢ أذكار مكتملة",
         "قبل النوم, ٠ \/ ١٢ أذكار مكتملة"
       ],
-      "findings": ["Clipped line: ✓ مكتمل", "Clipped line: ٥ \/ ١٢", "Clipped line: ١ \/ ٢", "Clipped line: ٠ \/ ١٢"]
+      "findings": []
     },
     {
       "id": "adhkar-ar-344x276-100-ivory-auto-normal",
@@ -14056,42 +13347,42 @@
         },
         {
           "value": "المساء",
-          "bounds": [191, 106, 273, 165],
+          "bounds": [191, 100, 273, 159],
           "textPx": 35
         },
         {
           "value": "✓ مكتمل",
-          "bounds": [169, 165, 273, 219],
+          "bounds": [169, 159, 273, 213],
           "textPx": 31.5
         },
         {
           "value": "الصباح",
-          "bounds": [462, 106, 553, 165],
+          "bounds": [462, 100, 553, 159],
           "textPx": 35
         },
         {
           "value": "٥ \/ ١٢",
-          "bounds": [489, 165, 553, 219],
+          "bounds": [489, 159, 553, 213],
           "textPx": 31.5
         },
         {
           "value": "وِرد القرآن",
-          "bounds": [142, 257, 273, 316],
+          "bounds": [142, 251, 273, 310],
           "textPx": 35
         },
         {
           "value": "١ \/ ٢",
-          "bounds": [221, 316, 273, 370],
+          "bounds": [221, 310, 273, 364],
           "textPx": 31.5
         },
         {
           "value": "قبل النوم",
-          "bounds": [434, 257, 553, 316],
+          "bounds": [434, 251, 553, 310],
           "textPx": 35
         },
         {
           "value": "٠ \/ ١٢",
-          "bounds": [491, 316, 553, 370],
+          "bounds": [491, 310, 553, 364],
           "textPx": 31.5
         },
         {
@@ -14107,7 +13398,7 @@
         "وِرد القرآن, ١ \/ ٢ أذكار مكتملة",
         "قبل النوم, ٠ \/ ١٢ أذكار مكتملة"
       ],
-      "findings": ["Clipped line: ✓ مكتمل", "Clipped line: ٥ \/ ١٢", "Clipped line: ١ \/ ٢", "Clipped line: ٠ \/ ١٢"]
+      "findings": []
     },
     {
       "id": "adhkar-ar-344x276-100-graphite-auto-normal",
@@ -14130,42 +13421,42 @@
         },
         {
           "value": "المساء",
-          "bounds": [191, 106, 273, 165],
+          "bounds": [191, 100, 273, 159],
           "textPx": 35
         },
         {
           "value": "✓ مكتمل",
-          "bounds": [169, 165, 273, 219],
+          "bounds": [169, 159, 273, 213],
           "textPx": 31.5
         },
         {
           "value": "الصباح",
-          "bounds": [462, 106, 553, 165],
+          "bounds": [462, 100, 553, 159],
           "textPx": 35
         },
         {
           "value": "٥ \/ ١٢",
-          "bounds": [489, 165, 553, 219],
+          "bounds": [489, 159, 553, 213],
           "textPx": 31.5
         },
         {
           "value": "وِرد القرآن",
-          "bounds": [142, 257, 273, 316],
+          "bounds": [142, 251, 273, 310],
           "textPx": 35
         },
         {
           "value": "١ \/ ٢",
-          "bounds": [221, 316, 273, 370],
+          "bounds": [221, 310, 273, 364],
           "textPx": 31.5
         },
         {
           "value": "قبل النوم",
-          "bounds": [434, 257, 553, 316],
+          "bounds": [434, 251, 553, 310],
           "textPx": 35
         },
         {
           "value": "٠ \/ ١٢",
-          "bounds": [491, 316, 553, 370],
+          "bounds": [491, 310, 553, 364],
           "textPx": 31.5
         },
         {
@@ -14181,7 +13472,7 @@
         "وِرد القرآن, ١ \/ ٢ أذكار مكتملة",
         "قبل النوم, ٠ \/ ١٢ أذكار مكتملة"
       ],
-      "findings": ["Clipped line: ✓ مكتمل", "Clipped line: ٥ \/ ١٢", "Clipped line: ١ \/ ٢", "Clipped line: ٠ \/ ١٢"]
+      "findings": []
     },
     {
       "id": "adhkar-ar-344x276-100-amoled-auto-normal",
@@ -14204,42 +13495,42 @@
         },
         {
           "value": "المساء",
-          "bounds": [191, 106, 273, 165],
+          "bounds": [191, 100, 273, 159],
           "textPx": 35
         },
         {
           "value": "✓ مكتمل",
-          "bounds": [169, 165, 273, 219],
+          "bounds": [169, 159, 273, 213],
           "textPx": 31.5
         },
         {
           "value": "الصباح",
-          "bounds": [462, 106, 553, 165],
+          "bounds": [462, 100, 553, 159],
           "textPx": 35
         },
         {
           "value": "٥ \/ ١٢",
-          "bounds": [489, 165, 553, 219],
+          "bounds": [489, 159, 553, 213],
           "textPx": 31.5
         },
         {
           "value": "وِرد القرآن",
-          "bounds": [142, 257, 273, 316],
+          "bounds": [142, 251, 273, 310],
           "textPx": 35
         },
         {
           "value": "١ \/ ٢",
-          "bounds": [221, 316, 273, 370],
+          "bounds": [221, 310, 273, 364],
           "textPx": 31.5
         },
         {
           "value": "قبل النوم",
-          "bounds": [434, 257, 553, 316],
+          "bounds": [434, 251, 553, 310],
           "textPx": 35
         },
         {
           "value": "٠ \/ ١٢",
-          "bounds": [491, 316, 553, 370],
+          "bounds": [491, 310, 553, 364],
           "textPx": 31.5
         },
         {
@@ -14255,7 +13546,7 @@
         "وِرد القرآن, ١ \/ ٢ أذكار مكتملة",
         "قبل النوم, ٠ \/ ١٢ أذكار مكتملة"
       ],
-      "findings": ["Clipped line: ✓ مكتمل", "Clipped line: ٥ \/ ١٢", "Clipped line: ١ \/ ٢", "Clipped line: ٠ \/ ١٢"]
+      "findings": []
     },
     {
       "id": "adhkar-ar-344x276-100-material-auto-normal",
@@ -14278,42 +13569,42 @@
         },
         {
           "value": "المساء",
-          "bounds": [191, 106, 273, 165],
+          "bounds": [191, 100, 273, 159],
           "textPx": 35
         },
         {
           "value": "✓ مكتمل",
-          "bounds": [169, 165, 273, 219],
+          "bounds": [169, 159, 273, 213],
           "textPx": 31.5
         },
         {
           "value": "الصباح",
-          "bounds": [462, 106, 553, 165],
+          "bounds": [462, 100, 553, 159],
           "textPx": 35
         },
         {
           "value": "٥ \/ ١٢",
-          "bounds": [489, 165, 553, 219],
+          "bounds": [489, 159, 553, 213],
           "textPx": 31.5
         },
         {
           "value": "وِرد القرآن",
-          "bounds": [142, 257, 273, 316],
+          "bounds": [142, 251, 273, 310],
           "textPx": 35
         },
         {
           "value": "١ \/ ٢",
-          "bounds": [221, 316, 273, 370],
+          "bounds": [221, 310, 273, 364],
           "textPx": 31.5
         },
         {
           "value": "قبل النوم",
-          "bounds": [434, 257, 553, 316],
+          "bounds": [434, 251, 553, 310],
           "textPx": 35
         },
         {
           "value": "٠ \/ ١٢",
-          "bounds": [491, 316, 553, 370],
+          "bounds": [491, 310, 553, 364],
           "textPx": 31.5
         },
         {
@@ -14329,7 +13620,7 @@
         "وِرد القرآن, ١ \/ ٢ أذكار مكتملة",
         "قبل النوم, ٠ \/ ١٢ أذكار مكتملة"
       ],
-      "findings": ["Clipped line: ✓ مكتمل", "Clipped line: ٥ \/ ١٢", "Clipped line: ١ \/ ٢", "Clipped line: ٠ \/ ١٢"]
+      "findings": []
     },
     {
       "id": "adhkar-ar-344x276-100-material-auto-normal-night",
@@ -14352,42 +13643,42 @@
         },
         {
           "value": "المساء",
-          "bounds": [191, 106, 273, 165],
+          "bounds": [191, 100, 273, 159],
           "textPx": 35
         },
         {
           "value": "✓ مكتمل",
-          "bounds": [169, 165, 273, 219],
+          "bounds": [169, 159, 273, 213],
           "textPx": 31.5
         },
         {
           "value": "الصباح",
-          "bounds": [462, 106, 553, 165],
+          "bounds": [462, 100, 553, 159],
           "textPx": 35
         },
         {
           "value": "٥ \/ ١٢",
-          "bounds": [489, 165, 553, 219],
+          "bounds": [489, 159, 553, 213],
           "textPx": 31.5
         },
         {
           "value": "وِرد القرآن",
-          "bounds": [142, 257, 273, 316],
+          "bounds": [142, 251, 273, 310],
           "textPx": 35
         },
         {
           "value": "١ \/ ٢",
-          "bounds": [221, 316, 273, 370],
+          "bounds": [221, 310, 273, 364],
           "textPx": 31.5
         },
         {
           "value": "قبل النوم",
-          "bounds": [434, 257, 553, 316],
+          "bounds": [434, 251, 553, 310],
           "textPx": 35
         },
         {
           "value": "٠ \/ ١٢",
-          "bounds": [491, 316, 553, 370],
+          "bounds": [491, 310, 553, 364],
           "textPx": 31.5
         },
         {
@@ -14403,7 +13694,7 @@
         "وِرد القرآن, ١ \/ ٢ أذكار مكتملة",
         "قبل النوم, ٠ \/ ١٢ أذكار مكتملة"
       ],
-      "findings": ["Clipped line: ✓ مكتمل", "Clipped line: ٥ \/ ١٢", "Clipped line: ١ \/ ٢", "Clipped line: ٠ \/ ١٢"]
+      "findings": []
     },
     {
       "id": "adhkar-ar-300x168-150-midnight-minimal-normal",
@@ -14421,17 +13712,17 @@
       "text": [
         {
           "value": "وِرْدُ اليَوْم",
-          "bounds": [354, 16, 497, 88],
+          "bounds": [354, 19, 497, 91],
           "textPx": 42
         },
         {
           "value": "١ من ٤",
-          "bounds": [392, 102, 497, 180],
+          "bounds": [392, 105, 497, 183],
           "textPx": 45.5
         },
         {
           "value": "مكتمل",
-          "bounds": [392, 180, 487, 252],
+          "bounds": [392, 183, 487, 255],
           "textPx": 42
         }
       ],
@@ -14510,42 +13801,42 @@
         },
         {
           "value": "المساء",
-          "bounds": [191, 121, 273, 180],
+          "bounds": [191, 115, 273, 174],
           "textPx": 35
         },
         {
           "value": "✓ مكتمل",
-          "bounds": [169, 180, 273, 234],
+          "bounds": [169, 174, 273, 228],
           "textPx": 31.5
         },
         {
           "value": "الصباح",
-          "bounds": [462, 121, 553, 180],
+          "bounds": [462, 115, 553, 174],
           "textPx": 35
         },
         {
           "value": "✓ مكتمل",
-          "bounds": [449, 180, 553, 234],
+          "bounds": [449, 174, 553, 228],
           "textPx": 31.5
         },
         {
           "value": "وِرد القرآن",
-          "bounds": [142, 272, 273, 331],
+          "bounds": [142, 266, 273, 325],
           "textPx": 35
         },
         {
           "value": "✓ مكتمل",
-          "bounds": [169, 331, 273, 385],
+          "bounds": [169, 325, 273, 379],
           "textPx": 31.5
         },
         {
           "value": "قبل النوم",
-          "bounds": [434, 272, 553, 331],
+          "bounds": [434, 266, 553, 325],
           "textPx": 35
         },
         {
           "value": "✓ مكتمل",
-          "bounds": [449, 331, 553, 385],
+          "bounds": [449, 325, 553, 379],
           "textPx": 31.5
         },
         {
@@ -14561,7 +13852,7 @@
         "وِرد القرآن, ✓ مكتمل",
         "قبل النوم, ✓ مكتمل"
       ],
-      "findings": ["Clipped line: ✓ مكتمل", "Clipped line: ✓ مكتمل", "Clipped line: ✓ مكتمل", "Clipped line: ✓ مكتمل"]
+      "findings": []
     },
     {
       "id": "adhkar-ar-344x276-200-midnight-auto-complete",
@@ -14579,17 +13870,17 @@
       "text": [
         {
           "value": "وِرْدُ اليَوْم",
-          "bounds": [396, 82, 574, 171],
+          "bounds": [396, 86, 574, 175],
           "textPx": 52.5
         },
         {
           "value": "٤ من ٤",
-          "bounds": [427, 185, 574, 285],
+          "bounds": [427, 189, 574, 289],
           "textPx": 59.5
         },
         {
           "value": "مكتمل",
-          "bounds": [427, 285, 546, 374],
+          "bounds": [427, 289, 546, 378],
           "textPx": 52.5
         }
       ],
@@ -14617,42 +13908,42 @@
         },
         {
           "value": "المساء",
-          "bounds": [191, 106, 273, 165],
+          "bounds": [191, 100, 273, 159],
           "textPx": 35
         },
         {
           "value": "٠ \/ ١٢",
-          "bounds": [211, 165, 273, 219],
+          "bounds": [211, 159, 273, 213],
           "textPx": 31.5
         },
         {
           "value": "الصباح",
-          "bounds": [462, 106, 553, 165],
+          "bounds": [462, 100, 553, 159],
           "textPx": 35
         },
         {
           "value": "٠ \/ ١٢",
-          "bounds": [491, 165, 553, 219],
+          "bounds": [491, 159, 553, 213],
           "textPx": 31.5
         },
         {
           "value": "وِرد القرآن",
-          "bounds": [142, 257, 273, 316],
+          "bounds": [142, 251, 273, 310],
           "textPx": 35
         },
         {
           "value": "٠ \/ ٢",
-          "bounds": [221, 316, 273, 370],
+          "bounds": [221, 310, 273, 364],
           "textPx": 31.5
         },
         {
           "value": "قبل النوم",
-          "bounds": [434, 257, 553, 316],
+          "bounds": [434, 251, 553, 310],
           "textPx": 35
         },
         {
           "value": "٠ \/ ١٢",
-          "bounds": [491, 316, 553, 370],
+          "bounds": [491, 310, 553, 364],
           "textPx": 31.5
         },
         {
@@ -14668,7 +13959,7 @@
         "وِرد القرآن, ٠ \/ ٢ أذكار مكتملة",
         "قبل النوم, ٠ \/ ١٢ أذكار مكتملة"
       ],
-      "findings": ["Clipped line: ٠ \/ ١٢", "Clipped line: ٠ \/ ١٢", "Clipped line: ٠ \/ ٢", "Clipped line: ٠ \/ ١٢"]
+      "findings": []
     },
     {
       "id": "adhkar-ar-344x276-200-midnight-auto-not-started",
@@ -14686,17 +13977,17 @@
       "text": [
         {
           "value": "وِرْدُ اليَوْم",
-          "bounds": [396, 82, 574, 171],
+          "bounds": [396, 86, 574, 175],
           "textPx": 52.5
         },
         {
           "value": "٠ من ٤",
-          "bounds": [433, 185, 574, 285],
+          "bounds": [433, 189, 574, 289],
           "textPx": 59.5
         },
         {
           "value": "مكتمل",
-          "bounds": [433, 285, 552, 374],
+          "bounds": [433, 289, 552, 378],
           "textPx": 52.5
         }
       ],
