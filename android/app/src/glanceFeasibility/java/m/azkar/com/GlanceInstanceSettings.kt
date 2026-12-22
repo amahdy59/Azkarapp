@@ -6,7 +6,13 @@ import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.state.updateAppWidgetState
 import org.json.JSONObject
 
-internal data class GlancePreferences(val theme: String = "app", val language: String = "app", val layout: String = "auto") {
+internal data class GlancePreferences(
+    val theme: String = "app",
+    val language: String = "app",
+    val layout: String = "auto",
+    val textSize: String = "standard",
+    val showSettingsButton: Boolean = true,
+) {
     fun languageFor(planLanguage: String): String =
         if (language in languages.drop(1)) language else if (planLanguage == "ar") "ar" else "en"
 
@@ -17,10 +23,20 @@ internal data class GlancePreferences(val theme: String = "app", val language: S
         val themes = listOf("app", "midnight", "light", "dark", "emerald", "ivory", "graphite", "amoled", "material")
         val languages = listOf("app", "ar", "en")
         val layouts = listOf("auto", "minimal")
-        fun decode(theme: String?, language: String?, layout: String?) = GlancePreferences(
-            theme?.takeIf { it in themes } ?: "app",
-            language?.takeIf { it in languages } ?: "app",
-            layout?.takeIf { it in layouts } ?: "auto",
+        val textSizes = listOf("standard", "large", "xlarge")
+
+        fun decode(
+            theme: String?,
+            language: String?,
+            layout: String?,
+            textSize: String? = null,
+            showSettingsButton: Boolean = true,
+        ) = GlancePreferences(
+            theme = theme?.takeIf { it in themes } ?: "app",
+            language = language?.takeIf { it in languages } ?: "app",
+            layout = layout?.takeIf { it in layouts } ?: "auto",
+            textSize = textSize?.takeIf { it in textSizes } ?: "standard",
+            showSettingsButton = showSettingsButton,
         )
     }
 }
@@ -42,16 +58,32 @@ internal object GlanceInstanceSettings {
 
     fun read(context: Context, id: Int): GlancePreferences {
         val values = store(context)
-        return GlancePreferences.decode(values.getString("theme-$id", null),
-            values.getString("language-$id", null), values.getString("layout-$id", null))
+        return GlancePreferences.decode(
+            theme = values.getString("theme-$id", null),
+            language = values.getString("language-$id", null),
+            layout = values.getString("layout-$id", null),
+            textSize = values.getString("text-size-$id", null),
+            showSettingsButton = values.getBoolean("settings-button-$id", true),
+        )
     }
 
     fun save(context: Context, id: Int, settings: GlancePreferences): Boolean =
-        store(context).edit().putString("theme-$id", settings.theme)
-            .putString("language-$id", settings.language).putString("layout-$id", settings.layout).commit()
+        store(context).edit()
+            .putString("theme-$id", settings.theme)
+            .putString("language-$id", settings.language)
+            .putString("layout-$id", settings.layout)
+            .putString("text-size-$id", settings.textSize)
+            .putBoolean("settings-button-$id", settings.showSettingsButton)
+            .commit()
 
     fun remove(context: Context, id: Int) {
-        store(context).edit().remove("theme-$id").remove("language-$id").remove("layout-$id").apply()
+        store(context).edit()
+            .remove("theme-$id")
+            .remove("language-$id")
+            .remove("layout-$id")
+            .remove("text-size-$id")
+            .remove("settings-button-$id")
+            .apply()
     }
 
     fun theme(context: Context, id: Int, plan: JSONObject, settings: GlancePreferences): String {

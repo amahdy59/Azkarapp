@@ -3,22 +3,20 @@ package m.azkar.com
 import android.content.Context
 import android.os.Build
 import android.text.StaticLayout
-import android.text.TextPaint
-import android.graphics.Typeface
 import android.util.TypedValue
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.glance.text.FontWeight
-import androidx.glance.text.Text
-import androidx.glance.text.TextStyle
 import m.azkar.com.widget.ui.DirectionalPair
+import m.azkar.com.widget.ui.GlanceIbmText
+import m.azkar.com.widget.ui.LocalWidgetTextSize
 import m.azkar.com.widget.ui.PrayerDisplayState
 import m.azkar.com.widget.ui.WidgetDimensions
 import m.azkar.com.widget.ui.WidgetTheme
+import m.azkar.com.widget.ui.WidgetTypography
 
-/** Reserve room for Arabic font padding. Dimensions are launcher dp, never grid cells. */
+/** Reserve room for IBM Plex Sans Arabic diacritic height. Dimensions are launcher dp. */
 internal class WidgetSpace(size: DpSize, scale: Float) {
     val width = size.width.value
     val height = size.height.value
@@ -35,25 +33,35 @@ internal class WidgetSpace(size: DpSize, scale: Float) {
 
 /** Preserve the full localized description on the parent even for abbreviated visible durations. */
 @Composable
-internal fun PrayerEssentials(context: Context, theme: WidgetTheme, state: PrayerDisplayState,
-    remaining: String, mirrored: Boolean, space: WidgetSpace, emphasizeDuration: Boolean = false) {
+internal fun PrayerEssentials(
+    context: Context,
+    theme: WidgetTheme,
+    state: PrayerDisplayState,
+    remaining: String,
+    mirrored: Boolean,
+    space: WidgetSpace,
+    emphasizeDuration: Boolean = false,
+) {
     val metrics = context.resources.displayMetrics
-    val paint = TextPaint(TextPaint.ANTI_ALIAS_FLAG).apply {
-        typeface = Typeface.DEFAULT_BOLD
-        textLocale = context.resources.configuration.locales[0]
-    }
+    val osScale = context.resources.configuration.fontScale
+    val textSizePref = LocalWidgetTextSize.current
+    val paint = WidgetTypography.textPaint(context, FontWeight.Bold)
     val available = (space.width - 2 * space.inset.value - 6) * metrics.density
     val label = state.next.label
     val language = context.resources.configuration.locales[0].language
     val brief = context.getString(R.string.glance_brief_minutes, WidgetNumerals.text(state.minutes.toString(), language))
     val horizontal = space.short && (space.wide || (space.enlarged && space.height < 100f))
     val heightBudget = (space.height - 2 * space.compactPadding.value - 4) * metrics.density
+
     fun lineHeight(text: String): Int =
         StaticLayout.Builder.obtain(text, 0, text.length, paint, available.toInt().coerceAtLeast(1))
             .apply { if (Build.VERSION.SDK_INT >= 28) setUseLineSpacingFromFallbacks(true) }
             .build().height
-    fun fits(value: String, sp: Int): Boolean {
-        paint.textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp.toFloat(), metrics)
+
+    fun effectiveSp(baseSp: Int): Float = WidgetTypography.sp(baseSp.toFloat(), textSizePref, osScale)
+
+    fun fits(value: String, baseSp: Int): Boolean {
+        paint.textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, effectiveSp(baseSp), metrics)
         val width = if (horizontal) paint.measureText(label) + paint.measureText(value) + 8 * metrics.density
             else maxOf(paint.measureText(label), paint.measureText(value))
         if (width > available) return false
@@ -61,29 +69,33 @@ internal fun PrayerEssentials(context: Context, theme: WidgetTheme, state: Praye
         val durationHeight = lineHeight(value)
         return (if (horizontal) maxOf(titleHeight, durationHeight) else titleHeight + durationHeight) <= heightBudget
     }
+
     val duration = if (fits(remaining, 18)) remaining else brief
     val maxType = if (space.wide) 26 else 24
     val type = (maxType downTo 16).firstOrNull { fits(duration, it) }
-        ?: (24 downTo 14).firstOrNull { fits(brief, it) } ?: 14
+        ?: (24 downTo 13).firstOrNull { fits(brief, it) } ?: 13
     val visibleDuration = if (fits(duration, type)) duration else brief
-    val nameStyle = TextStyle(color = theme.color(context, theme.goldText), fontSize = (if (emphasizeDuration) type.coerceAtMost(20) else type).sp, fontWeight = FontWeight.Bold)
-    val timeStyle = TextStyle(color = theme.color(context, theme.text), fontSize = type.sp, fontWeight = FontWeight.Bold)
+    val labelBase = (if (emphasizeDuration) type.coerceAtMost(20) else type).toFloat()
+    val timeBase = type.toFloat()
+
     if (horizontal && !fits(visibleDuration, type)) {
-        Text("$label\n$brief", style = timeStyle, maxLines = 2)
-    } else if (horizontal) DirectionalPair(mirrored, {
-        Text(label, style = nameStyle, maxLines = 1)
-    }, {
-        Text(visibleDuration, style = timeStyle, maxLines = 1)
-    }) else {
-        Text(label, style = nameStyle, maxLines = 1)
-        Text(visibleDuration, style = timeStyle, maxLines = 1)
+        GlanceIbmText(context, "$label\n$brief", theme.text, timeBase, FontWeight.Bold, maxLines = 2)
+    } else if (horizontal) {
+        DirectionalPair(mirrored, {
+            GlanceIbmText(context, label, theme.goldText, labelBase, FontWeight.Bold)
+        }, {
+            GlanceIbmText(context, visibleDuration, theme.text, timeBase, FontWeight.Bold)
+        })
+    } else {
+        GlanceIbmText(context, label, theme.goldText, labelBase, FontWeight.Bold)
+        GlanceIbmText(context, visibleDuration, theme.text, timeBase, FontWeight.Bold)
         if (space.headingFits || space.timeFitsInStack) {
-            paint.textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, type.toFloat(), metrics)
+            paint.textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, effectiveSp(type), metrics)
             val primaryHeight = lineHeight(label) + lineHeight(visibleDuration)
-            paint.textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, WidgetDimensions.small.value, metrics)
+            val captionEffective = WidgetTypography.sp(WidgetTypography.CAPTION_SP, textSizePref, osScale)
+            paint.textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, captionEffective, metrics)
             if (paint.measureText(state.next.time) <= available && primaryHeight + lineHeight(state.next.time) <= heightBudget) {
-                Text(state.next.time, style = TextStyle(color = theme.color(context, theme.muted),
-                    fontSize = WidgetDimensions.small), maxLines = 1)
+                GlanceIbmText(context, state.next.time, theme.muted, WidgetTypography.CAPTION_SP, FontWeight.Medium)
             }
         }
     }

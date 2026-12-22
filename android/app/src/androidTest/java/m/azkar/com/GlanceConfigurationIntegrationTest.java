@@ -7,20 +7,17 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
-import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.Spinner;
+import android.widget.Switch;
 import android.widget.TextView;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import java.io.File;
 import java.io.FileOutputStream;
-import java.util.ArrayList;
-import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Test;
@@ -70,13 +67,6 @@ public class GlanceConfigurationIntegrationTest {
         }
     }
 
-    private void nodes(View view, List<Spinner> spinners, List<Button> buttons) {
-        if (view instanceof Spinner) { spinners.add((Spinner) view); return; }
-        if (view instanceof Button) buttons.add((Button) view);
-        if (view instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) view).getChildCount(); i++)
-            nodes(((ViewGroup) view).getChildAt(i), spinners, buttons);
-    }
-
     private boolean containsText(View view, String value) {
         if (view instanceof TextView && ((TextView) view).getText().toString().contains(value)) return true;
         if (view instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) view).getChildCount(); i++)
@@ -84,13 +74,30 @@ public class GlanceConfigurationIntegrationTest {
         return false;
     }
 
+    private void tap(ActivityScenario<GlanceConfigurationActivity> screen, String tag) {
+        screen.onActivity(activity -> {
+            View target = activity.getWindow().getDecorView().findViewWithTag(tag);
+            assertNotNull("Expected configuration control with tag: " + tag, target);
+            target.performClick();
+        });
+    }
+
     private Intent configure(int id) {
         return new Intent(context, GlanceConfigurationActivity.class)
             .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
     }
 
+    private void grantBind() throws Exception {
+        try (android.os.ParcelFileDescriptor result = InstrumentationRegistry.getInstrumentation().getUiAutomation()
+                .executeShellCommand("appwidget grantbind --package " + context.getPackageName() + " --user 0");
+             java.io.InputStream input = new android.os.ParcelFileDescriptor.AutoCloseInputStream(result)) {
+            byte[] buffer = new byte[1024];
+            while (input.read(buffer) != -1) { /* drain */ }
+        }
+    }
+
     private void capture(String name) throws Exception {
-        SystemClock.sleep(1800);
+        SystemClock.sleep(1600);
         Bitmap image = InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();
         assertNotNull(image);
         File directory = new File(context.getExternalFilesDir(null), "glance-config");
@@ -103,30 +110,25 @@ public class GlanceConfigurationIntegrationTest {
     @Test public void themeGalleryAcrossSixWidgets() throws Exception {
         assertTrue(context.getPackageName().endsWith(".widgets.glance.preview"));
         assertEquals("ranchu", android.os.Build.HARDWARE);
+        grantBind();
         AppWidgetHost host = new AppWidgetHost(context, 80422);
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         Class<?>[] providers = {GlanceFeasibilityReceiver.class, GlanceStripReceiver.class,
             GlanceCountdownReceiver.class, GlanceMorningReceiver.class, GlanceAdhkarReceiver.class,
             GlanceQuranReceiver.class};
-        int[] palettes = context.getResources().getConfiguration().fontScale >= 1.5f ?
-            new int[]{7, 8} : new int[]{4, 5, 6, 7, 8};
+        String[] palettes = context.getResources().getConfiguration().fontScale >= 1.5f ?
+            new String[]{"amoled", "material"} : new String[]{"emerald", "ivory", "graphite", "amoled", "material"};
         try {
             for (Class<?> provider : providers) {
                 int id = host.allocateAppWidgetId();
                 assertTrue(manager.bindAppWidgetIdIfAllowed(id, new ComponentName(context, provider)));
                 try (ActivityScenario<GlanceConfigurationActivity> screen = ActivityScenario.launch(configure(id))) {
-                    for (int palette : palettes) for (int language = 1; language <= 2; language++)
-                        for (int size = 0; size <= 1; size++) {
-                            final int p = palette, l = language, s = size;
-                            screen.onActivity(activity -> {
-                                List<Spinner> spinners = new ArrayList<>();
-                                nodes(activity.getWindow().getDecorView(), spinners, new ArrayList<>());
-                                assertEquals(4, spinners.size());
-                                spinners.get(0).setSelection(s);
-                                spinners.get(1).setSelection(p);
-                                spinners.get(2).setSelection(l);
-                            });
-                            capture(provider.getSimpleName() + "-" + palette + "-" + language + "-" + size);
+                    for (String palette : palettes) for (String lang : new String[]{"ar", "en"})
+                        for (String size : new String[]{"default", "expanded"}) {
+                            tap(screen, "config-size-" + size);
+                            tap(screen, "config-theme-" + palette);
+                            tap(screen, "config-lang-" + lang);
+                            capture(provider.getSimpleName() + "-" + palette + "-" + lang + "-" + size);
                         }
                 }
                 host.deleteAppWidgetId(id);
@@ -137,6 +139,7 @@ public class GlanceConfigurationIntegrationTest {
     @Test public void darkSystemColorPreview() throws Exception {
         assertEquals(android.content.res.Configuration.UI_MODE_NIGHT_YES,
             context.getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK);
+        grantBind();
         AppWidgetHost host = new AppWidgetHost(context, 80423);
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         try {
@@ -144,13 +147,9 @@ public class GlanceConfigurationIntegrationTest {
             assertTrue(manager.bindAppWidgetIdIfAllowed(id,
                 new ComponentName(context, GlanceFeasibilityReceiver.class)));
             try (ActivityScenario<GlanceConfigurationActivity> screen = ActivityScenario.launch(configure(id))) {
-                screen.onActivity(activity -> {
-                    List<Spinner> spinners = new ArrayList<>();
-                    nodes(activity.getWindow().getDecorView(), spinners, new ArrayList<>());
-                    spinners.get(0).setSelection(1);
-                    spinners.get(1).setSelection(8);
-                    spinners.get(2).setSelection(1);
-                });
+                tap(screen, "config-size-expanded");
+                tap(screen, "config-theme-material");
+                tap(screen, "config-lang-ar");
                 capture("dark-system-prayer-ar-expanded");
             }
         } finally { host.deleteHost(); }
@@ -159,6 +158,7 @@ public class GlanceConfigurationIntegrationTest {
     @Test public void expiredRecoveryPreviewsAcrossSixProviders() throws Exception {
         assertTrue(context.getPackageName().endsWith(".widgets.glance.preview"));
         assertEquals("ranchu", android.os.Build.HARDWARE);
+        grantBind();
         AppWidgetHost host = new AppWidgetHost(context, 80424);
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         Class<?>[] providers = {GlanceFeasibilityReceiver.class, GlanceStripReceiver.class,
@@ -170,17 +170,12 @@ public class GlanceConfigurationIntegrationTest {
                 assertTrue(manager.bindAppWidgetIdIfAllowed(id, new ComponentName(context, providers[index])));
                 Intent intent = configure(id).putExtra("scene", index < 4 ? "expired-prayer" : "expired");
                 try (ActivityScenario<GlanceConfigurationActivity> screen = ActivityScenario.launch(intent)) {
-                    for (int language = 1; language <= 2; language++) {
-                        final int chosen = language;
-                        screen.onActivity(activity -> {
-                            List<Spinner> spinners = new ArrayList<>();
-                            nodes(activity.getWindow().getDecorView(), spinners, new ArrayList<>());
-                            spinners.get(0).setSelection(1);
-                            spinners.get(2).setSelection(chosen);
-                        });
-                        capture(providers[index].getSimpleName() + "-expired-" + language);
+                    for (String lang : new String[]{"ar", "en"}) {
+                        tap(screen, "config-size-expanded");
+                        tap(screen, "config-lang-" + lang);
+                        capture(providers[index].getSimpleName() + "-expired-" + lang);
                         screen.onActivity(activity -> assertTrue("Recovery action must be visible",
-                            containsText(activity.getWindow().getDecorView(), chosen == 1 ? "افتح" : "Open")));
+                            containsText(activity.getWindow().getDecorView(), lang.equals("ar") ? "افتح" : "Open")));
                     }
                 }
                 host.deleteAppWidgetId(id);
@@ -191,6 +186,7 @@ public class GlanceConfigurationIntegrationTest {
     @Test public void allNewProvidersSaveIndependentlyAndCancelDrafts() throws Exception {
         assertTrue(context.getPackageName().endsWith(".widgets.glance.preview"));
         assertEquals("ranchu", android.os.Build.HARDWARE);
+        grantBind();
         AppWidgetHost host = new AppWidgetHost(context, 80421);
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         Class<?>[] providers = {GlanceFeasibilityReceiver.class, GlanceStripReceiver.class,
@@ -204,75 +200,54 @@ public class GlanceConfigurationIntegrationTest {
                 assertTrue(manager.bindAppWidgetIdIfAllowed(second, new ComponentName(context, provider)));
                 try (ActivityScenario<GlanceConfigurationActivity> screen = ActivityScenario.launch(configure(first))) {
                     screen.onActivity(activity -> {
-                        List<Spinner> spinners = new ArrayList<>();
-                        List<Button> buttons = new ArrayList<>();
-                        nodes(activity.getWindow().getDecorView(), spinners, buttons);
-                        assertEquals(4, spinners.size());
-                        assertEquals("All widgets offer the full palette list", 9, spinners.get(1).getCount());
-                        spinners.get(1).setSelection(2);
-                        spinners.get(2).setSelection(1);
-                        spinners.get(3).setSelection(1);
+                        View decor = activity.getWindow().getDecorView();
+                        for (String theme : new String[]{"app", "midnight", "light", "dark", "emerald", "ivory", "graphite", "amoled", "material"}) {
+                            assertNotNull("All widgets offer the full palette list: " + theme, decor.findViewWithTag("config-theme-" + theme));
+                        }
                     });
+                    tap(screen, "config-theme-light");
+                    tap(screen, "config-lang-ar");
+                    tap(screen, "config-layout-minimal");
+                    tap(screen, "config-text-large");
+                    screen.onActivity(activity -> ((Switch) activity.getWindow().getDecorView().findViewWithTag("config-settings-button")).setChecked(false));
                     capture(provider.getSimpleName() + "-compact-ar");
-                    screen.onActivity(activity -> {
-                        List<Spinner> spinners = new ArrayList<>();
-                        List<Button> buttons = new ArrayList<>();
-                        nodes(activity.getWindow().getDecorView(), spinners, buttons);
-                        spinners.get(0).setSelection(1);
-                    });
+                    tap(screen, "config-size-expanded");
                     capture(provider.getSimpleName() + "-expanded-ar");
-                    screen.onActivity(activity -> {
-                        List<Spinner> spinners = new ArrayList<>();
-                        List<Button> buttons = new ArrayList<>();
-                        nodes(activity.getWindow().getDecorView(), spinners, buttons);
-                        buttons.stream().filter(button -> button.getText().toString()
-                            .equals(button.getContext().getString(R.string.glance_config_save))).findFirst().get().performClick();
-                    });
+                    tap(screen, "config-save");
                     SystemClock.sleep(1500);
                 }
                 assertEquals("light", settings.getString("theme-" + first, ""));
                 assertEquals("ar", settings.getString("language-" + first, ""));
                 assertEquals("minimal", settings.getString("layout-" + first, ""));
+                assertEquals("large", settings.getString("text-size-" + first, ""));
+                assertFalse(settings.getBoolean("settings-button-" + first, true));
                 assertFalse(settings.contains("theme-" + second));
                 try (ActivityScenario<GlanceConfigurationActivity> screen = ActivityScenario.launch(configure(first))) {
                     screen.onActivity(activity -> {
-                        List<Spinner> spinners = new ArrayList<>();
-                        List<Button> buttons = new ArrayList<>();
-                        nodes(activity.getWindow().getDecorView(), spinners, buttons);
-                        assertEquals(2, spinners.get(1).getSelectedItemPosition());
-                        spinners.get(1).setSelection(3);
-                        buttons.stream().filter(button -> button.getText().toString()
-                            .equals(button.getContext().getString(android.R.string.cancel))).findFirst().get().performClick();
+                        View decor = activity.getWindow().getDecorView();
+                        assertTrue(decor.findViewWithTag("config-theme-light").isSelected());
+                        assertTrue(decor.findViewWithTag("config-text-large").isSelected());
+                        decor.findViewWithTag("config-theme-dark").performClick();
+                        ((Button) activity.getWindow().getDecorView().findViewById(android.R.id.content).findViewWithTag("config-reset")).performClick();
+                    });
+                    screen.onActivity(activity -> {
+                        assertTrue("Reset restores Follow app theme", activity.getWindow().getDecorView().findViewWithTag("config-theme-app").isSelected());
                     });
                 }
                 assertEquals("light", settings.getString("theme-" + first, ""));
                 try (ActivityScenario<GlanceConfigurationActivity> screen = ActivityScenario.launch(configure(second))) {
-                    screen.onActivity(activity -> {
-                        List<Spinner> spinners = new ArrayList<>();
-                        List<Button> buttons = new ArrayList<>();
-                        nodes(activity.getWindow().getDecorView(), spinners, buttons);
-                        spinners.get(1).setSelection(1);
-                        spinners.get(2).setSelection(2);
-                    });
-                    capture(provider.getSimpleName() + "-compact-en");
-                    screen.onActivity(activity -> {
-                        List<Spinner> spinners = new ArrayList<>();
-                        List<Button> buttons = new ArrayList<>();
-                        nodes(activity.getWindow().getDecorView(), spinners, buttons);
-                        spinners.get(0).setSelection(1);
-                    });
+                    tap(screen, "config-theme-midnight");
+                    tap(screen, "config-lang-en");
+                    tap(screen, "config-text-xlarge");
+                    capture(provider.getSimpleName() + "-default-en");
+                    tap(screen, "config-size-expanded");
                     capture(provider.getSimpleName() + "-expanded-en");
-                    screen.onActivity(activity -> {
-                        List<Spinner> spinners = new ArrayList<>();
-                        List<Button> buttons = new ArrayList<>();
-                        nodes(activity.getWindow().getDecorView(), spinners, buttons);
-                        buttons.stream().filter(button -> button.getText().toString()
-                            .equals(button.getContext().getString(R.string.glance_config_save))).findFirst().get().performClick();
-                    });
+                    tap(screen, "config-save");
                     SystemClock.sleep(1500);
                 }
                 assertEquals("midnight", settings.getString("theme-" + second, ""));
                 assertEquals("en", settings.getString("language-" + second, ""));
+                assertEquals("xlarge", settings.getString("text-size-" + second, ""));
                 assertEquals("light", settings.getString("theme-" + first, ""));
                 assertEquals("ar", settings.getString("language-" + first, ""));
                 host.deleteAppWidgetId(first);

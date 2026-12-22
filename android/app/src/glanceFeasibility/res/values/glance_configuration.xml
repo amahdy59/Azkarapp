@@ -32,4 +32,24 @@
     <string name="glance_config_morning">Customize sunrise and Duha</string>
     <string name="glance_config_strip">Customize prayer strip</string>
     <string name="glance_config_appearance">Appearance</string>
+    <string name="glance_config_default">Default</string>
+    <string name="glance_config_reset">Reset</string>
+    <string name="glance_config_text_size">Text size</string>
+    <string name="glance_config_text_standard">Standard</string>
+    <string name="glance_config_text_large">Large</string>
+    <string name="glance_config_text_xlarge">Extra large</string>
+    <string name="glance_config_settings_button">Quick settings button on widget</string>
+    <string name="glance_config_backdrop_dark">Dark backdrop</string>
+    <string name="glance_config_backdrop_light">Light backdrop</string>
+    <string name="glance_config_selected">Selected</string>
+    <string name="glance_config_not_selected">Not selected</string>
+    <string name="glance_hub_subtitle">Choose a theme and text size, preview live, then add to your home screen.</string>
+    <string name="glance_hub_active">Your placed widgets</string>
+    <string name="glance_hub_customize">Customize</string>
+    <string name="glance_hub_cat_all">All</string>
+    <string name="glance_hub_cat_prayers">Prayers</string>
+    <string name="glance_hub_cat_adhkar">Adhkar &amp; Wird</string>
+    <string name="glance_hub_cat_quran">Quran</string>
+    <string name="glance_hub_back">Back</string>
+    <string name="glance_hub_pin_unsupported">Your launcher does not support adding from here. Long-press your home screen and open Widgets → Wa-Zaker.</string>
 </resources>

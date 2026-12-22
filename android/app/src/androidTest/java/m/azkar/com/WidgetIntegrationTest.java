@@ -40,7 +40,9 @@ public class WidgetIntegrationTest {
 
     @Before public void prepare() throws Exception {
         context = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        assertTrue("Never run widget fixtures against the release application", context.getPackageName().endsWith(".widgets.preview"));
+        assertTrue("Never run widget fixtures against the release application",
+                context.getPackageName().endsWith(".widgets.preview")
+                        || context.getPackageName().endsWith(".widgets.glance.preview"));
         assertTrue("Evidence requires isolated emulator", "ranchu".equals(Build.HARDWARE) || "goldfish".equals(Build.HARDWARE));
         context.getSharedPreferences("azkar_widget_instances", 0).edit().clear().commit();
         shell("appwidget grantbind --package " + context.getPackageName() + " --user 0");

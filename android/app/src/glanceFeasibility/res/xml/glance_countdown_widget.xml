@@ -4,10 +4,10 @@
     android:previewLayout="@layout/glance_picker_countdown"
     android:previewImage="@drawable/glance_picker_countdown"
     android:configure="m.azkar.com.GlanceConfigurationActivity"
-    android:widgetFeatures="reconfigurable"
+    android:widgetFeatures="reconfigurable|configuration_optional"
     android:initialLayout="@layout/glance_default_loading_layout"
-    android:minWidth="168dp" android:minHeight="84dp"
-    android:targetCellWidth="2" android:targetCellHeight="1"
+    android:minWidth="168dp" android:minHeight="168dp"
+    android:targetCellWidth="2" android:targetCellHeight="2"
     android:minResizeWidth="168dp" android:minResizeHeight="84dp"
     android:resizeMode="horizontal|vertical" android:updatePeriodMillis="0"
     android:widgetCategory="home_screen" />

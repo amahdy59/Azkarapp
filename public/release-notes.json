@@ -1,13 +1,15 @@
 {
-  "release": "2026-12-22",
+  "release": "2026-12-22-r2",
   "ar": [
-    "تتضمن نسخة أندرويد ست أدوات للشاشة الرئيسية، منها مواقيت الصلاة والشروق والضحى والأذكار اليومية ومتابعة القرآن.",
-    "تُعرض أسماء الصلوات والأوقات بخط أكبر، وتتكيف التفاصيل مع مساحة الأداة وحجم خط النظام.",
-    "اختر الألوان واللغة والتخطيط لكل أداة، وعاين اختياراتك قبل الحفظ."
+    "خط IBM Plex Sans Arabic وحجم خط أكبر عبر أدوات الشاشة الرئيسية الست مع تكبير اختياري للنص.",
+    "تسع سمات لونية موحدة وإمكانية الوصول السريع إلى الإعدادات من داخل الأداة نفسها.",
+    "مركز أدوات محدث وشاشة تخصيص بمعاينة حية وتبديل الخلفية الفاتحة والداكنة دون تشويش.",
+    "إخفاء الأدوات القديمة المكررة من منتقي أندرويد مع الحفاظ على الأدوات المثبتة مسبقًا."
   ],
   "en": [
-    "The Android build includes six home-screen widgets for prayer times, sunrise and Duha, daily adhkar, and Quran continuation.",
-    "Prayer names and times are larger, with layouts that adapt to widget size and your system text size.",
-    "Choose a theme, language, and layout for each widget and preview your choices before saving."
+    "Unified IBM Plex Sans Arabic typography and larger readable text across all six Android home-screen widgets.",
+    "Consistent nine-theme palettes and an optional quick-settings button directly inside placed widgets.",
+    "Redesigned home-screen widget hub and per-widget customizer with live preview and backdrop contrast toggle.",
+    "Cleaner Android widget picker showing only the six Glance widgets while preserving existing placements."
   ]
 }

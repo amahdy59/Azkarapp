@@ -32,4 +32,24 @@
     <string name="glance_config_morning">تخصيص الشروق والضحى</string>
     <string name="glance_config_strip">تخصيص شريط الصلاة</string>
     <string name="glance_config_appearance">المظهر</string>
+    <string name="glance_config_default">الافتراضي</string>
+    <string name="glance_config_reset">استعادة</string>
+    <string name="glance_config_text_size">حجم الخط</string>
+    <string name="glance_config_text_standard">عادي</string>
+    <string name="glance_config_text_large">كبير</string>
+    <string name="glance_config_text_xlarge">كبير جدًا</string>
+    <string name="glance_config_settings_button">زر الإعدادات السريعة على الأداة</string>
+    <string name="glance_config_backdrop_dark">خلفية داكنة</string>
+    <string name="glance_config_backdrop_light">خلفية فاتحة</string>
+    <string name="glance_config_selected">محدّد</string>
+    <string name="glance_config_not_selected">غير محدّد</string>
+    <string name="glance_hub_subtitle">اختر اللون وحجم الخط وعاين مباشرةً، ثم أضف الأداة إلى شاشتك الرئيسية.</string>
+    <string name="glance_hub_active">أدواتك المضافة</string>
+    <string name="glance_hub_customize">تخصيص</string>
+    <string name="glance_hub_cat_all">الكل</string>
+    <string name="glance_hub_cat_prayers">الصلاة</string>
+    <string name="glance_hub_cat_adhkar">الأذكار والورد</string>
+    <string name="glance_hub_cat_quran">القرآن</string>
+    <string name="glance_hub_back">رجوع</string>
+    <string name="glance_hub_pin_unsupported">لا يدعم مشغّل الشاشة الإضافة من هنا. اضغط مطولًا على الشاشة الرئيسية واختر الأدوات ← وَذَكِّرْ.</string>
 </resources>

@@ -46,8 +46,8 @@ public class WidgetPickerSamplesTest {
         int[] descriptions = {R.string.glance_picker_prayer_description, R.string.glance_picker_strip_description,
             R.string.glance_picker_countdown_description, R.string.glance_picker_morning_description,
             R.string.glance_picker_adhkar_description, R.string.glance_picker_quran_description};
-        int[] defaultWidths = {300, 300, 168, 300, 168, 344};
-        int[] defaultHeights = {84, 84, 84, 132, 168, 202};
+        int[] defaultWidths = {300, 300, 168, 300, 300, 300};
+        int[] defaultHeights = {168, 92, 168, 132, 168, 168};
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         for (int i = 0; i < receivers.length; i++) {
             assertEquals(defaultWidths[i], WidgetPickerSamples.widthDp(i));

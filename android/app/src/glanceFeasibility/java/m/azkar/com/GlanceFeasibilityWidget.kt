@@ -137,16 +137,27 @@ class GlanceFeasibilityWidget : GlanceAppWidget() {
             val state = GlancePrayerData.presentation(local, plan, now, language)
             val family = context.getSharedPreferences(FeasibilityData.PREFS, Context.MODE_PRIVATE)
                 .getString("family", null)?.let { name -> GlanceFamily.entries.firstOrNull { it.name == name } }
-            if (family != null) {
-                val variant = context.getSharedPreferences(FeasibilityData.PREFS, Context.MODE_PRIVATE).getString("variant", "") ?: ""
-                val mirrored = (language == "ar") != (context.applicationContext.resources.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL)
-                FamilySpecimen(family, local, m.azkar.com.widget.ui.WidgetTheme.forMode(plan.optString("theme", "midnight"), context),
-                    state, plan, now, language, mirrored, widgetId, variant)
+            val themeMode = GlanceInstanceSettings.theme(context, widgetId, plan, settings)
+            androidx.compose.runtime.CompositionLocalProvider(
+                m.azkar.com.widget.ui.LocalWidgetTextSize provides settings.textSize,
+            ) {
+                if (family != null) {
+                    val variant = context.getSharedPreferences(FeasibilityData.PREFS, Context.MODE_PRIVATE).getString("variant", "") ?: ""
+                    val mirrored = (language == "ar") != (context.applicationContext.resources.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL)
+                    FamilySpecimen(
+                        family, local, m.azkar.com.widget.ui.WidgetTheme.forMode(plan.optString("theme", "midnight"), context),
+                        state, plan, now, language, mirrored, widgetId, variant,
+                    )
+                } else if (state == null) {
+                    FamilyUnavailable(local, m.azkar.com.widget.ui.WidgetTheme.forMode(themeMode, context), widgetId)
+                } else {
+                    PrayerCard(
+                        local, widgetId, language, themeMode,
+                        state, now, plan.optString("location"), FeasibilityData.specimenSize(context),
+                        minimal = settings.minimal, showSettingsButton = settings.showSettingsButton,
+                    )
+                }
             }
-            else if (state == null) FamilyUnavailable(local,
-                m.azkar.com.widget.ui.WidgetTheme.forMode(GlanceInstanceSettings.theme(context, widgetId, plan, settings), context), widgetId)
-            else PrayerCard(local, widgetId, language, GlanceInstanceSettings.theme(context, widgetId, plan, settings),
-                state, now, plan.optString("location"), FeasibilityData.specimenSize(context), minimal = settings.minimal)
         }
     }
 }

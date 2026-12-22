@@ -23,8 +23,9 @@ public class WidgetEvidenceActivity extends Activity {
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
-        if (!getPackageName().endsWith(".widgets.preview")
-                || !("ranchu".equals(Build.HARDWARE) || "goldfish".equals(Build.HARDWARE))) { finish(); return; }
+        boolean previewPackage = getPackageName().endsWith(".widgets.preview")
+                || getPackageName().endsWith(".widgets.glance.preview");
+        if (!previewPackage || !("ranchu".equals(Build.HARDWARE) || "goldfish".equals(Build.HARDWARE))) { finish(); return; }
         family = getIntent().getIntExtra("family", 0);
         width = getIntent().getIntExtra("width", 340);
         height = getIntent().getIntExtra("height", 260);

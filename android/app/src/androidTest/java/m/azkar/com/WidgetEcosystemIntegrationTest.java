@@ -128,16 +128,23 @@ public class WidgetEcosystemIntegrationTest {
     @Test public void galleryRendersExistingAndNewFamiliesAndSupportsThemeSelection() throws Exception {
         harness.publish("ar");
         try(ActivityScenario<WidgetGalleryActivity> gallery=ActivityScenario.launch(WidgetGalleryActivity.class)) {
-            SystemClock.sleep(500);
-            gallery.onActivity(activity -> assertNotNull(activity.getWindow().getDecorView()));
+            SystemClock.sleep(800);
             gallery.onActivity(activity -> {
-                activity.getWindow().getDecorView().findViewWithTag("gallery-preview-options").performClick();
-            });
-            gallery.onActivity(activity -> {
-                View light = WidgetIntegrationTest.exactText(activity.getWindow().getDecorView(), WidgetAppearance.localized(activity,"ar").getString(R.string.widget_light));
-                assertNotNull(light);light.performClick();
+                View decor = activity.getWindow().getDecorView();
+                assertNotNull(decor);
+                for (String card : new String[]{"prayer", "strip", "countdown", "morning", "adhkar", "quran"}) {
+                    assertNotNull("Expected Glance showcase card: " + card, decor.findViewWithTag("hub-card-" + card));
+                }
+                View light = decor.findViewWithTag("hub-theme-light");
+                assertNotNull(light);
+                light.performClick();
             });
             gallery.recreate();
+            gallery.onActivity(activity -> {
+                View light = activity.getWindow().getDecorView().findViewWithTag("hub-theme-light");
+                assertNotNull(light);
+                assertTrue("Selected theme survives recreation", light.isSelected());
+            });
             harness.capture("ecosystem-native-gallery");
         }
     }
@@ -146,16 +153,23 @@ public class WidgetEcosystemIntegrationTest {
         harness.publish("en");
         try(ActivityScenario<WidgetGalleryActivity> gallery=ActivityScenario.launch(WidgetGalleryActivity.class)) {
             gallery.onActivity(activity -> {
-                View decor=activity.getWindow().getDecorView();
-                assertNotNull(WidgetIntegrationTest.exactText(decor, activity.getString(R.string.widget_prayer_rail)));
-                assertNotNull(WidgetIntegrationTest.exactText(decor, activity.getString(R.string.widget_wirds)));
-                assertNotNull(WidgetIntegrationTest.exactText(decor, activity.getString(R.string.widget_quran)));
+                View decor = activity.getWindow().getDecorView();
+                assertNotNull(decor.findViewWithTag("hub-cat-all"));
+                assertNotNull(decor.findViewWithTag("hub-cat-prayers"));
+                assertNotNull(decor.findViewWithTag("hub-text-standard"));
+                assertNotNull(decor.findViewWithTag("hub-text-large"));
+                assertNotNull(decor.findViewWithTag("hub-text-xlarge"));
+                for (String theme : new String[]{"app", "midnight", "light", "dark", "emerald", "ivory", "graphite", "amoled", "material"}) {
+                    assertNotNull("Top 9-theme swatch present: " + theme, decor.findViewWithTag("hub-theme-" + theme));
+                }
                 assertNull(WidgetIntegrationTest.exactText(decor, activity.getString(R.string.widget_ayah)));
-                assertNull(decor.findViewWithTag("gallery-setting-theme"));
-                assertNotNull(decor.findViewWithTag("gallery-all-widgets"));
-                decor.findViewWithTag("gallery-preview-options").performClick();
+                decor.findViewWithTag("hub-cat-quran").performClick();
             });
-            gallery.onActivity(activity -> assertNotNull(activity.getWindow().getDecorView().findViewWithTag("gallery-setting-theme")));
+            gallery.onActivity(activity -> {
+                View decor = activity.getWindow().getDecorView();
+                assertNotNull(decor.findViewWithTag("hub-card-quran"));
+                assertNull(decor.findViewWithTag("hub-card-prayer"));
+            });
         }
     }
 
@@ -237,21 +251,18 @@ public class WidgetEcosystemIntegrationTest {
         }
         try(ActivityScenario<WidgetGalleryActivity> gallery=ActivityScenario.launch(WidgetGalleryActivity.class)) {
             gallery.onActivity(activity -> {
-                activity.getWindow().getDecorView().findViewWithTag("gallery-preview-options").performClick();
-            });
-            gallery.onActivity(activity -> {
-                View choice=activity.getWindow().getDecorView().findViewWithTag("gallery-artwork-hide");
+                View choice=activity.getWindow().getDecorView().findViewWithTag("hub-text-large");
                 assertNotNull(choice);
                 choice.performClick();
             });
             gallery.recreate();
             gallery.onActivity(activity -> {
-                View choice=activity.getWindow().getDecorView().findViewWithTag("gallery-artwork-hide");
+                View choice=activity.getWindow().getDecorView().findViewWithTag("hub-text-large");
                 assertNotNull(choice);
-                assertTrue("Gallery artwork choice survives recreation",choice.isSelected());
+                assertTrue("Gallery text size choice survives recreation",choice.isSelected());
                 assertNotNull(androidx.core.view.ViewCompat.getStateDescription(choice));
             });
-            harness.capture("ecosystem-gallery-minimal");
+            harness.capture("ecosystem-gallery-large");
         }
     }
 

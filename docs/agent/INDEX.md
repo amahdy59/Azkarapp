@@ -81,3 +81,7 @@ The [Android Glance implementation roadmap](phases/ANDROID_GLANCE_IMPLEMENTATION
 ## Six Android Glance widgets for release
 
 [Release phase](phases/GLANCE_RELEASE_FINISH_2026_12_22.md) covers the coordinated picker, accessible type, shared settings and Android emulator acceptance.
+
+## Widget excellence, IBM Plex Sans Arabic & deployment hardening
+
+[Widget excellence phase](phases/GLANCE_EXCELLENCE_2026_12_22.md) covers real IBM Plex Sans Arabic in Glance, unified type tokens, uncluttered quick-settings access, the redesigned Widget Hub and Configurator, legacy picker cleanup, and Cloudflare/CI hardening.

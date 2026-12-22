@@ -61,4 +61,8 @@
     <string name="glance_prayer_chip_next">%1$s، الصلاة القادمة</string>
     <string name="glance_prayer_chip_current">%1$s، الصلاة الحالية</string>
     <string name="glance_interval_progress">تقدم الوقت بين الصلاتين: مضى %1$s بالمئة</string>
+    <string name="glance_widget_settings">إعدادات الأداة</string>
+    <string name="glance_ring_progress">تقدم وقت الصلاة: مضى %1$s بالمئة</string>
+    <string name="glance_wird_ring_progress">تقدم الورد اليومي: %1$s من %2$s مكتمل</string>
+    <string name="glance_wird_tile_done">✓ مكتمل</string>
 </resources>

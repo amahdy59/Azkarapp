@@ -1,0 +1,68 @@
+name: Android Release Bundle
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+
+jobs:
+  bundle:
+    name: Build signed Play Store bundle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: android-release
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: Verify signing secrets are configured
+        env:
+          AZKAR_UPLOAD_STORE_BASE64: ${{ secrets.AZKAR_UPLOAD_STORE_BASE64 }}
+          AZKAR_UPLOAD_STORE_PASSWORD: ${{ secrets.AZKAR_UPLOAD_STORE_PASSWORD }}
+          AZKAR_UPLOAD_KEY_ALIAS: ${{ secrets.AZKAR_UPLOAD_KEY_ALIAS }}
+          AZKAR_UPLOAD_KEY_PASSWORD: ${{ secrets.AZKAR_UPLOAD_KEY_PASSWORD }}
+        run: |
+          for name in AZKAR_UPLOAD_STORE_BASE64 AZKAR_UPLOAD_STORE_PASSWORD AZKAR_UPLOAD_KEY_ALIAS AZKAR_UPLOAD_KEY_PASSWORD; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing required signing secret $name in the android-release environment."
+              exit 1
+            fi
+          done
+      - run: pnpm install --frozen-lockfile && pnpm verify:toolchain && pnpm audit --prod
+      - name: Build Android web assets and sync Capacitor
+        run: pnpm android:sync
+      - name: Decode upload keystore, verify native gates, and bundle release
+        working-directory: android
+        env:
+          AZKAR_UPLOAD_STORE_BASE64: ${{ secrets.AZKAR_UPLOAD_STORE_BASE64 }}
+          AZKAR_UPLOAD_STORE_PASSWORD: ${{ secrets.AZKAR_UPLOAD_STORE_PASSWORD }}
+          AZKAR_UPLOAD_KEY_ALIAS: ${{ secrets.AZKAR_UPLOAD_KEY_ALIAS }}
+          AZKAR_UPLOAD_KEY_PASSWORD: ${{ secrets.AZKAR_UPLOAD_KEY_PASSWORD }}
+        run: |
+          KEYSTORE_PATH="$RUNNER_TEMP/azkar-upload.jks"
+          trap 'rm -f "$KEYSTORE_PATH"' EXIT
+          printf '%s' "$AZKAR_UPLOAD_STORE_BASE64" | base64 -d > "$KEYSTORE_PATH"
+          export AZKAR_UPLOAD_STORE_FILE="$KEYSTORE_PATH"
+          bash gradlew testDebugUnitTest lintDebug bundleRelease --no-daemon
+      - name: Upload signed release bundle
+        uses: actions/upload-artifact@v7
+        with:
+          name: azkar-android-release-aab
+          path: android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+          retention-days: 14

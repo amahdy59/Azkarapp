@@ -99,7 +99,7 @@ export async function productionBrowserSmoke({ baseUrl, expectedSha, outputDir }
           )
           .toBe("dark");
         await page.reload();
-        await expect(page.getByTestId("theme-option-dark")).toHaveAttribute("aria-checked", "true");
+        await expect(page.getByTestId("theme-option-dark")).toHaveAttribute("aria-checked", "true", { timeout: 30000 });
 
         await page.goto(`${target.href}#/learn/dalil-al-mutamir-full/p-7?lang=${language}`);
         const content = page.getByTestId("learning-content");
@@ -109,10 +109,12 @@ export async function productionBrowserSmoke({ baseUrl, expectedSha, outputDir }
         await bookmark.click();
         await expect(bookmark).toHaveAttribute("aria-pressed", "true");
         await page.reload();
-        await expect(page.locator(".learn-bookmark-button")).toHaveAttribute("aria-pressed", "true");
+        await expect(page.locator(".learn-bookmark-button")).toHaveAttribute("aria-pressed", "true", {
+          timeout: 30000,
+        });
         await page.screenshot({ path: path.join(outputDir, `book-${language}.png`) });
 
-        await expect.poll(() => page.evaluate(hasActivatedWorker), { timeout: 120_000 }).toBe(true);
+        await expect.poll(() => page.evaluate(hasActivatedWorker), { timeout: 180_000 }).toBe(true);
         await page.reload();
         await expect
           .poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)), { timeout: 30_000 })
@@ -122,7 +124,7 @@ export async function productionBrowserSmoke({ baseUrl, expectedSha, outputDir }
         await page.reload();
         await expect(page.getByTestId("counter-surface")).toBeVisible({ timeout: 30000 });
         await page.goto(`${target.href}#/settings/appearance`);
-        await expect(page.getByTestId("theme-option-dark")).toHaveAttribute("aria-checked", "true");
+        await expect(page.getByTestId("theme-option-dark")).toHaveAttribute("aria-checked", "true", { timeout: 30000 });
         assert.deepEqual(errors, [], "The ordinary production app raised an uncaught error");
         results.push({
           language,

@@ -21,7 +21,8 @@ class GlanceFamilyTest {
     }
 
     @Test fun quranSupportsItsDeclaredMinimumHostSize() {
-        assertTrue(FamilySizes.quran.contains(androidx.compose.ui.unit.DpSize(300.dp, 180.dp)))
+        assertTrue(FamilySizes.quran.contains(androidx.compose.ui.unit.DpSize(280.dp, 140.dp)))
+        assertTrue(FamilySizes.quran.contains(androidx.compose.ui.unit.DpSize(300.dp, 168.dp)))
     }
 
     @Test fun countdownSupportsWidePhonePlacement() {

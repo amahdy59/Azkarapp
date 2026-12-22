@@ -86,6 +86,7 @@ for (const scenario of [
     await page.screenshot({ path: testInfo.outputPath(`reminder-${scenario.name}.png`) });
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/settings\/location/);
+    await expect(page.getByTestId("prayer-location-scroll")).toBeVisible();
     await page.goto("/#/settings/account-data");
     if (scenario.enlarged)
       await page.locator("html").evaluate((el) => {

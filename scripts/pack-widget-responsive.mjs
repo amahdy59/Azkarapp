@@ -320,7 +320,19 @@ export function packResponsivePrayer(output) {
       "@string/widget_after_prayer",
     ],
   ];
-  const hiddenFromPicker = new Set(["ayah", "prayers", "prayer_countdown", "prayer_rail", "quran"]);
+  const hiddenFromPicker = new Set([
+    "ayah",
+    "prayers",
+    "prayer_countdown",
+    "prayer_rail",
+    "quran",
+    "azkar",
+    "dhikr",
+    "dailycompanion",
+    "afterprayer",
+    "tasbih",
+    "hadith",
+  ]);
   for (const [
     name,
     initial,

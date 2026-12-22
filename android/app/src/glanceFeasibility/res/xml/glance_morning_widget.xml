@@ -4,7 +4,7 @@
     android:previewLayout="@layout/glance_picker_morning"
     android:previewImage="@drawable/glance_picker_morning"
     android:configure="m.azkar.com.GlanceConfigurationActivity"
-    android:widgetFeatures="reconfigurable"
+    android:widgetFeatures="reconfigurable|configuration_optional"
     android:initialLayout="@layout/glance_default_loading_layout"
     android:minWidth="300dp" android:minHeight="132dp"
     android:targetCellWidth="4" android:targetCellHeight="2"

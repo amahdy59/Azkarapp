@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/glance_ibm_text"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingTop="1dp"
+    android:paddingBottom="1dp"
+    android:includeFontPadding="false"
+    android:fontFamily="@font/ibm_plex_sans_arabic_semibold"
+    android:gravity="start"
+    android:textAlignment="viewStart"
+    android:textDirection="firstStrong" />

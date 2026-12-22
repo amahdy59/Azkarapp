@@ -150,7 +150,8 @@
         <receiver android:name=".AfterPrayerWidget" android:label="@string/widget_after_prayer" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_afterprayer" /></receiver>
         <receiver android:name=".WidgetReadingActionReceiver" android:exported="false" />
         <receiver android:name=".WidgetCounterActionReceiver" android:exported="false" />
-        <activity android:name=".WidgetGalleryActivity" android:exported="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+        <receiver android:name=".GlancePinReceiver" android:exported="false" />
+        <activity android:name=".WidgetGalleryActivity" android:exported="false" android:theme="@android:style/Theme.Material.NoActionBar" />
     </application>
 
 </manifest>

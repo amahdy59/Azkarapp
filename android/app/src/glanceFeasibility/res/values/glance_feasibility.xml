@@ -80,4 +80,8 @@
     <string name="glance_prayer_chip_next">%1$s, next prayer</string>
     <string name="glance_prayer_chip_current">%1$s, current prayer</string>
     <string name="glance_interval_progress">Prayer interval progress: %1$s percent elapsed</string>
+    <string name="glance_widget_settings">Widget settings</string>
+    <string name="glance_ring_progress">Next prayer interval: %1$s percent elapsed</string>
+    <string name="glance_wird_ring_progress">Daily wird progress: %1$s of %2$s complete</string>
+    <string name="glance_wird_tile_done">✓ Done</string>
 </resources>

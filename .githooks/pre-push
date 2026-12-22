@@ -58,6 +58,8 @@ echo "Verifying the pinned Node and pnpm toolchain..."
 
 echo "Verifying the frozen dependency graph and seven-day package quarantine..."
 "$PNPM" install --frozen-lockfile
+echo "Checking production dependencies for known security advisories..."
+"$PNPM" audit --prod
 
 echo "Running repository quality gates..."
 if ! node scripts/quality-receipt.mjs; then

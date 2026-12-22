@@ -2,9 +2,9 @@ package m.azkar.com
 
 import androidx.compose.ui.unit.dp
 import m.azkar.com.widget.domain.PrayerUrgency
+import m.azkar.com.widget.ui.PrayerCardLayout
 import m.azkar.com.widget.ui.WidgetDimensions
 import m.azkar.com.widget.ui.WidgetTheme
-import m.azkar.com.widget.ui.PrayerCardLayout
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -34,9 +34,9 @@ class WidgetThemeTest {
     }
 
     @Test fun dimensionsAndGraphicsStayWithinBounds() {
-        assertEquals(3, WidgetDimensions.sizes.size)
-        assertEquals(68.dp, WidgetDimensions.chipHeight)
-        assertEquals(48.dp, WidgetDimensions.denseChip)
+        assertEquals(44.dp, WidgetDimensions.tapTarget)
+        assertEquals(76.dp, WidgetDimensions.adhkarTileHeight)
+        assertEquals(56.dp, WidgetDimensions.adhkarCompactTileHeight)
         assertEquals(132.dp, WidgetDimensions.overviewBreakpoint.height)
         assertEquals(1376 to 56, WidgetDimensions.graphicSize(344f, 14f, 2f))
         assertEquals(2048 to 96, WidgetDimensions.graphicSize(1000f, 100f, 4f))
@@ -44,10 +44,10 @@ class WidgetThemeTest {
     }
 
     @Test fun prayerCardChoosesDesignedSizesAndConstrainedFallback() {
-        assertEquals(PrayerCardLayout.COMPACT, PrayerCardLayout.select(344f, 168f, 1f))
-        assertEquals(PrayerCardLayout.COMPACT, PrayerCardLayout.select(344f, 219f, 1f))
+        assertEquals(PrayerCardLayout.OVERVIEW, PrayerCardLayout.select(300f, 168f, 1f))
+        assertEquals(PrayerCardLayout.COMPACT, PrayerCardLayout.select(344f, 155f, 1f))
         assertEquals(PrayerCardLayout.OVERVIEW, PrayerCardLayout.select(344f, 220f, 1f))
-        assertEquals(PrayerCardLayout.COMPACT, PrayerCardLayout.select(344f, 168f, 1.2f))
+        assertEquals(PrayerCardLayout.OVERVIEW, PrayerCardLayout.select(344f, 168f, 1.15f))
         assertEquals(PrayerCardLayout.EXPANDED, PrayerCardLayout.select(344f, 252f, 1f))
         assertEquals(PrayerCardLayout.OVERVIEW, PrayerCardLayout.select(382f, 251f, 1f))
         assertEquals(PrayerCardLayout.COMPACT, PrayerCardLayout.select(344f, 168f, 1.4f))

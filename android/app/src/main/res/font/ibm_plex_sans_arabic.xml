@@ -3,4 +3,5 @@
     <font android:font="@font/ibm_plex_sans_arabic_regular" android:fontWeight="400" android:fontStyle="normal" />
     <font android:font="@font/ibm_plex_sans_arabic_medium" android:fontWeight="500" android:fontStyle="normal" />
     <font android:font="@font/ibm_plex_sans_arabic_semibold" android:fontWeight="600" android:fontStyle="normal" />
+    <font android:font="@font/ibm_plex_sans_arabic_semibold" android:fontWeight="700" android:fontStyle="normal" />
 </font-family>
