@@ -235,6 +235,13 @@ fun IntervalTrack(context: Context, theme: WidgetTheme, progress: Float, urgency
     canvas.drawCircle(x, y, radius, paint)
     paint.color = context.getColor(theme.surface)
     canvas.drawCircle(x, y, radius / 3f, paint)
-    Image(ImageProvider(bitmap), contentDescription = null,
+    val percent = kotlin.math.round(value * 100f).toInt().coerceIn(0, 100)
+    val language = context.resources.configuration.locales[0].language
+    val formattedPercent = percent.toString().let { digits ->
+        if (language == "ar") digits.map { ch -> if (ch in '0'..'9') ('٠' + (ch - '0')) else ch }.joinToString("")
+        else digits
+    }
+    val progressLabel = context.getString(R.string.glance_interval_progress, formattedPercent)
+    Image(ImageProvider(bitmap), contentDescription = progressLabel,
         modifier = GlanceModifier.fillMaxWidth().height(trackHeight), contentScale = ContentScale.FillBounds)
 }

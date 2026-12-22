@@ -207,14 +207,16 @@ class GlanceConfigurationActivity : Activity() {
         actions.addView(Button(local).apply {
             text = local.getString(android.R.string.cancel)
             typeface = widgetTypeface
+            textSize = 16f
             isAllCaps = false
             backgroundTintList = ColorStateList.valueOf(local.getColor(R.color.glance_raised_light))
             setTextColor(local.getColor(R.color.glance_text_light))
             minimumHeight = px(48)
             setOnClickListener { if (!saving) finish() }
-        }, LinearLayout.LayoutParams(0, -2, 1f))
+        }, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = px(8) })
         save = Button(local).apply {
             text = local.getString(R.string.glance_config_save)
+            textSize = 16f
             isAllCaps = false
             setTypeface(widgetTypeface, Typeface.BOLD)
             backgroundTintList = ColorStateList.valueOf(local.getColor(R.color.glance_selected_light))

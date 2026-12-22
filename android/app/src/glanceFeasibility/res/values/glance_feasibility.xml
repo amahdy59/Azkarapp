@@ -79,4 +79,5 @@
     <string name="glance_brief_minutes">%1$s min</string>
     <string name="glance_prayer_chip_next">%1$s, next prayer</string>
     <string name="glance_prayer_chip_current">%1$s, current prayer</string>
+    <string name="glance_interval_progress">Prayer interval progress: %1$s percent elapsed</string>
 </resources>
