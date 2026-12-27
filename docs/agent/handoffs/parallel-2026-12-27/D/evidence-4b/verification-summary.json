@@ -1,0 +1,44 @@
+{
+  "implementationCommit": "e7b7f94f726f8650a53be1ee316d2eff1cebc216",
+  "baseline": "bc8b7c752f02eaa0fc3555d7f46f054d7bdc2ef6",
+  "browser": {
+    "passed": 62,
+    "chromium": 31,
+    "firefox": 31,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "durationMs": 686901.697,
+    "webkit": "blocked by missing host libraries"
+  },
+  "units": {
+    "files": 2,
+    "passed": 93,
+    "durationSeconds": 39.17
+  },
+  "checks": {
+    "lint": 0,
+    "typecheck": 0,
+    "browserTypes": 0,
+    "featureFormatting": 0,
+    "repositoryFormatting": {
+      "exitCode": 1,
+      "file": "inherited untracked docs/agent/PARALLEL_CHAT_COORDINATION_2026_12_27.md"
+    },
+    "productionBundleBudget": {
+      "exitCode": 0,
+      "startupGzipBytes": 581347
+    },
+    "fullCheck": {
+      "exitCode": 130,
+      "reason": "interrupted after toolchain passed to release coordinator heavy slot"
+    },
+    "pagesBuild": "not run in D; required on assembled candidate"
+  },
+  "filesSha256": {
+    "src/app/screens/KhatmahReaderScreen.tsx": "38e80e6fbca78fb067fd5963266e9e26fb5422d473de613c57cafa500c3b2fbf",
+    "src/app/screens/ReaderScreen.tsx": "42802b6ed910bba0227ca8b1882a33145377c5f58613832c6b3c4e9e3bf3d6c3",
+    "src/app/components/reader-quiet-mobile-controls.css": "4d430d18bd77a34823987d7d55b525bf9d03eafccdbad5f0ac1766c67e895e88",
+    "e2e/mushaf-touch-states.spec.ts": "ee0daa41993fe0b77aab5f911f692e00c8c7c1258ab5ea0ae775824268f2c7dd"
+  }
+}

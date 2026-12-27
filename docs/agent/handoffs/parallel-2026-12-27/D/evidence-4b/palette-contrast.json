@@ -1,0 +1,34 @@
+[
+  {
+    "language": "ar",
+    "variant": "light",
+    "rootMaterial": "solid",
+    "ink": "rgb(23, 23, 23)",
+    "paper": "rgb(242, 240, 235)",
+    "contrast": 15.741596540548601
+  },
+  {
+    "language": "ar",
+    "variant": "glass",
+    "rootMaterial": "glass",
+    "ink": "rgb(245, 240, 232)",
+    "paper": "rgb(10, 18, 40)",
+    "contrast": 16.381100880448702
+  },
+  {
+    "language": "en",
+    "variant": "light",
+    "rootMaterial": "solid",
+    "ink": "rgb(23, 23, 23)",
+    "paper": "rgb(242, 240, 235)",
+    "contrast": 15.741596540548601
+  },
+  {
+    "language": "en",
+    "variant": "glass",
+    "rootMaterial": "glass",
+    "ink": "rgb(245, 240, 232)",
+    "paper": "rgb(10, 18, 40)",
+    "contrast": 16.381100880448702
+  }
+]
