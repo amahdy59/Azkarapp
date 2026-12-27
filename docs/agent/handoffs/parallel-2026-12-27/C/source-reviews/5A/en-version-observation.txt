@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>(function(d){try{if(localStorage.getItem('he-theme')==='dark'){d.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(document);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encyclopedia of Translated Prophetic Hadiths</title>
+<meta name="description" content="The verion &#039;1.25.0&#039; of the translation &#039;en&#039; is up to date ✓ - Encyclopedia of Translated Prophetic Hadiths">
+<link rel="canonical" href="https://hadeethenc.com/en/check/en/v1.25.0">
+<meta name="theme-color" content="#55703c">        <meta name="color-scheme" content="light">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Encyclopedia of Translated Prophetic Hadiths">
+<meta name="twitter:description" content="The verion &#039;1.25.0&#039; of the translation &#039;en&#039; is up to date ✓ - Encyclopedia of Translated Prophetic Hadiths">
+<meta property="og:site_name" content="Encyclopedia of Translated Prophetic Hadiths">
+<meta property="og:title" content="Encyclopedia of Translated Prophetic Hadiths">
+<meta property="og:description" content="The verion &#039;1.25.0&#039; of the translation &#039;en&#039; is up to date ✓ - Encyclopedia of Translated Prophetic Hadiths">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hadeethenc.com/en/check/en/v1.25.0">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://hadeethenc.com/assets_v2/images/og_new_logo.jpg">
+<meta property="og:image:alt" content="Encyclopedia of Translated Prophetic Hadiths">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="api-catalog" type="application/linkset+json" href="https://hadeethenc.com/discovery/api_catalog">
+<link rel="mcp-server-card" type="application/json" href="https://hadeethenc.com/discovery/mcp_server_card">
+<link rel="service-status" type="application/json" href="https://hadeethenc.com/discovery/health">
+<link rel="sitemap" type="application/xml" href="https://hadeethenc.com/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hadeethenc.com/en/#organization","name":"HadeethEnc","url":"https://hadeethenc.com/","logo":{"@type":"ImageObject","url":"https://hadeethenc.com/assets_v2/images/og_new_logo.jpg"}},{"@type":"WebSite","@id":"https://hadeethenc.com/en//#website","name":"Encyclopedia of Translated Prophetic Hadiths","url":"https://hadeethenc.com/en//","inLanguage":"en","publisher":{"@id":"https://hadeethenc.com/en//#organization"},"about":{"@type":"Person","name":"Prophet Muhammad peace be upon him","alternateName":["Muhammad","محمد صلى الله عليه وسلم"]}}]}</script>
+<link rel="alternate" hreflang="en" href="https://hadeethenc.com/en/check/en/v1.25.0">
+<link rel="alternate" hreflang="ur" href="https://hadeethenc.com/ur/check/en/v1.25.0">
+<link rel="alternate" hreflang="es" href="https://hadeethenc.com/es/check/en/v1.25.0">
+<link rel="alternate" hreflang="id" href="https://hadeethenc.com/id/check/en/v1.25.0">
+<link rel="alternate" hreflang="ug" href="https://hadeethenc.com/ug/check/en/v1.25.0">
+<link rel="alternate" hreflang="bn" href="https://hadeethenc.com/bn/check/en/v1.25.0">
+<link rel="alternate" hreflang="fr" href="https://hadeethenc.com/fr/check/en/v1.25.0">
+<link rel="alternate" hreflang="tr" href="https://hadeethenc.com/tr/check/en/v1.25.0">
+<link rel="alternate" hreflang="ru" href="https://hadeethenc.com/ru/check/en/v1.25.0">
+<link rel="alternate" hreflang="bs" href="https://hadeethenc.com/bs/check/en/v1.25.0">
+<link rel="alternate" hreflang="si" href="https://hadeethenc.com/si/check/en/v1.25.0">
+<link rel="alternate" hreflang="hi" href="https://hadeethenc.com/hi/check/en/v1.25.0">
+<link rel="alternate" hreflang="zh" href="https://hadeethenc.com/zh/check/en/v1.25.0">
+<link rel="alternate" hreflang="fa" href="https://hadeethenc.com/fa/check/en/v1.25.0">
+<link rel="alternate" hreflang="vi" href="https://hadeethenc.com/vi/check/en/v1.25.0">
+<link rel="alternate" hreflang="tl" href="https://hadeethenc.com/tl/check/en/v1.25.0">
+<link rel="alternate" hreflang="ku" href="https://hadeethenc.com/ku/check/en/v1.25.0">
+<link rel="alternate" hreflang="ha" href="https://hadeethenc.com/ha/check/en/v1.25.0">
+<link rel="alternate" hreflang="pt" href="https://hadeethenc.com/pt/check/en/v1.25.0">
+<link rel="alternate" hreflang="ml" href="https://hadeethenc.com/ml/check/en/v1.25.0">
+<link rel="alternate" hreflang="te" href="https://hadeethenc.com/te/check/en/v1.25.0">
+<link rel="alternate" hreflang="sw" href="https://hadeethenc.com/sw/check/en/v1.25.0">
+<link rel="alternate" hreflang="ta" href="https://hadeethenc.com/ta/check/en/v1.25.0">
+<link rel="alternate" hreflang="my" href="https://hadeethenc.com/my/check/en/v1.25.0">
+<link rel="alternate" hreflang="th" href="https://hadeethenc.com/th/check/en/v1.25.0">
+<link rel="alternate" hreflang="de" href="https://hadeethenc.com/de/check/en/v1.25.0">
+<link rel="alternate" hreflang="ja" href="https://hadeethenc.com/ja/check/en/v1.25.0">
+<link rel="alternate" hreflang="ps" href="https://hadeethenc.com/ps/check/en/v1.25.0">
+<link rel="alternate" hreflang="as" href="https://hadeethenc.com/as/check/en/v1.25.0">
+<link rel="alternate" hreflang="sq" href="https://hadeethenc.com/sq/check/en/v1.25.0">
+<link rel="alternate" hreflang="sv" href="https://hadeethenc.com/sv/check/en/v1.25.0">
+<link rel="alternate" hreflang="am" href="https://hadeethenc.com/am/check/en/v1.25.0">
+<link rel="alternate" hreflang="nl" href="https://hadeethenc.com/nl/check/en/v1.25.0">
+<link rel="alternate" hreflang="gu" href="https://hadeethenc.com/gu/check/en/v1.25.0">
+<link rel="alternate" hreflang="ky" href="https://hadeethenc.com/ky/check/en/v1.25.0">
+<link rel="alternate" hreflang="ne" href="https://hadeethenc.com/ne/check/en/v1.25.0">
+<link rel="alternate" hreflang="yo" href="https://hadeethenc.com/yo/check/en/v1.25.0">
+<link rel="alternate" hreflang="lt" href="https://hadeethenc.com/lt/check/en/v1.25.0">
+<link rel="alternate" hreflang="prs" href="https://hadeethenc.com/prs/check/en/v1.25.0">
+<link rel="alternate" hreflang="sr" href="https://hadeethenc.com/sr/check/en/v1.25.0">
+<link rel="alternate" hreflang="so" href="https://hadeethenc.com/so/check/en/v1.25.0">
+<link rel="alternate" hreflang="tg" href="https://hadeethenc.com/tg/check/en/v1.25.0">
+<link rel="alternate" hreflang="rw" href="https://hadeethenc.com/rw/check/en/v1.25.0">
+<link rel="alternate" hreflang="ro" href="https://hadeethenc.com/ro/check/en/v1.25.0">
+<link rel="alternate" hreflang="hu" href="https://hadeethenc.com/hu/check/en/v1.25.0">
+<link rel="alternate" hreflang="cs" href="https://hadeethenc.com/cs/check/en/v1.25.0">
+<link rel="alternate" hreflang="mos" href="https://hadeethenc.com/mos/check/en/v1.25.0">
+<link rel="alternate" hreflang="mg" href="https://hadeethenc.com/mg/check/en/v1.25.0">
+<link rel="alternate" hreflang="ff" href="https://hadeethenc.com/ff/check/en/v1.25.0">
+<link rel="alternate" hreflang="it" href="https://hadeethenc.com/it/check/en/v1.25.0">
+<link rel="alternate" hreflang="om" href="https://hadeethenc.com/om/check/en/v1.25.0">
+<link rel="alternate" hreflang="kn" href="https://hadeethenc.com/kn/check/en/v1.25.0">
+<link rel="alternate" hreflang="wo" href="https://hadeethenc.com/wo/check/en/v1.25.0">
+<link rel="alternate" hreflang="bg" href="https://hadeethenc.com/bg/check/en/v1.25.0">
+<link rel="alternate" hreflang="az" href="https://hadeethenc.com/az/check/en/v1.25.0">
+<link rel="alternate" hreflang="el" href="https://hadeethenc.com/el/check/en/v1.25.0">
+<link rel="alternate" hreflang="ak" href="https://hadeethenc.com/ak/check/en/v1.25.0">
+<link rel="alternate" hreflang="uz" href="https://hadeethenc.com/uz/check/en/v1.25.0">
+<link rel="alternate" hreflang="uk" href="https://hadeethenc.com/uk/check/en/v1.25.0">
+<link rel="alternate" hreflang="ka" href="https://hadeethenc.com/ka/check/en/v1.25.0">
+<link rel="alternate" hreflang="ln" href="https://hadeethenc.com/ln/check/en/v1.25.0">
+<link rel="alternate" hreflang="mk" href="https://hadeethenc.com/mk/check/en/v1.25.0">
+<link rel="alternate" hreflang="km" href="https://hadeethenc.com/km/check/en/v1.25.0">
+<link rel="alternate" hreflang="bm" href="https://hadeethenc.com/bm/check/en/v1.25.0">
+<link rel="alternate" hreflang="pa" href="https://hadeethenc.com/pa/check/en/v1.25.0">
+<link rel="alternate" hreflang="mr" href="https://hadeethenc.com/mr/check/en/v1.25.0">
+<link rel="alternate" hreflang="da" href="https://hadeethenc.com/da/check/en/v1.25.0">
+<link rel="alternate" hreflang="rn" href="https://hadeethenc.com/rn/check/en/v1.25.0">
+<link rel="alternate" hreflang="yao" href="https://hadeethenc.com/yao/check/en/v1.25.0">
+<link rel="alternate" hreflang="kmr" href="https://hadeethenc.com/kmr/check/en/v1.25.0">
+<link rel="alternate" hreflang="ms" href="https://hadeethenc.com/ms/check/en/v1.25.0">
+<link rel="alternate" hreflang="x-default" href="https://hadeethenc.com/en/check/en/v1.25.0">
+<meta name="robots" content="noindex, follow">
+<meta name="apple-itunes-app" content="app-id=1561038652">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-25T5Z342ZD"></script>
+<script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-25T5Z342ZD');
+        </script>
+<link rel="stylesheet" href="https://hadeethenc.com/assets_v2/css/fonts.css?v=1796303247">
+<link rel="stylesheet" href="https://hadeethenc.com/assets_v2/css/base.css?v=1797861095">
+<link rel="stylesheet" href="https://hadeethenc.com/assets_v2/css/components.css?v=1797861095">
+<link rel="stylesheet" href="https://hadeethenc.com/assets_v2/css/pages/about.css?v=1796133363">
+</head>
+<body class="lang-en">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+<div class="container site-header__bar">
+<button type="button" class="icon-btn menu-toggle only-mobile" id="side-menu_bu" aria-controls="main-menu" aria-expanded="false" aria-label="Menu">
+<svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#bars"></use></svg>
+</button>
+<a class="site-header__logo" href="https://hadeethenc.com/en/home">
+<img src="https://hadeethenc.com/assets_v2/images/new_logo_ltr.webp" alt="Encyclopedia of Translated Prophetic Hadiths" fetchpriority="high">
+</a>
+<nav class="main-nav" id="main-menu" aria-label="Main">
+<ul class="main-nav__list">
+<li><a class="main-nav__link" href="https://hadeethenc.com/en/home">Home</a></li>
+<li><a class="main-nav__link" href="https://hadeethenc.com/en/home#categories">Categories</a></li>
+<li><a class="main-nav__link" href="https://hadeethenc.com/en/home/about">About</a></li>
+<li><a class="main-nav__link" href="https://hadeethenc.com/en/api-docs">Developers API</a></li>
+<li class="only-mobile"><a class="main-nav__link" href="https://play.google.com/store/apps/details?id=com.hadeethenc.app" rel="noopener"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#android"></use></svg> Android App</a></li>
+<li class="only-mobile"><a class="main-nav__link" href="https://apps.apple.com/app/id1561038652" rel="noopener"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#ios"></use></svg> iOS App</a></li>
+<li class="only-mobile"><a class="main-nav__link" href="https://hadeethenc.com/en/home/contact">Contact Us</a></li>
+</ul>
+</nav>
+<div class="site-header__actions">
+<a class="icon-btn" href="https://hadeethenc.com/en/hybrid-search" title="Search" aria-label="Search">
+<svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#search"></use></svg>
+</a>
+<button type="button" class="icon-btn theme-btn" data-theme-toggle aria-pressed="false" aria-label="Night mode" title="Night mode">
+<svg class="theme-btn__ic theme-btn__ic--moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+<svg class="theme-btn__ic theme-btn__ic--sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+</button>
+<a class="icon-btn site-header__contact" href="https://hadeethenc.com/en/home/contact" title="Contact Us" aria-label="Contact Us">
+<svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#contact"></use></svg>
+</a>
+<button type="button" class="lang-btn only-desktop" data-modal-open="langs-modal" aria-haspopup="dialog">
+<svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#earth"></use></svg><span>Language</span>
+</button>
+<button type="button" class="icon-btn only-mobile" data-modal-open="langs-modal" aria-haspopup="dialog" title="Language" aria-label="Language">
+<svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#earth"></use></svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main-content" tabindex="-1">
+<div class="print-brand print-only" aria-hidden="true">
+<img src="https://hadeethenc.com/assets_v2/images/new_logo_ltr.webp" alt="">
+<span>Encyclopedia of Translated Prophetic Hadiths</span>
+</div>
+<section class="page-hero content-hero" aria-labelledby="check-title">
+<img class="page-hero__emblem" src="https://hadeethenc.com/assets_v2/images/emblem.svg" alt="" width="260" height="260">
+<div class="container page-hero__inner">
+<h1 class="page-hero__title" id="check-title">Encyclopedia of Translated Prophetic Hadiths</h1>
+</div>
+</section>
+<div class="container content-main">
+<div class="content-card status-card status-card--success" role="status">
+<span class="status-card__icon" aria-hidden="true"><svg focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#check"></use></svg></span>
+<p class="status-card__text">The verion '1.25.0' of the translation 'en' is up to date ✓</p>
+</div>
+</div>
+<p class="print-source print-only" aria-hidden="true">Source: <bdi dir="ltr">https://hadeethenc.com/en/check/en/v1.25.0</bdi></p>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="newsletter">
+<label class="newsletter__title" for="mlist-email">Subscribe to the mailing list</label>
+<form class="newsletter__form" id="mlist-form" novalidate>
+<input type="email" id="mlist-email" name="email" placeholder="Email" autocomplete="email" required>
+<button type="submit">Registration</button>
+</form>
+</div>
+<div class="footer-grid">
+<div class="footer-col footer-col--brand">
+<img class="footer-col__logo" src="https://hadeethenc.com/assets_v2/images/new_logo_ltr.webp" alt="Encyclopedia of Translated Prophetic Hadiths" loading="lazy" decoding="async">
+<div class="store-badges">
+<a class="store-badge" href="https://play.google.com/store/apps/details?id=com.hadeethenc.app" rel="noopener">
+<svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#android"></use></svg>
+<span class="store-badge__text"><small>Get it on</small><strong>Google Play</strong></span>
+</a>
+<a class="store-badge" href="https://apps.apple.com/app/id1561038652" rel="noopener">
+<svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#ios"></use></svg>
+<span class="store-badge__text"><small>Download on the</small><strong>App Store</strong></span>
+</a>
+</div>
+</div>
+<nav class="footer-col" aria-labelledby="footer-site-title">
+<h2 class="footer-col__title" id="footer-site-title">HadeethEnc</h2>
+<ul class="footer-col__links">
+<li><a href="https://hadeethenc.com/en/home/about">About</a></li>
+<li><a href="https://hadeethenc.com/en/home/contact">Contact Us</a></li>
+<li><a href="https://hadeethenc.com/en/api-docs">Developers API</a></li>
+</ul>
+</nav>
+<nav class="footer-col" aria-labelledby="footer-related-title">
+<h2 class="footer-col__title" id="footer-related-title">Related sites</h2>
+<ul class="footer-col__links">
+<li><a href="https://quranenc.com/" target="_blank" rel="noopener">QuranEnc.com</a></li>
+<li><a href="https://terminologyenc.com/" target="_blank" rel="noopener">TerminologyEnc.com</a></li>
+<li><a href="https://islamhouse.com/" target="_blank" rel="noopener">IslamHouse.com</a></li>
+<li><a href="https://kids.islamenc.com/" target="_blank" rel="noopener">What Muslim Children Must Know</a></li>
+<li><a href="https://riyadh.islamenc.com/" target="_blank" rel="noopener">Riyadh Al-Salheen</a></li>
+<li><a href="https://byenah.com/en/" target="_blank" rel="noopener">Bayan Al-Islam</a></li>
+</ul>
+</nav>
+<div class="footer-col">
+<h2 class="footer-col__title">Follow us</h2>
+<ul class="social-grid">
+<li><a href="https://r.islamenc.com/h/en/fb" title="Facebook" aria-label="Facebook"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#facebook"></use></svg></a></li>
+<li><a href="https://r.islamenc.com/h/en/x" title="X" aria-label="X"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#twitter"></use></svg></a></li>
+<li><a href="https://r.islamenc.com/h/en/wa" title="WhatsApp" aria-label="WhatsApp"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#whatsapp"></use></svg></a></li>
+<li><a href="https://r.islamenc.com/h/en/t" title="Telegram" aria-label="Telegram"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#telegram"></use></svg></a></li>
+<li><a href="https://r.islamhouse.com/h/en/g" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#code"></use></svg></a></li>
+<li><a href="https://hadeethenc.com/app/" title="PWA" aria-label="Web app (PWA)"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#external"></use></svg></a></li>
+<li><a href="https://hadeethenc.com/en/api-docs" title="API" aria-label="API documentation"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#bolt"></use></svg></a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<nav aria-label="Footer links">
+<a href="https://hadeethenc.com/en/home/contact">Contact Us</a>
+<a href="https://hadeethenc.com/en/api-docs">API</a>
+</nav>
+<span dir="ltr">HadeethEnc.com &copy; 2026</span>
+</div>
+</div>
+</footer>
+<div class="modal" id="langs-modal" role="dialog" aria-modal="true" aria-labelledby="langs-modal-title" tabindex="-1" hidden>
+<div class="modal__dialog lang-modal">
+<div class="modal__head">
+<h2 class="modal__title" id="langs-modal-title">Choose a language</h2>
+<button type="button" class="close-btn" data-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
+</div>
+<div class="lang-modal__search">
+<label class="search-field" for="layout_langs_filter">
+<svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#search"></use></svg>
+<span class="visually-hidden">Search</span>
+<input type="search" id="layout_langs_filter" placeholder="Search" autocomplete="off" aria-controls="layout_langs_menu">
+</label>
+</div>
+<div class="modal__body">
+<ul class="lang-list" id="layout_langs_menu">
+<li class="lang-row">
+<a class="lang-row__link" href="/ar/check/en/v1.25.0" hreflang="ar" lang="ar">
+<span class="lang-code">AR</span>
+<span class="lang-row__name">العربية</span>
+<span class="lang-row__meta">
+</span>
+</a>
+</li>
+<li class="lang-row is-current">
+<a class="lang-row__link" href="/en/check/en/v1.25.0" hreflang="en" lang="en" aria-current="page">
+<span class="lang-code">EN</span>
+<span class="lang-row__name">English</span>
+<span class="lang-row__meta">
+<span>الإنجليزية</span>                            <svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#check"></use></svg>                        </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ur/check/en/v1.25.0" hreflang="ur" lang="ur">
+<span class="lang-code">UR</span>
+<span class="lang-row__name">اردو</span>
+<span class="lang-row__meta">
+<span>الأوردية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/es/check/en/v1.25.0" hreflang="es" lang="es">
+<span class="lang-code">ES</span>
+<span class="lang-row__name">Español</span>
+<span class="lang-row__meta">
+<span>الإسبانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/id/check/en/v1.25.0" hreflang="id" lang="id">
+<span class="lang-code">ID</span>
+<span class="lang-row__name">Indonesia</span>
+<span class="lang-row__meta">
+<span>الإندونيسية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ug/check/en/v1.25.0" hreflang="ug" lang="ug">
+<span class="lang-code">UG</span>
+<span class="lang-row__name">ئۇيغۇرچە</span>
+<span class="lang-row__meta">
+<span>الأيغورية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/bn/check/en/v1.25.0" hreflang="bn" lang="bn">
+<span class="lang-code">BN</span>
+<span class="lang-row__name">বাংলা</span>
+<span class="lang-row__meta">
+<span>البنغالية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/fr/check/en/v1.25.0" hreflang="fr" lang="fr">
+<span class="lang-code">FR</span>
+<span class="lang-row__name">Français</span>
+<span class="lang-row__meta">
+<span>الفرنسية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/tr/check/en/v1.25.0" hreflang="tr" lang="tr">
+<span class="lang-code">TR</span>
+<span class="lang-row__name">Türkçe</span>
+<span class="lang-row__meta">
+<span>التركية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ru/check/en/v1.25.0" hreflang="ru" lang="ru">
+<span class="lang-code">RU</span>
+<span class="lang-row__name">Русский</span>
+<span class="lang-row__meta">
+<span>الروسية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/bs/check/en/v1.25.0" hreflang="bs" lang="bs">
+<span class="lang-code">BS</span>
+<span class="lang-row__name">Bosanski</span>
+<span class="lang-row__meta">
+<span>البوسنية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/si/check/en/v1.25.0" hreflang="si" lang="si">
+<span class="lang-code">SI</span>
+<span class="lang-row__name">සිංහල</span>
+<span class="lang-row__meta">
+<span>السنهالية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/hi/check/en/v1.25.0" hreflang="hi" lang="hi">
+<span class="lang-code">HI</span>
+<span class="lang-row__name">हिन्दी</span>
+<span class="lang-row__meta">
+<span>الهندية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/zh/check/en/v1.25.0" hreflang="zh" lang="zh">
+<span class="lang-code">ZH</span>
+<span class="lang-row__name">中文</span>
+<span class="lang-row__meta">
+<span>الصينية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/fa/check/en/v1.25.0" hreflang="fa" lang="fa">
+<span class="lang-code">FA</span>
+<span class="lang-row__name">فارسی</span>
+<span class="lang-row__meta">
+<span>الفارسية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/vi/check/en/v1.25.0" hreflang="vi" lang="vi">
+<span class="lang-code">VI</span>
+<span class="lang-row__name">Tiếng Việt</span>
+<span class="lang-row__meta">
+<span>الفيتنامية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/tl/check/en/v1.25.0" hreflang="tl" lang="tl">
+<span class="lang-code">TL</span>
+<span class="lang-row__name">Tagalog</span>
+<span class="lang-row__meta">
+<span>تجالوج</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ku/check/en/v1.25.0" hreflang="ku" lang="ku">
+<span class="lang-code">KU</span>
+<span class="lang-row__name">Kurdî</span>
+<span class="lang-row__meta">
+<span>الكردية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ha/check/en/v1.25.0" hreflang="ha" lang="ha">
+<span class="lang-code">HA</span>
+<span class="lang-row__name">Hausa</span>
+<span class="lang-row__meta">
+<span>الهوسا</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/pt/check/en/v1.25.0" hreflang="pt" lang="pt">
+<span class="lang-code">PT</span>
+<span class="lang-row__name">Português</span>
+<span class="lang-row__meta">
+<span>البرتغالية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ml/check/en/v1.25.0" hreflang="ml" lang="ml">
+<span class="lang-code">ML</span>
+<span class="lang-row__name">മലയാളം</span>
+<span class="lang-row__meta">
+<span>المليالم</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/te/check/en/v1.25.0" hreflang="te" lang="te">
+<span class="lang-code">TE</span>
+<span class="lang-row__name">తెలుగు</span>
+<span class="lang-row__meta">
+<span>التلغو</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/sw/check/en/v1.25.0" hreflang="sw" lang="sw">
+<span class="lang-code">SW</span>
+<span class="lang-row__name">Kiswahili</span>
+<span class="lang-row__meta">
+<span>السواحيلية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ta/check/en/v1.25.0" hreflang="ta" lang="ta">
+<span class="lang-code">TA</span>
+<span class="lang-row__name">தமிழ்</span>
+<span class="lang-row__meta">
+<span>التاميلية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/my/check/en/v1.25.0" hreflang="my" lang="my">
+<span class="lang-code">MY</span>
+<span class="lang-row__name">မြန်မာ</span>
+<span class="lang-row__meta">
+<span>البورمية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/th/check/en/v1.25.0" hreflang="th" lang="th">
+<span class="lang-code">TH</span>
+<span class="lang-row__name">ไทย</span>
+<span class="lang-row__meta">
+<span>التايلندية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/de/check/en/v1.25.0" hreflang="de" lang="de">
+<span class="lang-code">DE</span>
+<span class="lang-row__name">Deutsch</span>
+<span class="lang-row__meta">
+<span>الألمانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ja/check/en/v1.25.0" hreflang="ja" lang="ja">
+<span class="lang-code">JA</span>
+<span class="lang-row__name">日本語</span>
+<span class="lang-row__meta">
+<span>اليابانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ps/check/en/v1.25.0" hreflang="ps" lang="ps">
+<span class="lang-code">PS</span>
+<span class="lang-row__name">پښتو</span>
+<span class="lang-row__meta">
+<span>بشتو</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/as/check/en/v1.25.0" hreflang="as" lang="as">
+<span class="lang-code">AS</span>
+<span class="lang-row__name">অসমীয়া</span>
+<span class="lang-row__meta">
+<span>الأسامية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/sq/check/en/v1.25.0" hreflang="sq" lang="sq">
+<span class="lang-code">SQ</span>
+<span class="lang-row__name">Shqip</span>
+<span class="lang-row__meta">
+<span>الألبانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/sv/check/en/v1.25.0" hreflang="sv" lang="sv">
+<span class="lang-code">SV</span>
+<span class="lang-row__name">Svenska</span>
+<span class="lang-row__meta">
+<span>السويدية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/am/check/en/v1.25.0" hreflang="am" lang="am">
+<span class="lang-code">AM</span>
+<span class="lang-row__name">አማርኛ</span>
+<span class="lang-row__meta">
+<span>الأمهرية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/nl/check/en/v1.25.0" hreflang="nl" lang="nl">
+<span class="lang-code">NL</span>
+<span class="lang-row__name">Nederlands</span>
+<span class="lang-row__meta">
+<span>الهولندية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/gu/check/en/v1.25.0" hreflang="gu" lang="gu">
+<span class="lang-code">GU</span>
+<span class="lang-row__name">ગુજરાતી</span>
+<span class="lang-row__meta">
+<span>الغوجاراتية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ky/check/en/v1.25.0" hreflang="ky" lang="ky">
+<span class="lang-code">KY</span>
+<span class="lang-row__name">Кыргызча</span>
+<span class="lang-row__meta">
+<span>القيرقيزية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ne/check/en/v1.25.0" hreflang="ne" lang="ne">
+<span class="lang-code">NE</span>
+<span class="lang-row__name">नेपाली</span>
+<span class="lang-row__meta">
+<span>النيبالية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/yo/check/en/v1.25.0" hreflang="yo" lang="yo">
+<span class="lang-code">YO</span>
+<span class="lang-row__name">Yorùbá</span>
+<span class="lang-row__meta">
+<span>اليوروبا</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/lt/check/en/v1.25.0" hreflang="lt" lang="lt">
+<span class="lang-code">LT</span>
+<span class="lang-row__name">Lietuvių</span>
+<span class="lang-row__meta">
+<span>الليتوانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/prs/check/en/v1.25.0" hreflang="prs" lang="prs">
+<span class="lang-code">PRS</span>
+<span class="lang-row__name">دری</span>
+<span class="lang-row__meta">
+<span>الدرية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/sr/check/en/v1.25.0" hreflang="sr" lang="sr">
+<span class="lang-code">SR</span>
+<span class="lang-row__name">Српски</span>
+<span class="lang-row__meta">
+<span>الصربية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/so/check/en/v1.25.0" hreflang="so" lang="so">
+<span class="lang-code">SO</span>
+<span class="lang-row__name">Soomaali</span>
+<span class="lang-row__meta">
+<span>الصومالية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/tg/check/en/v1.25.0" hreflang="tg" lang="tg">
+<span class="lang-code">TG</span>
+<span class="lang-row__name">тоҷикӣ</span>
+<span class="lang-row__meta">
+<span>الطاجيكية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/rw/check/en/v1.25.0" hreflang="rw" lang="rw">
+<span class="lang-code">RW</span>
+<span class="lang-row__name">Kinyarwanda</span>
+<span class="lang-row__meta">
+<span>الكينياروندا</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ro/check/en/v1.25.0" hreflang="ro" lang="ro">
+<span class="lang-code">RO</span>
+<span class="lang-row__name">Română</span>
+<span class="lang-row__meta">
+<span>الرومانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/hu/check/en/v1.25.0" hreflang="hu" lang="hu">
+<span class="lang-code">HU</span>
+<span class="lang-row__name">Magyar</span>
+<span class="lang-row__meta">
+<span>المجرية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/cs/check/en/v1.25.0" hreflang="cs" lang="cs">
+<span class="lang-code">CS</span>
+<span class="lang-row__name">Čeština</span>
+<span class="lang-row__meta">
+<span>التشيكية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/mos/check/en/v1.25.0" hreflang="mos" lang="mos">
+<span class="lang-code">MOS</span>
+<span class="lang-row__name">Moore</span>
+<span class="lang-row__meta">
+<span>الموري</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/mg/check/en/v1.25.0" hreflang="mg" lang="mg">
+<span class="lang-code">MG</span>
+<span class="lang-row__name">Malagasy</span>
+<span class="lang-row__meta">
+<span>المالاجاشية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ff/check/en/v1.25.0" hreflang="ff" lang="ff">
+<span class="lang-code">FF</span>
+<span class="lang-row__name">Fulfulde</span>
+<span class="lang-row__meta">
+<span>الفولانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/it/check/en/v1.25.0" hreflang="it" lang="it">
+<span class="lang-code">IT</span>
+<span class="lang-row__name">Italiano</span>
+<span class="lang-row__meta">
+<span>الإيطالية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/om/check/en/v1.25.0" hreflang="om" lang="om">
+<span class="lang-code">OM</span>
+<span class="lang-row__name">Oromoo</span>
+<span class="lang-row__meta">
+<span>الأورومو</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/kn/check/en/v1.25.0" hreflang="kn" lang="kn">
+<span class="lang-code">KN</span>
+<span class="lang-row__name">ಕನ್ನಡ</span>
+<span class="lang-row__meta">
+<span>الكانادا</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/wo/check/en/v1.25.0" hreflang="wo" lang="wo">
+<span class="lang-code">WO</span>
+<span class="lang-row__name">Wolof</span>
+<span class="lang-row__meta">
+<span>الولوف</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/bg/check/en/v1.25.0" hreflang="bg" lang="bg">
+<span class="lang-code">BG</span>
+<span class="lang-row__name">Български</span>
+<span class="lang-row__meta">
+<span>البلغارية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/az/check/en/v1.25.0" hreflang="az" lang="az">
+<span class="lang-code">AZ</span>
+<span class="lang-row__name">Azərbaycan</span>
+<span class="lang-row__meta">
+<span>الأذربيجانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/el/check/en/v1.25.0" hreflang="el" lang="el">
+<span class="lang-code">EL</span>
+<span class="lang-row__name">Ελληνικά</span>
+<span class="lang-row__meta">
+<span>اليونانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ak/check/en/v1.25.0" hreflang="ak" lang="ak">
+<span class="lang-code">AK</span>
+<span class="lang-row__name">Akan</span>
+<span class="lang-row__meta">
+<span>الأكانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/uz/check/en/v1.25.0" hreflang="uz" lang="uz">
+<span class="lang-code">UZ</span>
+<span class="lang-row__name">O‘zbek</span>
+<span class="lang-row__meta">
+<span>الأوزبكية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/uk/check/en/v1.25.0" hreflang="uk" lang="uk">
+<span class="lang-code">UK</span>
+<span class="lang-row__name">Українська</span>
+<span class="lang-row__meta">
+<span>الأوكرانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ka/check/en/v1.25.0" hreflang="ka" lang="ka">
+<span class="lang-code">KA</span>
+<span class="lang-row__name">ქართული</span>
+<span class="lang-row__meta">
+<span>الجورجية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ln/check/en/v1.25.0" hreflang="ln" lang="ln">
+<span class="lang-code">LN</span>
+<span class="lang-row__name">Lingala</span>
+<span class="lang-row__meta">
+<span>اللينجالا</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/mk/check/en/v1.25.0" hreflang="mk" lang="mk">
+<span class="lang-code">MK</span>
+<span class="lang-row__name">Македонски</span>
+<span class="lang-row__meta">
+<span>المقدونية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/km/check/en/v1.25.0" hreflang="km" lang="km">
+<span class="lang-code">KM</span>
+<span class="lang-row__name">ភាសាខ្មែរ</span>
+<span class="lang-row__meta">
+<span>الخميرية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/bm/check/en/v1.25.0" hreflang="bm" lang="bm">
+<span class="lang-code">BM</span>
+<span class="lang-row__name">Bambara</span>
+<span class="lang-row__meta">
+<span>البامبارية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/pa/check/en/v1.25.0" hreflang="pa" lang="pa">
+<span class="lang-code">PA</span>
+<span class="lang-row__name">ਪੰਜਾਬੀ</span>
+<span class="lang-row__meta">
+<span>البنجابية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/mr/check/en/v1.25.0" hreflang="mr" lang="mr">
+<span class="lang-code">MR</span>
+<span class="lang-row__name">मराठी</span>
+<span class="lang-row__meta">
+<span>الماراثية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/da/check/en/v1.25.0" hreflang="da" lang="da">
+<span class="lang-code">DA</span>
+<span class="lang-row__name">Dansk</span>
+<span class="lang-row__meta">
+<span>الدنماركية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/rn/check/en/v1.25.0" hreflang="rn" lang="rn">
+<span class="lang-code">RN</span>
+<span class="lang-row__name">Kirundi</span>
+<span class="lang-row__meta">
+<span>الكيروندي</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/yao/check/en/v1.25.0" hreflang="yao" lang="yao">
+<span class="lang-code">YAO</span>
+<span class="lang-row__name">Yao</span>
+<span class="lang-row__meta">
+<span>الياو</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/kmr/check/en/v1.25.0" hreflang="kmr" lang="kmr">
+<span class="lang-code">KMR</span>
+<span class="lang-row__name">Kurmancî</span>
+<span class="lang-row__meta">
+<span>الكرمنجية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ms/check/en/v1.25.0" hreflang="ms" lang="ms">
+<span class="lang-code">MS</span>
+<span class="lang-row__name">Bahasa Melayu</span>
+<span class="lang-row__meta">
+<span>الملايو</span>                                                    </span>
+</a>
+</li>
+</ul>
+<p class="empty-note" id="layout_langs_empty" hidden>No matching language</p>
+</div>
+</div>
+</div>
+<script>
+            window.HE_CONFIG = {"url":"https://hadeethenc.com","lang":"en","iconSprite":"/assets_v2/images/icons.svg?v=1796561401","messages":{"done":"Successfully sent!","doneRegister":"Successfully Registered!","failed":"Sorry, failed to send!","loading":"Searching…","copied":"Copied"}};
+        </script>
+<script defer src="https://hadeethenc.com/assets_v2/js/site.js?v=1797861095"></script>
+</body>
+</html>
