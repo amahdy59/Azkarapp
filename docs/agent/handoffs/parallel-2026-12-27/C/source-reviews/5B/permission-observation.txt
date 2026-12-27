@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حول المشروع - موسوعة القرآن الكريم</title>
+  <meta name="description" content="تعريف بموسوعة القرآن الكريم: مراحل العمل وأهدافها وضوابطها وشروط إعادة النشر وخدمات المطورين وشركاء المشروع.">
+  <meta name="theme-color" content="#0B3D63">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://quranenc.com/ar/home/about">
+  <link rel="alternate" hreflang="ar" href="https://quranenc.com/ar/home/about">
+  <link rel="alternate" hreflang="en" href="https://quranenc.com/en/home/about">
+  <link rel="alternate" hreflang="fr" href="https://quranenc.com/fr/home/about">
+  <link rel="alternate" hreflang="de" href="https://quranenc.com/de/home/about">
+  <link rel="alternate" hreflang="es" href="https://quranenc.com/es/home/about">
+  <link rel="alternate" hreflang="pt" href="https://quranenc.com/pt/home/about">
+  <link rel="alternate" hreflang="it" href="https://quranenc.com/it/home/about">
+  <link rel="alternate" hreflang="nl" href="https://quranenc.com/nl/home/about">
+  <link rel="alternate" hreflang="tr" href="https://quranenc.com/tr/home/about">
+  <link rel="alternate" hreflang="bs" href="https://quranenc.com/bs/home/about">
+  <link rel="alternate" hreflang="id" href="https://quranenc.com/id/home/about">
+  <link rel="alternate" hreflang="tl" href="https://quranenc.com/tl/home/about">
+  <link rel="alternate" hreflang="sq" href="https://quranenc.com/sq/home/about">
+  <link rel="alternate" hreflang="bn" href="https://quranenc.com/bn/home/about">
+  <link rel="alternate" hreflang="ur" href="https://quranenc.com/ur/home/about">
+  <link rel="alternate" hreflang="fa" href="https://quranenc.com/fa/home/about">
+  <link rel="alternate" hreflang="vi" href="https://quranenc.com/vi/home/about">
+  <link rel="alternate" hreflang="zh" href="https://quranenc.com/zh/home/about">
+  <link rel="alternate" hreflang="ja" href="https://quranenc.com/ja/home/about">
+  <link rel="alternate" hreflang="ug" href="https://quranenc.com/ug/home/about">
+  <link rel="alternate" hreflang="hi" href="https://quranenc.com/hi/home/about">
+  <link rel="alternate" hreflang="si" href="https://quranenc.com/si/home/about">
+  <link rel="alternate" hreflang="as" href="https://quranenc.com/as/home/about">
+  <link rel="alternate" hreflang="ta" href="https://quranenc.com/ta/home/about">
+  <link rel="alternate" hreflang="te" href="https://quranenc.com/te/home/about">
+  <link rel="alternate" hreflang="ps" href="https://quranenc.com/ps/home/about">
+  <link rel="alternate" hreflang="ml" href="https://quranenc.com/ml/home/about">
+  <link rel="alternate" hreflang="ha" href="https://quranenc.com/ha/home/about">
+  <link rel="alternate" hreflang="ku" href="https://quranenc.com/ku/home/about">
+  <link rel="alternate" hreflang="km" href="https://quranenc.com/km/home/about">
+  <link rel="alternate" hreflang="uz" href="https://quranenc.com/uz/home/about">
+  <link rel="alternate" hreflang="ne" href="https://quranenc.com/ne/home/about">
+  <link rel="alternate" hreflang="rw" href="https://quranenc.com/rw/home/about">
+  <link rel="alternate" hreflang="ff" href="https://quranenc.com/ff/home/about">
+  <link rel="alternate" hreflang="az" href="https://quranenc.com/az/home/about">
+  <link rel="alternate" hreflang="th" href="https://quranenc.com/th/home/about">
+  <link rel="alternate" hreflang="gu" href="https://quranenc.com/gu/home/about">
+  <link rel="alternate" hreflang="am" href="https://quranenc.com/am/home/about">
+  <link rel="alternate" hreflang="lt" href="https://quranenc.com/lt/home/about">
+  <link rel="alternate" hreflang="kn" href="https://quranenc.com/kn/home/about">
+  <link rel="alternate" hreflang="da" href="https://quranenc.com/da/home/about">
+  <link rel="alternate" hreflang="ka" href="https://quranenc.com/ka/home/about">
+  <link rel="alternate" hreflang="my" href="https://quranenc.com/my/home/about">
+  <link rel="alternate" hreflang="mk" href="https://quranenc.com/mk/home/about">
+  <link rel="alternate" hreflang="pl" href="https://quranenc.com/pl/home/about">
+  <link rel="alternate" hreflang="pa" href="https://quranenc.com/pa/home/about">
+  <link rel="alternate" hreflang="ak" href="https://quranenc.com/ak/home/about">
+  <link rel="alternate" hreflang="ky" href="https://quranenc.com/ky/home/about">
+  <link rel="alternate" hreflang="ln" href="https://quranenc.com/ln/home/about">
+  <link rel="alternate" hreflang="ny" href="https://quranenc.com/ny/home/about">
+  <link rel="alternate" hreflang="so" href="https://quranenc.com/so/home/about">
+  <link rel="alternate" hreflang="sw" href="https://quranenc.com/sw/home/about">
+  <link rel="alternate" hreflang="om" href="https://quranenc.com/om/home/about">
+  <link rel="alternate" hreflang="uk" href="https://quranenc.com/uk/home/about">
+  <link rel="alternate" hreflang="sv" href="https://quranenc.com/sv/home/about">
+  <link rel="alternate" hreflang="sn" href="https://quranenc.com/sn/home/about">
+  <link rel="alternate" hreflang="sr" href="https://quranenc.com/sr/home/about">
+  <link rel="alternate" hreflang="tg" href="https://quranenc.com/tg/home/about">
+  <link rel="alternate" hreflang="aa" href="https://quranenc.com/aa/home/about">
+  <link rel="alternate" hreflang="hr" href="https://quranenc.com/hr/home/about">
+  <link rel="alternate" hreflang="ko" href="https://quranenc.com/ko/home/about">
+  <link rel="alternate" hreflang="lo" href="https://quranenc.com/lo/home/about">
+  <link rel="alternate" hreflang="mr" href="https://quranenc.com/mr/home/about">
+  <link rel="alternate" hreflang="yo" href="https://quranenc.com/yo/home/about">
+  <link rel="alternate" hreflang="x-default" href="https://quranenc.com/home/about">
+  <link rel="icon" href="https://quranenc.com/assets_3/images/favicon-16.png?v=1797427071" sizes="16x16" type="image/png">
+  <link rel="icon" href="https://quranenc.com/assets_3/images/favicon-32.png?v=1797427071" sizes="32x32" type="image/png">
+  <link rel="icon" href="https://quranenc.com/assets_3/images/favicon-48.png?v=1797427071" sizes="48x48" type="image/png">
+  <link rel="icon" href="https://quranenc.com/assets_3/images/favicon-96.png?v=1797427071" sizes="96x96" type="image/png">
+  <link rel="icon" href="https://quranenc.com/assets_3/images/icon-192.png?v=1797427071" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="https://quranenc.com/assets_3/images/apple-touch-icon.png?v=1797427071">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="موسوعة القرآن الكريم">
+  <meta property="og:title" content="حول المشروع - موسوعة القرآن الكريم">
+  <meta property="og:description" content="تعريف بموسوعة القرآن الكريم: مراحل العمل وأهدافها وضوابطها وشروط إعادة النشر وخدمات المطورين وشركاء المشروع.">
+  <meta property="og:url" content="https://quranenc.com/ar/home/about">
+  <meta property="og:image" content="https://quranenc.com/assets/images/og_new_logo.jpg">
+  <meta property="og:image:width" content="384">
+  <meta property="og:image:height" content="384">
+  <meta property="og:image:alt" content="موسوعة القرآن الكريم">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://quranenc.com/#org","name":"موسوعة القرآن الكريم","url":"https://quranenc.com/","logo":"https://quranenc.com/assets_3/images/icon-192.png"},{"@type":"WebSite","@id":"https://quranenc.com/#site","name":"موسوعة القرآن الكريم","url":"https://quranenc.com/","inLanguage":"ar","publisher":{"@id":"https://quranenc.com/#org"}},{"@type":"AboutPage","@id":"https://quranenc.com/ar/home/about#page","url":"https://quranenc.com/ar/home/about","name":"حول المشروع - موسوعة القرآن الكريم","description":"تعريف بموسوعة القرآن الكريم: مراحل العمل وأهدافها وضوابطها وشروط إعادة النشر وخدمات المطورين وشركاء المشروع.","inLanguage":"ar","isPartOf":{"@id":"https://quranenc.com/#site"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://quranenc.com/ar"},{"@type":"ListItem","position":2,"name":"حول المشروع","item":"https://quranenc.com/ar/home/about"}]}}]}</script>
+  <meta name="apple-iphone-app" content="app-id=1561769281">
+  <meta name="google-play-app" content="app-id=com.quranenc.app">
+  <link rel="preload" href="https://quranenc.com/assets_3/fonts/thmanyah-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://quranenc.com/assets_3/fonts/thmanyah-serif-display-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://quranenc.com/assets_3/css/fonts.min.css?v=1797427095">
+  <link rel="stylesheet" href="https://quranenc.com/assets_3/css/tokens.min.css?v=1797427095">
+  <link rel="stylesheet" href="https://quranenc.com/assets_3/css/base.min.css?v=1797501395">
+  <link rel="stylesheet" href="https://quranenc.com/assets_3/css/quran.min.css?v=1797501395">
+  <link rel="stylesheet" href="https://quranenc.com/assets_3/css/components/page-hero.min.css?v=1797427095">
+  <link rel="stylesheet" href="https://quranenc.com/assets_3/css/components/about.min.css?v=1797427095">
+  <link rel="stylesheet" href="https://quranenc.com/assets_3/css/components/header.min.css?v=1797427095">
+  <link rel="stylesheet" href="https://quranenc.com/assets_3/css/components/site-drawer.min.css?v=1797427095">
+  <link rel="stylesheet" href="https://quranenc.com/assets_3/css/components/lang-dialog.min.css?v=1797427095">
+  <link rel="stylesheet" href="https://quranenc.com/assets_3/css/components/footer.min.css?v=1797427095">
+  <link rel="stylesheet" href="https://quranenc.com/assets_3/css/components/dialogs.min.css?v=1797427095">
+  <link rel="stylesheet" href="https://quranenc.com/assets_3/css/v3.min.css?v=1798033151" data-last>
+  <script src="https://quranenc.com/assets_3/js/core/theme.min.js?v=1797427095"></script>
+  <script src="https://quranenc.com/assets_3/js/core/gtag.min.js?v=1797496574"></script>
+</head>
+<body class="page-about">
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<div class="hdr-slot">
+<header class="hdr">
+  <div class="hdr__start">
+    <button type="button" class="icon-btn icon-btn--ink" data-action="open-drawer" aria-label="القائمة الكاملة" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-drawer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M8 12h12M4 18h16"/></svg>
+    </button>
+    <a class="hdr__brand" href="https://quranenc.com/ar" aria-label="موسوعة القرآن الكريم — الرئيسية">
+      <img class="hdr__logo hdr__logo--light" src="https://quranenc.com/assets_3/images/logo.svg?v=1797427071" alt="" width="172" height="43">
+      <img class="hdr__logo hdr__logo--dark" src="https://quranenc.com/assets_3/images/logo-dark.svg?v=1797427071" alt="" width="172" height="43">
+    </a>
+  </div>
+
+  <nav class="hdr__nav" aria-label="القائمة الرئيسية">
+    <a href="https://quranenc.com/ar" class="hdr__link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>
+      الرئيسية    </a>
+    <a href="https://quranenc.com/ar#transes" class="hdr__link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+      فهرس التراجم    </a>
+    <a href="https://quranenc.com/ar/pdf" class="hdr__link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15l3 3 3-3"/></svg>
+      نسخ PDF    </a>
+    <a href="https://quranenc.com/ar/audio" class="hdr__link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+      الصوتيات    </a>
+    <a href="https://quranenc.com/ar#devs" class="hdr__link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+      خدمات المطورين    </a>
+  </nav>
+
+  <div class="hdr__tools">
+    <button type="button" class="icon-btn hdr__search-btn" data-action="toggle-search" aria-label="بحث" aria-expanded="false" aria-controls="hdr-search">
+      <svg class="hdr__ic-search" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <svg class="hdr__ic-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <!-- the colour theme: light, dark, sepia (js/core/theme.js, header.js); a click moves on to the next one -->
+    <button type="button" class="icon-btn hdr__theme-btn" data-action="toggle-theme" aria-label="المظهر: فاتح — التبديل إلى داكن" title="التبديل إلى داكن">
+      <svg class="theme-ic theme-ic--light" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="theme-ic theme-ic--dark" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg class="theme-ic theme-ic--sepia" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    </button>
+    <button type="button" class="icon-btn hdr__lang-btn" data-action="open-lang" aria-label="لغة الواجهة: العربية" aria-haspopup="dialog" aria-expanded="false" aria-controls="lang-dialog">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
+      <span class="hdr__lang-label"><span dir="auto">العربية</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+    </button>
+  </div>
+
+  <!-- search bar: opens under the header over a dimmed page; "go to" suggestions and the matching
+       verses as you type, drawn by smart-search.js into the results box -->
+  <div class="hdr-search" id="hdr-search" hidden>
+    <button type="button" class="scrim hdr-search__scrim" data-action="close-search" aria-label="إغلاق البحث" tabindex="-1"></button>
+    <form class="hdr-search__bar hdr-search__bar--smart" role="search" action="#">
+      <label for="hdr-q" class="sr-only">كلمة البحث</label>
+      <svg class="hdr-search__ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="hdr-search__input" id="hdr-q" type="search" placeholder="ابحث في القرآن والترجمات، أو اكتب اسم سورة أو رقم آية (2:255)" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="hdr-results">
+      <button type="submit" class="btn btn--primary btn--lift hdr-search__go" aria-label="بحث" hidden>
+        <span class="hdr-search__go-label">بحث</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+      </button>
+      <div class="hdr-search__results scroll" id="hdr-results" data-ref="results" aria-live="polite"></div>
+    </form>
+  </div>
+</header>
+</div>
+
+<!-- back to the top of the page: shows once the page is scrolled down (header.js) -->
+<button type="button" class="to-top" data-action="to-top" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى أعلى الصفحة">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<div class="drawer" id="site-drawer" hidden>
+  <button type="button" class="scrim" data-action="close-modal" aria-label="إغلاق القائمة" tabindex="-1"></button>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="القائمة الكاملة">
+    <div class="drawer__head">
+      <img class="drawer__logo drawer__logo--light" src="https://quranenc.com/assets_3/images/logo.svg?v=1797427071" alt="موسوعة القرآن الكريم" width="150" height="37" loading="lazy">
+      <img class="drawer__logo drawer__logo--dark" src="https://quranenc.com/assets_3/images/logo-dark.svg?v=1797427071" alt="موسوعة القرآن الكريم" width="150" height="37" loading="lazy">
+      <button type="button" class="drawer__close" data-action="close-modal" aria-label="إغلاق القائمة">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer__body scroll">
+      <nav class="drawer__nav" aria-label="روابط الموقع">
+        <a href="https://quranenc.com/ar" class="drawer__link">
+          <svg class="drawer__ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>
+          <span class="drawer__label">الرئيسية</span>
+        </a>
+        <a href="https://quranenc.com/ar#transes" class="drawer__link">
+          <svg class="drawer__ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+          <span class="drawer__label">فهرس التراجم</span>
+        </a>
+        <a href="https://quranenc.com/ar/pdf" class="drawer__link">
+          <svg class="drawer__ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15l3 3 3-3"/></svg>
+          <span class="drawer__label">نسخ PDF</span>
+        </a>
+        <a href="https://quranenc.com/ar/audio" class="drawer__link">
+          <svg class="drawer__ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+          <span class="drawer__label">الصوتيات</span>
+        </a>
+        <a href="https://quranenc.com/ar/home/api" class="drawer__link">
+          <svg class="drawer__ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+          <span class="drawer__label">خدمات المطورين - <span dir="ltr">API</span></span>
+        </a>
+        <a href="https://quranenc.com/ar/home/about" class="drawer__link" aria-current="page">
+          <svg class="drawer__ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span class="drawer__label">حول المشروع</span>
+        </a>
+        <a href="https://quranenc.com/ar/home/contact_us" class="drawer__link">
+          <svg class="drawer__ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span class="drawer__label">تواصل معنا</span>
+        </a>
+        <button type="button" class="drawer__link" data-action="open-lang" aria-haspopup="dialog">
+          <svg class="drawer__ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
+          <span class="drawer__label">اللغة</span>
+          <span class="drawer__value"><span dir="auto">العربية</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+      </nav>
+      <!-- the colour theme (js/core/theme.js, site-drawer.js) -->
+      <div class="drawer__theme">
+        <span class="drawer__theme-label" id="drawer-theme-label">المظهر</span>
+        <div class="drawer__theme-seg" role="radiogroup" aria-labelledby="drawer-theme-label">
+            <button type="button" role="radio" class="drawer__theme-btn" data-theme-set="light" aria-checked="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>فاتح</button>
+            <button type="button" role="radio" class="drawer__theme-btn" data-theme-set="dark" aria-checked="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>داكن</button>
+            <button type="button" role="radio" class="drawer__theme-btn" data-theme-set="sepia" aria-checked="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>سيبيا</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer__foot">
+      <div class="drawer__apps">
+        <span class="drawer__apps-mark" aria-hidden="true"><img src="https://quranenc.com/assets_3/images/emblem-white.png?v=1797501395" alt="" width="150" height="109" loading="lazy"></span>
+        <span class="drawer__apps-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+          التطبيقات        </span>
+        <div class="drawer__apps-grid">
+          <a href="https://quranenc.com/app/" class="drawer__app" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
+            تطبيق الويب          </a>
+          <a href="https://apps.apple.com/app/id1561769281" class="drawer__app" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+            آيفون          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.quranenc.app" class="drawer__app" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+            أندرويد          </a>
+        </div>
+      </div>
+      <a href="https://old.quranenc.com/ar" class="drawer__old">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M12 7v5l4 2"/></svg>
+        تصفح النسخة القديمة      </a>
+    </div>
+  </aside>
+</div>
+<div class="lang-dialog" id="lang-dialog" hidden>
+  <button type="button" class="scrim" data-action="close-modal" aria-label="إغلاق نافذة اللغات" tabindex="-1"></button>
+  <div class="dialog lang-dialog__panel" role="dialog" aria-modal="true" aria-labelledby="lang-dialog-title">
+    <div class="dialog__head">
+      <span class="lang-dialog__heading">
+        <span class="lang-dialog__badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg></span>
+        <span class="lang-dialog__titles">
+          <span class="lang-dialog__title" id="lang-dialog-title">اللغة</span>
+          <span class="lang-dialog__sub">اختر لغة واجهة الموقع</span>
+        </span>
+      </span>
+      <button type="button" class="icon-btn icon-btn--ink" data-action="close-modal" aria-label="إغلاق">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="dialog-search">
+      <label for="lang-dialog-q" class="sr-only">ابحث عن لغة</label>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="lang-dialog-q" type="search" placeholder="ابحث عن لغة…" autocomplete="off">
+    </div>
+    <div class="lang-dialog__scroll scroll">
+      <div class="lang-dialog__grid" data-ref="grid"></div>
+      <p class="empty" data-ref="none" hidden>لا توجد لغة مطابقة</p>
+    </div>
+  </div>
+
+  <!-- one language tile (QE.data.langDialog.languages) -->
+  <template id="tpl-lang-tile">
+    <a class="lang-tile" href="#" data-attr="href:href,hreflang:code">
+      <span class="lang-tile__code" dir="ltr" data-field="label"></span>
+      <span class="lang-tile__text">
+        <span class="lang-tile__name" dir="auto" data-field="name"></span>
+        <span class="lang-tile__ar" data-field="ar"></span>
+      </span>
+      <span class="lang-tile__check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+    </a>
+  </template>
+</div>
+
+<main id="main" tabindex="-1">
+<!-- ═══ Page hero: breadcrumb, title, note, actions ═══ -->
+<section class="phero phero--qr" aria-labelledby="phero-title" data-share-title="حول موسوعة القرآن الكريم" data-share-sub="حول المشروع" data-share-url="https://quranenc.com/ar/home/about">
+  <div class="phero__bg" aria-hidden="true"><div class="hero-mark"><img class="hero-mark__img" src="https://quranenc.com/assets_3/images/emblem-blue.png?v=1797501395" alt="" width="820" height="596" fetchpriority="high"></div></div>
+  <div class="phero__inner">
+    <nav class="crumbs" aria-label="مسار التصفح">
+      <a href="https://quranenc.com/ar" class="crumbs__link">الرئيسية</a>
+      <svg class="crumbs__sep" data-mirror width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>      <span class="crumbs__here" aria-current="page" data-ref="hero-crumb">حول المشروع</span>
+    </nav>
+    <h1 class="phero__title" id="phero-title" data-ref="hero-title">حول موسوعة القرآن الكريم</h1>
+    <p class="phero__note">
+      <span data-ref="hero-note">ترجمات مجانية وموثوقة ومتطورة لمعاني وتفاسير القرآن الكريم بلغات العالم، بإشراف جهات متخصصة ومترجمين ثقات.</span>
+    </p>
+  </div>
+  <button type="button" class="phero__qr" data-action="share-qr" aria-haspopup="dialog" aria-label="رمز QR للصفحة" title="رمز QR"><img src="https://quranenc.com/assets_3/images/emblem-blue.png?v=1797501395" alt="" width="132" height="132"></button>
+</section>
+
+<!-- ═══ About the project ═══ -->
+<div class="abt">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="star-frame" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="0.6" d="M41.1375 16.8292V16.9531L41.2249 17.0408L47.3776 23.2194C47.8075 23.6511 47.8075 24.349 47.3776 24.7807L41.2249 30.9592L41.1375 31.0469V31.1708V40.0312C41.1375 40.6422 40.6422 41.1375 40.0312 41.1375H31.1708H31.0469L30.9592 41.2249L24.7806 47.3776L24.9923 47.5902L24.7806 47.3777C24.5647 47.5926 24.2829 47.7 24 47.7C23.7172 47.7 23.4353 47.5926 23.2193 47.3776L17.0408 41.2249L16.9531 41.1375H16.8292H7.96875C7.35781 41.1375 6.8625 40.6422 6.8625 40.0312V31.1708V31.0469L6.77507 30.9592L0.622367 24.7807C0.622363 24.7807 0.62236 24.7807 0.622356 24.7807C0.192545 24.349 0.192548 23.6511 0.622358 23.2194L6.77508 17.0408L6.8625 16.9531V16.8292V7.96875C6.8625 7.35781 7.35781 6.8625 7.96875 6.8625H16.8292H16.9531L17.0408 6.77507L23.2193 0.622367C23.2193 0.622363 23.2193 0.62236 23.2193 0.622356C23.651 0.192564 24.3488 0.192533 24.7806 0.622358C24.7806 0.622367 24.7806 0.622376 24.7806 0.622385L30.9592 6.77508L31.0469 6.8625H31.1708H40.0312C40.6422 6.8625 41.1375 7.35781 41.1375 7.96875V16.8292ZM39.2474 29.8094L44.8217 24.2117L45.0325 24L44.8217 23.7883L39.2474 18.1905C39.0409 17.9832 38.925 17.7025 38.925 17.4099V9.375V9.075H38.625H30.5901C30.2976 9.075 30.0169 8.9591 29.8095 8.75264C29.8095 8.75263 29.8095 8.75261 29.8095 8.7526L24.2117 3.17827L24 2.96747L23.7883 3.17827L18.1905 8.75263C17.9832 8.95907 17.7025 9.075 17.4099 9.075H9.375H9.075V9.375V17.41C9.075 17.7025 8.9591 17.9831 8.75264 18.1906C8.75263 18.1906 8.75261 18.1906 8.7526 18.1906L3.17827 23.7883L2.96746 24L3.17827 24.2117L8.75263 29.8095C8.95906 30.0168 9.075 30.2975 9.075 30.5901V38.625V38.925H9.375H17.41C17.7026 38.925 17.9832 39.0409 18.1906 39.2474L23.7883 44.8217L24 45.0325L24.2117 44.8217L29.8095 39.2474C30.0168 39.0409 30.2975 38.925 30.5901 38.925H38.625H38.925V38.625V30.59C38.925 30.2975 39.0409 30.0168 39.2474 29.8094Z"/></symbol>
+  </svg>
+
+  <!-- what it is -->
+  <section class="abt-card abt-intro" aria-labelledby="abt-intro-title">
+    <div class="abt-intro__text">
+      <span class="abt-kicker"><span class="abt-kicker__line" aria-hidden="true"></span>تعريف بالموسوعة</span>
+      <h2 class="abt-h2 abt-h2--lg" id="abt-intro-title">بوابة إلكترونية لنشر ترجمات مجانية وموثوقة ومتطورة</h2>
+      <p class="abt-lead">بوابة إلكترونية لنشر ترجمات مجانية وموثوقة ومتطورة لمعاني وتفاسير القرآن الكريم بلغات العالم، تم تجهيزها بإشراف ورعاية وتطوير جهات متخصصة ومترجمين ثقات، يتاح الوصول إليها وأخذ نسخ منها وإعادة نشرها لعموم الجهات والأفراد بكل يسر وسهولة، من خلال جميع وسائل النشر والتواصل الإلكتروني.</p>
+      <ul class="abt-pills" aria-label="سمات الموسوعة">
+        <li class="abt-pill"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>مجانية</li>
+        <li class="abt-pill"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4"/></svg>موثوقة</li>
+        <li class="abt-pill"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>متطورة</li>
+      </ul>
+      <div class="abt-ctas">
+        <a href="https://quranenc.com/ar#transes" class="btn btn--primary btn--lg">تصفح فهرس التراجم<svg data-mirror width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+        <a href="https://quranenc.com/ar#devs" class="btn btn--lg abt-btn-o"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>خدمات المطورين - <span dir="ltr">API</span></a>
+      </div>
+    </div>
+    <!-- the introduction video: its cover and play button, then the browser's own controls (about.js) -->
+    <div class="abt-video" data-ref="abt-video">
+      <video class="abt-video__media" src="https://quranenc.com/assets_2/media/intro_ar.mp4" poster="https://quranenc.com/assets_3/images/intro-poster.webp?v=1797427071" width="1280" height="720" preload="none" playsinline aria-label="فيديو تعريفي بالموسوعة"></video>
+      <button type="button" class="abt-video__cover" data-action="abt-video-play" aria-label="تشغيل الفيديو التعريفي بالموسوعة">
+        <span class="abt-video__ring abt-video__ring--lg" aria-hidden="true"></span>
+        <span class="abt-video__ring" aria-hidden="true"></span>
+        <span class="abt-video__play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+        <span class="abt-video__label" aria-hidden="true">فيديو تعريفي بالموسوعة<span class="abt-video__time" dir="ltr">1:05</span></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- the stages -->
+  <section class="abt-card" aria-labelledby="abt-phases-title">
+    <h2 class="abt-h2" id="abt-phases-title">مراحل العمل</h2>
+    <ol class="abt-steps">
+      <li class="abt-step">
+        <span class="abt-step__top">
+          <span class="frame abt-step__n" aria-hidden="true"><svg class="frame__star" viewBox="0 0 48 48"><use href="#star-frame"/></svg><span class="frame__n" dir="ltr">1</span></span>
+          <span class="abt-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 14l2 2 4-4"/></svg></span>
+        </span>
+        <h3 class="abt-step__title">مرحلة حصر الترجمات الموثوقة</h3>
+        <p class="abt-step__text">وذلك بحصر أفضل ترجمات معاني وتفاسير القرآن الكريم الموثوقة المتوفرة في الساحة، والحصول على حقوق نشرها لإتاحتها مجاناً بكافة الصيغ.</p>
+      </li>
+      <li class="abt-step">
+        <span class="abt-step__top">
+          <span class="frame abt-step__n" aria-hidden="true"><svg class="frame__star" viewBox="0 0 48 48"><use href="#star-frame"/></svg><span class="frame__n" dir="ltr">2</span></span>
+          <span class="abt-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15l2 2 4-4"/></svg></span>
+        </span>
+        <h3 class="abt-step__title">مرحلة تجهيز محتوى الترجمات</h3>
+        <p class="abt-step__text">إدخال ترجمات معاني القرآن الكريم المختارة من خلال التحويل النصي وتدقيق الإدخال ليسهل حفظها واسترجاعها ونشرها إلكترونياً، وستستمر المراجعة وتصحيح الملاحظات على الترجمات -إن شاء الله-.</p>
+      </li>
+      <li class="abt-step">
+        <span class="abt-step__top">
+          <span class="frame abt-step__n" aria-hidden="true"><svg class="frame__star" viewBox="0 0 48 48"><use href="#star-frame"/></svg><span class="frame__n" dir="ltr">3</span></span>
+          <span class="abt-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+        </span>
+        <h3 class="abt-step__title">مرحلة الإتاحة والنشر الإلكتروني للترجمات</h3>
+        <p class="abt-step__text">وذلك من خلال نشر مجموعة كبيرة من ترجمات معاني وتفاسير القرآن الكريم على هذه البوابة، وإتاحة الوصول إليها من خلال جميع أنواع الأنظمة والأجهزة الذكية والشبكات الإلكترونية.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- the objectives -->
+  <section class="abt-card" aria-labelledby="abt-goals-title">
+    <h2 class="abt-h2" id="abt-goals-title">أهداف الموسوعة</h2>
+    <ul class="abt-goals">
+      <li class="abt-goal">
+        <span class="abt-icon abt-icon--md" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+        <p class="abt-goal__text">إيجاد مرجعية إلكترونية مجانية موثوقة لترجمات معاني القرآن الكريم وفق منهج أهل السنة والجماعة لتكون بديلاً عن المرجعيات الإلكترونية غير الموثوقة الشائعة في الفضاء الإلكتروني.</p>
+      </li>
+      <li class="abt-goal">
+        <span class="abt-icon abt-icon--md" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h13a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM6 19h7M9.5 15v4M19 9h2a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/></svg></span>
+        <p class="abt-goal__text">توفير صيغ إلكترونية متنوعة للترجمات تتناسب مع تطور الأجهزة الذكية والتطبيقات والأنظمة الإلكترونية.</p>
+      </li>
+      <li class="abt-goal">
+        <span class="abt-icon abt-icon--md" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM21 21l-4.3-4.3"/></svg></span>
+        <p class="abt-goal__text">تعميم النفع بالترجمات الموثوقة وإتاحتها مجاناً، وتسهيل الوصول إليها من خلال محركات البحث ومصادر المعلومات العالمية.</p>
+      </li>
+      <li class="abt-goal">
+        <span class="abt-icon abt-icon--md" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <p class="abt-goal__text">تطوير مستمر للترجمات من خلال إشراك عموم المختصين والمهتمين بمراجعة وتقييم وتصحيح الترجمة المتعلقة بكل آية من خلال خدمات إلكترونية للتقييم والمشاركة في تصحيح الترجمات.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- the criteria · the method -->
+  <div class="abt-duo abt-duo--wide">
+    <section class="abt-card abt-card--tight" aria-labelledby="abt-rules-title">
+      <h2 class="abt-h2" id="abt-rules-title">ضوابط العمل في الموسوعة</h2>
+      <ol class="abt-checks">
+        <li class="abt-check"><span class="abt-check__mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>العمل على أسس شرعية علمية وفق منهج أهل السنة والجماعة.</span></li>
+        <li class="abt-check"><span class="abt-check__mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>المخرجات والأصول لجميع جوانب المشروع وقف مجاني لعموم المسلمين.</span></li>
+        <li class="abt-check"><span class="abt-check__mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>تحقيق العمل الجماعي التشاركي خلال مراحل البناء ومرحلة التطوير.</span></li>
+        <li class="abt-check"><span class="abt-check__mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>الاتقان في العمل عن علم ومعلومات وافية والرجوع إلى أهل العلم والمتخصصين.</span></li>
+        <li class="abt-check"><span class="abt-check__mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>التطوير المستمر ومواكبة المستجدات التقنية لاستثمار فرص نشر ترجمات معاني كتاب الله.</span></li>
+      </ol>
+    </section>
+    <section class="abt-note" aria-labelledby="abt-method-title">
+      <span class="abt-note__icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4"/></svg></span>
+      <span class="abt-kicker"><span class="abt-kicker__line" aria-hidden="true"></span>منهج العمل</span>
+      <h2 class="abt-h2 abt-h2--note" id="abt-method-title">نعمل على أسس شرعية علمية وفق منهج أهل السنة والجماعة.</h2>
+      <p class="abt-text">نعمل وفق أسس شرعية لتقديم مخرجات المشروع مجانًا، مع التزام بالعمل الجماعي، الاتقان، والتطوير المستمرلنشر ترجمات القرآن.</p>
+    </section>
+  </div>
+
+  <!-- re-publishing · the API -->
+  <div class="abt-duo">
+    <section class="abt-card abt-card--md" aria-labelledby="abt-terms-title">
+      <div class="abt-head">
+        <span class="abt-icon abt-icon--lg" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15l2 2 4-4"/></svg></span>
+        <h2 class="abt-h2" id="abt-terms-title">شروط إعادة النشر</h2>
+      </div>
+      <p class="abt-text">يتاح تنزيل محتوى الترجمات وإعادة نشره، بالشروط والضوابط التالية:</p>
+      <ol class="abt-terms">
+        <li class="abt-term"><span class="abt-term__n" dir="ltr" aria-hidden="true">1</span><span>عدم التعديل أو الإضافة أو الحذف على المحتوى.</span></li>
+        <li class="abt-term"><span class="abt-term__n" dir="ltr" aria-hidden="true">2</span><span>الإشارة بوضوح للناشر وللمصدر (<bdi dir="ltr">QuranEnc.com</bdi>).</span></li>
+        <li class="abt-term"><span class="abt-term__n" dir="ltr" aria-hidden="true">3</span><span>ذكر رقم الإصدار عند إعادة نشر الترجمة.</span></li>
+        <li class="abt-term"><span class="abt-term__n" dir="ltr" aria-hidden="true">4</span><span>إفادة المصدر (<bdi dir="ltr">QuranEnc.com</bdi>) بأي ملاحظة على الترجمة.</span></li>
+        <li class="abt-term"><span class="abt-term__n" dir="ltr" aria-hidden="true">5</span><span>تطوير الترجمات وفق النسخ الجديدة الصادرة من المصدر (<bdi dir="ltr">QuranEnc.com</bdi>).</span></li>
+        <li class="abt-term"><span class="abt-term__n" dir="ltr" aria-hidden="true">6</span><span>عدم تضمين إعلانات لا تليق بترجمات معاني القرآن الكريم عند العرض.</span></li>
+      </ol>
+    </section>
+    <section class="abt-card abt-card--md" aria-labelledby="abt-api-title">
+      <div class="abt-head">
+        <span class="abt-icon abt-icon--lg" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+        <h2 class="abt-h2" id="abt-api-title">خدمات المطورين - <span dir="ltr">API</span></h2>
+      </div>
+      <p class="abt-text">اجلب نصوص ترجمات معاني القرآن الكريم برمجيًا من خلال الرابطين التاليين:</p>
+      <div class="abt-api">
+        <span class="abt-api__label">ترجمة سورة</span>
+        <code class="abt-code" dir="ltr"><span class="abt-code__verb">GET</span> https://quranenc.com/<wbr>api/<wbr>v1/<wbr>translation/<wbr>sura/<wbr><span class="abt-code__var">{translation_key}</span>/<wbr><span class="abt-code__var">{sura_number}</span></code>
+      </div>
+      <div class="abt-api">
+        <span class="abt-api__label">ترجمة آية</span>
+        <code class="abt-code" dir="ltr"><span class="abt-code__verb">GET</span> https://quranenc.com/<wbr>api/<wbr>v1/<wbr>translation/<wbr>aya/<wbr><span class="abt-code__var">{translation_key}</span>/<wbr><span class="abt-code__var">{sura_number}</span>/<wbr><span class="abt-code__var">{aya_number}</span></code>
+      </div>
+      <div class="abt-ctas abt-ctas--end">
+        <a href="https://quranenc.com/ar/home/api" class="btn btn--primary btn--lg">صفحة خدمات المطورين<svg data-mirror width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+        <a href="https://r.islamhouse.com/q/ar/g" class="btn btn--lg abt-btn-o" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4M9 18c-4.51 2-5-2-7-2"/></svg><span dir="ltr">GitHub</span></a>
+      </div>
+    </section>
+  </div>
+
+  <!-- the partners -->
+  <section class="abt-card" aria-labelledby="abt-partners-title">
+    <h2 class="abt-h2" id="abt-partners-title">شركاء المشروع</h2>
+    <ul class="abt-partners">
+      <li class="abt-partner">
+        <span class="abt-partner__logo abt-partner__logo--img"><img src="https://quranenc.com/assets_3/images/partners/jameiah.png?v=1797427071" alt="" width="96" height="96" loading="lazy" decoding="async"></span>
+        <span class="abt-partner__text"><span class="abt-partner__name">جمعية خدمة المحتوى الإسلامي باللغات</span><span class="abt-partner__role">شريك المشروع</span></span>
+      </li>
+      <li class="abt-partner">
+        <span class="abt-partner__logo abt-partner__logo--img"><img src="https://quranenc.com/assets_3/images/partners/rabwah.png?v=1797427071" alt="" width="96" height="96" loading="lazy" decoding="async"></span>
+        <span class="abt-partner__text"><span class="abt-partner__name">جمعية الدعوة والإرشاد وتوعية الجاليات بالربوة</span><span class="abt-partner__role">شريك المشروع</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- contact -->
+  <section class="abt-cta" aria-labelledby="abt-cta-title">
+    <div class="abt-cta__text">
+      <span class="abt-note__icon abt-note__icon--sm" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6"/></svg></span>
+      <span class="abt-cta__titles">
+        <h2 class="abt-cta__title" id="abt-cta-title">لديك ملاحظة أو اقتراح؟</h2>
+        <span class="abt-cta__sub">راسلنا عبر نموذج التواصل أو على <a href="/cdn-cgi/l/email-protection#c9a0a7afa689b8bcbba8a7aca7aae7aaa6a4" class="abt-mail" dir="ltr"><span class="__cf_email__" data-cfemail="a3cacdc5cce3d2d6d1c2cdc6cdc08dc0ccce">[email&#160;protected]</span></a></span>
+      </span>
+    </div>
+    <a href="https://quranenc.com/ar/home/contact_us" class="btn btn--primary btn--lg">تواصل معنا<svg data-mirror width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+  </section>
+</div>
+</main>
+
+<footer class="footer">
+  <img class="footer__mark" src="https://quranenc.com/assets_3/images/emblem-white.png?v=1797501395" alt="" width="460" height="334" loading="lazy" decoding="async">
+  <div class="footer__inner">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img class="footer__logo" src="https://quranenc.com/assets_3/images/logo-white.svg?v=1797427071" alt="موسوعة القرآن الكريم" width="190" height="46" loading="lazy">
+        <div class="footer__badges">
+          <a href="https://play.google.com/store/apps/details?id=com.quranenc.app" class="footer__badge" target="_blank" rel="noopener"><img src="https://quranenc.com/assets_3/images/badge-google-play.png?v=1797427071" alt="Get it on Google Play" width="156" height="46" loading="lazy" decoding="async"></a>
+          <a href="https://apps.apple.com/app/id1561769281" class="footer__badge" target="_blank" rel="noopener"><img src="https://quranenc.com/assets_3/images/badge-app-store.png?v=1797427071" alt="Download on the App Store" width="156" height="46" loading="lazy" decoding="async"></a>
+        </div>
+      </div>
+
+      <nav class="footer__col" aria-labelledby="footer-site">
+        <h2 class="footer__heading" id="footer-site">الموسوعة</h2>
+        <ul class="footer__links">
+          <li><a href="https://quranenc.com/ar" class="footer__link">الرئيسية</a></li>
+          <li><a href="https://quranenc.com/ar/home/about" class="footer__link" aria-current="page">حول المشروع</a></li>
+          <li><a href="https://sharek.quranenc.com/" class="footer__link">إنشاء تصاميم قرآنية</a></li>
+          <li><a href="https://quranenc.com/ar/audio/player" class="footer__link">بث متواصل للقرآن الكريم</a></li>
+          <li><a href="https://quranenc.com/ar/home/contact_us" class="footer__link">تواصل معنا</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-labelledby="footer-related">
+        <h2 class="footer__heading" id="footer-related">مواقع ذات صلة</h2>
+        <ul class="footer__links">
+          <li><a href="https://hadeethenc.com" class="footer__link">موسوعة الأحاديث النبوية</a></li>
+          <li><a href="https://byenah.com" class="footer__link">بيان الإسلام</a></li>
+          <li><a href="https://saadi.islamenc.com/" class="footer__link">تفسير السعدي</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col footer__news">
+        <h2 class="footer__heading" id="footer-news">التسجيل في القائمة البريدية</h2>
+        <form class="footer__form" data-ref="news-form" aria-labelledby="footer-news" novalidate>
+          <input id="footer-news-email" type="email" name="email" placeholder="البريد الالكتروني" aria-label="البريد الالكتروني" autocomplete="email" dir="auto" required>
+          <button type="submit" class="btn btn--primary footer__send">تسجيل<svg data-mirror width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="matrix(-1 0 0 1 24 0)"><path d="m22 2-7 20-4-9-9-4ZM22 2 11 13"/></g></svg></button>
+        </form>
+        <p class="footer__news-status" data-ref="news-status" role="status"></p>
+        <div class="footer__social">
+          <a href="https://r.islamhouse.com/q/ar/g" class="footer__gh" target="_blank" rel="noopener"><span class="footer__gh-text" dir="ltr">GitHub</span><span class="footer__gh-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><g class="footer__gh-cat" transform="translate(12.4 12.6) scale(0.66) translate(-11.5 -12)" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4M9 18c-4.51 2-5-2-7-2"/></g></svg></span></a>
+          <div class="footer__socs">
+            <a href="https://r.islamenc.com/q/ar/fb" class="footer__soc" aria-label="فيسبوك"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0C4.4772 0 0 4.4772 0 10C0 14.6896 3.2288 18.6248 7.5844 19.7056V13.056H5.5224V10H7.5844V8.6832C7.5844 5.2796 9.1248 3.702 12.4664 3.702C13.1 3.702 14.1932 3.8264 14.6404 3.9504V6.7204C14.4044 6.6956 13.9944 6.6832 13.4852 6.6832C11.8456 6.6832 11.212 7.3044 11.212 8.9192V10H14.4784L13.9172 13.056H11.212V19.9268C16.1636 19.3288 20.0004 15.1128 20.0004 10C20 4.4772 15.5228 0 10 0Z"/></svg></a>
+            <a href="https://r.islamenc.com/q/ar/x" class="footer__soc" aria-label="إكس"><svg width="18" height="16" viewBox="0 0 20 18" aria-hidden="true"><path fill="currentColor" d="M15.2721 0.586609H18.0833L11.9416 7.60619L19.1668 17.1582H13.5095L9.07852 11.365L4.00845 17.1582H1.19552L7.76469 9.65002L0.833496 0.586609H6.63442L10.6397 5.88189L15.2721 0.586609ZM14.2854 15.4756H15.8432L5.78799 2.18089H4.11638L14.2854 15.4756Z"/></svg></a>
+            <a href="https://r.islamenc.com/q/ar/wa" class="footer__soc" aria-label="واتساب"><svg width="26" height="26" viewBox="0 0 640 640" aria-hidden="true"><!-- Font Awesome Free 7.1.0 by @fontawesome — https://fontawesome.com/license/free --><path fill="currentColor" d="M476.9 161.1C435 119.1 379.2 96 319.9 96C197.5 96 97.9 195.6 97.9 318C97.9 357.1 108.1 395.3 127.5 429L96 544L213.7 513.1C246.1 530.8 282.6 540.1 319.8 540.1L319.9 540.1C442.2 540.1 544 440.5 544 318.1C544 258.8 518.8 203.1 476.9 161.1zM319.9 502.7C286.7 502.7 254.2 493.8 225.9 477L219.2 473L149.4 491.3L168 423.2L163.6 416.2C145.1 386.8 135.4 352.9 135.4 318C135.4 216.3 218.2 133.5 320 133.5C369.3 133.5 415.6 152.7 450.4 187.6C485.2 222.5 506.6 268.8 506.5 318.1C506.5 419.9 421.6 502.7 319.9 502.7zM421.1 364.5C415.6 361.7 388.3 348.3 383.2 346.5C378.1 344.6 374.4 343.7 370.7 349.3C367 354.9 356.4 367.3 353.1 371.1C349.9 374.8 346.6 375.3 341.1 372.5C308.5 356.2 287.1 343.4 265.6 306.5C259.9 296.7 271.3 297.4 281.9 276.2C283.7 272.5 282.8 269.3 281.4 266.5C280 263.7 268.9 236.4 264.3 225.3C259.8 214.5 255.2 216 251.8 215.8C248.6 215.6 244.9 215.6 241.2 215.6C237.5 215.6 231.5 217 226.4 222.5C221.3 228.1 207 241.5 207 268.8C207 296.1 226.9 322.5 229.6 326.2C232.4 329.9 268.7 385.9 324.4 410C359.6 425.2 373.4 426.5 391 423.9C401.7 422.3 423.8 410.5 428.4 397.5C433 384.5 433 373.4 431.6 371.1C430.3 368.6 426.6 367.2 421.1 364.5z"/></svg></a>
+            <a href="https://r.islamenc.com/q/ar/t" class="footer__soc" aria-label="تيليجرام"><svg width="25" height="25" viewBox="0 0 640 640" aria-hidden="true"><!-- Font Awesome Free 7.1.0 by @fontawesome — https://fontawesome.com/license/free --><path fill="currentColor" d="M320 72C183 72 72 183 72 320C72 457 183 568 320 568C457 568 568 457 568 320C568 183 457 72 320 72zM435 240.7C431.3 279.9 415.1 375.1 406.9 419C403.4 437.6 396.6 443.8 390 444.4C375.6 445.7 364.7 434.9 350.7 425.7C328.9 411.4 316.5 402.5 295.4 388.5C270.9 372.4 286.8 363.5 300.7 349C304.4 345.2 367.8 287.5 369 282.3C369.2 281.6 369.3 279.2 367.8 277.9C366.3 276.6 364.2 277.1 362.7 277.4C360.5 277.9 325.6 300.9 258.1 346.5C248.2 353.3 239.2 356.6 231.2 356.4C222.3 356.2 205.3 351.4 192.6 347.3C177.1 342.3 164.7 339.6 165.8 331C166.4 326.5 172.5 322 184.2 317.3C256.5 285.8 304.7 265 328.8 255C397.7 226.4 412 221.4 421.3 221.2C423.4 221.2 427.9 221.7 430.9 224.1C432.9 225.8 434.1 228.2 434.4 230.8C434.9 234 435 237.3 434.8 240.6z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__band">
+    <div class="footer__band-inner">
+      <p class="footer__notice"><strong class="footer__notice-title">تنبيه هام: </strong>إن ترجمة معاني القرآن الكريم - مهما بلغت دقتها - ستكون قاصرة عن أداء المعاني العظيمة التي يدل عليها النص القرآني المعجز، وإنما هي حصيلة ما بلغه علم فريق العمل في فهم كتاب الله الكريم، ومعلوم أنه يعتريها ما يعتري كل عمل بشري من نقص وقصور، فنأمل حال وجود أي ملاحظات على الترجمة أو مقترحات إرسالها من خلال نافذة الملاحظات الموجودة أمام كل آية أو مراسلتنا عبر البريد: <a href="/cdn-cgi/l/email-protection#3e575058517e4f4b4c5f505b505d105d5153" dir="ltr"><span class="__cf_email__" data-cfemail="721b1c141d32030700131c171c115c111d1f">[email&#160;protected]</span></a></p>
+      <p class="footer__copy" dir="ltr">QuranEnc.com © 2026</p>
+    </div>
+  </div>
+</footer>
+<!-- ─── مشاركة: the link (share / copy) or its QR code (download) ─── -->
+<div class="modal" id="share-dialog" hidden>
+  <button type="button" class="scrim" data-action="close-modal" aria-label="إغلاق نافذة المشاركة" tabindex="-1"></button>
+  <div class="dialog share scroll" role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <div class="dialog__head">
+      <h2 class="dialog__title" id="share-title" data-ref="head">مشاركة الرابط</h2>
+      <button type="button" class="icon-btn icon-btn--md" data-action="close-modal" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="share__card">
+      <span class="share__qr" data-ref="qr"><img src="https://quranenc.com/assets_3/images/emblem-blue.png?v=1797501395" alt="رمز QR للرابط" width="168" height="168" data-ref="qr-img"></span>
+      <span class="share__text">
+        <span class="share__title" data-ref="title"></span>
+        <span class="share__sub" data-ref="sub"></span>
+      </span>
+    </div>
+    <div class="share__acts" data-ref="link-acts">
+      <button type="button" class="btn btn--primary btn--lg" data-action="share-native"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>مشاركة</button>
+      <button type="button" class="btn btn--tint btn--lg" data-action="share-copy"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span data-ref="copy-label">نسخ الرابط</span></button>
+    </div>
+    <!-- v3: the QR image shared (with the link) through the device's share sheet, or downloaded -->
+    <div class="share__acts" data-ref="qr-acts">
+      <button type="button" class="btn btn--primary btn--lg" data-action="share-qr-image"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span data-ref="qr-share-label">مشاركة الرمز</span></button>
+      <a href="#" class="btn btn--tint btn--lg share__dl" download="quranenc-qr.svg" data-ref="qr-dl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>تنزيل رمز QR</a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── تنزيل الصوتيات: the suras of one audio translation ─── -->
+<div class="modal" id="audio-dialog" hidden>
+  <button type="button" class="scrim" data-action="close-modal" aria-label="إغلاق نافذة تنزيل الصوتيات" tabindex="-1"></button>
+  <div class="dialog adl" role="dialog" aria-modal="true" aria-labelledby="audio-dialog-title">
+    <div class="adl__head">
+      <span class="adl__id">
+        <span class="code adl__code" dir="ltr" aria-hidden="true" data-ref="code"></span>
+        <span class="adl__titles">
+          <span class="adl__title" id="audio-dialog-title" data-ref="title"></span>
+          <span class="adl__sub"><bdi data-ref="native"></bdi> · <span data-ref="count"></span></span>
+        </span>
+      </span>
+      <button type="button" class="icon-btn icon-btn--ink" data-action="close-modal" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="adl__bar">
+      <div class="dialog-search adl__search">
+        <label for="audio-dialog-q" class="sr-only">ابحث عن سورة</label>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="audio-dialog-q" type="search" placeholder="ابحث باسم السورة أو رقمها…" autocomplete="off">
+      </div>
+      <a href="#" class="btn btn--primary adl__all" data-ref="all" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>تنزيل جميع السور</a>
+    </div>
+    <div class="adl__scroll scroll">
+      <ol class="adl__grid" data-ref="rows"></ol>
+      <p class="empty" data-ref="none" hidden>لا توجد سورة مطابقة</p>
+    </div>
+  </div>
+</div>
+
+<template id="tpl-sura">
+  <li class="sura">
+    <span class="sura__num" dir="ltr" data-field="num"></span>
+    <span class="sura__text">
+      <span class="sura__name" data-field="name"></span>
+      <span class="sura__ayat" data-field="ayat"></span>
+    </span>
+    <button type="button" class="sura__play" data-action="sura-play" aria-pressed="false" data-attr="aria-label:playLabel">
+      <svg class="sura__ic-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>
+      <svg class="sura__ic-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.2"/><rect x="14" y="4" width="5" height="16" rx="1.2"/></svg>
+    </button>
+    <a href="#" class="icon-btn icon-btn--row" data-attr="aria-label:downloadLabel" title="تنزيل" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a>
+  </li>
+</template>
+
+<!-- ─── الشروط: the terms of downloading and re-publishing the translations ─── -->
+<div class="modal" id="terms-dialog" hidden>
+  <button type="button" class="scrim" data-action="close-modal" aria-label="إغلاق نافذة الشروط" tabindex="-1"></button>
+  <div class="dialog terms scroll" role="dialog" aria-modal="true" aria-labelledby="terms-title">
+    <div class="dialog__head">
+      <h2 class="dialog__title" id="terms-title">الشروط والسياسات</h2>
+      <button type="button" class="icon-btn icon-btn--md" data-action="close-modal" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <p class="terms__lead">يتاح تنزيل محتوى الترجمات وإعادة نشره، بالشروط والضوابط التالية:</p>
+    <ol class="terms__list">
+      <li>عدم التعديل أو الإضافة أو الحذف على المحتوى.</li>
+      <li>الإشارة بوضوح للناشر وللمصدر (QuranEnc.com).</li>
+      <li>ذكر رقم الإصدار عند إعادة نشر الترجمة.</li>
+      <li>إفادة المصدر (QuranEnc.com) بأي ملاحظة على الترجمة.</li>
+      <li>تطوير الترجمات وفق النسخ الجديدة الصادرة من المصدر (QuranEnc.com).</li>
+      <li>عدم تضمين إعلانات لا تليق بترجمات معاني القرآن الكريم عند العرض.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ─── عرض PDF: a file in the site's PDF.js viewer (as v2 did), opened by the "عرض" of a PDF card (dialogs.js) ─── -->
+<div class="modal" id="pdf-viewer" data-viewer="https://quranenc.com/pdfjs/web/viewer.html?file=" hidden>
+  <button type="button" class="scrim" data-action="close-modal" aria-label="إغلاق" tabindex="-1"></button>
+  <div class="dialog pdfv" role="dialog" aria-modal="true" aria-labelledby="pdfv-title">
+    <div class="pdfv__head">
+      <h2 class="pdfv__title" id="pdfv-title" data-ref="pdfv-title"></h2>
+      <a href="#" class="icon-btn icon-btn--md" data-ref="pdfv-dl" download aria-label="تنزيل" title="تنزيل"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a>
+      <a href="#" class="icon-btn icon-btn--md" data-ref="pdfv-tab" target="_blank" rel="noopener" aria-label="فتح في نافذة جديدة" title="فتح في نافذة جديدة"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      <button type="button" class="icon-btn icon-btn--md" data-action="close-modal" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <iframe class="pdfv__frame" data-ref="pdfv-frame" title="PDF" src="about:blank" allowfullscreen></iframe>
+  </div>
+</div>
+
+<!-- ─── ملفات المطورين: every downloadable translation in one format (XML · CSV · Excel) ─── -->
+<div class="modal" id="files-dialog" hidden>
+  <button type="button" class="scrim" data-action="close-modal" aria-label="إغلاق نافذة ملفات التراجم" tabindex="-1"></button>
+  <div class="dialog adl" role="dialog" aria-modal="true" aria-labelledby="files-dialog-title">
+    <div class="adl__head">
+      <span class="adl__id">
+        <span class="code adl__code" dir="ltr" aria-hidden="true" data-ref="code"></span>
+        <span class="adl__titles">
+          <span class="adl__title" id="files-dialog-title" data-ref="title"></span>
+          <span class="adl__sub" data-ref="count"></span>
+        </span>
+      </span>
+      <button type="button" class="icon-btn icon-btn--ink" data-action="close-modal" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="adl__bar">
+      <div class="dialog-search adl__search">
+        <label for="files-dialog-q" class="sr-only">ابحث عن ترجمة أو لغة</label>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="files-dialog-q" type="search" placeholder="ابحث عن ترجمة أو لغة…" autocomplete="off">
+      </div>
+    </div>
+    <div class="adl__scroll scroll">
+      <ol class="adl__grid files__grid" data-ref="rows"></ol>
+      <p class="empty" data-ref="none" hidden>لا توجد ترجمة مطابقة</p>
+    </div>
+  </div>
+</div>
+
+<template id="tpl-file-row">
+  <li class="sura files__row">
+    <span class="sura__num" dir="ltr" data-field="code"></span>
+    <span class="sura__text">
+      <span class="files__title" data-field="title"></span>
+      <span class="sura__ayat" dir="ltr" data-field="meta"></span>
+    </span>
+    <a href="#" class="icon-btn icon-btn--row" data-attr="href:url,aria-label:label" title="تنزيل"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a>
+  </li>
+</template>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="application/json" id="qe-data">{"site":{"url":"https://quranenc.com","lang":"ar","dir":"rtl"},"langDialog":{"languages":[{"code":"ar","label":"AR","name":"العربية","ar":"عربي","href":"https://quranenc.com/ar/home/about"},{"code":"en","label":"EN","name":"English","ar":"إنجليزي","href":"https://quranenc.com/en/home/about"},{"code":"fr","label":"FR","name":"Français","ar":"فرنسي","href":"https://quranenc.com/fr/home/about"},{"code":"de","label":"DE","name":"Deutsch","ar":"ألماني","href":"https://quranenc.com/de/home/about"},{"code":"es","label":"ES","name":"Español","ar":"إسباني","href":"https://quranenc.com/es/home/about"},{"code":"pt","label":"PT","name":"Português","ar":"برتغالي","href":"https://quranenc.com/pt/home/about"},{"code":"it","label":"IT","name":"Italiano","ar":"إيطالي","href":"https://quranenc.com/it/home/about"},{"code":"nl","label":"NL","name":"Nederlands","ar":"هولندي","href":"https://quranenc.com/nl/home/about"},{"code":"tr","label":"TR","name":"Türkçe","ar":"تركي","href":"https://quranenc.com/tr/home/about"},{"code":"bs","label":"BS","name":"Bosanski","ar":"بوسنوي","href":"https://quranenc.com/bs/home/about"},{"code":"id","label":"ID","name":"Indonesia","ar":"إندونيسي","href":"https://quranenc.com/id/home/about"},{"code":"tl","label":"TL","name":"Wikang Tagalog","ar":"فلبيني (تجالوج)","href":"https://quranenc.com/tl/home/about"},{"code":"sq","label":"SQ","name":"Shqip","ar":"ألباني","href":"https://quranenc.com/sq/home/about"},{"code":"bn","label":"BN","name":"বাংলা","ar":"بنغالي","href":"https://quranenc.com/bn/home/about"},{"code":"ur","label":"UR","name":"اردو","ar":"أردو","href":"https://quranenc.com/ur/home/about"},{"code":"fa","label":"FA","name":"فارسی","ar":"فارسي","href":"https://quranenc.com/fa/home/about"},{"code":"vi","label":"VI","name":"Việt Nam","ar":"فيتنامي","href":"https://quranenc.com/vi/home/about"},{"code":"zh","label":"ZH","name":"中文","ar":"صيني","href":"https://quranenc.com/zh/home/about"},{"code":"ja","label":"JA","name":"日本語","ar":"ياباني","href":"https://quranenc.com/ja/home/about"},{"code":"ug","label":"UG","name":"ئۇيغۇرچە","ar":"أيغوري","href":"https://quranenc.com/ug/home/about"},{"code":"hi","label":"HI","name":"हिन्दी","ar":"هندي","href":"https://quranenc.com/hi/home/about"},{"code":"si","label":"SI","name":"සිංහල","ar":"سنهالي","href":"https://quranenc.com/si/home/about"},{"code":"as","label":"AS","name":"অসমীয়া","ar":"آسامي","href":"https://quranenc.com/as/home/about"},{"code":"ta","label":"TA","name":"தமிழ்","ar":"تاميلي","href":"https://quranenc.com/ta/home/about"},{"code":"te","label":"TE","name":"Telugu","ar":"تلغو","href":"https://quranenc.com/te/home/about"},{"code":"ps","label":"PS","name":"پښتو","ar":"بشتو","href":"https://quranenc.com/ps/home/about"},{"code":"ml","label":"ML","name":"മലയാളം","ar":"مليالم","href":"https://quranenc.com/ml/home/about"},{"code":"ha","label":"HA","name":"Hausa","ar":"هوسا","href":"https://quranenc.com/ha/home/about"},{"code":"ku","label":"KU","name":"كوردي","ar":"كردي (سوراني)","href":"https://quranenc.com/ku/home/about"},{"code":"nqo","label":"NQO","name":"ߒߞߏ","ar":"أنكو","href":"https://quranenc.com/nqo/home/about"},{"code":"km","label":"KM","name":"ភាសាខ្មែរ","ar":"خميري","href":"https://quranenc.com/km/home/about"},{"code":"uz","label":"UZ","name":"Ўзбек","ar":"أوزبكي","href":"https://quranenc.com/uz/home/about"},{"code":"ne","label":"NE","name":"नेपाली","ar":"نيبالي","href":"https://quranenc.com/ne/home/about"},{"code":"rw","label":"RW","name":"Kinyarwanda","ar":"كينيارواندي","href":"https://quranenc.com/rw/home/about"},{"code":"ff","label":"FF","name":"Fulani","ar":"فولاني","href":"https://quranenc.com/ff/home/about"},{"code":"az","label":"AZ","name":"azərbaycanca","ar":"أذري","href":"https://quranenc.com/az/home/about"},{"code":"th","label":"TH","name":"ไทย","ar":"تايلندي","href":"https://quranenc.com/th/home/about"},{"code":"gu","label":"GU","name":"ગુજરાતી","ar":"غوجاراتي","href":"https://quranenc.com/gu/home/about"},{"code":"am","label":"AM","name":"አማርኛ","ar":"أمهري","href":"https://quranenc.com/am/home/about"},{"code":"lt","label":"LT","name":"lietuvių","ar":"ليتواني","href":"https://quranenc.com/lt/home/about"},{"code":"kn","label":"KN","name":"ಕನ್ನಡ","ar":"كنادي","href":"https://quranenc.com/kn/home/about"},{"code":"da","label":"DA","name":"dansk","ar":"دنماركي","href":"https://quranenc.com/da/home/about"},{"code":"ka","label":"KA","name":"ქართული","ar":"جورجي","href":"https://quranenc.com/ka/home/about"},{"code":"my","label":"MY","name":"မြန်မာ","ar":"بورمي","href":"https://quranenc.com/my/home/about"},{"code":"prs","label":"PRS","name":"دری","ar":"دري","href":"https://quranenc.com/prs/home/about"},{"code":"mk","label":"MK","name":"македонски","ar":"مقدوني","href":"https://quranenc.com/mk/home/about"},{"code":"pl","label":"PL","name":"polski","ar":"بولندي","href":"https://quranenc.com/pl/home/about"},{"code":"mos","label":"MOS","name":"Mòoré","ar":"موري","href":"https://quranenc.com/mos/home/about"},{"code":"pa","label":"PA","name":"ਪੰਜਾਬੀ","ar":"بنجابي","href":"https://quranenc.com/pa/home/about"},{"code":"ak","label":"AK","name":"Akan","ar":"أكاني","href":"https://quranenc.com/ak/home/about"},{"code":"ky","label":"KY","name":"Кыргыз","ar":"قرغيزي","href":"https://quranenc.com/ky/home/about"},{"code":"ln","label":"LN","name":"Lingala","ar":"لينغالا","href":"https://quranenc.com/ln/home/about"},{"code":"ny","label":"NY","name":"Chichewa","ar":"شيشوا","href":"https://quranenc.com/ny/home/about"},{"code":"so","label":"SO","name":"Somali","ar":"صومالي","href":"https://quranenc.com/so/home/about"},{"code":"sw","label":"SW","name":"Swahili","ar":"سواحلي","href":"https://quranenc.com/sw/home/about"},{"code":"om","label":"OM","name":"Oromoo","ar":"أورومي","href":"https://quranenc.com/om/home/about"},{"code":"uk","label":"UK","name":"українська","ar":"أوكراني","href":"https://quranenc.com/uk/home/about"},{"code":"sv","label":"SV","name":"svenska","ar":"سويدي","href":"https://quranenc.com/sv/home/about"},{"code":"kbd","label":"KBD","name":"адыгэбзэ","ar":"شركسي","href":"https://quranenc.com/kbd/home/about"},{"code":"sn","label":"SN","name":"chiShona","ar":"شونا","href":"https://quranenc.com/sn/home/about"},{"code":"sr","label":"SR","name":"српски","ar":"صربي","href":"https://quranenc.com/sr/home/about"},{"code":"tg","label":"TG","name":"тоҷикӣ","ar":"طاجيكي","href":"https://quranenc.com/tg/home/about"},{"code":"aa","label":"AA","name":"Afar","ar":"عفري","href":"https://quranenc.com/aa/home/about"},{"code":"hr","label":"HR","name":"hrvatski","ar":"كرواتي","href":"https://quranenc.com/hr/home/about"},{"code":"ko","label":"KO","name":"한국어","ar":"كوري","href":"https://quranenc.com/ko/home/about"},{"code":"lo","label":"LO","name":"Lao","ar":"لاو","href":"https://quranenc.com/lo/home/about"},{"code":"mr","label":"MR","name":"मराठी","ar":"ماراثي","href":"https://quranenc.com/mr/home/about"},{"code":"yao","label":"YAO","name":"Chiyao","ar":"ياؤو","href":"https://quranenc.com/yao/home/about"},{"code":"yo","label":"YO","name":"Yorùbá","ar":"يوربا","href":"https://quranenc.com/yo/home/about"}]},"search":{"trans_label":"الترجمة:","auto_trans":"تلقائي","trans_help":"تُعرض نتائجها أولاً، وتُفتح بها روابط الآيات","trans_skipped":"لم يُبحث في \"%s\" لأنها مكتوبة بحروف مختلفة عن نص البحث.","go_to":"انتقل إلى","sura":"سورة","aya":"آية","page":"صفحة","juz":"الجزء","verses":"آية","open_trans":"فتح الترجمة","partial":"تطابق جزئي","more":"عرض المزيد","no_results":"لا توجد نتائج. جرّب كلمات أقل أو اسم السورة.","error":"تعذر البحث الآن، حاول مرة أخرى.","hint":"أمثلة: يس · البقرة 255 · 2:255 · صفحة 50 · الجزء 30 · قل هو الله أحد · آية الكرسي","try":"جرّب","examples":["قل هو الله أحد","البقرة 255","2:255","صفحة 50","الجزء 30","آية الكرسي"],"recent":"عمليات البحث الأخيرة","clear":"مسح","k_move":"للتنقل","k_open":"للفتح","k_close":"للإغلاق"},"assets":{"qrcode":["https://quranenc.com/assets_3/js/vendor/qrcode.min.js?v=1797427095"],"search":["https://quranenc.com/assets_3/js/components/smart-search.min.js?v=1798033151"],"wordFollow":["https://quranenc.com/assets_3/js/components/word-follow.min.js?v=1798031257"],"printDialog":["https://quranenc.com/assets_3/css/components/print-dialog.min.css?v=1798031257","https://quranenc.com/assets_3/js/components/print-dialog.min.js?v=1798031257"],"verseVideo":["https://quranenc.com/assets_3/css/components/verse-video.min.css?v=1798031257","https://quranenc.com/assets_3/js/components/mp4.min.js?v=1798031257","https://quranenc.com/assets_3/js/components/verse-video.min.js?v=1798031257"],"verseDialogs":["https://quranenc.com/assets_3/css/components/verse-dialogs.min.css?v=1797427095","https://quranenc.com/assets_3/js/components/verse-dialogs.min.js?v=1797427095"]}}</script>
+<script src="https://quranenc.com/assets_3/js/core/dom.min.js?v=1797501395" defer></script>
+<script src="https://quranenc.com/assets_3/js/i18n/ar.min.js?v=1798031257" defer></script>
+<script src="https://quranenc.com/assets_3/js/data/quran.min.js?v=1797427095" defer></script>
+<script src="https://quranenc.com/assets_3/js/core/data.min.js?v=1797774395" defer></script>
+<script src="https://quranenc.com/assets_3/js/core/menu.min.js?v=1797427095" defer></script>
+<script src="https://quranenc.com/assets_3/js/components/header.min.js?v=1797427095" defer></script>
+<script src="https://quranenc.com/assets_3/js/components/site-drawer.min.js?v=1797427095" defer></script>
+<script src="https://quranenc.com/assets_3/js/components/lang-dialog.min.js?v=1797427095" defer></script>
+<script src="https://quranenc.com/assets_3/js/components/page-hero.min.js?v=1797427095" defer></script>
+<script src="https://quranenc.com/assets_3/js/components/about.min.js?v=1797427095" defer></script>
+<script src="https://quranenc.com/assets_3/js/components/footer.min.js?v=1797427095" defer></script>
+<script src="https://quranenc.com/assets_3/js/components/dialogs.min.js?v=1797427095" defer></script>
+<script src="https://quranenc.com/assets_3/js/components/site.min.js?v=1797427095" defer></script>
+</body>
+</html>
