@@ -49,5 +49,6 @@ The new destination-bound source browser spec passed **2/2 desktop Chromium** (A
 - Scoped ESLint passed; scoped Prettier and `git diff --check` passed.
 - `pnpm test:e2e:affected --list` completed with **2,282 tests in 247 files** and selected home, learning, progress, quran, reader, reminders and settings feature families plus shared-input smoke. This was discovery only; the complete selected matrix was not run locally.
 - The exact evidence-context browser suite passed 2/2 Chromium. Feature-owned browser outcomes are listed above and in their reports. Physical Android shade fit, WebKit host availability, and complete assembled release/CI gates remain unverified.
+- The shared transport and transient source-context wiring is committed as `cc98f2bc`. A clean `git status` and `git diff --check` confirm the assembled integration worktree is reviewable.
 
-The candidate is local and reviewable only. No release notes were rewritten, no push/deployment ran, and later phase implementation remains held.
+The candidate is local and reviewable only. The full `pnpm check`, `pnpm test:e2e:fast`, Pages build, complete affected browser matrix and release/CI gates were not run in this integration turn. No release notes were rewritten, no push/deployment ran, and later phase implementation remains held.
