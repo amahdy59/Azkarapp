@@ -34,6 +34,7 @@ import { readQuranWordReviewExposures } from "../learning/quranWordQuizStore";
 import { readQuranWordReviewHistory, subscribeQuranWordReviews } from "../learning/quranWordReviewStore";
 import { deriveQuranWordMilestones } from "../learning/quranWordMilestones";
 import { QuranWordMilestones } from "../components/QuranWordMilestones";
+import { ActivityBadges } from "../components/ActivityBadges";
 
 import { ChevronDown, SlidersHorizontal, BarChart3, Sprout } from "../components/icons";
 import type {
@@ -417,6 +418,14 @@ export function ProgressScreen({
             milestones={vocabularyMilestones}
             onPractice={onOpenHome}
             onReview={onOpenLearn}
+          />
+          <ActivityBadges
+            language={language}
+            history={wirdHistory ?? EMPTY_HISTORY}
+            completions={dailyCompletions}
+            now={now}
+            boundaryHour={progressDayStartHour}
+            plan={quranWirdPlan}
           />
           <ProgressDashboard
             view={view}

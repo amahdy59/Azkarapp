@@ -5,6 +5,7 @@ const ar = {
     reference: "{surah} · الآية {ayah}",
     check: "تحقّق من إجابتي",
     correct: "إجابة صحيحة",
+    encouragement: "أحسنت. واصل التعلّم، كلمةً كلمة.",
     meaning: "المعنى في هذه الآية",
     chosen: "إجابتك: {answer}",
     showAnswer: "عرض الإجابة",
