@@ -1,0 +1,81 @@
+/* The hosts opt in; the viewer's existing phone flag owns the breakpoint.
+   Paint only the ordinary bars, leaving target and source-page geometry intact. */
+.reader-quiet-mobile-controls
+  .mushaf-reader-viewer[data-phone-controls="true"]
+  .mushaf-control-band
+  .mushaf-chrome-action
+  .mushaf-furniture-pill
+  > svg:not(.mushaf-control-chevron) {
+  inline-size: 20px;
+  block-size: 20px;
+  stroke-width: 1.75;
+}
+
+/* Approved toolbar exports occupy 24px; keep that slot around the smaller
+   glyph so content-sized controls retain their original target width. */
+.reader-quiet-mobile-controls
+  .mushaf-reader-viewer[data-phone-controls="true"]
+  .mushaf-control-band
+  .mushaf-chrome-action
+  .mushaf-furniture-pill
+  > svg.lucide {
+  margin-inline: 2px;
+}
+
+@media (forced-colors: none) {
+  html:not(.high-contrast)
+    .reader-quiet-mobile-controls
+    .mushaf-reader-viewer[data-phone-controls="true"]
+    .mushaf-control-band
+    .mushaf-chrome-action[data-mushaf-control]
+    > .mushaf-furniture-pill {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  html:not(.high-contrast)
+    .reader-quiet-mobile-controls
+    .mushaf-reader-viewer[data-phone-controls="true"]
+    .mushaf-control-band
+    .mushaf-chrome-action
+    .mushaf-furniture-pill
+    > svg {
+    color: var(--mushaf-ink);
+  }
+
+  html:not(.high-contrast)
+    .reader-quiet-mobile-controls
+    .mushaf-reader-viewer[data-phone-controls="true"]
+    .mushaf-control-band
+    .mushaf-chrome-action[data-mushaf-control]:is(
+      [aria-checked="true"],
+      [aria-pressed="true"],
+      [aria-expanded="true"],
+      .mushaf-complete-action
+    )
+    > .mushaf-furniture-pill {
+    border-color: color-mix(in srgb, var(--mushaf-ink) 65%, var(--mushaf-paper));
+    background: color-mix(in srgb, var(--mushaf-ink) 12%, var(--mushaf-paper));
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    html:not(.high-contrast)
+      .reader-quiet-mobile-controls
+      .mushaf-reader-viewer[data-phone-controls="true"]
+      .mushaf-control-band
+      .mushaf-chrome-action[data-mushaf-control]:not(:disabled):hover
+      > .mushaf-furniture-pill {
+      background: color-mix(in srgb, var(--mushaf-ink) 9%, var(--mushaf-paper));
+    }
+  }
+
+  html:not(.high-contrast)
+    .reader-quiet-mobile-controls
+    .mushaf-reader-viewer[data-phone-controls="true"]
+    .mushaf-control-band
+    .mushaf-chrome-action[data-mushaf-control]:not(:disabled):active
+    > .mushaf-furniture-pill {
+    background: color-mix(in srgb, var(--mushaf-ink) 17%, var(--mushaf-paper));
+  }
+}

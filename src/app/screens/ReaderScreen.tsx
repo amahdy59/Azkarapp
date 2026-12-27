@@ -18,6 +18,7 @@ import {
 import { createPortal } from "react-dom";
 import "../../styles/animations/ZikrAnimations.css";
 import "./ReaderScreen.css";
+import "../components/reader-quiet-mobile-controls.css";
 import { useZikrCounter } from "../hooks/useZikrCounter";
 import { useReadingFocusIndicator } from "../hooks/useReadingFocusIndicator";
 import { prefixZikrId, SITUATIONAL_SESSION_CATEGORY_IDS } from "../progress";
@@ -1687,7 +1688,7 @@ export function ReaderScreen({
          which pushed the page down and left a strip of shell above a surface
          that is supposed to be the page itself. */
       edgeToEdge={showMushaf}
-      className={`reader-swipe-surface relative !pb-0 sm:!pt-0 ${showMushaf ? "overflow-hidden" : !isDesktopReader ? "glass-reading" : ""}`}
+      className={`reader-quiet-mobile-controls reader-swipe-surface relative !pb-0 sm:!pt-0 ${showMushaf ? "overflow-hidden" : !isDesktopReader ? "glass-reading" : ""}`}
       data-testid="reader-screen"
       data-zikr-index={idx}
       data-zikr-id={z.id}
