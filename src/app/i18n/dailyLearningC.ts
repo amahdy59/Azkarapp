@@ -2,6 +2,23 @@ import { translateDictionary } from "./index";
 import type { AppLanguage } from "../types";
 
 const en = {
+  ayah: "Verse and meaning",
+  ayahDescription: "Read today’s ayah and study one word in context.",
+  readAyah: "Read today’s ayah",
+  contextWord: "Word in context:",
+  studyOnly: "This is study. Revealing a meaning does not submit an answer or record a correct response.",
+  reveal: "Reveal the meaning for study",
+  wordMeaning: "Word meaning",
+  wordSource: "Word source and occurrence",
+  editorialGloss: "English study gloss of the reviewed Arabic definition; this is not an English Tafsir translation.",
+  occurrence: "Word {position} · {reference}",
+  tafsirScope:
+    "The complete attributed Al-Muyassar Tafsir is in Arabic. It needs an internet connection unless you have saved this surah’s Tafsir.",
+  openTafsir: "Read the full Arabic Tafsir",
+  closeTafsir: "Close Tafsir",
+  openExactAyah: "Open this exact ayah in the Mushaf",
+  ayahUnavailable: "This ayah’s reviewed occurrence is unavailable. Return to Learn to choose an available reading.",
+
   bukhari: "Sahih al-Bukhari",
   muslim: "Sahih Muslim",
   tirmidhi: "Jami at-Tirmidhi",
@@ -29,6 +46,22 @@ const en = {
   notice: "Publisher’s edition information",
 };
 const ar: typeof en = {
+  ayah: "آية ومعنى",
+  ayahDescription: "اقرأ آية اليوم وتعلّم معنى كلمة في سياقها.",
+  readAyah: "قراءة آية اليوم",
+  contextWord: "الكلمة في سياقها:",
+  studyOnly: "هذا تعلّم. كشف المعنى لا يرسل إجابة ولا يسجّل إجابة صحيحة.",
+  reveal: "كشف المعنى للتعلّم",
+  wordMeaning: "معنى الكلمة",
+  wordSource: "مصدر الكلمة وموضعها",
+  editorialGloss: "صياغة إنجليزية تعليمية للمعنى العربي المراجع، وليست ترجمة إنجليزية للتفسير.",
+  occurrence: "الكلمة {position} · {reference}",
+  tafsirScope: "نص التفسير الميسر الكامل الموثّق بالعربية. يلزم الاتصال بالإنترنت ما لم تحفظ تفسير هذه السورة.",
+  openTafsir: "قراءة التفسير العربي الكامل",
+  closeTafsir: "إغلاق التفسير",
+  openExactAyah: "فتح هذه الآية في المصحف",
+  ayahUnavailable: "موضع هذه الكلمة المراجع غير متاح. عُد إلى التعلّم لاختيار قراءة متاحة.",
+
   bukhari: "صحيح البخاري",
   muslim: "صحيح مسلم",
   tirmidhi: "جامع الترمذي",
