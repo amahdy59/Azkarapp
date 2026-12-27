@@ -293,6 +293,10 @@ Browser and Android delivery share Arabic and English notification copy. The tit
 
 Prayer reminders now share dated selected-location instants between browser and Android, including the correct civil date and DST offset. Routine reminders retain device-clock choices. The local Android queue has one scheduling owner and removes alarms from the former competing scheduler. Copy rotation uses the scheduled prayer date and retains prayer-specific narration conditions. Titles record the calculated prayer clock time rather than a countdown that could become stale.
 
+## Owner-approved concise reminder copy — 2026-12-27
+
+For Phase 3, the owner approves the 19 paired Arabic/English short bodies in the reviewed copy register and the lead-plus-calculated-clock title format. This supersedes the 2026-11-29 requirement to preserve delivered titles, captions and quotations exactly for these Phase 3 reminders. Full reviewed quotation, attribution and source metadata remain available in the app through an explicit source action. Schedules, destinations, eligibility, permissions, quiet hours and delivery policy do not change. Notification taps may carry only an allowlisted evidence ID bound to that existing destination; the app resolves the complete source from bundled evidence, including offline. Unknown IDs and destination mismatches are discarded. See the Phase 3 handoff and coordinator integration plan.
+
 Browser delivery expires after at most five minutes. Advance-prayer messages expire by the prayer instant. Friday dua stays after Asr and before Maghrib. The twenty-minute pre-Fajr reminder uses the last-third quotation only if that instant is inside the calculated previous-Maghrib-to-Fajr last third. Native OS delays still require physical-device acceptance.
 
 ### Optional contextual alerts

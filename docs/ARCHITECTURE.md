@@ -1238,7 +1238,7 @@ MushafReadingChrome provides pure header, footer and compact Focus presentation.
 
 ## Relevant dated notification delivery
 
-The approved notification catalogue supplies exact Arabic excerpts, faithful English meanings, captions and named references in notificationEvidence.json. notificationCopy selects within the relevant prayer/group by scheduled civil date. Dhuhr advance reminders exclude the after-zawal quotation. The title records the scheduled prayer clock time.
+The approved notification catalogue supplies exact Arabic excerpts, faithful English meanings, captions and named references in notificationEvidence.json. notificationCopy selects within the relevant prayer/group by scheduled civil date. Dhuhr advance reminders exclude the after-zawal quotation. Phase 3's owner-approved concise bodies use a lead-plus-scheduled-clock title; complete source text and attribution remain in bundled evidence and are disclosed in-app on demand. The existing destination may carry a destination-bound allowlisted evidence ID so a delayed/offline tap opens the delivered source rather than recalculating the current rotation. No source text is copied into the notification URL.
 
 reminderOccurrences supplies selected-location prayer instants, device-local routine clocks, completion suppression, deterministic keys, routes and bounded browser expiry. useNativeServices owns the Android queue. The former foreground native scheduler is now a read-only compatibility diagnostic. Replacement also cancels the old scheduler's marked alarms. Browser delivery uses Web Locks across tabs and dated storage/session claims. The protected same-origin notification tap path works through the imported worker script and desktop constructor fallback.
 
