@@ -135,3 +135,126 @@ for (const scenario of [
     await expect(reader).toBeVisible();
   });
 }
+
+for (const owner of ["wird", "surah"] as const) {
+  for (const language of ["ar", "en"] as const) {
+    test(`quiet zoom presentation and complete source recovery ${owner}/${language} @cross-browser`, async ({
+      page,
+    }, info) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.addInitScript((language) => {
+        localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+        localStorage.setItem(
+          "azkarapp.state.v1",
+          JSON.stringify({
+            settings: { language, themeMode: "midnight", reduceMotion: true },
+            profile: { isGuest: true },
+            mushafTheme: "midnight",
+            mushafLayout: "single",
+          }),
+        );
+      }, language);
+      const initialPage = owner === "wird" ? 42 : 293;
+      await page.goto(owner === "wird" ? "/#/quran/42" : "/#/azkar/friday-kahf/1");
+      if (owner === "surah") await page.getByTestId("reader-mushaf-button").click();
+      const reader = page.locator(".mushaf-reader-viewer");
+      await expect(reader.locator("[data-mushaf-line]").first()).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator(".quran-zoom-trigger:visible").click();
+      const header = page.getByTestId("quran-zoom-header"),
+        region = page.getByTestId("quran-enlarged-reading"),
+        text = page.getByTestId("quran-enlarged-text");
+      await expect(text).toHaveAttribute("data-layout-ready", "true");
+      const returnButton = header.getByRole("button", { name: t(language, "quranZoom.pageView"), exact: true });
+      await expect(returnButton.locator(".mushaf-furniture-pill > span").first()).toBeVisible();
+      expect((await header.boundingBox())!.height).toBeLessThanOrEqual(104);
+      const checkGeometry = async () => {
+        const viewport = region.locator(".quran-enlarged-viewport");
+        const r = (await region.boundingBox())!,
+          v = (await viewport.boundingBox())!;
+        expect(v.width).toBeCloseTo(r.width - 96, 0);
+        for (const button of await header.locator("button:visible").all()) {
+          const box = (await button.boundingBox())!;
+          // Firefox can report 44px as 43.999998 after transformed text layout.
+          // Normalize numerical noise to CSS layout precision; keep the 44px minimum.
+          expect(Math.round(box.width * 64) / 64).toBeGreaterThanOrEqual(44);
+          expect(Math.round(box.height * 64) / 64).toBeGreaterThanOrEqual(44);
+          expect(box.x).toBeGreaterThanOrEqual(0);
+          expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width + 1);
+          expect(
+            await button.evaluate((n) => {
+              const b = n.getBoundingClientRect();
+              return n.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2));
+            }),
+          ).toBe(true);
+        }
+        for (const arrow of [
+          page.getByTestId("mushaf-zoom-previous-page"),
+          page.getByTestId("mushaf-zoom-next-page"),
+        ]) {
+          const a = (await arrow.boundingBox())!;
+          expect(a.width).toBeGreaterThanOrEqual(44);
+          expect(a.height).toBeGreaterThanOrEqual(44);
+          expect(a.x + a.width <= v.x || a.x >= v.x + v.width).toBe(true);
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      };
+      await checkGeometry();
+      const words = await text
+        .locator("[data-zoom-word]")
+        .evaluateAll((nodes) => nodes.map((n) => n.getAttribute("data-zoom-word")));
+      for (let size = 150; size < 250; size += 25)
+        await header.getByRole("button", { name: t(language, "quranZoom.larger"), exact: true }).click();
+      await expect(text).toHaveAttribute("data-layout-ready", "true");
+      expect(
+        await text
+          .locator("[data-zoom-word]")
+          .evaluateAll((nodes) => nodes.map((n) => n.getAttribute("data-zoom-word"))),
+      ).toEqual(words);
+      await expect(header.getByRole("button", { name: t(language, "quranZoom.larger"), exact: true })).toBeDisabled();
+      await checkGeometry();
+      await page.screenshot({ path: info.outputPath(`zoom-${owner}-${language}-250.png`) });
+      await region.focus();
+      await page.keyboard.press("End");
+      await expect
+        .poll(() => region.evaluate((n) => n.scrollHeight - n.clientHeight - n.scrollTop))
+        .toBeLessThanOrEqual(2);
+      await page.keyboard.press("Home");
+      await expect.poll(() => region.evaluate((n) => n.scrollTop)).toBe(0);
+      await page.getByTestId("mushaf-zoom-next-page").click();
+      await expect(reader.locator("[data-mushaf-page]")).toHaveAttribute("data-mushaf-page", String(initialPage + 1));
+      await expect(text).toHaveAttribute("data-layout-ready", "true");
+      await expect(header.locator("output")).toContainText(language === "ar" ? "٢٥٠" : "250");
+      await page.setViewportSize({ width: 320, height: 812 });
+      await page.addStyleTag({ content: "html {font-size:200% !important}" });
+      await checkGeometry();
+      expect((await header.boundingBox())!.height).toBeLessThan(194);
+      await page.screenshot({ path: info.outputPath(`zoom-${owner}-${language}-320-text200.png`) });
+      expect((await new AxeBuilder({ page }).include(".quran-zoom-header").analyze()).violations).toEqual([]);
+      const beforeMenu = await region.boundingBox();
+      const tools = page.getByTestId("mushaf-zoom-tools");
+      await tools.click();
+      const menu = page.getByTestId("mushaf-zoom-tools-panel");
+      await expect(menu).toHaveAttribute("data-dropdown-surface", "");
+      const menuBox = (await menu.boundingBox())!;
+      expect(menuBox.x).toBeGreaterThanOrEqual(0);
+      expect(menuBox.x + menuBox.width).toBeLessThanOrEqual(321);
+      expect(await region.boundingBox()).toEqual(beforeMenu);
+      await page.keyboard.press("Escape");
+      await expect(menu).not.toBeVisible();
+      await expect(tools).toBeFocused();
+      await expect(region).toBeVisible();
+      await page.emulateMedia({ forcedColors: "active" });
+      await returnButton.blur();
+      await page.keyboard.press("Tab");
+      await returnButton.focus();
+      await expect(returnButton).toBeFocused();
+      await expect(returnButton).toHaveCSS("outline-style", "solid");
+      await page.emulateMedia({ forcedColors: "none" });
+      await returnButton.click();
+      await expect(region).toHaveCount(0);
+      await expect(page.locator(".quran-zoom-trigger:visible")).toBeFocused();
+      await expect(reader.locator("[data-mushaf-page]")).toHaveAttribute("data-mushaf-page", String(initialPage + 1));
+    });
+  }
+}
