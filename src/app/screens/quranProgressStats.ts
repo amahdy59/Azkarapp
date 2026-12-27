@@ -25,6 +25,18 @@ export function getJuzPageRange(juzNum: number): { startPage: number; endPage: n
   return { startPage: juz.startPage, endPage };
 }
 
+/** Page-based coverage shared by Progress and private achievements. */
+export function computeJuzCoverage(pages: ReadonlySet<number>) {
+  return JUZS.map(({ number }) => {
+    const { startPage, endPage } = getJuzPageRange(number);
+    const missingPages: number[] = [];
+    for (let page = startPage; page <= endPage; page++) {
+      if (!pages.has(page)) missingPages.push(page);
+    }
+    return { number, startPage, endPage, missingPages, recordedPages: endPage - startPage + 1 - missingPages.length };
+  });
+}
+
 export function computeQuranProgressStats(
   plan: QuranWirdPlan | undefined,
   wirdHistory: Record<string, number[]>,
@@ -42,18 +54,7 @@ export function computeQuranProgressStats(
   const totalUniquePagesRead = allReadPages.size;
   const mushafCompletionPercent = Math.min(100, Math.round((totalUniquePagesRead / TOTAL_MUSHAF_PAGES) * 100));
 
-  let completedJuzsCount = 0;
-  for (const juz of JUZS) {
-    const { startPage, endPage } = getJuzPageRange(juz.number);
-    let allInJuz = true;
-    for (let p = startPage; p <= endPage; p++) {
-      if (!allReadPages.has(p)) {
-        allInJuz = false;
-        break;
-      }
-    }
-    if (allInJuz) completedJuzsCount++;
-  }
+  const completedJuzsCount = computeJuzCoverage(allReadPages).filter((juz) => juz.missingPages.length === 0).length;
 
   let planTotalPages = TOTAL_MUSHAF_PAGES;
   let planPagesCompleted = totalUniquePagesRead;
