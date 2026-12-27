@@ -2,7 +2,7 @@
 
 ## Authority and status
 
-Planned only. New concise bilingual explanations need their own accepted provenance. Existing Arabic Tafsir acceptance does not supply an English Tafsir translation. Coordinate study exposure with A before credit integration.
+The owner explicitly commissioned Phase 5B after Phase 5A in this chat: verify sources/bilingual content first, preserve answer concealment/exact ayah links, keep shared changes as coordinator handoffs and do not push/deploy. The [commissioned work plan](5B_WORK_PLAN.md) records the implementation sequence. New concise bilingual Tafsir prose remains outside accepted scope; this slice reuses reviewed bilingual word meanings and the complete attributed optional Arabic Tafsir. Coordinate study exposure with A before any credit integration.
 
 Follow [the live coordinator registry](/home/ahmed-mahdy/Documents/wa-zaker/docs/agent/PARALLEL_CHAT_COORDINATION_2026_12_27.md), [the repository rules](../../../../../AGENTS.md), [the V5 development plan](../../../../../docs/agent/WA_ZAKER_DEVELOPMENT_PLAN.md) and [this chat's reference manifest](REFERENCES.md). This brief makes the existing plan discoverable and does not supply new source approval or expand the owner's requested phase.
 
