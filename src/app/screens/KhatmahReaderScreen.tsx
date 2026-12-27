@@ -1,5 +1,6 @@
 import { ResponsiveSheet, SheetHeader } from "../components/ResponsiveSheet";
 import "../components/reader-quiet-mobile-controls.css";
+import "../components/reader-quiet-zoom.css";
 import { isMushafShortcutBlocked, scrollEnlargedMushaf } from "../components/mushafKeyboard";
 import { toMushafLines } from "../content/mushafLines";
 import { useMediaQuery } from "../hooks/useMediaQuery";

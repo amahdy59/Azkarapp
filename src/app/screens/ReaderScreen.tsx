@@ -19,6 +19,7 @@ import { createPortal } from "react-dom";
 import "../../styles/animations/ZikrAnimations.css";
 import "./ReaderScreen.css";
 import "../components/reader-quiet-mobile-controls.css";
+import "../components/reader-quiet-zoom.css";
 import { useZikrCounter } from "../hooks/useZikrCounter";
 import { useReadingFocusIndicator } from "../hooks/useReadingFocusIndicator";
 import { prefixZikrId, SITUATIONAL_SESSION_CATEGORY_IDS } from "../progress";
