@@ -1,0 +1,113 @@
+{
+  "releaseId": "muyassar-1.0.1-48609d2ce36eef9a",
+  "manifestSha256": "2bd22a980c663067698493256148cf493328a7350005b70b6404c43c54adcf60",
+  "checkedOn": "2026-12-27",
+  "selectedAyahs": 30,
+  "chapters": [
+    {
+      "surah": 78,
+      "deliverySha256": "0bc718333cb14fc2849e984f2acb7c34f59f917256b381f39e068724b38ed473",
+      "upstreamSha256": "ce3720e7790b3e40baeaf90250941aec775b3445c2de567d8fbda24e9fe9f277",
+      "scope": "selected daily ayah strings, exact source IDs, complete text and footnotes"
+    },
+    {
+      "surah": 79,
+      "deliverySha256": "3f4b8db7dc387063265f8f80c31fd531df857dc0cfea09316d6208f84674a22e",
+      "upstreamSha256": "e4740b5cd8d40d3580062d21df164b32a1f22abaff57e39d5d994c32bd9d35d3",
+      "scope": "selected daily ayah strings, exact source IDs, complete text and footnotes"
+    },
+    {
+      "surah": 80,
+      "deliverySha256": "edd84f465803e9379f805e84fb1d0b51f0d4b5ec5cfdfa6d6a1ec7c51aaf4f57",
+      "upstreamSha256": "ef7302b0288bbd675ae5baaedde3ad6d9fa401de29177250141025ceaffa520d",
+      "scope": "selected daily ayah strings, exact source IDs, complete text and footnotes"
+    },
+    {
+      "surah": 81,
+      "deliverySha256": "e8698ddc3618d900e56e3466f9be7c00ed2d4f0bf89cea8c4e1dbbe6b01cd9b0",
+      "upstreamSha256": "6b76144057e911e69de3aa152284f9e02475e7ef1ef2854267abcce02dc379ac",
+      "scope": "selected daily ayah strings, exact source IDs, complete text and footnotes"
+    },
+    {
+      "surah": 83,
+      "deliverySha256": "071a81b1325e14d7e21393eba0909a9190add5b0a210061a0db38ee7370832aa",
+      "upstreamSha256": "06c3aa00658c1310ce3e087f9c5b7e51c25b1154fab0cbc17389e32aebaad0d5",
+      "scope": "selected daily ayah strings, exact source IDs, complete text and footnotes"
+    },
+    {
+      "surah": 84,
+      "deliverySha256": "982f33b90da36f89860a74a9797484c2a19c52c5e3af1fd8c8581489a46398b6",
+      "upstreamSha256": "f0dd3bd53595a133692a0880f9685b199a033be477bf4c66f739c8a63d7cd476",
+      "scope": "selected daily ayah strings, exact source IDs, complete text and footnotes"
+    },
+    {
+      "surah": 85,
+      "deliverySha256": "95d3ed39a18af81e3f007e25ed66bae9a5b76fecc61a0ff315ffd55c0411353e",
+      "upstreamSha256": "4ad66bb47942d1b0e4f27472d37bb64899bed56e5df95899824a1eff28b8129f",
+      "scope": "selected daily ayah strings, exact source IDs, complete text and footnotes"
+    },
+    {
+      "surah": 87,
+      "deliverySha256": "c501a256c48ba4c3342c676f359f235e346850d6b2f4263cb6cd369285222db1",
+      "upstreamSha256": "7ad093b7963a104d4c7f77cdc9510d31ff4e8bcce097336e50888a6196825b4a",
+      "scope": "selected daily ayah strings, exact source IDs, complete text and footnotes"
+    },
+    {
+      "surah": 88,
+      "deliverySha256": "fd045e7454b2736326103f20716d0013d9720e19dd297575b9d200e4c41bf57b",
+      "upstreamSha256": "04c2d41ac9ad57abb966f5ab6ebc05a2da60d2eda2fbe2934864ceb02978e223",
+      "scope": "selected daily ayah strings, exact source IDs, complete text and footnotes"
+    },
+    {
+      "surah": 89,
+      "deliverySha256": "2768b3fe324a603fd3dae563c04f9700936ea35e934ee70f06748f8e146e751d",
+      "upstreamSha256": "bfdf54beddd9be97144ed786f5832318c5730df2039fbd993acfaaef84692657",
+      "scope": "selected daily ayah strings, exact source IDs, complete text and footnotes"
+    },
+    {
+      "surah": 93,
+      "deliverySha256": "4abd39549beeab0aad615d4ef366817668a90d2917fc829ff8d06e7afa585c62",
+      "upstreamSha256": "f6943c5edc9b54955beee5dcbec86849e2f9681edf633c34f13f6d2221860309",
+      "scope": "selected daily ayah strings, exact source IDs, complete text and footnotes"
+    },
+    {
+      "surah": 99,
+      "deliverySha256": "809640e734d7fd4a673ef24d352900787489f24297ddc47d3da0131c90b6a620",
+      "upstreamSha256": "28cbba87976db6f80a6aa2c0872569508f563ed3cf0f07ddd6fe9341575eebb8",
+      "scope": "selected daily ayah strings, exact source IDs, complete text and footnotes"
+    },
+    {
+      "surah": 100,
+      "deliverySha256": "cfd1cc59ccefd7342938345bc9e8e9047846378fdd60eaec25fe40544de5b5d5",
+      "upstreamSha256": "eff2e08031bba5599729b3669a759a4763a285364034102ae927ebb4f9fb6445",
+      "scope": "selected daily ayah strings, exact source IDs, complete text and footnotes"
+    },
+    {
+      "surah": 105,
+      "deliverySha256": "bb11d6cb835d09ad092eb95977ee2c785f030584de6b4005d9c06fa718e0d054",
+      "upstreamSha256": "89126b39d21f60e0ec2249e5799f9bdb1288c6f0253080503f78535c0aad4547",
+      "scope": "selected daily ayah strings, exact source IDs, complete text and footnotes"
+    },
+    {
+      "surah": 113,
+      "deliverySha256": "218c621dcc1a922e426321a9ce7c7b4f1b0f26b6f1c636eb2a0d97f359f31e8c",
+      "upstreamSha256": "98d92390b118dd73fa5c0379d338f03d59b25eae1d0788117822bdb75cef1978",
+      "scope": "selected daily ayah strings, exact source IDs, complete text and footnotes"
+    }
+  ],
+  "source": {
+    "key": "arabic_moyassar",
+    "title": "التفسير الميسر",
+    "titleEnglish": "Al-Tafsir Al-Muyassar",
+    "issuer": "مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة",
+    "issuerEnglish": "King Fahd Complex for Printing the Holy Quran in Madinah",
+    "provider": "QuranEnc.com",
+    "version": "1.0.1",
+    "date": "2026-11-09",
+    "url": "https://quranenc.com/en/browse/arabic_moyassar",
+    "termsUrl": "https://quranenc.com/en/home/api/",
+    "permissionUrl": "https://quranenc.com/ar/home/about",
+    "versionUrl": "https://quranenc.com/en/check/arabic_moyassar/v1.0.1-csv.1"
+  },
+  "disposition": "existing pinned source verified; no new summary or English Tafsir translation"
+}

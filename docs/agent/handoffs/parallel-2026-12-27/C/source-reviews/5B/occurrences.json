@@ -1,0 +1,517 @@
+{
+  "schema": 1,
+  "packId": "daily-ayah-c-2026-12-27-v1",
+  "quizDeckSha256": "c10b8e3d6266b58920acf9180b470f09bf9e517130ee9645bd72e99de27f6d16",
+  "items": [
+    {
+      "verseKey": "113:3",
+      "page": 604,
+      "wordPosition": 3,
+      "canonicalWord": "غَاسِقٍ",
+      "sourceWord": "غَاسِقٍ",
+      "ayahText": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+      "meaning": {
+        "ar": "لَيلٍ شَدِيدِ الظُّلْمَةِ.",
+        "en": "A very dark night"
+      },
+      "canonicalPageSha256": "e2ad68425686b3f52974418aba7939dc6eec3f3d7a56098e2423715027ea9633",
+      "glossChapterSha256": "1bafbc775c44a7ecf3cdbf61f5101426ae7c542d75e53c907b02b99c289558d5",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "78:7",
+      "page": 582,
+      "wordPosition": 2,
+      "canonicalWord": "أَوْتَادًۭا",
+      "sourceWord": "أَوۡتَادٗا",
+      "ayahText": "وَٱلْجِبَالَ أَوْتَادًۭا",
+      "meaning": {
+        "ar": "رَواسِيَ.",
+        "en": "Firmly anchored stakes"
+      },
+      "canonicalPageSha256": "fe19568ff3d786d20503e6342aa3e527aaf5be7d2720e0c46cd8586e31434b09",
+      "glossChapterSha256": "1b8f29c82da6626332e004f4216588f2a536d014a1c95966ebbfca9fe37fcaa1",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "78:9",
+      "page": 582,
+      "wordPosition": 3,
+      "canonicalWord": "سُبَاتًۭا",
+      "sourceWord": "سُبَاتٗا",
+      "ayahText": "وَجَعَلْنَا نَوْمَكُمْ سُبَاتًۭا",
+      "meaning": {
+        "ar": "راحةً لأبدانِكُم.",
+        "en": "Rest for your bodies"
+      },
+      "canonicalPageSha256": "fe19568ff3d786d20503e6342aa3e527aaf5be7d2720e0c46cd8586e31434b09",
+      "glossChapterSha256": "1b8f29c82da6626332e004f4216588f2a536d014a1c95966ebbfca9fe37fcaa1",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "78:14",
+      "page": 582,
+      "wordPosition": 5,
+      "canonicalWord": "ثَجَّاجًۭا",
+      "sourceWord": "ثَجَّاجٗا",
+      "ayahText": "وَأَنزَلْنَا مِنَ ٱلْمُعْصِرَٰتِ مَآءًۭ ثَجَّاجًۭا",
+      "meaning": {
+        "ar": "منصَبّاً بِكَثْرَةٍ.",
+        "en": "Pouring abundantly"
+      },
+      "canonicalPageSha256": "fe19568ff3d786d20503e6342aa3e527aaf5be7d2720e0c46cd8586e31434b09",
+      "glossChapterSha256": "1b8f29c82da6626332e004f4216588f2a536d014a1c95966ebbfca9fe37fcaa1",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "78:16",
+      "page": 582,
+      "wordPosition": 2,
+      "canonicalWord": "أَلْفَافًا",
+      "sourceWord": "أَلۡفَافًا",
+      "ayahText": "وَجَنَّـٰتٍ أَلْفَافًا",
+      "meaning": {
+        "ar": "مُلْتَفَّةً بعْضُها بِبَعْضٍ.",
+        "en": "Entwined with one another"
+      },
+      "canonicalPageSha256": "fe19568ff3d786d20503e6342aa3e527aaf5be7d2720e0c46cd8586e31434b09",
+      "glossChapterSha256": "1b8f29c82da6626332e004f4216588f2a536d014a1c95966ebbfca9fe37fcaa1",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "78:25",
+      "page": 582,
+      "wordPosition": 2,
+      "canonicalWord": "حَمِيمًۭا",
+      "sourceWord": "حَمِيمٗا",
+      "ayahText": "إِلَّا حَمِيمًۭا وَغَسَّاقًۭا",
+      "meaning": {
+        "ar": "ماءً حارّاً.",
+        "en": "Hot water"
+      },
+      "canonicalPageSha256": "fe19568ff3d786d20503e6342aa3e527aaf5be7d2720e0c46cd8586e31434b09",
+      "glossChapterSha256": "1b8f29c82da6626332e004f4216588f2a536d014a1c95966ebbfca9fe37fcaa1",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "79:8",
+      "page": 583,
+      "wordPosition": 3,
+      "canonicalWord": "وَاجِفَةٌ",
+      "sourceWord": "وَاجِفَةٌ",
+      "ayahText": "قُلُوبٌۭ يَوْمَئِذٍۢ وَاجِفَةٌ",
+      "meaning": {
+        "ar": "مُضْطَرِبَةٌ مِن شِدَّةِ الخوفِ.",
+        "en": "Trembling with intense fear"
+      },
+      "canonicalPageSha256": "c4ae0dfe5c2c00a8cd0205cda5efc40f0c1d290803c1e49d5c1f33bd0bf32038",
+      "glossChapterSha256": "f66fc44c8651b90ad7b41b090e930c4735ba363827a1ee0c5cf01f8754953c26",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "79:23",
+      "page": 584,
+      "wordPosition": 1,
+      "canonicalWord": "فَحَشَرَ",
+      "sourceWord": "فَحَشَرَ",
+      "ayahText": "فَحَشَرَ فَنَادَىٰ",
+      "meaning": {
+        "ar": "فَجَمَعَ النَّاسَ.",
+        "en": "So he gathered the people"
+      },
+      "canonicalPageSha256": "869dfd8779880f58e2bb04a80d00322ef2d624ee543869689b8128c80bcbd44b",
+      "glossChapterSha256": "f66fc44c8651b90ad7b41b090e930c4735ba363827a1ee0c5cf01f8754953c26",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "79:32",
+      "page": 584,
+      "wordPosition": 2,
+      "canonicalWord": "أَرْسَىٰهَا",
+      "sourceWord": "أَرۡسَىٰهَا",
+      "ayahText": "وَٱلْجِبَالَ أَرْسَىٰهَا",
+      "meaning": {
+        "ar": "أَثْبتَهَا في الأرضِ.",
+        "en": "He fixed them firmly in the earth"
+      },
+      "canonicalPageSha256": "869dfd8779880f58e2bb04a80d00322ef2d624ee543869689b8128c80bcbd44b",
+      "glossChapterSha256": "f66fc44c8651b90ad7b41b090e930c4735ba363827a1ee0c5cf01f8754953c26",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "80:38",
+      "page": 585,
+      "wordPosition": 3,
+      "canonicalWord": "مُّسْفِرَةٌۭ",
+      "sourceWord": "مُسۡفِرَةٞ",
+      "ayahText": "وُجُوهٌۭ يَوْمَئِذٍۢ مُّسْفِرَةٌۭ",
+      "meaning": {
+        "ar": "مُسْتَنِيرةٌ.",
+        "en": "Radiant"
+      },
+      "canonicalPageSha256": "ecd72127c0ffa4ec110653154272c4510fb6f466fcfb6ef44334963ff51c7971",
+      "glossChapterSha256": "582b9d979348bb67d84bbd8fb5f020089a7d5216f711ae4f5cc6ad8e265ca634",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "81:4",
+      "page": 586,
+      "wordPosition": 3,
+      "canonicalWord": "عُطِّلَتْ",
+      "sourceWord": "عُطِّلَتۡ",
+      "ayahText": "وَإِذَا ٱلْعِشَارُ عُطِّلَتْ",
+      "meaning": {
+        "ar": "تُرِكَتْ وَأُهْمِلَتْ.",
+        "en": "Left and neglected"
+      },
+      "canonicalPageSha256": "f047341b1d11454b2de156c619b027dbd596f4116dc5dd002aba8b46e628d052",
+      "glossChapterSha256": "8f4c6ed14c668348c4f61c8b5ec0a7bd63021930484eac9a8417b2079eb2a8ba",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "81:10",
+      "page": 586,
+      "wordPosition": 3,
+      "canonicalWord": "نُشِرَتْ",
+      "sourceWord": "نُشِرَتۡ",
+      "ayahText": "وَإِذَا ٱلصُّحُفُ نُشِرَتْ",
+      "meaning": {
+        "ar": "عُرِضَتْ.",
+        "en": "Laid open for display"
+      },
+      "canonicalPageSha256": "f047341b1d11454b2de156c619b027dbd596f4116dc5dd002aba8b46e628d052",
+      "glossChapterSha256": "8f4c6ed14c668348c4f61c8b5ec0a7bd63021930484eac9a8417b2079eb2a8ba",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "81:11",
+      "page": 586,
+      "wordPosition": 3,
+      "canonicalWord": "كُشِطَتْ",
+      "sourceWord": "كُشِطَتۡ",
+      "ayahText": "وَإِذَا ٱلسَّمَآءُ كُشِطَتْ",
+      "meaning": {
+        "ar": "أُزِيلَتْ مِن مَكانِها.",
+        "en": "Removed from its place"
+      },
+      "canonicalPageSha256": "f047341b1d11454b2de156c619b027dbd596f4116dc5dd002aba8b46e628d052",
+      "glossChapterSha256": "8f4c6ed14c668348c4f61c8b5ec0a7bd63021930484eac9a8417b2079eb2a8ba",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "81:13",
+      "page": 586,
+      "wordPosition": 3,
+      "canonicalWord": "أُزْلِفَتْ",
+      "sourceWord": "أُزۡلِفَتۡ",
+      "ayahText": "وَإِذَا ٱلْجَنَّةُ أُزْلِفَتْ",
+      "meaning": {
+        "ar": "قُرِّبَتْ مِنْ أهْلِها.",
+        "en": "Brought near to its people"
+      },
+      "canonicalPageSha256": "f047341b1d11454b2de156c619b027dbd596f4116dc5dd002aba8b46e628d052",
+      "glossChapterSha256": "8f4c6ed14c668348c4f61c8b5ec0a7bd63021930484eac9a8417b2079eb2a8ba",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "81:18",
+      "page": 586,
+      "wordPosition": 3,
+      "canonicalWord": "تَنَفَّسَ",
+      "sourceWord": "تَنَفَّسَ",
+      "ayahText": "وَٱلصُّبْحِ إِذَا تَنَفَّسَ",
+      "meaning": {
+        "ar": "ظَهَرَ ضِياؤُه.",
+        "en": "Its light appeared"
+      },
+      "canonicalPageSha256": "f047341b1d11454b2de156c619b027dbd596f4116dc5dd002aba8b46e628d052",
+      "glossChapterSha256": "8f4c6ed14c668348c4f61c8b5ec0a7bd63021930484eac9a8417b2079eb2a8ba",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "81:24",
+      "page": 586,
+      "wordPosition": 5,
+      "canonicalWord": "بِضَنِينٍۢ",
+      "sourceWord": "بِضَنِينٖ",
+      "ayahText": "وَمَا هُوَ عَلَى ٱلْغَيْبِ بِضَنِينٍۢ",
+      "meaning": {
+        "ar": "ببَخِيلٍ.",
+        "en": "Withholding"
+      },
+      "canonicalPageSha256": "f047341b1d11454b2de156c619b027dbd596f4116dc5dd002aba8b46e628d052",
+      "glossChapterSha256": "8f4c6ed14c668348c4f61c8b5ec0a7bd63021930484eac9a8417b2079eb2a8ba",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "83:3",
+      "page": 587,
+      "wordPosition": 5,
+      "canonicalWord": "يُخْسِرُونَ",
+      "sourceWord": "يُخۡسِرُونَ",
+      "ayahText": "وَإِذَا كَالُوهُمْ أَو وَّزَنُوهُمْ يُخْسِرُونَ",
+      "meaning": {
+        "ar": "يَنْقُصُونَ في المِكيالِ والمِيزانِ.",
+        "en": "They give less in measure and weight"
+      },
+      "canonicalPageSha256": "68857884921d2490d5dfaba68dd6b9aa1cdf70ec16274132e640e8c21c751044",
+      "glossChapterSha256": "d7dd2445d4fc1f1927463435a83ad9a4f4a4ba8ebbb7176c832e9afbcfce8e43",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "83:25",
+      "page": 588,
+      "wordPosition": 3,
+      "canonicalWord": "رَّحِيقٍۢ",
+      "sourceWord": "رَحِيقٖ",
+      "ayahText": "يُسْقَوْنَ مِن رَّحِيقٍۢ مَّخْتُومٍ",
+      "meaning": {
+        "ar": "خَمْرٍ صافِيةٍ.",
+        "en": "Clear wine"
+      },
+      "canonicalPageSha256": "253dfab30e3459d4d530b2e1e135c58c33699de42c8b515e453ae72cd7d644b8",
+      "glossChapterSha256": "d7dd2445d4fc1f1927463435a83ad9a4f4a4ba8ebbb7176c832e9afbcfce8e43",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "84:16",
+      "page": 589,
+      "wordPosition": 3,
+      "canonicalWord": "بِٱلشَّفَقِ",
+      "sourceWord": "بِٱلشَّفَقِ",
+      "ayahText": "فَلَآ أُقْسِمُ بِٱلشَّفَقِ",
+      "meaning": {
+        "ar": "باحْمِرارِ الأُفُقِ عِنْدَ الغُرُوب.",
+        "en": "By the red glow on the horizon at sunset"
+      },
+      "canonicalPageSha256": "5ed70c8f5964c6068758f6f65d94f09f7849778bb67d39eca75768482cf01f8e",
+      "glossChapterSha256": "f8d0aea3ba53c59d5c93f60332f065c8da4bc83c59439111169e59077bc97c0b",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "84:18",
+      "page": 589,
+      "wordPosition": 3,
+      "canonicalWord": "ٱتَّسَقَ",
+      "sourceWord": "ٱتَّسَقَ",
+      "ayahText": "وَٱلْقَمَرِ إِذَا ٱتَّسَقَ",
+      "meaning": {
+        "ar": "تَكَامَلَ نُورُهُ.",
+        "en": "Its light became full"
+      },
+      "canonicalPageSha256": "5ed70c8f5964c6068758f6f65d94f09f7849778bb67d39eca75768482cf01f8e",
+      "glossChapterSha256": "f8d0aea3ba53c59d5c93f60332f065c8da4bc83c59439111169e59077bc97c0b",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "85:10",
+      "page": 590,
+      "wordPosition": 3,
+      "canonicalWord": "فَتَنُوا۟",
+      "sourceWord": "فَتَنُواْ",
+      "ayahText": "إِنَّ ٱلَّذِينَ فَتَنُوا۟ ٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ ثُمَّ لَمْ يَتُوبُوا۟ فَلَهُمْ عَذَابُ جَهَنَّمَ وَلَهُمْ عَذَابُ ٱلْحَرِيقِ",
+      "meaning": {
+        "ar": "حَرَّقُوا.",
+        "en": "They burned them"
+      },
+      "canonicalPageSha256": "dc845cabb36ff3d5fdd956a8c3cdb8278645c74d23774063d9783f5c4df91876",
+      "glossChapterSha256": "4ec1d05a4fe32eb2b2fdcb2b222faa98d12bc68346740844692a6cc52e3c1df7",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "87:4",
+      "page": 591,
+      "wordPosition": 3,
+      "canonicalWord": "ٱلْمَرْعَىٰ",
+      "sourceWord": "ٱلۡمَرۡعَىٰ",
+      "ayahText": "وَٱلَّذِىٓ أَخْرَجَ ٱلْمَرْعَىٰ",
+      "meaning": {
+        "ar": "الكَلَأَ الأَخْضَرَ.",
+        "en": "Green pasture"
+      },
+      "canonicalPageSha256": "1e1bad056547d0f1e7b986d68f01cf666651a0509e78a9a75175a7f25dd994f3",
+      "glossChapterSha256": "b85fa0592d9fe45fd924711f47a3aaeb55bbd16b40e18fdbc120f62c32fe6989",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "88:15",
+      "page": 592,
+      "wordPosition": 1,
+      "canonicalWord": "وَنَمَارِقُ",
+      "sourceWord": "وَنَمَارِقُ",
+      "ayahText": "وَنَمَارِقُ مَصْفُوفَةٌۭ",
+      "meaning": {
+        "ar": "وَوَسائِدُ ومَرافِقُ.",
+        "en": "And cushions to lean on"
+      },
+      "canonicalPageSha256": "ef55575d427533791c8b0d35c14d4ab06ee19357675f7b78f400525bad51442b",
+      "glossChapterSha256": "eaf6a4f4398520f42abeacb58601870ff948661daf6d9310aeffb04df9aaf3c4",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "89:9",
+      "page": 593,
+      "wordPosition": 3,
+      "canonicalWord": "جَابُوا۟",
+      "sourceWord": "جَابُواْ",
+      "ayahText": "وَثَمُودَ ٱلَّذِينَ جَابُوا۟ ٱلصَّخْرَ بِٱلْوَادِ",
+      "meaning": {
+        "ar": "قَطَعُوا.",
+        "en": "They cut through"
+      },
+      "canonicalPageSha256": "71b6466104066338ab1c02e968ae72d411803f9243576facfbedb9e616a5f485",
+      "glossChapterSha256": "5d3c701f2c0a9bb12f1f12ef4a59a71c62bef9fe05272eb302514231b1de21f1",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "93:2",
+      "page": 596,
+      "wordPosition": 3,
+      "canonicalWord": "سَجَىٰ",
+      "sourceWord": "سَجَىٰ",
+      "ayahText": "وَٱلَّيْلِ إِذَا سَجَىٰ",
+      "meaning": {
+        "ar": "اشْتَدَّ ظَلامُهُ.",
+        "en": "Its darkness deepened"
+      },
+      "canonicalPageSha256": "8574b58fec9f041db78d6c1629324ca31d7f32f7d80e367d69f8358250890451",
+      "glossChapterSha256": "1b862fe94aeb75327adceab0b64838f99cbe9efea865fa332bf3f2f28895b78e",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "93:8",
+      "page": 596,
+      "wordPosition": 2,
+      "canonicalWord": "عَآئِلًۭا",
+      "sourceWord": "عَآئِلٗا",
+      "ayahText": "وَوَجَدَكَ عَآئِلًۭا فَأَغْنَىٰ",
+      "meaning": {
+        "ar": "فقِيراً.",
+        "en": "In need"
+      },
+      "canonicalPageSha256": "8574b58fec9f041db78d6c1629324ca31d7f32f7d80e367d69f8358250890451",
+      "glossChapterSha256": "1b862fe94aeb75327adceab0b64838f99cbe9efea865fa332bf3f2f28895b78e",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "99:6",
+      "page": 599,
+      "wordPosition": 4,
+      "canonicalWord": "أَشْتَاتًۭا",
+      "sourceWord": "أَشۡتَاتٗا",
+      "ayahText": "يَوْمَئِذٍۢ يَصْدُرُ ٱلنَّاسُ أَشْتَاتًۭا لِّيُرَوْا۟ أَعْمَـٰلَهُمْ",
+      "meaning": {
+        "ar": "أصنافاً مُتَفَرِّقِينَ.",
+        "en": "In separate groups"
+      },
+      "canonicalPageSha256": "f45c9ec0a32c3e9ee1fc3c32cbeb86faa6a817eeb9cbb7e6ef6d12b39f98a253",
+      "glossChapterSha256": "f8579c72d533b634490df71d9a6bd533b79b5f8fa36a2e9a718fc58bf19ea599",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "100:4",
+      "page": 599,
+      "wordPosition": 3,
+      "canonicalWord": "نَقْعًۭا",
+      "sourceWord": "نَقۡعٗا",
+      "ayahText": "فَأَثَرْنَ بِهِۦ نَقْعًۭا",
+      "meaning": {
+        "ar": "غُباراً.",
+        "en": "Dust"
+      },
+      "canonicalPageSha256": "f45c9ec0a32c3e9ee1fc3c32cbeb86faa6a817eeb9cbb7e6ef6d12b39f98a253",
+      "glossChapterSha256": "f979cc043b5a27e333a689accd89d9a00251d4f9077515e73d8ac80806a3a058",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "105:3",
+      "page": 601,
+      "wordPosition": 4,
+      "canonicalWord": "أَبَابِيلَ",
+      "sourceWord": "أَبَابِيلَ",
+      "ayahText": "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ",
+      "meaning": {
+        "ar": "في جماعاتٍ مُتَتابِعةٍ.",
+        "en": "In successive flocks"
+      },
+      "canonicalPageSha256": "d57f5fd6f94303fc53bbadb29ac818177cba8da25cc392f3b1554a9324935a55",
+      "glossChapterSha256": "ef55028e948b797a17b1a7eb0455760a80b85816f4c3f006bc55044959a8e3b6",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    },
+    {
+      "verseKey": "105:4",
+      "page": 601,
+      "wordPosition": 4,
+      "canonicalWord": "سِجِّيلٍۢ",
+      "sourceWord": "سِجِّيلٖ",
+      "ayahText": "تَرْمِيهِم بِحِجَارَةٍۢ مِّن سِجِّيلٍۢ",
+      "meaning": {
+        "ar": "طِينٍ مُتَحَجِّرٍ.",
+        "en": "Hardened clay"
+      },
+      "canonicalPageSha256": "d57f5fd6f94303fc53bbadb29ac818177cba8da25cc392f3b1554a9324935a55",
+      "glossChapterSha256": "ef55028e948b797a17b1a7eb0455760a80b85816f4c3f006bc55044959a8e3b6",
+      "reviewedOn": "2026-12-27",
+      "reviewStatus": "existing-reviewed-projection-verified",
+      "englishStatus": "unchanged accepted Home quiz editorial gloss; not a Tafsir translation"
+    }
+  ]
+}
