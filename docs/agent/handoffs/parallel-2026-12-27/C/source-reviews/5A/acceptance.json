@@ -1,0 +1,817 @@
+{
+  "schema": 1,
+  "packId": "daily-hadith-c-2026-12-27-v1",
+  "packSha256": "b24325990b0cb7c68fba6f4c4bfd86c3e7bd9b1736abccbd6129aec7198b685a",
+  "items": [
+    {
+      "id": "hadeethenc-4563",
+      "providerId": "4563",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4563&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4563&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "b96185384c73e3a76d7c562d651938bba6dac11a8891add2608c1ca79037139b",
+        "en": "0b4f0d7b8d23cf946fe2e41ed871afe075240b0a2313701424dd33eb7a48f05b"
+      },
+      "runtimeSha256": "b163bfede5c54cba2f6946e33e459cdd2e03c5307e28001b4a0877874ad62913",
+      "collectionReference": {
+        "id": "4563",
+        "collection": "muslim",
+        "number": "8",
+        "url": "https://sunnah.com/muslim:8a"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66512",
+      "providerId": "66512",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66512&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66512&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "5e2259bd536d4bbff767c8657cb6b7f16e81c85281cdecbd72d5415ec993762a",
+        "en": "d7e67487d1823a3a0050d6afe6ca4e8a92acb6f8965f745876145579181ac215"
+      },
+      "runtimeSha256": "04f274da1e594c1565694fe80aa449f26726bae89e255b91adc4198102bda478",
+      "collectionReference": {
+        "id": "66512",
+        "collection": "bukhari",
+        "number": "8",
+        "url": "https://sunnah.com/bukhari:8"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66513",
+      "providerId": "66513",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66513&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66513&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "d3e69b3159e4dfc99ef61c1bc138523184a4efc3e7af63552b29e21c57ebdb39",
+        "en": "db9cb4cc12879ef706c5ca7c9f0845c4b79e1a29ad26195c6fe72d33bd1e2774"
+      },
+      "runtimeSha256": "7698bc3413827fc31ecf07f25448b8e1ea167f5720fb554bebba27e83f5ea881",
+      "collectionReference": {
+        "id": "66513",
+        "collection": "bukhari",
+        "number": "7454",
+        "url": "https://sunnah.com/bukhari:7454"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66514",
+      "providerId": "66514",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66514&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66514&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "ad1f8b99b8117d1ee5cf4debe60ae3f74a343eeae9d718abe9fa154abee757dd",
+        "en": "75c24dcb49f11feb646f65b4ba32a942f39688d70219894deacf3a6808c42136"
+      },
+      "runtimeSha256": "000ea1dfb1cb23c0da1c61514ad1a07f566e2363a4ab96e6a2082f71c5dbdce5",
+      "collectionReference": {
+        "id": "66514",
+        "collection": "bukhari",
+        "number": "2697",
+        "url": "https://sunnah.com/bukhari:2697"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66515",
+      "providerId": "66515",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66515&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66515&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "a25516d93feca176759557fcd0b81e15cf4e50cacdeff08e3917b1a038b7827b",
+        "en": "9b73f1de080b446861c277a1b84d5c8a32ddba8eb27aae2e8e0e75182acf5667"
+      },
+      "runtimeSha256": "28c8075fc82d0470810f2e23be17028986b1450cc9935f5322771ce202e0e524",
+      "collectionReference": {
+        "id": "66515",
+        "collection": "bukhari",
+        "number": "52",
+        "url": "https://sunnah.com/bukhari:52"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66516",
+      "providerId": "66516",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66516&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66516&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "df27ede1232d5471a35d5ed7a7932194c6f78aed0f3c9978c44dd42cdd8f0437",
+        "en": "95983c1b35da12a2d593f20f2f055c36c3404b36cfb39d1d24415030db5ca418"
+      },
+      "runtimeSha256": "9436534829cfb290190b4c2633c745ddf4df3eae20688c2dea48ede8026173be",
+      "collectionReference": {
+        "id": "66516",
+        "collection": "muslim",
+        "number": "55",
+        "url": "https://sunnah.com/muslim:55a"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-4211",
+      "providerId": "4211",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4211&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4211&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "b236291d76eb4e94f1df266541578a15d1e385bee51b16877a5c07e12079f799",
+        "en": "04b8a40544d54fc789b53f1399dd7b6d91d7264265aea16c7c296d5c6b991ce7"
+      },
+      "runtimeSha256": "71e11273a02cb71f6a54ca407bb26f5ab562c43d9cbd08a9062c8cec0804c631",
+      "collectionReference": {
+        "id": "4211",
+        "collection": "bukhari",
+        "number": "25",
+        "url": "https://sunnah.com/bukhari:25"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66517",
+      "providerId": "66517",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66517&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66517&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "d94e1f10b947cd4740baeb4ef23292304689ab65eab608fc7fb52582bd9d70d1",
+        "en": "2af6f2fa53cd6bd9293b36144a0d355ead6516232bbb270555d404e3539ebc05"
+      },
+      "runtimeSha256": "d6342b91db45bcbcad1a9a4aaa7e5cd6cc26e031fd2279cdc20122ef7e66dfa1",
+      "collectionReference": {
+        "id": "66517",
+        "collection": "bukhari",
+        "number": "7288",
+        "url": "https://sunnah.com/bukhari:7288"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66518",
+      "providerId": "66518",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66518&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66518&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "383820c47762936bd66b8b83cb91c28f04716456cf0c4aeb2a6859122206f01f",
+        "en": "2dd252093eaa49fd1f26a4235a290049985142203d8e0cad320d2cc9bf8b8b70"
+      },
+      "runtimeSha256": "2b6463f30df6f0627a5c66575b6d399148225c47de6bcad5b72f2b83a2713e15",
+      "collectionReference": {
+        "id": "66518",
+        "collection": "muslim",
+        "number": "1015",
+        "url": "https://sunnah.com/muslim:1015"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66519",
+      "providerId": "66519",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66519&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66519&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "f54f493c6445568b22da653a7162c508fb2f587e55651bd665f82ddd5a327cd2",
+        "en": "865ff1e6b36567c5bedfd6320b0fd50cd0d15de5a2867c10774e4e800b46b1d0"
+      },
+      "runtimeSha256": "596f15a06325197375e8e777a55169f29a4362bde3d94a4150be578df17851dd",
+      "collectionReference": {
+        "id": "66519",
+        "collection": "tirmidhi",
+        "number": "2518",
+        "url": "https://sunnah.com/tirmidhi:2518"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66520",
+      "providerId": "66520",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66520&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66520&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "ab9fd4602fc5e61cd79889a81b651a8e453aff756efd0d36527d8c874852c3b5",
+        "en": "0de74e9de9130f7ea6555017af8bd12ba64dc025f03d6a67575e38af405c1dfd"
+      },
+      "runtimeSha256": "26a05b1872358098889df2cb59872e8811e998edc5aaf14907ff695893bf26f9",
+      "collectionReference": {
+        "id": "66520",
+        "collection": "bukhari",
+        "number": "13",
+        "url": "https://sunnah.com/bukhari:13"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-4714",
+      "providerId": "4714",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4714&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4714&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "ecb374399c23c705fbc8dc0c15d7ca35999fd667b6b4983d45f721a76e387adf",
+        "en": "45791cc076adbbae8f6c0276d4a3c0b4aac0af5e14e8e0648d561f3d75278ac4"
+      },
+      "runtimeSha256": "ace0f3c2a9984cb9975f49b0886a45e8b81a38394c8c7c800ae5f107a658c900",
+      "collectionReference": {
+        "id": "4714",
+        "collection": "bukhari",
+        "number": "6878",
+        "url": "https://sunnah.com/bukhari:6878"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-5437",
+      "providerId": "5437",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=5437&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=5437&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "e4236518265cb46e51d827e14021a96ee38eda7dfb8f4264f8496c222ddfda84",
+        "en": "a23150b984905e53deb4f317a2d42329290454b798dbc24f4560fcbc916bca97"
+      },
+      "runtimeSha256": "76e30a9e1c451d44a8b265708d9229c8db667520a6913dd07a28502f951da879",
+      "collectionReference": {
+        "id": "5437",
+        "collection": "bukhari",
+        "number": "6018",
+        "url": "https://sunnah.com/bukhari:6018"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-4709",
+      "providerId": "4709",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4709&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4709&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "53af58d1d91902d0bf08bf675b4aed7f65e8d71b50ecc819ae9ceb402a35f00c",
+        "en": "4644cdf5246c3f72307d512f28d8a1864f42b95c2eac47fd32826cb89e57b878"
+      },
+      "runtimeSha256": "51e2b6038f57a348ad1ce5dc017e6038f32202d1b4972205faf8e6bead3c82ed",
+      "collectionReference": {
+        "id": "4709",
+        "collection": "bukhari",
+        "number": "6116",
+        "url": "https://sunnah.com/bukhari:6116"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66521",
+      "providerId": "66521",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66521&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66521&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "010f26e516430a68b6cffb645191fded535d22b51d76cff321c87ffe7328641f",
+        "en": "8fe0b69c760132bb8b55df216fc6e78b80501d241d3c80ab8ae6d9509a228df8"
+      },
+      "runtimeSha256": "625def0a1d5c6ed4284b35ba1ca501055c066896d99f3167293ea2ac1898f5e6",
+      "collectionReference": {
+        "id": "66521",
+        "collection": "muslim",
+        "number": "1955",
+        "url": "https://sunnah.com/muslim:1955a"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66522",
+      "providerId": "66522",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66522&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66522&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "32b2797c56c2dae1a813466ca39ac0f4eb98f03f60806b7ab60fe44618afeaa8",
+        "en": "8f8890f3bdf4bf5842af3106fd257b32a65959ce65822864aa6b871a16072dd6"
+      },
+      "runtimeSha256": "ebd201ab4f3dc8c3e3ccfe8efcd941850ce9a6024a6a78f50d5878c07e924b6c",
+      "collectionReference": {
+        "id": "66522",
+        "collection": "tirmidhi",
+        "number": "2516",
+        "url": "https://sunnah.com/tirmidhi:2516"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66523",
+      "providerId": "66523",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66523&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66523&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "cdb787a7fd1364eaff2fe642bd4e7914900495624dd3d0088cbb1e4ce0024c2d",
+        "en": "062ef4c6fbf0816b4e79cd44d79e4ec815c25a8d91593c5a8b01043d5e7856f1"
+      },
+      "runtimeSha256": "a11d909e3d9101e0bdf0f48d78e856b9dbf8ddbc718ce32bb242ad10716a00c5",
+      "collectionReference": {
+        "id": "66523",
+        "collection": "bukhari",
+        "number": "6120",
+        "url": "https://sunnah.com/bukhari:6120"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66524",
+      "providerId": "66524",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66524&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66524&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "a228ab05e051beafd0284c2dca378e34a808a472c5466e876062a2a429655ae4",
+        "en": "d6fa042261eff2477245f98a5628bea74b3404a65dbd89bf8da058240e511ff8"
+      },
+      "runtimeSha256": "4c9d324b06df79b6c4acc928dd3f15dbfd628c1f0866d2abb7ca00a94a581bb9",
+      "collectionReference": {
+        "id": "66524",
+        "collection": "muslim",
+        "number": "38",
+        "url": "https://sunnah.com/muslim:38a"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66525",
+      "providerId": "66525",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66525&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66525&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "870165b31ff9155110409f8396603bf9d932aa16d23cd762657d4ceb792ce354",
+        "en": "9b14da33f3881937bea4d10bb12cdf4f661185875d34d1da6689b179fdccabda"
+      },
+      "runtimeSha256": "27849c2329907ac2547e55d202430663249e24ac50e686fb8a4b42240d7b23ee",
+      "collectionReference": {
+        "id": "66525",
+        "collection": "muslim",
+        "number": "15",
+        "url": "https://sunnah.com/muslim:15a"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66526",
+      "providerId": "66526",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66526&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66526&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "d2a670f7505d7f390e4289454d04f4e8ac6db40e923dc31894a9bdfe43f3ea19",
+        "en": "608119c111e8fd2db18ec3d99c8cd209da2a07dbecb9714b0f9d4faf0c853574"
+      },
+      "runtimeSha256": "5a73700b21e00a90312abeb5bd7b0268d1431d52efaa8fc824f5b4f4039af72f",
+      "collectionReference": {
+        "id": "66526",
+        "collection": "muslim",
+        "number": "223",
+        "url": "https://sunnah.com/muslim:223"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-4810",
+      "providerId": "4810",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4810&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4810&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "dc6166033852bb348549a5da1c4874928b1c8f7c0dc370d7518229e1e1d32594",
+        "en": "25bb8567a6c4502dfbfe9ed82ffa9d0a1c13f1a6727098dc084c2311219719f1"
+      },
+      "runtimeSha256": "6b53af485a88f6b393f01504a2f1dc9468587139af208f54987dc246eb527b29",
+      "collectionReference": {
+        "id": "4810",
+        "collection": "muslim",
+        "number": "2577",
+        "url": "https://sunnah.com/muslim:2577a"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-4558",
+      "providerId": "4558",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4558&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4558&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "9a1dc179e96fa54ff4ec8ff84785ce646de69a9c9c7451ca693a9ed0bfa77b79",
+        "en": "f85d3065bf0177bcd3d522709cf145a8f0b817df40f3b39fa8f5812837a84a0d"
+      },
+      "runtimeSha256": "85848cc708a800def95a4cf09bd06a6cac071e8944a32cd5a8ab4e59705113b4",
+      "collectionReference": {
+        "id": "4558",
+        "collection": "muslim",
+        "number": "1006",
+        "url": "https://sunnah.com/muslim:1006"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66527",
+      "providerId": "66527",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66527&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66527&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "323276a50c910ec62c86c3b7e69193f40b2878850dd44b778b0a5e040f331491",
+        "en": "e29dc6dbc6e2069c8dfa6342b735790cfa9107229fe8176b38302a0335c50f2b"
+      },
+      "runtimeSha256": "a64cbdf9f1faf404a5ce5e3d153326a6dc9501a1a6686656f4928764c3fdc9c2",
+      "collectionReference": {
+        "id": "66527",
+        "collection": "bukhari",
+        "number": "2989",
+        "url": "https://sunnah.com/bukhari:2989"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66529",
+      "providerId": "66529",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66529&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66529&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "2207a976f0a009fb22a972393b9fef65ce327273af341c03a5c9393711e1bf2c",
+        "en": "a1e8aa5b91a89d8988487542d7b0682c7ffeb47ee05cae6d359e8b431f18bec0"
+      },
+      "runtimeSha256": "82cbfa0a09242e1232b06747b25a75db7b382e9ce66faab5b04a66d8bb54a709",
+      "collectionReference": {
+        "id": "66529",
+        "collection": "abudawud",
+        "number": "4607",
+        "url": "https://sunnah.com/abudawud:4607"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66530",
+      "providerId": "66530",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66530&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66530&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "1a469996cc0b5dafdcde9f97395355d48bd5f4791e6c0fea03a9997e455c5e09",
+        "en": "896d0d551028b7b7f14642f13cb0ec9fd65a44210ff5b41b740252eb1f93d2da"
+      },
+      "runtimeSha256": "7ab9f88f03143920c9391f62b3e8786c4bb15d761d15a28cb0ccac458cbfd283",
+      "collectionReference": {
+        "id": "66530",
+        "collection": "tirmidhi",
+        "number": "2616",
+        "url": "https://sunnah.com/tirmidhi:2616"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-4706",
+      "providerId": "4706",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4706&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4706&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "b838d564a8ff23ca3a7057f716dfa6ae35ece88f13f089df5fa8124077e3f399",
+        "en": "0e495a86b8ff4c4366b1a6c13a0692667df8ee96c08064bf658ce59b45dc4700"
+      },
+      "runtimeSha256": "40430e5f6e6ee9c91e8c2bb79d098c3c428f2d5093b33e68fb69d265fb6ca67e",
+      "collectionReference": {
+        "id": "4706",
+        "collection": "muslim",
+        "number": "2564",
+        "url": "https://sunnah.com/muslim:2564a"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-4801",
+      "providerId": "4801",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4801&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4801&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "0c82e54c182580b9ccc967b836d463bd3db2516b99a3716c8f0f2c7dc05f34f1",
+        "en": "389697e1dcf4c6d60d712a1b47d72929f210429e326e28fe9dde1cbe9914a5f4"
+      },
+      "runtimeSha256": "3f21958b78e74092132c4fa81a09cfda80cc25ee6f8545242e4669ed03f2a692",
+      "collectionReference": {
+        "id": "4801",
+        "collection": "muslim",
+        "number": "2699",
+        "url": "https://sunnah.com/muslim:2699a"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66533",
+      "providerId": "66533",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66533&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66533&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "29ec6ff9904cdcaa8d7d1477647616ce3d242fcb25b7f7423e1d6f15efa163f2",
+        "en": "9ce03cb5efd4165766ab1debdd639144a70f7566f2a836f8859887921b9b0241"
+      },
+      "runtimeSha256": "ea6d5835fc8b69882b044f5043a5f71909ba6774c59cfd48348138e5b7633f82",
+      "collectionReference": {
+        "id": "66533",
+        "collection": "bukhari",
+        "number": "6491",
+        "url": "https://sunnah.com/bukhari:6491"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-66534",
+      "providerId": "66534",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66534&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=66534&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "040cac7ddc736f3dd8facbc57ece22c70ba316fe3a4bccdf5df3825af3458689",
+        "en": "28957a9b78afc25c5e452c2b38cbc03732b22e199c53ad00ed05de265957a94c"
+      },
+      "runtimeSha256": "384f57de0cd881a5ad531bb772b294c7df3a2a16df962c03f2160a4c2b4ebe03",
+      "collectionReference": {
+        "id": "66534",
+        "collection": "bukhari",
+        "number": "6502",
+        "url": "https://sunnah.com/bukhari:6502"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    },
+    {
+      "id": "hadeethenc-4704",
+      "providerId": "4704",
+      "reviewedOn": "2026-12-27",
+      "reviewer": "Codex agent source comparison",
+      "arabic": "exact API pair and official workbook; existing reviewed explanation unchanged",
+      "english": "exact provider translation; existing reviewed explanation unchanged; workbook explanation equal after CRLF/LF comparison only",
+      "gradeAuthority": "HadeethEnc.com",
+      "grade": "صحيح",
+      "sourceUrls": [
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4704&language=ar",
+        "https://hadeethenc.com/api/v1/hadeeths/one/?id=4704&language=en"
+      ],
+      "sourceSha256": {
+        "ar": "21718bc6cc5741f04760887e666e2fdb5afb8119a527ca1d226a0c608bbe816c",
+        "en": "ad3f88324684082143eb26c77d62caa47a15d75477909d6df55263ca2a36e0a6"
+      },
+      "runtimeSha256": "9ff72778dd67e1d0ebf9036bfbc21c85355130ca9129a33c0b1028f83da4a4cf",
+      "collectionReference": {
+        "id": "4704",
+        "collection": "bukhari",
+        "number": "6416",
+        "url": "https://sunnah.com/bukhari:6416"
+      },
+      "runtimeDisposition": "accepted-source-compared",
+      "independentScholarlyReview": "not claimed"
+    }
+  ]
+}
