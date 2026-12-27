@@ -1,5 +1,18 @@
 [
   {
+    "release": "2026-12-27",
+    "ar": [
+      "تدرّب على كلمة من القرآن كل يوم من الرئيسية، واقرأ معناها ومصدرها وافتح موضعها في المصحف.",
+      "راجع الكلمات السابقة في تعلّم، مع مواعيد مراجعة متباعدة وإمكانية المتابعة دون اتصال.",
+      "تابع مواظبتك والكلمات التي تذكّرتها لاحقًا في التقدم، مع أهداف متدرجة وسجل خاص محفوظ على جهازك."
+    ],
+    "en": [
+      "Practice a Qur’an word each day on Home, read its sourced meaning, and open its place in the Mushaf.",
+      "Review earlier words in Learn with spaced review dates and offline continuation.",
+      "Follow your daily practice and later word recall in Progress, with gradual milestones and private history saved on your device."
+    ]
+  },
+  {
     "release": "2026-12-22-r2",
     "ar": [
       "خط IBM Plex Sans Arabic وحجم خط أكبر عبر أدوات الشاشة الرئيسية الست مع تكبير اختياري للنص.",

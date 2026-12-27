@@ -369,7 +369,7 @@ export function getCategoryStreak(
  * A current run tolerates today being absent — the day is not over — but not a
  * gap before it.
  */
-function streaksOverDays(sortedKeys: readonly string[], todayKey: string) {
+export function streaksOverDays(sortedKeys: readonly string[], todayKey: string) {
   let longest = 0;
   let run = 0;
   for (let index = 0; index < sortedKeys.length; index += 1) {

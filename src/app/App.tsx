@@ -480,6 +480,11 @@ function AppContent({
   const [khatmahPage, setKhatmahPage] = useState(
     () => quranPage ?? initialState.quranReadingPosition?.page ?? initialState.khatmahPage ?? 1,
   );
+  const [quizVerseKey, setQuizVerseKey] = useState<string>();
+  useEffect(() => {
+    if (view !== "khatmah") setQuizVerseKey(undefined);
+  }, [view]);
+
   const [mushafSurahSelection, setMushafSurahSelection] = useState<{ page: number; surah: number } | null>(null);
 
   useEffect(() => {
@@ -2292,6 +2297,14 @@ function AppContent({
                     warmMushafReader(quranReadingPosition.page);
                     push("khatmah");
                   }}
+                  onOpenQuizAyah={(page, verseKey) => {
+                    setQuizVerseKey(verseKey);
+                    setMushafSurahSelection({ page, surah: Number(verseKey.split(":")[0]) });
+                    setKhatmahPage(page);
+                    setQuranPage(page);
+                    warmMushafReader(page);
+                    push("khatmah");
+                  }}
                   onOpenProgress={() => handleNavigationTab("progress")}
                   onOpenMore={() => push("more")}
                   onOpenQibla={showQiblaShortcut ? utilityNavigation.onOpenQibla : undefined}
@@ -2421,6 +2434,7 @@ function AppContent({
                   onOpenShareModal={() => setShowShareModal(true)}
                   onSelectCategory={openCategory}
                   onOpenHome={() => push("home")}
+                  onOpenLearn={() => push("learn")}
                   locationSettings={locationSettings}
                   prayerTracking={prayerTracking}
                   onTogglePrayerTracking={handleTogglePrayerTracking}
@@ -3009,6 +3023,7 @@ function AppContent({
                   direction={layoutDirection}
                   onBack={pop}
                   khatmahPage={khatmahPage}
+                  initialHighlightedVerseKey={quizVerseKey}
                   selectedSurah={mushafSurah}
                   onSelectSurah={(surah) => {
                     const metadata = getSurahMeta(surah);

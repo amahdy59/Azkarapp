@@ -702,3 +702,133 @@ test("@cross-browser Learn reaches the last book on a short Arabic viewport", as
 
   await expect.poll(() => surface.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
 });
+
+test("Qur’an word review resumes offline and shows the next date after completing practice", async ({ page }, info) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 28, 13));
+  await page.addInitScript(() => {
+    if (localStorage.getItem("review-test-seeded")) return;
+    localStorage.setItem("review-test-seeded", "1");
+    const answeredAt = new Date(2026, 11, 27, 12).getTime();
+    for (const [day, verseKey] of [
+      ["2026-12-27", "113:3"],
+      ["2026-12-26", "105:4"],
+    ]) {
+      localStorage.setItem("azkarapp.quran-word-quiz.v1:" + day, JSON.stringify({ verseKey, choice: 1, answeredAt }));
+    }
+  });
+  await enter(page);
+  const review = page.getByRole("region", { name: "Review words" });
+  await review.getByRole("button", { name: "Review words" }).click();
+  const legend = review.locator("h3");
+  await expect(legend).toBeFocused();
+  const first = await legend.textContent();
+  await review.getByRole("radio").first().focus();
+  await page.keyboard.press("Space");
+  await page.keyboard.press("Tab");
+  await expect(review.getByRole("button", { name: "Check my answer" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(legend).toBeFocused();
+  await expect(legend).toHaveText(/Correct|Meaning in this verse/);
+  const audit = await new AxeBuilder({ page }).include('[data-testid="learn-word-review"]').analyze();
+  expect(audit.violations).toEqual([]);
+  await review.screenshot({ path: info.outputPath("word-review-en-feedback.png") });
+
+  await page.evaluate(async () => navigator.serviceWorker.ready);
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await page.context().setOffline(true);
+  await page.reload();
+  await expect(review).toContainText("Words practiced today: 1");
+  await review.getByRole("button", { name: "Review words" }).click();
+  await expect(legend).not.toHaveText(first!);
+  await review.getByRole("radio").first().check();
+  await review.getByRole("button", { name: "Check my answer" }).click();
+  await review.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(review).toContainText("Words practiced today: 2");
+  await expect(review).toContainText("Next review:");
+});
+
+test("Qur’an word review appears when due and reflows in enlarged Arabic", async ({ page }, info) => {
+  await page.setViewportSize({ width: 320, height: 1024 });
+  await page.clock.setFixedTime(new Date(2026, 11, 27, 13));
+  await enter(page, "#/learn", "ar");
+  await page.evaluate(() => {
+    localStorage.setItem(
+      "azkarapp.quran-word-quiz.v1:2026-12-27",
+      JSON.stringify({
+        verseKey: "113:3",
+        choice: 1,
+        answeredAt: new Date(2026, 11, 27, 12).getTime(),
+      }),
+    );
+  });
+  await page.reload();
+  const review = page.getByRole("region", { name: "مراجعة الكلمات" });
+  await expect(review).toHaveCount(0);
+  await page.clock.setFixedTime(new Date(2026, 11, 28, 13));
+  await page.reload();
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  await review.getByRole("button", { name: "مراجعة الكلمات" }).click();
+  await expect(review.getByRole("heading", { level: 3 })).toBeFocused();
+  await expect(review.getByRole("radio")).toHaveCount(3);
+  expect(await review.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+  expect(
+    await review.locator("label").evaluateAll((rows) => rows.every((row) => row.getBoundingClientRect().height >= 44)),
+  ).toBe(true);
+  await review.screenshot({ path: info.outputPath("word-review-ar-320-200.png") });
+});
+
+test("Qur’an word review accepts only one submission when two tabs answer together", async ({ page, context }) => {
+  const now = new Date(2026, 11, 28, 13);
+  const key = "azkarapp.quran-word-reviews.v1";
+  await page.clock.setFixedTime(now);
+  await enter(page);
+  await page.evaluate(() => {
+    localStorage.setItem(
+      "azkarapp.quran-word-quiz.v1:2026-12-27",
+      JSON.stringify({
+        verseKey: "113:3",
+        choice: 1,
+        answeredAt: new Date(2026, 11, 27, 12).getTime(),
+      }),
+    );
+  });
+  await page.reload();
+  const other = await context.newPage();
+  await other.clock.setFixedTime(now);
+  await enter(other);
+  const reviews = [page, other].map((tab) => tab.getByRole("region", { name: "Review words" }));
+  for (const [index, review] of reviews.entries()) {
+    await review.getByRole("button", { name: "Review words" }).click();
+    await review.getByRole("radio").nth(index).check();
+  }
+
+  await page.evaluate(async (key) => {
+    await new Promise<void>((ready) => {
+      void navigator.locks.request(key, async () => {
+        const release = new Promise<void>((done) => {
+          window.addEventListener("release-held-review-lock", () => done(), { once: true });
+        });
+        ready();
+        await release;
+      });
+    });
+  }, key);
+  try {
+    await Promise.all(reviews.map((review) => review.getByRole("button", { name: "Check my answer" }).click()));
+    await expect
+      .poll(() =>
+        page.evaluate(
+          async (key) => (await navigator.locks.query()).pending?.filter((lock) => lock.name === key).length,
+          key,
+        ),
+      )
+      .toBe(2);
+  } finally {
+    await page.evaluate(() => window.dispatchEvent(new Event("release-held-review-lock")));
+  }
+  await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "[]").length, key)).toBe(1);
+  await expect(other.getByRole("region", { name: "Review words" })).toBeVisible();
+});

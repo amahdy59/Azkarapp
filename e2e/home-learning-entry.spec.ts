@@ -139,3 +139,123 @@ for (const language of ["ar", "en"] as const) {
     });
   }
 }
+
+test("Home word quiz keeps the first answer across reload and opens the exact Mushaf page", async ({ page }, info) => {
+  await setupHomeBooks(page, "en", { width: 390, scale: 1, material: "solid", saved: false });
+  await page.clock.setFixedTime(new Date("2026-12-27T12:00:00Z"));
+  await page.goto("/#/home");
+  const quiz = page.getByTestId("home-quran-word-quiz");
+  await quiz.scrollIntoViewIfNeeded();
+  await expect(quiz.getByRole("heading", { name: "Qur’an word of the day" })).toBeVisible();
+  await expect(quiz.getByTestId("word-quiz-question")).toHaveText("غَاسِقٍ means?");
+  await expect(quiz.getByTestId("word-quiz-ayah-context")).toHaveAttribute("data-context-kind", "full");
+  await expect(quiz.getByTestId("word-quiz-ayah-context")).toHaveText("وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ", {
+    useInnerText: true,
+  });
+  await expectQuizPromptFitsTwoLines(page);
+  await expect(quiz.getByRole("button", { name: "Check my answer" })).toBeDisabled();
+  const choice = quiz.getByRole("radio", { name: "A cold wind" });
+  const audit = await new AxeBuilder({ page }).include('[data-testid="home-quran-word-quiz"]').analyze();
+  expect(audit.violations).toEqual([]);
+  await quiz.getByRole("radio").first().focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(quiz.getByRole("radio").nth(1)).toBeChecked();
+  await choice.focus();
+  await page.keyboard.press("Space");
+  await expect(choice).toBeChecked();
+  await page.keyboard.press("Tab");
+  await expect(quiz.getByRole("button", { name: "Check my answer" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(quiz.getByRole("heading", { name: "Meaning in this verse" })).toBeFocused();
+  await expect(quiz.getByText("You chose: A cold wind")).toBeVisible();
+  await expect(quiz.getByText("A very dark night")).toBeVisible();
+  await expect(quiz.getByTestId("word-quiz-ikhlas")).toContainText("for the sake of Allah");
+  await quiz.screenshot({ path: info.outputPath("word-quiz-en-feedback.png"), animations: "disabled" });
+
+  await page.reload();
+  await expect(quiz.getByRole("radio")).toHaveCount(0);
+  await quiz.getByRole("button", { name: "See answer" }).click();
+  await expect(quiz.getByText("You chose: A cold wind")).toBeVisible();
+  await quiz.getByRole("button", { name: "Read the verse in the Mushaf" }).click();
+  await expect(page).toHaveURL(/#\/quran\/604$/);
+  await expect(
+    page.locator('[data-playback-verse="113:3"], [data-ayah-key="113:3"][data-current-ayah-marker="true"]').first(),
+  ).toBeVisible();
+  await page.goBack();
+  await expect(quiz.getByRole("button", { name: "See answer" })).toBeVisible();
+});
+
+test("Home word quiz fits enlarged Arabic text and explains a correct answer offline", async ({ page }, info) => {
+  await setupHomeBooks(page, "ar", { width: 320, scale: 2, material: "glass", saved: false });
+  await page.clock.setFixedTime(new Date("2026-12-27T12:00:00Z"));
+  await page.goto("/#/home");
+  const quiz = page.getByTestId("home-quran-word-quiz");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "100%";
+  });
+  await quiz.scrollIntoViewIfNeeded();
+  await quiz.screenshot({ path: info.outputPath("word-quiz-ar-question.png"), animations: "disabled" });
+  const rows = quiz.locator("label");
+  expect(await rows.evaluateAll((labels) => labels.every((label) => label.getBoundingClientRect().height >= 44))).toBe(
+    true,
+  );
+  await rows.first().click();
+  await expect(quiz.getByRole("radio").first()).toBeChecked();
+  await page.mouse.move(0, 0);
+  await quiz.screenshot({ path: info.outputPath("word-quiz-ar-selected.png"), animations: "disabled" });
+  await page.setViewportSize({ width: 320, height: 1100 });
+  await page.evaluate(async () => navigator.serviceWorker.ready);
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await page.context().setOffline(true);
+  await page.reload();
+  await quiz.scrollIntoViewIfNeeded();
+  await expect(quiz.getByRole("radio")).toHaveCount(3);
+  await expect(quiz.getByTestId("word-quiz-question")).toHaveText("ما معنى غَاسِقٍ؟");
+  await expectQuizPromptFitsTwoLines(page);
+  expect(await quiz.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+  await quiz.getByRole("radio", { name: "ليل شديد الظلمة" }).check();
+  await quiz.getByRole("button", { name: "تحقّق من إجابتي" }).click();
+  await expect(quiz.getByRole("heading", { name: "إجابة صحيحة" })).toBeFocused();
+  await expect(quiz.getByTestId("word-quiz-ikhlas")).toContainText("تذكير بالإخلاص");
+});
+
+async function expectQuizPromptFitsTwoLines(page: Page) {
+  for (const id of ["word-quiz-question", "word-quiz-ayah-context"]) {
+    await expect
+      .poll(() =>
+        page.getByTestId(id).evaluate((element) => {
+          const lineHeight = Number.parseFloat(getComputedStyle(element).lineHeight);
+          return element.getBoundingClientRect().height <= lineHeight + 1;
+        }),
+      )
+      .toBe(true);
+  }
+}
+
+test("Home word quiz uses a marked excerpt on a narrow card and restores the full ayah on resize", async ({ page }) => {
+  await setupHomeBooks(page, "en", { width: 320, scale: 2, material: "glass", saved: false });
+  // Deck index 20, Al-Buruj 85:10, is the longest ayah in the initial deck.
+  await page.clock.setFixedTime(new Date("2027-01-16T12:00:00Z"));
+  await page.goto("/#/home");
+  const context = page.getByTestId("word-quiz-ayah-context");
+  await expect(context).toHaveAttribute("data-context-kind", "excerpt");
+  await expect(context.locator("strong:visible")).toHaveText("فَتَنُوا۟");
+  await expectQuizPromptFitsTwoLines(page);
+  await page.setViewportSize({ width: 320, height: 2000 });
+  await context.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  const evidence = test.info();
+  await page.getByTestId("home-quran-word-quiz").screenshot({
+    path: evidence.outputPath("word-quiz-en-ayah-excerpt.png"),
+    animations: "disabled",
+  });
+
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "100%";
+  });
+  await expect(context).toHaveAttribute("data-context-kind", "full");
+  await expect(context).toContainText("عَذَابُ ٱلْحَرِيقِ", { useInnerText: true });
+  await expectQuizPromptFitsTwoLines(page);
+});

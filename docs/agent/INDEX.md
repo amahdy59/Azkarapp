@@ -1,5 +1,17 @@
 # Agent working index
 
+## Active phase — Private vocabulary milestones
+
+The [V5 achievement brief](phases/BADGING_EXPANSION_PLAN_2026_12_27.md) links the [approved PNG artwork](visuals/art/achievement-circles.png) and the three bilingual screen samples. Use it for all in-app milestones.
+
+Start with the [consolidated development plan](WA_ZAKER_DEVELOPMENT_PLAN.md) for archive precedence, status and release order. The [Phase 2A report](reports/QURAN_WORD_REVIEW_2026_12_27_REPORT.md) covers the scheduled practice flow in Learn.
+
+The owner-requested [Phase 2B vocabulary slice](phases/VOCABULARY_MILESTONES_2026_12_27.md) integrates private practice and delayed-recall milestones in Progress. Its [report](reports/VOCABULARY_MILESTONES_2026_12_27_REPORT.md) records gates and actual bilingual screenshot evidence.
+
+## Home Qur’an word quiz — 27 December 2026
+
+[Home quiz phase](phases/HOME_QURAN_WORD_QUIZ_2026_12_27.md) covers the offline daily card and its Mushaf handoff. The [expanded badge plan](phases/BADGING_EXPANSION_PLAN_2026_12_27.md) and native prayer widgets are separate implementation phases.
+
 ## Glance visual regression — 21 December 2026
 
 [Phase 8H](phases/GLANCE_VISUAL_REGRESSION_2026_12_21.md) adds a repeatable Android widget screenshot and geometry matrix. See the [phase report](reports/ANDROID_GLANCE_VISUAL_REGRESSION_2026_12_21_REPORT.md) and [gallery](evidence/glance-8h/reference/index.html).
@@ -8,7 +20,7 @@
 
 [Phase 8G](phases/GLANCE_PICKER_PREVIEWS_2026_12_21.md) adds localized picker discovery and previews to the six isolated Glance providers. See the [verification report](reports/ANDROID_GLANCE_PICKER_PREVIEWS_2026_12_21_REPORT.md) and [evidence](evidence/glance-8g/README.md). The [master plan](phases/GLANCE_MASTER_PLAN_2026_12_21.md) retains the remaining review gates.
 
-## Active phase — Local multi-wave integration, 15 December 2026
+## Local multi-wave integration handoff, 15 December 2026
 
 [Local multi-wave integration](phases/LOCAL_INTEGRATION_2026_12_15.md) assembles Wave 1 (`fix/tajweed-v4-rendering`, `codex/r2-organization-20261214` `7a49ff1a`, and `codex/audio-player-consistency-20261215`) and Wave 2 (`codex/widget-merge-candidate-20261215` `347fe7c8`, and `feat/tajweed-learning-ux` once its `pnpm check:serial` completes) in an isolated integration worktree off `origin/main` (`7a49ff1a`), with combined verification and release-notes reconciliation prior to pushing to `origin/main`.
 

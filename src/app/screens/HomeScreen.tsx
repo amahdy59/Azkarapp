@@ -9,6 +9,7 @@ export {
   isFridayMorning,
 } from "../homeTime";
 import { displayLocationName } from "../content/prayerLocations";
+import { quranWordQuizDay } from "../content/quranWordQuizDay";
 import { lazy, Suspense, useState, useEffect, useMemo, useCallback, useRef } from "react";
 import type { LearningLanguage, LearningResourceId } from "../learning/types";
 import { scheduleIdleAfterPaint } from "../startupMaintenance";
@@ -74,6 +75,10 @@ import { NAVIGATION_FOCUS } from "../components/ui/controlStyles";
 const seenCompletions = new Set<string>();
 const HomeLearningSection = lazy(() =>
   import("./HomeLearningSection").then((module) => ({ default: module.HomeLearningSection })),
+);
+
+const HomeQuranWordQuiz = lazy(() =>
+  import("./HomeQuranWordQuiz").then((module) => ({ default: module.HomeQuranWordQuiz })),
 );
 
 type HomeActionKind = "resume" | "start" | "again";
@@ -189,6 +194,7 @@ export function HomeScreen({
   onSetRoutineMode,
   onOpenWirdBenefits,
   onOpenKhatmah,
+  onOpenQuizAyah,
   onOpenProgress,
   onOpenMore,
   onOpenQibla,
@@ -240,6 +246,7 @@ export function HomeScreen({
   onSetRoutineMode?: (categoryId: RoutineCategoryId, mode: RoutineMode) => void;
   onOpenWirdBenefits?: () => void;
   onOpenKhatmah?: () => void;
+  onOpenQuizAyah?: (page: number, verseKey: string) => void;
   onOpenProgress?: () => void;
   onOpenMore?: () => void;
   onOpenQibla?: () => void;
@@ -374,6 +381,7 @@ export function HomeScreen({
   );
 
   const todayKey = getProgressDayKey(now, progressDayStartHour);
+  const quizDay = quranWordQuizDay(now);
   // Keyed to the progress day, so the narration turns over on the same boundary
   // the routines do rather than at civil midnight.
 
@@ -1010,6 +1018,20 @@ export function HomeScreen({
                           )}
                         </div>
                       ) : null}
+                    </div>
+                  )}
+
+                  {onOpenQuizAyah && (
+                    <div className="min-w-0 md:col-span-2">
+                      <Suspense fallback={null}>
+                        <HomeQuranWordQuiz
+                          key={quizDay}
+                          day={quizDay}
+                          language={language}
+                          onGlass={homeVisualEffects}
+                          onOpenAyah={onOpenQuizAyah}
+                        />
+                      </Suspense>
                     </div>
                   )}
 

@@ -1,0 +1,632 @@
+[
+  {
+    "verseKey": "113:3",
+    "word": "غَاسِقٍ",
+    "sourceWord": "غَاسِقٍ",
+    "page": 604,
+    "options": [
+      {
+        "ar": "لَيلٍ شَدِيدِ الظُّلْمَةِ.",
+        "en": "A very dark night"
+      },
+      {
+        "ar": "ريح باردة",
+        "en": "A cold wind"
+      },
+      {
+        "ar": "ماء جارٍ",
+        "en": "Flowing water"
+      }
+    ],
+    "ayahText": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ"
+  },
+  {
+    "verseKey": "78:7",
+    "word": "أَوْتَادًۭا",
+    "sourceWord": "أَوۡتَادٗا",
+    "page": 582,
+    "options": [
+      {
+        "ar": "رَواسِيَ.",
+        "en": "Firmly anchored stakes"
+      },
+      {
+        "ar": "أبواب واسعة",
+        "en": "Wide doors"
+      },
+      {
+        "ar": "طرق بين الجبال",
+        "en": "Roads between mountains"
+      }
+    ],
+    "ayahText": "وَٱلْجِبَالَ أَوْتَادًۭا"
+  },
+  {
+    "verseKey": "78:9",
+    "word": "سُبَاتًۭا",
+    "sourceWord": "سُبَاتٗا",
+    "page": 582,
+    "options": [
+      {
+        "ar": "راحةً لأبدانِكُم.",
+        "en": "Rest for your bodies"
+      },
+      {
+        "ar": "وقت للرحيل",
+        "en": "A time for departure"
+      },
+      {
+        "ar": "ساعات للعمل",
+        "en": "Hours for work"
+      }
+    ],
+    "ayahText": "وَجَعَلْنَا نَوْمَكُمْ سُبَاتًۭا"
+  },
+  {
+    "verseKey": "78:14",
+    "word": "ثَجَّاجًۭا",
+    "sourceWord": "ثَجَّاجٗا",
+    "page": 582,
+    "options": [
+      {
+        "ar": "منصَبّاً بِكَثْرَةٍ.",
+        "en": "Pouring abundantly"
+      },
+      {
+        "ar": "متجمّعًا في برك",
+        "en": "Collecting in pools"
+      },
+      {
+        "ar": "متساقطًا في قطرات قليلة",
+        "en": "Falling in a few drops"
+      }
+    ],
+    "ayahText": "وَأَنزَلْنَا مِنَ ٱلْمُعْصِرَٰتِ مَآءًۭ ثَجَّاجًۭا"
+  },
+  {
+    "verseKey": "78:16",
+    "word": "أَلْفَافًا",
+    "sourceWord": "أَلۡفَافًا",
+    "page": 582,
+    "options": [
+      {
+        "ar": "مُلْتَفَّةً بعْضُها بِبَعْضٍ.",
+        "en": "Entwined with one another"
+      },
+      {
+        "ar": "متباعدة الأغصان",
+        "en": "With widely spaced branches"
+      },
+      {
+        "ar": "خالية من الشجر",
+        "en": "Without trees"
+      }
+    ],
+    "ayahText": "وَجَنَّـٰتٍ أَلْفَافًا"
+  },
+  {
+    "verseKey": "78:25",
+    "word": "حَمِيمًۭا",
+    "sourceWord": "حَمِيمٗا",
+    "page": 582,
+    "options": [
+      {
+        "ar": "ماءً حارّاً.",
+        "en": "Hot water"
+      },
+      {
+        "ar": "ماء بارد",
+        "en": "Cold water"
+      },
+      {
+        "ar": "عسل صافٍ",
+        "en": "Clear honey"
+      }
+    ],
+    "ayahText": "إِلَّا حَمِيمًۭا وَغَسَّاقًۭا"
+  },
+  {
+    "verseKey": "79:8",
+    "word": "وَاجِفَةٌ",
+    "sourceWord": "وَاجِفَةٌ",
+    "page": 583,
+    "options": [
+      {
+        "ar": "مُضْطَرِبَةٌ مِن شِدَّةِ الخوفِ.",
+        "en": "Trembling with intense fear"
+      },
+      {
+        "ar": "فرحة بالبشرى",
+        "en": "Glad at good news"
+      },
+      {
+        "ar": "ساكنة مطمئنة",
+        "en": "Still and at ease"
+      }
+    ],
+    "ayahText": "قُلُوبٌۭ يَوْمَئِذٍۢ وَاجِفَةٌ"
+  },
+  {
+    "verseKey": "79:23",
+    "word": "فَحَشَرَ",
+    "sourceWord": "فَحَشَرَ",
+    "page": 584,
+    "options": [
+      {
+        "ar": "فَجَمَعَ النَّاسَ.",
+        "en": "So he gathered the people"
+      },
+      {
+        "ar": "ففرّق الناس",
+        "en": "So he scattered the people"
+      },
+      {
+        "ar": "فانتظر الناس",
+        "en": "So he waited for the people"
+      }
+    ],
+    "ayahText": "فَحَشَرَ فَنَادَىٰ"
+  },
+  {
+    "verseKey": "79:32",
+    "word": "أَرْسَىٰهَا",
+    "sourceWord": "أَرۡسَىٰهَا",
+    "page": 584,
+    "options": [
+      {
+        "ar": "أَثْبتَهَا في الأرضِ.",
+        "en": "He fixed them firmly in the earth"
+      },
+      {
+        "ar": "أزالها من مكانها",
+        "en": "He removed them from their place"
+      },
+      {
+        "ar": "غطّاها بالماء",
+        "en": "He covered them with water"
+      }
+    ],
+    "ayahText": "وَٱلْجِبَالَ أَرْسَىٰهَا"
+  },
+  {
+    "verseKey": "80:38",
+    "word": "مُّسْفِرَةٌۭ",
+    "sourceWord": "مُسۡفِرَةٞ",
+    "page": 585,
+    "options": [
+      {
+        "ar": "مُسْتَنِيرةٌ.",
+        "en": "Radiant"
+      },
+      {
+        "ar": "مغطّاة بالغبار",
+        "en": "Covered in dust"
+      },
+      {
+        "ar": "عابسة",
+        "en": "Frowning"
+      }
+    ],
+    "ayahText": "وُجُوهٌۭ يَوْمَئِذٍۢ مُّسْفِرَةٌۭ"
+  },
+  {
+    "verseKey": "81:4",
+    "word": "عُطِّلَتْ",
+    "sourceWord": "عُطِّلَتۡ",
+    "page": 586,
+    "options": [
+      {
+        "ar": "تُرِكَتْ وَأُهْمِلَتْ.",
+        "en": "Left and neglected"
+      },
+      {
+        "ar": "جُمعت في مكانها",
+        "en": "Gathered in their place"
+      },
+      {
+        "ar": "أُطعمت وسُقيت",
+        "en": "Fed and given water"
+      }
+    ],
+    "ayahText": "وَإِذَا ٱلْعِشَارُ عُطِّلَتْ"
+  },
+  {
+    "verseKey": "81:10",
+    "word": "نُشِرَتْ",
+    "sourceWord": "نُشِرَتۡ",
+    "page": 586,
+    "options": [
+      {
+        "ar": "عُرِضَتْ.",
+        "en": "Laid open for display"
+      },
+      {
+        "ar": "طُويت",
+        "en": "Folded up"
+      },
+      {
+        "ar": "مُحيت",
+        "en": "Erased"
+      }
+    ],
+    "ayahText": "وَإِذَا ٱلصُّحُفُ نُشِرَتْ"
+  },
+  {
+    "verseKey": "81:11",
+    "word": "كُشِطَتْ",
+    "sourceWord": "كُشِطَتۡ",
+    "page": 586,
+    "options": [
+      {
+        "ar": "أُزِيلَتْ مِن مَكانِها.",
+        "en": "Removed from its place"
+      },
+      {
+        "ar": "أُضيئت",
+        "en": "Lit up"
+      },
+      {
+        "ar": "تزيّنت",
+        "en": "Adorned"
+      }
+    ],
+    "ayahText": "وَإِذَا ٱلسَّمَآءُ كُشِطَتْ"
+  },
+  {
+    "verseKey": "81:13",
+    "word": "أُزْلِفَتْ",
+    "sourceWord": "أُزۡلِفَتۡ",
+    "page": 586,
+    "options": [
+      {
+        "ar": "قُرِّبَتْ مِنْ أهْلِها.",
+        "en": "Brought near to its people"
+      },
+      {
+        "ar": "أُبعدت عن أهلها",
+        "en": "Moved away from its people"
+      },
+      {
+        "ar": "أُغلقت أبوابها",
+        "en": "Its doors were closed"
+      }
+    ],
+    "ayahText": "وَإِذَا ٱلْجَنَّةُ أُزْلِفَتْ"
+  },
+  {
+    "verseKey": "81:18",
+    "word": "تَنَفَّسَ",
+    "sourceWord": "تَنَفَّسَ",
+    "page": 586,
+    "options": [
+      {
+        "ar": "ظَهَرَ ضِياؤُه.",
+        "en": "Its light appeared"
+      },
+      {
+        "ar": "اشتدّ ظلامه",
+        "en": "Its darkness deepened"
+      },
+      {
+        "ar": "سكن الهواء فيه",
+        "en": "The air became still"
+      }
+    ],
+    "ayahText": "وَٱلصُّبْحِ إِذَا تَنَفَّسَ"
+  },
+  {
+    "verseKey": "81:24",
+    "word": "بِضَنِينٍۢ",
+    "sourceWord": "بِضَنِينٖ",
+    "page": 586,
+    "options": [
+      {
+        "ar": "ببَخِيلٍ.",
+        "en": "Withholding"
+      },
+      {
+        "ar": "ناسٍ",
+        "en": "Forgetful"
+      },
+      {
+        "ar": "متردّد",
+        "en": "Hesitant"
+      }
+    ],
+    "ayahText": "وَمَا هُوَ عَلَى ٱلْغَيْبِ بِضَنِينٍۢ"
+  },
+  {
+    "verseKey": "83:3",
+    "word": "يُخْسِرُونَ",
+    "sourceWord": "يُخۡسِرُونَ",
+    "page": 587,
+    "options": [
+      {
+        "ar": "يَنْقُصُونَ في المِكيالِ والمِيزانِ.",
+        "en": "They give less in measure and weight"
+      },
+      {
+        "ar": "يزيدون في الوزن",
+        "en": "They give extra weight"
+      },
+      {
+        "ar": "يتبادلون السلع",
+        "en": "They exchange goods"
+      }
+    ],
+    "ayahText": "وَإِذَا كَالُوهُمْ أَو وَّزَنُوهُمْ يُخْسِرُونَ"
+  },
+  {
+    "verseKey": "83:25",
+    "word": "رَّحِيقٍۢ",
+    "sourceWord": "رَحِيقٖ",
+    "page": 588,
+    "options": [
+      {
+        "ar": "خَمْرٍ صافِيةٍ.",
+        "en": "Clear wine"
+      },
+      {
+        "ar": "ماء مالح",
+        "en": "Salt water"
+      },
+      {
+        "ar": "لبن طازج",
+        "en": "Fresh milk"
+      }
+    ],
+    "ayahText": "يُسْقَوْنَ مِن رَّحِيقٍۢ مَّخْتُومٍ"
+  },
+  {
+    "verseKey": "84:16",
+    "word": "بِٱلشَّفَقِ",
+    "sourceWord": "بِٱلشَّفَقِ",
+    "page": 589,
+    "options": [
+      {
+        "ar": "باحْمِرارِ الأُفُقِ عِنْدَ الغُرُوب.",
+        "en": "By the red glow on the horizon at sunset"
+      },
+      {
+        "ar": "بضوء الصبح",
+        "en": "By the light of dawn"
+      },
+      {
+        "ar": "بظلّ الظهيرة",
+        "en": "By the noon shadow"
+      }
+    ],
+    "ayahText": "فَلَآ أُقْسِمُ بِٱلشَّفَقِ"
+  },
+  {
+    "verseKey": "84:18",
+    "word": "ٱتَّسَقَ",
+    "sourceWord": "ٱتَّسَقَ",
+    "page": 589,
+    "options": [
+      {
+        "ar": "تَكَامَلَ نُورُهُ.",
+        "en": "Its light became full"
+      },
+      {
+        "ar": "احتجب ضوؤه",
+        "en": "Its light was hidden"
+      },
+      {
+        "ar": "بدأ ضوؤه يظهر",
+        "en": "Its light began to appear"
+      }
+    ],
+    "ayahText": "وَٱلْقَمَرِ إِذَا ٱتَّسَقَ"
+  },
+  {
+    "verseKey": "85:10",
+    "word": "فَتَنُوا۟",
+    "sourceWord": "فَتَنُواْ",
+    "page": 590,
+    "options": [
+      {
+        "ar": "حَرَّقُوا.",
+        "en": "They burned them"
+      },
+      {
+        "ar": "أطعموهم",
+        "en": "They fed them"
+      },
+      {
+        "ar": "أطلقوا سراحهم",
+        "en": "They set them free"
+      }
+    ],
+    "ayahText": "إِنَّ ٱلَّذِينَ فَتَنُوا۟ ٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ ثُمَّ لَمْ يَتُوبُوا۟ فَلَهُمْ عَذَابُ جَهَنَّمَ وَلَهُمْ عَذَابُ ٱلْحَرِيقِ"
+  },
+  {
+    "verseKey": "87:4",
+    "word": "ٱلْمَرْعَىٰ",
+    "sourceWord": "ٱلۡمَرۡعَىٰ",
+    "page": 591,
+    "options": [
+      {
+        "ar": "الكَلَأَ الأَخْضَرَ.",
+        "en": "Green pasture"
+      },
+      {
+        "ar": "تربة يابسة",
+        "en": "Dry soil"
+      },
+      {
+        "ar": "صخر صلب",
+        "en": "Solid rock"
+      }
+    ],
+    "ayahText": "وَٱلَّذِىٓ أَخْرَجَ ٱلْمَرْعَىٰ"
+  },
+  {
+    "verseKey": "88:15",
+    "word": "وَنَمَارِقُ",
+    "sourceWord": "وَنَمَارِقُ",
+    "page": 592,
+    "options": [
+      {
+        "ar": "وَوَسائِدُ ومَرافِقُ.",
+        "en": "And cushions to lean on"
+      },
+      {
+        "ar": "وأوانٍ للشرب",
+        "en": "And drinking vessels"
+      },
+      {
+        "ar": "وأبواب واسعة",
+        "en": "And wide doors"
+      }
+    ],
+    "ayahText": "وَنَمَارِقُ مَصْفُوفَةٌۭ"
+  },
+  {
+    "verseKey": "89:9",
+    "word": "جَابُوا۟",
+    "sourceWord": "جَابُواْ",
+    "page": 593,
+    "options": [
+      {
+        "ar": "قَطَعُوا.",
+        "en": "They cut through"
+      },
+      {
+        "ar": "حملوا على ظهورهم",
+        "en": "They carried on their backs"
+      },
+      {
+        "ar": "جمعوا في مكان واحد",
+        "en": "They gathered in one place"
+      }
+    ],
+    "ayahText": "وَثَمُودَ ٱلَّذِينَ جَابُوا۟ ٱلصَّخْرَ بِٱلْوَادِ"
+  },
+  {
+    "verseKey": "93:2",
+    "word": "سَجَىٰ",
+    "sourceWord": "سَجَىٰ",
+    "page": 596,
+    "options": [
+      {
+        "ar": "اشْتَدَّ ظَلامُهُ.",
+        "en": "Its darkness deepened"
+      },
+      {
+        "ar": "بدأ ضوؤه يظهر",
+        "en": "Its light began to show"
+      },
+      {
+        "ar": "اشتدّ برده",
+        "en": "Its cold grew stronger"
+      }
+    ],
+    "ayahText": "وَٱلَّيْلِ إِذَا سَجَىٰ"
+  },
+  {
+    "verseKey": "93:8",
+    "word": "عَآئِلًۭا",
+    "sourceWord": "عَآئِلٗا",
+    "page": 596,
+    "options": [
+      {
+        "ar": "فقِيراً.",
+        "en": "In need"
+      },
+      {
+        "ar": "صاحب مال كثير",
+        "en": "A wealthy person"
+      },
+      {
+        "ar": "مسافرًا بعيدًا",
+        "en": "A traveler far from home"
+      }
+    ],
+    "ayahText": "وَوَجَدَكَ عَآئِلًۭا فَأَغْنَىٰ"
+  },
+  {
+    "verseKey": "99:6",
+    "word": "أَشْتَاتًۭا",
+    "sourceWord": "أَشۡتَاتٗا",
+    "page": 599,
+    "options": [
+      {
+        "ar": "أصنافاً مُتَفَرِّقِينَ.",
+        "en": "In separate groups"
+      },
+      {
+        "ar": "في مجموعة واحدة",
+        "en": "In one group"
+      },
+      {
+        "ar": "في صفّ واحد",
+        "en": "In one line"
+      }
+    ],
+    "ayahText": "يَوْمَئِذٍۢ يَصْدُرُ ٱلنَّاسُ أَشْتَاتًۭا لِّيُرَوْا۟ أَعْمَـٰلَهُمْ"
+  },
+  {
+    "verseKey": "100:4",
+    "word": "نَقْعًۭا",
+    "sourceWord": "نَقۡعٗا",
+    "page": 599,
+    "options": [
+      {
+        "ar": "غُباراً.",
+        "en": "Dust"
+      },
+      {
+        "ar": "دخانًا",
+        "en": "Smoke"
+      },
+      {
+        "ar": "ضبابًا",
+        "en": "Fog"
+      }
+    ],
+    "ayahText": "فَأَثَرْنَ بِهِۦ نَقْعًۭا"
+  },
+  {
+    "verseKey": "105:3",
+    "word": "أَبَابِيلَ",
+    "sourceWord": "أَبَابِيلَ",
+    "page": 601,
+    "options": [
+      {
+        "ar": "في جماعاتٍ مُتَتابِعةٍ.",
+        "en": "In successive flocks"
+      },
+      {
+        "ar": "فرادى",
+        "en": "One by one"
+      },
+      {
+        "ar": "في سرب واحد",
+        "en": "In one flock"
+      }
+    ],
+    "ayahText": "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ"
+  },
+  {
+    "verseKey": "105:4",
+    "word": "سِجِّيلٍۢ",
+    "sourceWord": "سِجِّيلٖ",
+    "page": 601,
+    "options": [
+      {
+        "ar": "طِينٍ مُتَحَجِّرٍ.",
+        "en": "Hardened clay"
+      },
+      {
+        "ar": "رمل ناعم",
+        "en": "Fine sand"
+      },
+      {
+        "ar": "خشب يابس",
+        "en": "Dry wood"
+      }
+    ],
+    "ayahText": "تَرْمِيهِم بِحِجَارَةٍۢ مِّن سِجِّيلٍۢ"
+  }
+]

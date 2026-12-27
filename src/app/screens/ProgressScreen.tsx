@@ -30,6 +30,10 @@ import type { PrayerTrackingField } from "../components/PrayerTrackerCards";
 import { getProgressDayKey } from "../progress";
 import { useNow } from "../hooks/useNow";
 import { FridayProgressStats } from "../components/FridayProgressStats";
+import { readQuranWordReviewExposures } from "../learning/quranWordQuizStore";
+import { readQuranWordReviewHistory, subscribeQuranWordReviews } from "../learning/quranWordReviewStore";
+import { deriveQuranWordMilestones } from "../learning/quranWordMilestones";
+import { QuranWordMilestones } from "../components/QuranWordMilestones";
 
 import { ChevronDown, SlidersHorizontal, BarChart3, Sprout } from "../components/icons";
 import type {
@@ -44,6 +48,10 @@ import type {
   QuranWirdPlan,
   ZikrDayRecord,
 } from "../types";
+
+function readVocabularyHistory() {
+  return { practice: readQuranWordReviewExposures().durable, review: readQuranWordReviewHistory() };
+}
 
 const EMPTY_PRAYER_TRACKING: readonly PrayerTrackingRecord[] = [];
 const EMPTY_DAILY_HABITS: readonly DailyHabitCompletion[] = [];
@@ -76,6 +84,7 @@ type ProgressScreenProps = {
   onOpenFriday?: () => void;
   onOpenKhatmah?: () => void;
   onOpenHome?: () => void;
+  onOpenLearn?: () => void;
   initialPeriod?: ProgressPreset;
   onPeriodChange?: (period: ProgressPreset) => void;
   zikrHistory?: readonly ZikrDayRecord[];
@@ -83,6 +92,8 @@ type ProgressScreenProps = {
 
 export function ProgressScreen({
   occasions,
+  onOpenHome,
+  onOpenLearn,
   dailyCompletions,
   progressDayStartHour,
   calendarType: initialCalendarType,
@@ -98,6 +109,23 @@ export function ProgressScreen({
   zikrHistory = EMPTY_ZIKR_HISTORY,
 }: ProgressScreenProps) {
   const clock = useNow();
+  const [vocabularyHistory, setVocabularyHistory] = useState(readVocabularyHistory);
+  useEffect(() => {
+    const refresh = () => setVocabularyHistory(readVocabularyHistory());
+    const unsubscribe = subscribeQuranWordReviews(refresh);
+    refresh();
+    return unsubscribe;
+  }, []);
+  const vocabularyMilestones = useMemo(
+    () =>
+      deriveQuranWordMilestones(
+        vocabularyHistory.practice,
+        [...vocabularyHistory.review.durable.values()],
+        vocabularyHistory.review.saved,
+        clock,
+      ),
+    [vocabularyHistory, clock],
+  );
   const clockKey = `${progressDayStartHour}:${getProgressDayKey(clock, 0)}:${getProgressDayKey(clock, progressDayStartHour)}`;
   const dayClock = useRef({ key: clockKey, value: clock });
   if (dayClock.current.key !== clockKey) dayClock.current = { key: clockKey, value: clock };
@@ -382,6 +410,13 @@ export function ProgressScreen({
             startKey={selectedRange.startKey}
             endKey={selectedRange.endKey}
             language={language}
+          />
+          <QuranWordMilestones
+            language={language}
+            direction={direction}
+            milestones={vocabularyMilestones}
+            onPractice={onOpenHome}
+            onReview={onOpenLearn}
           />
           <ProgressDashboard
             view={view}

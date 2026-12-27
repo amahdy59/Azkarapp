@@ -1459,6 +1459,8 @@ const OWNED_STORAGE_PREFIXES = [
 
 const PRIVATE_STORAGE_PREFIXES = [
   "azkar.learning.",
+  "azkarapp.quran-word-quiz.v1:",
+  "azkarapp.quran-word-reviews.v1",
   "azkarapp.listening-bookmark.v1",
   "azkarapp.friday-dua-reading.v1",
   "azkarapp_recent_searches_",

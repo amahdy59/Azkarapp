@@ -56,6 +56,14 @@ test("falls back to a removed spec's owning feature and covers shared changes wi
   expect(selection.filters).not.toContain(`${RegExp.escape(files[0])}$`);
 });
 
+test("quiz content edits keep the Home learning browser coverage selected", () => {
+  const deck = "src/app/content/quranWordQuiz.data.json";
+  const selection = affectedBrowserSelection([deck]);
+  expect(selection.features).toEqual(["home", "learning"]);
+  expect(selects(selection, "e2e/home-learning-entry.spec.ts")).toBe(true);
+  expect(pullRequestFilters([deck]).some((filter) => filter.test("e2e/offline-core.spec.ts"))).toBe(true);
+});
+
 test("tooling, documentation and unit-only edits do not select browser suites", () => {
   expect(
     affectedBrowserSelection([
@@ -107,4 +115,19 @@ test("selects owned surfaces and their colocated unit edits while retaining shar
     "reminders",
     "settings",
   ]);
+});
+
+test("private vocabulary history and artwork retain the Progress browser regressions", () => {
+  for (const file of [
+    "src/app/components/QuranWordMilestones.tsx",
+    "src/app/learning/quranWordMilestones.ts",
+    "src/app/learning/quranWordReviewStore.ts",
+    "src/app/learning/quranWordQuizStore.ts",
+    "src/app/learning/quranWordReviewSchedule.ts",
+    "src/assets/vocabulary-pen.webp",
+  ]) {
+    const selection = affectedBrowserSelection([file]);
+    expect(selection.features).toContain("progress");
+    expect(selects(selection, "e2e/progress-vnext.spec.ts")).toBe(true);
+  }
 });

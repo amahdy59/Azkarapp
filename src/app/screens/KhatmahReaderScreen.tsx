@@ -119,6 +119,7 @@ export function KhatmahReaderScreen({
   khatmahPage,
   setKhatmahPage,
   selectedSurah,
+  initialHighlightedVerseKey,
   onSelectSurah,
   mushafTheme: initialTheme = "follow-app",
   quickShortcuts,
@@ -165,6 +166,7 @@ export function KhatmahReaderScreen({
   khatmahPage: number;
   setKhatmahPage: (page: number) => void;
   selectedSurah?: number;
+  initialHighlightedVerseKey?: string;
   onSelectSurah?: (surah: number) => void;
   mushafTheme?: MushafTheme;
   quickShortcuts?: readonly string[];
@@ -244,7 +246,7 @@ export function KhatmahReaderScreen({
     pageNumber: number;
     action?: "details" | "share";
   } | null>(null);
-  const [highlightedVerseKey, setHighlightedVerseKey] = useState<string | null>(null);
+  const [highlightedVerseKey, setHighlightedVerseKey] = useState<string | null>(initialHighlightedVerseKey ?? null);
   const ayahRequestId = useRef(0);
   const tajweedAyahs = useRef<Record<string, string>>({});
 

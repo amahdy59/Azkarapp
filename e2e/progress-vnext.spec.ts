@@ -146,3 +146,136 @@ for (const language of ["ar", "en"] as const) {
     }
   });
 }
+
+import deck from "../src/app/content/quranWordQuiz.data.json" with { type: "json" };
+
+function vocabularySeed(language: "ar" | "en") {
+  const days = ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27"];
+  const records = days.map((day) => {
+    const offset = (Date.parse(day + "T00:00:00Z") - Date.UTC(2026, 11, 27)) / 86_400_000;
+    const question = deck[((offset % deck.length) + deck.length) % deck.length]!;
+    const wordId = JSON.stringify([
+      question.verseKey,
+      question.ayahText.split(" ").indexOf(question.word),
+      question.sourceWord,
+      question.options[0]?.ar,
+      question.options[0]?.en,
+    ]);
+    const answeredAt = new Date(`${day}T12:00:00`).getTime();
+    return {
+      day,
+      wordId,
+      answer: JSON.stringify({
+        verseKey: question.verseKey,
+        choice: 0,
+        answeredAt,
+        reviewId: wordId,
+      }),
+      attempt: {
+        wordId,
+        occurrence: 1,
+        day: day.slice(0, 8) + String(Number(day.slice(8)) + 1).padStart(2, "0"),
+        answeredAt: answeredAt + 86_400_001,
+        firstAnsweredAt: answeredAt,
+        choice: 0,
+        correct: true,
+      },
+    };
+  });
+  return { language, records };
+}
+
+for (const language of ["ar", "en"] as const) {
+  for (const theme of ["light", "midnight", "glass"] as const) {
+    test(`private vocabulary milestones in ${language} ${theme} @cross-browser`, async ({ page }, info) => {
+      const fixture = vocabularySeed(language);
+      await page.clock.setFixedTime(new Date("2026-12-28T13:00:00"));
+      await page.addInitScript(
+        ({ fixture, theme }) => {
+          localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+          localStorage.setItem(
+            "azkarapp.state.v1",
+            JSON.stringify({
+              settings: {
+                language: fixture.language,
+                themeMode: theme === "glass" ? "midnight" : theme,
+                appMaterial: theme === "glass" ? "glass" : "solid",
+                reduceMotion: true,
+              },
+            }),
+          );
+          for (const record of fixture.records)
+            localStorage.setItem("azkarapp.quran-word-quiz.v1:" + record.day, record.answer);
+          localStorage.setItem(
+            "azkarapp.quran-word-reviews.v1",
+            JSON.stringify(fixture.records.map((record) => record.attempt)),
+          );
+        },
+        { fixture, theme },
+      );
+      await page.goto("/#/progress/month");
+      const milestones = page.getByTestId("quran-word-milestones");
+      await expect(milestones).toBeVisible();
+      await expect(milestones.getByRole("progressbar")).toHaveCount(2);
+      for (const bar of await milestones.getByRole("progressbar").all())
+        await expect(bar).toHaveAttribute("aria-valuenow", "5");
+      await expect(milestones.getByRole("progressbar").first()).toHaveAttribute("aria-valuemax", "7");
+      await expect(milestones.getByRole("progressbar").last()).toHaveAttribute("aria-valuemax", "10");
+      for (const width of [390, 768, 1280, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.evaluate((width) => {
+          document.documentElement.style.fontSize = width === 320 ? "200%" : "100%";
+        }, width);
+        await expect.poll(() => milestones.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+        if (width === 320) {
+          // Capture scrollable enlarged content in visible pieces. A full element
+          // screenshot taller than the scrollport would include clipped pixels.
+          for (const id of ["practice", "recall"]) {
+            const row = milestones.getByTestId(`vocabulary-${id}`).locator("summary");
+            await row.evaluate((node) => {
+              const viewport = node.closest<HTMLElement>(".progress-screen")!;
+              const controls = viewport.querySelector<HTMLElement>('[data-testid="progress-sticky-controls"]')!;
+              viewport.scrollTop +=
+                node.getBoundingClientRect().top - viewport.getBoundingClientRect().top - controls.clientHeight - 8;
+            });
+            await row.screenshot({ path: info.outputPath(`vocabulary-${language}-${theme}-320-${id}.png`) });
+          }
+        } else {
+          await milestones.screenshot({ path: info.outputPath(`vocabulary-${language}-${theme}-${width}.png`) });
+        }
+      }
+      await page.setViewportSize({ width: 390, height: 900 });
+      await page.evaluate(() => {
+        document.documentElement.style.fontSize = "100%";
+      });
+      const practice = milestones.getByTestId("vocabulary-practice");
+      await practice.locator("summary").focus();
+      await page.keyboard.press("Enter");
+      await expect(practice).toHaveAttribute("open", "");
+      await expect(practice).toContainText(language === "en" ? "Personal best: 5" : "أفضل سلسلة: ٥");
+      await expect(practice).toContainText(language === "en" ? "3, 5" : "٣، ٥");
+      await expect(practice.getByRole("button")).toHaveCount(1);
+      const violations = await new AxeBuilder({ page }).include('[data-testid="quran-word-milestones"]').analyze();
+      expect(violations.violations).toEqual([]);
+      await milestones.screenshot({ path: info.outputPath(`vocabulary-${language}-${theme}-details.png`) });
+      await page.context().setOffline(true);
+      await practice.getByRole("button").click();
+      await expect(page).toHaveURL(/#\/home$/);
+      await page.goto("/#/progress/month");
+      await expect(milestones).toBeVisible();
+      await milestones.getByTestId("vocabulary-recall").locator("summary").click();
+      await milestones.getByTestId("vocabulary-recall").getByRole("button").click();
+      await expect(page).toHaveURL(/#\/learn$/);
+      await page.goto("/#/progress/month");
+      await page.evaluate(() => {
+        for (const key of Object.keys(localStorage)) {
+          if (key.startsWith("azkarapp.quran-word-quiz.v1:") || key === "azkarapp.quran-word-reviews.v1")
+            localStorage.removeItem(key);
+        }
+        window.dispatchEvent(new Event("azkar-private-data-cleared"));
+      });
+      await expect(milestones).toHaveCount(0);
+    });
+  }
+}
