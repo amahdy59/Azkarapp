@@ -5,6 +5,7 @@ const en = {
     reference: "{surah} · Verse {ayah}",
     check: "Check my answer",
     correct: "Correct",
+    encouragement: "Well done. Keep going, one word at a time.",
     meaning: "Meaning in this verse",
     chosen: "You chose: {answer}",
     showAnswer: "See answer",

@@ -17,6 +17,7 @@ import {
   submitQuranWordAnswer,
 } from "../learning/quranWordQuizStore";
 import type { AppLanguage } from "../types";
+import { playQuizCorrectFeedback } from "../hooks/useQuizFeedback";
 
 export function HomeQuranWordQuiz({
   day,
@@ -68,6 +69,8 @@ export function HomeQuranWordQuiz({
       if (!readQuranWordAnswer(day)) {
         focusResult.current = false;
         setShowSaveError(true);
+      } else if (selected === 0) {
+        playQuizCorrectFeedback();
       }
     } finally {
       setPending(false);
@@ -120,7 +123,7 @@ export function HomeQuranWordQuiz({
             className={onGlass ? "min-w-0 [&_strong]:text-on-media-accent" : "min-w-0 [&_strong]:text-primary"}
           >
             <legend
-              className="mx-auto max-w-full text-center text-sm font-bold leading-relaxed min-[360px]:text-lg"
+              className="mx-auto max-w-full text-center text-sm font-bold leading-relaxed min-[360px]:text-lg min-[480px]:whitespace-nowrap"
               data-testid="word-quiz-question"
             >
               {promptStart}
@@ -163,6 +166,11 @@ export function HomeQuranWordQuiz({
             >
               {t(language, answer.choice === 0 ? "wordQuiz.correct" : "wordQuiz.meaning")}
             </h3>
+            {answer.choice === 0 && (
+              <p role="status" className="text-sm font-semibold text-success">
+                {t(language, "wordQuiz.encouragement")}
+              </p>
+            )}
             <p id={`${id}-meaning`} className="break-words text-lg font-semibold leading-relaxed">
               <bdi lang="ar" className="font-bold">
                 {question.word}
