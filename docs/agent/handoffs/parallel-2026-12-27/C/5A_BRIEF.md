@@ -1,0 +1,11 @@
+# Phase 5A — commissioned offline Hadith slice
+
+Read [the implementation plan](PLAN.md) and [the reference manifest](REFERENCES.md) for the required repository guidance, source and rights records, visual references and report template.
+
+The owner commissions source, rights and bilingual verification followed by the accepted offline Hadith slice, with shared-file changes as coordinator handoffs and no push/deployment. Continue only 5A. Preserve the setup plan and inherited work.
+
+Implementation plan: acquire official Arabic/English records and versioned download metadata; compare exact Arabic projections, grades, collection references and existing accepted Nawawi explanation fields; exclude ambiguous or incomplete candidates; preserve source bytes and acceptance evidence. Build a 30-item immutable offline daily pack and pure deterministic selection. Add one Daily Learning section in Learn and a protected on-demand reading surface using existing primitives, without introducing a second router or state store. Keep route-backed exact-item entry as explicit coordinator wiring. Test source fidelity/selection, accessible reading, unavailable states, language changes, offline reuse and source/focus controls; capture bilingual actual UI evidence. Document all shared integration requests and remaining acceptance limits.
+
+Ownership extensions recorded before edits: C owns new daily-specific content/modules/components/dictionary/tests and a unique browser suite. No existing shared primitive, existing corpus, route/state entry point, test mapping or central docs will be edited. `LearnScreen.tsx` is the only planned existing application file. A protected in-Learn reading sheet works without new App props; full direct routes remain coordinator-owned. No bookmarks, completion records, milestone events or reminder behavior will be fabricated while shared integration is absent.
+
+Source review distinguishes exact provider fidelity and agent bilingual comparison from independent scholar certification. Only unambiguous provider `صحيح`/`Authentic` records with both languages are eligible. Attribution names HadeethEnc's assessment; no unnamed independent grading is claimed. Keep a versioned download's original metadata verbatim, and identify a live API snapshot separately because API responses carry no publisher version.

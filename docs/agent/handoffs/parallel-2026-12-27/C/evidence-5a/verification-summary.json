@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "browserProject": "desktop-chromium",
+  "cases": 6,
+  "results": {
+    "initial": {
+      "report": "output/parallel-c/5A/browser-report.json",
+      "stats": {
+        "startTime": "2026-12-27T21:51:26.300Z",
+        "duration": 273017.423,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    },
+    "controlSetupRetry": {
+      "report": "output/parallel-c/5A/offline-retry-report.json",
+      "stats": {
+        "startTime": "2026-12-27T21:56:57.276Z",
+        "duration": 208631.021,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    },
+    "nativeNavigationFinal": {
+      "report": "output/parallel-c/5A/offline-native-navigation-report.json",
+      "stats": {
+        "startTime": "2026-12-27T22:02:15.527Z",
+        "duration": 164404.834,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  },
+  "unitTests": {
+    "focused": 40,
+    "newYork": 40,
+    "sourceAfterRawByteAssertions": 22
+  },
+  "typecheck": "passed",
+  "browserTypes": "passed",
+  "scopedLint": "passed",
+  "scopedPrettier": "passed",
+  "sourceRecheck": "../source-reviews/5A/independent-recheck.json",
+  "completeCandidateGates": "coordinator pending; not claimed"
+}
