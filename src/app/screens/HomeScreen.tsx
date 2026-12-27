@@ -29,6 +29,7 @@ import { VisitorCount } from "../components/VisitorCount";
 import { useScrollElevation } from "../hooks/useScrollElevation";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { HomePrayerOverview, HomePrayerSummary } from "../components/HomePrayerOverview";
+import { PrayerTimetableSheet } from "../components/PrayerTimetableSheet";
 import { HomeLocationRow } from "../components/HomeLocationRow";
 import { Modal, SheetHeader } from "../components/ResponsiveSheet";
 import { useHomeLocation } from "../hooks/useHomeLocation";
@@ -340,6 +341,7 @@ export function HomeScreen({
   );
 
   const [pathSheetOpen, setPathSheetOpen] = useState(false);
+  const [prayerTimetableOpen, setPrayerTimetableOpen] = useState(false);
   /* Derived, not stored: every fact here is already a completion, a page or a
      prayer someone recorded. */
   const dailyPath = useMemo(
@@ -918,6 +920,17 @@ export function HomeScreen({
                     records={prayerTracking}
                     morningSchedule={morningPrayerSchedule}
                   />
+                  <div className="mt-2 flex justify-end px-1">
+                    <button
+                      type="button"
+                      className="min-h-11 rounded-xl px-3 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+                      data-testid="home-prayer-timetable-trigger"
+                      aria-haspopup="dialog"
+                      onClick={() => setPrayerTimetableOpen(true)}
+                    >
+                      {t(language, "home.viewPrayerTimetable")}
+                    </button>
+                  </div>
                 </section>
               </div>
             </div>
@@ -1085,6 +1098,15 @@ export function HomeScreen({
             onViewProgress={onOpenProgress}
             onClose={() => setPathSheetOpen(false)}
             onGlass={false}
+          />
+
+          <PrayerTimetableSheet
+            open={prayerTimetableOpen}
+            onClose={() => setPrayerTimetableOpen(false)}
+            date={now}
+            location={locationSettings}
+            language={language}
+            direction={direction}
           />
 
           {fridayInWindow && (
