@@ -1,0 +1,48 @@
+{
+  "candidateCommit": "a153067a583f6d0b1db6f1fe2011af1064be32ed",
+  "scope": "initial arrow-preserving zoom presentation checkpoint; later arrow-free redesign proposed separately",
+  "runs": {
+    "production": {
+      "startTime": "2026-12-27T22:18:28.188Z",
+      "duration": 467108.82700000005,
+      "expected": 26,
+      "skipped": 0,
+      "unexpected": 4,
+      "flaky": 0
+    },
+    "firefox-verified": {
+      "startTime": "2026-12-27T22:28:21.857Z",
+      "duration": 65352.087,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "chromium-verified": {
+      "startTime": "2026-12-27T22:28:46.165Z",
+      "duration": 61230.596999999994,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "distinctSuccessfulCasesAfterTargetedReruns": 30,
+  "unitTests": 5,
+  "bundleBudget": {
+    "startupGzipBytes": 581344,
+    "passed": true
+  },
+  "cssUtilitiesPassed": true,
+  "lintPassed": true,
+  "sourceTypecheckPassed": true,
+  "featureFormattingPassed": true,
+  "webkit": "not run; missing host system libraries recorded in 4B",
+  "fullQualityAndPages": "pending on coordinator assembled candidate",
+  "filesSha256": {
+    "src/app/screens/KhatmahReaderScreen.tsx": "e8c112155e34496dfc09e5e2ea16f2362f7567bf02a4976359aa7e68685d15d6",
+    "src/app/screens/ReaderScreen.tsx": "19a6048af300ccdc6f16547970fdbc7df2b5251ed6f0bb64fb8d475b853ec15d",
+    "src/app/components/reader-quiet-zoom.css": "0b2d52a0a749de87882791b62dd70488f4ce4c8fcdbfe4eee39bc4c8c862fe10",
+    "e2e/mushaf-zoom-page-navigation.spec.ts": "0fb4ae48543d2c3e8dbe7073f10afa9be797b197dda4f474d48ffe9b7802a72e"
+  }
+}
