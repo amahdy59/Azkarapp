@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>(function(d){try{if(localStorage.getItem('he-theme')==='dark'){d.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(document);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HadeethEnc.com API v1 - Encyclopedia of Translated Prophetic Hadiths</title>
+<meta name="description" content="HadeethEnc.com API v1: free JSON endpoints for languages, categories, hadith lists, hadith details and search, plus an MCP server for AI assistants. No key required.">
+<link rel="canonical" href="https://hadeethenc.com/en/api-docs">
+<meta name="theme-color" content="#55703c">        <meta name="color-scheme" content="light">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HadeethEnc.com API v1 - Encyclopedia of Translated Prophetic Hadiths">
+<meta name="twitter:description" content="HadeethEnc.com API v1: free JSON endpoints for languages, categories, hadith lists, hadith details and search, plus an MCP server for AI assistants. No key required.">
+<meta property="og:site_name" content="Encyclopedia of Translated Prophetic Hadiths">
+<meta property="og:title" content="HadeethEnc.com API v1 - Encyclopedia of Translated Prophetic Hadiths">
+<meta property="og:description" content="HadeethEnc.com API v1: free JSON endpoints for languages, categories, hadith lists, hadith details and search, plus an MCP server for AI assistants. No key required.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hadeethenc.com/en/api-docs">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://hadeethenc.com/assets_v2/images/og_new_logo.jpg">
+<meta property="og:image:alt" content="Encyclopedia of Translated Prophetic Hadiths">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="api-catalog" type="application/linkset+json" href="https://hadeethenc.com/discovery/api_catalog">
+<link rel="mcp-server-card" type="application/json" href="https://hadeethenc.com/discovery/mcp_server_card">
+<link rel="service-status" type="application/json" href="https://hadeethenc.com/discovery/health">
+<link rel="sitemap" type="application/xml" href="https://hadeethenc.com/sitemap.xml">
+<link rel="service-desc" type="application/openapi+json" href="https://hadeethenc.com/openapi.json">
+<link rel="describedby" type="text/markdown" href="https://hadeethenc.com/llms.txt">        <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hadeethenc.com/en/#organization","name":"HadeethEnc","url":"https://hadeethenc.com/","logo":{"@type":"ImageObject","url":"https://hadeethenc.com/assets_v2/images/og_new_logo.jpg"}},{"@type":"WebSite","@id":"https://hadeethenc.com/en//#website","name":"Encyclopedia of Translated Prophetic Hadiths","url":"https://hadeethenc.com/en//","inLanguage":"en","publisher":{"@id":"https://hadeethenc.com/en//#organization"},"about":{"@type":"Person","name":"Prophet Muhammad peace be upon him","alternateName":["Muhammad","محمد صلى الله عليه وسلم"]}}]}</script>
+<link rel="alternate" hreflang="ar" href="https://hadeethenc.com/ar/api-docs">
+<link rel="alternate" hreflang="en" href="https://hadeethenc.com/en/api-docs">
+<link rel="alternate" hreflang="ur" href="https://hadeethenc.com/ur/api-docs">
+<link rel="alternate" hreflang="es" href="https://hadeethenc.com/es/api-docs">
+<link rel="alternate" hreflang="id" href="https://hadeethenc.com/id/api-docs">
+<link rel="alternate" hreflang="ug" href="https://hadeethenc.com/ug/api-docs">
+<link rel="alternate" hreflang="bn" href="https://hadeethenc.com/bn/api-docs">
+<link rel="alternate" hreflang="fr" href="https://hadeethenc.com/fr/api-docs">
+<link rel="alternate" hreflang="tr" href="https://hadeethenc.com/tr/api-docs">
+<link rel="alternate" hreflang="ru" href="https://hadeethenc.com/ru/api-docs">
+<link rel="alternate" hreflang="bs" href="https://hadeethenc.com/bs/api-docs">
+<link rel="alternate" hreflang="si" href="https://hadeethenc.com/si/api-docs">
+<link rel="alternate" hreflang="hi" href="https://hadeethenc.com/hi/api-docs">
+<link rel="alternate" hreflang="zh" href="https://hadeethenc.com/zh/api-docs">
+<link rel="alternate" hreflang="fa" href="https://hadeethenc.com/fa/api-docs">
+<link rel="alternate" hreflang="vi" href="https://hadeethenc.com/vi/api-docs">
+<link rel="alternate" hreflang="tl" href="https://hadeethenc.com/tl/api-docs">
+<link rel="alternate" hreflang="ku" href="https://hadeethenc.com/ku/api-docs">
+<link rel="alternate" hreflang="ha" href="https://hadeethenc.com/ha/api-docs">
+<link rel="alternate" hreflang="pt" href="https://hadeethenc.com/pt/api-docs">
+<link rel="alternate" hreflang="ml" href="https://hadeethenc.com/ml/api-docs">
+<link rel="alternate" hreflang="te" href="https://hadeethenc.com/te/api-docs">
+<link rel="alternate" hreflang="sw" href="https://hadeethenc.com/sw/api-docs">
+<link rel="alternate" hreflang="ta" href="https://hadeethenc.com/ta/api-docs">
+<link rel="alternate" hreflang="my" href="https://hadeethenc.com/my/api-docs">
+<link rel="alternate" hreflang="th" href="https://hadeethenc.com/th/api-docs">
+<link rel="alternate" hreflang="de" href="https://hadeethenc.com/de/api-docs">
+<link rel="alternate" hreflang="ja" href="https://hadeethenc.com/ja/api-docs">
+<link rel="alternate" hreflang="ps" href="https://hadeethenc.com/ps/api-docs">
+<link rel="alternate" hreflang="as" href="https://hadeethenc.com/as/api-docs">
+<link rel="alternate" hreflang="sq" href="https://hadeethenc.com/sq/api-docs">
+<link rel="alternate" hreflang="sv" href="https://hadeethenc.com/sv/api-docs">
+<link rel="alternate" hreflang="am" href="https://hadeethenc.com/am/api-docs">
+<link rel="alternate" hreflang="nl" href="https://hadeethenc.com/nl/api-docs">
+<link rel="alternate" hreflang="gu" href="https://hadeethenc.com/gu/api-docs">
+<link rel="alternate" hreflang="ky" href="https://hadeethenc.com/ky/api-docs">
+<link rel="alternate" hreflang="ne" href="https://hadeethenc.com/ne/api-docs">
+<link rel="alternate" hreflang="yo" href="https://hadeethenc.com/yo/api-docs">
+<link rel="alternate" hreflang="lt" href="https://hadeethenc.com/lt/api-docs">
+<link rel="alternate" hreflang="prs" href="https://hadeethenc.com/prs/api-docs">
+<link rel="alternate" hreflang="sr" href="https://hadeethenc.com/sr/api-docs">
+<link rel="alternate" hreflang="so" href="https://hadeethenc.com/so/api-docs">
+<link rel="alternate" hreflang="tg" href="https://hadeethenc.com/tg/api-docs">
+<link rel="alternate" hreflang="rw" href="https://hadeethenc.com/rw/api-docs">
+<link rel="alternate" hreflang="ro" href="https://hadeethenc.com/ro/api-docs">
+<link rel="alternate" hreflang="hu" href="https://hadeethenc.com/hu/api-docs">
+<link rel="alternate" hreflang="cs" href="https://hadeethenc.com/cs/api-docs">
+<link rel="alternate" hreflang="mos" href="https://hadeethenc.com/mos/api-docs">
+<link rel="alternate" hreflang="mg" href="https://hadeethenc.com/mg/api-docs">
+<link rel="alternate" hreflang="ff" href="https://hadeethenc.com/ff/api-docs">
+<link rel="alternate" hreflang="it" href="https://hadeethenc.com/it/api-docs">
+<link rel="alternate" hreflang="om" href="https://hadeethenc.com/om/api-docs">
+<link rel="alternate" hreflang="kn" href="https://hadeethenc.com/kn/api-docs">
+<link rel="alternate" hreflang="wo" href="https://hadeethenc.com/wo/api-docs">
+<link rel="alternate" hreflang="bg" href="https://hadeethenc.com/bg/api-docs">
+<link rel="alternate" hreflang="az" href="https://hadeethenc.com/az/api-docs">
+<link rel="alternate" hreflang="el" href="https://hadeethenc.com/el/api-docs">
+<link rel="alternate" hreflang="ak" href="https://hadeethenc.com/ak/api-docs">
+<link rel="alternate" hreflang="uz" href="https://hadeethenc.com/uz/api-docs">
+<link rel="alternate" hreflang="uk" href="https://hadeethenc.com/uk/api-docs">
+<link rel="alternate" hreflang="ka" href="https://hadeethenc.com/ka/api-docs">
+<link rel="alternate" hreflang="ln" href="https://hadeethenc.com/ln/api-docs">
+<link rel="alternate" hreflang="mk" href="https://hadeethenc.com/mk/api-docs">
+<link rel="alternate" hreflang="km" href="https://hadeethenc.com/km/api-docs">
+<link rel="alternate" hreflang="bm" href="https://hadeethenc.com/bm/api-docs">
+<link rel="alternate" hreflang="pa" href="https://hadeethenc.com/pa/api-docs">
+<link rel="alternate" hreflang="mr" href="https://hadeethenc.com/mr/api-docs">
+<link rel="alternate" hreflang="da" href="https://hadeethenc.com/da/api-docs">
+<link rel="alternate" hreflang="rn" href="https://hadeethenc.com/rn/api-docs">
+<link rel="alternate" hreflang="yao" href="https://hadeethenc.com/yao/api-docs">
+<link rel="alternate" hreflang="kmr" href="https://hadeethenc.com/kmr/api-docs">
+<link rel="alternate" hreflang="ms" href="https://hadeethenc.com/ms/api-docs">
+<link rel="alternate" hreflang="x-default" href="https://hadeethenc.com/en/api-docs">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="apple-itunes-app" content="app-id=1561038652">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-25T5Z342ZD"></script>
+<script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-25T5Z342ZD');
+        </script>
+<link rel="stylesheet" href="https://hadeethenc.com/assets_v2/css/fonts.css?v=1796303247">
+<link rel="stylesheet" href="https://hadeethenc.com/assets_v2/css/base.css?v=1797861095">
+<link rel="stylesheet" href="https://hadeethenc.com/assets_v2/css/components.css?v=1797861095">
+<link rel="stylesheet" href="https://hadeethenc.com/assets_v2/css/pages/api-docs.css?v=1797861095">
+</head>
+<body class="lang-en" data-page="api">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+<div class="container site-header__bar">
+<button type="button" class="icon-btn menu-toggle only-mobile" id="side-menu_bu" aria-controls="main-menu" aria-expanded="false" aria-label="Menu">
+<svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#bars"></use></svg>
+</button>
+<a class="site-header__logo" href="https://hadeethenc.com/en/home">
+<img src="https://hadeethenc.com/assets_v2/images/new_logo_ltr.webp" alt="Encyclopedia of Translated Prophetic Hadiths" fetchpriority="high">
+</a>
+<nav class="main-nav" id="main-menu" aria-label="Main">
+<ul class="main-nav__list">
+<li><a class="main-nav__link" href="https://hadeethenc.com/en/home">Home</a></li>
+<li><a class="main-nav__link" href="https://hadeethenc.com/en/home#categories">Categories</a></li>
+<li><a class="main-nav__link" href="https://hadeethenc.com/en/home/about">About</a></li>
+<li><a class="main-nav__link" href="https://hadeethenc.com/en/api-docs" aria-current="page">Developers API</a></li>
+<li class="only-mobile"><a class="main-nav__link" href="https://play.google.com/store/apps/details?id=com.hadeethenc.app" rel="noopener"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#android"></use></svg> Android App</a></li>
+<li class="only-mobile"><a class="main-nav__link" href="https://apps.apple.com/app/id1561038652" rel="noopener"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#ios"></use></svg> iOS App</a></li>
+<li class="only-mobile"><a class="main-nav__link" href="https://hadeethenc.com/en/home/contact">Contact Us</a></li>
+</ul>
+</nav>
+<div class="site-header__actions">
+<a class="icon-btn" href="https://hadeethenc.com/en/hybrid-search" title="Search" aria-label="Search">
+<svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#search"></use></svg>
+</a>
+<button type="button" class="icon-btn theme-btn" data-theme-toggle aria-pressed="false" aria-label="Night mode" title="Night mode">
+<svg class="theme-btn__ic theme-btn__ic--moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+<svg class="theme-btn__ic theme-btn__ic--sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+</button>
+<a class="icon-btn site-header__contact" href="https://hadeethenc.com/en/home/contact" title="Contact Us" aria-label="Contact Us">
+<svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#contact"></use></svg>
+</a>
+<button type="button" class="lang-btn only-desktop" data-modal-open="langs-modal" aria-haspopup="dialog">
+<svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#earth"></use></svg><span>Language</span>
+</button>
+<button type="button" class="icon-btn only-mobile" data-modal-open="langs-modal" aria-haspopup="dialog" title="Language" aria-label="Language">
+<svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#earth"></use></svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main-content" tabindex="-1">
+<div class="print-brand print-only" aria-hidden="true">
+<img src="https://hadeethenc.com/assets_v2/images/new_logo_ltr.webp" alt="">
+<span>Encyclopedia of Translated Prophetic Hadiths</span>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://hadeethenc.com/en/api-docs#webpage","url":"https://hadeethenc.com/en/api-docs","headline":"HadeethEnc.com API v1","inLanguage":"en","isPartOf":{"@id":"https://hadeethenc.com/en//#website"},"publisher":{"@id":"https://hadeethenc.com/en//#organization"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hadeethenc.com/en/home"},{"@type":"ListItem","position":2,"name":"Developers API","item":"https://hadeethenc.com/en/api-docs"}]}]}</script><section class="page-hero content-hero apid-hero" aria-labelledby="apid-title">
+<img class="page-hero__emblem" src="https://hadeethenc.com/assets_v2/images/emblem.svg" alt="" width="260" height="260">
+<div class="container page-hero__inner">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+<ol>
+<li><a href="https://hadeethenc.com/en/home">Home</a></li>
+<li><span aria-current="page">Developers API</span></li>
+</ol>
+</nav>
+<h1 class="page-hero__title" id="apid-title">Developers API</h1>
+<p class="apid-hero__lead">A free REST / JSON API to HadeethEnc content in all its languages: languages, categories, hadeeths and search, plus an MCP server for AI assistants.</p>
+<div class="apid-hero__chips" dir="ltr">
+<span class="apid-chip"><b>v1</b> REST · JSON</span>
+<span class="apid-chip">No API key</span>
+<span class="apid-chip">CORS open</span>
+</div>
+</div>
+</section>
+<div class="container apid" dir="ltr" lang="en">
+<nav class="apid-toc" aria-label="API contents" data-apid-toc>
+<div class="apid-toc__head">
+<p class="apid-toc__title">On this page</p>
+<span class="apid-toc__progress" aria-hidden="true"><span data-apid-progress></span></span>
+</div>
+<ol class="apid-toc__list">
+<li>
+<a href="#overview" class="apid-toc__link">
+<span class="apid-toc__ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 16v-4M12 8h.01"/></svg></span>
+<span class="apid-toc__label">Overview</span>
+</a>
+</li>
+<li>
+<a href="#languages" class="apid-toc__link">
+<span class="apid-toc__ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+<span class="apid-toc__label">Languages</span>
+<span class="apid-toc__verb apid-toc__verb--get">GET</span>
+</a>
+</li>
+<li>
+<a href="#categories" class="apid-toc__link">
+<span class="apid-toc__ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 14h7v7h-7zM6.5 10v4a3 3 0 0 0 3 3H14"/></svg></span>
+<span class="apid-toc__label">Categories</span>
+<span class="apid-toc__verb apid-toc__verb--get">GET</span>
+</a>
+<ol class="apid-toc__subs">
+<li><a href="#categories-list" class="apid-toc__sub">categories/list</a></li>
+<li><a href="#categories-roots" class="apid-toc__sub">categories/roots</a></li>
+</ol>
+</li>
+<li>
+<a href="#hadeeths-list" class="apid-toc__link">
+<span class="apid-toc__ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+<span class="apid-toc__label">Hadeeths by category</span>
+<span class="apid-toc__verb apid-toc__verb--get">GET</span>
+</a>
+</li>
+<li>
+<a href="#hadeeth-one" class="apid-toc__link">
+<span class="apid-toc__ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg></span>
+<span class="apid-toc__label">One hadeeth</span>
+<span class="apid-toc__verb apid-toc__verb--get">GET</span>
+</a>
+</li>
+<li>
+<a href="#hadeeths-multiple" class="apid-toc__link">
+<span class="apid-toc__ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM3 7v13a2 2 0 0 0 2 2h10"/></svg></span>
+<span class="apid-toc__label">Multiple hadeeths</span>
+<span class="apid-toc__verb apid-toc__verb--get">GET</span>
+</a>
+</li>
+<li>
+<a href="#search" class="apid-toc__link">
+<span class="apid-toc__ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.35-4.35"/></svg></span>
+<span class="apid-toc__label">Search</span>
+<span class="apid-toc__verb apid-toc__verb--get">GET</span>
+</a>
+</li>
+<li>
+<a href="#mcp" class="apid-toc__link">
+<span class="apid-toc__ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8M4 8h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM2 14h2M20 14h2M15 13v2M9 13v2"/></svg></span>
+<span class="apid-toc__label">MCP server</span>
+<span class="apid-toc__verb apid-toc__verb--post">POST</span>
+</a>
+</li>
+</ol>
+<div class="apid-toc__foot">
+<a href="https://hadeethenc.com/openapi.json" class="apid-toc__res" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M10 13l-2 2 2 2M14 13l2 2-2 2"/></svg>openapi.json</a>
+<a href="https://hadeethenc.com/llms.txt" class="apid-toc__res" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg>llms.txt</a>
+<a href="https://hadeethenc.com/HadeethEnc.com-API-v1.postman_collection.json" class="apid-toc__res" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Postman collection</a>
+<button type="button" class="apid-toc__top" data-apid-top><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Back to top</button>
+</div>
+</nav>
+<div class="apid-docs">
+<section class="apid-card" id="overview" aria-labelledby="overview-title"><div class="apid-head"><span class="apid-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 16v-4M12 8h.01"/></svg></span><h2 class="apid-h2" id="overview-title">Overview</h2></div><p class="apid-text"><a href="https://hadeethenc.com" target="_blank" rel="noopener">HadeethEnc.com</a> is a project that aims to provide simplified explanations and clear translations of the authentic Prophetic (Prophet Muhammad ﷺ) hadeeths. Its content is available to developers through this API.</p><div class="apid-block"><h4 class="apid-label">Base URL</h4><div class="apid-code"><code class="apid-code__url">https://hadeethenc.com/api/v1</code><button type="button" class="apid-copy" data-copy="https://hadeethenc.com/api/v1"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button></div></div><dl class="apid-params"><div class="apid-param"><dt>Authentication</dt><dd>None. No API key or sign-up is needed.</dd></div><div class="apid-param"><dt>Format</dt><dd>Every endpoint answers with JSON (<code>application/json; charset=utf-8</code>). Numeric values such as ids and counts are returned as strings.</dd></div><div class="apid-param"><dt>CORS</dt><dd>Open (<code>Access-Control-Allow-Origin: *</code>): the API can be called directly from a browser.</dd></div><div class="apid-param"><dt>Languages</dt><dd>Most endpoints take a <code>language</code> ISO code. Get the valid codes from <a href="#languages">/languages</a>; <code>ar</code> is the Arabic original.</dd></div><div class="apid-param"><dt>Errors</dt><dd>Requests that find nothing answer with an HTTP error status (usually <code>404</code>) and an empty body: check the status code before parsing.</dd></div></dl><div class="apid-terms"><h4 class="apid-label">Terms of use</h4><p class="apid-text">The content of the project can be used under the following terms and conditions:</p><dl class="apid-params"><div class="apid-param"><dt>Required</dt><dd>Preserve the integrity of the translated text without any modifications that alter its intended meaning, clearly credit <b>HadeethEnc.com</b> as the source, and do not display inappropriate ads alongside the content.</dd></div><div class="apid-param"><dt>Allowed usage</dt><dd>You may download and store the content for offline usage within your applications or platforms. Commercial use in paid apps is also permitted, provided the hadeeth translations remain free to access and are not placed behind a paywall.</dd></div><div class="apid-param"><dt>Recommended</dt><dd>Display the translation version number (when applicable), retain version metadata in your files / database (if you republish the downloaded files), sync with the latest updates, and report any translation notes to HadeethEnc.com.</dd></div></dl><p class="apid-text"><b>Hint:</b> to download the whole content in different formats in all languages, use the <a href="https://hadeethenc.com/en/home#downloads" target="_blank" rel="noopener">downloads section</a>.</p></div><div class="apid-callout"><span class="apid-callout__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8M4 8h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM2 14h2M20 14h2M15 13v2M9 13v2"/></svg></span><p><b>For AI agents &amp; tools:</b> the REST API is described in an <a href="https://hadeethenc.com/openapi.json" target="_blank" rel="noopener">OpenAPI 3.1 spec (openapi.json)</a>, the APIs are listed in the <a href="https://hadeethenc.com/.well-known/api-catalog" target="_blank" rel="noopener">API catalog</a>, the site is summarised in <a href="https://hadeethenc.com/llms.txt" target="_blank" rel="noopener">llms.txt</a>, and AI assistants can connect to the <a href="#mcp">MCP server</a>. Every hadeeth page also has a Markdown version: add <code>.md</code> to its URL.</p></div></section>
+<section class="apid-card" id="languages" aria-labelledby="languages-title"><div class="apid-head"><span class="apid-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><h2 class="apid-h2" id="languages-title">Languages</h2></div><div class="apid-ep"><div class="apid-code"><span class="apid-code__verb apid-code__verb--get">GET</span><code class="apid-code__url">https://hadeethenc.com/api/v1/languages</code><button type="button" class="apid-copy" data-copy="https://hadeethenc.com/api/v1/languages"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button></div><p class="apid-text">Lists all available languages of HadeethEnc.com with their ISO codes and native names.</p><div class="apid-block"><h4 class="apid-label">Response</h4><p class="apid-text">JSON array of <code>{"code", "native"}</code> objects.</p><details class="apid-snap"><summary>Sample response</summary><p class="apid-meta">GET /api/v1/languages · 200 OK · shortened</p><div class="apid-pre"><button type="button" class="apid-copy" data-copy="[
+{ &quot;code&quot;: &quot;ar&quot;, &quot;native&quot;: &quot;عربي&quot; },
+{ &quot;code&quot;: &quot;en&quot;, &quot;native&quot;: &quot;English&quot; },
+{ &quot;code&quot;: &quot;fr&quot;, &quot;native&quot;: &quot;Français&quot; },
+{ &quot;code&quot;: &quot;es&quot;, &quot;native&quot;: &quot;Español&quot; },
+{ &quot;code&quot;: &quot;tr&quot;, &quot;native&quot;: &quot;Türkçe&quot; },
+…
+]"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button><pre>[
+  { &quot;code&quot;: &quot;ar&quot;, &quot;native&quot;: &quot;عربي&quot; },
+  { &quot;code&quot;: &quot;en&quot;, &quot;native&quot;: &quot;English&quot; },
+  { &quot;code&quot;: &quot;fr&quot;, &quot;native&quot;: &quot;Français&quot; },
+  { &quot;code&quot;: &quot;es&quot;, &quot;native&quot;: &quot;Español&quot; },
+  { &quot;code&quot;: &quot;tr&quot;, &quot;native&quot;: &quot;Türkçe&quot; },
+  <span class="apid-c">…</span>
+]</pre></div></details></div><div class="apid-block"><h4 class="apid-label">Example</h4><ul class="apid-ex"><li><a href="https://hadeethenc.com/api/v1/languages" target="_blank" rel="noopener" class="apid-ex__link">/api/v1/languages</a></li></ul></div></div></section>
+<section class="apid-card" id="categories" aria-labelledby="categories-title"><div class="apid-head"><span class="apid-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 14h7v7h-7zM6.5 10v4a3 3 0 0 0 3 3H14"/></svg></span><h2 class="apid-h2" id="categories-title">Categories</h2></div><div class="apid-ep" id="categories-list"><h3 class="apid-h3">All categories</h3><div class="apid-code"><span class="apid-code__verb apid-code__verb--get">GET</span><code class="apid-code__url">https://hadeethenc.com/api/v1/categories/list/?language=<span class="apid-code__var">{language_code}</span></code><button type="button" class="apid-copy" data-copy="https://hadeethenc.com/api/v1/categories/list/?language={language_code}"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button></div><p class="apid-text">Lists all categories (main categories and their sub-categories, at every level) in a language. Build the tree with <code>parent_id</code>.</p><div class="apid-block"><h4 class="apid-label">Query parameters</h4><dl class="apid-params"><div class="apid-param"><dt><code>language</code> <span class="apid-tag apid-tag--req">required</span></dt><dd>Language ISO code.</dd></div></dl></div><div class="apid-block"><h4 class="apid-label">Response</h4><p class="apid-text">JSON array of category objects:</p><dl class="apid-params apid-params--fields"><div class="apid-param"><dt><code>id</code></dt><dd>Category id.</dd></div><div class="apid-param"><dt><code>title</code></dt><dd>Category title in the requested language.</dd></div><div class="apid-param"><dt><code>hadeeths_count</code></dt><dd>Number of hadeeths in the category.</dd></div><div class="apid-param"><dt><code>parent_id</code></dt><dd>Id of the parent category, or <code>null</code> for a main category.</dd></div></dl><ul class="apid-status"><li><code class="apid-status__code apid-status__code--4xx">404</code> empty body when the language has no categories.</li></ul><details class="apid-snap"><summary>Sample response</summary><p class="apid-meta">GET /api/v1/categories/list/?language=en · 200 OK · shortened</p><div class="apid-pre"><button type="button" class="apid-copy" data-copy="[
+{
+&quot;id&quot;: &quot;1&quot;,
+&quot;title&quot;: &quot;The Noble Qur&#039;an and Qur&#039;anic Sciences&quot;,
+&quot;hadeeths_count&quot;: &quot;81&quot;,
+&quot;parent_id&quot;: null
+},
+…
+{
+&quot;id&quot;: &quot;8&quot;,
+&quot;title&quot;: &quot;Revelation and Collection of the Qur&#039;an&quot;,
+&quot;hadeeths_count&quot;: &quot;15&quot;,
+&quot;parent_id&quot;: &quot;1&quot;
+},
+…
+]"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button><pre>[
+  {
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;title&quot;: &quot;The Noble Qur&#039;an and Qur&#039;anic Sciences&quot;,
+    &quot;hadeeths_count&quot;: &quot;81&quot;,
+    &quot;parent_id&quot;: null
+  },
+  <span class="apid-c">…</span>
+  {
+    &quot;id&quot;: &quot;8&quot;,
+    &quot;title&quot;: &quot;Revelation and Collection of the Qur&#039;an&quot;,
+    &quot;hadeeths_count&quot;: &quot;15&quot;,
+    &quot;parent_id&quot;: &quot;1&quot;
+  },
+  <span class="apid-c">…</span>
+]</pre></div></details></div><div class="apid-block"><h4 class="apid-label">Example</h4><ul class="apid-ex"><li><a href="https://hadeethenc.com/api/v1/categories/list/?language=en" target="_blank" rel="noopener" class="apid-ex__link">/api/v1/categories/list/?language=en</a></li></ul></div></div><div class="apid-ep" id="categories-roots"><h3 class="apid-h3">Main categories</h3><div class="apid-code"><span class="apid-code__verb apid-code__verb--get">GET</span><code class="apid-code__url">https://hadeethenc.com/api/v1/categories/roots/?language=<span class="apid-code__var">{language_code}</span></code><button type="button" class="apid-copy" data-copy="https://hadeethenc.com/api/v1/categories/roots/?language={language_code}"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button></div><p class="apid-text">Lists only the root (main) categories in a language.</p><div class="apid-block"><h4 class="apid-label">Query parameters</h4><dl class="apid-params"><div class="apid-param"><dt><code>language</code> <span class="apid-tag apid-tag--req">required</span></dt><dd>Language ISO code.</dd></div></dl></div><div class="apid-block"><h4 class="apid-label">Response</h4><p class="apid-text">JSON array of category objects, as in <a href="#categories-list">All categories</a>, with <code>parent_id</code> always <code>null</code>.</p><ul class="apid-status"><li><code class="apid-status__code apid-status__code--4xx">404</code> empty body when the language has no categories.</li></ul><details class="apid-snap"><summary>Sample response</summary><p class="apid-meta">GET /api/v1/categories/roots/?language=en · 200 OK · shortened</p><div class="apid-pre"><button type="button" class="apid-copy" data-copy="[
+{ &quot;id&quot;: &quot;1&quot;, &quot;title&quot;: &quot;The Noble Qur&#039;an and Qur&#039;anic Sciences&quot;, &quot;hadeeths_count&quot;: &quot;81&quot;, &quot;parent_id&quot;: null },
+{ &quot;id&quot;: &quot;2&quot;, &quot;title&quot;: &quot;The Hadith and Hadith Sciences&quot;, &quot;hadeeths_count&quot;: &quot;9&quot;, &quot;parent_id&quot;: null },
+{ &quot;id&quot;: &quot;3&quot;, &quot;title&quot;: &quot;The Creed&quot;, &quot;hadeeths_count&quot;: &quot;457&quot;, &quot;parent_id&quot;: null },
+…
+]"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button><pre>[
+  { &quot;id&quot;: &quot;1&quot;, &quot;title&quot;: &quot;The Noble Qur&#039;an and Qur&#039;anic Sciences&quot;, &quot;hadeeths_count&quot;: &quot;81&quot;, &quot;parent_id&quot;: null },
+  { &quot;id&quot;: &quot;2&quot;, &quot;title&quot;: &quot;The Hadith and Hadith Sciences&quot;, &quot;hadeeths_count&quot;: &quot;9&quot;, &quot;parent_id&quot;: null },
+  { &quot;id&quot;: &quot;3&quot;, &quot;title&quot;: &quot;The Creed&quot;, &quot;hadeeths_count&quot;: &quot;457&quot;, &quot;parent_id&quot;: null },
+  <span class="apid-c">…</span>
+]</pre></div></details></div><div class="apid-block"><h4 class="apid-label">Example</h4><ul class="apid-ex"><li><a href="https://hadeethenc.com/api/v1/categories/roots/?language=en" target="_blank" rel="noopener" class="apid-ex__link">/api/v1/categories/roots/?language=en</a></li></ul></div></div></section>
+<section class="apid-card" id="hadeeths-list" aria-labelledby="hadeeths-list-title"><div class="apid-head"><span class="apid-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><h2 class="apid-h2" id="hadeeths-list-title">Hadeeths by category</h2></div><div class="apid-ep"><div class="apid-code"><span class="apid-code__verb apid-code__verb--get">GET</span><code class="apid-code__url">https://hadeethenc.com/api/v1/hadeeths/list/?language=<span class="apid-code__var">{language_code}</span>&amp;category_id=<span class="apid-code__var">{category_id}</span>&amp;page=<span class="apid-code__var">{page}</span>&amp;per_page=<span class="apid-code__var">{per_page}</span></code><button type="button" class="apid-copy" data-copy="https://hadeethenc.com/api/v1/hadeeths/list/?language={language_code}&amp;category_id={category_id}&amp;page={page}&amp;per_page={per_page}"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button></div><p class="apid-text">Lists the hadeeths of a category (including those of its sub-categories) that are available in a language, page by page. Each item holds the basic information of a hadeeth; get the full details with <a href="#hadeeth-one">/hadeeths/one</a>.</p><div class="apid-block"><h4 class="apid-label">Query parameters</h4><dl class="apid-params"><div class="apid-param"><dt><code>language</code> <span class="apid-tag apid-tag--req">required</span></dt><dd>Language ISO code.</dd></div><div class="apid-param"><dt><code>category_id</code> <span class="apid-tag apid-tag--req">required</span></dt><dd>Category id, from <a href="#categories">/categories</a>.</dd></div><div class="apid-param"><dt><code>page</code> <span class="apid-tag">optional</span></dt><dd>Page number. Defaults to <b>1</b>.</dd></div><div class="apid-param"><dt><code>per_page</code> <span class="apid-tag">optional</span></dt><dd>Hadeeths per page. Defaults to <b>20</b>.</dd></div></dl></div><div class="apid-block"><h4 class="apid-label">Response</h4><p class="apid-text">JSON object with two members: <code>data</code>, an array of <code>{"id", "title", "translations"}</code> objects, and <code>meta</code>, the pagination data (<code>current_page</code>, <code>last_page</code>, <code>total_items</code>, <code>per_page</code>).</p><ul class="apid-status"><li><code class="apid-status__code apid-status__code--4xx">404</code> empty body when the category has no hadeeths in that language.</li></ul><details class="apid-snap"><summary>Sample response</summary><p class="apid-meta">GET /api/v1/hadeeths/list/?language=en&amp;category_id=1&amp;page=1&amp;per_page=20 · 200 OK · first item shown</p><div class="apid-pre"><button type="button" class="apid-copy" data-copy="{
+&quot;data&quot;: [
+{
+&quot;id&quot;: &quot;5907&quot;,
+&quot;title&quot;: &quot;Keep on reciting this Qur&#039;an, for by the One in Whose Hand my soul is, the Qur&#039;an slips away from memory faster than camels escaping their tying ropes&quot;,
+&quot;translations&quot;: [&quot;ar&quot;, &quot;bn&quot;, &quot;bs&quot;, &quot;en&quot;, &quot;es&quot;, &quot;fa&quot;, &quot;id&quot;, &quot;ru&quot;, &quot;tl&quot;, &quot;tr&quot;, &quot;ur&quot;, &quot;zh&quot;, &quot;hi&quot;, …]
+},
+…
+],
+&quot;meta&quot;: {
+&quot;current_page&quot;: &quot;1&quot;,
+&quot;last_page&quot;: 5,
+&quot;total_items&quot;: 81,
+&quot;per_page&quot;: &quot;20&quot;
+}
+}"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button><pre>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;5907&quot;,
+      &quot;title&quot;: &quot;Keep on reciting this Qur&#039;an, for by the One in Whose Hand my soul is, the Qur&#039;an slips away from memory faster than camels escaping their tying ropes&quot;,
+      &quot;translations&quot;: [&quot;ar&quot;, &quot;bn&quot;, &quot;bs&quot;, &quot;en&quot;, &quot;es&quot;, &quot;fa&quot;, &quot;id&quot;, &quot;ru&quot;, &quot;tl&quot;, &quot;tr&quot;, &quot;ur&quot;, &quot;zh&quot;, &quot;hi&quot;, <span class="apid-c">…</span>]
+    },
+    <span class="apid-c">…</span>
+  ],
+  &quot;meta&quot;: {
+    &quot;current_page&quot;: &quot;1&quot;,
+    &quot;last_page&quot;: 5,
+    &quot;total_items&quot;: 81,
+    &quot;per_page&quot;: &quot;20&quot;
+  }
+}</pre></div></details></div><div class="apid-block"><h4 class="apid-label">Examples</h4><ul class="apid-ex"><li><a href="https://hadeethenc.com/api/v1/hadeeths/list/?language=en&amp;category_id=1&amp;page=1&amp;per_page=20" target="_blank" rel="noopener" class="apid-ex__link">/api/v1/hadeeths/list/?language=en&amp;category_id=1&amp;page=1&amp;per_page=20</a></li><li><a href="https://hadeethenc.com/api/v1/hadeeths/list/?language=ar&amp;category_id=3" target="_blank" rel="noopener" class="apid-ex__link">/api/v1/hadeeths/list/?language=ar&amp;category_id=3</a> <span class="apid-ex__note">(Arabic, first page of 20)</span></li></ul></div></div></section>
+<section class="apid-card" id="hadeeth-one" aria-labelledby="hadeeth-one-title"><div class="apid-head"><span class="apid-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg></span><h2 class="apid-h2" id="hadeeth-one-title">One hadeeth</h2></div><div class="apid-ep"><div class="apid-code"><span class="apid-code__verb apid-code__verb--get">GET</span><code class="apid-code__url">https://hadeethenc.com/api/v1/hadeeths/one/?id=<span class="apid-code__var">{hadeeth_id}</span>&amp;language=<span class="apid-code__var">{language_code}</span></code><button type="button" class="apid-copy" data-copy="https://hadeethenc.com/api/v1/hadeeths/one/?id={hadeeth_id}&amp;language={language_code}"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button></div><p class="apid-text">Gets the details of one hadeeth in a language. The response depends on the language: in <b>Arabic</b> it holds every part of the hadeeth (title, text, explanation, benefits, word meanings and references); in a <b>translation</b> it holds the translated parts (title, text, explanation and, when translated, benefits) followed by the Arabic original of each part. References and word meanings are not translated.</p><div class="apid-block"><h4 class="apid-label">Query parameters</h4><dl class="apid-params"><div class="apid-param"><dt><code>id</code> <span class="apid-tag apid-tag--req">required</span></dt><dd>Hadeeth id.</dd></div><div class="apid-param"><dt><code>language</code> <span class="apid-tag">optional</span></dt><dd>Language ISO code. Defaults to <b>ar</b>.</dd></div></dl></div><div class="apid-block"><h4 class="apid-label">Response</h4><p class="apid-text">JSON object:</p><dl class="apid-params apid-params--fields"><div class="apid-param"><dt><code>id</code></dt><dd>Hadeeth id (string).</dd></div><div class="apid-param"><dt><code>title</code></dt><dd>Short title of the hadeeth.</dd></div><div class="apid-param"><dt><code>hadeeth</code></dt><dd>Full hadeeth text (matn), including its introduction.</dd></div><div class="apid-param"><dt><code>hadeeth_intro</code></dt><dd>Only when the text has an introduction (the chain / narrator part before the Prophet's words): that introduction.</dd></div><div class="apid-param"><dt><code>attribution</code></dt><dd>Who reported it, e.g. "Agreed upon" / "متفق عليه".</dd></div><div class="apid-param"><dt><code>grade</code></dt><dd>Authenticity grade, e.g. "Authentic" / "صحيح".</dd></div><div class="apid-param"><dt><code>explanation</code></dt><dd>Simplified explanation (sharh).</dd></div><div class="apid-param"><dt><code>hints</code></dt><dd>Array of benefits drawn from the hadeeth (fawaed). May be empty when not translated.</dd></div><div class="apid-param"><dt><code>categories</code></dt><dd>Array of category ids the hadeeth belongs to.</dd></div><div class="apid-param"><dt><code>translations</code></dt><dd>Array of language ISO codes the hadeeth is available in.</dd></div><div class="apid-param"><dt><code>words_meanings</code></dt><dd><b>Arabic only.</b> Array of <code>{"word", "meaning"}</code> objects; may be empty.</dd></div><div class="apid-param"><dt><code>reference</code></dt><dd><b>Arabic only.</b> Sources, one per line.</dd></div><div class="apid-param"><dt><code>hadeeth_ar, hadeeth_intro_ar, explanation_ar, hints_ar, words_meanings_ar, attribution_ar, grade_ar</code></dt><dd><b>Translations only.</b> The Arabic original of the same parts, so a translated hadeeth can be shown alongside its Arabic text.</dd></div></dl><ul class="apid-status"><li><code class="apid-status__code apid-status__code--4xx">404</code> empty body when the id does not exist or the hadeeth is not translated into that language (see its <code>translations</code>).</li></ul><details class="apid-snap"><summary>Sample responses</summary><p class="apid-meta">GET /api/v1/hadeeths/one/?id=2962&amp;language=ar · 200 OK · shortened</p><div class="apid-pre"><button type="button" class="apid-copy" data-copy="{
+&quot;id&quot;: &quot;2962&quot;,
+&quot;title&quot;: &quot;أول ما يقضى بين الناس يوم القيامة في الدماء&quot;,
+&quot;hadeeth&quot;: &quot;عَنْ عَبْدِ اللهِ بنِ مَسْعُودٍ رضي الله عنه قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «أَوَّلُ مَا يُقْضَى بَيْنَ النَّاسِ يَوْمَ الْقِيَامَةِ فِي الدِّمَاءِ».&quot;,
+&quot;attribution&quot;: &quot;متفق عليه&quot;,
+&quot;grade&quot;: &quot;صحيح&quot;,
+&quot;explanation&quot;: &quot;ذَكَرَ النبيُّ صلى الله عليه وسلم أنَّ أوَّلَ ما يُحْكَمُ بين الناس في ظُلمِ بعضِهم بعضًا يومَ القيامة: في الدماء، كالقتل والجروح.&quot;,
+&quot;hints&quot;: [
+&quot;عِظَمُ أمر الدِّماء، فإنَّ البَدَاءةَ تكونُ بالأهم.&quot;,
+…
+],
+&quot;categories&quot;: [&quot;85&quot;, &quot;219&quot;],
+&quot;translations&quot;: [&quot;ar&quot;, &quot;bn&quot;, &quot;bs&quot;, &quot;en&quot;, &quot;es&quot;, &quot;fa&quot;, &quot;id&quot;, &quot;ru&quot;, &quot;tl&quot;, &quot;tr&quot;, &quot;ur&quot;, &quot;zh&quot;, &quot;hi&quot;, …],
+&quot;hadeeth_intro&quot;: &quot;عَنْ عَبْدِ اللهِ بنِ مَسْعُودٍ رضي الله عنه قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ:&quot;,
+&quot;words_meanings&quot;: [],
+&quot;reference&quot;: &quot;صحيح البخاري (9/ 2) (6864).\nصحيح مسلم (3/ 1304) (1678).\n…&quot;
+}"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button><pre>{
+  &quot;id&quot;: &quot;2962&quot;,
+  &quot;title&quot;: &quot;أول ما يقضى بين الناس يوم القيامة في الدماء&quot;,
+  &quot;hadeeth&quot;: &quot;عَنْ عَبْدِ اللهِ بنِ مَسْعُودٍ رضي الله عنه قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «أَوَّلُ مَا يُقْضَى بَيْنَ النَّاسِ يَوْمَ الْقِيَامَةِ فِي الدِّمَاءِ».&quot;,
+  &quot;attribution&quot;: &quot;متفق عليه&quot;,
+  &quot;grade&quot;: &quot;صحيح&quot;,
+  &quot;explanation&quot;: &quot;ذَكَرَ النبيُّ صلى الله عليه وسلم أنَّ أوَّلَ ما يُحْكَمُ بين الناس في ظُلمِ بعضِهم بعضًا يومَ القيامة: في الدماء، كالقتل والجروح.&quot;,
+  &quot;hints&quot;: [
+    &quot;عِظَمُ أمر الدِّماء، فإنَّ البَدَاءةَ تكونُ بالأهم.&quot;,
+    <span class="apid-c">…</span>
+  ],
+  &quot;categories&quot;: [&quot;85&quot;, &quot;219&quot;],
+  &quot;translations&quot;: [&quot;ar&quot;, &quot;bn&quot;, &quot;bs&quot;, &quot;en&quot;, &quot;es&quot;, &quot;fa&quot;, &quot;id&quot;, &quot;ru&quot;, &quot;tl&quot;, &quot;tr&quot;, &quot;ur&quot;, &quot;zh&quot;, &quot;hi&quot;, <span class="apid-c">…</span>],
+  &quot;hadeeth_intro&quot;: &quot;عَنْ عَبْدِ اللهِ بنِ مَسْعُودٍ رضي الله عنه قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ:&quot;,
+  &quot;words_meanings&quot;: [],
+  &quot;reference&quot;: &quot;صحيح البخاري (9/ 2) (6864).\nصحيح مسلم (3/ 1304) (1678).\n<span class="apid-c">…</span>&quot;
+}</pre></div><p class="apid-meta">GET /api/v1/hadeeths/one/?id=2962&amp;language=en · 200 OK · shortened</p><div class="apid-pre"><button type="button" class="apid-copy" data-copy="{
+&quot;id&quot;: &quot;2962&quot;,
+&quot;title&quot;: &quot;The first cases to be settled among people on the Day of Judgement will be the cases of blood (homicide)&quot;,
+&quot;hadeeth&quot;: &quot;‘Abdullah ibn Mas‘ūd (may Allah be pleased with him) reported that the Messenger of Allah (may Allah&#039;s peace and blessings be upon him) said: \&quot;The first cases to be settled among people on the Day of Judgement will be the cases of blood (homicide).\&quot;&quot;,
+&quot;attribution&quot;: &quot;Agreed upon&quot;,
+&quot;grade&quot;: &quot;Authentic&quot;,
+&quot;explanation&quot;: &quot;The Prophet (may Allah&#039;s peace and blessings be upon him) mentioned that the first cases to be settled on the Day of Judgment, regarding the injustices committed among people, would be the cases of blood like homicide and the infliction of wounds.&quot;,
+&quot;hints&quot;: [
+&quot;The significance of the cases of blood, for what is most important always comes first.&quot;,
+…
+],
+&quot;categories&quot;: [&quot;85&quot;, &quot;219&quot;],
+&quot;translations&quot;: [&quot;ar&quot;, &quot;bn&quot;, &quot;bs&quot;, &quot;en&quot;, &quot;es&quot;, &quot;fa&quot;, &quot;id&quot;, &quot;ru&quot;, &quot;tl&quot;, &quot;tr&quot;, &quot;ur&quot;, &quot;zh&quot;, &quot;hi&quot;, …],
+&quot;hadeeth_intro&quot;: &quot;‘Abdullah ibn Mas‘ūd (may Allah be pleased with him) reported that the Messenger of Allah (may Allah&#039;s peace and blessings be upon him) said:&quot;,
+&quot;hadeeth_ar&quot;: &quot;عَنْ عَبْدِ اللهِ بنِ مَسْعُودٍ رضي الله عنه …&quot;,
+&quot;hadeeth_intro_ar&quot;: &quot;…&quot;,
+&quot;explanation_ar&quot;: &quot;…&quot;,
+&quot;hints_ar&quot;: [ … ],
+&quot;words_meanings_ar&quot;: [],
+&quot;attribution_ar&quot;: &quot;متفق عليه&quot;,
+&quot;grade_ar&quot;: &quot;صحيح&quot;
+}"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button><pre>{
+  &quot;id&quot;: &quot;2962&quot;,
+  &quot;title&quot;: &quot;The first cases to be settled among people on the Day of Judgement will be the cases of blood (homicide)&quot;,
+  &quot;hadeeth&quot;: &quot;‘Abdullah ibn Mas‘ūd (may Allah be pleased with him) reported that the Messenger of Allah (may Allah&#039;s peace and blessings be upon him) said: \&quot;The first cases to be settled among people on the Day of Judgement will be the cases of blood (homicide).\&quot;&quot;,
+  &quot;attribution&quot;: &quot;Agreed upon&quot;,
+  &quot;grade&quot;: &quot;Authentic&quot;,
+  &quot;explanation&quot;: &quot;The Prophet (may Allah&#039;s peace and blessings be upon him) mentioned that the first cases to be settled on the Day of Judgment, regarding the injustices committed among people, would be the cases of blood like homicide and the infliction of wounds.&quot;,
+  &quot;hints&quot;: [
+    &quot;The significance of the cases of blood, for what is most important always comes first.&quot;,
+    <span class="apid-c">…</span>
+  ],
+  &quot;categories&quot;: [&quot;85&quot;, &quot;219&quot;],
+  &quot;translations&quot;: [&quot;ar&quot;, &quot;bn&quot;, &quot;bs&quot;, &quot;en&quot;, &quot;es&quot;, &quot;fa&quot;, &quot;id&quot;, &quot;ru&quot;, &quot;tl&quot;, &quot;tr&quot;, &quot;ur&quot;, &quot;zh&quot;, &quot;hi&quot;, <span class="apid-c">…</span>],
+  &quot;hadeeth_intro&quot;: &quot;‘Abdullah ibn Mas‘ūd (may Allah be pleased with him) reported that the Messenger of Allah (may Allah&#039;s peace and blessings be upon him) said:&quot;,
+  &quot;hadeeth_ar&quot;: &quot;عَنْ عَبْدِ اللهِ بنِ مَسْعُودٍ رضي الله عنه <span class="apid-c">…</span>&quot;,
+  &quot;hadeeth_intro_ar&quot;: &quot;<span class="apid-c">…</span>&quot;,
+  &quot;explanation_ar&quot;: &quot;<span class="apid-c">…</span>&quot;,
+  &quot;hints_ar&quot;: [ <span class="apid-c">…</span> ],
+  &quot;words_meanings_ar&quot;: [],
+  &quot;attribution_ar&quot;: &quot;متفق عليه&quot;,
+  &quot;grade_ar&quot;: &quot;صحيح&quot;
+}</pre></div><p class="apid-meta">words_meanings item · from GET /api/v1/hadeeths/one/?id=2750&amp;language=ar</p><div class="apid-pre"><button type="button" class="apid-copy" data-copy="&quot;words_meanings&quot;: [
+{
+&quot;word&quot;: &quot;حجة الوداع&quot;,
+&quot;meaning&quot;: &quot;سُمِّيَتْ حَجَّة الْوَدَاع؛ لِأَنَّهُ -عليه الصلاة والسلام- وَدَّعَ النَّاس لما خَطَبَهُم في عرفة.&quot;
+}
+]"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button><pre>&quot;words_meanings&quot;: [
+  {
+    &quot;word&quot;: &quot;حجة الوداع&quot;,
+    &quot;meaning&quot;: &quot;سُمِّيَتْ حَجَّة الْوَدَاع؛ لِأَنَّهُ -عليه الصلاة والسلام- وَدَّعَ النَّاس لما خَطَبَهُم في عرفة.&quot;
+  }
+]</pre></div></details></div><div class="apid-block"><h4 class="apid-label">Examples</h4><ul class="apid-ex"><li><a href="https://hadeethenc.com/api/v1/hadeeths/one/?id=2962&amp;language=ar" target="_blank" rel="noopener" class="apid-ex__link">/api/v1/hadeeths/one/?id=2962&amp;language=ar</a> <span class="apid-ex__note">(Arabic)</span></li><li><a href="https://hadeethenc.com/api/v1/hadeeths/one/?id=2962&amp;language=en" target="_blank" rel="noopener" class="apid-ex__link">/api/v1/hadeeths/one/?id=2962&amp;language=en</a> <span class="apid-ex__note">(English translation)</span></li></ul></div></div></section>
+<section class="apid-card" id="hadeeths-multiple" aria-labelledby="hadeeths-multiple-title"><div class="apid-head"><span class="apid-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM3 7v13a2 2 0 0 0 2 2h10"/></svg></span><h2 class="apid-h2" id="hadeeths-multiple-title">Multiple hadeeths</h2></div><div class="apid-ep"><div class="apid-code"><span class="apid-code__verb apid-code__verb--get">GET</span><code class="apid-code__url">https://hadeethenc.com/api/v1/hadeeths/multiple/?ids=<span class="apid-code__var">{hadeeth_id}</span>,<span class="apid-code__var">{hadeeth_id}</span>&amp;language=<span class="apid-code__var">{language_code}</span></code><button type="button" class="apid-copy" data-copy="https://hadeethenc.com/api/v1/hadeeths/multiple/?ids={hadeeth_id},{hadeeth_id}&amp;language={language_code}"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button></div><p class="apid-text">Gets the details of several hadeeths in one request. Each item is the same object as <a href="#hadeeth-one">/hadeeths/one</a> returns, so it also differs between Arabic and translations.</p><div class="apid-block"><h4 class="apid-label">Query parameters</h4><dl class="apid-params"><div class="apid-param"><dt><code>ids</code> <span class="apid-tag apid-tag--req">required</span></dt><dd>Comma-separated hadeeth ids, e.g. <code>2962,4560</code>.</dd></div><div class="apid-param"><dt><code>language</code> <span class="apid-tag">optional</span></dt><dd>Language ISO code. Defaults to <b>ar</b>.</dd></div></dl></div><div class="apid-block"><h4 class="apid-label">Response</h4><p class="apid-text">JSON array of hadeeth objects, in the order of <code>ids</code>. Ids that do not exist, or are not translated into the language, are left out (the array can be empty).</p><details class="apid-snap"><summary>Sample response</summary><p class="apid-meta">GET /api/v1/hadeeths/multiple/?ids=2962,4560&amp;language=en · 200 OK · shortened</p><div class="apid-pre"><button type="button" class="apid-copy" data-copy="[
+{
+&quot;id&quot;: &quot;2962&quot;,
+&quot;title&quot;: &quot;The first cases to be settled among people on the Day of Judgement will be the cases of blood (homicide)&quot;,
+…
+},
+{
+&quot;id&quot;: &quot;4560&quot;,
+&quot;title&quot;: &quot;Verily, the reward of deeds depends on the intentions, and each person will be rewarded according to what he intended&quot;,
+…
+}
+]"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button><pre>[
+  {
+    &quot;id&quot;: &quot;2962&quot;,
+    &quot;title&quot;: &quot;The first cases to be settled among people on the Day of Judgement will be the cases of blood (homicide)&quot;,
+    <span class="apid-c">…</span>
+  },
+  {
+    &quot;id&quot;: &quot;4560&quot;,
+    &quot;title&quot;: &quot;Verily, the reward of deeds depends on the intentions, and each person will be rewarded according to what he intended&quot;,
+    <span class="apid-c">…</span>
+  }
+]</pre></div></details></div><div class="apid-block"><h4 class="apid-label">Examples</h4><ul class="apid-ex"><li><a href="https://hadeethenc.com/api/v1/hadeeths/multiple/?ids=2962,4560&amp;language=ar" target="_blank" rel="noopener" class="apid-ex__link">/api/v1/hadeeths/multiple/?ids=2962,4560&amp;language=ar</a> <span class="apid-ex__note">(Arabic)</span></li><li><a href="https://hadeethenc.com/api/v1/hadeeths/multiple/?ids=2962,4560&amp;language=en" target="_blank" rel="noopener" class="apid-ex__link">/api/v1/hadeeths/multiple/?ids=2962,4560&amp;language=en</a> <span class="apid-ex__note">(English translation)</span></li></ul></div></div></section>
+<section class="apid-card" id="search" aria-labelledby="search-title"><div class="apid-head"><span class="apid-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.35-4.35"/></svg></span><h2 class="apid-h2" id="search-title">Search</h2></div><div class="apid-ep"><div class="apid-code"><span class="apid-code__verb apid-code__verb--get">GET</span><code class="apid-code__url">https://hadeethenc.com/api/v1/hadeeths/search/?phrase=<span class="apid-code__var">{search_phrase}</span>&amp;language=<span class="apid-code__var">{language_code}</span></code><button type="button" class="apid-copy" data-copy="https://hadeethenc.com/api/v1/hadeeths/search/?phrase={search_phrase}&amp;language={language_code}"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button></div><p class="apid-text">Searches the hadeeths of a language for a keyword or phrase. In Arabic the phrase is normalised first, so it matches with or without diacritics (tashkeel).</p><div class="apid-block"><h4 class="apid-label">Query parameters</h4><dl class="apid-params"><div class="apid-param"><dt><code>phrase</code> <span class="apid-tag apid-tag--req">required</span></dt><dd>The search phrase, 3 to 120 characters. URL-encode it.</dd></div><div class="apid-param"><dt><code>language</code> <span class="apid-tag apid-tag--req">required</span></dt><dd>Language ISO code to search in.</dd></div></dl></div><div class="apid-block"><h4 class="apid-label">Response</h4><p class="apid-text">JSON array of matching hadeeths:</p><dl class="apid-params apid-params--fields"><div class="apid-param"><dt><code>id</code></dt><dd>Hadeeth id: get its details with <a href="#hadeeth-one">/hadeeths/one</a>.</dd></div><div class="apid-param"><dt><code>title</code></dt><dd>Title of the hadeeth.</dd></div><div class="apid-param"><dt><code>hadith_text</code></dt><dd>Text of the hadeeth, without markup.</dd></div><div class="apid-param"><dt><code>hadith_text_highlights</code></dt><dd>The same text with the matched words wrapped in <code>&lt;mark&gt;</code> tags.</dd></div></dl><ul class="apid-status"><li><code class="apid-status__code apid-status__code--2xx">204</code> no content: nothing matched.</li><li><code class="apid-status__code apid-status__code--4xx">400</code> the phrase is shorter than 3 or longer than 120 characters.</li></ul><details class="apid-snap"><summary>Sample response</summary><p class="apid-meta">GET /api/v1/hadeeths/search/?phrase=النية&amp;language=ar · 200 OK · first item shown</p><div class="apid-pre"><button type="button" class="apid-copy" data-copy="[
+{
+&quot;id&quot;: &quot;4560&quot;,
+&quot;title&quot;: &quot;إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى&quot;,
+&quot;hadith_text&quot;: &quot;عن عمر بن الخطاب رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم:«إِنَّمَا الْأَعْمَالُ بِالنِّيَّةِ، وَإِنَّمَا لِامْرِئٍ مَا نَوَى، …».&quot;,
+&quot;hadith_text_highlights&quot;: &quot;عن عمر بن الخطاب رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم:«إِنَّمَا الْأَعْمَالُ &lt;mark&gt;بِالنِّيَّةِ&lt;/mark&gt;، وَإِنَّمَا لِامْرِئٍ مَا نَوَى، …».&quot;
+},
+…
+]"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button><pre>[
+  {
+    &quot;id&quot;: &quot;4560&quot;,
+    &quot;title&quot;: &quot;إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى&quot;,
+    &quot;hadith_text&quot;: &quot;عن عمر بن الخطاب رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم:«إِنَّمَا الْأَعْمَالُ بِالنِّيَّةِ، وَإِنَّمَا لِامْرِئٍ مَا نَوَى، <span class="apid-c">…</span>».&quot;,
+    &quot;hadith_text_highlights&quot;: &quot;عن عمر بن الخطاب رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم:«إِنَّمَا الْأَعْمَالُ &lt;mark&gt;بِالنِّيَّةِ&lt;/mark&gt;، وَإِنَّمَا لِامْرِئٍ مَا نَوَى، <span class="apid-c">…</span>».&quot;
+  },
+  <span class="apid-c">…</span>
+]</pre></div></details></div><div class="apid-block"><h4 class="apid-label">Examples</h4><ul class="apid-ex"><li><a href="https://hadeethenc.com/api/v1/hadeeths/search/?phrase=%D8%A7%D9%84%D9%86%D9%8A%D8%A9&amp;language=ar" target="_blank" rel="noopener" class="apid-ex__link">/api/v1/hadeeths/search/?phrase=النية&amp;language=ar</a> <span class="apid-ex__note">(Arabic)</span></li><li><a href="https://hadeethenc.com/api/v1/hadeeths/search/?phrase=intention&amp;language=en" target="_blank" rel="noopener" class="apid-ex__link">/api/v1/hadeeths/search/?phrase=intention&amp;language=en</a> <span class="apid-ex__note">(English)</span></li></ul></div></div></section>
+<section class="apid-card" id="mcp" aria-labelledby="mcp-title"><div class="apid-head"><span class="apid-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8M4 8h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM2 14h2M20 14h2M15 13v2M9 13v2"/></svg></span><h2 class="apid-h2" id="mcp-title">MCP server</h2></div><div class="apid-ep"><div class="apid-code"><span class="apid-code__verb apid-code__verb--post">POST</span><code class="apid-code__url">https://hadeethenc.com/mcp/</code><button type="button" class="apid-copy" data-copy="https://hadeethenc.com/mcp/"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button></div><p class="apid-text">A <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a> server (Streamable HTTP, stateless JSON responses) that lets AI assistants use the API as tools. Add this URL to an MCP client, or send JSON-RPC 2.0 messages to it with <code>POST</code>. Its server card is at <a href="https://hadeethenc.com/.well-known/mcp/server-card.json" target="_blank" rel="noopener">/.well-known/mcp/server-card.json</a>.</p><div class="apid-block"><h4 class="apid-label">Request headers</h4><dl class="apid-params"><div class="apid-param"><dt><code>Content-Type</code> <span class="apid-tag apid-tag--req">required</span></dt><dd><code>application/json</code></dd></div><div class="apid-param"><dt><code>Accept</code> <span class="apid-tag apid-tag--req">required</span></dt><dd><code>application/json, text/event-stream</code></dd></div><div class="apid-param"><dt><code>MCP-Protocol-Version</code> <span class="apid-tag">optional</span></dt><dd><code>2025-06-18</code></dd></div></dl></div><div class="apid-block"><h4 class="apid-label">Tools</h4><dl class="apid-params"><div class="apid-param"><dt><code>get_supported_languages</code></dt><dd>Lists supported language ISO codes and native names. Wraps <a href="#languages">/languages</a>.</dd></div><div class="apid-param"><dt><code>search_hadeeths</code></dt><dd>Searches hadeeth texts by <code>language</code> and <code>phrase</code> (3–120 characters). Wraps <a href="#search">/hadeeths/search</a>.</dd></div><div class="apid-param"><dt><code>get_hadeeth_by_id</code></dt><dd>Gets the details of one hadeeth by <code>id</code> and <code>language</code>. Wraps <a href="#hadeeth-one">/hadeeths/one</a>.</dd></div><div class="apid-param"><dt><code>get_hadeeths_by_ids</code></dt><dd>Gets the details of several hadeeths by comma-separated <code>ids</code> and <code>language</code>. Wraps <a href="#hadeeths-multiple">/hadeeths/multiple</a>.</dd></div></dl></div><div class="apid-block"><h4 class="apid-label">Request body: initialize</h4><div class="apid-pre"><button type="button" class="apid-copy" data-copy="{
+&quot;jsonrpc&quot;: &quot;2.0&quot;,
+&quot;id&quot;: 1,
+&quot;method&quot;: &quot;initialize&quot;,
+&quot;params&quot;: {
+&quot;protocolVersion&quot;: &quot;2025-06-18&quot;,
+&quot;capabilities&quot;: {},
+&quot;clientInfo&quot;: { &quot;name&quot;: &quot;my-client&quot;, &quot;version&quot;: &quot;1.0.0&quot; }
+}
+}"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button><pre>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;method&quot;: &quot;initialize&quot;,
+  &quot;params&quot;: {
+    &quot;protocolVersion&quot;: &quot;2025-06-18&quot;,
+    &quot;capabilities&quot;: {},
+    &quot;clientInfo&quot;: { &quot;name&quot;: &quot;my-client&quot;, &quot;version&quot;: &quot;1.0.0&quot; }
+  }
+}</pre></div></div><div class="apid-block"><h4 class="apid-label">Request body: call a tool</h4><div class="apid-pre"><button type="button" class="apid-copy" data-copy="{
+&quot;jsonrpc&quot;: &quot;2.0&quot;,
+&quot;id&quot;: 3,
+&quot;method&quot;: &quot;tools/call&quot;,
+&quot;params&quot;: {
+&quot;name&quot;: &quot;get_hadeeth_by_id&quot;,
+&quot;arguments&quot;: { &quot;id&quot;: &quot;2962&quot;, &quot;language&quot;: &quot;en&quot; }
+}
+}"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button><pre>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 3,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;get_hadeeth_by_id&quot;,
+    &quot;arguments&quot;: { &quot;id&quot;: &quot;2962&quot;, &quot;language&quot;: &quot;en&quot; }
+  }
+}</pre></div></div><div class="apid-block"><h4 class="apid-label">Response</h4><p class="apid-text">JSON-RPC 2.0 responses. <code>tools/list</code> describes every tool with its input schema; a tool's result is the JSON of the API endpoint it wraps.</p><details class="apid-snap"><summary>Sample response</summary><p class="apid-meta">POST /mcp/ · initialize · 200 OK</p><div class="apid-pre"><button type="button" class="apid-copy" data-copy="{
+&quot;jsonrpc&quot;: &quot;2.0&quot;,
+&quot;id&quot;: 1,
+&quot;result&quot;: {
+&quot;protocolVersion&quot;: &quot;2025-06-18&quot;,
+&quot;capabilities&quot;: { &quot;tools&quot;: {} },
+&quot;serverInfo&quot;: { &quot;name&quot;: &quot;hadeethenc-mcp&quot;, &quot;version&quot;: &quot;1.1.0&quot; },
+&quot;instructions&quot;: &quot;Use get_supported_languages to retrieve valid language ISO codes. Use search_hadeeths to find hadith IDs, then get_hadeeth_by_id or get_hadeeths_by_ids for full hadith details.&quot;
+}
+}"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#copy"></use></svg><span data-label>Copy</span></button><pre>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;result&quot;: {
+    &quot;protocolVersion&quot;: &quot;2025-06-18&quot;,
+    &quot;capabilities&quot;: { &quot;tools&quot;: {} },
+    &quot;serverInfo&quot;: { &quot;name&quot;: &quot;hadeethenc-mcp&quot;, &quot;version&quot;: &quot;1.1.0&quot; },
+    &quot;instructions&quot;: &quot;Use get_supported_languages to retrieve valid language ISO codes. Use search_hadeeths to find hadith IDs, then get_hadeeth_by_id or get_hadeeths_by_ids for full hadith details.&quot;
+  }
+}</pre></div></details></div></div></section>    </div>
+</div>
+<p class="print-source print-only" aria-hidden="true">Source: <bdi dir="ltr">https://hadeethenc.com/en/api-docs</bdi></p>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="newsletter">
+<label class="newsletter__title" for="mlist-email">Subscribe to the mailing list</label>
+<form class="newsletter__form" id="mlist-form" novalidate>
+<input type="email" id="mlist-email" name="email" placeholder="Email" autocomplete="email" required>
+<button type="submit">Registration</button>
+</form>
+</div>
+<div class="footer-grid">
+<div class="footer-col footer-col--brand">
+<img class="footer-col__logo" src="https://hadeethenc.com/assets_v2/images/new_logo_ltr.webp" alt="Encyclopedia of Translated Prophetic Hadiths" loading="lazy" decoding="async">
+<div class="store-badges">
+<a class="store-badge" href="https://play.google.com/store/apps/details?id=com.hadeethenc.app" rel="noopener">
+<svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#android"></use></svg>
+<span class="store-badge__text"><small>Get it on</small><strong>Google Play</strong></span>
+</a>
+<a class="store-badge" href="https://apps.apple.com/app/id1561038652" rel="noopener">
+<svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#ios"></use></svg>
+<span class="store-badge__text"><small>Download on the</small><strong>App Store</strong></span>
+</a>
+</div>
+</div>
+<nav class="footer-col" aria-labelledby="footer-site-title">
+<h2 class="footer-col__title" id="footer-site-title">HadeethEnc</h2>
+<ul class="footer-col__links">
+<li><a href="https://hadeethenc.com/en/home/about">About</a></li>
+<li><a href="https://hadeethenc.com/en/home/contact">Contact Us</a></li>
+<li><a href="https://hadeethenc.com/en/api-docs">Developers API</a></li>
+</ul>
+</nav>
+<nav class="footer-col" aria-labelledby="footer-related-title">
+<h2 class="footer-col__title" id="footer-related-title">Related sites</h2>
+<ul class="footer-col__links">
+<li><a href="https://quranenc.com/" target="_blank" rel="noopener">QuranEnc.com</a></li>
+<li><a href="https://terminologyenc.com/" target="_blank" rel="noopener">TerminologyEnc.com</a></li>
+<li><a href="https://islamhouse.com/" target="_blank" rel="noopener">IslamHouse.com</a></li>
+<li><a href="https://kids.islamenc.com/" target="_blank" rel="noopener">What Muslim Children Must Know</a></li>
+<li><a href="https://riyadh.islamenc.com/" target="_blank" rel="noopener">Riyadh Al-Salheen</a></li>
+<li><a href="https://byenah.com/en/" target="_blank" rel="noopener">Bayan Al-Islam</a></li>
+</ul>
+</nav>
+<div class="footer-col">
+<h2 class="footer-col__title">Follow us</h2>
+<ul class="social-grid">
+<li><a href="https://r.islamenc.com/h/en/fb" title="Facebook" aria-label="Facebook"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#facebook"></use></svg></a></li>
+<li><a href="https://r.islamenc.com/h/en/x" title="X" aria-label="X"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#twitter"></use></svg></a></li>
+<li><a href="https://r.islamenc.com/h/en/wa" title="WhatsApp" aria-label="WhatsApp"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#whatsapp"></use></svg></a></li>
+<li><a href="https://r.islamenc.com/h/en/t" title="Telegram" aria-label="Telegram"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#telegram"></use></svg></a></li>
+<li><a href="https://r.islamhouse.com/h/en/g" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#code"></use></svg></a></li>
+<li><a href="https://hadeethenc.com/app/" title="PWA" aria-label="Web app (PWA)"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#external"></use></svg></a></li>
+<li><a href="https://hadeethenc.com/en/api-docs" title="API" aria-label="API documentation"><svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#bolt"></use></svg></a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<nav aria-label="Footer links">
+<a href="https://hadeethenc.com/en/home/contact">Contact Us</a>
+<a href="https://hadeethenc.com/en/api-docs">API</a>
+</nav>
+<span dir="ltr">HadeethEnc.com &copy; 2026</span>
+</div>
+</div>
+</footer>
+<div class="modal" id="langs-modal" role="dialog" aria-modal="true" aria-labelledby="langs-modal-title" tabindex="-1" hidden>
+<div class="modal__dialog lang-modal">
+<div class="modal__head">
+<h2 class="modal__title" id="langs-modal-title">Choose a language</h2>
+<button type="button" class="close-btn" data-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
+</div>
+<div class="lang-modal__search">
+<label class="search-field" for="layout_langs_filter">
+<svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#search"></use></svg>
+<span class="visually-hidden">Search</span>
+<input type="search" id="layout_langs_filter" placeholder="Search" autocomplete="off" aria-controls="layout_langs_menu">
+</label>
+</div>
+<div class="modal__body">
+<ul class="lang-list" id="layout_langs_menu">
+<li class="lang-row">
+<a class="lang-row__link" href="/ar/api-docs" hreflang="ar" lang="ar">
+<span class="lang-code">AR</span>
+<span class="lang-row__name">العربية</span>
+<span class="lang-row__meta">
+</span>
+</a>
+</li>
+<li class="lang-row is-current">
+<a class="lang-row__link" href="/en/api-docs" hreflang="en" lang="en" aria-current="page">
+<span class="lang-code">EN</span>
+<span class="lang-row__name">English</span>
+<span class="lang-row__meta">
+<span>الإنجليزية</span>                            <svg aria-hidden="true" focusable="false"><use href="/assets_v2/images/icons.svg?v=1796561401#check"></use></svg>                        </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ur/api-docs" hreflang="ur" lang="ur">
+<span class="lang-code">UR</span>
+<span class="lang-row__name">اردو</span>
+<span class="lang-row__meta">
+<span>الأوردية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/es/api-docs" hreflang="es" lang="es">
+<span class="lang-code">ES</span>
+<span class="lang-row__name">Español</span>
+<span class="lang-row__meta">
+<span>الإسبانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/id/api-docs" hreflang="id" lang="id">
+<span class="lang-code">ID</span>
+<span class="lang-row__name">Indonesia</span>
+<span class="lang-row__meta">
+<span>الإندونيسية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ug/api-docs" hreflang="ug" lang="ug">
+<span class="lang-code">UG</span>
+<span class="lang-row__name">ئۇيغۇرچە</span>
+<span class="lang-row__meta">
+<span>الأيغورية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/bn/api-docs" hreflang="bn" lang="bn">
+<span class="lang-code">BN</span>
+<span class="lang-row__name">বাংলা</span>
+<span class="lang-row__meta">
+<span>البنغالية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/fr/api-docs" hreflang="fr" lang="fr">
+<span class="lang-code">FR</span>
+<span class="lang-row__name">Français</span>
+<span class="lang-row__meta">
+<span>الفرنسية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/tr/api-docs" hreflang="tr" lang="tr">
+<span class="lang-code">TR</span>
+<span class="lang-row__name">Türkçe</span>
+<span class="lang-row__meta">
+<span>التركية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ru/api-docs" hreflang="ru" lang="ru">
+<span class="lang-code">RU</span>
+<span class="lang-row__name">Русский</span>
+<span class="lang-row__meta">
+<span>الروسية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/bs/api-docs" hreflang="bs" lang="bs">
+<span class="lang-code">BS</span>
+<span class="lang-row__name">Bosanski</span>
+<span class="lang-row__meta">
+<span>البوسنية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/si/api-docs" hreflang="si" lang="si">
+<span class="lang-code">SI</span>
+<span class="lang-row__name">සිංහල</span>
+<span class="lang-row__meta">
+<span>السنهالية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/hi/api-docs" hreflang="hi" lang="hi">
+<span class="lang-code">HI</span>
+<span class="lang-row__name">हिन्दी</span>
+<span class="lang-row__meta">
+<span>الهندية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/zh/api-docs" hreflang="zh" lang="zh">
+<span class="lang-code">ZH</span>
+<span class="lang-row__name">中文</span>
+<span class="lang-row__meta">
+<span>الصينية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/fa/api-docs" hreflang="fa" lang="fa">
+<span class="lang-code">FA</span>
+<span class="lang-row__name">فارسی</span>
+<span class="lang-row__meta">
+<span>الفارسية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/vi/api-docs" hreflang="vi" lang="vi">
+<span class="lang-code">VI</span>
+<span class="lang-row__name">Tiếng Việt</span>
+<span class="lang-row__meta">
+<span>الفيتنامية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/tl/api-docs" hreflang="tl" lang="tl">
+<span class="lang-code">TL</span>
+<span class="lang-row__name">Tagalog</span>
+<span class="lang-row__meta">
+<span>تجالوج</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ku/api-docs" hreflang="ku" lang="ku">
+<span class="lang-code">KU</span>
+<span class="lang-row__name">Kurdî</span>
+<span class="lang-row__meta">
+<span>الكردية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ha/api-docs" hreflang="ha" lang="ha">
+<span class="lang-code">HA</span>
+<span class="lang-row__name">Hausa</span>
+<span class="lang-row__meta">
+<span>الهوسا</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/pt/api-docs" hreflang="pt" lang="pt">
+<span class="lang-code">PT</span>
+<span class="lang-row__name">Português</span>
+<span class="lang-row__meta">
+<span>البرتغالية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ml/api-docs" hreflang="ml" lang="ml">
+<span class="lang-code">ML</span>
+<span class="lang-row__name">മലയാളം</span>
+<span class="lang-row__meta">
+<span>المليالم</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/te/api-docs" hreflang="te" lang="te">
+<span class="lang-code">TE</span>
+<span class="lang-row__name">తెలుగు</span>
+<span class="lang-row__meta">
+<span>التلغو</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/sw/api-docs" hreflang="sw" lang="sw">
+<span class="lang-code">SW</span>
+<span class="lang-row__name">Kiswahili</span>
+<span class="lang-row__meta">
+<span>السواحيلية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ta/api-docs" hreflang="ta" lang="ta">
+<span class="lang-code">TA</span>
+<span class="lang-row__name">தமிழ்</span>
+<span class="lang-row__meta">
+<span>التاميلية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/my/api-docs" hreflang="my" lang="my">
+<span class="lang-code">MY</span>
+<span class="lang-row__name">မြန်မာ</span>
+<span class="lang-row__meta">
+<span>البورمية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/th/api-docs" hreflang="th" lang="th">
+<span class="lang-code">TH</span>
+<span class="lang-row__name">ไทย</span>
+<span class="lang-row__meta">
+<span>التايلندية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/de/api-docs" hreflang="de" lang="de">
+<span class="lang-code">DE</span>
+<span class="lang-row__name">Deutsch</span>
+<span class="lang-row__meta">
+<span>الألمانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ja/api-docs" hreflang="ja" lang="ja">
+<span class="lang-code">JA</span>
+<span class="lang-row__name">日本語</span>
+<span class="lang-row__meta">
+<span>اليابانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ps/api-docs" hreflang="ps" lang="ps">
+<span class="lang-code">PS</span>
+<span class="lang-row__name">پښتو</span>
+<span class="lang-row__meta">
+<span>بشتو</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/as/api-docs" hreflang="as" lang="as">
+<span class="lang-code">AS</span>
+<span class="lang-row__name">অসমীয়া</span>
+<span class="lang-row__meta">
+<span>الأسامية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/sq/api-docs" hreflang="sq" lang="sq">
+<span class="lang-code">SQ</span>
+<span class="lang-row__name">Shqip</span>
+<span class="lang-row__meta">
+<span>الألبانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/sv/api-docs" hreflang="sv" lang="sv">
+<span class="lang-code">SV</span>
+<span class="lang-row__name">Svenska</span>
+<span class="lang-row__meta">
+<span>السويدية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/am/api-docs" hreflang="am" lang="am">
+<span class="lang-code">AM</span>
+<span class="lang-row__name">አማርኛ</span>
+<span class="lang-row__meta">
+<span>الأمهرية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/nl/api-docs" hreflang="nl" lang="nl">
+<span class="lang-code">NL</span>
+<span class="lang-row__name">Nederlands</span>
+<span class="lang-row__meta">
+<span>الهولندية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/gu/api-docs" hreflang="gu" lang="gu">
+<span class="lang-code">GU</span>
+<span class="lang-row__name">ગુજરાતી</span>
+<span class="lang-row__meta">
+<span>الغوجاراتية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ky/api-docs" hreflang="ky" lang="ky">
+<span class="lang-code">KY</span>
+<span class="lang-row__name">Кыргызча</span>
+<span class="lang-row__meta">
+<span>القيرقيزية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ne/api-docs" hreflang="ne" lang="ne">
+<span class="lang-code">NE</span>
+<span class="lang-row__name">नेपाली</span>
+<span class="lang-row__meta">
+<span>النيبالية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/yo/api-docs" hreflang="yo" lang="yo">
+<span class="lang-code">YO</span>
+<span class="lang-row__name">Yorùbá</span>
+<span class="lang-row__meta">
+<span>اليوروبا</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/lt/api-docs" hreflang="lt" lang="lt">
+<span class="lang-code">LT</span>
+<span class="lang-row__name">Lietuvių</span>
+<span class="lang-row__meta">
+<span>الليتوانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/prs/api-docs" hreflang="prs" lang="prs">
+<span class="lang-code">PRS</span>
+<span class="lang-row__name">دری</span>
+<span class="lang-row__meta">
+<span>الدرية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/sr/api-docs" hreflang="sr" lang="sr">
+<span class="lang-code">SR</span>
+<span class="lang-row__name">Српски</span>
+<span class="lang-row__meta">
+<span>الصربية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/so/api-docs" hreflang="so" lang="so">
+<span class="lang-code">SO</span>
+<span class="lang-row__name">Soomaali</span>
+<span class="lang-row__meta">
+<span>الصومالية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/tg/api-docs" hreflang="tg" lang="tg">
+<span class="lang-code">TG</span>
+<span class="lang-row__name">тоҷикӣ</span>
+<span class="lang-row__meta">
+<span>الطاجيكية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/rw/api-docs" hreflang="rw" lang="rw">
+<span class="lang-code">RW</span>
+<span class="lang-row__name">Kinyarwanda</span>
+<span class="lang-row__meta">
+<span>الكينياروندا</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ro/api-docs" hreflang="ro" lang="ro">
+<span class="lang-code">RO</span>
+<span class="lang-row__name">Română</span>
+<span class="lang-row__meta">
+<span>الرومانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/hu/api-docs" hreflang="hu" lang="hu">
+<span class="lang-code">HU</span>
+<span class="lang-row__name">Magyar</span>
+<span class="lang-row__meta">
+<span>المجرية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/cs/api-docs" hreflang="cs" lang="cs">
+<span class="lang-code">CS</span>
+<span class="lang-row__name">Čeština</span>
+<span class="lang-row__meta">
+<span>التشيكية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/mos/api-docs" hreflang="mos" lang="mos">
+<span class="lang-code">MOS</span>
+<span class="lang-row__name">Moore</span>
+<span class="lang-row__meta">
+<span>الموري</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/mg/api-docs" hreflang="mg" lang="mg">
+<span class="lang-code">MG</span>
+<span class="lang-row__name">Malagasy</span>
+<span class="lang-row__meta">
+<span>المالاجاشية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ff/api-docs" hreflang="ff" lang="ff">
+<span class="lang-code">FF</span>
+<span class="lang-row__name">Fulfulde</span>
+<span class="lang-row__meta">
+<span>الفولانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/it/api-docs" hreflang="it" lang="it">
+<span class="lang-code">IT</span>
+<span class="lang-row__name">Italiano</span>
+<span class="lang-row__meta">
+<span>الإيطالية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/om/api-docs" hreflang="om" lang="om">
+<span class="lang-code">OM</span>
+<span class="lang-row__name">Oromoo</span>
+<span class="lang-row__meta">
+<span>الأورومو</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/kn/api-docs" hreflang="kn" lang="kn">
+<span class="lang-code">KN</span>
+<span class="lang-row__name">ಕನ್ನಡ</span>
+<span class="lang-row__meta">
+<span>الكانادا</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/wo/api-docs" hreflang="wo" lang="wo">
+<span class="lang-code">WO</span>
+<span class="lang-row__name">Wolof</span>
+<span class="lang-row__meta">
+<span>الولوف</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/bg/api-docs" hreflang="bg" lang="bg">
+<span class="lang-code">BG</span>
+<span class="lang-row__name">Български</span>
+<span class="lang-row__meta">
+<span>البلغارية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/az/api-docs" hreflang="az" lang="az">
+<span class="lang-code">AZ</span>
+<span class="lang-row__name">Azərbaycan</span>
+<span class="lang-row__meta">
+<span>الأذربيجانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/el/api-docs" hreflang="el" lang="el">
+<span class="lang-code">EL</span>
+<span class="lang-row__name">Ελληνικά</span>
+<span class="lang-row__meta">
+<span>اليونانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ak/api-docs" hreflang="ak" lang="ak">
+<span class="lang-code">AK</span>
+<span class="lang-row__name">Akan</span>
+<span class="lang-row__meta">
+<span>الأكانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/uz/api-docs" hreflang="uz" lang="uz">
+<span class="lang-code">UZ</span>
+<span class="lang-row__name">O‘zbek</span>
+<span class="lang-row__meta">
+<span>الأوزبكية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/uk/api-docs" hreflang="uk" lang="uk">
+<span class="lang-code">UK</span>
+<span class="lang-row__name">Українська</span>
+<span class="lang-row__meta">
+<span>الأوكرانية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ka/api-docs" hreflang="ka" lang="ka">
+<span class="lang-code">KA</span>
+<span class="lang-row__name">ქართული</span>
+<span class="lang-row__meta">
+<span>الجورجية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ln/api-docs" hreflang="ln" lang="ln">
+<span class="lang-code">LN</span>
+<span class="lang-row__name">Lingala</span>
+<span class="lang-row__meta">
+<span>اللينجالا</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/mk/api-docs" hreflang="mk" lang="mk">
+<span class="lang-code">MK</span>
+<span class="lang-row__name">Македонски</span>
+<span class="lang-row__meta">
+<span>المقدونية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/km/api-docs" hreflang="km" lang="km">
+<span class="lang-code">KM</span>
+<span class="lang-row__name">ភាសាខ្មែរ</span>
+<span class="lang-row__meta">
+<span>الخميرية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/bm/api-docs" hreflang="bm" lang="bm">
+<span class="lang-code">BM</span>
+<span class="lang-row__name">Bambara</span>
+<span class="lang-row__meta">
+<span>البامبارية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/pa/api-docs" hreflang="pa" lang="pa">
+<span class="lang-code">PA</span>
+<span class="lang-row__name">ਪੰਜਾਬੀ</span>
+<span class="lang-row__meta">
+<span>البنجابية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/mr/api-docs" hreflang="mr" lang="mr">
+<span class="lang-code">MR</span>
+<span class="lang-row__name">मराठी</span>
+<span class="lang-row__meta">
+<span>الماراثية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/da/api-docs" hreflang="da" lang="da">
+<span class="lang-code">DA</span>
+<span class="lang-row__name">Dansk</span>
+<span class="lang-row__meta">
+<span>الدنماركية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/rn/api-docs" hreflang="rn" lang="rn">
+<span class="lang-code">RN</span>
+<span class="lang-row__name">Kirundi</span>
+<span class="lang-row__meta">
+<span>الكيروندي</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/yao/api-docs" hreflang="yao" lang="yao">
+<span class="lang-code">YAO</span>
+<span class="lang-row__name">Yao</span>
+<span class="lang-row__meta">
+<span>الياو</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/kmr/api-docs" hreflang="kmr" lang="kmr">
+<span class="lang-code">KMR</span>
+<span class="lang-row__name">Kurmancî</span>
+<span class="lang-row__meta">
+<span>الكرمنجية</span>                                                    </span>
+</a>
+</li>
+<li class="lang-row">
+<a class="lang-row__link" href="/ms/api-docs" hreflang="ms" lang="ms">
+<span class="lang-code">MS</span>
+<span class="lang-row__name">Bahasa Melayu</span>
+<span class="lang-row__meta">
+<span>الملايو</span>                                                    </span>
+</a>
+</li>
+</ul>
+<p class="empty-note" id="layout_langs_empty" hidden>No matching language</p>
+</div>
+</div>
+</div>
+<script>
+            window.HE_CONFIG = {"url":"https://hadeethenc.com","lang":"en","iconSprite":"/assets_v2/images/icons.svg?v=1796561401","messages":{"done":"Successfully sent!","doneRegister":"Successfully Registered!","failed":"Sorry, failed to send!","loading":"Searching…","copied":"Copied"}};
+        </script>
+<script defer src="https://hadeethenc.com/assets_v2/js/site.js?v=1797861095"></script>
+<script defer src="https://hadeethenc.com/assets_v2/js/pages/api-docs.js?v=1797859469"></script>
+</body>
+</html>

@@ -25,6 +25,7 @@ import type { AppLanguage } from "../types";
 import type { LearningResource, LearningResourceId, PdfEdition } from "../learning/types";
 import { learningEditionId, type LearningLanguage } from "../learning/types";
 import { LearnWordReview } from "./LearnWordReview";
+import { DailyLearningSection } from "../components/DailyLearningSection";
 import "./learn.css";
 import type { WorshipGuideId } from "../learning/worshipIdentity";
 
@@ -124,6 +125,7 @@ export function LearnScreen({
           </Button>
         </nav>
         <LearnWordReview language={language} />
+        <DailyLearningSection language={language} />
         <section aria-labelledby="learn-books-title" className="space-y-4 py-4">
           <div>
             <h2 ref={booksHeading} tabIndex={-1} id="learn-books-title" className="text-title font-bold">

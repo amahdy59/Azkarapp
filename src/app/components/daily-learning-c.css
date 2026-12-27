@@ -1,0 +1,37 @@
+.daily-hadith-dialog {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.daily-hadith-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.daily-hadith-body:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: -3px;
+}
+
+.daily-hadith-reading {
+  color: var(--foreground);
+}
+
+.daily-hadith-source-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.daily-hadith-source-link:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
