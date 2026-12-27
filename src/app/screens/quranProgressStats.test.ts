@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeQuranProgressStats, getJuzPageRange } from "./quranProgressStats";
+import { computeJuzCoverage, computeQuranProgressStats, getJuzPageRange } from "./quranProgressStats";
 
 describe("quranProgressStats", () => {
   it("resolves exact page ranges for Juz 1, 2, and 30", () => {
@@ -44,5 +44,14 @@ describe("quranProgressStats", () => {
     expect(stats.planPagesCompleted).toBe(5);
     expect(stats.planCompletionPercent).toBe(24); // 5/21 = 23.8% -> 24%
     expect(stats.totalUniquePagesRead).toBe(6);
+  });
+});
+
+describe("canonical coverage", () => {
+  it("reports exact gaps and complete units", () => {
+    const coverage = computeJuzCoverage(new Set(Array.from({ length: 603 }, (_, i) => i + 1)));
+    expect(coverage.filter((j) => !j.missingPages.length)).toHaveLength(29);
+    expect(coverage[29]?.missingPages).toEqual([604]);
+    expect(coverage[0]?.recordedPages).toBe(21);
   });
 });
