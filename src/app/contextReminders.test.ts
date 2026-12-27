@@ -8,6 +8,8 @@ import { getNextReminderDelay } from "./hooks/useForegroundReminders";
 import { parseHash } from "./routing";
 import { buildNativeReminderPlan } from "./native/reminderPlan";
 import notificationEvidence from "./content/notificationEvidence.json";
+import { notificationEvidenceDetails } from "./notificationCopy";
+import { notificationShortBenefit } from "./content/notificationShortBenefits";
 
 describe("first-use reminder choices", () => {
   it("preselects requested reminders without mutating prior settings", () => {
@@ -137,14 +139,14 @@ describe("optional Friday Salawat and fasting preparation", () => {
       expect(parseHash(event.route)).toMatchObject({ view: "category", categoryId: "fasting_ramadan" });
     }
     const android = buildNativeReminderPlan({ ...DEFAULT_APP_STATE, settings: { ...settings, reminders } }, now);
-    expect(android.find((event) => event.route === friday.route)?.body).toContain(
-      `«${notificationEvidence.T04.arabic}»`,
-    );
+    expect(android.find((event) => event.route === friday.route)?.body).toBe(notificationShortBenefit("ar", "T04"));
     expect(android.find((event) => event.route === friday.route)?.body).not.toContain("1047");
-    expect(android.find((event) => event.route === fasting[0]!.route)?.body).toContain(
-      `«${notificationEvidence.T06.arabic}»`,
+    expect(android.find((event) => event.route === fasting[0]!.route)?.body).toBe(
+      notificationShortBenefit("ar", "T06"),
     );
     expect(android.find((event) => event.route === fasting[0]!.route)?.body).not.toContain("747");
+    expect(notificationEvidenceDetails("ar", "T04").quotation).toBe(notificationEvidence.T04.arabic);
+    expect(notificationEvidenceDetails("ar", "T06").quotation).toBe(notificationEvidence.T06.arabic);
     expect(new Set(android.map(({ id }) => id)).size).toBe(android.length);
   });
 

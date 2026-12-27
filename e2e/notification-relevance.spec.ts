@@ -1,14 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { DEFAULT_APP_STATE } from "../src/app/state";
 import { reminderOccurrences } from "../src/app/reminderOccurrences";
-import { readFileSync } from "node:fs";
-
-const quotation = JSON.parse(readFileSync("src/app/content/notificationEvidence.json", "utf8")).P3 as {
-  arabic: string;
-  english: string;
-  captionArabic: string;
-  captionEnglish: string;
-};
+import { prayerNotificationsT } from "../src/app/i18n/prayerNotifications";
+import { formatNumerals } from "../src/app/formatting";
 
 for (const language of ["ar", "en"] as const) {
   test(`Asr delivers its dated evidence once and opens Asr in ${language} @cross-browser`, async ({ page }, info) => {
@@ -23,6 +17,10 @@ for (const language of ["ar", "en"] as const) {
       4,
       new Date("2026-11-05T00:00:00Z"),
     ).find((event) => event.kind === "prayer")!;
+    const copy = {
+      title: `${language === "ar" ? "العصر بعد ١٥ دقيقة" : "Asr in 15 minutes"} · ${formatNumerals(event.prayerTime!, language)}`,
+      body: prayerNotificationsT(language, "benefits.P3"),
+    };
     await page.clock.install({ time: new Date(event.at + 1000) });
     await page.addInitScript((state) => {
       localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
@@ -57,16 +55,14 @@ for (const language of ["ar", "en"] as const) {
       );
     await expect.poll(async () => (await captures()).length).toBe(1);
     expect((await captures())[0]).toMatchObject({
-      title: expect.stringContaining(language === "ar" ? "العصر" : "Asr"),
+      title: copy.title,
       options: {
-        body:
-          language === "ar"
-            ? `${quotation.captionArabic}\n«${quotation.arabic}»`
-            : `${quotation.captionEnglish}\n«${quotation.english}»`,
+        body: copy.body,
         data: { url: expect.stringContaining("#/prayer/asr") },
       },
     });
-    expect((await captures())[0]!.options.body).not.toMatch(/555|574/);
+    expect((await captures())[0]!.title).toContain(language === "ar" ? "١٥ دقيقة · " : "15 minutes · ");
+    expect((await captures())[0]!.options.body).not.toMatch(/555|574|[«»\n\r]/);
     await page.evaluate(() => {
       window.dispatchEvent(new Event("focus"));
       window.dispatchEvent(new Event("focus"));

@@ -3,6 +3,12 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { DEFAULT_APP_STATE } from "../src/app/state";
 import { t } from "../src/app/i18n";
+import { readFileSync } from "node:fs";
+
+const asrEvidence = JSON.parse(readFileSync("src/app/content/notificationEvidence.json", "utf8")).P3 as {
+  arabic: string;
+  english: string;
+};
 
 const profiles = [
   { width: 390, height: 844, language: "ar", themeMode: "midnight", appMaterial: "solid", large: false },
@@ -40,7 +46,7 @@ for (const profile of profiles) {
         document.documentElement.style.fontSize = "200%";
       });
     await expect(disclosure).not.toHaveAttribute("open");
-    await expect(upcoming).toContainText(language === "ar" ? "العصر" : "Asr");
+    await expect(upcoming).toContainText(language === "ar" ? "العصر بعد ١٥ دقيقة · " : "Asr in 15 minutes · ");
     await expect(upcoming).toContainText("Africa/Cairo");
     await expect(upcoming.locator("time").first()).toHaveAttribute("datetime", /^2026-11-05T/);
     expect(
@@ -60,6 +66,7 @@ for (const profile of profiles) {
     const sheet = page.getByRole("dialog").filter({ has: page.locator("blockquote") });
     await expect(sheet).toBeVisible();
     await expect(sheet.locator("blockquote")).toHaveAttribute("dir", language === "ar" ? "rtl" : "ltr");
+    await expect(sheet.locator("blockquote")).toHaveText(language === "ar" ? asrEvidence.arabic : asrEvidence.english);
     await expect(sheet.getByRole("link", { name: t(language, "notifications.fullSource") })).toHaveAttribute(
       "href",
       /^https:\/\/sunnah\.com\/bukhari:(555|574)$/,

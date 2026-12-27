@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import evidence from "../content/notificationEvidence.json";
+import { notificationShortBenefit } from "../content/notificationShortBenefits";
 import { t } from "../i18n";
 
 const config = readFileSync("capacitor.config.ts", "utf8");
@@ -20,17 +20,16 @@ describe("Android notification branding", () => {
     expect(counter).toContain("@drawable/notification_button");
     expect(counter).toContain('android:layout_height="48dp"');
   });
-  it("uses exact existing reminder wording in the native screenshot fixture", () => {
+  it("uses the accepted plain reminder wording in the native screenshot fixture", () => {
     const fixture = JSON.parse(readFileSync("android/app/src/androidTest/assets/notification-evidence.json", "utf8"));
     for (const language of ["ar", "en"] as const) {
-      const entry = fixture[language];
-      expect(entry.title).toBe(t(language, "notifications.before_sleep"));
-      expect(entry.body).toBe(
-        language === "ar"
-          ? `${evidence.R05.captionArabic}\n«${evidence.R05.arabic}»`
-          : `${evidence.R05.captionEnglish}\n«${evidence.R05.english}»`,
-      );
-      expect(entry.body).not.toContain("2727a");
+      const entries = fixture[language] as { id: "R05" | "P5b" | "R04"; title: string; body: string }[];
+      expect(entries.map(({ id }) => id)).toEqual(["R05", "P5b", "R04"]);
+      expect(entries[0]!.title).toBe(t(language, "notifications.before_sleep"));
+      for (const entry of entries) {
+        expect(entry.body).toBe(notificationShortBenefit(language, entry.id));
+        expect(entry.body).not.toContain("2727a");
+      }
     }
   });
   it("uses a single-color version of the app mark as the native status-bar icon", () => {

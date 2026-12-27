@@ -1,9 +1,18 @@
 import { t } from "./i18n";
 import evidence from "./content/notificationEvidence.json";
+import { notificationShortBenefit } from "./content/notificationShortBenefits";
+import { prayerNotificationsT } from "./i18n/prayerNotifications";
 import { formatNumerals } from "./formatting";
 import type { AppLanguage, PrayerName } from "./types";
 
 import type { ContextReminderKind } from "./contextReminders";
+
+export type NotificationEvidenceId = keyof typeof evidence;
+
+/** Notification metadata is untrusted at browser/native tap boundaries. */
+export function isNotificationEvidenceId(value: unknown): value is NotificationEvidenceId {
+  return typeof value === "string" && Object.hasOwn(evidence, value);
+}
 
 type ReminderKind = "morning" | "evening" | "before_sleep" | "after_prayer" | ContextReminderKind;
 
@@ -27,10 +36,19 @@ export function notificationCopy(
       isha: ["P5", "P5b"],
     } as const;
     selected = select(pools[reminder.prayer]);
+    const advance = reminder.leadMinutes > 0;
+    const lead = prayerNotificationsT(
+      language,
+      language === "ar" && new Intl.PluralRules("ar").select(reminder.leadMinutes) === "few" ? "minutesFew" : "minutes",
+      { count: formatNumerals(reminder.leadMinutes, language) },
+    );
     return {
-      title: prayerTime
-        ? t(language, "notifications.prayerAtTitle", { prayer, time: formatNumerals(prayerTime, language) })
-        : t(language, "notifications.prayerNowTitle", { prayer }),
+      // The clock anchors the scheduled lead; OS delivery can be delayed.
+      title: prayerNotificationsT(
+        language,
+        advance ? (prayerTime ? "prayerSoonAt" : "prayerSoon") : prayerTime ? "prayerNowAt" : "prayerNow",
+        { prayer, lead, time: prayerTime ? formatNumerals(prayerTime, language) : "" },
+      ),
       ...evidenceBody(language, selected),
     };
   }
@@ -68,7 +86,7 @@ const GRADES = {
   hasanAlbani: ["حسن — الألباني", "Hasan — al-Albani"],
 } as const;
 
-export function notificationEvidenceDetails(language: AppLanguage, id: keyof typeof evidence) {
+export function notificationEvidenceDetails(language: AppLanguage, id: NotificationEvidenceId) {
   const entry: {
     arabic: string;
     english: string;
@@ -93,10 +111,10 @@ export function notificationEvidenceDetails(language: AppLanguage, id: keyof typ
   };
 }
 
-function evidenceBody(language: AppLanguage, id: keyof typeof evidence) {
+function evidenceBody(language: AppLanguage, id: NotificationEvidenceId) {
   const details = notificationEvidenceDetails(language, id);
   return {
-    body: [details.context, `«${details.quotation}»`].filter(Boolean).join("\n"),
+    body: notificationShortBenefit(language, id),
     evidenceId: id,
     sourceUrl: details.sourceUrl,
   };
