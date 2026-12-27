@@ -1,4 +1,5 @@
 import { notificationCopy } from "../notificationCopy";
+import { notificationEvidenceRoute } from "../notificationEvidenceRoute";
 import { reminderOccurrences } from "../reminderOccurrences";
 import type { AppStateSnapshot } from "../types";
 
@@ -38,7 +39,7 @@ export function buildNativeReminderPlan(state: AppStateSnapshot, now = new Date(
   return reminderOccurrences(reminders, state.dailyCompletions, location, progressDayStartHour, now, 7, hijriDateOffset)
     .filter((event) => event.at > now.getTime())
     .map((event) => {
-      const { title, body } = notificationCopy(language, event, event.dateKey, event.prayerTime);
+      const { title, body, evidenceId } = notificationCopy(language, event, event.dateKey, event.prayerTime);
       const kind = event.kind === "prayer" ? (`prayer:${event.prayer}` as const) : event.kind;
       // A 32-day ring is collision-free within the seven-day replacement queue.
       const day = Math.floor(Date.parse(event.dateKey + "T12:00:00Z") / 86_400_000);
@@ -51,7 +52,7 @@ export function buildNativeReminderPlan(state: AppStateSnapshot, now = new Date(
         audio: event.kind === "prayer" ? reminders.audio : "silent",
         leadMinutes: event.kind === "prayer" ? event.leadMinutes : undefined,
         at: event.at,
-        route: event.route,
+        route: notificationEvidenceRoute(event.route, evidenceId),
       };
     });
 }

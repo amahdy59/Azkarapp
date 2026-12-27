@@ -6,6 +6,7 @@ import { fileURLToPath, URL } from "node:url";
 // an inferred guarantee that unrelated features cannot be affected.
 export const FEATURE_SPECS = {
   learning: [
+    "daily-learning-*.spec.ts",
     "book-*.spec.ts",
     "books-*.spec.ts",
     "overlay-book-options.spec.ts",

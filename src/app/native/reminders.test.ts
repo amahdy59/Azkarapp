@@ -206,3 +206,18 @@ describe("native reminder queue", () => {
     expect(notifications.schedule).not.toHaveBeenCalled();
   });
 });
+
+it("retains exact evidence on native cold/warm taps and rejects malformed source context", async () => {
+  const { initializeNativeNotifications } = await import("./reminders");
+  await initializeNativeNotifications();
+  const tap = notifications.addListener.mock.calls.find(([event]) => event === "localNotificationActionPerformed")![1];
+  for (const id of ["P2", "P2b"]) {
+    tap({ notification: { extra: { route: `#/prayer/dhuhr?evidence=${id}` } } });
+    expect(window.location.hash).toBe(`#/prayer/dhuhr?evidence=${id}`);
+  }
+  for (const id of ["P1", "unknown", "__proto__", "P2&evidence=P2b"]) {
+    tap({ notification: { extra: { route: `#/prayer/dhuhr?evidence=${id}` } } });
+    expect(window.location.hash).toBe("#/prayer/dhuhr?evidence=P2b");
+  }
+  window.history.replaceState(null, "", "/");
+});

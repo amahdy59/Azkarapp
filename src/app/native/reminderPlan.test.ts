@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { DEFAULT_APP_STATE } from "../state";
 import { buildNativeReminderPlan, locationTime } from "./reminderPlan";
 import { notificationCopy } from "../notificationCopy";
+import { parseHash } from "../routing";
 
 describe("native reminder plan", () => {
   it("resolves selected-location dates using their own DST offset", () => {
@@ -26,7 +27,7 @@ describe("native reminder plan", () => {
       body: notificationCopy("ar", { kind: "prayer", prayer: "fajr", leadMinutes: 10 }, "2026-10-15").body,
       language: "ar",
     });
-    expect(plan[0].route).toBe("#/prayer/fajr");
+    expect(parseHash(plan[0].route)).toMatchObject({ view: "prayer", prayer: "fajr", notificationEvidenceId: "R01" });
     expect(plan.every((entry) => entry.at > now.getTime())).toBe(true);
     expect(new Set(plan.map(({ id }) => id)).size).toBe(plan.length);
     const rebuilt = buildNativeReminderPlan(state, new Date(now.getTime() + 60_000));
@@ -83,7 +84,11 @@ describe("native reminder plan", () => {
     state.dailyCompletions = [{ category: "morning", dayKey: "2026-10-15", timeZone: "Africa/Cairo" }];
     const plan = buildNativeReminderPlan(state, new Date(2026, 9, 15, 12));
     expect(plan).toHaveLength(6);
-    expect(plan[0].route).toBe("#/azkar/morning");
+    expect(parseHash(plan[0].route)).toMatchObject({
+      view: "category",
+      categoryId: "morning",
+      notificationEvidenceId: "Z1",
+    });
     expect(plan[0].title).toBe("أذكار الصباح");
   });
 });

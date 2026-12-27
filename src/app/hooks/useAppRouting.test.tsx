@@ -5,6 +5,30 @@ import { acquireAudioControlLock } from "../audioControlLock";
 
 afterEach(() => window.history.replaceState(null, "", "/"));
 
+it("retains the delivered source on cold and warm entry and clears it on ordinary navigation", () => {
+  window.history.replaceState(null, "", "/#/prayer/dhuhr?evidence=P2");
+  const { result } = renderHook(() =>
+    useAppRouting({
+      routineModes: { morning: "core", evening: "core", before_sleep: "core", after_prayer: "core" },
+      hasCompletedOnboarding: true,
+      reduceMotion: true,
+    }),
+  );
+  expect(result.current.notificationEvidenceId).toBe("P2");
+  expect(window.location.hash).toBe("#/prayer/dhuhr?evidence=P2");
+  act(() => result.current.push("home"));
+  expect(result.current.notificationEvidenceId).toBeUndefined();
+  expect(window.location.hash).toBe("#/home");
+  act(() => {
+    window.history.replaceState(null, "", "/#/prayer/dhuhr?evidence=P2b");
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  });
+  expect(result.current.notificationEvidenceId).toBe("P2b");
+  act(() => result.current.setActivePrayer("fajr"));
+  expect(result.current.notificationEvidenceId).toBeUndefined();
+  expect(window.location.hash).toBe("#/prayer/fajr");
+});
+
 it("opens the Mushaf directly from navigation and Alt+2 without an overview history entry", () => {
   window.history.replaceState({ view: "home" }, "", "/#/home");
   const { result } = renderHook(() =>

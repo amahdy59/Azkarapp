@@ -15,6 +15,11 @@
  */
 
 import { CATEGORIES } from "./content/categories";
+import {
+  evidenceMatchesDestination,
+  notificationEvidenceRoute,
+  type NotificationEvidenceId,
+} from "./notificationEvidenceRoute";
 
 import { isPrayerName } from "./content/prayerTimes";
 import type { CategoryId, PrayerName, RoutineMode, View } from "./types";
@@ -42,6 +47,8 @@ export type SettingsRoutePanel =
   | "about";
 
 export interface RouteState {
+  /** Source of a delivered reminder, retained only while its destination is active. */
+  notificationEvidenceId?: NotificationEvidenceId;
   view: View;
   /** The prayer a `prayer` route names. */
   prayer?: PrayerName;
@@ -99,6 +106,11 @@ function categoryFromSlug(slug: string): CategoryId | undefined {
  * URL at all (onboarding and auth steps).
  */
 export function routeToHash(route: RouteState): string | null {
+  const hash = routeToBaseHash(route);
+  return hash && route.notificationEvidenceId ? notificationEvidenceRoute(hash, route.notificationEvidenceId) : hash;
+}
+
+function routeToBaseHash(route: RouteState): string | null {
   const { view, categoryId, index, query, page, prayer, librarySection, progressPeriod, settingsPanel } = route;
   const context = new URLSearchParams();
   if (route.routineMode) context.set("mode", route.routineMode);
@@ -152,6 +164,23 @@ export function routeToHash(route: RouteState): string | null {
 
 /** Parses a hash such as `#/azkar/morning/5` or `#/quran/50`. Returns null when unrecognised. */
 export function parseHash(hash: string): RouteState | null {
+  const route = parseRouteHash(hash);
+  if (!route) return null;
+  const params = new URLSearchParams(hash.split("?")[1]);
+  if (!params.has("evidence")) return route;
+  const ids = params.getAll("evidence");
+  const canonical = routeToBaseHash(route);
+  if (
+    ids.length !== 1 ||
+    !canonical ||
+    hash.split("?")[0] !== canonical.split("?")[0] ||
+    !evidenceMatchesDestination(canonical, ids[0])
+  )
+    return null;
+  return { ...route, notificationEvidenceId: ids[0] };
+}
+
+function parseRouteHash(hash: string): RouteState | null {
   const [raw = "", contextQuery = ""] = hash.replace(/^#/, "").split("?");
   const contextParams = new URLSearchParams(contextQuery);
   const mode = contextParams.get("mode");
