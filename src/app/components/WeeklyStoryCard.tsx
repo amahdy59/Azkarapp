@@ -39,7 +39,12 @@ export function WeeklyStoryCard({ language }: { language: AppLanguage }) {
           closeAriaLabel={copy(language, "close")}
           language={language}
         />
-        <article className="daily-hadith-body space-y-5" aria-labelledby={`${id}-title`} tabIndex={0}>
+        <article
+          className="daily-hadith-body space-y-5"
+          aria-labelledby={`${id}-title`}
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- The named reading scrollport supports keyboard scrolling.
+          tabIndex={0}
+        >
           <h3 id={`${id}-title`} className="text-lg font-bold" lang={language} dir={dir}>
             {story.title[language]}
           </h3>
