@@ -16,16 +16,16 @@ Complete the remaining Phase 2B reading, Juz and morning/evening evidence select
 
 ## Starting checkout and preservation record
 
-| Item | Observed value |
-| --- | --- |
-| Worktree | `/home/ahmed-mahdy/.codex/worktrees/09b7/wa-zaker` |
-| Starting and inspected HEAD | `bc8b7c752f02eaa0fc3555d7f46f054d7bdc2ef6` |
-| Required baseline ancestry | `git merge-base --is-ancestor bc8b7c752f02eaa0fc3555d7f46f054d7bdc2ef6 HEAD` returned 0; HEAD equals baseline |
-| Branch at first inspection | Detached HEAD (`git branch --show-current` returned no name) |
-| Assigned branch observed during setup | `codex/parallel-achievements-20261227`, at the same HEAD; confirmed by `git worktree list --porcelain` |
-| Tracked modifications at entry | None |
-| Authoritative coordination registry | `/home/ahmed-mahdy/Documents/wa-zaker/docs/agent/PARALLEL_CHAT_COORDINATION_2026_12_27.md`, read only |
-| Allowed setup writes | This Chat A handoff directory only |
+| Item                                  | Observed value                                                                                                |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Worktree                              | `/home/ahmed-mahdy/.codex/worktrees/09b7/wa-zaker`                                                            |
+| Starting and inspected HEAD           | `bc8b7c752f02eaa0fc3555d7f46f054d7bdc2ef6`                                                                    |
+| Required baseline ancestry            | `git merge-base --is-ancestor bc8b7c752f02eaa0fc3555d7f46f054d7bdc2ef6 HEAD` returned 0; HEAD equals baseline |
+| Branch at first inspection            | Detached HEAD (`git branch --show-current` returned no name)                                                  |
+| Assigned branch observed during setup | `codex/parallel-achievements-20261227`, at the same HEAD; confirmed by `git worktree list --porcelain`        |
+| Tracked modifications at entry        | None                                                                                                          |
+| Authoritative coordination registry   | `/home/ahmed-mahdy/Documents/wa-zaker/docs/agent/PARALLEL_CHAT_COORDINATION_2026_12_27.md`, read only         |
+| Allowed setup writes                  | This Chat A handoff directory only                                                                            |
 
 Inherited untracked files are preserved and excluded from Chat A commits:
 
@@ -50,20 +50,20 @@ The registry's feature-chat restriction overrides the general autonomous-main re
 
 Planning references: repository `AGENTS.md`, `README.md`, architecture, design system, quality checklist, content-authoring rules, active agent index, consolidated development plan V5, `BADGING_EXPANSION_PLAN_2026_12_27.md`, active `VOCABULARY_MILESTONES_2026_12_27.md`, latest vocabulary report, phase-report template, relevant owner decisions, motion system, design coverage, Learn delivery/content contract and the Quran/Progress clarity brief dated 2026-11-26. The V5 Arabic collection and English Juz concept images were also inspected. Concepts are design references, not live-app evidence.
 
-| Existing implementation | Finding and reuse |
-| --- | --- |
-| `src/app/learning/quranWordMilestones.ts` | Existing read-only practice/recall selectors, daily and recall ladders, current/best distinction, durable evidence, revision/exposure binding. Preserve this completed scope. |
-| `src/app/components/QuranWordMilestones.tsx` | Existing native expandable Progress rows, pen derivative, shared ProgressBar/Button, private-device description and one ikhlas reminder. Adapt deliberately in 2C rather than duplicate the vocabulary section. |
-| `src/app/screens/ProgressScreen.tsx` | Owns private review subscriptions and `useNow`; statistics already use a day-stable clock. New projections should depend on evidence and effective date, not scan history on each clock tick. Existing overview/trends and period controls remain. |
-| `src/app/progress.ts` | Reuse `isProgressDayKey`, `getProgressDayKey`, `shiftProgressDayKey`, `streaksOverDays`, completion normalization. Deduplicate eligible dates before calling the shared streak helper. Do not change usage/palm semantics. |
-| `src/app/screens/quranProgressStats.ts` | Existing canonical Juz page ranges and count, union across plans/dates. Needs an agreed extension for IDs/missing pages. Current calculation does not itself filter invalid/future calendar keys, and its public page check is weaker than state normalization. |
-| `src/app/state.ts` | `normalizeWirdHistory` validates integer pages 1–604 but only date shape, not actual civil dates. Merge unions pages; no deletion tombstone in this history. Daily completions normalize separately. |
-| `src/app/types.ts` | `wirdHistory`, `quranWirdDailyGoals`, `DailyCollectionCompletion`, and one last-reading event already exist; avoid a duplicate activity ledger. |
-| `src/app/screens/KhatmahReaderScreen.tsx` | Forward navigation records newly seen pages through `recordCurrentSpread`; explicit free mode returns without recording. Saved position, page opens and playback cannot substitute for records. Owned by D. |
-| `src/app/App.tsx` | Supplies history and record/undo callbacks; Undo removes the most recent event's pages from today's record. Navigation and state integration remain coordinator-owned. |
-| `src/app/learning/learningState.ts` | Position, bookmarks, recency and language preferences exist; none establish an explicit lesson completion. Do not infer 2D credit from them. |
-| `src/app/i18n/wordReview.ts` | Model for a standalone bilingual dictionary using `translateDictionary`; A can add its own dictionary without editing central dictionaries. |
-| `e2e/progress-vnext.spec.ts` | Existing vocabulary cases and screenshot fixtures; extend feature-owned Progress coverage, preserve its current assertions. |
+| Existing implementation                      | Finding and reuse                                                                                                                                                                                                                                               |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/learning/quranWordMilestones.ts`    | Existing read-only practice/recall selectors, daily and recall ladders, current/best distinction, durable evidence, revision/exposure binding. Preserve this completed scope.                                                                                   |
+| `src/app/components/QuranWordMilestones.tsx` | Existing native expandable Progress rows, pen derivative, shared ProgressBar/Button, private-device description and one ikhlas reminder. Adapt deliberately in 2C rather than duplicate the vocabulary section.                                                 |
+| `src/app/screens/ProgressScreen.tsx`         | Owns private review subscriptions and `useNow`; statistics already use a day-stable clock. New projections should depend on evidence and effective date, not scan history on each clock tick. Existing overview/trends and period controls remain.              |
+| `src/app/progress.ts`                        | Reuse `isProgressDayKey`, `getProgressDayKey`, `shiftProgressDayKey`, `streaksOverDays`, completion normalization. Deduplicate eligible dates before calling the shared streak helper. Do not change usage/palm semantics.                                      |
+| `src/app/screens/quranProgressStats.ts`      | Existing canonical Juz page ranges and count, union across plans/dates. Needs an agreed extension for IDs/missing pages. Current calculation does not itself filter invalid/future calendar keys, and its public page check is weaker than state normalization. |
+| `src/app/state.ts`                           | `normalizeWirdHistory` validates integer pages 1–604 but only date shape, not actual civil dates. Merge unions pages; no deletion tombstone in this history. Daily completions normalize separately.                                                            |
+| `src/app/types.ts`                           | `wirdHistory`, `quranWirdDailyGoals`, `DailyCollectionCompletion`, and one last-reading event already exist; avoid a duplicate activity ledger.                                                                                                                 |
+| `src/app/screens/KhatmahReaderScreen.tsx`    | Forward navigation records newly seen pages through `recordCurrentSpread`; explicit free mode returns without recording. Saved position, page opens and playback cannot substitute for records. Owned by D.                                                     |
+| `src/app/App.tsx`                            | Supplies history and record/undo callbacks; Undo removes the most recent event's pages from today's record. Navigation and state integration remain coordinator-owned.                                                                                          |
+| `src/app/learning/learningState.ts`          | Position, bookmarks, recency and language preferences exist; none establish an explicit lesson completion. Do not infer 2D credit from them.                                                                                                                    |
+| `src/app/i18n/wordReview.ts`                 | Model for a standalone bilingual dictionary using `translateDictionary`; A can add its own dictionary without editing central dictionaries.                                                                                                                     |
+| `e2e/progress-vnext.spec.ts`                 | Existing vocabulary cases and screenshot fixtures; extend feature-owned Progress coverage, preserve its current assertions.                                                                                                                                     |
 
 The vocabulary report has inconsistent gate wording: its command table says `pnpm check` was in progress while its limitations say the local full gate passed. Treat neither as fresh validation of future Chat A work. Do not silently rewrite the old report or claim prior results as current.
 
@@ -71,21 +71,21 @@ The vocabulary report has inconsistent gate wording: its command table says `pnp
 
 Paths below are a reservation/proposal for later implementation, not a list of setup modifications.
 
-| Ownership | Paths / action |
-| --- | --- |
-| A exclusive existing presentation | `src/app/screens/ProgressScreen.tsx`, `src/app/screens/progress-screen.css`, colocated ProgressScreen tests, `src/app/components/QuranWordMilestones.tsx` and milestone-specific tests |
-| A exclusive existing selectors | `src/app/learning/quranWordMilestones.ts` and `.test.ts`; keep quiz/review stores and scheduling APIs unchanged |
-| A proposed new achievement domain | `src/app/achievements/achievementRules.ts`, `achievementSelectors.ts`, `achievementTypes.ts`, `achievementPreferences.ts`, `achievementRecognition.ts` and corresponding tests as needed; persistence modules only after coordinator contract integration |
-| A proposed new presentation | `src/app/components/AchievementSummary.tsx`, `AchievementCollection.tsx`, `AchievementDetail.tsx`, `AchievementTierHistory.tsx`, `AchievementPreferences.tsx` and focused tests; split only when reusable responsibility warrants it |
-| A feature dictionary | `src/app/i18n/privateAchievements.ts`, with typed matching Arabic/English keys and local tests |
-| A browser feature tests | `e2e/progress-vnext.spec.ts`; new `e2e/private-achievements.spec.ts` only if size warrants it and coordinator supplies inventory/mapping registration |
-| A artwork derivatives | Proposed `src/assets/achievement-*.webp`, exact crops of approved source; record asset scope extension before producing them |
-| A handoffs / reports / evidence | Only `docs/agent/handoffs/parallel-2026-12-27/A/` during setup and later unique phase briefs/reports/evidence under that directory |
-| Coordinator extension request | `src/app/screens/quranProgressStats.ts` and its tests: extend one canonical computation with completed IDs, per-Juz coverage/missing pages, and a compatible filtered input boundary. Agree ownership before editing; no duplicate Juz-range algorithm. |
-| Coordinator reserved | App, route registration/routing hooks, shared types/state/normalization/backup/erasure entry points, `progress.ts` if a shared helper change proves necessary, central i18n inventories, common primitives/tokens, test mappings/config, central docs, release notes, manifests/lockfiles/hooks/workflows |
-| C exclusive | LearnScreen, LearningReaderScreen, daily-learning modules and reviewed content/source packs; C owns producing learning completion facts. A owns achievement projection only. |
-| D exclusive | KhatmahReaderScreen, ReaderScreen, reader components/styles/tests; A submits evidence/navigation requests, never edits these files concurrently. |
-| B exclusive | Prayer/reminder/timetable files and tests; no overlap requested by A. |
+| Ownership                         | Paths / action                                                                                                                                                                                                                                                                                            |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A exclusive existing presentation | `src/app/screens/ProgressScreen.tsx`, `src/app/screens/progress-screen.css`, colocated ProgressScreen tests, `src/app/components/QuranWordMilestones.tsx` and milestone-specific tests                                                                                                                    |
+| A exclusive existing selectors    | `src/app/learning/quranWordMilestones.ts` and `.test.ts`; keep quiz/review stores and scheduling APIs unchanged                                                                                                                                                                                           |
+| A proposed new achievement domain | `src/app/achievements/achievementRules.ts`, `achievementSelectors.ts`, `achievementTypes.ts`, `achievementPreferences.ts`, `achievementRecognition.ts` and corresponding tests as needed; persistence modules only after coordinator contract integration                                                 |
+| A proposed new presentation       | `src/app/components/AchievementSummary.tsx`, `AchievementCollection.tsx`, `AchievementDetail.tsx`, `AchievementTierHistory.tsx`, `AchievementPreferences.tsx` and focused tests; split only when reusable responsibility warrants it                                                                      |
+| A feature dictionary              | `src/app/i18n/privateAchievements.ts`, with typed matching Arabic/English keys and local tests                                                                                                                                                                                                            |
+| A browser feature tests           | `e2e/progress-vnext.spec.ts`; new `e2e/private-achievements.spec.ts` only if size warrants it and coordinator supplies inventory/mapping registration                                                                                                                                                     |
+| A artwork derivatives             | Proposed `src/assets/achievement-*.webp`, exact crops of approved source; record asset scope extension before producing them                                                                                                                                                                              |
+| A handoffs / reports / evidence   | Only `docs/agent/handoffs/parallel-2026-12-27/A/` during setup and later unique phase briefs/reports/evidence under that directory                                                                                                                                                                        |
+| Coordinator extension request     | `src/app/screens/quranProgressStats.ts` and its tests: extend one canonical computation with completed IDs, per-Juz coverage/missing pages, and a compatible filtered input boundary. Agree ownership before editing; no duplicate Juz-range algorithm.                                                   |
+| Coordinator reserved              | App, route registration/routing hooks, shared types/state/normalization/backup/erasure entry points, `progress.ts` if a shared helper change proves necessary, central i18n inventories, common primitives/tokens, test mappings/config, central docs, release notes, manifests/lockfiles/hooks/workflows |
+| C exclusive                       | LearnScreen, LearningReaderScreen, daily-learning modules and reviewed content/source packs; C owns producing learning completion facts. A owns achievement projection only.                                                                                                                              |
+| D exclusive                       | KhatmahReaderScreen, ReaderScreen, reader components/styles/tests; A submits evidence/navigation requests, never edits these files concurrently.                                                                                                                                                          |
+| B exclusive                       | Prayer/reminder/timetable files and tests; no overlap requested by A.                                                                                                                                                                                                                                     |
 
 No broad `git add .`. Inspect every staged path; use per-phase files only. Obtain coordinator reassignment for any existing file outside A's scope before editing it. Do not alter shared browser suites, central dictionaries or state entry points through copied alternatives.
 
@@ -157,20 +157,20 @@ type LearningCompletionFamily = "hadith" | "ayah-explanation" | "story";
 
 interface LearningCompletionFactV1 {
   schemaVersion: 1;
-  eventId: string;              // stable idempotency identity for this accepted action
+  eventId: string; // stable idempotency identity for this accepted action
   family: LearningCompletionFamily;
-  lessonId: string;             // canonical identity shared across language/edition variants
-  contentRevision: string;      // binds the exact reviewed qualifying lesson
-  qualificationVersion: 1;      // eligibility rule version, separate from storage version
+  lessonId: string; // canonical identity shared across language/edition variants
+  contentRevision: string; // binds the exact reviewed qualifying lesson
+  qualificationVersion: 1; // eligibility rule version, separate from storage version
   completionKind: "explicit-confirmation";
-  completedAt: number;          // accepted finite epoch milliseconds
-  dayKey: string;               // activity's original valid local civil day; never rebucket later
+  completedAt: number; // accepted finite epoch milliseconds
+  dayKey: string; // activity's original valid local civil day; never rebucket later
 }
 
 interface LearningCompletionCorrectionV1 {
   schemaVersion: 1;
   correctionId: string;
-  eventId: string;              // exact completion being withdrawn
+  eventId: string; // exact completion being withdrawn
   correctedAt: number;
   reason: "undo" | "content-withdrawn";
 }
@@ -193,17 +193,17 @@ Required C handoff: manifest/source acceptance status; actual completion action 
 
 ## Coordinator integration requests and decision gates
 
-| ID | Request / dependency | Blocking effect |
-| --- | --- | --- |
-| A-I1 | Agree extension ownership for canonical `quranProgressStats.ts` and tests, filter invalid/future history consistently without changing valid existing statistics. | Blocks canonical 2B Juz integration, not independent fixture design. |
-| A-I2 | Add typed collection/detail navigation and preserve Progress period, scroll/focus and browser Back; explicit page jump must retain plan. Prefer existing router and shared sheet owners. | Blocks 2C production navigation. |
-| A-I3 | Wire normalized preferences/recognition envelope, subscriptions, corruption recovery, erasure, scope changes and any backup inclusion decision. | Blocks 2C.3 persistence. No alternate storage path. |
-| A-I4 | Resolve additive page/completion merge versus corrections before cross-device award/ack activation. A can recompute supplied snapshots but cannot prevent restored evidence itself. | Blocks cross-device recognition and any claim of sync-safe correction. |
-| A-I5 | Confirm that no log-pruning operation affects eligible evidence; if pruning exists/proposed, distinguish explicit correction from pruning before retaining trophies. No inferred historical dates. | Blocks persisted historical entitlements where source loss is ambiguous. |
-| A-I6 | Decide whether free reading should gain an explicit record action in a later reader phase. Existing free navigation is not qualifying evidence. D's current scope is presentation only. | Not a blocker for honest recorded-history selectors; blocks any promised automatic free-mode credit. |
-| A-I7 | Apply dictionary/inventory imports if needed, affected-browser mapping for new modules/specs, central architecture/design/quality/index/V5 updates and release notes centrally. | Blocks assembled-candidate acceptance/release. |
-| A-I8 | Integrate quiet result acknowledgments only after applicable hosts and correction/dedupe contract are available. Agree out-of-scope host edits explicitly. | Blocks complete 2C acknowledgment delivery. |
-| A-I9 | C/coordinator accept completion contract, content manifest and scope semantics before learning milestone producer/consumer integration. | Blocks 2D; independent C content preparation may continue. |
+| ID   | Request / dependency                                                                                                                                                                               | Blocking effect                                                                                      |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| A-I1 | Agree extension ownership for canonical `quranProgressStats.ts` and tests, filter invalid/future history consistently without changing valid existing statistics.                                  | Blocks canonical 2B Juz integration, not independent fixture design.                                 |
+| A-I2 | Add typed collection/detail navigation and preserve Progress period, scroll/focus and browser Back; explicit page jump must retain plan. Prefer existing router and shared sheet owners.           | Blocks 2C production navigation.                                                                     |
+| A-I3 | Wire normalized preferences/recognition envelope, subscriptions, corruption recovery, erasure, scope changes and any backup inclusion decision.                                                    | Blocks 2C.3 persistence. No alternate storage path.                                                  |
+| A-I4 | Resolve additive page/completion merge versus corrections before cross-device award/ack activation. A can recompute supplied snapshots but cannot prevent restored evidence itself.                | Blocks cross-device recognition and any claim of sync-safe correction.                               |
+| A-I5 | Confirm that no log-pruning operation affects eligible evidence; if pruning exists/proposed, distinguish explicit correction from pruning before retaining trophies. No inferred historical dates. | Blocks persisted historical entitlements where source loss is ambiguous.                             |
+| A-I6 | Decide whether free reading should gain an explicit record action in a later reader phase. Existing free navigation is not qualifying evidence. D's current scope is presentation only.            | Not a blocker for honest recorded-history selectors; blocks any promised automatic free-mode credit. |
+| A-I7 | Apply dictionary/inventory imports if needed, affected-browser mapping for new modules/specs, central architecture/design/quality/index/V5 updates and release notes centrally.                    | Blocks assembled-candidate acceptance/release.                                                       |
+| A-I8 | Integrate quiet result acknowledgments only after applicable hosts and correction/dedupe contract are available. Agree out-of-scope host edits explicitly.                                         | Blocks complete 2C acknowledgment delivery.                                                          |
+| A-I9 | C/coordinator accept completion contract, content manifest and scope semantics before learning milestone producer/consumer integration.                                                            | Blocks 2D; independent C content preparation may continue.                                           |
 
 No religious-content change is required by A. Approved art is sufficient. Missing evidence or unsupported state must be described honestly; changing source text, religious interpretation or persistence semantics requires the documented decision process.
 
@@ -244,19 +244,19 @@ Only `docs/agent/handoffs/parallel-2026-12-27/A/PLAN.md` added. No components or
 
 ### Commands and exact results
 
-| Command / activity | Result |
-| --- | --- |
-| `pwd` | Chat A worktree path recorded above |
-| `git status --short` at entry | 12 inherited untracked files listed above; no tracked changes |
-| `git rev-parse HEAD` | Required baseline SHA |
-| Baseline `git merge-base --is-ancestor … HEAD` | Exit 0 |
-| `git branch --show-current` at entry | Empty; initially detached |
-| `git worktree list --porcelain` | A assigned branch at baseline; sibling worktrees and independent release worktree observed and untouched |
-| Final `git status --short`, branch and HEAD | Only inherited untracked paths plus this handoff directory; no tracked modifications; `codex/parallel-achievements-20261227` at baseline |
-| `git diff --check` | Exit 0; tracked diff only, so separately checked the new document |
-| Python planning-document check | Passed final newline, no trailing whitespace, balanced code fences and required handoff headings |
-| `cat`, `sed`, `rg`, `wc`, image viewing | Read-only planning inspection; one initial `rg` included absent `tests/` directory and reported that absence; tests are in `src`, `e2e`, and `scripts` |
-| Application install/test/build/release commands | Not run, intentionally outside setup scope |
+| Command / activity                              | Result                                                                                                                                                 |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pwd`                                           | Chat A worktree path recorded above                                                                                                                    |
+| `git status --short` at entry                   | 12 inherited untracked files listed above; no tracked changes                                                                                          |
+| `git rev-parse HEAD`                            | Required baseline SHA                                                                                                                                  |
+| Baseline `git merge-base --is-ancestor … HEAD`  | Exit 0                                                                                                                                                 |
+| `git branch --show-current` at entry            | Empty; initially detached                                                                                                                              |
+| `git worktree list --porcelain`                 | A assigned branch at baseline; sibling worktrees and independent release worktree observed and untouched                                               |
+| Final `git status --short`, branch and HEAD     | Only inherited untracked paths plus this handoff directory; no tracked modifications; `codex/parallel-achievements-20261227` at baseline               |
+| `git diff --check`                              | Exit 0; tracked diff only, so separately checked the new document                                                                                      |
+| Python planning-document check                  | Passed final newline, no trailing whitespace, balanced code fences and required handoff headings                                                       |
+| `cat`, `sed`, `rg`, `wc`, image viewing         | Read-only planning inspection; one initial `rg` included absent `tests/` directory and reported that absence; tests are in `src`, `e2e`, and `scripts` |
+| Application install/test/build/release commands | Not run, intentionally outside setup scope                                                                                                             |
 
 ### Evidence and documentation
 
