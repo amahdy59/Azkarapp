@@ -177,6 +177,7 @@ export const DEFAULT_APP_STATE: AppStateSnapshot = {
     // Stamped on first launch; absent means every day is a legacy day.
     dailyPathStartDayKey: undefined,
     quietProgressEnabled: true,
+    achievementRecognitionEnabled: true,
     progressDayStartHour: DEFAULT_PROGRESS_DAY_START_HOUR,
     calendarType: "hijri",
     hijriDateOffset: 0,
@@ -1137,6 +1138,10 @@ export function normalizeAppState(value: unknown, fallbackSavedZikrIds: string[]
         typeof settings?.quietProgressEnabled === "boolean"
           ? settings.quietProgressEnabled
           : DEFAULT_APP_STATE.settings.quietProgressEnabled,
+      achievementRecognitionEnabled:
+        typeof settings?.achievementRecognitionEnabled === "boolean"
+          ? settings.achievementRecognitionEnabled
+          : DEFAULT_APP_STATE.settings.achievementRecognitionEnabled,
       progressDayStartHour,
       calendarType:
         settings?.calendarType === "hijri" || settings?.calendarType === "gregorian"

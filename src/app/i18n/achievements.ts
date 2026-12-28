@@ -47,6 +47,8 @@ const en = {
   recallLabel: "Words recalled later",
   ikhlasLabel: "Ikhlas reminder",
   ikhlasReminder: "Renew your intention and seek Allah’s pleasure.",
+  viewDetails: "View details",
+  recognitionPreference: "Show achievement recognition on this device",
 } as const;
 
 const ar: Record<keyof typeof en, string> = {
@@ -95,6 +97,8 @@ const ar: Record<keyof typeof en, string> = {
   recallLabel: "كلمات تذكّرتها لاحقًا",
   ikhlasLabel: "تذكير بالإخلاص",
   ikhlasReminder: "جدّد نيتك وابتغِ وجه الله.",
+  viewDetails: "عرض التفاصيل",
+  recognitionPreference: "إظهار تنبيهات الإنجازات على هذا الجهاز",
 };
 
 const dictionary = { en, ar };

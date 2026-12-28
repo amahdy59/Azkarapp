@@ -3,6 +3,7 @@ import { achievementText } from "../i18n/achievements";
 import { formatNumerals } from "../formatting";
 import { getProgressDayKey, shiftProgressDayKey } from "../progress";
 import type { AppLanguage } from "../types";
+import type { ProgressAchievementId } from "../routing";
 import type { QuranWordMilestone } from "../learning/quranWordMilestones";
 import type {
   ActivityAchievements,
@@ -26,6 +27,10 @@ type AchievementCollectionProps = {
   now: Date;
   onPractice?: () => void;
   onReview?: () => void;
+  initialAchievement?: ProgressAchievementId;
+  onAchievementChange?: (achievement: ProgressAchievementId) => void;
+  achievementRecognitionEnabled?: boolean;
+  onAchievementRecognitionChange?: (enabled: boolean) => void;
 };
 
 type FamilyRow = {
@@ -191,11 +196,15 @@ function AchievementRow({
   direction,
   row,
   now,
+  onOpen,
+  initiallyOpen,
 }: {
   language: AppLanguage;
   direction: "ltr" | "rtl";
   row: FamilyRow;
   now: Date;
+  onOpen?: () => void;
+  initiallyOpen?: boolean;
 }) {
   const value = progressValue(row.current, row.target, row.best);
   const max = row.target ?? row.best ?? Math.max(1, row.current);
@@ -203,6 +212,7 @@ function AchievementRow({
   return (
     <details
       className="achievement-row"
+      open={initiallyOpen}
       data-testid={row.id === "practice" || row.id === "recall" ? `vocabulary-${row.id}` : `achievement-${row.id}`}
     >
       <summary className="achievement-row-summary">
@@ -267,6 +277,11 @@ function AchievementRow({
             {row.action.label}
           </Button>
         )}
+        {onOpen && row.detail !== "vocabulary-practice" && row.detail !== "vocabulary-recall" && (
+          <Button variant="outline" onClick={onOpen}>
+            {achievementText(language, "viewDetails")}
+          </Button>
+        )}
       </div>
     </details>
   );
@@ -280,6 +295,10 @@ export function AchievementCollection({
   now,
   onPractice,
   onReview,
+  initialAchievement,
+  onAchievementChange,
+  achievementRecognitionEnabled = true,
+  onAchievementRecognitionChange,
 }: AchievementCollectionProps) {
   const practice = vocabularyMilestones.find((milestone) => milestone.id === "practice");
   const recall = vocabularyMilestones.find((milestone) => milestone.id === "recall");
@@ -390,9 +409,27 @@ export function AchievementCollection({
       </div>
       <div className="achievement-rows">
         {primaryRows.map((row) => (
-          <AchievementRow key={row.id} language={language} direction={direction} row={row} now={now} />
+          <AchievementRow
+            key={row.id}
+            language={language}
+            direction={direction}
+            row={row}
+            now={now}
+            initiallyOpen={initialAchievement === row.id}
+            onOpen={onAchievementChange ? () => onAchievementChange(row.id as ProgressAchievementId) : undefined}
+          />
         ))}
       </div>
+      {onAchievementRecognitionChange && (
+        <label className="mt-4 flex min-h-11 items-center gap-3 text-sm">
+          <input
+            type="checkbox"
+            checked={achievementRecognitionEnabled}
+            onChange={(event) => onAchievementRecognitionChange(event.target.checked)}
+          />
+          <span>{achievementText(language, "recognitionPreference")}</span>
+        </label>
+      )}
       {vocabularyRows.length > 0 && (
         <div className="achievement-rows" data-testid="quran-word-milestones">
           {vocabularyRows.map((row) => (

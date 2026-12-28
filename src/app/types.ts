@@ -336,6 +336,8 @@ export interface UserSettingsState {
    */
   dailyPathStartDayKey?: string;
   quietProgressEnabled: boolean;
+  /** Device-local visibility of achievement recognition. */
+  achievementRecognitionEnabled?: boolean;
   progressDayStartHour: number;
   calendarType?: "hijri" | "gregorian";
   /** Regional Hijri calendar offset in days (-2 to +2). Default is 0. */
