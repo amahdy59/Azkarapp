@@ -33,8 +33,8 @@ import { FridayProgressStats } from "../components/FridayProgressStats";
 import { readQuranWordReviewExposures } from "../learning/quranWordQuizStore";
 import { readQuranWordReviewHistory, subscribeQuranWordReviews } from "../learning/quranWordReviewStore";
 import { deriveQuranWordMilestones } from "../learning/quranWordMilestones";
-import { QuranWordMilestones } from "../components/QuranWordMilestones";
-import { ActivityBadges } from "../components/ActivityBadges";
+import { AchievementCollection } from "../components/AchievementCollection";
+import { deriveActivityAchievements } from "../achievements/achievementSelectors";
 
 import { ChevronDown, SlidersHorizontal, BarChart3, Sprout } from "../components/icons";
 import type {
@@ -132,6 +132,17 @@ export function ProgressScreen({
   if (dayClock.current.key !== clockKey) dayClock.current = { key: clockKey, value: clock };
   // Statistics depend on civil/devotional dates, not each minute tick.
   const now = dayClock.current.value;
+  const activityAchievements = useMemo(
+    () =>
+      deriveActivityAchievements(
+        wirdHistory ?? EMPTY_HISTORY,
+        dailyCompletions,
+        now,
+        progressDayStartHour,
+        quranWirdPlan,
+      ),
+    [wirdHistory, dailyCompletions, now, progressDayStartHour, quranWirdPlan],
+  );
 
   const [activeTab, setActiveTab] = useState<ProgressPreset>(initialPeriod);
   const [offset, setOffset] = useState(0);
@@ -412,20 +423,14 @@ export function ProgressScreen({
             endKey={selectedRange.endKey}
             language={language}
           />
-          <QuranWordMilestones
+          <AchievementCollection
             language={language}
             direction={direction}
-            milestones={vocabularyMilestones}
+            achievements={activityAchievements}
+            vocabularyMilestones={vocabularyMilestones}
+            now={now}
             onPractice={onOpenHome}
             onReview={onOpenLearn}
-          />
-          <ActivityBadges
-            language={language}
-            history={wirdHistory ?? EMPTY_HISTORY}
-            completions={dailyCompletions}
-            now={now}
-            boundaryHour={progressDayStartHour}
-            plan={quranWirdPlan}
           />
           <ProgressDashboard
             view={view}

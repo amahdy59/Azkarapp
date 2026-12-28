@@ -11,6 +11,45 @@ import type { DailyCollectionCompletion, QuranWirdPlan } from "../types";
 
 export const JUZ_TIERS = [1, 3, 5, 10, 15, 20, 25, 30] as const;
 
+export interface ActivityStreakAchievement {
+  id: string;
+  version: 1;
+  current: number;
+  best: number;
+  todayComplete: boolean;
+  target: number | null;
+  earned: number[];
+  days: string[];
+  earnedDates: Record<number, string>;
+}
+
+export interface JuzAchievementUnit {
+  number: number;
+  startPage: number;
+  endPage: number;
+  missingPages: number[];
+  recordedPages: number;
+}
+
+export interface JuzAchievement {
+  id: "quran.juz";
+  version: 1;
+  current: number;
+  completedIds: number[];
+  units: JuzAchievementUnit[];
+  recommended: JuzAchievementUnit | null;
+  earnedDates: Record<number, string>;
+  target: number | null;
+  earned: number[];
+}
+
+export interface ActivityAchievements {
+  reading: ActivityStreakAchievement;
+  morning: ActivityStreakAchievement;
+  evening: ActivityStreakAchievement;
+  juz: JuzAchievement;
+}
+
 /** Read-only projections: no position, playback, notification or temporary state earns credit. */
 export function deriveActivityAchievements(
   history: Record<string, number[]>,
@@ -18,13 +57,13 @@ export function deriveActivityAchievements(
   now: Date,
   boundaryHour = 0,
   plan?: QuranWirdPlan,
-) {
+): ActivityAchievements {
   const today = getProgressDayKey(now, boundaryHour);
   const entries = Object.entries(history)
     .filter(([day, pages]) => isProgressDayKey(day) && day <= today && Array.isArray(pages))
     .map(([day, pages]) => [day, pages.filter((p) => Number.isInteger(p) && p >= 1 && p <= 604)] as const)
     .filter(([, pages]) => pages.length > 0);
-  const track = (id: string, days: string[]) => {
+  const track = (id: string, days: string[]): ActivityStreakAchievement => {
     const unique = [...new Set(days)].sort();
     const { current, longest: best } = streaksOverDays(unique, today);
     const earnedDates: Record<number, string> = {};
