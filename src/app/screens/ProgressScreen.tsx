@@ -34,6 +34,7 @@ import { readQuranWordReviewExposures } from "../learning/quranWordQuizStore";
 import { readQuranWordReviewHistory, subscribeQuranWordReviews } from "../learning/quranWordReviewStore";
 import { deriveQuranWordMilestones } from "../learning/quranWordMilestones";
 import { AchievementCollection } from "../components/AchievementCollection";
+import type { ProgressAchievementId } from "../routing";
 import { deriveActivityAchievements } from "../achievements/achievementSelectors";
 
 import { ChevronDown, SlidersHorizontal, BarChart3, Sprout } from "../components/icons";
@@ -88,6 +89,10 @@ type ProgressScreenProps = {
   onOpenLearn?: () => void;
   initialPeriod?: ProgressPreset;
   onPeriodChange?: (period: ProgressPreset) => void;
+  initialAchievement?: ProgressAchievementId;
+  onAchievementChange?: (achievement: ProgressAchievementId) => void;
+  achievementRecognitionEnabled?: boolean;
+  onAchievementRecognitionChange?: (enabled: boolean) => void;
   zikrHistory?: readonly ZikrDayRecord[];
 };
 
@@ -107,6 +112,10 @@ export function ProgressScreen({
   quranWirdDailyGoals,
   initialPeriod = "month",
   onPeriodChange,
+  initialAchievement,
+  onAchievementChange,
+  achievementRecognitionEnabled = true,
+  onAchievementRecognitionChange,
   zikrHistory = EMPTY_ZIKR_HISTORY,
 }: ProgressScreenProps) {
   const clock = useNow();
@@ -431,6 +440,10 @@ export function ProgressScreen({
             now={now}
             onPractice={onOpenHome}
             onReview={onOpenLearn}
+            initialAchievement={initialAchievement}
+            onAchievementChange={onAchievementChange}
+            achievementRecognitionEnabled={achievementRecognitionEnabled}
+            onAchievementRecognitionChange={onAchievementRecognitionChange}
           />
           <ProgressDashboard
             view={view}

@@ -311,6 +311,8 @@ function AppContent({
     backLearningResource,
     progressPeriod,
     navigateProgressPeriod,
+    progressAchievement,
+    navigateProgressAchievement,
     settingsPanel,
     navigateSettingsPanel,
     backSettingsPanel,
@@ -464,6 +466,9 @@ function AppContent({
   const [mosquePrayerGoal, setMosquePrayerGoal] = useState(initialState.settings.mosquePrayerGoal);
   const [dailyPathStartDayKey, setDailyPathStartDayKey] = useState(initialState.settings.dailyPathStartDayKey);
   const [quietProgressEnabled, setQuietProgressEnabled] = useState(initialState.settings.quietProgressEnabled);
+  const [achievementRecognitionEnabled, setAchievementRecognitionEnabled] = useState(
+    initialState.settings.achievementRecognitionEnabled !== false,
+  );
   const [progressDayStartHour, setProgressDayStartHour] = useState(initialState.settings.progressDayStartHour);
   const activeProgressDayRef = useRef(getProgressDayKey(new Date(), progressDayStartHour));
   const [activeProgressDay, setActiveProgressDay] = useState(activeProgressDayRef.current);
@@ -865,6 +870,7 @@ function AppContent({
         mosquePrayerGoal,
         dailyPathStartDayKey,
         quietProgressEnabled,
+        achievementRecognitionEnabled,
         progressDayStartHour,
         calendarType,
         hijriDateOffset,
@@ -930,6 +936,7 @@ function AppContent({
       mosquePrayerGoal,
       dailyPathStartDayKey,
       quietProgressEnabled,
+      achievementRecognitionEnabled,
       progressDayStartHour,
       routineModes,
       selectedLang,
@@ -1339,6 +1346,7 @@ function AppContent({
     setMosquePrayerGoal(state.settings.mosquePrayerGoal);
     setDailyPathStartDayKey(state.settings.dailyPathStartDayKey);
     setQuietProgressEnabled(state.settings.quietProgressEnabled);
+    setAchievementRecognitionEnabled(state.settings.achievementRecognitionEnabled !== false);
     setProgressDayStartHour(state.settings.progressDayStartHour);
     setCalendarType(state.settings.calendarType ?? "hijri");
     setHijriDateOffset(state.settings.hijriDateOffset ?? 0);
@@ -2450,6 +2458,10 @@ function AppContent({
                   weeklyGoalDays={weeklyGoalDays}
                   initialPeriod={progressPeriod}
                   onPeriodChange={navigateProgressPeriod}
+                  achievementRecognitionEnabled={achievementRecognitionEnabled}
+                  onAchievementRecognitionChange={setAchievementRecognitionEnabled}
+                  initialAchievement={progressAchievement}
+                  onAchievementChange={navigateProgressAchievement}
                   onPrayerResume={(prayer) => {
                     setActivePrayer(prayer);
                     push("prayer");

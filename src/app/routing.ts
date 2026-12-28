@@ -23,6 +23,7 @@ import { isWorshipGuide, isWorshipStage, type WorshipGuideId } from "./learning/
 
 export type LibraryRouteSection = "collections" | "saved";
 export type ProgressRoutePeriod = "day" | "week" | "month" | "year" | "last30";
+export type ProgressAchievementId = "reading" | "juz" | "morning" | "evening" | "practice" | "recall";
 export type SettingsRoutePanel =
   | "root"
   | "appearance"
@@ -57,6 +58,7 @@ export interface RouteState {
   guideId?: WorshipGuideId;
   guideStageId?: string;
   progressPeriod?: ProgressRoutePeriod;
+  progressAchievement?: ProgressAchievementId;
   settingsPanel?: SettingsRoutePanel;
   /** Temporary reading context for shared links; never a persisted preference. */
   routineMode?: RoutineMode;
@@ -99,7 +101,18 @@ function categoryFromSlug(slug: string): CategoryId | undefined {
  * URL at all (onboarding and auth steps).
  */
 export function routeToHash(route: RouteState): string | null {
-  const { view, categoryId, index, query, page, prayer, librarySection, progressPeriod, settingsPanel } = route;
+  const {
+    view,
+    categoryId,
+    index,
+    query,
+    page,
+    prayer,
+    librarySection,
+    progressPeriod,
+    progressAchievement,
+    settingsPanel,
+  } = route;
   const context = new URLSearchParams();
   if (route.routineMode) context.set("mode", route.routineMode);
   if (categoryId === "after_prayer" && route.subCategory) context.set("prayer", route.subCategory);
@@ -112,7 +125,8 @@ export function routeToHash(route: RouteState): string | null {
   if (view === "learning_reader" && route.learningResourceId) {
     return `#/learn/${route.learningResourceId}${route.learningUnitId ? `/${route.learningUnitId}` : ""}${route.learningLanguage === "en" ? "?lang=en" : ""}`;
   }
-  if (view === "progress") return progressPeriod ? `#/progress/${progressPeriod}` : "#/progress";
+  if (view === "progress")
+    return `#/progress${progressPeriod ? `/${progressPeriod}` : ""}${progressAchievement ? `/${progressAchievement}` : ""}`;
   if (view === "settings")
     return settingsPanel && settingsPanel !== "root" ? `#/settings/${settingsPanel}` : "#/settings";
 
@@ -192,10 +206,18 @@ export function parseHash(hash: string): RouteState | null {
     return { view: "library", librarySection: "saved" };
   }
 
-  if (segments[0] === "progress" && segments.length === 2) {
+  if (segments[0] === "progress" && (segments.length === 2 || segments.length === 3)) {
     const period = segments[1];
+    const achievement = segments[2];
+    const achievementIds = ["reading", "juz", "morning", "evening", "practice", "recall"] as const;
     return period === "day" || period === "week" || period === "month" || period === "year" || period === "last30"
-      ? { view: "progress", progressPeriod: period }
+      ? {
+          view: "progress",
+          progressPeriod: period,
+          ...(achievement && achievementIds.includes(achievement as (typeof achievementIds)[number])
+            ? { progressAchievement: achievement as (typeof achievementIds)[number] }
+            : {}),
+        }
       : null;
   }
 

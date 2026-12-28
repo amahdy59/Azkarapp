@@ -1,7 +1,13 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { flushSync } from "react-dom";
 import { parseLocation, routeToHash } from "../routing";
-import type { LibraryRouteSection, ProgressRoutePeriod, RouteState, SettingsRoutePanel } from "../routing";
+import type {
+  LibraryRouteSection,
+  ProgressAchievementId,
+  ProgressRoutePeriod,
+  RouteState,
+  SettingsRoutePanel,
+} from "../routing";
 import { getAzkarForMode, getAzkarForPrayer, isRoutineCategory, registerLazyCollection } from "../content/azkarCore";
 import { recordDiagnosticScreen, reportError } from "../../lib/observability";
 import { startSafeViewTransition } from "../utils/viewTransitions";
@@ -78,6 +84,9 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
     initialRoute?.librarySection ?? "collections",
   );
   const [progressPeriod, setProgressPeriod] = useState<ProgressRoutePeriod>(initialRoute?.progressPeriod ?? "month");
+  const [progressAchievement, setProgressAchievement] = useState<ProgressAchievementId | undefined>(
+    initialRoute?.progressAchievement,
+  );
   const [settingsPanel, setSettingsPanel] = useState<SettingsRoutePanel>(initialRoute?.settingsPanel ?? "root");
   const [learningResourceId, setLearningResourceId] = useState(initialRoute?.learningResourceId);
   const [learningUnitId, setLearningUnitId] = useState(initialRoute?.learningUnitId);
@@ -202,6 +211,7 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
       prayer: activePrayer,
       librarySection,
       progressPeriod,
+      progressAchievement,
       settingsPanel,
       learningResourceId,
       learningUnitId,
@@ -231,6 +241,7 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
     activePrayer,
     librarySection,
     progressPeriod,
+    progressAchievement,
     settingsPanel,
     learningResourceId,
     learningUnitId,
@@ -283,6 +294,7 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
           if (route.query !== undefined) setSearchQuery(route.query);
           if (route.view === "library") setLibrarySection(route.librarySection ?? "collections");
           if (route.view === "progress") setProgressPeriod(route.progressPeriod ?? "month");
+          if (route.view === "progress") setProgressAchievement(route.progressAchievement);
           if (route.view === "settings") setSettingsPanel(route.settingsPanel ?? "root");
           if (route.view === "learning_reader") {
             setLearningResourceId(route.learningResourceId);
@@ -453,6 +465,13 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
       pushRouteState({ view: "progress", progressPeriod: period }, () => setProgressPeriod(period)),
     [pushRouteState],
   );
+  const navigateProgressAchievement = useCallback(
+    (achievement: ProgressAchievementId) =>
+      pushRouteState({ view: "progress", progressPeriod, progressAchievement: achievement }, () =>
+        setProgressAchievement(achievement),
+      ),
+    [pushRouteState, progressPeriod],
+  );
 
   const navigateSettingsPanel = useCallback(
     (panel: SettingsRoutePanel) =>
@@ -608,6 +627,8 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
     backLearningResource,
     progressPeriod,
     navigateProgressPeriod,
+    progressAchievement,
+    navigateProgressAchievement,
     settingsPanel,
     navigateSettingsPanel,
     backSettingsPanel,
