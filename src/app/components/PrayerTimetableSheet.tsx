@@ -6,6 +6,7 @@ import { displayLocationName } from "../content/prayerLocations";
 import { formatDisplayDate } from "../formatting";
 import { t } from "../i18n";
 import { prayerDisplayName } from "../prayerPresentation";
+import { PRAYER_ICON } from "./PrayerTrackerCards";
 import type { AppLanguage, LocationSettings } from "../types";
 import type { ReactNode } from "react";
 
@@ -39,8 +40,11 @@ export function PrayerTimetableSheet({
           }),
           isArabic,
         );
-  const row = (label: string, value?: string, icon?: ReactNode, hint?: string) => (
-    <li className="flex min-h-14 items-center justify-between gap-4 border-b border-border/40 py-3" key={label}>
+  const row = (label: string, value?: string, icon?: ReactNode) => (
+    <li
+      className="prayer-timetable-row flex min-h-12 items-center justify-between gap-4 border-b border-border/40 py-2.5"
+      key={label}
+    >
       <span className="flex min-w-0 items-center gap-3">
         {icon && (
           <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -49,7 +53,6 @@ export function PrayerTimetableSheet({
         )}
         <span className="min-w-0">
           <span className="block font-semibold">{label}</span>
-          {hint && <span className="block text-xs text-muted-foreground">{hint}</span>}
         </span>
       </span>
       <bdi dir="ltr" className="shrink-0 font-semibold tabular-nums">
@@ -57,7 +60,6 @@ export function PrayerTimetableSheet({
       </bdi>
     </li>
   );
-  const nextFajr = time(worship.nextFajr);
   return (
     <Modal
       open={open}
@@ -81,9 +83,14 @@ export function PrayerTimetableSheet({
       <div className="min-h-0 overflow-y-auto px-5 py-4 sm:px-6" data-testid="prayer-timetable-scroll">
         <p className="mb-3 text-sm text-muted-foreground">{t(language, "home.prayerTimetableHint")}</p>
         <ul aria-label={t(language, "home.obligatoryPrayers")}>
-          {PRAYER_NAMES.map((prayer) =>
-            row(prayerDisplayName(prayer, language, ""), formatPrayerTimeLabel(times[prayer], isArabic)),
-          )}
+          {PRAYER_NAMES.map((prayer) => {
+            const Icon = PRAYER_ICON[prayer];
+            return row(
+              prayerDisplayName(prayer, language, ""),
+              formatPrayerTimeLabel(times[prayer], isArabic),
+              <Icon size={18} aria-hidden="true" />,
+            );
+          })}
         </ul>
         <h3 className="mt-5 mb-1 text-sm font-bold text-primary">{t(language, "home.supportingTimes")}</h3>
         <ul>
@@ -94,14 +101,8 @@ export function PrayerTimetableSheet({
               ? `${time(worship.dhuhaStart)} – ${time(worship.dhuhaEnd)}`
               : undefined,
             <Sunrise size={18} aria-hidden="true" />,
-            t(language, "home.duhaEstimateHint"),
           )}
-          {row(
-            t(language, "home.lastThirdStart"),
-            time(worship.lastThirdStart),
-            <Moon size={18} aria-hidden="true" />,
-            `${t(language, "home.untilFajr")} ${nextFajr}`,
-          )}
+          {row(t(language, "home.lastThirdStart"), time(worship.lastThirdStart), <Moon size={18} aria-hidden="true" />)}
         </ul>
         <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
           {t(language, "home.prayerTimetableApproximation")}

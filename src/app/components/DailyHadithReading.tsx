@@ -8,7 +8,7 @@ import {
 } from "../learning/dailyLearningHadith";
 import type { AppLanguage } from "../types";
 import { Button } from "./ui/button";
-import { BookOpen, Check, Lightbulb, ExternalLink } from "./icons";
+import { Lightbulb, ExternalLink } from "./icons";
 
 /** Content-only reader for the Learn sheet and future App-owned exact-item route. */
 export function DailyHadithReading({ language, target }: { language: AppLanguage; target: DailyHadithTarget }) {
@@ -46,14 +46,11 @@ export function DailyHadithReading({ language, target }: { language: AppLanguage
     );
   return (
     <article
-      className="daily-hadith-reading space-y-6"
+      className="daily-hadith-reading space-y-5"
       aria-labelledby={`${id}-title`}
       data-testid="daily-hadith-reading"
     >
       <header className="daily-reading-hero">
-        <span className="daily-reading-emblem" aria-hidden="true">
-          <BookOpen size={26} />
-        </span>
         <div className="min-w-0 flex-1">
           <p className="daily-reading-eyebrow">
             {copy(language, item.collection)} · <bdi>{item.number}</bdi>
@@ -63,11 +60,7 @@ export function DailyHadithReading({ language, target }: { language: AppLanguage
           </h3>
         </div>
       </header>
-      <p className="daily-reading-badge">
-        <Check size={15} aria-hidden="true" />
-        {item[language].grade}
-        <span className="text-muted-foreground">· HadeethEnc.com</span>
-      </p>
+      <p className="daily-reading-badge">{item[language].grade}</p>
       <section className="daily-reading-quotation" aria-label={copy(language, "original")}>
         <p className="zikr-text whitespace-pre-line leading-relaxed" lang="ar" dir="rtl">
           {item.ar.hadeeth}

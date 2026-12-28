@@ -93,7 +93,7 @@ export function HomeQuranWordQuiz({
       elevation="flat"
       padding="none"
       data-testid="home-quran-word-quiz"
-      className="relative min-w-0 overflow-hidden px-[clamp(12px,4vw,16px)] py-4 sm:p-6"
+      className="home-quran-word-quiz relative min-w-0 overflow-hidden px-[clamp(12px,4vw,16px)] py-4 sm:p-6"
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary/30 via-primary to-primary/30" />
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-1">
@@ -125,7 +125,7 @@ export function HomeQuranWordQuiz({
       </div>
       {!answer || showNextQuestion ? (
         <form
-          className="mt-5"
+          className="mt-3"
           onSubmit={(event) => {
             event.preventDefault();
             void checkAnswer();
@@ -134,10 +134,10 @@ export function HomeQuranWordQuiz({
           <fieldset
             aria-describedby={`${id}-context ${id}-reference`}
             disabled={pending}
-            className={`min-w-0 rounded-3xl border p-3 sm:p-4 ${onGlass ? "border-white/20 bg-on-media-surface/40 [&_strong]:text-on-media-accent" : "border-border/70 bg-muted/45 [&_strong]:text-primary"}`}
+            className={`home-quran-word-quiz-fieldset min-w-0 border-0 p-0 ${onGlass ? "[&_strong]:text-on-media-accent" : "[&_strong]:text-primary"}`}
           >
             <legend
-              className="mx-auto block max-w-full whitespace-nowrap text-center text-[clamp(.72rem,3.6vw,1.125rem)] font-extrabold leading-relaxed"
+              className="mx-auto block max-w-full text-center text-[clamp(.72rem,3.6vw,1.125rem)] font-extrabold leading-relaxed"
               data-testid="word-quiz-question"
             >
               {promptStart}
@@ -146,7 +146,7 @@ export function HomeQuranWordQuiz({
               </bdi>
               {promptEnd}
             </legend>
-            <div className="mt-2 rounded-2xl px-2 py-1 text-center">
+            <div className="home-quran-word-quiz-context mt-1 text-center">
               <QuranWordQuizContext id={`${id}-context`} ayahText={question.ayahText} word={question.word} />
             </div>
             <QuranWordQuizChoices
@@ -158,7 +158,7 @@ export function HomeQuranWordQuiz({
               onSelect={setSelected}
             />
           </fieldset>
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+          <div className="home-quran-word-quiz-actions mt-2 flex flex-wrap items-center justify-center gap-2">
             <Button
               type="submit"
               className="min-w-0 flex-1 disabled:bg-card disabled:text-muted-foreground disabled:opacity-100"
@@ -188,7 +188,7 @@ export function HomeQuranWordQuiz({
         </form>
       ) : (
         <div id={`${id}-result`} hidden={!expanded} className="mt-3">
-          <HomeCard.SubSurface onGlass={onGlass} className="space-y-3 p-4">
+          <div className="home-quran-word-quiz-feedback space-y-3">
             <div
               ref={resultRef}
               tabIndex={-1}
@@ -209,7 +209,7 @@ export function HomeQuranWordQuiz({
                 {t(language, "wordQuiz.encouragement")}
               </p>
             )}
-            <div id={`${id}-meaning`} className="rounded-2xl bg-background/35 p-3 text-center">
+            <div id={`${id}-meaning`} className="home-quran-word-quiz-meaning text-center">
               <p className="text-xs font-bold text-muted-foreground">{t(language, "wordQuiz.meaning")}</p>
               <p className="mt-1 break-words text-lg font-extrabold leading-relaxed">
                 <bdi lang="ar" className="text-primary">
@@ -229,7 +229,6 @@ export function HomeQuranWordQuiz({
             <p className="text-sm">{reference}</p>
             <Button
               type="button"
-              variant="outline"
               className="w-full"
               size="sm"
               onClick={() => onOpenAyah(question.page, question.verseKey)}
@@ -238,7 +237,7 @@ export function HomeQuranWordQuiz({
             </Button>
             <Button
               type="button"
-              variant="outline"
+              variant="ghost"
               className="w-full"
               size="sm"
               onClick={() => {
@@ -259,7 +258,7 @@ export function HomeQuranWordQuiz({
                 {language === "ar" ? QURAN_WORD_MEANING_SOURCE.nameArabic : QURAN_WORD_MEANING_SOURCE.nameEnglish}
               </a>
             </p>
-          </HomeCard.SubSurface>
+          </div>
         </div>
       )}
     </HomeCard>

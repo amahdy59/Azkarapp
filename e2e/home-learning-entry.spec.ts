@@ -229,10 +229,10 @@ async function expectQuizPromptFitsTwoLines(page: Page) {
   for (const id of ["word-quiz-question", "word-quiz-ayah-context"]) {
     await expect
       .poll(() =>
-        page.getByTestId(id).evaluate((element) => {
+        page.getByTestId(id).evaluate((element, id) => {
           const lineHeight = Number.parseFloat(getComputedStyle(element).lineHeight);
-          return element.getBoundingClientRect().height <= lineHeight + 1;
-        }),
+          return element.getBoundingClientRect().height <= lineHeight * (id === "word-quiz-question" ? 2 : 1) + 1;
+        }, id),
       )
       .toBe(true);
   }

@@ -189,3 +189,32 @@ for (const language of ["ar", "en"] as const) {
     }
   }
 }
+
+for (const language of ["ar", "en"] as const) {
+  for (const width of [320, 768, 1440]) {
+    test(`timetable icons and supporting times reflow ${language}/${width} @cross-browser`, async ({ page }, info) => {
+      await page.setViewportSize({ width, height: 900 });
+      await openHome(page, language);
+      const opener = page.getByTestId("home-prayer-timetable-trigger");
+      await opener.click();
+      const dialog = page.getByTestId("prayer-timetable-sheet");
+      await expect(dialog).toBeVisible();
+      const rows = dialog.locator(".prayer-timetable-row");
+      await expect(rows).toHaveCount(8);
+      for (const row of await rows.all()) {
+        await row.scrollIntoViewIfNeeded();
+        await expect(row.locator("svg")).toHaveCount(1);
+        expect(await row.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+        expect((await row.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      }
+      expect(await dialog.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+      expect(
+        (await new AxeBuilder({ page }).include('[data-testid="prayer-timetable-sheet"]').analyze()).violations,
+      ).toEqual([]);
+      await page.screenshot({ path: info.outputPath("prayer-timetable.png") });
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+      await expect(opener).toBeFocused();
+    });
+  }
+}

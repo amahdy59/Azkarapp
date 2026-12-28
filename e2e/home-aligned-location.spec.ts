@@ -47,6 +47,25 @@ for (const language of ["ar", "en"] as const) {
       await expect(page.getByTestId("home-location")).toHaveCount(1);
       if (width >= 600) {
         await expect(page.locator(".home-location-label")).toBeVisible();
+        if (language === "ar") {
+          const surfaces = await page
+            .locator(".home-prayer-interval, .home-location-change, .home-location-detect")
+            .evaluateAll((nodes) =>
+              nodes.map((node) => {
+                const style = getComputedStyle(node);
+                return {
+                  background: style.backgroundColor,
+                  texture: style.backgroundImage,
+                  border: style.borderColor,
+                  shadow: style.boxShadow,
+                };
+              }),
+            );
+          expect(surfaces).toHaveLength(3);
+          expect(surfaces[0]!.texture).toContain("paper-grain");
+          expect(surfaces[1]).toEqual(surfaces[0]);
+          expect(surfaces[2]).toEqual(surfaces[0]);
+        }
         const controls = await page.locator(".home-location-row").evaluate((node) => {
           const change = node.querySelector(".home-location-change")!.getBoundingClientRect();
           const detect = node.querySelector(".home-location-detect")!.getBoundingClientRect();
@@ -83,6 +102,7 @@ for (const language of ["ar", "en"] as const) {
         const timetable = (document.querySelector(".home-prayer-overview-v2[data-grouped] .home-prayer-grid") ??
           document.querySelector(".home-prayer-tile"))!.getBoundingClientRect();
         const context = document.querySelector('[data-testid="home-context-grid"]')!.getBoundingClientRect();
+        const strip = document.querySelector('[data-testid="home-prayer-strip"]')!.getBoundingClientRect();
         const tiles = [...document.querySelectorAll(".home-prayer-tile")]
           .map((el) => el.getBoundingClientRect())
           .sort((a, b) => a.left - b.left);
@@ -99,7 +119,7 @@ for (const language of ["ar", "en"] as const) {
           cards: { x: cards.x, top: cards.top, bottom: cards.bottom, width: cards.width },
           group: { x: group.x, width: group.width },
           aboveGap: timetable.top - status.bottom,
-          belowGap: context.top - timetable.bottom,
+          belowGap: context.top - strip.bottom,
           tileGaps: tiles.slice(1).map((tile, i) => tile.left - tiles[i]!.right),
           gap: Math.max(location.left, status.left) - Math.min(location.right, status.right),
           overflow: document.documentElement.scrollWidth - innerWidth,
@@ -158,7 +178,7 @@ for (const language of ["ar", "en"] as const) {
           };
         }),
       );
-      expect(badges.length).toBeGreaterThan(0);
+      await expect(page.locator('.home-prayer-status-badge[data-status="next"]')).toHaveCount(0);
       for (const badge of badges) {
         expect(badge.straddlesTop).toBe(true);
         expect(badge.passive).toBe(true);

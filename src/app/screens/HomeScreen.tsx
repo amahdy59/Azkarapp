@@ -689,11 +689,10 @@ export function HomeScreen({
       data-testid="home-prayer-utility-row"
       data-on-glass={homeVisualEffects ? "true" : undefined}
     >
-      <div
-        className={`home-prayer-location ${homeVisualEffects && alignLocationWithHeader && compactTabletQibla ? "hero-glass home-glass-surface" : ""}`}
-      >
+      <div className="home-prayer-location">
         <HomeLocationRow
           language={language}
+          onGlass={homeVisualEffects}
           name={displayLocationName(locationSettings, language)}
           compactName={displayLocationName(locationSettings, language, true)}
           compact={!alignLocationWithHeader}
@@ -941,7 +940,7 @@ export function HomeScreen({
         )}
         <div
           data-testid="home-content-grid"
-          className="home-layout-frame mx-auto grid w-full max-w-7xl grid-cols-1 gap-4 lg:gap-5"
+          className="home-layout-frame mx-auto mt-4 grid w-full max-w-7xl grid-cols-1 gap-4 lg:gap-5"
         >
           <div data-testid="home-hero" className="relative w-full">
             {showHeroContent && (
@@ -1039,11 +1038,9 @@ export function HomeScreen({
 
                   {onOpenQuizAyah && (
                     <div className="min-w-0 md:col-span-2">
-                      {onOpenQuizAyah && (
-                        <Suspense fallback={null}>
-                          <DailyLearningSection language={language} onOpenAyah={onOpenQuizAyah} />
-                        </Suspense>
-                      )}
+                      <Suspense fallback={null}>
+                        <DailyLearningSection language={language} />
+                      </Suspense>
                       <Suspense fallback={null}>
                         <HomeQuranWordQuiz
                           key={quizDay}

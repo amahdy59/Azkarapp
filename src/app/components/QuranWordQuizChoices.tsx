@@ -21,7 +21,7 @@ export function QuranWordQuizChoices({
   onSelect: (choice: number) => void;
 }) {
   return (
-    <div className="mt-4 grid rounded-2xl border border-border bg-card p-1 text-foreground lg:grid-cols-3">
+    <div className="home-quran-word-quiz-choices mt-2 grid rounded-2xl border border-border bg-card p-1 text-foreground">
       {choices.map((choice) => (
         <label
           key={choice}

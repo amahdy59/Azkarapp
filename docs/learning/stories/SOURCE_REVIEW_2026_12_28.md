@@ -2,6 +2,8 @@
 
 The owner requests genuine narrative stories from Sirah and authentic Companion accounts under لطائف ورقائق. This local edition supersedes the earlier four Nawawi summaries. The existing hadith corpus and reviewed devotional wording are untouched.
 
+The owner has since requested approval before showing this section. The four draft retellings are withheld from the Home and Learn interface until that approval is given. This source register remains available for review.
+
 ## Source register
 
 | Story identifier             | Primary reference               |

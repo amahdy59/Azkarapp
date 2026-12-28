@@ -71,18 +71,8 @@ it("announces loading failure and retries without fabricating content", async ()
   expect(load).toHaveBeenCalledTimes(2);
 });
 
-it("presents the complete story with a labeled chapter and preserves opener focus", async () => {
-  const { WEEKLY_STORIES } = await import("../learning/weeklyStory");
+it("keeps unapproved stories and the redundant ayah study out of the learning entry", () => {
   render(<DailyLearningSection language="en" />);
-  const opener = screen.getByRole("button", { name: "Read this week’s story" });
-  opener.focus();
-  fireEvent.click(opener);
-  const dialog = screen.getByRole("dialog", { name: "Stories and reflections" });
-  const story = WEEKLY_STORIES.find((entry) => dialog.textContent?.includes(entry.title.en))!;
-  for (const paragraph of story.paragraphs.en) expect(dialog).toHaveTextContent(paragraph);
-  expect(within(dialog).getByText(/Story \d of 4/)).toBeVisible();
-  expect(dialog.querySelector(".daily-reading-quotation")).toBeInTheDocument();
-  expect(dialog.querySelector(".daily-reading-insight")).toBeInTheDocument();
-  fireEvent.click(within(dialog).getByRole("button", { name: "Back to Learn" }));
-  await waitFor(() => expect(opener).toHaveFocus());
+  expect(screen.queryByRole("button", { name: "Read today’s ayah" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Read this week’s story" })).not.toBeInTheDocument();
 });

@@ -10,6 +10,7 @@ export function HomeLocationRow({
   name,
   compactName,
   compact = false,
+  onGlass = false,
   deviceLocation,
   locating,
   onSelect,
@@ -19,6 +20,7 @@ export function HomeLocationRow({
   name?: string;
   compactName?: string;
   compact?: boolean;
+  onGlass?: boolean;
   deviceLocation: boolean;
   locating: boolean;
   onSelect?: () => void;
@@ -36,7 +38,7 @@ export function HomeLocationRow({
           size="sm"
           onClick={onSelect}
           disabled={!onSelect}
-          className="home-location-change"
+          className={`home-location-change ${onGlass && !compact ? "hero-glass home-glass-surface" : ""}`}
           aria-label={changeLabel}
           aria-describedby={descriptionId}
           title={changeLabel}
@@ -60,7 +62,7 @@ export function HomeLocationRow({
                 {...tooltipProps}
                 size="icon"
                 variant="ghost"
-                className="home-location-detect"
+                className={`home-location-detect ${onGlass ? "hero-glass home-glass-surface" : ""}`}
                 disabled={locating || !onRefresh}
                 aria-busy={locating}
                 onClick={(event) => {

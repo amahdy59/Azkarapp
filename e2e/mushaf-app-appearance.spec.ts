@@ -316,7 +316,20 @@ for (const profile of profiles) {
       for (const icon of await reader
         .locator(".mushaf-furniture-pill > svg:visible, .mushaf-state-icon > svg:visible")
         .all()) {
-        await expect(icon).toHaveCSS("color", accentColor);
+        // Quiet phone toolbar icons follow the reading ink contract.
+        const quietInk = await icon.evaluate((node) => {
+          const viewer = node.closest(
+            '.reader-quiet-mobile-controls .mushaf-reader-viewer[data-phone-controls="true"]',
+          );
+          if (!viewer || !node.closest(".mushaf-control-band")) return null;
+          const probe = document.createElement("span");
+          probe.style.color = "var(--mushaf-ink)";
+          viewer.append(probe);
+          const ink = getComputedStyle(probe).color;
+          probe.remove();
+          return ink;
+        });
+        await expect(icon).toHaveCSS("color", quietInk ?? accentColor);
         expect(await textContrast(icon)).toBeGreaterThanOrEqual(3);
       }
       await page.screenshot({ path: info.outputPath("reading-palette.png") });

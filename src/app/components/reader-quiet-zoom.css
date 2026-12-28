@@ -2,8 +2,8 @@
    by the established shared reader. */
 @media (max-width: 599px) {
   .reader-quiet-mobile-controls .quran-enlarged-inline[data-source-page-navigation="true"] .quran-enlarged-viewport {
-    margin-inline: 48px;
-    inline-size: calc(100% - 96px);
+    margin-inline: 16px;
+    inline-size: calc(100% - 32px);
   }
 
   .reader-quiet-mobile-controls .mushaf-zoom-page-turns {

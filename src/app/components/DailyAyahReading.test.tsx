@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { DailyAyahReading } from "./DailyAyahReading";
 import { DailyLearningSection } from "./DailyLearningSection";
@@ -62,17 +62,9 @@ it("opens optional verified Tafsir only on a second explicit action and preserve
   expect(screen.getByRole("button", { name: "Read the full Arabic Tafsir" })).toHaveFocus();
 });
 
-it("closes the study sheet to its opener and remounts concealed when reopened", async () => {
+it("does not expose the separate study sheet in daily learning", () => {
   render(<DailyLearningSection language="en" />);
-  const open = screen.getByRole("button", { name: "Read today’s ayah" });
-  open.focus();
-  fireEvent.click(open);
-  fireEvent.click(screen.getByRole("button", { name: "Reveal the meaning for study" }));
-  expect(screen.getByTestId("daily-ayah-meaning")).toBeVisible();
-  fireEvent.click(screen.getByRole("button", { name: "Back to Learn" }));
-  await waitFor(() => expect(open).toHaveFocus());
-  fireEvent.click(open);
-  expect(screen.queryByTestId("daily-ayah-meaning")).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Read today’s ayah" })).not.toBeInTheDocument();
 });
 
 it("does not reconstruct missing source bindings", () => {

@@ -33,8 +33,14 @@ async function contrast(surface: Locator) {
         );
       }, 0);
     };
+    // Quiet phone controls intentionally share the opaque Mushaf paper behind
+    // a transparent resting pill. Measure the actual paper/ink pair.
+    const background =
+      style.backgroundColor === "rgba(0, 0, 0, 0)"
+        ? style.getPropertyValue("--mushaf-paper").trim()
+        : style.backgroundColor;
     const a = luminance(style.color),
-      b = luminance(style.backgroundColor);
+      b = luminance(background);
     return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
   });
 }

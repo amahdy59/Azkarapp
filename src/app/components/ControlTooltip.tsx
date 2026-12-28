@@ -69,7 +69,7 @@ export function ControlTooltip<T extends HTMLElement = HTMLButtonElement>({
     if (!open || !anchor.current) return;
     const trigger = anchor.current;
     const header = trigger.closest<HTMLElement>(
-      ".mushaf-study-header, .mushaf-control-band--top, .mushaf-desktop-header",
+      ".mushaf-study-header, .mushaf-control-band--top, .mushaf-desktop-header, .quran-zoom-header",
     );
     if (!header) {
       setHeaderClearance(null);

@@ -88,6 +88,10 @@ export function WeeklyStoryCard({ language }: { language: AppLanguage }) {
               <ExternalLink size={15} aria-hidden="true" />
               {copy(language, "sourceReading")}
             </a>
+            <a className="daily-hadith-source-link" href={story.verificationUrl} target="_blank" rel="noreferrer">
+              <ExternalLink size={15} aria-hidden="true" />
+              {copy(language, "verification")}
+            </a>
           </footer>
         </article>
       </Modal>

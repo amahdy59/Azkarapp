@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowCircleRight, CheckCircle2, ChevronDown, Sunrise, Sun } from "./icons";
+import { CheckCircle2, ChevronDown, Sunrise, Sun } from "./icons";
 import { PRAYER_ICON, type PrayerCardModel } from "./PrayerTrackerCards";
 import { formatPrayerTimeLabel } from "../content/prayerTimes";
 import { prayerDisplayName } from "../prayerPresentation";
@@ -295,19 +295,15 @@ export function HomePrayerOverview({
                     </>
                   )}
                 </bdi>
-                {(recorded || model.state === "next") && (
+                {recorded && (
                   <span
                     className="home-prayer-status-badge"
                     data-status={recorded ? "recorded" : "next"}
                     aria-hidden="true"
                   >
-                    {recorded ? (
-                      <span className="home-prayer-recorded" data-testid={`prayer-recorded-${model.prayer}`}>
-                        <CheckCircle2 size={16} aria-hidden="true" />
-                      </span>
-                    ) : (
-                      <ArrowCircleRight size={16} className="home-prayer-next-icon" />
-                    )}
+                    <span className="home-prayer-recorded" data-testid={`prayer-recorded-${model.prayer}`}>
+                      <CheckCircle2 size={16} aria-hidden="true" />
+                    </span>
                   </span>
                 )}
                 <span className="sr-only" id={statusId}>

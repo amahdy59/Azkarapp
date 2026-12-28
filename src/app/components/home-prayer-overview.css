@@ -146,8 +146,8 @@
 /* Refine the countdown header independently of the locked timetable anatomy. */
 @media (min-width: 600px) {
   .home-prayer-interval {
-    min-block-size: 4.5rem;
-    padding: calc(0.75rem + 2px) 1rem;
+    min-block-size: 3.75rem;
+    padding: calc(0.5rem + 2px) 0.875rem;
     gap: 0.5rem;
   }
   .home-prayer-identity {
@@ -675,7 +675,7 @@
   inline-size: fit-content;
   max-inline-size: 100%;
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-xl, 1rem);
   background-color: var(--card);
 }
 .prayer-tracking-dialog {
@@ -1024,12 +1024,13 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
   min-block-size: 3.5rem;
   padding: 0.4375rem 0.625rem;
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-xl, 1rem);
   background-color: var(--card);
   color: inherit;
   text-align: start;
   pointer-events: auto;
 }
+
 .home-qibla-control[data-qibla-state="live"],
 .home-qibla-control[data-qibla-state="waiting"],
 .home-qibla-control[data-qibla-state="permissionRequired"] {

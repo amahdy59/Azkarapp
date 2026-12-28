@@ -75,7 +75,7 @@ for (const language of ["ar", "en"] as const) {
         await expect(row.locator(".home-prayer-desktop-status")).toHaveCount(0);
         await expect(page.getByTestId("prayer-recorded-fajr")).toBeVisible();
         await expect(page.getByTestId("prayer-recorded-dhuhr")).toHaveCount(0);
-        for (const prayer of ["fajr", "asr"]) {
+        for (const prayer of ["fajr"]) {
           const slot = page.getByTestId(`prayer-card-${prayer}`).locator(".home-prayer-status-badge");
           await expect(slot.locator("svg")).toHaveCount(1);
           await expect(slot).toHaveText("");
@@ -104,11 +104,7 @@ for (const language of ["ar", "en"] as const) {
         expect(
           await page.getByTestId("prayer-card-dhuhr").evaluate((node) => getComputedStyle(node, "::before").height),
         ).toBe("3px");
-        const direction = await page
-          .locator(".home-prayer-next-icon")
-          .evaluate((node) => getComputedStyle(node).transform);
-        expect(direction).toBe(language === "ar" ? "matrix(-1, 0, 0, 1, 0, 0)" : "none");
-        // Badges float above the card edge and cannot displace name/time ink.
+        // Recorded badges float above the card edge and cannot displace name/time ink.
         const badge = page.getByTestId("prayer-card-fajr").locator(".home-prayer-status-badge");
         expect(
           await badge.evaluate((node) => {

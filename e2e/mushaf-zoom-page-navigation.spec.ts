@@ -68,8 +68,10 @@ for (const scenario of [
     );
     const previousPage = page.getByTestId("mushaf-zoom-previous-page");
     const nextPage = page.getByTestId("mushaf-zoom-next-page");
-    expect((await nextPage.boundingBox())!.x).toBeLessThan((await previousPage.boundingBox())!.x);
-    for (const arrow of [previousPage, nextPage]) {
+    if (scenario.width >= 600) {
+      expect((await nextPage.boundingBox())!.x).toBeLessThan((await previousPage.boundingBox())!.x);
+    }
+    for (const arrow of scenario.width >= 600 ? [previousPage, nextPage] : []) {
       const box = (await arrow.boundingBox())!;
       expect(box.width).toBeGreaterThanOrEqual(44);
       expect(box.height).toBeGreaterThanOrEqual(44);
@@ -85,21 +87,29 @@ for (const scenario of [
         }),
       ).toBe(true);
     }
-    await nextPage.focus();
-    await expect(page.getByRole("tooltip")).toContainText("←");
-    if (scenario.owner === "surah") await expect(previousPage).toBeDisabled();
-    else {
-      await previousPage.focus();
-      await expect(page.getByRole("tooltip")).toContainText("→");
+    if (scenario.width >= 600) {
+      await nextPage.focus();
+      await expect(page.getByRole("tooltip")).toContainText("←");
+      if (scenario.owner === "surah") await expect(previousPage).toBeDisabled();
+      else {
+        await previousPage.focus();
+        await expect(page.getByRole("tooltip")).toContainText("→");
+      }
+    } else {
+      await expect(nextPage).toBeHidden();
+      await expect(previousPage).toBeHidden();
     }
     const scale = await header.locator("output").textContent();
-    await nextPage.click();
+    if (scenario.width >= 600) await nextPage.click();
+    else await region.press("ArrowLeft");
     await expect(reader.locator("[data-mushaf-page]")).toHaveAttribute(
       "data-mushaf-page",
       String(scenario.initialPage + 1),
     );
-    await previousPage.focus();
-    await expect(page.getByRole("tooltip")).toContainText("→");
+    if (scenario.width >= 600) {
+      await previousPage.focus();
+      await expect(page.getByRole("tooltip")).toContainText("→");
+    } else await region.focus();
     await expect(text).toHaveAttribute("data-layout-ready", "true");
     expect(await header.locator("output").textContent()).toBe(scale);
     await expect.poll(() => region.evaluate((node) => node.scrollTop)).toBe(0);
@@ -172,7 +182,7 @@ for (const owner of ["wird", "surah"] as const) {
         const viewport = region.locator(".quran-enlarged-viewport");
         const r = (await region.boundingBox())!,
           v = (await viewport.boundingBox())!;
-        expect(v.width).toBeCloseTo(r.width - 96, 0);
+        expect(v.width).toBeCloseTo(r.width - 32, 0);
         for (const button of await header.locator("button:visible").all()) {
           const box = (await button.boundingBox())!;
           // Firefox can report 44px as 43.999998 after transformed text layout.
@@ -192,10 +202,7 @@ for (const owner of ["wird", "surah"] as const) {
           page.getByTestId("mushaf-zoom-previous-page"),
           page.getByTestId("mushaf-zoom-next-page"),
         ]) {
-          const a = (await arrow.boundingBox())!;
-          expect(a.width).toBeGreaterThanOrEqual(44);
-          expect(a.height).toBeGreaterThanOrEqual(44);
-          expect(a.x + a.width <= v.x || a.x >= v.x + v.width).toBe(true);
+          await expect(arrow).toBeHidden();
         }
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       };
@@ -221,7 +228,7 @@ for (const owner of ["wird", "surah"] as const) {
         .toBeLessThanOrEqual(2);
       await page.keyboard.press("Home");
       await expect.poll(() => region.evaluate((n) => n.scrollTop)).toBe(0);
-      await page.getByTestId("mushaf-zoom-next-page").click();
+      await region.press("ArrowLeft");
       await expect(reader.locator("[data-mushaf-page]")).toHaveAttribute("data-mushaf-page", String(initialPage + 1));
       await expect(text).toHaveAttribute("data-layout-ready", "true");
       await expect(header.locator("output")).toContainText(language === "ar" ? "٢٥٠" : "250");

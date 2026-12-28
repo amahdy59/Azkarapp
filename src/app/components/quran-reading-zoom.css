@@ -143,6 +143,12 @@
 .mushaf-zoom-page-turns button {
   pointer-events: auto;
 }
+
+@media (max-width: 599px) {
+  .mushaf-zoom-page-turns {
+    display: none;
+  }
+}
 .quran-enlarged-inline .quran-portion-navigation {
   margin-inline: auto;
 }

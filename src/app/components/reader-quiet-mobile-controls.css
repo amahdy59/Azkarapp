@@ -64,7 +64,7 @@
       .reader-quiet-mobile-controls
       .mushaf-reader-viewer[data-phone-controls="true"]
       .mushaf-control-band
-      .mushaf-chrome-action[data-mushaf-control]:not(:disabled):hover
+      .mushaf-chrome-action[data-mushaf-control]:not(:disabled, :focus-visible):hover
       > .mushaf-furniture-pill {
       background: color-mix(in srgb, var(--mushaf-ink) 9%, var(--mushaf-paper));
     }

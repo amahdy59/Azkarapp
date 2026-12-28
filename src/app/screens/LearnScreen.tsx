@@ -43,7 +43,6 @@ export function LearnScreen({
   onOpenResource,
   onOpenGuide,
   onOpenNawawi,
-  onOpenDailyAyah,
 }: {
   language: AppLanguage;
   direction: "ltr" | "rtl";
@@ -127,7 +126,7 @@ export function LearnScreen({
           </Button>
         </nav>
         <LearnWordReview language={language} />
-        <DailyLearningSection language={language} onOpenAyah={onOpenDailyAyah} />
+        <DailyLearningSection language={language} />
         <section aria-labelledby="learn-books-title" className="space-y-4 py-4">
           <div>
             <h2 ref={booksHeading} tabIndex={-1} id="learn-books-title" className="text-title font-bold">

@@ -39,7 +39,6 @@ export function InlineQuranZoomHeader({
           onClick={onClose}
           className="quran-page-view"
           aria-label={t(language, "quranZoom.pageView")}
-          title={t(language, "quranZoom.returnMushaf")}
         >
           <Minimize aria-hidden="true" />
           <span>{t(language, "quranZoom.pageView")}</span>

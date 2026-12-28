@@ -109,7 +109,7 @@ for (const scenario of [
     const pageTurns = page.locator(".mushaf-zoom-page-turns");
     const turnsBefore = await pageTurns.boundingBox();
     if (scenario.width < 600) {
-      await expect(pageTurns).toBeVisible();
+      await expect(pageTurns).toBeHidden();
       const textWidth = (await text.boundingBox())!.width;
       expect(textWidth).toBeGreaterThan(scenario.width - 140);
     }
