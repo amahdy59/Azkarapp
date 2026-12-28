@@ -11,6 +11,7 @@ import { DailyAyahReading } from "./DailyAyahReading";
 import { dailyAyahTarget, type OpenDailyAyah, type DailyAyahTarget } from "../learning/dailyLearningAyah";
 import { DailyHadithReading } from "./DailyHadithReading";
 import "./daily-learning-c.css";
+import { WeeklyStoryCard } from "./WeeklyStoryCard";
 
 export function DailyLearningSection({ language, onOpenAyah }: { language: AppLanguage; onOpenAyah?: OpenDailyAyah }) {
   const id = useId();
@@ -64,6 +65,7 @@ export function DailyLearningSection({ language, onOpenAyah }: { language: AppLa
           {copy(language, "readAyah")}
         </Button>
       </div>
+      <WeeklyStoryCard language={language} />
       <Modal
         open={!!openedAyah}
         onClose={() => setOpenedAyah(undefined)}

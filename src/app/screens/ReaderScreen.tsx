@@ -108,6 +108,7 @@ import {
 import { QuranWordMeaningSheet } from "../components/QuranWordMeaningSheet";
 import { QuranWordPopover } from "../components/QuranWordPopover";
 import { getQuranSurahNumber, getQuranWordMeanings, type WordMeaningSelection } from "../content/quranWordMeanings";
+import { getLocalizedZikrBenefit } from "../content/localizedZikr";
 import { formatNumerals } from "../formatting";
 import { AzkarListItem } from "../components/AzkarListItem";
 import {
@@ -1025,6 +1026,14 @@ export function ReaderScreen({
                 aria-label={isShortSurah ? (readerZikrTitle ?? z.surahNameArabic) : undefined}
               >
                 {z.isSurah && <QuranPrelude zikr={z} className="pointer-events-none" />}
+                {!isQuranicText && getLocalizedZikrBenefit(z, language) && (
+                  <p
+                    className="mb-4 text-center text-sm leading-relaxed text-muted-foreground"
+                    data-testid="reader-inline-benefit"
+                  >
+                    {getLocalizedZikrBenefit(z, language)}
+                  </p>
+                )}
 
                 {isQuranicText ? (
                   <QuranWordText
@@ -1059,6 +1068,16 @@ export function ReaderScreen({
                   </p>
                 )}
               </div>
+              {!isQuranicText && getLocalizedZikrBenefit(z, language) && (
+                <details className="mt-4 border-t border-border pt-3" data-testid="reader-inline-meaning">
+                  <summary className="min-h-11 cursor-pointer rounded-lg py-3 text-center font-bold focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-ring">
+                    {t(language, "reader.inlineMeaningLabel")}
+                  </summary>
+                  <p className="px-2 pb-2 text-center text-sm leading-relaxed text-muted-foreground">
+                    {getLocalizedZikrBenefit(z, language)}
+                  </p>
+                </details>
+              )}
             </>
           )}
           {!showEnglishOnly && !isArabic && (showTranslation || showTransliteration) && (
