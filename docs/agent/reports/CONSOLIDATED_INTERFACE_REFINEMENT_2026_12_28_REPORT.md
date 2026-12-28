@@ -30,14 +30,14 @@ Updated daily learning, Home quiz/location/prayer, timetable and Mushaf browser 
 
 ## Commands run
 
-| Command | Result |
-| ------- | ------ |
-| Focused DailyLearningSection and DailyAyahReading units | 11 passed |
-| `pnpm typecheck` and `pnpm typecheck:e2e` | Passed |
-| `pnpm check` | Passed all stages in 1137.2s on the development snapshot; exact release snapshot remains subject to pre-push validation |
-| Focused browser selection (Hadith, location, quiz, timetable, zoom) | 29 passed, 3 failed; the three failures were diagnosed and repaired in follow-up runs |
-| Learning entry and repaired quiz/zoom browser follow-up | Learning entry 4 passed; enlarged quiz 1 passed; zoom recovery 4 passed |
-| Quiet phone hover selection | 2 reproduced cases passed, followed by all 8 narrow-phone variants passed |
+| Command                                                             | Result                                                                                                                  |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Focused DailyLearningSection and DailyAyahReading units             | 11 passed                                                                                                               |
+| `pnpm typecheck` and `pnpm typecheck:e2e`                           | Passed                                                                                                                  |
+| `pnpm check`                                                        | Passed all stages in 1137.2s on the development snapshot; exact release snapshot remains subject to pre-push validation |
+| Focused browser selection (Hadith, location, quiz, timetable, zoom) | 29 passed, 3 failed; the three failures were diagnosed and repaired in follow-up runs                                   |
+| Learning entry and repaired quiz/zoom browser follow-up             | Learning entry 4 passed; enlarged quiz 1 passed; zoom recovery 4 passed                                                 |
+| Quiet phone hover selection                                         | 2 reproduced cases passed, followed by all 8 narrow-phone variants passed                                               |
 
 ## Visual/manual evidence
 
