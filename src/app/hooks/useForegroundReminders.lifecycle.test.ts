@@ -2,6 +2,8 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_APP_STATE } from "../state";
 import { useForegroundReminders } from "./useForegroundReminders";
+import { notificationCopy } from "../notificationCopy";
+import { getProgressDayKey } from "../progress";
 
 const delivery = vi.hoisted(() => ({ show: vi.fn(), permission: "denied" }));
 vi.mock("../notifications", () => ({
@@ -45,7 +47,11 @@ describe("reminder lifecycle", () => {
     expect(delivery.show).toHaveBeenCalledOnce();
     expect(delivery.show).toHaveBeenCalledWith(
       "Morning adhkar",
-      expect.objectContaining({ body: expect.stringContaining("«"), lang: "en", dir: "ltr" }),
+      expect.objectContaining({
+        body: notificationCopy("en", { kind: "morning" }, getProgressDayKey(new Date(), 0)).body,
+        lang: "en",
+        dir: "ltr",
+      }),
       expect.any(Function),
     );
     await act(async () => {

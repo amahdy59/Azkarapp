@@ -58,3 +58,18 @@ Additive remote history merge can restore undone pages. Cross-device recognition
 ## Out-of-scope findings
 
 Phase 2C and learning awards remain deferred. No push or deployment.
+<<<<<<< HEAD
+=======
+
+## Additional verification
+
+The focused Vitest run under America/New_York passed 120 tests across six files covering achievement selectors, Quran statistics, vocabulary milestones, progress, ProgressScreen and state. Exit 0. The temporary dependency symlink was removed. No browser or release build was run because this phase changes pure selectors and preserves existing UI.
+
+## Screenshot evidence
+
+[Focused selector test results](evidence/selector-tests.png) show the actual Vitest results rendered in Chromium. The screenshot is a test report, not an application screen. The focused run passed 23 tests across three files.
+
+## Coordinator handoff
+
+A-I1 is resolved by the authorized canonical coverage helper. Remaining integration requests concern future routing, preferences and correction-safe synchronization. Phase 2C remains unimplemented.
+>>>>>>> codex/parallel-integration-20261227

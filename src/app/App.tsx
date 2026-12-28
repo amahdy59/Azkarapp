@@ -9,6 +9,12 @@ import { useQueuedAudioAction } from "./hooks/useQueuedAudioAction";
 import "../styles/theme/materials.css";
 import "../styles/theme/paper-grain.css";
 import { lazy, Suspense, useState, useEffect, useRef, useCallback, useMemo } from "react";
+
+const NotificationEvidenceContext = lazy(() =>
+  import("./components/NotificationEvidenceContext").then((module) => ({
+    default: module.NotificationEvidenceContext,
+  })),
+);
 import {
   fromCompletedSets,
   loadAppState,
@@ -279,6 +285,7 @@ function AppContent({
   const [readerMeaningOnly, setReaderMeaningOnly] = useState(initialState.settings.readerMeaningOnly ?? false);
 
   const {
+    notificationEvidenceId,
     view,
     setView,
     activeTab,
@@ -2038,6 +2045,15 @@ function AppContent({
             width instead of being auto-placed into an implicit row — which put
             them underneath the rail on the expanded and large tiers. */}
         <div className="app-status">
+          {notificationEvidenceId && (
+            <Suspense fallback={null}>
+              <NotificationEvidenceContext
+                key={notificationEvidenceId}
+                language={selectedLang}
+                evidenceId={notificationEvidenceId}
+              />
+            </Suspense>
+          )}
           {playAllAction.pending && (
             <p className="sr-only" role="status">
               {t(selectedLang, "audioPlayer.loading")}

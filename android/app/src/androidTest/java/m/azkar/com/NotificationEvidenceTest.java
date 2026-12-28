@@ -212,14 +212,18 @@ public class NotificationEvidenceTest {
         JSONObject fixtures = new JSONObject(raw);
         String suffix = InstrumentationRegistry.getArguments().getString("evidenceSuffix", "light");
         for (String language : new String[]{"ar", "en"}) {
-            JSONObject fixture = fixtures.getJSONObject(language);
-            ReminderNotifications.show(context, 9999, fixture.getString("title"), fixture.getString("body"), language);
-            Notification notification = delivered(9999);
-            assertEquals(fixture.getString("body"), notification.extras.getCharSequence(Notification.EXTRA_TEXT).toString());
-            assertFalse(notification.extras.getCharSequence(Notification.EXTRA_TEXT).toString().contains("2727"));
-            if (context.getResources().getConfiguration().fontScale <= 1.3f) assertNotNull(notification.bigContentView);
-            capture("reminder-" + language + "-" + suffix);
-            context.getSystemService(NotificationManager.class).cancel(9999);
+            org.json.JSONArray cases = fixtures.getJSONArray(language);
+            for (int index = 0; index < cases.length(); index++) {
+                JSONObject fixture = cases.getJSONObject(index);
+                ReminderNotifications.show(context, 9999, fixture.getString("title"), fixture.getString("body"), language);
+                Notification notification = delivered(9999);
+                String body = notification.extras.getCharSequence(Notification.EXTRA_TEXT).toString();
+                assertEquals(fixture.getString("body"), body);
+                assertFalse(body.contains("«") || body.contains("»") || body.contains("\n") || body.contains("2727"));
+                if (context.getResources().getConfiguration().fontScale <= 1.3f) assertNotNull(notification.bigContentView);
+                capture("reminder-" + fixture.getString("id") + "-" + language + "-" + suffix);
+                context.getSystemService(NotificationManager.class).cancel(9999);
+            }
         }
         NativeCounterStore.start(context, options().put("count", 24));
         capture("tasbih-ar-" + suffix);

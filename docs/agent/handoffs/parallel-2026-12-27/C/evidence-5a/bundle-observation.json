@@ -1,0 +1,14 @@
+{
+  "build": "production browser snapshot",
+  "port": 4193,
+  "startupGzipBytes": 581401,
+  "packResources": [
+    {
+      "file": "assets/DCFLwwv_.js",
+      "bytes": 117683,
+      "gzipBytes": 45195
+    }
+  ],
+  "baselineStartupGzipBytesFromVocabularyReport": 581401,
+  "scope": "Build measurement only; no physical-device performance or same-device trace claimed"
+}

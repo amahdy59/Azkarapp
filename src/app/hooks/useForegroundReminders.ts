@@ -5,6 +5,7 @@ import { isNativeAndroid } from "@azkar/native-reminders";
 import { readNotificationPermission, showBrowserNotification } from "../notifications";
 import { getEstimatedPrayerTimes, type PrayerTimes } from "../content/prayerTimes";
 import { notificationCopy } from "../notificationCopy";
+import { notificationEvidenceRoute } from "../notificationEvidenceRoute";
 import { playReminderAudio } from "../reminderAudio";
 import { DEFAULT_PROGRESS_DAY_START_HOUR, getProgressDayKey } from "../progress";
 import type {
@@ -174,7 +175,7 @@ async function deliverOccurrence(
     if (!isCurrent() || wasDelivered(event, progressDayStartHour) || pendingDeliveries.has(event.key)) return false;
     pendingDeliveries.add(event.key);
     try {
-      const { title, body } = notificationCopy(language, event, event.dateKey, event.prayerTime);
+      const { title, body, evidenceId } = notificationCopy(language, event, event.dateKey, event.prayerTime);
       const sent = await showBrowserNotification(
         title,
         {
@@ -184,7 +185,7 @@ async function deliverOccurrence(
           dir: language === "ar" ? "rtl" : "ltr",
           icon: `${window.location.origin}${import.meta.env.BASE_URL}192.png`,
           badge: `${window.location.origin}${import.meta.env.BASE_URL}192.png`,
-          data: { url: `${import.meta.env.BASE_URL}${event.route}` },
+          data: { url: `${import.meta.env.BASE_URL}${notificationEvidenceRoute(event.route, evidenceId)}` },
         },
         () => isCurrent() && Date.now() < event.expiresAt,
       );

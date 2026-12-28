@@ -11,6 +11,7 @@ import type { DailyCollectionCompletion, QuranWirdPlan } from "../types";
 
 export const JUZ_TIERS = [1, 3, 5, 10, 15, 20, 25, 30] as const;
 
+<<<<<<< HEAD
 export interface ActivityStreakAchievement {
   id: string;
   version: 1;
@@ -50,6 +51,8 @@ export interface ActivityAchievements {
   juz: JuzAchievement;
 }
 
+=======
+>>>>>>> codex/parallel-integration-20261227
 /** Read-only projections: no position, playback, notification or temporary state earns credit. */
 export function deriveActivityAchievements(
   history: Record<string, number[]>,
@@ -57,13 +60,21 @@ export function deriveActivityAchievements(
   now: Date,
   boundaryHour = 0,
   plan?: QuranWirdPlan,
+<<<<<<< HEAD
 ): ActivityAchievements {
+=======
+) {
+>>>>>>> codex/parallel-integration-20261227
   const today = getProgressDayKey(now, boundaryHour);
   const entries = Object.entries(history)
     .filter(([day, pages]) => isProgressDayKey(day) && day <= today && Array.isArray(pages))
     .map(([day, pages]) => [day, pages.filter((p) => Number.isInteger(p) && p >= 1 && p <= 604)] as const)
     .filter(([, pages]) => pages.length > 0);
+<<<<<<< HEAD
   const track = (id: string, days: string[]): ActivityStreakAchievement => {
+=======
+  const track = (id: string, days: string[]) => {
+>>>>>>> codex/parallel-integration-20261227
     const unique = [...new Set(days)].sort();
     const { current, longest: best } = streaksOverDays(unique, today);
     const earnedDates: Record<number, string> = {};

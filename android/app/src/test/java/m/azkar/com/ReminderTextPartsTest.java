@@ -9,6 +9,17 @@ public class ReminderTextPartsTest {
             assertEquals(body, parts.caption + "\n" + parts.quotation);
         }
     }
+    @Test public void keepsAcceptedPlainBenefitsInTheExpandedBody() {
+        for (String body : new String[]{
+                "العشاء جماعةً كقيام نصف الليل.",
+                "Isha in congregation is like half a night’s vigil.",
+                "عند النوم: تسبيح ٣٣، وتحميد ٣٣، وتكبير ٣٤.",
+                "At bedtime: tasbih 33, praise 33 and takbir 34."}) {
+            ReminderTextParts parts = new ReminderTextParts(body);
+            assertEquals("", parts.caption);
+            assertEquals(body, parts.quotation);
+        }
+    }
     @Test public void keepsCaptionlessAndMultilineQuotesIntact() {
         for (String body : new String[]{"«Exact\nquote»", "Routine reminder", ""}) {
             ReminderTextParts parts = new ReminderTextParts(body);

@@ -1236,7 +1236,7 @@ export function KhatmahReaderScreen({
       edgeToEdge
       screenName={t(language, "common.mushaf")}
       style={{ paddingBlockEnd: "var(--mushaf-audio-clearance, 0px)" }}
-      className="relative flex h-full select-none flex-col overflow-hidden bg-background"
+      className="reader-quiet-mobile-controls relative flex h-full select-none flex-col overflow-hidden bg-background"
     >
       {/* The Mushaf page is the screen: no card, no gutter, no letterbox. */}
       {/* Focusable and focused on arrival, so the page keys work without asking

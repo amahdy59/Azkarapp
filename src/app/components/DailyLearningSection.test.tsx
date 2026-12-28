@@ -70,6 +70,7 @@ it("announces loading failure and retries without fabricating content", async ()
   expect(await screen.findByTestId("daily-hadith-reading")).toHaveTextContent(pack.items[0]!.ar.hadeeth);
   expect(load).toHaveBeenCalledTimes(2);
 });
+<<<<<<< HEAD
 
 it("presents the complete story with a labeled chapter and preserves opener focus", async () => {
   const { WEEKLY_STORIES } = await import("../learning/weeklyStory");
@@ -86,3 +87,5 @@ it("presents the complete story with a labeled chapter and preserves opener focu
   fireEvent.click(within(dialog).getByRole("button", { name: "Back to Learn" }));
   await waitFor(() => expect(opener).toHaveFocus());
 });
+=======
+>>>>>>> codex/parallel-integration-20261227

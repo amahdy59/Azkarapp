@@ -131,3 +131,22 @@ test("private vocabulary history and artwork retain the Progress browser regress
     expect(selects(selection, "e2e/progress-vnext.spec.ts")).toBe(true);
   }
 });
+
+test("parallel phases select their feature suites through explicit source ownership", () => {
+  for (const [file, expected] of [
+    ["src/app/achievements/achievementSelectors.ts", ["progress", "quran"]],
+    ["src/app/notificationCopy.ts", ["reminders", "settings"]],
+    ["src/app/content/notificationShortBenefits.ts", ["reminders", "settings"]],
+    ["src/app/i18n/prayerNotifications.ts", ["reminders", "settings"]],
+    ["src/app/notificationEvidenceRoute.ts", ["reminders", "settings"]],
+    ["src/app/components/DailyLearningSection.tsx", ["learning"]],
+    ["src/app/components/daily-learning-c.css", ["learning"]],
+    ["src/app/content/dailyLearning/hadithC.data.json", ["learning"]],
+    ["src/app/i18n/dailyLearningC.ts", ["learning"]],
+    ["src/app/components/reader-quiet-mobile-controls.css", ["quran", "reader"]],
+  ]) {
+    const selection = affectedBrowserSelection([file]);
+    expect(selection.features, file).toEqual(expected);
+    expect(selection.shared, file).toEqual([]);
+  }
+});

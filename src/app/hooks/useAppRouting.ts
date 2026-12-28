@@ -59,6 +59,18 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
   const initialRoute = useRef(parseLocation(window.location.search, window.location.hash)).current;
   const initialShortcutCategory = useRef(categoryFromShortcutUrl()).current;
 
+  const sourceContext = useCallback(
+    (route: RouteState | null) =>
+      route?.notificationEvidenceId
+        ? {
+            id: route.notificationEvidenceId,
+            destination: routeToHash({ ...route, notificationEvidenceId: undefined })!.split("?")[0],
+          }
+        : undefined,
+    [],
+  );
+  const [notificationContext, setNotificationContext] = useState(() => sourceContext(initialRoute));
+
   const [view, setView] = useState<View>(() => initialRoute?.view ?? (hasCompletedOnboarding ? "home" : "language"));
   const initialHistoryView = useRef(view).current;
 
@@ -79,6 +91,13 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
   const [quranPage, setQuranPage] = useState<number | undefined>(initialRoute?.page);
   /** Which prayer the prayer screen is showing, so `#/prayer/asr` survives a reload. */
   const [activePrayer, setActivePrayer] = useState<PrayerName>(initialRoute?.prayer ?? "fajr");
+  const notificationDestination = routeToHash({ view, categoryId: activeCat, prayer: activePrayer })?.split("?")[0];
+  const notificationEvidenceId =
+    notificationContext?.destination === notificationDestination ? notificationContext?.id : undefined;
+  useEffect(() => {
+    if (notificationContext && notificationContext.destination !== notificationDestination)
+      setNotificationContext(undefined);
+  }, [notificationContext, notificationDestination]);
   const [searchQuery, setSearchQuery] = useState(initialRoute?.query ?? "");
   const [librarySection, setLibrarySection] = useState<LibraryRouteSection>(
     initialRoute?.librarySection ?? "collections",
@@ -155,6 +174,7 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
       inAppHistoryDepth.current += 1;
       const update = () => {
         flushSync(() => {
+          setNotificationContext(undefined);
           setView(to);
         });
       };
@@ -172,7 +192,10 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
       window.history.replaceState({ view: to }, "", window.location.href);
       startSafeViewTransition(
         () => {
-          flushSync(() => setView(to));
+          flushSync(() => {
+            setNotificationContext(undefined);
+            setView(to);
+          });
         },
         reduceMotion || to === "library" || to === "khatmah_overview" || to === "khatmah",
       );
@@ -204,6 +227,7 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
   useEffect(() => {
     const hash = routeToHash({
       view,
+      notificationEvidenceId,
       categoryId: activeCat,
       index: activeIdx,
       query: searchQuery,
@@ -233,6 +257,7 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
     recordDiagnosticScreen();
     renderedLocation.current = { url: window.location.href, state: window.history.state };
   }, [
+    notificationEvidenceId,
     view,
     activeCat,
     activeIdx,
@@ -269,6 +294,7 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
     startSafeViewTransition(
       () => {
         flushSync(() => {
+          setNotificationContext(sourceContext(route));
           setView(route.view);
           setSharedContext(
             route.categoryId && route.routineMode
@@ -311,7 +337,7 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
       reduceMotion || route.view === "library" || route.view === "khatmah_overview" || route.view === "khatmah",
     );
     return true;
-  }, [hydrateRouteCategory, reduceMotion]);
+  }, [hydrateRouteCategory, reduceMotion, sourceContext]);
 
   useEffect(() => {
     const handlePopState = (e: PopStateEvent) => {
@@ -592,6 +618,7 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
   );
 
   return {
+    notificationEvidenceId,
     view,
     setView,
     activeTab,

@@ -1,0 +1,13 @@
+# Chat C Phase 5A final status
+
+**Port 4193 and heavy slot released. No C browser/build/check process is running.**
+
+All six feature browser cases have passing evidence: five passed in the initial production run, and the corrected first-install offline case passed its final targeted run (**1 passed, 15.1s test / 2.7m including build**, no flakes/skips). Four bilingual layout/source/axe/keyboard/warm-offline variants and stable midnight identity passed. First-use Learn/Hadith while offline and subsequent offline reload now pass through the native Learn action. Actual screenshots: [evidence-5a](evidence-5a/README.md).
+
+Two failed harness diagnostics are preserved. First, waiting for controllerchange on the first uncontrolled page timed out; matched the existing offline-core ready/reload/controller sequence. Second, issuing offline page.goto immediately after reload/controller detection raced App hydration: trace shows controller true, Learn hash at 120967.576ms, then Home at 121176.155ms; no failed Learn/Hadith HTTP response. Coordinator independently confirmed the navigation issue. Final test waits for hydrated Home and clicks Explore books & guides with offline mode retained. No product code, timeout or offline assertion was weakened; no unchanged rerun loop.
+
+Reports: `output/parallel-c/5A/browser-report.json` (5 pass/1 initial failure), `output/parallel-c/5A/offline-retry-report.json` (navigation-setup failure), `output/parallel-c/5A/offline-native-navigation-report.json` (1/1 pass). Both failed trace/error-context/screenshot sets remain under their respective output directories. Summary is tracked in `evidence-5a/verification-summary.json`.
+
+Source: all 60 live API records and both current official workbook hashes match accepted archives. Scoped rights, exact bilingual comparison and named grading limitations are recorded in `source-reviews/5A/RIGHTS_AND_ACCEPTANCE.md`, `acceptance.json` and `independent-recheck.json`. Feature/Nawawi/Learn availability units: 40 passed (also New York); source suite after raw-byte assertions: 22 passed. Final application/browser TypeScript, scoped ESLint and Prettier passed. Snapshot bundle budget passed at **581401 gzip startup bytes**; deferred Hadith resource 117683 raw / 45195 gzip bytes. No physical performance claim.
+
+Whole-candidate gates, central test mappings and exact-item routes remain coordinator-owned (`5A_INTEGRATION.md`). Scope is only 5A; no shared App/state/routes/config, existing corpus, next phase, push or deployment changes. **Implementation SHA:** `a434b629f54047a458daa53f99348b354e37c319`. Separate documentation/evidence commit follows; source/rights fixtures travel with code to keep tests/verifier functional.

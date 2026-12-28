@@ -2,8 +2,12 @@
 export function playQuizCorrectFeedback(): void {
   try {
     if (typeof window === "undefined") return;
+<<<<<<< HEAD
     const AudioContextConstructor =
       window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+=======
+    const AudioContextConstructor = window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+>>>>>>> codex/parallel-integration-20261227
     if (!AudioContextConstructor) return;
     const context = new AudioContextConstructor();
     const start = context.currentTime;
@@ -12,10 +16,14 @@ export function playQuizCorrectFeedback(): void {
     master.gain.exponentialRampToValueAtTime(0.18, start + 0.01);
     master.gain.exponentialRampToValueAtTime(0.0001, start + 0.28);
     master.connect(context.destination);
+<<<<<<< HEAD
     for (const [frequency, offset] of [
       [523.25, 0],
       [659.25, 0.09],
     ] as const) {
+=======
+    for (const [frequency, offset] of [[523.25, 0], [659.25, 0.09]] as const) {
+>>>>>>> codex/parallel-integration-20261227
       const oscillator = context.createOscillator();
       oscillator.type = "sine";
       oscillator.frequency.setValueAtTime(frequency, start + offset);

@@ -5,6 +5,16 @@ import { fileURLToPath, URL } from "node:url";
 import { FEATURE_SPECS, featureBrowserArguments } from "./run-feature-browser-tests.mjs";
 
 const SOURCE_OWNERS = [
+  [/^src\/app\/(?:achievements\/|screens\/quranProgressStats\.ts$)/, ["progress", "quran"]],
+  [
+    /^src\/app\/(?:notification(?:Copy|EvidenceRoute)\.ts|content\/notificationShortBenefits\.ts|i18n\/prayerNotifications\.ts)$/,
+    ["reminders", "settings"],
+  ],
+  [
+    /^src\/app\/(?:components\/Daily(?:HadithReading|LearningSection)\.tsx|components\/daily-learning-c\.css|content\/dailyLearning\/|i18n\/dailyLearningC\.ts)/,
+    ["learning"],
+  ],
+  [/^src\/app\/components\/reader-quiet-mobile-controls\.css$/, ["quran", "reader"]],
   [/^src\/app\/learning\/quranWord(?:QuizStore|ReviewStore|ReviewSchedule)\.ts$/, ["home", "learning", "progress"]],
   [/^src\/assets\/vocabulary-pen\.webp$/, ["progress"]],
   [/^src\/app\/components\/QuranWordMilestones\.tsx$/, ["progress"]],

@@ -8,6 +8,8 @@ import { getNextReminderDelay } from "./hooks/useForegroundReminders";
 import { parseHash } from "./routing";
 import { buildNativeReminderPlan } from "./native/reminderPlan";
 import notificationEvidence from "./content/notificationEvidence.json";
+import { notificationEvidenceDetails } from "./notificationCopy";
+import { notificationShortBenefit } from "./content/notificationShortBenefits";
 
 describe("first-use reminder choices", () => {
   it("preselects requested reminders without mutating prior settings", () => {
@@ -68,7 +70,7 @@ describe("Friday and pre-Fajr reminders", () => {
         { ...DEFAULT_APP_STATE, settings: { ...DEFAULT_APP_STATE.settings, reminders, location } },
         now,
       );
-      const events = native.filter((entry) => entry.route === "#/azkar/comprehensive-duas");
+      const events = native.filter((entry) => entry.route.split("?")[0] === "#/azkar/comprehensive-duas");
       expect(events.length).toBeGreaterThan(0);
       expect(events.every((entry) => entry.at > now.getTime() && entry.at < now.getTime() + 7 * 86_400_000)).toBe(true);
       expect(new Set(native.map((entry) => entry.id)).size).toBe(native.length);
@@ -137,14 +139,16 @@ describe("optional Friday Salawat and fasting preparation", () => {
       expect(parseHash(event.route)).toMatchObject({ view: "category", categoryId: "fasting_ramadan" });
     }
     const android = buildNativeReminderPlan({ ...DEFAULT_APP_STATE, settings: { ...settings, reminders } }, now);
-    expect(android.find((event) => event.route === friday.route)?.body).toContain(
-      `«${notificationEvidence.T04.arabic}»`,
-    );
-    expect(android.find((event) => event.route === friday.route)?.body).not.toContain("1047");
-    expect(android.find((event) => event.route === fasting[0]!.route)?.body).toContain(
-      `«${notificationEvidence.T06.arabic}»`,
-    );
-    expect(android.find((event) => event.route === fasting[0]!.route)?.body).not.toContain("747");
+    const fridayNotification = android.find((event) => parseHash(event.route)?.notificationEvidenceId === "T04");
+    const fastingNotification = android.find((event) => parseHash(event.route)?.notificationEvidenceId === "T06");
+    expect(fridayNotification?.route.split("?")[0]).toBe(friday.route);
+    expect(fridayNotification?.body).toBe(notificationShortBenefit("ar", "T04"));
+    expect(fridayNotification?.body).not.toContain("1047");
+    expect(fastingNotification?.route.split("?")[0]).toBe(fasting[0]!.route);
+    expect(fastingNotification?.body).toBe(notificationShortBenefit("ar", "T06"));
+    expect(fastingNotification?.body).not.toContain("747");
+    expect(notificationEvidenceDetails("ar", "T04").quotation).toBe(notificationEvidence.T04.arabic);
+    expect(notificationEvidenceDetails("ar", "T06").quotation).toBe(notificationEvidence.T06.arabic);
     expect(new Set(android.map(({ id }) => id)).size).toBe(android.length);
   });
 

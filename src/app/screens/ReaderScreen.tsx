@@ -1698,7 +1698,7 @@ export function ReaderScreen({
          which pushed the page down and left a strip of shell above a surface
          that is supposed to be the page itself. */
       edgeToEdge={showMushaf}
-      className={`reader-swipe-surface relative !pb-0 sm:!pt-0 ${showMushaf ? "overflow-hidden" : !isDesktopReader ? "glass-reading" : ""}`}
+      className={`reader-quiet-mobile-controls reader-swipe-surface relative !pb-0 sm:!pt-0 ${showMushaf ? "overflow-hidden" : !isDesktopReader ? "glass-reading" : ""}`}
       data-testid="reader-screen"
       data-zikr-index={idx}
       data-zikr-id={z.id}
