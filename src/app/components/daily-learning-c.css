@@ -30,7 +30,6 @@
 }
 
 .daily-hadith-reading {
-  color: var(--foreground);
   max-width: 42rem;
   margin-inline: auto;
   border-radius: 1.25rem;
