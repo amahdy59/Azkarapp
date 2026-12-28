@@ -46,6 +46,7 @@
     "pack:home-reminders": "node scripts/pack-home-reminder-readings.mjs",
     "upload:home-reminders": "node scripts/upload-home-reminder-readings.mjs",
     "validate:audio": "node scripts/validate-audio-manifest.mjs",
+    "verify:hadeethenc": "node scripts/verify-hadeethenc-api.mjs",
     "validate:audio:local": "node scripts/validate-audio-manifest.mjs --local",
     "verify:toolchain": "node scripts/verify-toolchain.mjs",
     "report:audio": "node scripts/generate-audio-mapping-report.mjs",
