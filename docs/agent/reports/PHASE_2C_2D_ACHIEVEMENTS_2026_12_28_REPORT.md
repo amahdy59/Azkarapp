@@ -32,13 +32,13 @@ Native `details` and `summary` provide keyboard disclosure behavior. Progress ba
 
 ## Tests and commands
 
-| Command | Result |
-| --- | --- |
-| TypeScript compiler | Passed |
-| Focused Vitest for selectors, adapter, collection, and Progress | 30 tests passed |
-| ESLint on changed TypeScript and React files | Passed |
-| Vite production build | Passed |
-| Existing Playwright vocabulary suite | Blocked in this isolated worktree because the dependency symlink places font files outside Vite’s dev-server allow list. The built preview itself loaded for evidence capture. |
+| Command                                                         | Result                                                                                                                                                                         |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| TypeScript compiler                                             | Passed                                                                                                                                                                         |
+| Focused Vitest for selectors, adapter, collection, and Progress | 30 tests passed                                                                                                                                                                |
+| ESLint on changed TypeScript and React files                    | Passed                                                                                                                                                                         |
+| Vite production build                                           | Passed                                                                                                                                                                         |
+| Existing Playwright vocabulary suite                            | Blocked in this isolated worktree because the dependency symlink places font files outside Vite’s dev-server allow list. The built preview itself loaded for evidence capture. |
 
 ## Screenshots and evidence
 

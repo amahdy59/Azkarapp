@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useNow } from "../hooks/useNow";
 import { dailyLearningCT as copy } from "../i18n/dailyLearningC";
 import { dailyHadithTarget, type DailyHadithTarget } from "../learning/dailyLearningHadith";
@@ -15,6 +15,7 @@ import { WeeklyStoryCard } from "./WeeklyStoryCard";
 
 export function DailyLearningSection({ language, onOpenAyah }: { language: AppLanguage; onOpenAyah?: OpenDailyAyah }) {
   const id = useId();
+  const hadithTrigger = useRef<HTMLButtonElement>(null);
   const now = useNow();
   const current = dailyHadithTarget(now);
   const ayah = dailyAyahTarget(now);
@@ -39,6 +40,7 @@ export function DailyLearningSection({ language, onOpenAyah }: { language: AppLa
         </h3>
         <p className="text-sm text-muted-foreground">{copy(language, "description")}</p>
         <Button
+          ref={hadithTrigger}
           onClick={() => {
             if (current) setOpened(current);
           }}
@@ -107,6 +109,10 @@ export function DailyLearningSection({ language, onOpenAyah }: { language: AppLa
       </Modal>
       <Modal
         open={!!opened}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          hadithTrigger.current?.focus({ preventScroll: true });
+        }}
         onClose={() => setOpened(undefined)}
         title={copy(language, "hadith")}
         language={language}

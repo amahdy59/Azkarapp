@@ -1665,10 +1665,7 @@ export function mergeAppStates(base: AppStateSnapshot, incoming: Partial<AppStat
         typeof incoming.settings?.quietProgressEnabled === "boolean"
           ? incoming.settings.quietProgressEnabled
           : safeBase.settings.quietProgressEnabled,
-      achievementRecognitionEnabled:
-        typeof incoming.settings?.achievementRecognitionEnabled === "boolean"
-          ? incoming.settings.achievementRecognitionEnabled
-          : safeBase.settings.achievementRecognitionEnabled,
+      achievementRecognitionEnabled: safeBase.settings.achievementRecognitionEnabled,
       progressDayStartHour: isProgressDayStartHour(incoming.settings?.progressDayStartHour)
         ? incoming.settings.progressDayStartHour
         : safeBase.settings.progressDayStartHour,

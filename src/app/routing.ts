@@ -210,6 +210,7 @@ export function parseHash(hash: string): RouteState | null {
     const period = segments[1];
     const achievement = segments[2];
     const achievementIds = ["reading", "juz", "morning", "evening", "practice", "recall"] as const;
+    if (achievement && !achievementIds.includes(achievement as (typeof achievementIds)[number])) return null;
     return period === "day" || period === "week" || period === "month" || period === "year" || period === "last30"
       ? {
           view: "progress",

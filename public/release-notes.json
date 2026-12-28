@@ -1,13 +1,15 @@
 {
-  "release": "2026-12-28.1",
+  "release": "2026-12-28.2",
   "ar": [
-    "استكشف مجموعة إنجازات خاصة في التقدم للقراءة والأجزاء وأذكار الصباح والمساء والمفردات.",
-    "افتح تفاصيل السلسلة اليومية وسجل الأيام السبعة، أو اعرض أقرب جزء غير مكتمل وأول صفحة ناقصة.",
-    "تحكم في إظهار تنبيهات الإنجازات على جهازك مع استمرار حفظ سجل التقدم."
+    "تابع سجلات القراءة والأجزاء والأذكار والمفردات في مجموعة إنجازات خاصة، وافتح تفاصيلها من التقدم.",
+    "اقرأ حديث اليوم وآية اليوم وقصة الأسبوع مع المصادر والشرح المتاح دون اتصال.",
+    "اطّلع على معاني الكلمات الصعبة في بطاقات صغيرة أسفل الذكر، واستخدم أدوات المصحف المحسّنة على الهاتف.",
+    "افتح جدول مواقيت الصلاة من الرئيسية، واحفظ اختيار إظهار الإنجازات على جهازك."
   ],
   "en": [
-    "Explore a private Progress collection for reading, completed Juz, morning and evening adhkar, and vocabulary.",
-    "Open reading streak details with a seven-day record, or see the nearest incomplete Juz and first missing page.",
-    "Control achievement recognition on this device while keeping your progress history available."
+    "Follow reading, Juz, adhkar and vocabulary records in a private achievement collection and open their details from Progress.",
+    "Read the daily hadith, daily ayah and weekly story with sources and offline explanations.",
+    "See difficult word meanings in compact pills below each zikr and use the refined phone Mushaf controls.",
+    "Open the prayer timetable from Home and keep your achievement visibility choice on this device."
   ]
 }
