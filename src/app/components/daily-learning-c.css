@@ -61,18 +61,6 @@
   outline-offset: 2px;
 }
 
-.daily-study-summary {
-  min-height: 44px;
-  padding-block: 0.75rem;
-  border-radius: var(--radius);
-}
-
-.daily-study-summary:focus-visible,
-.daily-ayah-reading h4:focus-visible {
-  outline: 3px solid var(--ring);
-  outline-offset: 2px;
-}
-
 .daily-reading-hero {
   display: flex;
   align-items: center;
