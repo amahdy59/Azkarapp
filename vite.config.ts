@@ -132,6 +132,20 @@ function flattenAndroidCascadeLayers(enabled: boolean): Plugin {
   };
 }
 
+function stripCssTrailingSemicolons(): Plugin {
+  return {
+    name: "azkar:strip-css-trailing-semicolons",
+    apply: "build",
+    generateBundle(_options, bundle) {
+      for (const asset of Object.values(bundle)) {
+        if (asset.type !== "asset" || !asset.fileName.endsWith(".css")) continue;
+        const source = typeof asset.source === "string" ? asset.source : Buffer.from(asset.source).toString("utf8");
+        asset.source = source.replaceAll(";}", "}");
+      }
+    },
+  };
+}
+
 function flattenLayers(css: string) {
   let output = "";
   let cursor = 0;
@@ -329,6 +343,7 @@ export default defineConfig(({ mode, command }) => {
       tailwindcss(),
       unwrapColorMixGuards(),
       flattenAndroidCascadeLayers(mode === "android"),
+      stripCssTrailingSemicolons(),
       compactAudioLiterals(),
       compactLearningCatalogue(),
       compactUmrahReferences(),
