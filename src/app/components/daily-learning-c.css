@@ -63,7 +63,6 @@
 
 .daily-study-summary {
   min-height: 44px;
-  cursor: pointer;
   padding-block: 0.75rem;
   border-radius: var(--radius);
 }
