@@ -131,6 +131,16 @@ export function getQuranWordMeanings(zikr: Pick<Zikr, "canonicalKey" | "isSurah"
     );
 }
 
+/** Keep an inline glossary limited to the ayahs actually named by a passage. */
+export function getQuranPassageWordMeanings(zikr: Pick<Zikr, "canonicalKey" | "isSurah">) {
+  const meanings = getQuranWordMeanings(zikr);
+  const passage = /^quran-\d{3}-(\d+)(?:-(\d+))?$/.exec(zikr.canonicalKey);
+  if (!passage) return meanings;
+  const firstAyah = Number(passage[1]);
+  const lastAyah = Number(passage[2] ?? passage[1]);
+  return meanings.filter(({ ayahNumber }) => ayahNumber >= firstAyah && ayahNumber <= lastAyah);
+}
+
 export function buildQuranTextSegments(text: string, meanings: readonly QuranWordMeaning[]): QuranTextSegment[] {
   if (meanings.length === 0) return [{ text }];
 

@@ -642,6 +642,74 @@ async function openAyatAlKursi(page: Page) {
   await expect(page.getByTestId("reader-screen")).toBeVisible();
 }
 
+for (const language of ["ar", "en"] as const) {
+  test(`ordinary zikr keeps one benefit without repeated explanation in ${language}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript((selectedLanguage) => {
+      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+      localStorage.setItem(
+        "azkarapp.state.v1",
+        JSON.stringify({
+          settings: { language: selectedLanguage, themeMode: "midnight", routineModes: { morning: "complete" } },
+          profile: { isGuest: true },
+        }),
+      );
+    }, language);
+    const index = getAzkarForMode("morning", "complete").findIndex(
+      (zikr) => !zikr.canonicalKey.startsWith("quran-") && Boolean(zikr.benefit && zikr.benefitArabic),
+    );
+    expect(index).toBeGreaterThanOrEqual(0);
+    await page.goto(`/#/azkar/morning/${index + 1}`);
+    const benefit = page.getByTestId("reader-inline-benefit");
+    await expect(benefit).toBeVisible();
+    await expect(page.getByTestId("reader-inline-meaning")).toHaveCount(0);
+    await expect(page.getByTestId("inline-difficult-words")).toHaveCount(0);
+    await benefit.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `output/playwright/reader-inline-meanings/ordinary-${language}-390.png` });
+  });
+
+  test(`inline Quran word pills cover Ayat Al-Kursi and Al-Ikhlas in ${language}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript((selectedLanguage) => {
+      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+      localStorage.setItem(
+        "azkarapp.state.v1",
+        JSON.stringify({
+          settings: { language: selectedLanguage, themeMode: "midnight", routineModes: { morning: "complete" } },
+          profile: { isGuest: true },
+        }),
+      );
+    }, language);
+
+    for (const { id, count, label } of [
+      { id: "m-hm-75", count: 3, label: "kursi" },
+      { id: "m-hm-76a", count: 4, label: "ikhlas" },
+    ]) {
+      const index = getAzkarForMode("morning", "complete").findIndex((zikr) => zikr.id === id);
+      expect(index).toBeGreaterThanOrEqual(0);
+      await page.goto(`/#/azkar/morning/${index + 1}`);
+      const inlineMeanings = page.getByTestId("inline-difficult-words");
+      await expect(inlineMeanings).toBeVisible();
+      const counter = page.getByTestId("counter-surface");
+      const countBeforeMeaning = await counter.getAttribute("aria-label");
+      await inlineMeanings.locator("summary").click();
+      await expect(inlineMeanings.getByRole("listitem")).toHaveCount(count);
+      await expect(counter).toHaveAttribute("aria-label", countBeforeMeaning!);
+      await inlineMeanings.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `output/playwright/reader-inline-meanings/${label}-${language}-390.png` });
+    }
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = "200%";
+    });
+    const enlargedMeanings = page.getByTestId("inline-difficult-words");
+    await expect(enlargedMeanings.locator("summary")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await enlargedMeanings.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `output/playwright/reader-inline-meanings/ikhlas-${language}-320-200.png` });
+  });
+}
+
 test("short surahs expose sourced difficult-word help", async ({ page }) => {
   await openAyatAlKursi(page);
 

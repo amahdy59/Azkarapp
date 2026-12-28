@@ -9,6 +9,7 @@ import {
   getQuranWordMeaningEntry,
   getAyahWordMeanings,
   getQuranWordMeanings,
+  getQuranPassageWordMeanings,
   loadSurahWordMeanings,
   __resetWordMeaningsCacheForTesting,
 } from "./quranWordMeanings";
@@ -63,6 +64,14 @@ describe("Quran difficult-word meanings", () => {
 
     const meaningsKursi = getQuranWordMeanings(ayatAlKursi);
     const meaningsBaqarah = getQuranWordMeanings(lastTwoBaqarah);
+
+    expect(getQuranPassageWordMeanings(ayatAlKursi).map((meaning) => meaning.ayahNumber)).toEqual([255, 255, 255]);
+    expect(getQuranPassageWordMeanings(lastTwoBaqarah).map((meaning) => meaning.ayahNumber)).toEqual([
+      285, 286, 286, 286,
+    ]);
+    expect(getQuranPassageWordMeanings(fullSurahs.find((surah) => surah.canonicalKey === "quran-112")!)).toEqual(
+      getQuranWordMeanings(fullSurahs.find((surah) => surah.canonicalKey === "quran-112")!),
+    );
 
     expect(meaningsKursi.length).toBeGreaterThan(0);
     expect(meaningsBaqarah.length).toBeGreaterThan(0);
