@@ -430,7 +430,7 @@ export function AchievementCollection({
           <span>{achievementText(language, "recognitionPreference")}</span>
         </label>
       )}
-      {vocabularyRows.length > 0 && (
+      {vocabularyRows.some((row) => (row.best ?? 0) > 0) && (
         <div className="achievement-rows" data-testid="quran-word-milestones">
           {vocabularyRows.map((row) => (
             <AchievementRow key={row.id} language={language} direction={direction} row={row} now={now} />

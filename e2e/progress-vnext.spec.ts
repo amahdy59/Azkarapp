@@ -279,3 +279,61 @@ for (const language of ["ar", "en"] as const) {
     });
   }
 }
+
+for (const language of ["ar", "en"] as const) {
+  test(`achievement preference and detail routes persist in ${language} @cross-browser`, async ({ page }, info) => {
+    await page.setViewportSize({ width: 900, height: 1200 });
+    await page.addInitScript(
+      ({ language }) => {
+        localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+        if (localStorage.getItem("azkarapp.state.v1")) return;
+        localStorage.setItem(
+          "azkarapp.state.v1",
+          JSON.stringify({
+            settings: {
+              language,
+              themeMode: "midnight",
+              appMaterial: "solid",
+              reduceMotion: true,
+              calendarType: "gregorian",
+              achievementRecognitionEnabled: true,
+            },
+            profile: { isGuest: true },
+            wirdHistory: {
+              "2026-12-26": Array.from({ length: 21 }, (_, index) => index + 1),
+              "2026-12-27": [22, 23, 24],
+            },
+          }),
+        );
+      },
+      { language },
+    );
+    await page.goto("/#/progress/week");
+    const collection = page.getByTestId("achievement-collection");
+    const preference = collection.getByRole("checkbox");
+    await expect(preference).toBeChecked();
+    await preference.uncheck();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => JSON.parse(localStorage.getItem("azkarapp.state.v1")!).settings.achievementRecognitionEnabled,
+        ),
+      )
+      .toBe(false);
+    await page.reload();
+    await expect(preference).not.toBeChecked();
+    await collection.screenshot({ path: info.outputPath(`preferences-${language}.png`) });
+    for (const family of ["reading", "juz"] as const) {
+      const row = collection.getByTestId(`achievement-${family}`);
+      await row.locator("summary").click();
+      await row.getByRole("button", { name: language === "ar" ? "عرض التفاصيل" : "View details" }).click();
+      await expect(page).toHaveURL(new RegExp(`#/progress/week/${family}$`));
+      await page.reload();
+      await expect(row).toHaveAttribute("open", "");
+      await row.screenshot({ path: info.outputPath(`detail-${family}-route-${language}.png`) });
+      await page.goBack();
+      await expect(page).toHaveURL(/#\/progress\/week$/);
+      await expect(row).not.toHaveAttribute("open", "");
+    }
+  });
+}

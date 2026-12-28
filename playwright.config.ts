@@ -64,12 +64,12 @@ export default defineConfig({
    */
   expect: { timeout: 15_000 },
   projects: [
-    { name: "desktop-chromium", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile-chromium", testMatch: deviceMatrix, use: { ...devices["Pixel 7"] } },
+    { name: "desktop-chromium", use: { ...devices["Desktop Chrome"], channel: "chromium" } },
+    { name: "mobile-chromium", testMatch: deviceMatrix, use: { ...devices["Pixel 7"], channel: "chromium" } },
     {
       name: "tablet-chromium",
       testMatch: deviceMatrix,
-      use: { ...devices["iPad Pro 11"], browserName: "chromium" },
+      use: { ...devices["iPad Pro 11"], browserName: "chromium", channel: "chromium" },
     },
     {
       name: "desktop-firefox-smoke",

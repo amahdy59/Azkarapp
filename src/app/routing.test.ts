@@ -2,6 +2,13 @@ import { describe, expect, it, vi } from "vitest";
 import { parseHash, parseLocation, routeToHash } from "./routing";
 
 describe("routeToHash", () => {
+  it("round trips every achievement detail and rejects unavailable identities", () => {
+    for (const progressAchievement of ["reading", "juz", "morning", "evening", "practice", "recall"] as const) {
+      const route = { view: "progress" as const, progressPeriod: "week" as const, progressAchievement };
+      expect(parseHash(routeToHash(route)!)).toEqual(route);
+    }
+    expect(parseHash("#/progress/week/unknown")).toBeNull();
+  });
   it("opens Forty Hadith in ordinary production without a review flag", () => {
     vi.stubEnv("DEV", false);
     vi.stubGlobal("__LEARNING_REVIEW__", false);
