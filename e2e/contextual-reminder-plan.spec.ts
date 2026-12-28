@@ -193,7 +193,9 @@ test("R2 unavailability leaves core install and offline reading usable @cross-br
 });
 
 for (const language of ["ar", "en"] as const) {
-  test(`full reminder and independent meaning disclosure ${language} @cross-browser`, async ({ page }, testInfo) => {
+  test(`full reminder expands without generic meaning clutter ${language} @cross-browser`, async ({
+    page,
+  }, testInfo) => {
     await page.setViewportSize({ width: language === "ar" ? 390 : 1440, height: 950 });
     await page.clock.setFixedTime(new Date("2026-10-14T22:00:00+03:00"));
     await page.addInitScript((language) => {
@@ -227,7 +229,7 @@ for (const language of ["ar", "en"] as const) {
     const expand = card.getByTestId("daily-evidence-expand");
     const meaning = card.getByTestId("daily-evidence-meaning");
     await expect(expand).toHaveAttribute("aria-expanded", "false");
-    await expect(meaning).not.toHaveAttribute("open");
+    await expect(meaning).toHaveCount(0);
     const geometry = await text.evaluate((node) => ({
       height: node.getBoundingClientRect().height,
       lineHeight: Number.parseFloat(getComputedStyle(node).lineHeight),
@@ -240,15 +242,10 @@ for (const language of ["ar", "en"] as const) {
     await card.scrollIntoViewIfNeeded();
     await page.screenshot({ path: testInfo.outputPath(`reminder-collapsed-${language}.png`), scale: "css" });
 
-    await meaning.locator("summary").focus();
-    await page.keyboard.press("Enter");
-    await expect(meaning).toHaveAttribute("open");
-    await expect(expand).toHaveAttribute("aria-expanded", "false");
-    await expect(meaning.locator("a")).toHaveAttribute("href", "https://sunnah.com/bukhari:2311");
     await expand.focus();
     await page.keyboard.press("Enter");
     await expect(expand).toHaveAttribute("aria-expanded", "true");
-    await expect(meaning).toHaveAttribute("open");
+    await expect(meaning).toHaveCount(0);
     await expect(text).toHaveText(fullText!);
     expect(await text.evaluate((node) => node.getBoundingClientRect().height)).toBeGreaterThan(geometry.height);
     await page.screenshot({ path: testInfo.outputPath(`reminder-expanded-${language}.png`), scale: "css" });
@@ -259,9 +256,8 @@ for (const language of ["ar", "en"] as const) {
     await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
     await expect(card).toHaveAttribute("data-evidence-id", "H16");
     await expand.click();
-    await expect(meaning).toHaveAttribute("open");
-    await meaning.locator("summary").click();
-    await meaning.locator("summary").blur();
+    await expect(meaning).toHaveCount(0);
+    await expand.blur();
     await expect(card).not.toHaveAttribute("data-evidence-id", "H16");
     expect(
       (await new AxeBuilder({ page }).include('[data-testid="home-daily-evidence"]').analyze()).violations,
