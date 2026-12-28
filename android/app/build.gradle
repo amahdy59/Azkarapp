@@ -13,7 +13,7 @@ android {
         applicationId "m.azkar.com"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 8
+        versionCode 10
         versionName new groovy.json.JsonSlurper().parse(file("../../package.json")).version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -50,6 +50,9 @@ android {
         }
     }
     buildFeatures { compose true }
+    // Widget language can differ from the device language. Keep both string
+    // sets in the base APK delivered from an Android App Bundle.
+    bundle { language { enableSplit = false } }
     kotlinOptions { jvmTarget = '21' }
     sourceSets {
         main {

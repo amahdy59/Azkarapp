@@ -45,6 +45,8 @@ for (const variant of [
     ).toHaveText(pack.items[0]!.ar.hadeeth);
     if (variant.language === "en")
       await expect(reading.getByRole("region", { name: "English translation" })).toHaveText(pack.items[0]!.en.hadeeth);
+    await expect(reading.locator(".daily-reading-emblem svg")).toHaveAttribute("aria-hidden", "true");
+    await expect(reading.locator(".daily-reading-badge")).toContainText("HadeethEnc.com");
     const close = dialog.getByRole("button", {
       name: variant.language === "ar" ? "العودة إلى التعلّم" : "Back to Learn",
     });
@@ -73,6 +75,23 @@ for (const variant of [
     await page.keyboard.press("Escape");
     await expect(dialog).not.toBeVisible();
     await expect(open).toBeFocused();
+    const storyOpen = section.getByRole("button", {
+      name: variant.language === "ar" ? "قراءة قصة هذا الأسبوع" : "Read this week’s story",
+    });
+    await storyOpen.click();
+    const storyDialog = page.getByRole("dialog", {
+      name: variant.language === "ar" ? "لطائف ورقائق" : "Stories and reflections",
+    });
+    await expect(storyDialog.locator(".daily-reading-quotation")).toBeVisible();
+    expect(await storyDialog.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+    await page.screenshot({ path: testInfo.outputPath("weekly-story-reading.png") });
+    expect(
+      (await new AxeBuilder({ page }).include('[role="dialog"]').withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze())
+        .violations,
+    ).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(storyOpen).toBeFocused();
+    await open.focus();
     await page.context().setOffline(true);
     await page.keyboard.press("Enter");
     await expect(page.getByTestId("daily-hadith-reading")).toBeVisible();

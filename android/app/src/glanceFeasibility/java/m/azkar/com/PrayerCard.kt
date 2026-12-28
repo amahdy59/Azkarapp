@@ -140,7 +140,7 @@ fun PrayerCard(
                 Spacer(GlanceModifier.height(WidgetDimensions.denseGap))
                 GlanceIbmText(context, state.next.time, theme.muted, WidgetTypography.TITLE_SP, FontWeight.Medium)
                 Spacer(GlanceModifier.height(WidgetDimensions.headerGap))
-                IntervalTrack(context, theme, state.progress, state.urgency, language == "ar", size.width, dense = true)
+                IntervalTrack(context, theme, state.progress, state.urgency, language == "ar", size.width, dense = true, inset = inset)
                 return@Column
             }
             val constrained = size.width < WidgetDimensions.fullWidth || size.height < WidgetDimensions.fullHeight
@@ -174,8 +174,8 @@ fun PrayerCard(
                 widgetId = widgetId,
                 showSettingsButton = canShowGear,
             )
-            Spacer(GlanceModifier.height(gap))
-            IntervalTrack(context, theme, state.progress, state.urgency, language == "ar", size.width, dense)
+            Spacer(GlanceModifier.height(if (dense) WidgetDimensions.headerGap else gap))
+            IntervalTrack(context, theme, state.progress, state.urgency, language == "ar", size.width, dense, inset)
             Spacer(GlanceModifier.height(gap))
             PrayerStrip(context, theme, state, mirrored, ::action, size.width, dense, showIcons = size.height >= 164.dp)
             if (layout == PrayerCardLayout.EXPANDED && size.height >= 310.dp) {

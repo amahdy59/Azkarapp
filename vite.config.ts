@@ -14,6 +14,7 @@ import { learningAssetsPlugin } from "./scripts/learning-assets-plugin";
 import { compactChunkStringsPlugin } from "./scripts/compact-chunk-strings";
 import { compactUmrahReferences } from "./scripts/compact-umrah-references";
 import { compactRecordingMetadata } from "./scripts/compact-recording-metadata";
+import { compactDailyHadith } from "./scripts/compact-daily-hadith";
 import { packShareArtworkPlugin } from "./scripts/pack-share-artwork";
 import { packMasbahaArtworkPlugin } from "./scripts/pack-masbaha-artwork";
 import { packWorshipRuntimePlugin } from "./scripts/pack-worship-runtime";
@@ -332,6 +333,7 @@ export default defineConfig(({ mode, command }) => {
       compactLearningCatalogue(),
       compactUmrahReferences(),
       compactRecordingMetadata(),
+      compactDailyHadith(),
       packShareArtworkPlugin(),
       packMasbahaArtworkPlugin(),
       packWorshipRuntimePlugin(),
@@ -629,6 +631,8 @@ export default defineConfig(({ mode, command }) => {
             if (id.endsWith("/src/app/content/mediaOrigin.ts")) return "media-origin";
             if (id.endsWith("/src/app/content/baqarahMetadata.ts")) return "baqarah-metadata";
             if (id.endsWith("/src/app/content/baqarahSurah.ts")) return "baqarah";
+            if (id.endsWith("/src/app/content/readerWordDefinitions.en.json")) return "reader-definitions";
+            if (id.endsWith("/src/app/learning/weeklyStories.review.json")) return "weekly-stories";
             if (id.includes("node_modules/motion")) return "motion";
             if (id.endsWith("/src/app/audio/audioAssetsCore.ts")) return "audio-core";
             if (id.endsWith("/src/app/audio/audioAssetsDuas.ts")) return "audio-duas";

@@ -1,7 +1,7 @@
 const en = {
   wordQuiz: {
     title: "Qur’an word of the day",
-    prompt: "{word} means?",
+    prompt: "What is the meaning of {word} in this verse?",
     reference: "{surah} · Verse {ayah}",
     check: "Check my answer",
     correct: "Correct",
@@ -15,6 +15,8 @@ const en = {
     ikhlasLabel: "Ikhlas reminder",
     ikhlas: "Renew your intention and learn for the sake of Allah.",
     questionChanged: "Today’s question has changed. Please try again.",
+    refresh: "Show another question",
+    nextQuestion: "Try another question",
   },
   mushafDestinations: {
     juzAmma: "Juz ‘Amma",

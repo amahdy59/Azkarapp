@@ -13,11 +13,11 @@ import type {
 import { ProgressBar } from "./ProgressBar";
 import { Button } from "./ui/button";
 import { BookOpen, Check, Moon, Sun, Stars } from "./icons";
-import readingArt from "../../assets/achievements/reading.png";
-import juzArt from "../../assets/achievements/juz.png";
-import morningArt from "../../assets/achievements/morning.png";
-import eveningArt from "../../assets/achievements/evening.png";
-import vocabularyArt from "../../assets/achievements/vocabulary.png";
+import readingArt from "../../assets/achievements/reading.webp";
+import juzArt from "../../assets/achievements/juz.webp";
+import morningArt from "../../assets/achievements/morning.webp";
+import eveningArt from "../../assets/achievements/evening.webp";
+import vocabularyArt from "../../assets/achievements/vocabulary.webp";
 
 type AchievementCollectionProps = {
   language: AppLanguage;

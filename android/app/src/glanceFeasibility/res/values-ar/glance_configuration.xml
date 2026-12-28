@@ -38,6 +38,12 @@
     <string name="glance_config_text_standard">عادي</string>
     <string name="glance_config_text_large">كبير</string>
     <string name="glance_config_text_xlarge">كبير جدًا</string>
+    <string name="glance_config_font">نوع الخط</string>
+    <string name="glance_config_font_system">خط النظام</string>
+    <string name="glance_config_font_ibm">IBM Plex</string>
+    <string name="glance_config_font_noto">Noto Sans Arabic</string>
+    <string name="glance_config_font_cairo">Cairo</string>
+    <string name="glance_config_font_classic">كلاسيكي serif</string>
     <string name="glance_config_settings_button">زر الإعدادات السريعة على الأداة</string>
     <string name="glance_config_backdrop_dark">خلفية داكنة</string>
     <string name="glance_config_backdrop_light">خلفية فاتحة</string>

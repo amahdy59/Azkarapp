@@ -29,6 +29,7 @@ internal class WidgetSpace(size: DpSize, scale: Float) {
     val timeFitsInStack = height >= 142f * scale.coerceAtLeast(1f)
     val showReadingTitle = height >= 88f * scale.coerceAtLeast(1f)
     val compactPadding = if (short && enlarged) 2.dp else WidgetDimensions.denseInset
+    val contentWidth = WidgetDimensions.contentWidth(size.width, inset)
 }
 
 /** Preserve the full localized description on the parent even for abbreviated visible durations. */

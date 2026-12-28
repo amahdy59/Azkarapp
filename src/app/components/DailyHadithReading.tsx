@@ -8,6 +8,7 @@ import {
 } from "../learning/dailyLearningHadith";
 import type { AppLanguage } from "../types";
 import { Button } from "./ui/button";
+import { BookOpen, Check, Lightbulb, ExternalLink } from "./icons";
 
 /** Content-only reader for the Learn sheet and future App-owned exact-item route. */
 export function DailyHadithReading({ language, target }: { language: AppLanguage; target: DailyHadithTarget }) {
@@ -49,26 +50,39 @@ export function DailyHadithReading({ language, target }: { language: AppLanguage
       aria-labelledby={`${id}-title`}
       data-testid="daily-hadith-reading"
     >
-      <h3 id={`${id}-title`} className="text-lg font-bold" lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
-        {item[language].title}
-      </h3>
-      <section aria-label={copy(language, "original")}>
+      <header className="daily-reading-hero">
+        <span className="daily-reading-emblem" aria-hidden="true">
+          <BookOpen size={26} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="daily-reading-eyebrow">
+            {copy(language, item.collection)} · <bdi>{item.number}</bdi>
+          </p>
+          <h3 id={`${id}-title`} className="text-lg font-bold" lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
+            {item[language].title}
+          </h3>
+        </div>
+      </header>
+      <p className="daily-reading-badge">
+        <Check size={15} aria-hidden="true" />
+        {item[language].grade}
+        <span className="text-muted-foreground">· HadeethEnc.com</span>
+      </p>
+      <section className="daily-reading-quotation" aria-label={copy(language, "original")}>
         <p className="zikr-text whitespace-pre-line leading-relaxed" lang="ar" dir="rtl">
           {item.ar.hadeeth}
         </p>
       </section>
       {language === "en" && (
-        <section aria-label={copy(language, "translation")}>
+        <section className="daily-reading-quotation" aria-label={copy(language, "translation")}>
           <p className="whitespace-pre-line leading-relaxed" lang="en" dir="ltr">
             {item.en.hadeeth}
           </p>
         </section>
       )}
-      <p className="text-sm text-muted-foreground">
-        {copy(language, "assessment")}: {item[language].grade}
-      </p>
-      <section aria-labelledby={`${id}-explanation`} className="space-y-3 border-t border-border pt-4">
-        <h4 id={`${id}-explanation`} className="text-title font-bold">
+      <section aria-labelledby={`${id}-explanation`} className="daily-reading-insight space-y-3">
+        <h4 id={`${id}-explanation`} className="flex items-center gap-2 text-title font-bold">
+          <Lightbulb size={19} aria-hidden="true" />
           {copy(language, "explanation")}
         </h4>
         <p className="whitespace-pre-line leading-relaxed" lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
@@ -100,6 +114,7 @@ export function DailyHadithReading({ language, target }: { language: AppLanguage
           ))}
           <div className="flex flex-wrap gap-2">
             <a className="daily-hadith-source-link" href={item.sourceUrl.replace("/en/", `/${language}/`)}>
+              <ExternalLink size={15} aria-hidden="true" />
               {copy(language, "sourceLink")}
             </a>
             <a className="daily-hadith-source-link" href={item.collectionUrl}>

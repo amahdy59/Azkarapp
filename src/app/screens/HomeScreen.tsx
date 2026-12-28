@@ -81,6 +81,9 @@ const HomeLearningSection = lazy(() =>
 const HomeQuranWordQuiz = lazy(() =>
   import("./HomeQuranWordQuiz").then((module) => ({ default: module.HomeQuranWordQuiz })),
 );
+const DailyLearningSection = lazy(() =>
+  import("./../components/DailyLearningSection").then((module) => ({ default: module.DailyLearningSection })),
+);
 
 type HomeActionKind = "resume" | "start" | "again";
 
@@ -1036,6 +1039,11 @@ export function HomeScreen({
 
                   {onOpenQuizAyah && (
                     <div className="min-w-0 md:col-span-2">
+                      {onOpenQuizAyah && (
+                        <Suspense fallback={null}>
+                          <DailyLearningSection language={language} onOpenAyah={onOpenQuizAyah} />
+                        </Suspense>
+                      )}
                       <Suspense fallback={null}>
                         <HomeQuranWordQuiz
                           key={quizDay}

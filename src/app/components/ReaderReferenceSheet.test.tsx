@@ -3,8 +3,49 @@ import { describe, expect, it } from "vitest";
 import { ReaderReferenceSheet } from "./ReaderReferenceSheet";
 import { ALL_AZKAR } from "../content/azkar";
 import { FRIDAY_KAHF } from "../content/fridayKahf";
+import { COMPREHENSIVE_DUAS } from "../content/comprehensiveDuas";
 
 describe("Reader source-only references", () => {
+  it("translates the Ibrahimic prayer definitions in the English benefit modal", () => {
+    const zikr = COMPREHENSIVE_DUAS.find((item) => item.id === "friday-dua-01")!;
+    render(
+      <ReaderReferenceSheet
+        open
+        zikr={zikr}
+        language="en"
+        direction="ltr"
+        onClose={() => {}}
+        onAnnouncement={() => {}}
+      />,
+    );
+    const meanings = screen.getByTestId("inline-difficult-words");
+    expect(meanings).toHaveTextContent("Send blessings upon Muhammad");
+    expect(meanings).toHaveTextContent("Bestow lasting goodness and increase it.");
+    expect(meanings).not.toHaveTextContent("بارك");
+    expect(meanings).toHaveAttribute("dir", "ltr");
+  });
+  it("shows authored definitions as compact pills below the benefit while preserving the narration", () => {
+    const zikr = COMPREHENSIVE_DUAS.find((item) => item.id === "friday-dua-02")!;
+    render(
+      <ReaderReferenceSheet
+        open
+        zikr={zikr}
+        language="ar"
+        direction="rtl"
+        onClose={() => {}}
+        onAnnouncement={() => {}}
+      />,
+    );
+    const benefit = screen.getByTestId("reference-benefit");
+    const meanings = screen.getByTestId("inline-difficult-words");
+    expect(benefit).toHaveTextContent("سيد الاستغفار");
+    expect(benefit).not.toHaveTextContent("عهدك");
+    expect(benefit.compareDocumentPosition(meanings) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(meanings.querySelectorAll('[role="listitem"]')).toHaveLength(3);
+    expect(meanings).toHaveTextContent("أبوء");
+    expect(meanings).toHaveTextContent("أُقر وأعترف.");
+    expect(screen.getByTestId("reference-hadith")).toHaveTextContent(zikr.hadithText!);
+  });
   it("shows both Al-Kahf narrations with their separate references and named Friday-light grading", () => {
     render(
       <ReaderReferenceSheet

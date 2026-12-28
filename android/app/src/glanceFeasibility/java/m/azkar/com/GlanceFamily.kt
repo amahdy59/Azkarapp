@@ -35,6 +35,7 @@ import androidx.glance.semantics.semantics
 import androidx.glance.text.FontWeight
 import m.azkar.com.widget.ui.GlanceIbmText
 import m.azkar.com.widget.ui.LocalWidgetTextSize
+import m.azkar.com.widget.ui.LocalWidgetFontType
 import m.azkar.com.widget.ui.PrayerDisplayState
 import m.azkar.com.widget.ui.WidgetDimensions
 import m.azkar.com.widget.ui.WidgetTheme
@@ -78,7 +79,10 @@ abstract class FamilyWidget(private val family: GlanceFamily) : GlanceAppWidget(
             val theme = WidgetTheme.forMode(mode, context)
             val size = LocalSize.current
             val mirrored = (language == "ar") != (context.applicationContext.resources.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL)
-            CompositionLocalProvider(LocalWidgetTextSize provides settings.textSize) {
+            CompositionLocalProvider(
+                LocalWidgetTextSize provides settings.textSize,
+                LocalWidgetFontType provides settings.fontType,
+            ) {
                 FamilyContent(
                     family, local, theme, state, plan, now, language, mirrored, widgetId, size,
                     minimal = settings.minimal, showSettingsButton = settings.showSettingsButton,

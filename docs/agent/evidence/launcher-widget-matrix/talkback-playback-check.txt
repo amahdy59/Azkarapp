@@ -1,0 +1,12 @@
+Device: Oppo CPH2663, Android API 36
+
+TalkBack was enabled on the physical device. Tapping and moving focus across the launcher caused Google TTS synthesis requests and AudioFlinger playback tracks from `com.google.android.tts`. The captured session contained 5 synthesis requests and matching TTS playback-track creations.
+
+The accessibility tree exposed the widget summaries used for speech:
+
+- الصلاة القادمة المغرب الساعة ٥:٠٣ م، متبقٍ ١ س ٢٠ د
+- الصلاة القادمة · المغرب
+- المغرب، ٥:٠٣ م، الصلاة القادمة
+- وِرد القرآن, سورة الفاتحة, الصفحة ١, لم يبدأ
+
+The original accessibility-service list and system font scale were restored after the check. The device did not provide a direct audio-file export from TalkBack, so the speech check uses the live TTS synthesis and AudioFlinger playback records together with the accessibility tree labels.

@@ -69,9 +69,67 @@ public class GlanceConfigurationIntegrationTest {
 
     private boolean containsText(View view, String value) {
         if (view instanceof TextView && ((TextView) view).getText().toString().contains(value)) return true;
+        if (view.getContentDescription() != null && view.getContentDescription().toString().contains(value)) return true;
         if (view instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) view).getChildCount(); i++)
             if (containsText(((ViewGroup) view).getChildAt(i), value)) return true;
         return false;
+    }
+
+    private void collectText(View view, StringBuilder text) {
+        if (view instanceof TextView) text.append(((TextView) view).getText()).append(" | ");
+        if (view.getContentDescription() != null) text.append(view.getContentDescription()).append(" | ");
+        if (view instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) view).getChildCount(); i++)
+            collectText(((ViewGroup) view).getChildAt(i), text);
+    }
+
+    @Test public void fontSelectionUsesTheBundledFamilyOnDevice() throws Exception {
+        assertTrue(context.getPackageName().endsWith(".widgets.glance.preview"));
+        grantBind();
+        AppWidgetHost host = new AppWidgetHost(context, 80426);
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        try {
+            int id = host.allocateAppWidgetId();
+            assertTrue(manager.bindAppWidgetIdIfAllowed(id, new ComponentName(context, GlanceCountdownReceiver.class)));
+            try (ActivityScenario<GlanceConfigurationActivity> screen = ActivityScenario.launch(configure(id))) {
+                final Bitmap[] samples = new Bitmap[5];
+                final int[] index = {0};
+                for (String font : new String[]{"system", "ibm", "noto", "cairo", "classic"}) {
+                    tap(screen, "config-font-" + font);
+                    SystemClock.sleep(700);
+                    screen.onActivity(activity -> {
+                        View control = activity.getWindow().getDecorView().findViewWithTag("config-font-" + font);
+                        assertNotNull("Font control missing for " + font, control);
+                        assertTrue("Font choice must expose the selected state", control.isSelected());
+                        for (String other : new String[]{"system", "ibm", "noto", "cairo", "classic"}) {
+                            View option = activity.getWindow().getDecorView().findViewWithTag("config-font-" + other);
+                            assertEquals("Only one font can be selected", font.equals(other), option.isSelected());
+                        }
+                        View preview = activity.getWindow().getDecorView().findViewWithTag("config-preview");
+                        assertNotNull("Preview frame missing for " + font, preview);
+                        Bitmap sample = glyphSample(preview);
+                        assertNotNull("Rendered glyph image missing for " + font, sample);
+                        samples[index[0]++] = sample;
+                    });
+                }
+                assertFalse("IBM and Cairo must render differently", samples[1].sameAs(samples[3]));
+            }
+            host.deleteAppWidgetId(id);
+        } finally { host.deleteHost(); }
+    }
+
+    private Bitmap glyphSample(View view) {
+        if (view instanceof android.widget.ImageView && view.getId() == R.id.glance_widget_glyphs
+                && view.getContentDescription() != null
+                && view.getWidth() > 0 && view.getHeight() > 0) {
+            Bitmap bitmap = Bitmap.createBitmap(view.getWidth(), view.getHeight(), Bitmap.Config.ARGB_8888);
+            view.draw(new android.graphics.Canvas(bitmap));
+            return bitmap;
+        }
+        if (view instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) view).getChildCount(); i++) {
+            Bitmap sample = glyphSample(((ViewGroup) view).getChildAt(i));
+            if (sample != null) return sample;
+        }
+        return null;
     }
 
     private void tap(ActivityScenario<GlanceConfigurationActivity> screen, String tag) {
@@ -85,6 +143,55 @@ public class GlanceConfigurationIntegrationTest {
     private Intent configure(int id) {
         return new Intent(context, GlanceConfigurationActivity.class)
             .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
+    }
+
+    @Test public void languageSelectionLocalizesEveryPreviewOnDevice() throws Exception {
+        assertTrue(context.getPackageName().endsWith(".widgets.glance.preview"));
+        grantBind();
+        android.content.SharedPreferences fixture = context.getSharedPreferences(FeasibilityData.PREFS, 0);
+        String previousLanguage = fixture.getString("language", null);
+        assertTrue(fixture.edit().putString("language", "en").commit());
+        AppWidgetHost host = new AppWidgetHost(context, 80425);
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        Class<?>[] providers = {GlanceFeasibilityReceiver.class, GlanceStripReceiver.class,
+            GlanceCountdownReceiver.class, GlanceMorningReceiver.class, GlanceAdhkarReceiver.class,
+            GlanceQuranReceiver.class};
+        String[] arabic = {"العصر", "العصر", "العصر", "الشروق", "الصباح", "وِرد القرآن"};
+        String[] english = {"Asr", "Asr", "Asr", "Shorouk", "Morning", "Quran wird"};
+        try {
+            for (int index = 0; index < providers.length; index++) {
+                int id = host.allocateAppWidgetId();
+                assertTrue(manager.bindAppWidgetIdIfAllowed(id, new ComponentName(context, providers[index])));
+                assertNotNull("Bound provider missing", manager.getAppWidgetInfo(id));
+                try (ActivityScenario<GlanceConfigurationActivity> screen = ActivityScenario.launch(configure(id))) {
+                    assertNotEquals("Configuration closed at launch for " + providers[index].getSimpleName(),
+                        androidx.lifecycle.Lifecycle.State.DESTROYED, screen.getState());
+                    for (String language : new String[]{"ar", "en"}) {
+                        tap(screen, "config-lang-" + language);
+                        SystemClock.sleep(1200);
+                        final int family = index;
+                        screen.onActivity(activity -> {
+                            View preview = activity.getWindow().getDecorView().findViewWithTag("config-preview");
+                            assertNotNull("Preview frame missing", preview);
+                            String expected = language.equals("ar") ? arabic[family] : english[family];
+                            String other = language.equals("ar") ? english[family] : arabic[family];
+                            StringBuilder shown = new StringBuilder();
+                            collectText(preview, shown);
+                            assertTrue(providers[family].getSimpleName() + " missing " + expected + " in " + shown,
+                                containsText(preview, expected));
+                            assertFalse(providers[family].getSimpleName() + " retained " + other + " in " + shown,
+                                containsText(preview, other));
+                        });
+                    }
+                }
+                host.deleteAppWidgetId(id);
+            }
+        } finally {
+            host.deleteHost();
+            android.content.SharedPreferences.Editor restore = fixture.edit();
+            if (previousLanguage == null) restore.remove("language"); else restore.putString("language", previousLanguage);
+            assertTrue(restore.commit());
+        }
     }
 
     private void grantBind() throws Exception {

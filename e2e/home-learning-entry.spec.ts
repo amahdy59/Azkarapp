@@ -147,7 +147,7 @@ test("Home word quiz keeps the first answer across reload and opens the exact Mu
   const quiz = page.getByTestId("home-quran-word-quiz");
   await quiz.scrollIntoViewIfNeeded();
   await expect(quiz.getByRole("heading", { name: "Qur’an word of the day" })).toBeVisible();
-  await expect(quiz.getByTestId("word-quiz-question")).toHaveText("غَاسِقٍ means?");
+  await expect(quiz.getByTestId("word-quiz-question")).toHaveText("What is the meaning of غَاسِقٍ in this verse?");
   await expect(quiz.getByTestId("word-quiz-ayah-context")).toHaveAttribute("data-context-kind", "full");
   await expect(quiz.getByTestId("word-quiz-ayah-context")).toHaveText("وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ", {
     useInnerText: true,
@@ -166,10 +166,11 @@ test("Home word quiz keeps the first answer across reload and opens the exact Mu
   await page.keyboard.press("Tab");
   await expect(quiz.getByRole("button", { name: "Check my answer" })).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(quiz.getByRole("heading", { name: "Meaning in this verse" })).toBeFocused();
+  await expect(quiz.locator('[tabindex="-1"]').first()).toBeFocused();
   await expect(quiz.getByText("You chose: A cold wind")).toBeVisible();
   await expect(quiz.getByText("A very dark night")).toBeVisible();
-  await expect(quiz.getByTestId("word-quiz-ikhlas")).toContainText("for the sake of Allah");
+  await expect(quiz.getByTestId("word-quiz-ikhlas")).toHaveCount(0);
+  await expect(quiz.getByRole("button", { name: "Try another question" })).toBeVisible();
   await quiz.screenshot({ path: info.outputPath("word-quiz-en-feedback.png"), animations: "disabled" });
 
   await page.reload();
@@ -212,13 +213,16 @@ test("Home word quiz fits enlarged Arabic text and explains a correct answer off
   await page.reload();
   await quiz.scrollIntoViewIfNeeded();
   await expect(quiz.getByRole("radio")).toHaveCount(3);
-  await expect(quiz.getByTestId("word-quiz-question")).toHaveText("ما معنى غَاسِقٍ؟");
+  await expect(quiz.getByTestId("word-quiz-question")).toHaveText("ما معنى غَاسِقٍ في هذه الآية؟");
   await expectQuizPromptFitsTwoLines(page);
   expect(await quiz.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
   await quiz.getByRole("radio", { name: "ليل شديد الظلمة" }).check();
   await quiz.getByRole("button", { name: "تحقّق من إجابتي" }).click();
-  await expect(quiz.getByRole("heading", { name: "إجابة صحيحة" })).toBeFocused();
-  await expect(quiz.getByTestId("word-quiz-ikhlas")).toContainText("تذكير بالإخلاص");
+  await expect(quiz.locator('[tabindex="-1"]').first()).toBeFocused();
+  await expect(quiz.getByTestId("word-quiz-ikhlas")).toHaveCount(0);
+  await quiz.getByRole("button", { name: "جرّب سؤالًا آخر" }).click();
+  await expect(quiz.getByRole("radio")).toHaveCount(3);
+  await expect(quiz.getByTestId("word-quiz-question")).not.toHaveText("ما معنى غَاسِقٍ في هذه الآية؟");
 });
 
 async function expectQuizPromptFitsTwoLines(page: Page) {

@@ -25,45 +25,59 @@ export function DailyLearningSection({ language, onOpenAyah }: { language: AppLa
     <HomeCard
       elevation="flat"
       padding="md"
-      className="my-4 max-w-2xl"
+      className="daily-learning-card my-4 max-w-2xl"
       aria-labelledby={id}
       data-testid="daily-learning"
     >
-      <h2 id={id} className="text-title font-bold">
-        {copy(language, "title")}
-      </h2>
-      <div className="mt-4 space-y-3">
-        <h3 className="flex items-center gap-2 text-lg font-bold">
-          <BookOpen aria-hidden="true" />
-          {copy(language, "hadith")}
-        </h3>
-        <p className="text-sm text-muted-foreground">{copy(language, "description")}</p>
-        <Button
-          onClick={() => {
-            if (current) setOpened(current);
-          }}
-          disabled={!current}
-          aria-haspopup="dialog"
-        >
-          {copy(language, "read")}
-        </Button>
+      <div className="flex items-end justify-between gap-3">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">{copy(language, "title")}</p>
+          <h2 id={id} className="mt-1 text-title font-extrabold">
+            {copy(language, "title")}
+          </h2>
+        </div>
+        <BookOpen aria-hidden="true" className="shrink-0 text-primary" size={24} />
       </div>
-      <div className="mt-4 space-y-3 border-t border-border pt-4">
-        <h3 className="flex items-center gap-2 text-lg font-bold">
-          <BookOpen aria-hidden="true" />
-          {copy(language, "ayah")}
-        </h3>
-        <p className="text-sm text-muted-foreground">{copy(language, "ayahDescription")}</p>
-        <Button
-          variant="outline"
-          onClick={() => {
-            if (ayah) setOpenedAyah(ayah);
-          }}
-          disabled={!ayah}
-          aria-haspopup="dialog"
-        >
-          {copy(language, "readAyah")}
-        </Button>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <section className="daily-learning-choice">
+          <div>
+            <h3 className="flex items-center gap-2 text-lg font-bold">
+              <BookOpen aria-hidden="true" />
+              {copy(language, "hadith")}
+            </h3>
+            <p className="text-sm text-muted-foreground">{copy(language, "description")}</p>
+          </div>
+          <Button
+            className="w-full"
+            onClick={() => {
+              if (current) setOpened(current);
+            }}
+            disabled={!current}
+            aria-haspopup="dialog"
+          >
+            {copy(language, "read")}
+          </Button>
+        </section>
+        <section className="daily-learning-choice">
+          <div>
+            <h3 className="flex items-center gap-2 text-lg font-bold">
+              <BookOpen aria-hidden="true" />
+              {copy(language, "ayah")}
+            </h3>
+            <p className="text-sm text-muted-foreground">{copy(language, "ayahDescription")}</p>
+          </div>
+          <Button
+            className="w-full"
+            variant="outline"
+            onClick={() => {
+              if (ayah) setOpenedAyah(ayah);
+            }}
+            disabled={!ayah}
+            aria-haspopup="dialog"
+          >
+            {copy(language, "readAyah")}
+          </Button>
+        </section>
       </div>
       <WeeklyStoryCard language={language} />
       <Modal
@@ -117,6 +131,7 @@ export function DailyLearningSection({ language, onOpenAyah }: { language: AppLa
       >
         <SheetHeader
           title={copy(language, "hadith")}
+          icon={<BookOpen size={22} aria-hidden="true" />}
           onClose={() => setOpened(undefined)}
           closeAriaLabel={copy(language, "close")}
           language={language}

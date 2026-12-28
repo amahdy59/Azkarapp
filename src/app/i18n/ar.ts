@@ -1,7 +1,7 @@
 const ar = {
   wordQuiz: {
     title: "كلمة قرآنية اليوم",
-    prompt: "ما معنى {word}؟",
+    prompt: "ما معنى {word} في هذه الآية؟",
     reference: "{surah} · الآية {ayah}",
     check: "تحقّق من إجابتي",
     correct: "إجابة صحيحة",
@@ -15,6 +15,8 @@ const ar = {
     ikhlasLabel: "تذكير بالإخلاص",
     ikhlas: "جدّد نيتك، وتعلّم ابتغاء وجه الله.",
     questionChanged: "تغيّر سؤال اليوم. حاول مرة أخرى.",
+    refresh: "عرض سؤال آخر",
+    nextQuestion: "جرّب سؤالًا آخر",
   },
   mushafDestinations: {
     juzAmma: "جزء عمّ",

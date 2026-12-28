@@ -38,6 +38,12 @@
     <string name="glance_config_text_standard">Standard</string>
     <string name="glance_config_text_large">Large</string>
     <string name="glance_config_text_xlarge">Extra large</string>
+    <string name="glance_config_font">Font family</string>
+    <string name="glance_config_font_system">System</string>
+    <string name="glance_config_font_ibm">IBM Plex</string>
+    <string name="glance_config_font_noto">Noto Sans Arabic</string>
+    <string name="glance_config_font_cairo">Cairo</string>
+    <string name="glance_config_font_classic">Classic serif</string>
     <string name="glance_config_settings_button">Quick settings button on widget</string>
     <string name="glance_config_backdrop_dark">Dark backdrop</string>
     <string name="glance_config_backdrop_light">Light backdrop</string>

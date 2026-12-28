@@ -2,10 +2,12 @@
 import { Lightbulb } from "./icons";
 import { t } from "../i18n";
 import type { AppLanguage, Zikr } from "../types";
-import { getLocalizedSourceReference, getLocalizedZikrBenefit } from "../content/localizedZikr";
+import { getLocalizedSourceReference } from "../content/localizedZikr";
+import { getReaderSupport } from "../content/readerSupport";
 import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
 import { HadithWeakChainBadge } from "./HadithWeakChainBadge";
 import { ReferenceCard } from "./ReferenceCard";
+import { InlineDifficultWords } from "./InlineDifficultWords";
 
 function ReferenceContent({
   zikr,
@@ -20,7 +22,7 @@ function ReferenceContent({
 }) {
   const isArabic = language === "ar";
   const sourceReference = getLocalizedSourceReference(zikr, language);
-  const benefit = getLocalizedZikrBenefit(zikr, language);
+  const { benefit, meanings } = getReaderSupport(zikr, language);
 
   /**
    * The narration to show, and the language it is actually in.
@@ -53,15 +55,18 @@ function ReferenceContent({
         dir={direction}
       >
         <div className="reference-sheet-content flex flex-col gap-3.5 pb-4">
-          {benefit && (
+          {(benefit || meanings.length > 0) && (
             <ReferenceCard
               title={t(language, "reader.benefitLabel")}
               titleHeadingId="reference-benefit-heading"
               body={benefit}
+              bodyTestId="reference-benefit"
               language={language}
               direction={direction}
               isArabicText={isArabic}
-            />
+            >
+              <InlineDifficultWords meanings={meanings} language={language} alignment="start" />
+            </ReferenceCard>
           )}
           {narration && (
             <ReferenceCard

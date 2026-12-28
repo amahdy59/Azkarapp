@@ -125,17 +125,17 @@ fun MorningWidget(
             }, {
                 GlanceIbmText(context, dhuhr.time, theme.muted, WidgetTypography.TITLE_SP, FontWeight.Medium)
             })
-            Spacer(GlanceModifier.height(WidgetDimensions.headerGap))
+            Spacer(GlanceModifier.height(WidgetDimensions.progressGap))
             val percent = (window.progress.coerceIn(0f, 1f) * 100f).roundToInt().coerceIn(0, 100)
             WirdTrack(
                 context,
                 theme,
-                (size.width.value - 32f).coerceAtLeast(1f).dp,
+                space.contentWidth,
                 window.progress,
                 rtl = language == "ar",
                 description = context.getString(R.string.glance_interval_progress, localizedDigits(percent.toString(), language)),
             )
-            Spacer(GlanceModifier.height(WidgetDimensions.headerGap))
+            Spacer(GlanceModifier.height(WidgetDimensions.progressGap))
             Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(GlanceModifier.defaultWeight(), horizontalAlignment = if (mirrored) Alignment.End else Alignment.Start) {
                     GlanceIbmText(context, context.getString(R.string.glance_shorouk), theme.muted, WidgetTypography.CAPTION_SP, FontWeight.Medium)

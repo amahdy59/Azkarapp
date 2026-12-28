@@ -140,6 +140,7 @@ class GlanceFeasibilityWidget : GlanceAppWidget() {
             val themeMode = GlanceInstanceSettings.theme(context, widgetId, plan, settings)
             androidx.compose.runtime.CompositionLocalProvider(
                 m.azkar.com.widget.ui.LocalWidgetTextSize provides settings.textSize,
+                m.azkar.com.widget.ui.LocalWidgetFontType provides settings.fontType,
             ) {
                 if (family != null) {
                     val variant = context.getSharedPreferences(FeasibilityData.PREFS, Context.MODE_PRIVATE).getString("variant", "") ?: ""

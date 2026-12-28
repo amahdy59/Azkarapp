@@ -18,8 +18,15 @@ class GlancePreferencesTest {
         assertEquals("en", settings.languageFor("unsupported"))
         assertEquals("dark", settings.themeFor("dark"))
         assertEquals("standard", settings.textSize)
+        assertEquals("ibm", settings.fontType)
         assertTrue(settings.showSettingsButton)
         assertFalse(settings.minimal)
+    }
+
+    @Test fun fontTypeChoicesAreValidatedAndPersistedInThePreferenceModel() {
+        assertEquals(GlancePreferences.fontTypes, listOf("system", "ibm", "noto", "cairo", "classic"))
+        assertEquals("cairo", GlancePreferences.decode(null, null, null, fontType = "cairo").fontType)
+        assertEquals("ibm", GlancePreferences.decode(null, null, null, fontType = "unknown").fontType)
     }
 
     @Test fun explicitLanguageThemeLayoutTextSizeAndQuickSettingsAreIndependent() {

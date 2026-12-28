@@ -21,7 +21,6 @@ export function ReminderReading({
 }) {
   const textId = useId();
   const quotation = useRef<HTMLQuoteElement>(null);
-  const meaning = useRef<HTMLDetailsElement>(null);
   const [expanded, setExpanded] = useState(false);
   const [overflows, setOverflows] = useState(false);
   const ink = onGlass ? "text-on-media" : "text-foreground";
@@ -98,7 +97,7 @@ export function ReminderReading({
             onClick={() => {
               const next = !expanded;
               setExpanded(next);
-              onReadingChange?.(next || Boolean(meaning.current?.open));
+              onReadingChange?.(next);
             }}
           >
             {reminderText(language, expanded ? "home.collapseEvidence" : "home.expandEvidence")}
@@ -117,54 +116,6 @@ export function ReminderReading({
           {evidence.translation}
         </p>
       )}
-
-      <details
-        ref={meaning}
-        data-testid="daily-evidence-meaning"
-        className={`group border-t pt-2 ${onGlass ? "border-white/20" : "border-border/40"}`}
-        onToggle={(event) => onReadingChange?.(expanded || event.currentTarget.open)}
-      >
-        <summary
-          className={`flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-1 text-label [&::-webkit-details-marker]:hidden ${secondary} ${focus}`}
-        >
-          {reminderText(language, "home.evidenceMeaningAndSource")}
-          <ChevronDown
-            size={18}
-            aria-hidden="true"
-            className="shrink-0 transition-transform duration-fast ease-standard group-open:rotate-180"
-          />
-        </summary>
-        <div className="pt-2">
-          <p className={`text-label leading-relaxed ${secondary}`} dir="auto">
-            {evidence.meaning ?? evidence.benefit}
-          </p>
-          {evidence.meaningSourceUrl && (
-            <a
-              href={evidence.meaningSourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`mt-1 inline-flex min-h-11 items-center rounded-lg text-xs underline underline-offset-4 ${secondary} ${focus}`}
-            >
-              {reminderText(
-                language,
-                evidence.meaningSourceName === "hadeethenc"
-                  ? "home.meaningHadeethEnc"
-                  : evidence.meaningSourceName === "dorar"
-                    ? "home.meaningDorar"
-                    : "home.meaningFromSource",
-              )}
-            </a>
-          )}
-        </div>
-        {evidence.takeaway && (
-          <div className="pt-3">
-            <h3 className={`text-label font-medium ${secondary}`}>{reminderText(language, "home.evidenceTakeaway")}</h3>
-            <p className={`mt-1 text-label leading-relaxed ${secondary}`} dir="auto">
-              {evidence.takeaway}
-            </p>
-          </div>
-        )}
-      </details>
     </>
   );
 }

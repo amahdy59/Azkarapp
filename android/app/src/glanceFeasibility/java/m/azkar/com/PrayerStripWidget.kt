@@ -114,8 +114,8 @@ fun PrayerStripWidget(
         }, {
             GlanceIbmText(context, remaining, theme.text, WidgetTypography.TITLE_SP, FontWeight.Bold)
         })
-        Spacer(GlanceModifier.height(WidgetDimensions.denseGap))
-        IntervalTrack(context, theme, state.progress, state.urgency, language == "ar", size.width, dense = true)
+        Spacer(GlanceModifier.height(WidgetDimensions.progressGap))
+        IntervalTrack(context, theme, state.progress, state.urgency, language == "ar", size.width, dense = true, inset = space.inset)
         if (size.height >= 168.dp) {
             Spacer(GlanceModifier.height(WidgetDimensions.denseGap))
             PrayerStrip(context, theme, state, mirrored, { id -> prayerAction(context, widgetId, id) }, size.width, dense = true)

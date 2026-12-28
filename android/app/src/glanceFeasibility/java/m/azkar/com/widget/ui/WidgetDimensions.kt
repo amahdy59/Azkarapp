@@ -1,5 +1,6 @@
 package m.azkar.com.widget.ui
 
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -17,11 +18,14 @@ object WidgetDimensions {
     val pillInset = 12.dp
     val pillVerticalInset = 4.dp
     val headerGap = 8.dp
+    /** Extra breathing room before a progress indicator. */
+    val progressGap = 10.dp
     val sectionGap = 10.dp
     val denseGap = 4.dp
     val densePillInset = 2.dp
     val trackHeight = 12.dp
     val denseTrack = 8.dp
+    val trackCornerRadius = 4.dp
     val markerWidth = 26.dp
     val markerHeight = 3.dp
     val tapTarget = 44.dp
@@ -42,6 +46,9 @@ object WidgetDimensions {
     val expandedSize = DpSize(344.dp, expandedHeight)
     val adhkarTileHeight = 76.dp
     val adhkarCompactTileHeight = 56.dp
+
+    fun contentWidth(width: Dp, inset: Dp): Dp =
+        (width.value - (inset.value * 2f)).coerceAtLeast(1f).dp
 
     fun graphicSize(widthDp: Float, heightDp: Float, density: Float): Pair<Int, Int> =
         (widthDp * density * 2).toInt().coerceIn(1, 2048) to

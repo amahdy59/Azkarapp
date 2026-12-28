@@ -42,13 +42,14 @@ fun WirdTrack(
     description: String? = null,
 ) {
     val value = fraction.coerceIn(0f, 1f)
-    val base = GlanceModifier.width(width).height(8.dp).background(theme.color(context, theme.track)).cornerRadius(4.dp)
+    val base = GlanceModifier.width(width).height(WidgetDimensions.denseTrack)
+        .background(theme.color(context, theme.track)).cornerRadius(WidgetDimensions.trackCornerRadius)
     val semantic = if (description != null) base.semantics { contentDescription = description } else base
     Box(semantic, contentAlignment = if (rtl) Alignment.CenterEnd else Alignment.CenterStart) {
         if (value > 0f) {
             Box(
-                GlanceModifier.width((width.value * value).dp).height(8.dp)
-                    .background(theme.color(context, theme.upcoming)).cornerRadius(4.dp),
+                GlanceModifier.width((width.value * value).dp).height(WidgetDimensions.denseTrack)
+                    .background(theme.color(context, theme.upcoming)).cornerRadius(WidgetDimensions.trackCornerRadius),
             ) {}
         }
     }
@@ -103,7 +104,7 @@ fun QuranWirdWidget(
     val compact = minimal || size.width < 290.dp || size.height < 160.dp || osScale > 1.15f
     val space = WidgetSpace(size, osScale)
     val enlarged = osScale > 1.25f || effectiveScale > 1.45f || size.width < 290.dp || !space.showReadingTitle
-    val trackWidth = (size.width.value - 2 * space.inset.value).coerceAtLeast(1f).dp
+    val trackWidth = space.contentWidth
     val canShowGear = showSettingsButton && widgetId > 0 && size.height >= 120.dp && size.width >= 260.dp
 
     FamilySurface(
@@ -166,7 +167,7 @@ fun QuranWirdWidget(
             }
         }
         if (!minimal && !enlarged && size.height >= 200.dp) {
-            Spacer(GlanceModifier.height(WidgetDimensions.headerGap))
+            Spacer(GlanceModifier.height(WidgetDimensions.progressGap))
             val percent = (reading.fraction.coerceIn(0f, 1f) * 100f).roundToInt().coerceIn(0, 100)
             WirdTrack(
                 context,

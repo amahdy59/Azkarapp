@@ -21,6 +21,7 @@ export interface ReferenceCardProps {
   direction?: "ltr" | "rtl";
   isArabicText?: boolean;
   className?: string;
+  children?: ReactNode;
 }
 
 export function ReferenceCard({
@@ -40,6 +41,7 @@ export function ReferenceCard({
   direction,
   isArabicText = false,
   className = "",
+  children,
 }: ReferenceCardProps) {
   const dir = isArabicText ? "rtl" : (direction ?? "auto");
   const lang = isArabicText ? "ar" : language;
@@ -81,6 +83,7 @@ export function ReferenceCard({
         </div>
       )}
 
+      {children}
       {sourceText && (
         <div className="mt-2">
           {sourceHeadingId && (

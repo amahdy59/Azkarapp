@@ -11,6 +11,7 @@ internal data class GlancePreferences(
     val language: String = "app",
     val layout: String = "auto",
     val textSize: String = "standard",
+    val fontType: String = "ibm",
     val showSettingsButton: Boolean = true,
 ) {
     fun languageFor(planLanguage: String): String =
@@ -24,18 +25,21 @@ internal data class GlancePreferences(
         val languages = listOf("app", "ar", "en")
         val layouts = listOf("auto", "minimal")
         val textSizes = listOf("standard", "large", "xlarge")
+        val fontTypes = listOf("system", "ibm", "noto", "cairo", "classic")
 
         fun decode(
             theme: String?,
             language: String?,
             layout: String?,
             textSize: String? = null,
+            fontType: String? = null,
             showSettingsButton: Boolean = true,
         ) = GlancePreferences(
             theme = theme?.takeIf { it in themes } ?: "app",
             language = language?.takeIf { it in languages } ?: "app",
             layout = layout?.takeIf { it in layouts } ?: "auto",
             textSize = textSize?.takeIf { it in textSizes } ?: "standard",
+            fontType = fontType?.takeIf { it in fontTypes } ?: "ibm",
             showSettingsButton = showSettingsButton,
         )
     }
@@ -63,6 +67,7 @@ internal object GlanceInstanceSettings {
             language = values.getString("language-$id", null),
             layout = values.getString("layout-$id", null),
             textSize = values.getString("text-size-$id", null),
+            fontType = values.getString("font-type-$id", null),
             showSettingsButton = values.getBoolean("settings-button-$id", true),
         )
     }
@@ -73,6 +78,7 @@ internal object GlanceInstanceSettings {
             .putString("language-$id", settings.language)
             .putString("layout-$id", settings.layout)
             .putString("text-size-$id", settings.textSize)
+            .putString("font-type-$id", settings.fontType)
             .putBoolean("settings-button-$id", settings.showSettingsButton)
             .commit()
 
@@ -82,6 +88,7 @@ internal object GlanceInstanceSettings {
             .remove("language-$id")
             .remove("layout-$id")
             .remove("text-size-$id")
+            .remove("font-type-$id")
             .remove("settings-button-$id")
             .apply()
     }

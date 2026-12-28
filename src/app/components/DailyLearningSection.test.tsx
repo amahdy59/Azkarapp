@@ -70,3 +70,19 @@ it("announces loading failure and retries without fabricating content", async ()
   expect(await screen.findByTestId("daily-hadith-reading")).toHaveTextContent(pack.items[0]!.ar.hadeeth);
   expect(load).toHaveBeenCalledTimes(2);
 });
+
+it("presents the complete story with a labeled chapter and preserves opener focus", async () => {
+  const { WEEKLY_STORIES } = await import("../learning/weeklyStory");
+  render(<DailyLearningSection language="en" />);
+  const opener = screen.getByRole("button", { name: "Read this week’s story" });
+  opener.focus();
+  fireEvent.click(opener);
+  const dialog = screen.getByRole("dialog", { name: "Stories and reflections" });
+  const story = WEEKLY_STORIES.find((entry) => dialog.textContent?.includes(entry.title.en))!;
+  for (const paragraph of story.paragraphs.en) expect(dialog).toHaveTextContent(paragraph);
+  expect(within(dialog).getByText(/Story \d of 4/)).toBeVisible();
+  expect(dialog.querySelector(".daily-reading-quotation")).toBeInTheDocument();
+  expect(dialog.querySelector(".daily-reading-insight")).toBeInTheDocument();
+  fireEvent.click(within(dialog).getByRole("button", { name: "Back to Learn" }));
+  await waitFor(() => expect(opener).toHaveFocus());
+});

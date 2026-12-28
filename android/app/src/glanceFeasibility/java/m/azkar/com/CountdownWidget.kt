@@ -162,8 +162,8 @@ fun CountdownWidget(
                 GlanceIbmText(context, state.next.time, theme.muted, WidgetTypography.TITLE_SP, FontWeight.Medium, align = TextAlign.Center)
             }
             if (size.height >= 160.dp && wide && !space.enlarged) {
-                Spacer(GlanceModifier.height(WidgetDimensions.denseGap))
-                IntervalTrack(context, theme, state.progress, state.urgency, language == "ar", size.width, true)
+                Spacer(GlanceModifier.height(WidgetDimensions.progressGap))
+                IntervalTrack(context, theme, state.progress, state.urgency, language == "ar", size.width, true, space.inset)
             }
             if (wide && size.height >= 220.dp && !space.enlarged) {
                 Spacer(GlanceModifier.height(WidgetDimensions.denseGap))

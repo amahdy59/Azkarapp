@@ -72,22 +72,19 @@ public class WidgetPickerSamplesTest {
                 assertFalse(local.getString(descriptions[i]).isEmpty());
             }
             if (Build.VERSION.SDK_INT >= 35) {
-                RemoteViews preview = null;
-                for (int attempt = 0; attempt < 60 && preview == null; attempt++) {
-                    preview = manager.getWidgetPreview(component, Process.myUserHandle(),
+                StringBuilder text = new StringBuilder();
+                for (int attempt = 0; attempt < 60 && text.toString().trim().isEmpty(); attempt++) {
+                    RemoteViews preview = manager.getWidgetPreview(component, Process.myUserHandle(),
                         AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN);
-                    if (preview == null) Thread.sleep(500);
+                    if (preview != null) {
+                        RemoteViews published = preview;
+                        text.setLength(0);
+                        InstrumentationRegistry.getInstrumentation().runOnMainSync(() ->
+                            collectText(published.apply(context, new FrameLayout(context)), text));
+                    }
+                    if (text.toString().trim().isEmpty()) Thread.sleep(500);
                 }
-                assertNotNull("Generated preview for " + component, preview);
-                if (i == 0) {
-                    RemoteViews published = preview;
-                    StringBuilder text = new StringBuilder();
-                    InstrumentationRegistry.getInstrumentation().runOnMainSync(() ->
-                    {
-                        collectText(published.apply(context, new FrameLayout(context)), text);
-                    });
-                    assertFalse("Prayer default preview is blank", text.toString().trim().isEmpty());
-                }
+                assertFalse("Generated preview is blank for " + component, text.toString().trim().isEmpty());
             }
         }
     }
@@ -109,17 +106,21 @@ public class WidgetPickerSamplesTest {
         float density = context.getResources().getDisplayMetrics().density;
         for (String language : new String[]{"en", "ar"}) {
             for (int index = 0; index < 6; index++) {
-                RemoteViews views = WidgetPickerSamples.render(context, index, language);
                 int width = Math.round(WidgetPickerSamples.widthDp(index) * density);
                 int height = Math.round(WidgetPickerSamples.heightDp(index) * density);
                 Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+                RemoteViews views = WidgetPickerSamples.render(context, index, language);
+                StringBuilder text = new StringBuilder();
                 instrumentation.runOnMainSync(() -> {
                     View view = views.apply(context, new FrameLayout(context));
                     view.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
                         View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
                     view.layout(0, 0, width, height);
                     view.draw(new Canvas(bitmap));
+                    collectText(view, text);
                 });
+                assertFalse("Blank picker specimen for " + language + " / " + index,
+                    text.toString().trim().isEmpty());
                 try (FileOutputStream stream = new FileOutputStream(new File(output, language + "-" + index + ".png"))) {
                     assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream));
                 } finally { bitmap.recycle(); }

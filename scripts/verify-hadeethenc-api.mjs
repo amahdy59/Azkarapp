@@ -7,7 +7,7 @@ const expected = new Set(ids);
 
 async function fetchLanguage(language) {
   const url = `https://hadeethenc.com/api/v1/hadeeths/multiple/?ids=${ids.join(",")}&language=${language}`;
-  const response = await fetch(url);
+  const response = await globalThis.fetch(url);
   if (!response.ok) throw new Error(`HadeethEnc ${language} request failed: ${response.status}`);
   const rows = await response.json();
   if (!Array.isArray(rows)) throw new Error(`HadeethEnc ${language} response is not an array`);

@@ -12,6 +12,10 @@ The app downloads and validates a candidate ZIP in the background. It records th
 
 # Android host and release verification
 
+## App Bundle language delivery — 2026-12-28
+
+Android widgets can use Arabic or English independently of the phone language. The installed versionCode 9 observed on an English-language Oppo contained only `split_config.en.apk`, so an Arabic widget choice could still resolve English Android strings. The base-module App Bundle now sets `bundle.language.enableSplit = false`; both language resources travel with every device install. A rebuilt native bundle is required; a web update cannot change this packaging. The next local Android candidate uses versionCode 10, which must still be checked against the highest Play Console upload before submission. The isolated preview APK remains separate from the installed production app.
+
 ## Native notification and counter refinement — local 2026-11-29
 
 VersionCode 5 adds system-decorated reminder content with theme-aware native colours and Read/Dismiss actions. It updates the existing Capacitor alarm's PendingIntent payload; queue scheduling, cancellation, exact/approximate alarm policy and reboot restoration remain owned by the pinned plugin. Reviewed titles, captions and quotation text are unchanged; only source/grade lines are omitted from delivery. Existing in-app preview/source detail retains references. Enlarged OS fonts use Android's standard expandable-text template rather than fixed custom content.
@@ -145,6 +149,8 @@ The previous day's Isha is projected as an optional dated epoch from the existin
 Android widgets default to adaptive live RemoteViews. Each placed instance can select Exact design in its settings. The image is drawn in the app process at the reported widget dimensions using the same content and layout. Native views retain their actions and accessibility text. The renderer keeps live rendering when the image exceeds the allocation budget or a live clock is present. Launchers retain control over widget placement and outer clipping.
 
 Bundled font variants are generated from the canonical widget layouts during the Android build. The source layouts and font resources own the design. Keep generated files out of source control. Prayer and count changes continue through the existing local projection and refresh paths. Image mode is refreshed at the same useful boundaries and can cost more memory and work.
+
+Glance widgets render selected font glyphs in the provider process and expose their text through accessibility descriptions. This avoids launchers retaining the previous XML font when reapplying a TextView. Text size follows system font scaling and the widget size preference. Android may use the same Arabic fallback for the System and Classic families on a given device.
 
 The implementation follows Android's guidance on [responsive widget layouts](https://developer.android.com/develop/ui/views/appwidgets/layouts) and [RemoteViews bitmap limits](<https://developer.android.com/reference/android/appwidget/AppWidgetManager#updateAppWidget(int,%20android.widget.RemoteViews)>). The provider sends a complete update when replacing the image and retains adaptive rendering if the image cannot be allocated within the local budget.
 

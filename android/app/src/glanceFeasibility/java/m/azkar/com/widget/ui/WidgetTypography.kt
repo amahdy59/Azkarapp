@@ -2,10 +2,16 @@ package m.azkar.com.widget.ui
 
 import android.content.Context
 import android.graphics.Paint
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Typeface
+import android.os.Build
+import android.text.Layout
+import android.text.StaticLayout
+import android.text.TextDirectionHeuristics
+import android.text.TextUtils
 import android.text.TextPaint
 import android.util.TypedValue
-import android.view.View
 import android.widget.RemoteViews
 import androidx.annotation.ColorRes
 import androidx.compose.runtime.Composable
@@ -13,19 +19,22 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.core.content.res.ResourcesCompat
 import androidx.glance.GlanceModifier
 import androidx.glance.appwidget.AndroidRemoteViews
-import androidx.glance.layout.wrapContentHeight
-import androidx.glance.layout.wrapContentWidth
+import androidx.glance.LocalSize
+import androidx.compose.ui.unit.dp
+import androidx.glance.layout.size
 import androidx.glance.text.FontWeight
 import androidx.glance.text.TextAlign
 import m.azkar.com.R
+import kotlin.math.ceil
 
 /** Per-widget user-selected typography size applied uniformly across all six Glance widgets. */
 val LocalWidgetTextSize = compositionLocalOf { "standard" }
+val LocalWidgetFontType = compositionLocalOf { "ibm" }
 
 /**
  * Unified baseline type scale and IBM Plex Sans Arabic renderer shared across all Glance widgets.
- * Uses AndroidRemoteViews text templates so Launcher processes resolve the bundled font natively
- * on API 28+ while preserving full system sp scaling and TalkBack semantics.
+ * Uses provider-rendered glyphs with accessibility descriptions because launchers can
+ * reuse TextViews without reapplying their XML font family.
  */
 object WidgetTypography {
     const val CAPTION_SP = 13f
@@ -63,6 +72,29 @@ object WidgetTypography {
             typeface = typeface(context, weight)
             textLocale = context.resources.configuration.locales[0]
         }
+
+    fun selectedTypeface(context: Context, family: String, weight: FontWeight): Typeface {
+        val bold = weight == FontWeight.Bold
+        val medium = weight == FontWeight.Medium
+        val resource = when (family) {
+            "ibm" -> when {
+                bold -> R.font.ibm_plex_sans_arabic_semibold
+                medium -> R.font.ibm_plex_sans_arabic_medium
+                else -> R.font.ibm_plex_sans_arabic_regular
+            }
+            "noto" -> R.font.noto_sans_arabic
+            "cairo" -> R.font.cairo_variable
+            else -> null
+        }
+        val base = resource?.let { runCatching { ResourcesCompat.getFont(context, it) }.getOrNull() }
+            ?: if (family == "classic") Typeface.SERIF else Typeface.SANS_SERIF
+        if (family == "ibm") return base
+        return if (Build.VERSION.SDK_INT >= 28) {
+            Typeface.create(base, if (bold) 600 else if (medium) 500 else 400, false)
+        } else {
+            Typeface.create(base, if (bold) Typeface.BOLD else Typeface.NORMAL)
+        }
+    }
 }
 
 @Composable
@@ -77,21 +109,37 @@ fun GlanceIbmText(
     modifier: GlanceModifier = GlanceModifier,
 ) {
     val textSize = LocalWidgetTextSize.current
+    val fontType = LocalWidgetFontType.current
     val osScale = context.resources.configuration.fontScale
     val sizeSp = WidgetTypography.sp(baseSp, textSize, osScale)
-    val centered = align == TextAlign.Center
-    val layout = when (weight) {
-        FontWeight.Bold -> if (centered) R.layout.glance_ibm_text_bold_center else R.layout.glance_ibm_text_bold
-        FontWeight.Medium -> if (centered) R.layout.glance_ibm_text_medium_center else R.layout.glance_ibm_text_medium
-        else -> if (centered) R.layout.glance_ibm_text_regular_center else R.layout.glance_ibm_text_regular
+    // Launchers may reapply an existing TextView without reinflating its fontFamily.
+    // Render the selected face in the provider process and retain the text as the
+    // accessibility description of the RemoteViews image.
+    val metrics = context.resources.displayMetrics
+    val density = metrics.density
+    val paint = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
+        typeface = WidgetTypography.selectedTypeface(context, fontType, weight)
+        this.textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sizeSp, metrics)
+        color = context.getColor(colorRes)
+        textLocale = context.resources.configuration.locales[0]
     }
-    val rtl = context.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
-    val views = RemoteViews(context.packageName, layout).apply {
-        setTextViewText(R.id.glance_ibm_text, text)
-        setTextViewTextSize(R.id.glance_ibm_text, TypedValue.COMPLEX_UNIT_SP, sizeSp)
-        setTextColor(R.id.glance_ibm_text, context.getColor(colorRes))
-        setInt(R.id.glance_ibm_text, "setMaxLines", maxLines)
-        setInt(R.id.glance_ibm_text, "setLayoutDirection", if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR)
+    val available = ((LocalSize.current.width.value - 32f).coerceAtLeast(48f) * density).toInt()
+    val width = ceil(Layout.getDesiredWidth(text, paint).toDouble()).toInt().coerceIn(1, available)
+    val layout = StaticLayout.Builder.obtain(text, 0, text.length, paint, width)
+        .setAlignment(if (align == TextAlign.Center) Layout.Alignment.ALIGN_CENTER else Layout.Alignment.ALIGN_NORMAL)
+        .setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_LTR)
+        .setIncludePad(true)
+        .setMaxLines(maxLines.coerceAtLeast(1))
+        .setEllipsize(TextUtils.TruncateAt.END)
+        .build()
+    val height = layout.height.coerceAtLeast(1)
+    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).apply {
+        this.density = metrics.densityDpi
+        layout.draw(Canvas(this))
     }
-    AndroidRemoteViews(views, modifier.wrapContentWidth().wrapContentHeight())
+    val views = RemoteViews(context.packageName, R.layout.glance_widget_glyphs).apply {
+        setImageViewBitmap(R.id.glance_widget_glyphs, bitmap)
+        setContentDescription(R.id.glance_widget_glyphs, text)
+    }
+    AndroidRemoteViews(views, modifier.size((width / density).dp, (height / density).dp))
 }

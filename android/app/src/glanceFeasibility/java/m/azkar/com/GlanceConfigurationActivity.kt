@@ -11,6 +11,7 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Button
 import android.widget.CompoundButton
 import android.widget.FrameLayout
@@ -38,6 +39,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import m.azkar.com.widget.ui.LocalWidgetTextSize
+import m.azkar.com.widget.ui.LocalWidgetFontType
 import m.azkar.com.widget.ui.WidgetTheme
 
 class GlanceConfigurationActivity : Activity() {
@@ -80,6 +82,7 @@ class GlanceConfigurationActivity : Activity() {
             state.getString("language"),
             state.getString("layout"),
             state.getString("textSize"),
+            state.getString("fontType"),
             state.getBoolean("showSettingsButton", true),
         )
         previewSizeMode = state?.getInt("previewSizeMode", 1) ?: 1
@@ -172,6 +175,7 @@ class GlanceConfigurationActivity : Activity() {
         previewFrame = object : FrameLayout(localContext) {
             override fun onInterceptTouchEvent(event: MotionEvent): Boolean = true
         }.apply {
+            tag = "config-preview"
             layoutDirection = applicationContext.resources.configuration.layoutDirection
             descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
@@ -306,6 +310,41 @@ class GlanceConfigurationActivity : Activity() {
             renderPreview()
         })
 
+        // Font family
+        controlsContainer.addView(WidgetUiKit.sectionHeading(localContext, localContext.getString(R.string.glance_config_font), shellPalette, ibmFont))
+        val fontRows = listOf(
+            listOf("system" to R.string.glance_config_font_system, "ibm" to R.string.glance_config_font_ibm, "cairo" to R.string.glance_config_font_cairo),
+            listOf("noto" to R.string.glance_config_font_noto, "classic" to R.string.glance_config_font_classic),
+        )
+        for ((rowIndex, options) in fontRows.withIndex()) {
+            val tags = options.map { (key, _) -> "config-font-$key" }
+            val row = WidgetUiKit.segmentedRow(
+                localContext,
+                options.map { (_, label) -> localContext.getString(label) },
+                tags = tags,
+                selectedIndex = options.indexOfFirst { (key, _) -> key == draft.fontType },
+                palette = shellPalette,
+                font = ibmFont,
+            ) { index ->
+                val tag = tags[index]
+                val previous = controlsContainer.findViewWithTag<View>(tag)
+                val keyboardFocused = previous?.isFocused == true
+                val accessibilityFocused = previous?.isAccessibilityFocused == true
+                draft = draft.copy(fontType = options[index].first)
+                rebuildControls()
+                controlsContainer.findViewWithTag<View>(tag)?.let { selected ->
+                    if (keyboardFocused) selected.requestFocus()
+                    if (accessibilityFocused) selected.post {
+                        selected.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
+                    }
+                }
+                renderPreview()
+            }
+            controlsContainer.addView(row, LinearLayout.LayoutParams(-1, -2).apply {
+                if (rowIndex > 0) topMargin = WidgetUiKit.px(localContext, 4)
+            })
+        }
+
         // Visual 9-theme swatch carousel
         controlsContainer.addView(WidgetUiKit.sectionHeading(localContext, localContext.getString(R.string.glance_config_theme), shellPalette, ibmFont))
         val themeLabels = listOf(
@@ -426,7 +465,16 @@ class GlanceConfigurationActivity : Activity() {
         rendering = ui.launch {
             messageView.setText(R.string.glance_config_sample)
             try {
-                val widget = ConfigurationSpecimen(kind, settings.minimal, language, theme, size, evidenceScene, settings.textSize)
+                val widget = ConfigurationSpecimen(
+                    kind,
+                    settings.minimal,
+                    language,
+                    theme,
+                    size,
+                    evidenceScene,
+                    settings.textSize,
+                    settings.fontType,
+                )
                 val views = widget.compose(applicationContext, size = size)
                 val sample = views.apply(this@GlanceConfigurationActivity, previewFrame)
                 previewFrame.removeAllViews()
@@ -481,6 +529,7 @@ class GlanceConfigurationActivity : Activity() {
         state.putString("language", draft.language)
         state.putString("layout", draft.layout)
         state.putString("textSize", draft.textSize)
+        state.putString("fontType", draft.fontType)
         state.putBoolean("showSettingsButton", draft.showSettingsButton)
         state.putInt("previewSizeMode", previewSizeMode)
         state.putBoolean("darkBackdrop", darkBackdrop)
@@ -505,6 +554,7 @@ internal class ConfigurationSpecimen(
     private val size: DpSize,
     private val scene: String?,
     private val textSize: String = "standard",
+    private val fontType: String = "ibm",
 ) : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val (plan, now) = FeasibilityData.sample(context, language, theme, scene = scene)
@@ -512,7 +562,10 @@ internal class ConfigurationSpecimen(
         val mirrored = (language == "ar") != (context.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL)
         val state = GlancePrayerData.presentation(local, plan, now, language)
         provideContent {
-            CompositionLocalProvider(LocalWidgetTextSize provides textSize) {
+            CompositionLocalProvider(
+                LocalWidgetTextSize provides textSize,
+                LocalWidgetFontType provides fontType,
+            ) {
                 if (kind.family != null) {
                     FamilyContent(kind.family, local, WidgetTheme.forMode(theme, context), state, plan, now, language, mirrored, -1, size, minimal, showSettingsButton = false)
                 } else if (state != null) {

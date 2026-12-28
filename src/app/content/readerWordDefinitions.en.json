@@ -1,0 +1,597 @@
+{
+  "صلِّ على محمد": {
+    "arabicDefinition": "أثنِ عليه في الملأ الأعلى وارفع ذكره.",
+    "word": "Send blessings upon Muhammad",
+    "definition": "Praise him in the highest assembly and elevate his mention."
+  },
+  "بارك": {
+    "arabicDefinition": "أنزل الخير الدائم وزِده.",
+    "word": "Bless",
+    "definition": "Bestow lasting goodness and increase it."
+  },
+  "حميد مجيد": {
+    "arabicDefinition": "محمود في أفعاله، عظيم في صفاته.",
+    "word": "Praiseworthy, Glorious",
+    "definition": "Praiseworthy in His actions and magnificent in His attributes."
+  },
+  "عهدك": {
+    "arabicDefinition": "الالتزام بتوحيد الله وطاعته.",
+    "word": "Your covenant",
+    "definition": "Commitment to Allah’s oneness and obedience to Him."
+  },
+  "أبوء": {
+    "arabicDefinition": "أُقر وأعترف.",
+    "word": "I acknowledge",
+    "definition": "I admit and confess."
+  },
+  "ما استطعت": {
+    "arabicDefinition": "بحسب قدرتي البشرية مع الاعتراف بالتقصير.",
+    "word": "As much as I am able",
+    "definition": "Within my human ability, while acknowledging my shortcomings."
+  },
+  "ظلمت نفسي": {
+    "arabicDefinition": "أضررت بها بالذنوب والتقصير.",
+    "word": "I have wronged myself",
+    "definition": "I have harmed myself through sins and shortcomings."
+  },
+  "مغفرة من عندك": {
+    "arabicDefinition": "مغفرة واسعة لا يستحقها العبد بعمله وحده.",
+    "word": "Forgiveness from You",
+    "definition": "Abundant forgiveness that a servant’s deeds alone cannot earn."
+  },
+  "حسنة الدنيا": {
+    "arabicDefinition": "كل خير نافع؛ كالإيمان والعافية والرزق والأسرة الصالحة.",
+    "word": "Good in this world",
+    "definition": "All beneficial good, including faith, well-being, provision and a righteous family."
+  },
+  "حسنة الآخرة": {
+    "arabicDefinition": "المغفرة والنجاة والجنة.",
+    "word": "Good in the Hereafter",
+    "definition": "Forgiveness, salvation and Paradise."
+  },
+  "الهدى": {
+    "arabicDefinition": "معرفة الحق والعمل به.",
+    "word": "Guidance",
+    "definition": "Knowing the truth and acting upon it."
+  },
+  "التقى": {
+    "arabicDefinition": "اتخاذ ما يحمي من سخط الله.",
+    "word": "God-consciousness",
+    "definition": "Taking steps that protect against Allah’s displeasure."
+  },
+  "العفاف": {
+    "arabicDefinition": "الامتناع عما لا يحل.",
+    "word": "Chastity",
+    "definition": "Refraining from what is unlawful."
+  },
+  "الغنى": {
+    "arabicDefinition": "غنى النفس والكفاية عن سؤال الناس.",
+    "word": "Contentment",
+    "definition": "Inner contentment and enough to avoid asking others."
+  },
+  "حسن عبادتك": {
+    "arabicDefinition": "أداء العبادة بإخلاص ومتابعة وإتقان، لا مجرد كثرتها.",
+    "word": "Worshipping You well",
+    "definition": "Worship with sincerity, adherence and care, rather than quantity alone."
+  },
+  "مقلب القلوب": {
+    "arabicDefinition": "الذي يصرف القلوب كيف يشاء.",
+    "word": "Turner of hearts",
+    "definition": "The One who turns hearts as He wills."
+  },
+  "الثبات": {
+    "arabicDefinition": "استمرار الإيمان والاستقامة مع تغير الأحوال.",
+    "word": "Steadfastness",
+    "definition": "Continuing in faith and upright conduct as circumstances change."
+  },
+  "مصرف القلوب": {
+    "arabicDefinition": "المتصرف في ميول القلوب وإراداتها.",
+    "word": "Director of hearts",
+    "definition": "The One who directs the inclinations and intentions of hearts."
+  },
+  "صرفها على الطاعة": {
+    "arabicDefinition": "ثبّتها ووجّهها إلى ما يرضيك.",
+    "word": "Direct them to obedience",
+    "definition": "Keep them firm and guide them towards what pleases You."
+  },
+  "العجز": {
+    "arabicDefinition": "عدم القدرة على فعل الخير.",
+    "word": "Inability",
+    "definition": "Being unable to do good."
+  },
+  "الكسل": {
+    "arabicDefinition": "ترك الخير مع القدرة عليه.",
+    "word": "Laziness",
+    "definition": "Neglecting good despite being able to do it."
+  },
+  "زكِّها": {
+    "arabicDefinition": "طهّرها ونمِّ فيها الإيمان.",
+    "word": "Purify it",
+    "definition": "Cleanse it and nurture faith within it."
+  },
+  "نفس لا تشبع": {
+    "arabicDefinition": "نفس يسيطر عليها الطمع.",
+    "word": "An unsatisfied soul",
+    "definition": "A soul dominated by greed."
+  },
+  "عصمة أمري": {
+    "arabicDefinition": "ما يحفظ شؤوني من الفساد والضياع.",
+    "word": "Safeguard of my affairs",
+    "definition": "What protects my affairs from corruption and loss."
+  },
+  "معاشي": {
+    "arabicDefinition": "حياتي وأسباب رزقي.",
+    "word": "My livelihood",
+    "definition": "My life and the means of my provision."
+  },
+  "معادي": {
+    "arabicDefinition": "مرجعي ومصيري بعد الموت.",
+    "word": "My return",
+    "definition": "My return and destination after death."
+  },
+  "العافية": {
+    "arabicDefinition": "السلامة والحماية في الدين والبدن والحياة.",
+    "word": "Well-being",
+    "definition": "Safety and protection in faith, body and life."
+  },
+  "عوراتي": {
+    "arabicDefinition": "عيوبي وما أخشى انكشافه.",
+    "word": "My vulnerabilities",
+    "definition": "My faults and what I fear may be exposed."
+  },
+  "روعاتي": {
+    "arabicDefinition": "مخاوفي وفزعي.",
+    "word": "My fears",
+    "definition": "My fears and distress."
+  },
+  "أغتال من تحتي": {
+    "arabicDefinition": "يصيبني هلاك مفاجئ من أسفل، كالخسف.",
+    "word": "Destroyed from beneath",
+    "definition": "Sudden destruction from below, such as the earth swallowing me."
+  },
+  "لا تكلني إلى نفسي": {
+    "arabicDefinition": "لا تتركني معتمدًا على قوتي وتدبيري وحدي.",
+    "word": "Do not leave me to myself",
+    "definition": "Do not leave me relying only on my own strength and planning."
+  },
+  "طرفة عين": {
+    "arabicDefinition": "أقصر لحظة.",
+    "word": "The blink of an eye",
+    "definition": "The briefest moment."
+  },
+  "شأني كله": {
+    "arabicDefinition": "ديني ودنياي وقلبي وأسرتي وعملي.",
+    "word": "All my affairs",
+    "definition": "My faith, worldly life, heart, family and work."
+  },
+  "الهم": {
+    "arabicDefinition": "انشغال القلب بما يُخشى وقوعه.",
+    "word": "Anxiety",
+    "definition": "The heart’s preoccupation with what it fears may happen."
+  },
+  "الحزن": {
+    "arabicDefinition": "الألم على ما وقع أو فات.",
+    "word": "Grief",
+    "definition": "Pain over what has happened or been lost."
+  },
+  "ضلع الدين": {
+    "arabicDefinition": "ثقل الدين ومشقته.",
+    "word": "The burden of debt",
+    "definition": "The weight and hardship of debt."
+  },
+  "غلبة الرجال": {
+    "arabicDefinition": "تسلط الناس وقهرهم.",
+    "word": "Being overpowered by others",
+    "definition": "People’s domination and oppression."
+  },
+  "تحول عافيتك": {
+    "arabicDefinition": "تغير السلامة إلى مرض أو بلاء.",
+    "word": "Loss of Your protection",
+    "definition": "Safety changing into illness or affliction."
+  },
+  "فجاءة نقمتك": {
+    "arabicDefinition": "حلول العقوبة على نحو مفاجئ.",
+    "word": "Your sudden punishment",
+    "definition": "Punishment arriving unexpectedly."
+  },
+  "سخطك": {
+    "arabicDefinition": "غضبك وعدم رضاك.",
+    "word": "Your displeasure",
+    "definition": "Your anger and lack of approval."
+  },
+  "جهد البلاء": {
+    "arabicDefinition": "البلاء الشاق الذي يبلغ بالإنسان غاية المشقة.",
+    "word": "Severe trials",
+    "definition": "Affliction that brings a person extreme hardship."
+  },
+  "درك الشقاء": {
+    "arabicDefinition": "أن يلحق بالإنسان الشقاء ويحيط به.",
+    "word": "Being overtaken by misery",
+    "definition": "Misery reaching and surrounding a person."
+  },
+  "شماتة الأعداء": {
+    "arabicDefinition": "فرح العدو بما يصيب الإنسان من مصيبة.",
+    "word": "Enemies’ delight",
+    "definition": "An enemy’s joy at someone’s misfortune."
+  },
+  "عاجله وآجله": {
+    "arabicDefinition": "ما يأتي قريبًا وما يأتي مستقبلًا أو في الآخرة.",
+    "word": "Sooner and later",
+    "definition": "What comes soon, in the future or in the Hereafter."
+  },
+  "قضاء قضيته": {
+    "arabicDefinition": "ما قدّره الله ووقع بإرادته.",
+    "word": "What You have decreed",
+    "definition": "What Allah has ordained and brought about by His will."
+  },
+  "اجعله خيرًا": {
+    "arabicDefinition": "اجعل عاقبته نافعة مباركة، ولو خفي وجه الخير أولًا.",
+    "word": "Make it good",
+    "definition": "Make its outcome beneficial and blessed, even if its goodness is not clear at first."
+  },
+  "القصد": {
+    "arabicDefinition": "الاعتدال بلا إسراف ولا تقتير.",
+    "word": "Moderation",
+    "definition": "Balance without extravagance or stinginess."
+  },
+  "قرة عين": {
+    "arabicDefinition": "سرور ثابت تسكن به النفس.",
+    "word": "Comfort of the eyes",
+    "definition": "Lasting joy in which the soul finds peace."
+  },
+  "برد العيش": {
+    "arabicDefinition": "طيب الحياة وراحتها.",
+    "word": "A pleasant life",
+    "definition": "The goodness and comfort of life."
+  },
+  "ضراء مضرة": {
+    "arabicDefinition": "مصيبة تجر ضررًا في الدين.",
+    "word": "Harmful adversity",
+    "definition": "A calamity that harms one’s faith."
+  },
+  "فتنة مضلة": {
+    "arabicDefinition": "اختبار يؤدي إلى الانحراف.",
+    "word": "A misleading trial",
+    "definition": "A test that leads a person astray."
+  },
+  "العزيمة على الرشد": {
+    "arabicDefinition": "الإرادة الجادة لاتباع الصواب.",
+    "word": "Resolve to follow what is right",
+    "definition": "A serious determination to follow what is correct."
+  },
+  "قلب سليم": {
+    "arabicDefinition": "قلب سليم من الشرك والحقد والفساد.",
+    "word": "A sound heart",
+    "definition": "A heart free from associating partners with Allah, resentment and corruption."
+  },
+  "علام الغيوب": {
+    "arabicDefinition": "العليم بكل ما غاب عن الخلق.",
+    "word": "Knower of the unseen",
+    "definition": "The One who knows everything hidden from creation."
+  },
+  "التوحيد": {
+    "arabicDefinition": "لا إله إلا أنت.",
+    "word": "Affirming Allah’s oneness",
+    "definition": "None has the right to be worshipped except You."
+  },
+  "التنزيه": {
+    "arabicDefinition": "سبحانك.",
+    "word": "Declaring Allah’s perfection",
+    "definition": "You are far above every imperfection."
+  },
+  "الاعتراف بالتقصير": {
+    "arabicDefinition": "إني كنت من الظالمين.",
+    "word": "Admitting shortcomings",
+    "definition": "I have truly been among those who wronged themselves."
+  },
+  "إسرافي": {
+    "arabicDefinition": "تجاوزي للحد.",
+    "word": "My excesses",
+    "definition": "My overstepping of limits."
+  },
+  "جدي وهزلي": {
+    "arabicDefinition": "ما صدر في حال الجد أو المزاح.",
+    "word": "My seriousness and joking",
+    "definition": "What I have done seriously or in jest."
+  },
+  "المقدم والمؤخر": {
+    "arabicDefinition": "الذي يقدم ويؤخر بحكمته.",
+    "word": "The One who advances and delays",
+    "definition": "The One who brings forward and puts back with wisdom."
+  },
+  "دقّه وجلّه": {
+    "arabicDefinition": "صغيره وكبيره.",
+    "word": "Small and great",
+    "definition": "Its small and great instances."
+  },
+  "علانيته وسره": {
+    "arabicDefinition": "ما ظهر للناس وما خفي عنهم.",
+    "word": "Open and secret",
+    "definition": "What is visible to people and what is hidden from them."
+  },
+  "أرذل العمر": {
+    "arabicDefinition": "الشيخوخة الشديدة المصحوبة بضعف العقل والبدن.",
+    "word": "The frailty of old age",
+    "definition": "Advanced old age accompanied by weakness of mind and body."
+  },
+  "فتنة الدنيا": {
+    "arabicDefinition": "ما يختبر الدين من شهوات وشبهات ومصائب.",
+    "word": "Worldly trials",
+    "definition": "Desires, doubts and misfortunes that test one’s faith."
+  },
+  "المأثم": {
+    "arabicDefinition": "الوقوع في الذنب.",
+    "word": "Sinfulness",
+    "definition": "Falling into sin."
+  },
+  "المغرم": {
+    "arabicDefinition": "الدَّين أو الالتزام المالي الملازم.",
+    "word": "Financial liability",
+    "definition": "Debt or an ongoing financial obligation."
+  },
+  "فتنة الغنى": {
+    "arabicDefinition": "الطغيان والبطر أو استعمال المال في الحرام.",
+    "word": "The trial of wealth",
+    "definition": "Arrogance, conceit or using money for what is unlawful."
+  },
+  "الدنس": {
+    "arabicDefinition": "الوسخ والعيب.",
+    "word": "Impurity",
+    "definition": "Dirt and blemishes."
+  },
+  "أنبت": {
+    "arabicDefinition": "رجعت إلى الله بالتوبة والطاعة.",
+    "word": "I turn to You",
+    "definition": "I return to Allah through repentance and obedience."
+  },
+  "بك خاصمت": {
+    "arabicDefinition": "بحجتك ومعونتك أدافع عن الحق.",
+    "word": "With Your help I argue",
+    "definition": "With Your proof and help, I defend the truth."
+  },
+  "أن تضلني": {
+    "arabicDefinition": "أن تتركني للضلال بسبب تقصيري.",
+    "word": "That You leave me astray",
+    "definition": "That You leave me to misguidance because of my shortcomings."
+  },
+  "فاطر": {
+    "arabicDefinition": "خالق على غير مثال سابق.",
+    "word": "Originator",
+    "definition": "The Creator without a prior model."
+  },
+  "الغيب والشهادة": {
+    "arabicDefinition": "ما غاب وما ظهر.",
+    "word": "The unseen and the seen",
+    "definition": "What is hidden and what is apparent."
+  },
+  "بإذنك": {
+    "arabicDefinition": "بتوفيقك وإرادتك.",
+    "word": "By Your permission",
+    "definition": "Through Your enabling and will."
+  },
+  "بمعافاتك": {
+    "arabicDefinition": "بعفوك وسلامتك وحمايتك.",
+    "word": "Your protection",
+    "definition": "Your pardon, safety and protection."
+  },
+  "أعوذ بك منك": {
+    "arabicDefinition": "لا ملجأ من الله إلا إليه.",
+    "word": "I seek refuge in You from You",
+    "definition": "There is no refuge from Allah except with Him."
+  },
+  "لا أحصي ثناء": {
+    "arabicDefinition": "لا أستطيع بلوغ غاية مدحك.",
+    "word": "I cannot encompass Your praise",
+    "definition": "I cannot reach the full extent of praise due to You."
+  },
+  "شَرَك الشيطان": {
+    "arabicDefinition": "حبائله ومكائده.",
+    "word": "Satan’s snares",
+    "definition": "His traps and schemes."
+  },
+  "أقترف": {
+    "arabicDefinition": "أرتكب وأكتسب.",
+    "word": "I commit",
+    "definition": "I perpetrate and incur."
+  },
+  "أجرّه إلى مسلم": {
+    "arabicDefinition": "أتسبب في إيصال الضرر أو الذنب إلى غيري.",
+    "word": "Bring it upon another Muslim",
+    "definition": "Cause harm or sin to reach someone else."
+  },
+  "اكفني بحلالك": {
+    "arabicDefinition": "ارزقني من الحلال ما يبعدني عن الحرام.",
+    "word": "Suffice me with what is lawful",
+    "definition": "Provide lawful sustenance that keeps me away from what is unlawful."
+  },
+  "أغنني بفضلك": {
+    "arabicDefinition": "ارزقني الكفاية وغنى النفس.",
+    "word": "Enrich me through Your bounty",
+    "definition": "Grant me sufficiency and inner contentment."
+  },
+  "امكر لي": {
+    "arabicDefinition": "دبّر لي ما يدفع مكر الظالمين.",
+    "word": "Plan in my favour",
+    "definition": "Arrange for me what thwarts the schemes of oppressors."
+  },
+  "شكّارًا وذكّارًا": {
+    "arabicDefinition": "كثير الشكر والذكر.",
+    "word": "Grateful and mindful",
+    "definition": "Abundant in gratitude and remembrance."
+  },
+  "مخبتًا": {
+    "arabicDefinition": "خاضعًا مطمئنًا إلى الله.",
+    "word": "Humbly devoted",
+    "definition": "Submissive and at peace with Allah."
+  },
+  "أوّاهًا": {
+    "arabicDefinition": "كثير التضرع والخشية.",
+    "word": "Earnestly supplicating",
+    "definition": "Frequent in humble pleading and reverent fear."
+  },
+  "حوبتي": {
+    "arabicDefinition": "إثمي وذنبي.",
+    "word": "My wrongdoing",
+    "definition": "My sin and guilt."
+  },
+  "اسلل سخيمة صدري": {
+    "arabicDefinition": "انزع ما في صدري من حقد وغل.",
+    "word": "Remove resentment from my heart",
+    "definition": "Remove the hatred and rancour within my heart."
+  },
+  "العفو": {
+    "arabicDefinition": "محو الذنب وآثاره، وهو أبلغ من مجرد الستر.",
+    "word": "Pardon",
+    "definition": "Erasing sin and its effects, beyond merely concealing it."
+  },
+  "فاعف عني": {
+    "arabicDefinition": "امح ذنوبي ولا تؤاخذني بها.",
+    "word": "Pardon me",
+    "definition": "Erase my sins and do not hold me accountable for them."
+  },
+  "عافني": {
+    "arabicDefinition": "ارزقني السلامة في الدين والبدن والحياة.",
+    "word": "Grant me well-being",
+    "definition": "Grant safety in faith, body and life."
+  },
+  "ارزقني": {
+    "arabicDefinition": "ارزقني رزقًا حلالًا نافعًا.",
+    "word": "Provide for me",
+    "definition": "Grant me lawful, beneficial provision."
+  },
+  "الأحد": {
+    "arabicDefinition": "الواحد المتفرد.",
+    "word": "The One",
+    "definition": "The uniquely One."
+  },
+  "الصمد": {
+    "arabicDefinition": "الكامل المقصود في الحوائج.",
+    "word": "The Self-Sufficient Master",
+    "definition": "The Perfect One to whom people turn in need."
+  },
+  "كفوًا": {
+    "arabicDefinition": "مثيلًا أو نظيرًا.",
+    "word": "An equal",
+    "definition": "A likeness or counterpart."
+  },
+  "المنان": {
+    "arabicDefinition": "كثير العطاء والإنعام.",
+    "word": "The Bestower",
+    "definition": "Abundant in giving and blessings."
+  },
+  "بديع السماوات والأرض": {
+    "arabicDefinition": "خالقهما على غير مثال سابق.",
+    "word": "Originator of the heavens and earth",
+    "definition": "Their Creator without a prior model."
+  },
+  "ذو الجلال والإكرام": {
+    "arabicDefinition": "صاحب العظمة والفضل المطلق.",
+    "word": "Possessor of Majesty and Honour",
+    "definition": "The One possessing absolute greatness and bounty."
+  },
+  "اهدني": {
+    "arabicDefinition": "دلني على الطريق الصحيح ووفقني لاتباعه.",
+    "word": "Guide me",
+    "definition": "Show me the right path and enable me to follow it."
+  },
+  "سددني": {
+    "arabicDefinition": "اجعل قولي وعملي وقراري مستقيمًا مصيبًا.",
+    "word": "Keep me upright",
+    "definition": "Make my words, deeds and decisions sound and correct."
+  },
+  "ألهمني": {
+    "arabicDefinition": "أيقظ في قلبي ووفقني.",
+    "word": "Inspire me",
+    "definition": "Awaken my heart and enable me."
+  },
+  "رشدي": {
+    "arabicDefinition": "الصواب في الاعتقاد والحكم والعمل.",
+    "word": "My right judgement",
+    "definition": "Soundness in belief, judgement and action."
+  },
+  "شر نفسي": {
+    "arabicDefinition": "ما فيها من هوى وغضب وغفلة.",
+    "word": "The evil within me",
+    "definition": "The desires, anger and heedlessness within my soul."
+  },
+  "يبلغني حبك": {
+    "arabicDefinition": "يوصلني إلى محبتك ورضاك.",
+    "word": "Brings me Your love",
+    "definition": "Leads me to Your love and approval."
+  },
+  "الماء البارد": {
+    "arabicDefinition": "كناية عن شدة المحبة والتعلق والراحة.",
+    "word": "Cold water",
+    "definition": "An expression of intense love, attachment and comfort."
+  },
+  "الخيرات": {
+    "arabicDefinition": "الأعمال الصالحة النافعة.",
+    "word": "Good deeds",
+    "definition": "Righteous, beneficial actions."
+  },
+  "المنكرات": {
+    "arabicDefinition": "ما أنكره الشرع من قول أو عمل.",
+    "word": "Wrongdoing",
+    "definition": "Words or deeds rejected by Islamic teachings."
+  },
+  "غير مفتون": {
+    "arabicDefinition": "محفوظًا من الضلال في الدين.",
+    "word": "Free from misguiding trials",
+    "definition": "Protected from going astray in faith."
+  },
+  "علمًا نافعًا": {
+    "arabicDefinition": "يعمر به الدين والآخرة.",
+    "word": "Beneficial knowledge",
+    "definition": "Knowledge that strengthens faith and benefits the Hereafter."
+  },
+  "رزقًا طيبًا": {
+    "arabicDefinition": "حلالًا لا شبهة فيه.",
+    "word": "Wholesome provision",
+    "definition": "Lawful provision free from doubt."
+  },
+  "عملًا متقبلًا": {
+    "arabicDefinition": "خالصًا صوابًا.",
+    "word": "Accepted deeds",
+    "definition": "Deeds that are sincere and correct."
+  },
+  "منكرات الأخلاق": {
+    "arabicDefinition": "الصفات المذمومة كالكبر والحسد.",
+    "word": "Bad character",
+    "definition": "Blameworthy qualities such as arrogance and envy."
+  },
+  "الأهواء": {
+    "arabicDefinition": "الميول والشهوات المخالفة للحق.",
+    "word": "Misguided desires",
+    "definition": "Inclinations and desires that conflict with the truth."
+  },
+  "البرص": {
+    "arabicDefinition": "فقدان صبغة الجلد.",
+    "word": "Loss of skin pigmentation",
+    "definition": "Loss of the skin’s pigment."
+  },
+  "الجذام": {
+    "arabicDefinition": "مرض تلف الأعصاب والجلد.",
+    "word": "Leprosy",
+    "definition": "A disease that damages nerves and skin."
+  },
+  "سيئ الأسقام": {
+    "arabicDefinition": "الأمراض الشديدة المؤذية.",
+    "word": "Severe illnesses",
+    "definition": "Serious, harmful diseases."
+  },
+  "القلة": {
+    "arabicDefinition": "عدم كفاية الاحتياج الأساسي.",
+    "word": "Insufficiency",
+    "definition": "Not having enough to meet basic needs."
+  },
+  "الذلة": {
+    "arabicDefinition": "الهوان والضعف أمام الخلق.",
+    "word": "Humiliation",
+    "definition": "Lowliness and weakness before other people."
+  },
+  "أظلم أو أُظلم": {
+    "arabicDefinition": "وقوع الظلم مني أو علي.",
+    "word": "Wronging or being wronged",
+    "definition": "Injustice committed by me or against me."
+  }
+}

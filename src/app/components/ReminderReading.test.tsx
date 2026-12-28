@@ -62,18 +62,9 @@ describe("reminder progressive disclosure", () => {
     expect(screen.queryByTestId("daily-evidence-expand")).not.toBeInTheDocument();
   });
 
-  it("keeps meaning and narration independently expandable", () => {
-    const onReadingChange = vi.fn();
-    render(<ReminderReading evidence={evidence} language="en" onGlass={false} onReadingChange={onReadingChange} />);
-    const meaning = screen.getByTestId("daily-evidence-meaning");
-    expect(meaning).not.toHaveAttribute("open");
-    fireEvent.click(screen.getByTestId("daily-evidence-expand"));
-    expect(meaning).not.toHaveAttribute("open");
-    (meaning as HTMLDetailsElement).open = true;
-    fireEvent(meaning, new Event("toggle"));
-    fireEvent.click(screen.getByTestId("daily-evidence-expand"));
-    expect(meaning).toHaveAttribute("open");
-    expect(onReadingChange).toHaveBeenLastCalledWith(true);
+  it("keeps generic meaning and takeaway out of the reminder", () => {
+    render(<ReminderReading evidence={evidence} language="en" onGlass={false} />);
+    expect(screen.queryByTestId("daily-evidence-meaning")).not.toBeInTheDocument();
   });
 
   it("leaves Quran quotations unclamped", () => {
@@ -82,27 +73,19 @@ describe("reminder progressive disclosure", () => {
     expect(screen.getByTestId("daily-evidence-hadith")).not.toHaveClass("line-clamp-4");
   });
 
-  it.each([false, true])(
-    "keeps unchanged meaning, source and reflection inside one quiet disclosure (glass %s)",
-    (onGlass) => {
-      render(
-        <ReminderReading
-          evidence={{ ...evidence, takeaway: "An unchanged practical reflection." }}
-          language="en"
-          onGlass={onGlass}
-        />,
-      );
-      const details = screen.getByTestId("daily-evidence-meaning");
-      expect(details).not.toHaveAttribute("open");
-      expect(details.querySelector("summary")).toHaveTextContent("Meaning and source");
-      expect(details.querySelector("summary")).not.toHaveClass("text-primary", "text-on-media-accent", "font-semibold");
-      expect(details).toContainElement(screen.getByText(evidence.meaning!));
-      expect(details).toContainElement(screen.getByText("An unchanged practical reflection."));
-      expect(details.querySelector("a")).toHaveAttribute("href", evidence.meaningSourceUrl);
-      expect(details.querySelector(".border-s-2")).toBeNull();
-      expect(screen.getByTestId("daily-evidence-hadith")).toHaveTextContent(evidence.hadith);
-    },
-  );
+  it.each([false, true])("keeps the main narration clean in both materials (glass %s)", (onGlass) => {
+    render(
+      <ReminderReading
+        evidence={{ ...evidence, takeaway: "An unchanged practical reflection." }}
+        language="en"
+        onGlass={onGlass}
+      />,
+    );
+    expect(screen.queryByTestId("daily-evidence-meaning")).not.toBeInTheDocument();
+    expect(screen.queryByText(evidence.meaning!)).not.toBeInTheDocument();
+    expect(screen.queryByText("An unchanged practical reflection.")).not.toBeInTheDocument();
+    expect(screen.getByTestId("daily-evidence-hadith")).toHaveTextContent(evidence.hadith);
+  });
 
   it("holds the displayed narration while reading or focused, and allows explicit next", () => {
     const refresh = vi.fn();

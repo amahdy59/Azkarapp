@@ -20,6 +20,8 @@ The owner-requested [Phase 2B vocabulary slice](phases/VOCABULARY_MILESTONES_202
 
 [Phase 8H](phases/GLANCE_VISUAL_REGRESSION_2026_12_21.md) adds a repeatable Android widget screenshot and geometry matrix. See the [phase report](reports/ANDROID_GLANCE_VISUAL_REGRESSION_2026_12_21_REPORT.md) and [gallery](evidence/glance-8h/reference/index.html).
 
+[Widget visual consistency review](reports/ANDROID_GLANCE_WIDGET_CONSISTENCY_2026_12_28_REPORT.md) records the shared progress-spacing and inset-alignment pass across all six Glance families.
+
 ## Glance widget picker preview — 21 December 2026
 
 [Phase 8G](phases/GLANCE_PICKER_PREVIEWS_2026_12_21.md) adds localized picker discovery and previews to the six isolated Glance providers. See the [verification report](reports/ANDROID_GLANCE_PICKER_PREVIEWS_2026_12_21_REPORT.md) and [evidence](evidence/glance-8g/README.md). The [master plan](phases/GLANCE_MASTER_PLAN_2026_12_21.md) retains the remaining review gates.

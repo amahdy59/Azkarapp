@@ -1,0 +1,10 @@
+Device: Oppo CPH2663, Android API 36
+
+TalkBack service binding was enabled temporarily. The accessibility event stream received m.azkar.com content-change events. The accessibility tree exposed these widget descriptions while the launcher was visible:
+
+- الصلاة القادمة المغرب الساعة ٥:٠٣ م، متبقٍ ١ س ٢٠ د
+- الصلاة القادمة · المغرب
+- المغرب، ٥:٠٣ م، الصلاة القادمة
+- وِرد القرآن, سورة الفاتحة, الصفحة ١, لم يبدأ
+
+The original accessibility service list was restored after the check. TalkBack was disabled before completion.

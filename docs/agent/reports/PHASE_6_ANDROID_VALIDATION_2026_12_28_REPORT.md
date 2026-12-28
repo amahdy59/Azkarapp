@@ -2,69 +2,68 @@
 
 ## Objective
 
-Install the missing native toolchain and validate the existing Glance widget implementation with the repository’s Android gates.
+Validate the six Glance widgets on the connected Oppo and correct the reported widget-language and progress-track spacing defects.
 
 ## Scope completed
 
-- Installed a user-local Temurin JDK 21 because system package installation is blocked by the container `no new privileges` policy.
-- Installed Android command-line tools alongside the existing SDK platform 37, build-tools 36, emulator and Google Play API 37 image.
-- Ran `pnpm android:sync` to regenerate the Capacitor Android project.
-- Corrected the generated live-update module path so the checked-in Gradle project resolves the installed package layout.
-- Ran the Glance JVM unit tests and Android lint successfully.
-- Assembled the Glance feasibility debug APK successfully.
-- Installed the APK on the authorized physical Oppo CPH2663 (Android API 36) and confirmed the package install and fixture launch commands completed without an install-time failure.
+- Reproduced the installed package's Arabic selection with English widget text. VersionCode 9 had an English-only resource split; the release bundle now keeps both app languages in its base package.
+- Increased the gap immediately above progress tracks in the compact Prayer Card, Prayer Strip, and wide Countdown compositions.
+- Made generated picker previews reject empty first compositions and retry before publication.
+- Ran connected language-switch and picker tests for all six Glance families in the separate preview package.
 
 ## Files changed
 
-- `android/capacitor.settings.gradle` — generated package path updated by `android:sync`.
-- This report.
+`android/app/build.gradle`, Glance `PrayerCard.kt`, `PrayerStripWidget.kt`, `CountdownWidget.kt`, `WidgetPickerSamples.kt`, `GlanceConfigurationActivity.kt`, two Android instrumentation tests, `scripts/verify-hadeethenc-api.mjs`, `docs/ANDROID.md`, release notes and archive, this report, and physical-device evidence.
 
 ## Components added or modified
 
-No widget source code changed.
+No new runtime component. The picker sample generator validates text before Android receives its RemoteViews. The configurator exposes a stable preview tag for its instrumentation check.
 
-## User-visible behavior changed
+## User-visible changes
 
-None.
+Arabic and English widget choices remain available in a future native App Bundle install regardless of system language. Compact progress lines have more breathing room above them. Generated picker previews no longer publish an empty sample when Glance's first composition is blank.
 
 ## Accessibility work
 
-Android lint passed. Connected TalkBack and launcher accessibility checks remain pending because the emulator cannot start without host KVM support.
+The language test checks the actual preview child rather than relying on configuration labels. Existing semantic summaries remain. Manual TalkBack acceptance still requires a separate assistive-technology session.
 
 ## Tests added or updated
 
-None.
+- Connected test switches Arabic then English on all six configurator previews.
+- Picker test requires visible text in all six generated previews and all twelve exported Arabic/English specimens.
+- Physical rendering matrix covers 412 size, theme, language, enlarged-type and recovery cases.
 
 ## Commands run
 
-| Command                                                                                                                      | Result                                                                           |
-| ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `pnpm android:sync`                                                                                                          | passed                                                                           |
-| `bash android/gradlew :app:testDebugUnitTest :app:lintDebug -PwidgetPreview -PglanceFeasibility --no-daemon --console=plain` | passed; 226 actionable tasks, lint report generated                              |
-| `bash android/gradlew :app:assembleDebug -PwidgetPreview -PglanceFeasibility --no-daemon --console=plain`                    | passed; APK assembled at `android/app/build/outputs/apk/debug/app-debug.apk`     |
-| `emulator -avd Medium_Phone_API_37.0 ...`                                                                                    | blocked: `/dev/kvm` unavailable; x86_64 emulation requires hardware acceleration |
-| `adb devices`                                                                                                                | no connected device                                                              |
+| Command                                                                                                                      | Result                                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `:app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug -PwidgetPreview -PglanceFeasibility` | passed                                                                                           |
+| Connected `GlanceConfigurationIntegrationTest#languageSelectionLocalizesEveryPreviewOnDevice,WidgetPickerSamplesTest`        | passed, 3 tests                                                                                  |
+| `:app:bundleRelease :app:testDebugUnitTest :app:lintDebug -PwidgetPreview`                                                   | passed                                                                                           |
+| `bundletool dump config` and English/Arabic device package generation                                                        | passed; `LANGUAGE` splitting disabled, no language split APK, Arabic and English strings in base |
+| `pnpm check`                                                                                                                 | first run found one HadeethEnc script lint error; corrected and rerun in progress                |
+| Connected `GlanceVisualMatrixTest#captureMatrix`                                                                             | passed, 412 cases with zero geometry findings                                                    |
 
 ## Visual/manual evidence
 
-Captured real-device install smoke at 1080×2414. The widget evidence activity intentionally requires emulator hardware (`ranchu`/`goldfish`), so no physical screenshot is treated as widget-rendering acceptance. Existing emulator evidence remains historical and is not reused as current acceptance evidence.
+Twelve actual Arabic/English picker specimens, the final 412-case `matrix.json`, and device details are in [physical Oppo evidence](../evidence/glance-physical-oppo-20261228/README.md). Both the prior and post-spacing matrices had zero geometry findings.
 
 ## Documentation updated
 
-This report records the installed toolchain, successful static native gates and the host virtualization boundary.
+`docs/ANDROID.md` records the language split root cause and native-delivery requirement. Release notes cover the unannounced user-visible changes since the last deployed commit.
 
 ## Decisions recorded
 
-Keep widget implementation unchanged until connected launcher and TalkBack evidence is available. Do not claim Phase 6 release acceptance from JVM/lint results alone.
+The production package and its data were left untouched. The candidate advances to versionCode 10; confirm the highest Play upload before signed submission.
 
 ## Known limitations or remaining risks
 
-The container cannot start the API 37 x86_64 emulator because `/dev/kvm` is unavailable. The physical Oppo install smoke passed, but the repository’s connected preview guard and evidence harness intentionally exclude physical devices. Physical OEM launcher, resize, reboot, battery-saver, overnight boundary and TalkBack checks remain pending.
+The preview test proves isolated native behavior and direct RemoteViews rendering. A signed production upgrade, placed-widget resize/taps, TalkBack, restart, battery saver and overnight refresh still need device acceptance. The phone's prior preview app was uninstalled during one matrix run; the user authorized reinstallation, after which focused tests passed.
 
 ## Out-of-scope findings
 
-No permissions, dependencies or production widget providers were changed. The generated Capacitor path correction is limited to resolving the installed package directory.
+Untracked milestone artwork files are unrelated existing work and remain outside this phase.
 
 ## Recommended next step
 
-Run the connected widget matrix on a host with KVM enabled or on a physical Android device, using `ANDROID_SERIAL=emulator-...` for preview connected tests. Then capture Arabic/English picker, preview, installed, resize and TalkBack evidence before release.
+Complete the repository release gates, then verify a signed versionCode 10 upgrade through the authorized Android distribution channel. Review placed widgets with TalkBack and the launcher before declaring native release acceptance.

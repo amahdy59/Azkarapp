@@ -74,11 +74,10 @@ for (const language of ["ar", "en"] as const) {
       expect(
         (await new AxeBuilder({ page }).include('[data-testid="home-daily-evidence"]').analyze()).violations,
       ).toEqual([]);
-      const meaning = card.getByTestId("daily-evidence-meaning");
-      await meaning.locator("summary").focus();
-      await page.keyboard.press("Enter");
-      await expect(meaning).toHaveAttribute("open");
-      await expect(meaning.locator("p").first()).not.toBeEmpty();
+      // Owner cleanup keeps the quotation primary and removes generic meaning/takeaway.
+      await expect(card.getByTestId("daily-evidence-meaning")).toHaveCount(0);
+      await expect(card.getByTestId("daily-evidence-source")).toBeVisible();
+      await expect(card.getByTestId("daily-evidence-grading")).not.toBeEmpty();
       await card.getByTestId("daily-evidence-refresh").click();
       await expect(card).not.toHaveAttribute("data-evidence-id", identity!);
     });

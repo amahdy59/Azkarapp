@@ -23,4 +23,21 @@ describe("InlineDifficultWords", () => {
     expect(screen.getByText("الصَّمَدُ")).toBeInTheDocument();
     expect(screen.getByText("الذي يُقصد في الحوائج ويُعتمد عليه.")).toBeInTheDocument();
   });
+
+  it("renders translated English pills aligned to the start of the English reading direction", () => {
+    render(
+      <InlineDifficultWords
+        meanings={[
+          { ...meaning, wordEnglish: "The Self-Sufficient Master", explanationEnglish: "The One sought in need." },
+        ]}
+        language="en"
+        alignment="start"
+      />,
+    );
+    const region = screen.getByTestId("inline-difficult-words");
+    expect(region).toHaveAttribute("dir", "ltr");
+    expect(screen.getByRole("list")).toHaveClass("justify-start");
+    expect(screen.getByText("The One sought in need.")).toHaveAttribute("lang", "en");
+    expect(screen.queryByText(meaning.word)).not.toBeInTheDocument();
+  });
 });

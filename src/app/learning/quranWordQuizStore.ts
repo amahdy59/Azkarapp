@@ -1,4 +1,4 @@
-import { getDailyQuranWordQuestion, QURAN_WORD_QUIZ_DECK } from "../content/quranWordQuiz";
+import { QURAN_WORD_QUIZ_DECK } from "../content/quranWordQuiz";
 import { quranWordQuizDay } from "../content/quranWordQuizDay";
 import initialDeck from "../content/quranWordQuiz.data.json";
 import { isProgressDayKey } from "../progress";
@@ -114,14 +114,19 @@ if (typeof window !== "undefined") {
   });
 }
 
-export async function submitQuranWordAnswer(day: string, verseKey: string, choice: number) {
+export async function submitQuranWordAnswer(day: string, verseKey: string, choice: number, replace = false) {
   if (quranWordQuizDay(new Date()) !== day) return;
-  const { question } = getDailyQuranWordQuestion(day);
-  if (question.verseKey !== verseKey || !Number.isInteger(choice) || !question.options[choice]) return;
+  const question = QURAN_WORD_QUIZ_DECK.find((item) => item.verseKey === verseKey);
+  if (!question || !Number.isInteger(choice) || !question.options[choice]) return;
   const generation = privacyGeneration;
   const key = QURAN_WORD_QUIZ_STORAGE_PREFIX + day;
   const save = () => {
-    if (generation !== privacyGeneration || quranWordQuizDay(new Date()) !== day || readQuranWordAnswer(day)) return;
+    if (
+      generation !== privacyGeneration ||
+      quranWordQuizDay(new Date()) !== day ||
+      (!replace && readQuranWordAnswer(day))
+    )
+      return;
 
     const answer = { verseKey, choice, answeredAt: Date.now(), reviewId: getQuranWordReviewId(question) };
     try {

@@ -1,20 +1,29 @@
 // Build font variants from the canonical layouts so all three bundled fonts are
 // resolved by the launcher when it inflates RemoteViews.
-def widgetLayoutSource = file("src/main/res/layout")
+def widgetLayoutSources = [file("src/main/res/layout"), file("src/glanceFeasibility/res/layout")]
 def widgetFontOutput = layout.buildDirectory.dir("generated/widgetFontLayouts/res")
 def widgetFontLayouts = tasks.register("generateWidgetFontLayouts") {
-    def sources = fileTree(widgetLayoutSource) {
+    def sources = fileTree(widgetLayoutSources[0]) {
         include "widget_countdown_*.xml", "widget_prayer*.xml", "widget_next_prayer.xml",
                 "widget_routines*.xml", "widget_reading*.xml", "widget_quran_compact*.xml",
                 "widget_tasbih*.xml", "widget_hadith*.xml", "azkar_widget.xml"
         exclude "*_ibm.xml", "*_noto.xml", "*_cairo.xml", "widget_prayer_progress_edge.xml"
     }
+    sources = sources.plus(fileTree(widgetLayoutSources[1]) {
+        include "glance_ibm_text_*.xml"
+    })
     inputs.files(sources)
     outputs.dir(widgetFontOutput)
     doLast {
         def output = new File(widgetFontOutput.get().asFile, "layout")
         output.mkdirs()
-        def fonts = [ibm: "ibm_plex_sans_arabic", noto: "noto_sans_arabic", cairo: "cairo_variable"]
+        def fonts = [
+                system: "sans-serif",
+                ibm: "@font/ibm_plex_sans_arabic",
+                noto: "@font/noto_sans_arabic",
+                cairo: "@font/cairo_variable",
+                classic: "serif",
+        ]
         sources.each { source ->
             def base = source.name.substring(0, source.name.length() - 4)
             def xml = source.getText("UTF-8")
@@ -23,7 +32,7 @@ def widgetFontLayouts = tasks.register("generateWidgetFontLayouts") {
                     def clean = tag.replaceAll(/\s+android:fontFamily="[^"]*"/, "")
                     def ending = clean.endsWith("/>") ? "/>" : ">"
                     clean.substring(0, clean.length() - ending.length()) +
-                            ' android:fontFamily="@font/' + font + '"' + ending
+                            ' android:fontFamily="' + font + '"' + ending
                 }
                 new File(output, base + "_font_" + key + ".xml").setText(result, "UTF-8")
             }

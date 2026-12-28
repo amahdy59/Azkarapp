@@ -108,8 +108,9 @@ import {
 import { QuranWordMeaningSheet } from "../components/QuranWordMeaningSheet";
 import { QuranWordPopover } from "../components/QuranWordPopover";
 import { getQuranSurahNumber, getQuranWordMeanings, type WordMeaningSelection } from "../content/quranWordMeanings";
-import { getLocalizedZikrBenefit } from "../content/localizedZikr";
+import { getReaderSupport } from "../content/readerSupport";
 import { InlineDifficultWords } from "../components/InlineDifficultWords";
+import { InlineReadingBenefit } from "../components/InlineReadingBenefit";
 import { formatNumerals } from "../formatting";
 import { AzkarListItem } from "../components/AzkarListItem";
 import {
@@ -842,6 +843,8 @@ export function ReaderScreen({
     return null;
   }
 
+  const readerSupport = getReaderSupport(z, language);
+
   const counterInstruction = t(
     language,
     longSurah ? "reader.tapCounterWhenFinished" : isDesktopReader ? "reader.tapAnywhereDesktop" : "reader.tapAnywhere",
@@ -1027,14 +1030,6 @@ export function ReaderScreen({
                 aria-label={isShortSurah ? (readerZikrTitle ?? z.surahNameArabic) : undefined}
               >
                 {z.isSurah && <QuranPrelude zikr={z} className="pointer-events-none" />}
-                {!isQuranicText && getLocalizedZikrBenefit(z, language) && (
-                  <p
-                    className="mb-4 text-center text-sm leading-relaxed text-muted-foreground"
-                    data-testid="reader-inline-benefit"
-                  >
-                    {getLocalizedZikrBenefit(z, language)}
-                  </p>
-                )}
 
                 {isQuranicText ? (
                   <QuranWordText
@@ -1069,8 +1064,11 @@ export function ReaderScreen({
                   </p>
                 )}
               </div>
-              {isShortSurah && <InlineDifficultWords meanings={allWordMeanings} language={language} />}
             </>
+          )}
+          <InlineReadingBenefit text={readerSupport.benefit} language={language} quranic={isQuranicText} />
+          {(!isQuranicText || allWordMeanings.length === 0) && (
+            <InlineDifficultWords meanings={readerSupport.meanings} language={language} />
           )}
           {!showEnglishOnly && !isArabic && (showTranslation || showTransliteration) && (
             <div className="mt-5 space-y-4 border-t border-border pt-4 text-center">

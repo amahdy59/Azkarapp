@@ -353,8 +353,9 @@ fun IntervalTrack(
     rtl: Boolean,
     cardWidth: Dp = LocalSize.current.width,
     dense: Boolean = false,
+    inset: Dp = WidgetDimensions.horizontalInset,
 ) {
-    val widthDp = (cardWidth.value - 2 * WidgetDimensions.horizontalInset.value).coerceAtLeast(1f)
+    val widthDp = WidgetDimensions.contentWidth(cardWidth, inset).value
     val trackHeight = if (dense) WidgetDimensions.denseTrack else WidgetDimensions.trackHeight
     val (width, height) = WidgetDimensions.graphicSize(widthDp, trackHeight.value, context.resources.displayMetrics.density)
     val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)

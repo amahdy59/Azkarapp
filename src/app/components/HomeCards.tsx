@@ -673,7 +673,7 @@ function DailyEvidenceCardContent({
       />
 
       <footer
-        className={`flex flex-wrap items-center gap-x-2 gap-y-1 border-t pt-3 ${
+        className={`flex items-center justify-between gap-2 border-t pt-3 ${
           onGlass ? "border-white/20" : "border-border/40"
         }`}
       >
@@ -702,7 +702,7 @@ function DailyEvidenceCardContent({
             }}
           />
         )}
-        {evidence.sourceReference && (
+        {!evidence.sourceUrl && evidence.sourceReference && (
           <span className={`text-xs ${onGlass ? "text-on-media-muted" : "text-muted-foreground"}`} dir="auto">
             {evidence.sourceReference}
           </span>

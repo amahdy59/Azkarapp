@@ -5,33 +5,45 @@ import { t } from "../i18n";
 export function InlineDifficultWords({
   meanings,
   language,
+  alignment = "center",
 }: {
-  meanings: readonly QuranWordMeaning[];
+  meanings: readonly (Pick<QuranWordMeaning, "id" | "word" | "explanationArabic"> & {
+    wordEnglish?: string;
+    explanationEnglish?: string;
+  })[];
   language: AppLanguage;
+  alignment?: "center" | "start";
 }) {
   if (meanings.length === 0) return null;
   const direction = language === "ar" ? "rtl" : "ltr";
   return (
-    <details className="mt-5 border-t border-border/60 pt-3" data-testid="inline-difficult-words" dir={direction}>
-      <summary className="min-h-11 cursor-pointer rounded-xl px-3 py-3 text-center font-bold text-foreground focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-ring">
-        {t(language, "reader.difficultWordsLabel")}
-      </summary>
-      <div className="mt-2 grid gap-2" role="list" aria-label={t(language, "reader.difficultWordsLabel")}>
-        {meanings.map((meaning) => (
-          <div
-            key={meaning.id}
-            role="listitem"
-            className="flex flex-wrap items-baseline justify-between gap-3 rounded-2xl border border-border/60 bg-card px-4 py-3 text-start shadow-xs"
-          >
-            <span className="font-ui-arabic text-lg font-bold text-primary" lang="ar" dir="rtl">
-              {meaning.word}
-            </span>
-            <span className="min-w-0 flex-1 text-sm leading-6 text-foreground" lang="ar" dir="rtl">
-              {meaning.explanationArabic}
-            </span>
-          </div>
-        ))}
+    <section className="mt-3 w-full" data-testid="inline-difficult-words" dir={direction}>
+      <h3 className="sr-only">{t(language, "reader.difficultWordsLabel")}</h3>
+      <div
+        className={`flex flex-wrap gap-2 ${alignment === "start" ? "justify-start" : "justify-center"}`}
+        role="list"
+        aria-label={t(language, "reader.difficultWordsLabel")}
+      >
+        {meanings.map((meaning) => {
+          const inEnglish = language === "en" && meaning.wordEnglish && meaning.explanationEnglish;
+          const contentLanguage = inEnglish ? "en" : "ar";
+          const contentDirection = inEnglish ? "ltr" : "rtl";
+          return (
+            <div
+              key={meaning.id}
+              role="listitem"
+              className="inline-flex max-w-full flex-wrap items-baseline gap-x-1.5 rounded-2xl border border-border/60 bg-muted/40 px-3 py-1.5 text-start text-xs leading-relaxed"
+            >
+              <span className="font-ui-arabic font-bold text-primary" lang={contentLanguage} dir={contentDirection}>
+                {inEnglish ? meaning.wordEnglish : meaning.word}
+              </span>
+              <span className="min-w-0 text-muted-foreground" lang={contentLanguage} dir={contentDirection}>
+                {inEnglish ? meaning.explanationEnglish : meaning.explanationArabic}
+              </span>
+            </div>
+          );
+        })}
       </div>
-    </details>
+    </section>
   );
 }
