@@ -7,6 +7,7 @@ export interface WeeklyStory {
   sourceSummary: { ar: string; en: string };
   applicationNote: { ar: string; en: string };
   sourceUrl: string;
+  canonicalReferenceUrl: string;
   verificationUrl: string;
 }
 
@@ -24,7 +25,8 @@ export const WEEKLY_STORIES: readonly WeeklyStory[] = [
       ar: "يمكن أن يكون السؤال الهادئ طريقًا إلى تعلّم واضح؛ اختر اليوم سؤالًا واحدًا موثوق المصدر.",
       en: "A calm question can open a clear path to learning; choose one trustworthy question to study today.",
     },
-    sourceUrl: "https://sunnah.com/nawawi40/2",
+    sourceUrl: "https://hadeethenc.com/en/browse/hadith/4563",
+    canonicalReferenceUrl: "https://sunnah.com/nawawi40/2",
     verificationUrl: "https://dorar.net/hadith/search?q=%D8%AD%D8%AF%D9%8A%D8%AB%20%D8%AC%D8%A8%D8%B1%D9%8A%D9%84",
   },
   {
@@ -39,7 +41,8 @@ export const WEEKLY_STORIES: readonly WeeklyStory[] = [
       ar: "اجعل التعلّم قريبًا من العمل: اكتب توجيهًا واحدًا ستستحضره في موقف اليوم.",
       en: "Keep learning close to practice: write one piece of guidance you will remember in a situation today.",
     },
-    sourceUrl: "https://sunnah.com/nawawi40/19",
+    sourceUrl: "https://hadeethenc.com/en/browse/hadith/66522",
+    canonicalReferenceUrl: "https://sunnah.com/nawawi40/19",
     verificationUrl:
       "https://dorar.net/hadith/search?q=%D9%8A%D8%A7%20%D8%BA%D9%84%D8%A7%D9%85%20%D8%A5%D9%86%D9%8A%20%D8%A3%D8%B9%D9%84%D9%85%D9%83%20%D9%83%D9%84%D9%85%D8%A7%D8%AA",
   },
@@ -55,7 +58,8 @@ export const WEEKLY_STORIES: readonly WeeklyStory[] = [
       ar: "اختر صدقة لا تحتاج مالًا اليوم: كلمة طيبة، أو إعانة، أو ذكرًا حاضر القلب.",
       en: "Choose a form of charity that needs no money today: a kind word, help, or remembrance with presence of heart.",
     },
-    sourceUrl: "https://sunnah.com/nawawi40/25",
+    sourceUrl: "https://hadeethenc.com/en/browse/hadith/4558",
+    canonicalReferenceUrl: "https://sunnah.com/nawawi40/25",
     verificationUrl:
       "https://dorar.net/hadith/search?q=%D8%B0%D9%87%D8%A8%20%D8%A3%D9%87%D9%84%20%D8%A7%D9%84%D8%AF%D8%AB%D9%88%D8%B1%20%D8%A8%D8%A7%D9%84%D8%A3%D8%AC%D9%88%D8%B1",
   },
@@ -71,7 +75,8 @@ export const WEEKLY_STORIES: readonly WeeklyStory[] = [
       ar: "رتّب نيتك لليوم قبل ازدحامه، واترك عملًا صالحًا واحدًا لا تؤجّله.",
       en: "Set your intention before the day becomes busy, and do one good act you would otherwise postpone.",
     },
-    sourceUrl: "https://sunnah.com/nawawi40/40",
+    sourceUrl: "https://hadeethenc.com/en/browse/hadith/4704",
+    canonicalReferenceUrl: "https://sunnah.com/nawawi40/40",
     verificationUrl:
       "https://dorar.net/hadith/search?q=%D9%83%D9%86%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AF%D9%86%D9%8A%D8%A7%20%D9%83%D8%A3%D9%86%D9%83%20%D8%BA%D8%B1%D9%8A%D8%A8",
   },
