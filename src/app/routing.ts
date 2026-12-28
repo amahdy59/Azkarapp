@@ -63,6 +63,8 @@ export interface RouteState {
   /** Temporary reading context for shared links; never a persisted preference. */
   routineMode?: RoutineMode;
   subCategory?: PrayerName;
+  /** Transient delivered-notification evidence context; never persisted in the route. */
+  notificationEvidenceId?: string;
 }
 
 /** Views that map to a stable, linkable path. */

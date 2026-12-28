@@ -1,4 +1,3 @@
-/* global fetch */
 import fs from "node:fs/promises";
 
 const path = "src/app/content/dailyLearning/hadithC.data.json";
