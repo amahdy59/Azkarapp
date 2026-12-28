@@ -2296,6 +2296,8 @@ const en = {
     showTools: "Show tools",
     hideTools: "Hide tools",
     referencesButton: "Benefit",
+    inlineBenefitLabel: "Why this is meaningful",
+    inlineMeaningLabel: "Meaning and source note",
     openBenefit: "Open benefit",
     closeReference: "Close benefit",
     menuAudio: "Listen",

@@ -44,6 +44,12 @@ const en = {
   english: "English",
   snapshot: "Source checked · {date}",
   notice: "Publisher’s edition information",
+  story: "Weekly story",
+  storyDescription: "A short source-bound reading from the reviewed Nawawi collection.",
+  readStory: "Read this week’s story",
+  sourceReading: "Source reading",
+  verification: "Verify on Dorar",
+  application: "A small practice for today",
 };
 const ar: typeof en = {
   ayah: "آية ومعنى",
@@ -87,6 +93,12 @@ const ar: typeof en = {
   english: "الإنجليزي",
   snapshot: "مراجعة المصدر · {date}",
   notice: "بيانات إصدار الناشر",
+  story: "قصة الأسبوع",
+  storyDescription: "قراءة قصيرة موثقة من مجموعة الأربعين النووية المراجعة.",
+  readStory: "قراءة قصة هذا الأسبوع",
+  sourceReading: "القراءة الأصلية",
+  verification: "التحقق في الدرر السنية",
+  application: "تطبيق صغير لليوم",
 };
 export function dailyLearningCT(
   language: AppLanguage,
