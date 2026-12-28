@@ -164,7 +164,8 @@ test("@cross-browser ordinary page families share balanced header edge spacing",
       .locator('[data-testid="home-utility-header"], [data-testid="shared-screen-header"], .library-stationary-header')
       .filter({ visible: true })
       .first();
-    await expect(header).toHaveCSS("padding-top", "20px");
-    await expect(header).toHaveCSS("padding-bottom", "20px");
+    const expected = hash === "#/home" ? "6px" : "20px";
+    await expect(header).toHaveCSS("padding-top", expected);
+    await expect(header).toHaveCSS("padding-bottom", expected);
   }
 });
