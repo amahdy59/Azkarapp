@@ -119,6 +119,9 @@ it("never silently replaces an unknown item or old edition with today's reading"
 it("loads validated bundled bytes without live network requests", async () => {
   const network = vi.spyOn(globalThis, "fetch");
   try {
+    // The app test environment may finish unrelated cleanup requests after the
+    // module graph is loaded. Start the assertion window after those requests.
+    network.mockClear();
     expect((await loadDailyHadithPack()).id).toBe(DAILY_HADITH_PACK_ID);
     expect(network).not.toHaveBeenCalled();
   } finally {
