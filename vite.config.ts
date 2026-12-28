@@ -23,10 +23,9 @@ function compactCssOutput() {
     enforce: "post" as const,
     generateBundle(_options: unknown, bundle: Record<string, { type?: string; source?: string | Uint8Array }>) {
       for (const asset of Object.values(bundle)) {
-        if (asset.type !== "asset" || asset.source == null) continue;
-        const source = typeof asset.source === "string" ? asset.source : Buffer.from(asset.source).toString("utf8");
-        if (!source.includes("}")) continue;
-        asset.source = source.replaceAll(";}", "}");
+        if (asset.type !== "asset" || typeof asset.source !== "string") continue;
+        if (!asset.source.includes("}")) continue;
+        asset.source = asset.source.replaceAll(";}", "}");
       }
     },
   };
