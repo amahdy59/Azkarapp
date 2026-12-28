@@ -2266,6 +2266,7 @@ const ar = {
     referencesButton: "\u0627\u0644\u0641\u0627\u0626\u062f\u0629",
     inlineBenefitLabel: "لماذا هذا مهم",
     inlineMeaningLabel: "المعنى وملاحظة المصدر",
+    difficultWordsLabel: "معاني كلمات صعبة",
     openBenefit: "\u0641\u062a\u062d \u0627\u0644\u0641\u0627\u0626\u062f\u0629",
     closeReference: "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u0641\u0627\u0626\u062f\u0629",
     menuAudio: "\u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0639",

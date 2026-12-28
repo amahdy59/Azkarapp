@@ -2298,6 +2298,7 @@ const en = {
     referencesButton: "Benefit",
     inlineBenefitLabel: "Why this is meaningful",
     inlineMeaningLabel: "Meaning and source note",
+    difficultWordsLabel: "Difficult word meanings",
     openBenefit: "Open benefit",
     closeReference: "Close benefit",
     menuAudio: "Listen",
