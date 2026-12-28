@@ -2,22 +2,25 @@
 
 ## Objective
 
-Continue the launcher-widget phase after the web learning work, validate the existing Glance implementation and preserve the Android acceptance boundary.
+Install the missing native toolchain and validate the existing Glance widget implementation with the repository’s Android gates.
 
 ## Scope completed
 
-- Audited the existing Glance phase contract and prior emulator evidence.
-- Attempted the current Glance JVM unit and lint gate.
-- Confirmed that the current checkout still has no Java runtime available, so native validation cannot be reproduced in this environment.
-- Did not change widget code without a runnable Android toolchain.
+- Installed a user-local Temurin JDK 21 because system package installation is blocked by the container `no new privileges` policy.
+- Installed Android command-line tools alongside the existing SDK platform 37, build-tools 36, emulator and Google Play API 37 image.
+- Ran `pnpm android:sync` to regenerate the Capacitor Android project.
+- Corrected the generated live-update module path so the checked-in Gradle project resolves the installed package layout.
+- Ran the Glance JVM unit tests and Android lint successfully.
+- Assembled the Glance feasibility debug APK successfully.
 
 ## Files changed
 
-- This report only.
+- `android/capacitor.settings.gradle` — generated package path updated by `android:sync`.
+- This report.
 
 ## Components added or modified
 
-None.
+No widget source code changed.
 
 ## User-visible behavior changed
 
@@ -25,7 +28,7 @@ None.
 
 ## Accessibility work
 
-No new claims. The existing phase evidence covers static semantics and prior emulator captures; current TalkBack and physical launcher acceptance remain pending.
+Android lint passed. Connected TalkBack and launcher accessibility checks remain pending because the emulator cannot start without host KVM support.
 
 ## Tests added or updated
 
@@ -33,34 +36,34 @@ None.
 
 ## Commands run
 
-| Command                                                                                                    | Result                                                                 |
-| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `bash android/gradlew :app:testGlanceFeasibilityDebugUnitTest :app:lintGlanceFeasibilityDebug --no-daemon` | Blocked before Gradle startup: no `JAVA_HOME` and no `java` executable |
-| `pnpm verify:hadeethenc`                                                                                   | 30 Arabic and 30 English records verified against the HadeethEnc API   |
-| `pnpm typecheck`                                                                                           | passed                                                                 |
-| Focused hadith/reader tests                                                                                | 4 files, 29 tests passed                                               |
-| `pnpm build:pages`                                                                                         | passed; bundle budget passed at 582,860 gzip bytes for Home startup    |
+| Command                                                                                                                      | Result                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `pnpm android:sync`                                                                                                          | passed                                                                           |
+| `bash android/gradlew :app:testDebugUnitTest :app:lintDebug -PwidgetPreview -PglanceFeasibility --no-daemon --console=plain` | passed; 226 actionable tasks, lint report generated                              |
+| `bash android/gradlew :app:assembleDebug -PwidgetPreview -PglanceFeasibility --no-daemon --console=plain`                    | passed; APK assembled at `android/app/build/outputs/apk/debug/app-debug.apk`     |
+| `emulator -avd Medium_Phone_API_37.0 ...`                                                                                    | blocked: `/dev/kvm` unavailable; x86_64 emulation requires hardware acceleration |
+| `adb devices`                                                                                                                | no connected device                                                              |
 
 ## Visual/manual evidence
 
-No new native captures. Existing emulator evidence remains documented in `ANDROID_GLANCE_FEASIBILITY_2026_12_19_REPORT.md`.
+No new connected screenshots. Existing emulator evidence remains historical and is not reused as current acceptance evidence.
 
 ## Documentation updated
 
-This report records the current native validation boundary.
+This report records the installed toolchain, successful static native gates and the host virtualization boundary.
 
 ## Decisions recorded
 
-Keep HadeethEnc as the interim hadith source and keep Dorar integration server-side and pending approval. Do not claim Android acceptance from historical screenshots alone.
+Keep widget implementation unchanged until connected launcher and TalkBack evidence is available. Do not claim Phase 6 release acceptance from JVM/lint results alone.
 
 ## Known limitations or remaining risks
 
-Java/Android SDK and a device or emulator are unavailable in this shell. Native unit, lint, launcher geometry, font-scale, TalkBack, resize, reboot, battery-saver and physical-OEM checks remain pending.
+The container cannot start the API 37 x86_64 emulator because `/dev/kvm` is unavailable. Physical OEM launcher, resize, reboot, battery-saver, overnight boundary and TalkBack checks remain pending.
 
 ## Out-of-scope findings
 
-No widget implementation, permissions, dependencies or production provider configuration were changed.
+No permissions, dependencies or production widget providers were changed. The generated Capacitor path correction is limited to resolving the installed package directory.
 
 ## Recommended next step
 
-Install/select the repository-supported JDK and Android SDK, run the Glance JVM/lint gate, then execute the required bilingual launcher matrix on an emulator and a physical OEM launcher before release.
+Run the connected widget matrix on a host with KVM enabled or on a physical Android device, using `ANDROID_SERIAL=emulator-...` for preview connected tests. Then capture Arabic/English picker, preview, installed, resize and TalkBack evidence before release.
