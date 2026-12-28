@@ -20,6 +20,7 @@ import { isPrayerName } from "./content/prayerTimes";
 import type { CategoryId, PrayerName, RoutineMode, View } from "./types";
 import type { LearningResourceId } from "./learning/types";
 import { isWorshipGuide, isWorshipStage, type WorshipGuideId } from "./learning/worshipIdentity";
+import { evidenceMatchesDestination } from "./notificationEvidenceRoute";
 
 export type LibraryRouteSection = "collections" | "saved";
 export type ProgressRoutePeriod = "day" | "week" | "month" | "year" | "last30";
@@ -131,7 +132,7 @@ export function routeToHash(route: RouteState): string | null {
   if (view === "progress")
     return `#/progress${progressPeriod ? `/${progressPeriod}` : ""}${progressAchievement ? `/${progressAchievement}` : ""}`;
   if (view === "settings")
-    return settingsPanel && settingsPanel !== "root" ? `#/settings/${settingsPanel}` : "#/settings";
+    return `${settingsPanel && settingsPanel !== "root" ? `#/settings/${settingsPanel}` : "#/settings"}${suffix}`;
 
   if (view === "category" && categoryId) {
     return `#/azkar/${categorySlug(categoryId)}${suffix}`;
@@ -164,7 +165,7 @@ export function routeToHash(route: RouteState): string | null {
   }
 
   const path = VIEW_PATHS[view as keyof typeof VIEW_PATHS];
-  return path ? `#${path}` : null;
+  return path ? `#${path}${suffix}` : null;
 }
 
 /** Parses a hash such as `#/azkar/morning/5` or `#/quran/50`. Returns null when unrecognised. */
@@ -306,7 +307,11 @@ export function parseHash(hash: string): RouteState | null {
   const route = parseHashBase(hash);
   if (!route) return null;
   const query = hash.includes("?") ? hash.slice(hash.indexOf("?") + 1) : "";
-  const evidence = new URLSearchParams(query).get("evidence") ?? undefined;
+  const params = new URLSearchParams(query);
+  const evidenceValues = params.getAll("evidence");
+  if (evidenceValues.length > 1) return null;
+  const evidence = evidenceValues[0];
+  if (evidence !== undefined && !evidenceMatchesDestination(hash, evidence)) return null;
   return evidence ? { ...route, notificationEvidenceId: evidence } : route;
 }
 
