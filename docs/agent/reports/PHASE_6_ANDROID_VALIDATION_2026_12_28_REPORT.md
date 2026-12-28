@@ -12,6 +12,7 @@ Install the missing native toolchain and validate the existing Glance widget imp
 - Corrected the generated live-update module path so the checked-in Gradle project resolves the installed package layout.
 - Ran the Glance JVM unit tests and Android lint successfully.
 - Assembled the Glance feasibility debug APK successfully.
+- Installed the APK on the authorized physical Oppo CPH2663 (Android API 36) and confirmed the package install and fixture launch commands completed without an install-time failure.
 
 ## Files changed
 
@@ -46,7 +47,7 @@ None.
 
 ## Visual/manual evidence
 
-No new connected screenshots. Existing emulator evidence remains historical and is not reused as current acceptance evidence.
+Captured real-device install smoke at 1080×2414. The widget evidence activity intentionally requires emulator hardware (`ranchu`/`goldfish`), so no physical screenshot is treated as widget-rendering acceptance. Existing emulator evidence remains historical and is not reused as current acceptance evidence.
 
 ## Documentation updated
 
@@ -58,7 +59,7 @@ Keep widget implementation unchanged until connected launcher and TalkBack evide
 
 ## Known limitations or remaining risks
 
-The container cannot start the API 37 x86_64 emulator because `/dev/kvm` is unavailable. Physical OEM launcher, resize, reboot, battery-saver, overnight boundary and TalkBack checks remain pending.
+The container cannot start the API 37 x86_64 emulator because `/dev/kvm` is unavailable. The physical Oppo install smoke passed, but the repository’s connected preview guard and evidence harness intentionally exclude physical devices. Physical OEM launcher, resize, reboot, battery-saver, overnight boundary and TalkBack checks remain pending.
 
 ## Out-of-scope findings
 
