@@ -144,7 +144,8 @@ function stripCssTrailingSemicolons(): Plugin {
           .replaceAll(";}", "}")
           .replace('@property --tw-duration{syntax:"*";inherits:false}', "")
           .replace('@property --tw-ease{syntax:"*";inherits:false}', "")
-          .replace('@property --tw-backdrop-sepia{syntax:"*";inherits:false}', "");
+          .replace('@property --tw-backdrop-sepia{syntax:"*";inherits:false}', "")
+          .replace('@property --tw-backdrop-saturate{syntax:"*";inherits:false}', "");
       }
     },
   };
