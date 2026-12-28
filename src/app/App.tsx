@@ -77,6 +77,7 @@ import {
 import { loadHomeScreen, ONBOARDING_COMPLETE_KEY } from "./homeStartup";
 
 import { useAppRouting, isLazyRouteCategory } from "./hooks/useAppRouting";
+import type { NotificationEvidenceId } from "./notificationEvidenceRoute";
 
 import { BottomNav, NavRail, NavSidebar, type NavTab } from "./components/LayoutShells";
 import { useLayoutMode } from "./hooks/useLayoutMode";
@@ -2050,7 +2051,7 @@ function AppContent({
               <NotificationEvidenceContext
                 key={notificationEvidenceId}
                 language={selectedLang}
-                evidenceId={notificationEvidenceId}
+                evidenceId={notificationEvidenceId as NotificationEvidenceId}
               />
             </Suspense>
           )}
