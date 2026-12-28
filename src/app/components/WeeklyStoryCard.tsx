@@ -69,7 +69,7 @@ export function WeeklyStoryCard({ language }: { language: AppLanguage }) {
               {copy(language, "sourceReading")}
             </a>
             <a className="daily-hadith-source-link" href={story.canonicalReferenceUrl} target="_blank" rel="noreferrer">
-              {language === "ar" ? "المرجع الأصلي" : "Canonical reference"}
+              {copy(language, "canonicalReference")}
             </a>
             <a className="daily-hadith-source-link" href={story.verificationUrl} target="_blank" rel="noreferrer">
               {copy(language, "verification")}

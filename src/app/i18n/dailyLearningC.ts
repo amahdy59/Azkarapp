@@ -49,6 +49,7 @@ const en = {
   readStory: "Read this week’s story",
   sourceReading: "Source reading",
   verification: "Verify on Dorar",
+  canonicalReference: "Canonical reference",
   application: "A small practice for today",
 };
 const ar: typeof en = {
@@ -98,6 +99,7 @@ const ar: typeof en = {
   readStory: "قراءة قصة هذا الأسبوع",
   sourceReading: "القراءة الأصلية",
   verification: "التحقق في الدرر السنية",
+  canonicalReference: "المرجع الأصلي",
   application: "تطبيق صغير لليوم",
 };
 export function dailyLearningCT(
