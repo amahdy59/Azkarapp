@@ -109,6 +109,7 @@ import { QuranWordMeaningSheet } from "../components/QuranWordMeaningSheet";
 import { QuranWordPopover } from "../components/QuranWordPopover";
 import { getQuranSurahNumber, getQuranWordMeanings, type WordMeaningSelection } from "../content/quranWordMeanings";
 import { getLocalizedZikrBenefit } from "../content/localizedZikr";
+import { InlineDifficultWords } from "../components/InlineDifficultWords";
 import { formatNumerals } from "../formatting";
 import { AzkarListItem } from "../components/AzkarListItem";
 import {
@@ -1068,16 +1069,7 @@ export function ReaderScreen({
                   </p>
                 )}
               </div>
-              {!isQuranicText && getLocalizedZikrBenefit(z, language) && (
-                <details className="mt-4 border-t border-border pt-3" data-testid="reader-inline-meaning">
-                  <summary className="min-h-11 cursor-pointer rounded-lg py-3 text-center font-bold focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-ring">
-                    {t(language, "reader.inlineMeaningLabel")}
-                  </summary>
-                  <p className="px-2 pb-2 text-center text-sm leading-relaxed text-muted-foreground">
-                    {getLocalizedZikrBenefit(z, language)}
-                  </p>
-                </details>
-              )}
+              {isShortSurah && <InlineDifficultWords meanings={allWordMeanings} language={language} />}
             </>
           )}
           {!showEnglishOnly && !isArabic && (showTranslation || showTransliteration) && (
