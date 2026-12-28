@@ -15,6 +15,21 @@ import { compactChunkStringsPlugin } from "./scripts/compact-chunk-strings";
 import { compactUmrahReferences } from "./scripts/compact-umrah-references";
 import { compactRecordingMetadata } from "./scripts/compact-recording-metadata";
 import { compactDailyHadith } from "./scripts/compact-daily-hadith";
+
+function compactCssOutput() {
+  return {
+    name: "azkar:compact-css-output",
+    apply: "build" as const,
+    enforce: "post" as const,
+    generateBundle(_options: unknown, bundle: Record<string, { type?: string; source?: string | Uint8Array }>) {
+      for (const asset of Object.values(bundle)) {
+        if (asset.type !== "asset" || typeof asset.source !== "string") continue;
+        if (!asset.source.includes("}")) continue;
+        asset.source = asset.source.replaceAll(";}", "}");
+      }
+    },
+  };
+}
 import { packShareArtworkPlugin } from "./scripts/pack-share-artwork";
 import { packMasbahaArtworkPlugin } from "./scripts/pack-masbaha-artwork";
 import { packWorshipRuntimePlugin } from "./scripts/pack-worship-runtime";
@@ -334,6 +349,7 @@ export default defineConfig(({ mode, command }) => {
       compactUmrahReferences(),
       compactRecordingMetadata(),
       compactDailyHadith(),
+      compactCssOutput(),
       packShareArtworkPlugin(),
       packMasbahaArtworkPlugin(),
       packWorshipRuntimePlugin(),
