@@ -69,3 +69,11 @@ No religious text, grading, translation or attribution was edited.
 ## Recommended next step
 
 Run the targeted daily-learning browser spec and a reader browser spec, then run the normal release gate. Treat Dorar API ingestion as a separate approved content phase after permission is documented.
+
+## Follow-up refinement — 2026-12-28
+
+- Removed the repeated inline zikr explanation below the sacred text.
+- Kept the reviewed benefit once above non-Qur’anic zikr.
+- Added conditional `معاني كلمات صعبة` pills for short Qur’anic passages using the reviewed Qur’an word dataset; empty datasets render no meaning area.
+- Added licensing and attribution record for HadeethEnc and Dorar.
+- Follow-up focused validation: 4 files, 34 tests passed; targeted ESLint and Prettier passed.
