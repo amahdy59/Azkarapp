@@ -25,6 +25,7 @@ import type { AppLanguage } from "../types";
 import type { LearningResource, LearningResourceId, PdfEdition } from "../learning/types";
 import { learningEditionId, type LearningLanguage } from "../learning/types";
 import { LearnWordReview } from "./LearnWordReview";
+import { DailyLearningSection } from "../components/DailyLearningSection";
 import "./learn.css";
 import type { WorshipGuideId } from "../learning/worshipIdentity";
 
