@@ -142,7 +142,8 @@ function stripCssTrailingSemicolons(): Plugin {
         const source = typeof asset.source === "string" ? asset.source : Buffer.from(asset.source).toString("utf8");
         asset.source = source
           .replaceAll(";}", "}")
-          .replace('@property --tw-duration{syntax:"*";inherits:false}', "");
+          .replace('@property --tw-duration{syntax:"*";inherits:false}', "")
+          .replace('@property --tw-ease{syntax:"*";inherits:false}', "");
       }
     },
   };
