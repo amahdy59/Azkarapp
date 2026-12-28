@@ -51,3 +51,11 @@ Actual built-preview captures are in [`evidence`](../evidence/phase-2c-2d-achiev
 ## Recommended next phase
 
 Coordinator integration should wire typed collection/detail destinations and the normalized preference envelope. Chat C can then connect the reviewed completion producer to the 2D adapter one family at a time.
+
+## Release integration follow-up
+
+The owner authorized merging and release preparation. The collection is integrated into local main. A normalized device-local recognition preference now passes through the existing settings snapshot, preserves the local choice during remote merge, and survives reload. Typed Progress detail hashes preserve the selected period. Browser tests verify Arabic and English preference persistence, detail reload, and Back recovery. All 12 existing Progress Chromium cases and the two new acceptance cases pass.
+
+Release remediation includes explicit hadith dialog focus restoration, script-local fetch lint annotation, optimized WebP achievement crops, and recompression of the existing Friday background at unchanged dimensions to meet the fixed bundle ceiling. Full Chromium passes the responsive suite after the pinned headless shell reproduced a native segmentation fault. Chromium projects now use the full bundled Chromium binary. Firefox and WebKit remain included in the matrix.
+
+Pinning, quiet acknowledgment delivery, and learning completion producers remain open work. The persisted preference is preparation for recognition delivery. This slice introduces no completion notices. Physical-device assistive-technology acceptance remains pending.
