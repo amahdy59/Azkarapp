@@ -89,12 +89,6 @@
   background: color-mix(in srgb, var(--primary) 12%, var(--card));
   border: 1px solid color-mix(in srgb, var(--primary) 25%, var(--border));
 }
-.daily-reading-eyebrow {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--muted-foreground);
-  margin-block-end: 0.25rem;
-}
 .daily-reading-badge {
   display: flex;
   flex-wrap: wrap;
