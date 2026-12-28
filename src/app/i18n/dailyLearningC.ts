@@ -44,7 +44,6 @@ const en = {
   english: "English",
   snapshot: "Source checked · {date}",
   notice: "Publisher’s edition information",
-<<<<<<< HEAD
   story: "Stories and reflections",
   storyRetelling: "The story",
   storyEditorial: "Editorial retelling of the referenced account; not a verbatim hadith quotation.",
@@ -55,8 +54,6 @@ const en = {
   verification: "Verify on Dorar",
   canonicalReference: "Canonical reference",
   application: "A small practice for today",
-=======
->>>>>>> codex/parallel-integration-20261227
 };
 const ar: typeof en = {
   ayah: "آية ومعنى",
@@ -100,7 +97,6 @@ const ar: typeof en = {
   english: "الإنجليزي",
   snapshot: "مراجعة المصدر · {date}",
   notice: "بيانات إصدار الناشر",
-<<<<<<< HEAD
   story: "لطائف ورقائق",
   storyRetelling: "القصة",
   storyEditorial: "سرد تحريري للخبر الموثق، وليس نقلًا حرفيًا للحديث.",
@@ -111,8 +107,6 @@ const ar: typeof en = {
   verification: "التحقق في الدرر السنية",
   canonicalReference: "المرجع الأصلي",
   application: "تطبيق صغير لليوم",
-=======
->>>>>>> codex/parallel-integration-20261227
 };
 export function dailyLearningCT(
   language: AppLanguage,

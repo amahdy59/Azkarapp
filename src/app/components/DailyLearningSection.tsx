@@ -11,10 +11,7 @@ import { DailyAyahReading } from "./DailyAyahReading";
 import { dailyAyahTarget, type OpenDailyAyah, type DailyAyahTarget } from "../learning/dailyLearningAyah";
 import { DailyHadithReading } from "./DailyHadithReading";
 import "./daily-learning-c.css";
-<<<<<<< HEAD
 import { WeeklyStoryCard } from "./WeeklyStoryCard";
-=======
->>>>>>> codex/parallel-integration-20261227
 
 export function DailyLearningSection({ language, onOpenAyah }: { language: AppLanguage; onOpenAyah?: OpenDailyAyah }) {
   const id = useId();
@@ -28,7 +25,6 @@ export function DailyLearningSection({ language, onOpenAyah }: { language: AppLa
     <HomeCard
       elevation="flat"
       padding="md"
-<<<<<<< HEAD
       className="daily-learning-card my-4 max-w-2xl"
       aria-labelledby={id}
       data-testid="daily-learning"
@@ -84,48 +80,6 @@ export function DailyLearningSection({ language, onOpenAyah }: { language: AppLa
         </section>
       </div>
       <WeeklyStoryCard language={language} />
-=======
-      className="my-4 max-w-2xl"
-      aria-labelledby={id}
-      data-testid="daily-learning"
-    >
-      <h2 id={id} className="text-title font-bold">
-        {copy(language, "title")}
-      </h2>
-      <div className="mt-4 space-y-3">
-        <h3 className="flex items-center gap-2 text-lg font-bold">
-          <BookOpen aria-hidden="true" />
-          {copy(language, "hadith")}
-        </h3>
-        <p className="text-sm text-muted-foreground">{copy(language, "description")}</p>
-        <Button
-          onClick={() => {
-            if (current) setOpened(current);
-          }}
-          disabled={!current}
-          aria-haspopup="dialog"
-        >
-          {copy(language, "read")}
-        </Button>
-      </div>
-      <div className="mt-4 space-y-3 border-t border-border pt-4">
-        <h3 className="flex items-center gap-2 text-lg font-bold">
-          <BookOpen aria-hidden="true" />
-          {copy(language, "ayah")}
-        </h3>
-        <p className="text-sm text-muted-foreground">{copy(language, "ayahDescription")}</p>
-        <Button
-          variant="outline"
-          onClick={() => {
-            if (ayah) setOpenedAyah(ayah);
-          }}
-          disabled={!ayah}
-          aria-haspopup="dialog"
-        >
-          {copy(language, "readAyah")}
-        </Button>
-      </div>
->>>>>>> codex/parallel-integration-20261227
       <Modal
         open={!!openedAyah}
         onClose={() => setOpenedAyah(undefined)}
@@ -177,10 +131,7 @@ export function DailyLearningSection({ language, onOpenAyah }: { language: AppLa
       >
         <SheetHeader
           title={copy(language, "hadith")}
-<<<<<<< HEAD
           icon={<BookOpen size={22} aria-hidden="true" />}
-=======
->>>>>>> codex/parallel-integration-20261227
           onClose={() => setOpened(undefined)}
           closeAriaLabel={copy(language, "close")}
           language={language}

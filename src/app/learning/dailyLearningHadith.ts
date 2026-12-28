@@ -152,12 +152,8 @@ export function parseDailyHadithPack(value: unknown): DailyHadithPack {
 /** Deferred JS resource is covered by the existing installation precache; no live provider reads. */
 export async function loadDailyHadithPack(): Promise<DailyHadithPack> {
   const { default: data } = await import("../content/dailyLearning/hadithC.data.json");
-<<<<<<< HEAD
   // Production packaging resolves the same reviewed JSON from lossless local bytes.
   return parseDailyHadithPack(await data);
-=======
-  return parseDailyHadithPack(data);
->>>>>>> codex/parallel-integration-20261227
 }
 
 export function resolveDailyHadith(pack: DailyHadithPack, target: DailyHadithTarget): DailyHadithItem | undefined {

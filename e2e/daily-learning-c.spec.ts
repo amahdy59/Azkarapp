@@ -45,11 +45,8 @@ for (const variant of [
     ).toHaveText(pack.items[0]!.ar.hadeeth);
     if (variant.language === "en")
       await expect(reading.getByRole("region", { name: "English translation" })).toHaveText(pack.items[0]!.en.hadeeth);
-<<<<<<< HEAD
     await expect(reading.locator(".daily-reading-emblem svg")).toHaveAttribute("aria-hidden", "true");
     await expect(reading.locator(".daily-reading-badge")).toContainText("HadeethEnc.com");
-=======
->>>>>>> codex/parallel-integration-20261227
     const close = dialog.getByRole("button", {
       name: variant.language === "ar" ? "العودة إلى التعلّم" : "Back to Learn",
     });
@@ -78,7 +75,6 @@ for (const variant of [
     await page.keyboard.press("Escape");
     await expect(dialog).not.toBeVisible();
     await expect(open).toBeFocused();
-<<<<<<< HEAD
     const storyOpen = section.getByRole("button", {
       name: variant.language === "ar" ? "قراءة قصة هذا الأسبوع" : "Read this week’s story",
     });
@@ -96,8 +92,6 @@ for (const variant of [
     await page.keyboard.press("Escape");
     await expect(storyOpen).toBeFocused();
     await open.focus();
-=======
->>>>>>> codex/parallel-integration-20261227
     await page.context().setOffline(true);
     await page.keyboard.press("Enter");
     await expect(page.getByTestId("daily-hadith-reading")).toBeVisible();
