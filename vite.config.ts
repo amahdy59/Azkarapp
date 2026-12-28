@@ -140,7 +140,9 @@ function stripCssTrailingSemicolons(): Plugin {
       for (const asset of Object.values(bundle)) {
         if (asset.type !== "asset" || !asset.fileName.endsWith(".css")) continue;
         const source = typeof asset.source === "string" ? asset.source : Buffer.from(asset.source).toString("utf8");
-        asset.source = source.replaceAll(";}", "}");
+        asset.source = source
+          .replaceAll(";}", "}")
+          .replace('@property --tw-duration{syntax:"*";inherits:false}', "");
       }
     },
   };
