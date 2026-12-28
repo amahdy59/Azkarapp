@@ -554,7 +554,6 @@ export default defineConfig(({ mode, command }) => {
       // Vite's supported production minifier recovers headroom without
       // changing source content, public property names or bundle ceilings.
       minify: "terser",
-      cssMinify: "lightningcss",
       terserOptions: { maxWorkers: 2, ecma: 2020, compress: { passes: 3 }, format: { wrap_func_args: false } },
       modulePreload: {
         // Vite's default preloads every async chunk it can see from the
