@@ -118,6 +118,7 @@ export function routeToHash(route: RouteState): string | null {
   const context = new URLSearchParams();
   if (route.routineMode) context.set("mode", route.routineMode);
   if (categoryId === "after_prayer" && route.subCategory) context.set("prayer", route.subCategory);
+  if (route.notificationEvidenceId) context.set("evidence", route.notificationEvidenceId);
   const suffix = context.size ? `?${context}` : "";
 
   if (view === "library") return librarySection === "saved" ? "#/azkar/saved" : "#/azkar";
@@ -142,7 +143,7 @@ export function routeToHash(route: RouteState): string | null {
   }
 
   if (view === "prayer" && prayer) {
-    return `#/prayer/${prayer}`;
+    return `#/prayer/${prayer}${suffix}`;
   }
 
   if (view === "khatmah") {
@@ -167,7 +168,7 @@ export function routeToHash(route: RouteState): string | null {
 }
 
 /** Parses a hash such as `#/azkar/morning/5` or `#/quran/50`. Returns null when unrecognised. */
-export function parseHash(hash: string): RouteState | null {
+function parseHashBase(hash: string): RouteState | null {
   const [raw = "", contextQuery = ""] = hash.replace(/^#/, "").split("?");
   const contextParams = new URLSearchParams(contextQuery);
   const mode = contextParams.get("mode");
@@ -298,6 +299,15 @@ export function parseHash(hash: string): RouteState | null {
 
   const view = PATH_VIEWS.get(`/${segments.join("/")}`);
   return view ? { view } : null;
+}
+
+/** Adds transient notification evidence without changing the canonical route shape. */
+export function parseHash(hash: string): RouteState | null {
+  const route = parseHashBase(hash);
+  if (!route) return null;
+  const query = hash.includes("?") ? hash.slice(hash.indexOf("?") + 1) : "";
+  const evidence = new URLSearchParams(query).get("evidence") ?? undefined;
+  return evidence ? { ...route, notificationEvidenceId: evidence } : route;
 }
 
 function safeDecode(value: string): string | undefined {
