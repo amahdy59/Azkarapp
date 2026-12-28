@@ -6,7 +6,8 @@ describe("weekly story rotation", () => {
     expect(WEEKLY_STORIES).toHaveLength(4);
     expect(WEEKLY_STORIES.map((story) => story.hadithNumber)).toEqual([2, 19, 25, 40]);
     for (const story of WEEKLY_STORIES) {
-      expect(story.sourceUrl).toMatch(/^https:\/\/sunnah\.com\/nawawi40\//u);
+      expect(story.sourceUrl).toMatch(/^https:\/\/hadeethenc\.com\/en\/browse\/hadith\/\d+$/u);
+      expect(story.canonicalReferenceUrl).toMatch(/^https:\/\/sunnah\.com\/nawawi40\//u);
       expect(story.verificationUrl).toMatch(/^https:\/\/dorar\.net\/hadith\/search\?/u);
       expect(story.sourceSummary.en.length).toBeGreaterThan(40);
       expect(story.applicationNote.ar.length).toBeGreaterThan(20);

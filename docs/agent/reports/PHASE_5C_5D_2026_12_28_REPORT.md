@@ -77,3 +77,7 @@ Run the targeted daily-learning browser spec and a reader browser spec, then run
 - Added conditional `معاني كلمات صعبة` pills for short Qur’anic passages using the reviewed Qur’an word dataset; empty datasets render no meaning area.
 - Added licensing and attribution record for HadeethEnc and Dorar.
 - Follow-up focused validation: 4 files, 34 tests passed; targeted ESLint and Prettier passed.
+
+## HadeethEnc source switch — 2026-12-28
+
+Weekly story source links now use the corresponding HadeethEnc records for hadith 2, 19, 25 and 40. Direct API checks returned all four records with `Authentic` grades. Dorar remains a verification link until API approval.

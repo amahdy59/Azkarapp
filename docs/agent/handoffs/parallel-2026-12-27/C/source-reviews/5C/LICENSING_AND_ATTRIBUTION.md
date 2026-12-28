@@ -10,7 +10,7 @@ The official API terms state that the content may be downloaded and stored for o
 - updates are applied periodically; and
 - no inappropriate advertising is displayed alongside the content.
 
-The current daily pack follows these terms through its immutable reviewed edition, provider attribution, source URL, terms URL, publisher version metadata and snapshot date. No separate negotiated licence is required under the published terms. Source: https://hadeethenc.com/en/api-docs
+The current daily pack follows these terms through its immutable reviewed edition, provider attribution, source URL, terms URL, publisher version metadata and snapshot date. The weekly story source links now point to the corresponding HadeethEnc API records (4563, 66522, 4558 and 4704), while their canonical reference links remain available separately. No separate negotiated licence is required under the published terms. Source: https://hadeethenc.com/en/api-docs
 
 ## Dorar.net
 
