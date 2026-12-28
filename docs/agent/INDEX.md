@@ -1,5 +1,9 @@
 # Agent working index
 
+## Independent phase chats — 27 December 2026
+
+The [coordination registry](PARALLEL_CHAT_COORDINATION_2026_12_27.md) links all four local plans and their required Markdown/reference manifests. It records current commissioning, isolated branches, file ownership and shared integration responsibilities. The broader work follows the consolidated V5 plan below.
+
 ## Active phase — Private vocabulary milestones
 
 The [V5 achievement brief](phases/BADGING_EXPANSION_PLAN_2026_12_27.md) links the [approved PNG artwork](visuals/art/achievement-circles.png) and the three bilingual screen samples. Use it for all in-app milestones.
