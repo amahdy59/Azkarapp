@@ -48,7 +48,7 @@ Added deterministic rotation and source-link tests in `weeklyStory.test.ts`. Exi
 
 ## Visual/manual evidence
 
-Focused component tests passed. Full browser evidence remains pending for the new story dialog and inline disclosure.
+Focused component tests passed. The existing daily-learning browser suite passed 5/6 desktop cases; the offline service-worker case hit a browser target crash while waiting for `navigator.serviceWorker.ready`. Full browser evidence for the new story dialog and inline disclosure remains pending.
 
 ## Documentation updated
 
