@@ -56,18 +56,14 @@ for (const variant of [
     if (variant.language === "en")
       await expect(reading.getByRole("region", { name: "English translation" })).toHaveText(pack.items[0]!.en.hadeeth);
     await expect(reading.locator(".daily-reading-emblem")).toHaveCount(0);
-    await expect(reading.locator(".daily-reading-badge")).toContainText(pack.items[0]![variant.language].grade);
-    await expect(reading.locator(".daily-reading-meta")).toBeVisible();
-    expect(await reading.locator(".daily-reading-meta > *").count()).toBe(2);
-    await expect(
-      reading.getByRole("heading", { name: variant.language === "ar" ? "الشرح" : "Explanation" }),
-    ).toBeVisible();
-    await expect(reading.locator(".daily-reading-insight")).not.toContainText("HadeethEnc.com");
+    await expect(reading.locator(".daily-reading-source-line")).toBeVisible();
+    await expect(reading.locator(".daily-reading-mark,.daily-reading-meta")).toHaveCount(0);
     expect(
-      await reading
-        .locator(".daily-reading-insight")
-        .evaluate((element) => getComputedStyle(element).borderInlineStartWidth),
-    ).toBe("3px");
+      await reading.locator(".daily-reading-insight").evaluate((node) => getComputedStyle(node).borderInlineStartWidth),
+    ).toBe("0px");
+    expect(
+      await reading.locator(".daily-reading-insight").evaluate((node) => getComputedStyle(node, "::before").content),
+    ).toBe("none");
     const close = dialog.getByRole("button", {
       name: variant.language === "ar" ? "رجوع" : "Back",
     });
@@ -81,6 +77,11 @@ for (const variant of [
     const source = reading.locator(".daily-hadith-sources > summary");
     await source.focus();
     await page.keyboard.press("Enter");
+    const edition = reading.locator(".daily-edition-details");
+    await expect(edition).not.toHaveAttribute("open");
+    await expect(reading.locator(".daily-reference-rows > div")).toHaveCount(3);
+    await expect(reading.locator("[data-grade-authority]")).toContainText(pack.items[0]![variant.language].grade);
+    await edition.locator("summary").click();
     await expect(
       reading.getByText(variant.language === "ar" ? "الإصدار العربي · 1.9.0" : "Arabic edition · 1.9.0", {
         exact: true,

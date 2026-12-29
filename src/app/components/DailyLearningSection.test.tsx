@@ -61,8 +61,8 @@ it("announces loading failure and retries without fabricating content", async ()
   fireEvent.click(screen.getByRole("button", { name: "إعادة المحاولة" }));
   expect(await screen.findByTestId("daily-hadith-reading")).toHaveTextContent(pack.items[0]!.ar.hadeeth);
   expect(screen.getByText("الحكم · HadeethEnc.com")).toBeInTheDocument();
-  expect(screen.getByRole("group", { name: "صحيح · الحكم · HadeethEnc.com" })).toBeInTheDocument();
-  expect(screen.getByTestId("daily-hadith-reading").querySelector(".daily-reading-meta")).toBeInTheDocument();
+  expect(screen.getByText("صحيح")).toHaveAttribute("data-grade-authority", pack.items[0]!.gradeAuthority);
+  expect(screen.getByTestId("daily-hadith-reading").querySelector(".daily-reading-meta")).toBeNull();
   expect(load).toHaveBeenCalledTimes(2);
 });
 
