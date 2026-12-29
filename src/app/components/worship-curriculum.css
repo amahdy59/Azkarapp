@@ -228,7 +228,7 @@
 }
 .curriculum-step-header {
   gap: 0;
-  padding: 0.25rem 0.5rem 0.5rem;
+  padding: 0.125rem 0.5rem;
   border-block-end: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
   border-radius: 0.75rem;
   background: color-mix(in srgb, var(--muted) 46%, transparent);
@@ -271,7 +271,7 @@
 .worship-curriculum .curriculum-step-title {
   position: relative;
   margin: 0;
-  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  font-size: var(--learning-heading);
   font-weight: 700;
   line-height: 1.45;
   color: var(--foreground);

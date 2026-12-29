@@ -6,7 +6,7 @@
   --learning-reading-en: 1.125rem;
   --learning-body-ar: 1.125rem;
   --learning-body-en: 1rem;
-  --learning-recitation: 1.25rem;
+  --learning-recitation: var(--learning-reading-ar);
   --learning-heading: 1.25rem;
   --learning-support: 0.875rem;
 }
