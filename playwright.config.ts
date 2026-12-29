@@ -38,7 +38,9 @@ export default defineConfig({
    * Running 2 workers locally provides a 2x speedup while avoiding socket
    * contention on Windows, and CI comfortably runs 3 workers.
    */
-  workers: process.env.CI ? 3 : 2,
+  // Resource-constrained release environments can opt into serial browser
+  // execution without changing the assertion inventory or browser projects.
+  workers: Number(process.env.E2E_WORKERS) > 0 ? Number(process.env.E2E_WORKERS) : process.env.CI ? 3 : 2,
   // Local failures need diagnosis, not a second attempt that masks a flake.
   retries: process.env.CI ? 2 : 0,
   reporter: [
