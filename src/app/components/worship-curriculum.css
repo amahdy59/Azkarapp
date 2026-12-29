@@ -267,6 +267,12 @@
   min-inline-size: 0;
 }
 .curriculum-reading-flow {
+  order: 1;
+}
+.curriculum-stage-visual {
+  order: 2;
+}
+.curriculum-reading-flow {
   display: grid;
   gap: 0.75rem;
   min-inline-size: 0;

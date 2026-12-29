@@ -4,11 +4,17 @@
 }
 .worship-stepper-track {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.25rem 0.5rem;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-control) transparent;
+  padding-block-end: 0.125rem;
 }
 .worship-stepper-item {
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   min-inline-size: 0;
 }
 .worship-stepper-node {
@@ -65,6 +71,7 @@
   line-height: 1.5;
   color: var(--muted-foreground);
   overflow-wrap: anywhere;
+  max-inline-size: 14rem;
 }
 .worship-stepper-node[data-state="current"] .worship-stepper-short {
   color: var(--foreground);
@@ -79,6 +86,20 @@
 @media (prefers-reduced-motion: reduce) {
   :is(.worship-stepper-node, .worship-stepper-circle) {
     transition: none !important;
+  }
+}
+@container worship-course (max-width: 28rem) {
+  .worship-stepper {
+    margin-inline: -0.25rem;
+    padding-inline: 0.25rem;
+  }
+  .worship-stepper-node {
+    gap: 0.375rem;
+    padding-inline: 0.25rem;
+  }
+  .worship-stepper-short {
+    max-inline-size: 9rem;
+    font-size: 0.8125rem;
   }
 }
 @media (forced-colors: active) {
