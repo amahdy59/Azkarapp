@@ -29,6 +29,33 @@ function loadCorrectedPack(resource: LearningResource): LearningPack {
 }
 
 describe("unsplit learning reading pages and passages", () => {
+  it("keeps source-derived page context metadata without changing source identities", () => {
+    const mukhtar = (catalogue as LearningResource[]).find((r) => r.id === "al-mukhtar" && r.language === "ar")!;
+    const pack = loadCorrectedPack(mukhtar);
+    const plan = planLearningPages(pack);
+
+    for (const page of plan.pages) {
+      expect(page.contextTitle).toBe(page.title);
+      expect(["heading", "unit-title", "source-page"]).toContain(page.contextKind);
+    }
+
+    const page16 = plan.pages[findReadingPageIndex(plan, "p-16")]!;
+    expect(page16.unitIds).toEqual(expect.arrayContaining(["p-16", "p-17"]));
+    expect(page16.contextTitle).toBe(page16.title);
+  });
+
+  it("keeps reviewed Al-Wird introduction boundaries separate until source review approves a group", () => {
+    const wird = (catalogue as LearningResource[]).find((r) => r.id === "al-wird-an-nabawi" && r.language === "ar")!;
+    const pack = loadCorrectedPack(wird);
+    const plan = planLearningPages(pack);
+
+    for (const id of ["p-6", "p-7", "p-8"] as const) {
+      expect(plan.pages[findReadingPageIndex(plan, id)]!.unitIds).toContain(id);
+    }
+    expect(plan.pages[findReadingPageIndex(plan, "p-6")]!.unitIds).not.toContain("p-7");
+    expect(plan.pages[findReadingPageIndex(plan, "p-7")]!.unitIds).not.toContain("p-8");
+  });
+
   it("keeps split hadiths, duas, and Qur'anic verses whole across adjacent source units", () => {
     const mukhtar = (catalogue as LearningResource[]).find((r) => r.id === "al-mukhtar" && r.language === "ar")!;
     const pack = loadCorrectedPack(mukhtar);

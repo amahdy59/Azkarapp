@@ -20,6 +20,9 @@ export interface LearningReadingPage {
   sourcePage: number;
   endSourcePage: number;
   title: string;
+  /** Existing source-derived context used by reader semantics and audit tooling. */
+  contextTitle?: string;
+  contextKind?: "heading" | "unit-title" | "source-page";
   isCover: boolean;
   isContents: boolean;
   segments: LearningPageSegment[];
@@ -520,6 +523,7 @@ export function planLearningPages(
     const endSourcePage = unitNumbers.length ? Math.max(...unitNumbers) : sourcePage;
     const headingNode = bucket.map((item) => item.node).find(isHeading);
     const firstNonOriginalTitle = bucket.find((item) => !item.unitTitle.startsWith("Original page"))?.unitTitle;
+    const contextKind = headingNode ? "heading" : firstNonOriginalTitle ? "unit-title" : "source-page";
     const title =
       (headingNode ? clean(learningNodeText(headingNode)) : undefined) || firstNonOriginalTitle || bucket[0]!.unitTitle;
 
@@ -532,6 +536,8 @@ export function planLearningPages(
       sourcePage,
       endSourcePage,
       title,
+      contextTitle: title,
+      contextKind,
       isCover: sourcePage === 1 && pages.length === 0,
       isContents: bucket.some((b) => containsContentsLinks(b.node)),
       segments,

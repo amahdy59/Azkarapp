@@ -895,6 +895,8 @@ function AvailableLearningReader({
                     data-text-size={textSize}
                     data-reading-mode="paged"
                     data-reading-page={activePage.id}
+                    data-reading-context={activePage.contextTitle || activePage.title}
+                    aria-label={activePage.contextTitle || activePage.title}
                     data-turn-dir={!shouldReduceMotion(reduceMotion) ? turnDirection || undefined : undefined}
                     lang={resource.language}
                     dir={resource.language === "ar" ? "rtl" : "ltr"}
@@ -1183,7 +1185,7 @@ function AvailableLearningReader({
             ? learningT(language, "readingPositionStatus", {
                 current: formatNumerals(visiblePageIndex + 1, language),
                 total: formatNumerals(totalLogicalPages, language),
-                title: activePage.title,
+                title: activePage.contextTitle || activePage.title,
               })
             : ""}
       </p>
