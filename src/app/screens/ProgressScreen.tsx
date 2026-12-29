@@ -426,25 +426,6 @@ export function ProgressScreen({
           className="mx-auto w-full max-w-7xl shrink-0 px-page pb-8 outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
           {...tabPanelProps(viewId, view)}
         >
-          <OccasionHistory
-            state={occasions}
-            startKey={selectedRange.startKey}
-            endKey={selectedRange.endKey}
-            language={language}
-          />
-          <AchievementCollection
-            language={language}
-            direction={direction}
-            achievements={activityAchievements}
-            vocabularyMilestones={vocabularyMilestones}
-            now={now}
-            onPractice={onOpenHome}
-            onReview={onOpenLearn}
-            initialAchievement={initialAchievement}
-            onAchievementChange={onAchievementChange}
-            achievementRecognitionEnabled={achievementRecognitionEnabled}
-            onAchievementRecognitionChange={onAchievementRecognitionChange}
-          />
           <ProgressDashboard
             view={view}
             onChooseWeek={() => {
@@ -502,6 +483,25 @@ export function ProgressScreen({
             currentDay={isCurrentDay}
             language={language}
             calendar={calendarType}
+          />
+          <AchievementCollection
+            language={language}
+            direction={direction}
+            achievements={activityAchievements}
+            vocabularyMilestones={vocabularyMilestones}
+            now={now}
+            onPractice={onOpenHome}
+            onReview={onOpenLearn}
+            initialAchievement={initialAchievement}
+            onAchievementChange={onAchievementChange}
+            achievementRecognitionEnabled={achievementRecognitionEnabled}
+            onAchievementRecognitionChange={onAchievementRecognitionChange}
+          />
+          <OccasionHistory
+            state={occasions}
+            startKey={selectedRange.startKey}
+            endKey={selectedRange.endKey}
+            language={language}
           />
         </div>
       </div>

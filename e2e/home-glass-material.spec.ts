@@ -9,7 +9,11 @@ async function assertPrayerMaterials(page: Page) {
   const morningSchedule = await page.getByTestId("home-morning-times").count();
   expect(morningSchedule).toBeLessThanOrEqual(1);
   await expect(surfaces).toHaveCount(
-    (width < 768 ? 1 : 5) + (width >= 600 && width < 900 ? 1 : 0) + 1 + morningSchedule,
+    (width < 768 ? 1 : 5) +
+      (width >= 600 && width < 900 ? 1 : 0) +
+      1 +
+      morningSchedule +
+      (width >= 900 ? 2 : width >= 600 ? 1 : 0),
   );
   for (const surface of await surfaces.all()) {
     await expect(surface).toHaveClass(/hero-glass/);
@@ -413,7 +417,10 @@ for (const themeMode of ["light", "dark", "midnight"]) {
                   document.querySelectorAll(
                     ".home-prayer-interval.hero-glass, .home-prayer-overview-v2 .hero-glass.home-glass-surface, .home-prayer-utility-row .hero-glass.home-glass-surface",
                   ).length ===
-                    (innerWidth < 768 ? 1 : 5) + (innerWidth >= 600 && innerWidth < 900 ? 1 : 0) + 2,
+                    (innerWidth < 768 ? 1 : 5) +
+                      (innerWidth >= 600 && innerWidth < 900 ? 1 : 0) +
+                      2 +
+                      (innerWidth >= 900 ? 2 : innerWidth >= 600 ? 1 : 0),
                 filters: [...new Set(styles.map((style) => style.backdropFilter))],
                 nonTranslucent: nodes
                   .filter(

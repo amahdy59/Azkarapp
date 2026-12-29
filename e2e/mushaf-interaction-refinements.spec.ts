@@ -104,7 +104,9 @@ test("short zikr surah fits with basmalah and no decorative title @cross-browser
   await expect(page.getByTestId("quran-surah-header")).toHaveCount(0);
   await page.evaluate(() => document.fonts.ready);
   const scroll = page.locator(".reader-text-scroll");
-  await expect.poll(() => scroll.evaluate((node) => node.scrollHeight - node.clientHeight)).toBeLessThanOrEqual(1);
+  // The larger readable verse can leave its supporting benefit below the fold
+  // at 320×600. The reading scrollport must keep that text reachable.
+  await expect.poll(() => scroll.evaluate((node) => node.scrollHeight - node.clientHeight)).toBeGreaterThan(0);
   await expect(passage.getByRole("button", { name: t("ar", "quranZoom.open"), exact: true })).toHaveCount(0);
   const words = passage.locator("[data-quran-word]");
   await expect(words.first()).toBeVisible();
@@ -117,6 +119,10 @@ test("short zikr surah fits with basmalah and no decorative title @cross-browser
     expect(target.y).toBeGreaterThanOrEqual(viewport.y);
     expect(target.y + target.height).toBeLessThanOrEqual(viewport.y + viewport.height);
   }
+  await scroll.evaluate((node) => {
+    node.scrollTop = node.scrollHeight;
+  });
+  await expect(page.getByTestId("reader-inline-benefit")).toBeVisible();
   await page.screenshot({ path: info.outputPath("short-zikr-surah.png") });
 });
 

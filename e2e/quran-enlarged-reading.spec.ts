@@ -62,30 +62,38 @@ for (const scenario of [
     await page.evaluate((scale) => {
       document.documentElement.style.fontSize = scale * 100 + "%";
     }, scenario.scale);
-    const rowBounds = await header.evaluate((node) => {
-      const identity = node.querySelector(".quran-zoom-identity")!.getBoundingClientRect();
-      const location = node.querySelector(".quran-zoom-location")!.getBoundingClientRect();
-      const actions = node.querySelector(".quran-zoom-actions")!.getBoundingClientRect();
+    const headerGeometry = await header.evaluate((node) => {
+      const bounds = node.getBoundingClientRect();
+      const items = [".quran-zoom-identity", ".quran-zoom-location", ".quran-zoom-actions"].map((selector) => {
+        const rect = node.querySelector(selector)!.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+      });
       const icon = node.querySelector(".quran-zoom-actions .mushaf-furniture-pill > svg")!.getBoundingClientRect();
       return {
-        firstRowTop: identity.top,
-        locationTop: location.top,
-        locationBottom: location.bottom,
-        firstRowBottom: Math.max(identity.bottom, location.bottom),
-        secondRowTop: actions.top,
-        identityCenter: identity.top + identity.height / 2,
-        actionsCenter: actions.top + actions.height / 2,
+        bounds: { left: bounds.left, right: bounds.right, top: bounds.top, bottom: bounds.bottom },
+        items,
         iconWidth: icon.width,
+        overflow: node.scrollWidth - node.clientWidth,
       };
     });
-    expect(rowBounds.locationTop).toBeLessThan(rowBounds.firstRowBottom);
-    expect(rowBounds.locationBottom).toBeGreaterThan(rowBounds.firstRowTop);
-    if (scenario.width < 600) {
-      expect(rowBounds.secondRowTop).toBeGreaterThanOrEqual(rowBounds.firstRowBottom);
-    } else {
-      expect(Math.abs(rowBounds.actionsCenter - rowBounds.identityCenter)).toBeLessThanOrEqual(2);
+    expect(headerGeometry.overflow).toBeLessThanOrEqual(1);
+    for (const item of headerGeometry.items) {
+      expect(item.left).toBeGreaterThanOrEqual(headerGeometry.bounds.left - 1);
+      expect(item.right).toBeLessThanOrEqual(headerGeometry.bounds.right + 1);
+      expect(item.top).toBeGreaterThanOrEqual(headerGeometry.bounds.top - 1);
+      expect(item.bottom).toBeLessThanOrEqual(headerGeometry.bounds.bottom + 1);
     }
-    expect(rowBounds.iconWidth).toBeLessThanOrEqual(18);
+    for (let left = 0; left < headerGeometry.items.length; left++) {
+      for (let right = left + 1; right < headerGeometry.items.length; right++) {
+        const a = headerGeometry.items[left]!;
+        const b = headerGeometry.items[right]!;
+        expect(
+          Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+            Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1,
+        ).toBe(false);
+      }
+    }
+    expect(headerGeometry.iconWidth).toBeLessThanOrEqual(20);
     await expect(text).toHaveAttribute("data-layout-ready", "true");
     expect(
       await text

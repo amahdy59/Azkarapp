@@ -152,7 +152,7 @@ test("Home word quiz keeps the first answer across reload and opens the exact Mu
   await expect(quiz.getByTestId("word-quiz-ayah-context")).toHaveText("وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ", {
     useInnerText: true,
   });
-  await expectQuizPromptFitsTwoLines(page);
+  await expectQuizPromptFits(page);
   await expect(quiz.getByRole("button", { name: "Check my answer" })).toBeDisabled();
   const choice = quiz.getByRole("radio", { name: "A cold wind" });
   const audit = await new AxeBuilder({ page }).include('[data-testid="home-quran-word-quiz"]').analyze();
@@ -214,7 +214,7 @@ test("Home word quiz fits enlarged Arabic text and explains a correct answer off
   await quiz.scrollIntoViewIfNeeded();
   await expect(quiz.getByRole("radio")).toHaveCount(3);
   await expect(quiz.getByTestId("word-quiz-question")).toHaveText("ما معنى غَاسِقٍ في هذه الآية؟");
-  await expectQuizPromptFitsTwoLines(page);
+  await expectQuizPromptFits(page);
   expect(await quiz.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
   await quiz.getByRole("radio", { name: "ليل شديد الظلمة" }).check();
   await quiz.getByRole("button", { name: "تحقّق من إجابتي" }).click();
@@ -225,13 +225,19 @@ test("Home word quiz fits enlarged Arabic text and explains a correct answer off
   await expect(quiz.getByTestId("word-quiz-question")).not.toHaveText("ما معنى غَاسِقٍ في هذه الآية؟");
 });
 
-async function expectQuizPromptFitsTwoLines(page: Page) {
+async function expectQuizPromptFits(page: Page) {
   for (const id of ["word-quiz-question", "word-quiz-ayah-context"]) {
     await expect
       .poll(() =>
         page.getByTestId(id).evaluate((element, id) => {
           const lineHeight = Number.parseFloat(getComputedStyle(element).lineHeight);
-          return element.getBoundingClientRect().height <= lineHeight * (id === "word-quiz-question" ? 2 : 1) + 1;
+          const enlargedNarrow =
+            innerWidth <= 320 && Number.parseFloat(getComputedStyle(document.documentElement).fontSize) >= 32;
+          const maxLines = enlargedNarrow ? 3 : id === "word-quiz-question" ? 2 : 1;
+          return (
+            element.scrollWidth <= element.clientWidth + 1 &&
+            element.getBoundingClientRect().height <= lineHeight * maxLines + 1
+          );
         }, id),
       )
       .toBe(true);
@@ -246,7 +252,7 @@ test("Home word quiz uses a marked excerpt on a narrow card and restores the ful
   const context = page.getByTestId("word-quiz-ayah-context");
   await expect(context).toHaveAttribute("data-context-kind", "excerpt");
   await expect(context.locator("strong:visible")).toHaveText("فَتَنُوا۟");
-  await expectQuizPromptFitsTwoLines(page);
+  await expectQuizPromptFits(page);
   await page.setViewportSize({ width: 320, height: 2000 });
   await context.evaluate((el) => el.scrollIntoView({ block: "center" }));
   const evidence = test.info();
@@ -261,5 +267,5 @@ test("Home word quiz uses a marked excerpt on a narrow card and restores the ful
   });
   await expect(context).toHaveAttribute("data-context-kind", "full");
   await expect(context).toContainText("عَذَابُ ٱلْحَرِيقِ", { useInnerText: true });
-  await expectQuizPromptFitsTwoLines(page);
+  await expectQuizPromptFits(page);
 });

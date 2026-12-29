@@ -82,7 +82,7 @@ test("Both progress treatments honor app and OS Reduce Motion @cross-browser", a
 for (const language of ["ar", "en"] as const) {
   for (const progressStyle of ["ring", "line"] as const) {
     for (const appearance of ["midnight-solid", "light-solid", "dark-glass", "midnight-photo", "contrast", "opaque"]) {
-      test(`Home ${progressStyle} and quiet meaning keep their clearance in ${language} ${appearance} @cross-browser`, async ({
+      test(`Home ${progressStyle} and daily evidence keep their clearance in ${language} ${appearance} @cross-browser`, async ({
         page,
       }, info) => {
         // Full layout/assertion coverage is identical across engines. WebKit
@@ -345,30 +345,13 @@ for (const language of ["ar", "en"] as const) {
           ).toEqual([]);
         }
         const evidenceCard = page.getByTestId("home-daily-evidence");
-        const meaning = page.getByTestId("daily-evidence-meaning");
-        await expect(meaning).toBeVisible();
-        await expect(meaning).not.toHaveAttribute("open");
+        await expect(evidenceCard).toBeVisible();
+        await expect(evidenceCard.getByTestId("daily-evidence-meaning")).toHaveCount(0);
         await evidenceCard.scrollIntoViewIfNeeded();
         if (fullEvidence || appearance === "midnight-solid")
           await evidenceCard.screenshot({
             scale: "css",
-            path: info.outputPath(`evidence-collapsed-${language}-${appearance}.png`),
-          });
-        await meaning.locator("summary").focus();
-        await page.keyboard.press("Enter");
-        await expect(meaning).toHaveAttribute("open");
-        await expect(meaning.locator("p").first()).not.toBeEmpty();
-        const ink = await meaning.locator("summary").evaluate((node) => getComputedStyle(node).color);
-        expect(ink).toBe(
-          await meaning
-            .locator("p")
-            .first()
-            .evaluate((node) => getComputedStyle(node).color),
-        );
-        if (fullEvidence || appearance === "midnight-solid")
-          await evidenceCard.screenshot({
-            scale: "css",
-            path: info.outputPath(`meaning-${language}-${appearance}.png`),
+            path: info.outputPath(`evidence-${language}-${appearance}.png`),
           });
       });
     }

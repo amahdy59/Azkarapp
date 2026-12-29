@@ -668,7 +668,7 @@ for (const language of ["ar", "en"] as const) {
     await page.screenshot({ path: `output/playwright/reader-inline-meanings/ordinary-${language}-390.png` });
   });
 
-  test(`inline Quran word pills cover Ayat Al-Kursi and Al-Ikhlas in ${language}`, async ({ page }) => {
+  test(`Quran word help covers Ayat Al-Kursi and Al-Ikhlas in ${language}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addInitScript((selectedLanguage) => {
       localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
@@ -681,31 +681,35 @@ for (const language of ["ar", "en"] as const) {
       );
     }, language);
 
-    for (const { id, count, label } of [
-      { id: "m-hm-75", count: 3, label: "kursi" },
-      { id: "m-hm-76a", count: 4, label: "ikhlas" },
+    for (const { id, label } of [
+      { id: "m-hm-75", label: "kursi" },
+      { id: "m-hm-76a", label: "ikhlas" },
     ]) {
       const index = getAzkarForMode("morning", "complete").findIndex((zikr) => zikr.id === id);
       expect(index).toBeGreaterThanOrEqual(0);
       await page.goto(`/#/azkar/morning/${index + 1}`);
-      const inlineMeanings = page.getByTestId("inline-difficult-words");
-      await expect(inlineMeanings).toBeVisible();
+      const rareWords = page.getByRole("switch", { name: language === "ar" ? "كلمات غريبة" : "Rare words" });
+      if ((await rareWords.getAttribute("aria-checked")) === "false") await rareWords.click();
+      await expect(page.getByTestId("inline-difficult-words")).toHaveCount(0);
+      const wordHelp = page.getByTestId("quran-word-help").first();
+      await expect(wordHelp).toBeVisible();
       const counter = page.getByTestId("counter-surface");
       const countBeforeMeaning = await counter.getAttribute("aria-label");
-      await inlineMeanings.locator("summary").click();
-      await expect(inlineMeanings.getByRole("listitem")).toHaveCount(count);
+      await wordHelp.click();
+      await expect(page.getByTestId("quran-word-popover")).toBeVisible();
       await expect(counter).toHaveAttribute("aria-label", countBeforeMeaning!);
-      await inlineMeanings.scrollIntoViewIfNeeded();
+      await wordHelp.scrollIntoViewIfNeeded();
       await page.screenshot({ path: `output/playwright/reader-inline-meanings/${label}-${language}-390.png` });
+      await page.keyboard.press("Escape");
     }
     await page.setViewportSize({ width: 320, height: 700 });
     await page.evaluate(() => {
       document.documentElement.style.fontSize = "200%";
     });
-    const enlargedMeanings = page.getByTestId("inline-difficult-words");
-    await expect(enlargedMeanings.locator("summary")).toBeVisible();
+    const enlargedHelp = page.getByTestId("quran-word-help").first();
+    await expect(enlargedHelp).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    await enlargedMeanings.scrollIntoViewIfNeeded();
+    await enlargedHelp.scrollIntoViewIfNeeded();
     await page.screenshot({ path: `output/playwright/reader-inline-meanings/ikhlas-${language}-320-200.png` });
   });
 }

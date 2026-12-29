@@ -77,7 +77,7 @@ for (const language of ["ar", "en"] as const) {
       const captures = (window as unknown as { notificationCaptures: { onclick: () => void }[] }).notificationCaptures;
       captures[0]!.onclick();
     });
-    await expect(page).toHaveURL(/#\/prayer\/asr$/);
+    await expect(page).toHaveURL(/#\/prayer\/asr\?evidence=P3$/);
     await expect(page.getByTestId("prayer-moment-screen")).toHaveAttribute("data-prayer", "asr");
     await expect(page.getByTestId("prayer-open-adhkar")).toBeVisible();
     await page.screenshot({ path: info.outputPath(`asr-destination-${language}.png`) });

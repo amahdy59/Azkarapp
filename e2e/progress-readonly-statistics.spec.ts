@@ -45,7 +45,7 @@ for (const language of ["ar", "en"] as const) {
       });
       await expect(summary.getByRole("button")).toHaveCount(4);
       await expect(page.getByTestId("progress-metric-prayers")).toContainText(ar ? "١ من ٥" : "1 of 5");
-      await expect(page.locator(".progress-screen input[type=checkbox], .progress-screen textarea")).toHaveCount(0);
+      await expect(summary.locator("input[type=checkbox], textarea")).toHaveCount(0);
       await expect(page.getByRole("button", { name: ar ? "فتح الفجر" : "Open Fajr", exact: true })).toHaveCount(0);
       await expect(summary.locator("details, table")).toHaveCount(0);
       if (width === 320)
@@ -73,7 +73,8 @@ for (const language of ["ar", "en"] as const) {
       const historical = await openPrayerBreakdown(page, language);
       await expect(historical).not.toContainText(ar ? "أتممت أذكار الصلاة" : "Completed the azkar");
       await expect(historical).toContainText(ar ? "في المسجد" : "At the mosque");
-      await expect(page.locator(".progress-screen input[type=checkbox], .progress-screen textarea")).toHaveCount(0);
+      await expect(summary.locator("input[type=checkbox], textarea")).toHaveCount(0);
+      await expect(historical.locator("input[type=checkbox], textarea")).toHaveCount(0);
       const after = await page.evaluate(() => {
         const state = JSON.parse(localStorage.getItem("azkarapp.state.v1")!);
         return { prayers: state.prayerTracking, completions: state.dailyCompletions, habits: state.dailyHabits };

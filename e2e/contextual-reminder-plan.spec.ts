@@ -154,10 +154,7 @@ test("authenticated extension is cached before its first offline use @cross-brow
     const card = page.getByTestId("home-daily-evidence");
     await expect(card).toHaveAttribute("data-evidence-id", "tirmidhi:747");
     await expect(card.getByTestId("daily-evidence-source")).toHaveAttribute("href", "https://sunnah.com/tirmidhi:747");
-    const meaning = card.getByTestId("daily-evidence-meaning");
-    await meaning.locator("summary").click();
-    await expect(meaning).toHaveAttribute("open");
-    await expect(meaning.locator("p").first()).not.toBeEmpty();
+    await expect(card.getByTestId("daily-evidence-meaning")).toHaveCount(0);
     await card.getByTestId("daily-evidence-refresh").click();
     await expect(card).not.toHaveAttribute("data-evidence-id", "tirmidhi:747");
   } finally {
