@@ -1,3 +1,4 @@
+@import "./learning-type.css";
 .curriculum-screen,
 .worship-guide-scroll {
   font-family: var(--font-ui-latin);
@@ -40,7 +41,9 @@
     max(0.5rem, env(safe-area-inset-right), calc((100% - 80rem) / 2 + 2rem));
   background: color-mix(in srgb, var(--background) 92%, var(--card));
   color: var(--foreground);
-  border-block-end: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border) 82%, var(--primary));
+  border-radius: 1rem;
+  box-sizing: border-box;
 }
 .worship-navigation[data-scrolled] {
   border-block-end-color: var(--border);
@@ -119,4 +122,15 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .worship-navigation
   .worship-navigation[data-scrolled] {
     border-color: CanvasText;
   }
+}
+
+.curriculum-screen,
+.worship-guide-scroll {
+  --worship-instruction-size: var(--learning-body-en);
+  --worship-step-heading-size: var(--learning-heading);
+  --worship-recitation-size: var(--learning-recitation);
+}
+.curriculum-screen:dir(rtl),
+.worship-guide-scroll:dir(rtl) {
+  --worship-instruction-size: var(--learning-body-ar);
 }

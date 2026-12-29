@@ -14,11 +14,11 @@ export function compactDailyHadith(): Plugin {
     apply: "build",
     enforce: "post",
     transform(code, id) {
-      if (
-        !id.replaceAll("\\", "/").endsWith("/src/app/content/dailyLearning/hadithC.data.json") ||
-        !code.includes("export default")
-      )
-        return;
+      const source = id.replaceAll("\\", "/");
+      const deferred =
+        source.endsWith("/src/app/content/dailyLearning/hadithC.data.json") ||
+        source.endsWith("/src/app/learning/nawawi-benefits.review.json");
+      if (!deferred || !code.includes("export default")) return;
       return { code: dailyHadithModuleCode(JSON.parse(readFileSync(id, "utf8"))), map: null };
     },
   };

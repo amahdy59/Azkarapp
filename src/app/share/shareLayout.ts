@@ -51,6 +51,7 @@ export function formatShareNumber(value: number, language: AppLanguage = "ar"): 
 }
 
 export interface ShareSection {
+  compactText?: boolean;
   key: "arabic" | "translation" | "wordMeanings" | "transliteration" | "benefit" | "source" | "reading";
   text: string;
   direction: "rtl" | "ltr";
@@ -58,6 +59,8 @@ export interface ShareSection {
   quranRendering?: QuranGlyphRendering;
 }
 export interface ShareItem {
+  /** Restrained type for learning cards; pagination still preserves the complete text. */
+  compactText?: boolean;
   id: string;
   canonicalKey?: string;
   quranRendering?: QuranGlyphRendering;
@@ -203,6 +206,7 @@ export function getShareSections(item: ShareItem, options: ShareContentOptions =
         {
           key: "arabic",
           text: item.arabicText,
+          compactText: item.compactText,
           direction: item.quranText ? "rtl" : (item.textDirection ?? "rtl"),
           ...(item.quranText ? { quranText: true, quranRendering: item.quranRendering } : {}),
         },
@@ -425,11 +429,13 @@ export function measureShareSection(
   }
   const fontSize =
     section.key === "arabic"
-      ? single
-        ? compact
-          ? 52
-          : 64
-        : 52
+      ? section.compactText
+        ? 52
+        : single
+          ? compact
+            ? 52
+            : 64
+          : 52
       : primary
         ? 52
         : section.key === "source"

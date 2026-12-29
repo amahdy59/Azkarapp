@@ -1,4 +1,4 @@
-import { learningT } from "../i18n/learning";
+import { learningContextT } from "../i18n/learningContext";
 import type { AppLanguage } from "../types";
 import type { LearningLanguage } from "../learning/types";
 
@@ -14,7 +14,7 @@ export function LearningReadingContext({
 }) {
   return (
     <div className="learn-reading-section-context" data-reading-section-context="">
-      <p>{learningT(language, "readingContext")}</p>
+      <p>{learningContextT(language)}</p>
       <h2 lang={contentLanguage} dir={contentLanguage === "ar" ? "rtl" : "ltr"}>
         {title}
       </h2>

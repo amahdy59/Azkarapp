@@ -1,3 +1,4 @@
+@import "../components/learning-type.css";
 .nawawi-shell {
   --nawawi-rule: var(--border);
   --nawawi-tint: var(--muted);
@@ -1650,4 +1651,91 @@
   .nawawi-transport
   > :not(.audio-primary-play, .nawawi-player-disclosure, .nawawi-close-player) {
   display: none;
+}
+
+.nawawi-frame .nawawi-shell,
+.nawawi-directory-frame .nawawi-shell {
+  max-inline-size: calc(var(--learning-frame) + 24px);
+  padding-inline: 12px;
+}
+.nawawi-frame .nawawi-reading-head,
+.nawawi-directory-frame .nawawi-directory-head,
+.nawawi-frame .nawawi-lesson-navigation {
+  flex: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--learning-chrome-radius);
+  padding: 6px;
+}
+.nawawi-frame .nawawi-lesson-navigation {
+  margin-block-start: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.nawawi-lesson-navigation button {
+  padding: 0.375rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.nawawi-reader .nawawi-passage {
+  font-family: var(--font-zikr);
+  font-size: calc(var(--learning-reading-ar) * var(--nawawi-scale, 1));
+  line-height: 2;
+}
+.nawawi-reader #nawawi-text-en {
+  font-family: var(--font-ui-latin);
+  font-size: calc(var(--learning-reading-en) * var(--nawawi-scale, 1));
+  line-height: 1.8;
+}
+.nawawi-frame .nawawi-content-scroll {
+  scrollbar-gutter: auto;
+}
+
+@container (max-width: 28rem) {
+  .nawawi-tabs .nawawi-tab {
+    padding-inline: 2px;
+  }
+}
+@container (max-width: 24rem) {
+  .nawawi-tabs {
+    display: flex;
+    overflow-x: auto;
+  }
+  .nawawi-tabs .nawawi-tab {
+    flex: 1 0 auto;
+    white-space: nowrap;
+    padding-inline: 6px;
+  }
+}
+@container (max-width: 18rem) {
+  .nawawi-lesson-navigation button {
+    padding: 4px;
+    gap: 4px;
+    flex-direction: column;
+    font-size: 0.75rem;
+  }
+  .nawawi-reading-head .nawawi-title-lines > * {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  .nawawi-reading-head[data-language="en"] .nawawi-title-lines > b,
+  .nawawi-reading-head[data-language="ar"] .nawawi-title-lines > span {
+    display: none;
+  }
+  .nawawi-frame .nawawi-lesson-navigation {
+    margin-block-start: 16px;
+  }
+}
+@media (max-height: 30rem) {
+  .nawawi-reader {
+    gap: 4px;
+  }
+  .nawawi-reader .nawawi-title-lines > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .nawawi-tabs .nawawi-tab {
+    min-height: 44px;
+  }
 }

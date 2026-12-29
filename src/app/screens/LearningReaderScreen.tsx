@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/no-noninteractive-tabindex -- The named reading scroll region must be keyboard reachable. */
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowPrevious, ChevronNext, ChevronPrevious, Download, Undo, X } from "../components/icons";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { progressFillStyle } from "../components/progressFillStyle";
@@ -14,7 +14,7 @@ import { LearningReadingContext } from "../components/LearningReadingContext";
 import { LearningContent } from "../components/LearningContent";
 import { LearningEndnotes } from "../components/LearningEndnotes";
 import { planLearningEndnotes } from "../learning/readingEndnotes";
-import { UmrahReaderGuide, UmrahReaderDiagram, UmrahReaderReferences } from "../components/UmrahReaderGuide";
+import { UmrahReaderDiagram, UmrahReaderReferences } from "../components/UmrahReaderGuide";
 import { LearningSourceNotes } from "../components/LearningSourceNotes";
 import { learningSourceNotes } from "../learning/sourceNotes";
 import { applyLearningReadingCorrections } from "../learning/readingCorrections";
@@ -52,11 +52,16 @@ import {
 } from "../learning/readingNavigation";
 import { learningTargetPage } from "../learning/learningTargetPage";
 import { findReadingPageIndex, planLearningPages } from "../learning/readingPages";
+import { passageShareItem } from "../learning/passageShare";
 import type { LearningPassageActionItem } from "../learning/readingPassages";
 import { routeToHash } from "../routing";
 import type { AppLanguage, TextSizeOption, ThemeMode } from "../types";
 import type { LearningNode, LearningPack, LearningResource, LearningResourceId, PdfEdition } from "../learning/types";
 import "./learn.css";
+
+const PassageShareStudio = lazy(() =>
+  import("../components/CollectionShareModal").then((module) => ({ default: module.CollectionShareModal })),
+);
 
 const emptyBookmarks: string[] = [];
 const emptyPassageBookmarks: LearningPassageBookmark[] = [];
@@ -672,20 +677,8 @@ function AvailableLearningReader({
     [language, showToast],
   );
 
-  const handleSharePassage = useCallback(
-    async (passage: LearningPassageActionItem) => {
-      if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-        try {
-          await navigator.share({ title: passage.title, text: passage.copyText });
-          return;
-        } catch (err) {
-          if (err instanceof DOMException && err.name === "AbortError") return;
-        }
-      }
-      await handleCopyPassage(passage);
-    },
-    [handleCopyPassage],
-  );
+  const [sharePassage, setSharePassage] = useState<LearningPassageActionItem | null>(null);
+  const handleSharePassage = useCallback((passage: LearningPassageActionItem) => setSharePassage(passage), []);
 
   const updatePrefs = (patch: Partial<LearningReaderPreferences>) => {
     setReadingTarget(null);
@@ -796,17 +789,6 @@ function AvailableLearningReader({
 
       <div className="learn-reading-layout">
         <div className="learn-reading-main" ref={canvas}>
-          {unit && resource.id === "dalil-al-mutamir-full" && (
-            <div className="learn-reading-context">
-              <UmrahReaderGuide
-                page={activeSourcePage}
-                language={resource.language}
-                linkFor={linkFor}
-                onNavigate={go}
-              />
-            </div>
-          )}
-
           {!pack && (
             <div className="space-y-4 overflow-y-auto p-6" role={error ? "alert" : "status"}>
               <p>{learningT(language, error ? "loadError" : "loading")}</p>
@@ -1344,6 +1326,22 @@ function AvailableLearningReader({
         onClose={() => setCounterPassage(null)}
         onOpenMasbaha={onOpenMasbaha}
       />
+      {sharePassage && (
+        <Suspense fallback={null}>
+          <PassageShareStudio
+            open
+            onClose={() => setSharePassage(null)}
+            collectionTitle={resource.title}
+            language={language}
+            themeMode={themeMode}
+            items={[]}
+            single
+            contentAlignment="center"
+            shareItems={[passageShareItem(sharePassage, resource.language)]}
+            shareUrl={new URL(linkFor(sharePassage.unitId), window.location.href).href}
+          />
+        </Suspense>
+      )}
     </ScreenContainer>
   );
 }

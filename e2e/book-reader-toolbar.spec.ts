@@ -73,6 +73,12 @@ for (const variant of [
         expect(turn.y).toBeLessThan(location.y + location.height);
       }
     }
+    const frame = (await page.locator(".learn-reader-header").boundingBox())!;
+    for (const part of [".learn-reading-measure", ".learn-reader-navigation"]) {
+      const bounds = (await page.locator(part).boundingBox())!;
+      expect(Math.abs(bounds.x - frame.x)).toBeLessThanOrEqual(1);
+      expect(Math.abs(bounds.width - frame.width)).toBeLessThanOrEqual(1);
+    }
     const footerBefore = await page.locator(".learn-reader-footer").boundingBox();
     if (!variant.enlarged) {
       const dock = await reader.locator(".learn-reader-navigation").boundingBox();

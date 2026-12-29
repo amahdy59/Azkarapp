@@ -86,12 +86,12 @@ export function LearnScreen({
       <div className="learn-library-body mx-auto w-full max-w-7xl px-page">
         <Header
           title={learningT(language, "title")}
-          subtitle={learningT(language, "subtitle")}
           language={language}
           onBack={onBack}
-          elevateOnScroll={false}
-          style={{ position: "static", paddingInline: 0 }}
+          elevateOnScroll
+          pageGutters={false}
         />
+        <p className="learn-library-subtitle">{learningT(language, "subtitle")}</p>
         <nav className="learn-destinations" aria-label={learningT(language, "exploreLearn")}>
           <Button
             variant="outline"

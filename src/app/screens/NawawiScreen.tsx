@@ -36,7 +36,7 @@ import "./nawawi.css";
 import type { AppLanguage, ThemeMode } from "../types";
 import explanationEditions from "../learning/nawawi-explanation-editions.json";
 import commentary from "../learning/nawawi-commentary.review.json";
-import benefits from "../learning/nawawi-benefits.review.json";
+import benefitData from "../learning/nawawi-benefits.review.json";
 import vocabulary from "../learning/nawawi-glossary.review.json";
 import edition from "../learning/nawawi.review.json";
 
@@ -44,19 +44,28 @@ const ShareStudio = lazy(() =>
   import("../components/CollectionShareModal").then((module) => ({ default: module.CollectionShareModal })),
 );
 
-export default function NawawiScreen({
-  language,
-  direction,
-  onBack,
-  controller,
-  themeMode,
-}: {
+interface NawawiScreenProps {
   language: AppLanguage;
   direction: "rtl" | "ltr";
   onBack: () => void;
   controller: AudioController | null;
   themeMode: ThemeMode;
-}) {
+}
+
+// The production pack resolves asynchronously inside the same offline route chunk.
+export async function loadNawawiScreen() {
+  const benefits = await benefitData;
+  return { default: (props: NawawiScreenProps) => <NawawiScreen {...props} benefits={benefits} /> };
+}
+
+function NawawiScreen({
+  language,
+  direction,
+  onBack,
+  controller,
+  themeMode,
+  benefits,
+}: NawawiScreenProps & { benefits: typeof benefitData }) {
   const sections = { read: BookOpen, vocabulary: Translate, explanation: FileText, resources: ExternalLink } as const;
   type Section = keyof typeof sections;
   const [section, setSection] = useState<Section>("read");
@@ -645,18 +654,18 @@ export default function NawawiScreen({
                     </div>
                   )}
                 </section>
-                <nav className="nawawi-lesson-navigation" aria-label={nawawiT(language, "nawawi")}>
-                  <Button variant="outline" disabled={current === 0} onClick={() => open(current - 1)}>
-                    <ArrowPrevious aria-hidden="true" />
-                    {nawawiT(language, "previousShort")}
-                  </Button>
-
-                  <Button disabled={current === edition.lessons.length - 1} onClick={() => open(current + 1)}>
-                    {nawawiT(language, "nextShort")}
-                    <ArrowNext aria-hidden="true" />
-                  </Button>
-                </nav>
               </div>
+              <nav className="nawawi-lesson-navigation" aria-label={nawawiT(language, "nawawi")}>
+                <Button variant="outline" disabled={current === 0} onClick={() => open(current - 1)}>
+                  <ArrowPrevious aria-hidden="true" />
+                  {nawawiT(language, "previousShort")}
+                </Button>
+
+                <Button disabled={current === edition.lessons.length - 1} onClick={() => open(current + 1)}>
+                  {nawawiT(language, "nextShort")}
+                  <ArrowNext aria-hidden="true" />
+                </Button>
+              </nav>
             </article>
           ) : (
             renderIndex()

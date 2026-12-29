@@ -1,3 +1,5 @@
+@import "./learning-card.css";
+
 .worship-scene {
   container: worship-scene / inline-size;
   inline-size: 100%;
@@ -6,13 +8,18 @@
   display: grid;
   gap: 0.75rem;
 }
+.worship-scene > .worship-visual {
+  border-radius: var(--learning-card-radius);
+  border-color: color-mix(in srgb, var(--border) 80%, var(--primary));
+  box-shadow: 0 0.75rem 1.75rem color-mix(in srgb, var(--background) 62%, transparent);
+}
 .worship-image-frame {
   position: relative;
   inline-size: 100%;
   display: grid;
-  border-radius: 1rem;
+  border-radius: 0;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 0;
 }
 .worship-image-frame,
 .worship-scene .worship-image-wrap,
@@ -38,22 +45,25 @@ html[data-app-material-resolved="glass"]:not(.high-contrast)
   line-height: 1.55;
 }
 .worship-view-choices {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, auto);
   inline-size: 100%;
   max-inline-size: 100%;
   align-items: center;
-  gap: 0.375rem;
+  gap: 0.25rem;
   min-inline-size: 0;
   padding: 0.375rem;
   border: 1px solid var(--border-control, var(--border));
   border-radius: var(--ds-radius-small);
-  background: var(--card);
+  background: color-mix(in srgb, var(--card) 92%, var(--primary));
   color: var(--foreground);
 }
 .worship-view-identity {
-  flex: 1 1 auto;
+  grid-column: 1;
   min-inline-size: 0;
   display: grid;
+  border-radius: var(--ds-radius-small);
+  background: color-mix(in srgb, var(--background) 55%, var(--card));
 }
 .worship-view-count {
   font-size: 0.75rem;
@@ -61,6 +71,7 @@ html[data-app-material-resolved="glass"]:not(.high-contrast)
   padding-inline: 0.5rem;
 }
 .worship-view-choices > button {
+  grid-row: 1;
   flex: 0 0 44px;
   inline-size: 44px;
   min-inline-size: 44px;
@@ -70,6 +81,15 @@ html[data-app-material-resolved="glass"]:not(.high-contrast)
 .worship-view-choices > button > svg {
   inline-size: 1.125rem;
   block-size: 1.125rem;
+}
+.worship-view-choices > button:first-of-type {
+  grid-column: 2;
+}
+.worship-view-choices > button:nth-of-type(2) {
+  grid-column: 3;
+}
+.worship-view-choices > button:nth-of-type(3) {
+  grid-column: 4;
 }
 .worship-view-label {
   flex: 1 1 auto;
@@ -88,65 +108,42 @@ html[data-app-material-resolved="glass"]:not(.high-contrast)
   row-gap: 0;
 }
 .worship-visual:has(> .worship-view-choices) > .worship-image-frame {
-  border-end-start-radius: 0;
-  border-end-end-radius: 0;
+  border-radius: 0;
 }
 .worship-visual > .worship-view-choices {
-  border-start-start-radius: 0;
-  border-start-end-radius: 0;
-  border-block-start: 0;
+  border: 0;
+  border-block-start: 1px solid var(--border);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--card) 92%, var(--primary));
 }
 .worship-visual > .worship-image-caption {
-  padding-block-start: 0.625rem;
-}
-@container worship-scene (max-width: 22rem) {
-  .worship-view-choices[data-multiple] {
-    display: grid;
-    grid-template-columns: 44px 44px minmax(0, 1fr);
-  }
-  .worship-view-choices[data-multiple] > .worship-view-identity {
-    grid-column: 1 / -1;
-  }
-  .worship-view-choices[data-multiple] > button:last-child {
-    justify-self: end;
-  }
+  padding: var(--learning-card-padding);
 }
 .curriculum-instruction .worship-scene .worship-visual {
   max-inline-size: 100%;
   justify-items: center;
 }
-.curriculum-instruction .worship-image-wrap[data-portrait="true"] {
-  justify-self: center;
-  inline-size: auto;
-  max-inline-size: 100%;
-  max-block-size: min(44svh, 22rem);
-}
-.curriculum-instruction .worship-image-wrap[data-portrait="true"] img {
-  inline-size: auto;
-  max-inline-size: 100%;
-  block-size: 100%;
-  max-block-size: min(44svh, 22rem);
-  margin-inline: auto;
-}
-/* One fixed preview frame keeps choices and surrounding reading stable when views change. */
 .curriculum-instruction .worship-image-frame {
-  block-size: clamp(12rem, 30svh, 18rem);
+  display: block;
+  block-size: auto;
+  min-block-size: 0;
+  border-start-start-radius: var(--learning-card-radius);
+  border-start-end-radius: var(--learning-card-radius);
 }
-.curriculum-instruction .worship-image-frame .worship-image-wrap,
-.curriculum-instruction .worship-image-frame .worship-image-wrap img {
+.curriculum-instruction .worship-image-frame .worship-image-wrap {
   inline-size: 100%;
-  block-size: 100%;
-  max-inline-size: 100%;
-  max-block-size: none;
+  block-size: auto;
+  min-block-size: 0;
 }
-@media (min-width: 64rem) {
-  .curriculum-instruction .worship-image-frame {
-    block-size: min(34svh, 18rem);
-  }
-  .curriculum-instruction .worship-image-wrap[data-portrait="true"],
-  .curriculum-instruction .worship-image-wrap[data-portrait="true"] img {
-    max-block-size: min(50svh, 26rem);
-  }
+.curriculum-instruction .worship-image-frame .worship-image-wrap img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-inline-size: 100%;
+  object-fit: contain;
+}
+.curriculum-instruction .worship-image-frame:has(.worship-image-wrap.is-text) {
+  min-block-size: 12rem;
 }
 .worship-lightbox-body {
   display: grid;
@@ -158,4 +155,61 @@ html[data-app-material-resolved="glass"]:not(.high-contrast)
   line-height: 1.6;
   color: var(--muted-foreground);
   text-align: center;
+}
+
+.worship-view-choices {
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+}
+.worship-view-identity {
+  flex-basis: auto;
+}
+.worship-view-choices > button {
+  border-radius: var(--ds-radius-small);
+}
+
+.worship-view-choices[data-multiple] {
+  grid-template-columns: minmax(0, 1fr) auto repeat(3, 44px);
+}
+.worship-view-choices[data-multiple] > .worship-view-count {
+  grid-column: 2;
+  grid-row: 1;
+  font-variant-numeric: tabular-nums;
+  padding: 0.25rem;
+}
+.worship-view-choices[data-multiple] > button:first-of-type {
+  grid-column: 3;
+}
+.worship-view-choices[data-multiple] > button:nth-of-type(2) {
+  grid-column: 4;
+}
+.worship-view-choices[data-multiple] > button:nth-of-type(3) {
+  grid-column: 5;
+}
+@container worship-scene (max-width: 24rem) {
+  .worship-view-choices[data-multiple] {
+    grid-template-columns: repeat(3, 44px) minmax(0, 1fr);
+  }
+  .worship-view-choices[data-multiple] > .worship-view-identity {
+    grid-column: 1 / -1;
+  }
+  .worship-view-choices[data-multiple] > button {
+    grid-row: 2;
+  }
+  .worship-view-choices[data-multiple] > button:first-of-type {
+    grid-column: 1;
+  }
+  .worship-view-choices[data-multiple] > button:nth-of-type(2) {
+    grid-column: 2;
+  }
+  .worship-view-choices[data-multiple] > button:nth-of-type(3) {
+    grid-column: 3;
+  }
+  .worship-view-choices[data-multiple] > .worship-view-count {
+    grid-column: 4;
+    grid-row: 2;
+    justify-self: end;
+    overflow-wrap: anywhere;
+  }
 }

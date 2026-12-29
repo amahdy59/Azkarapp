@@ -6,11 +6,13 @@ import { LearningDiagram } from "./LearningDiagram";
 import { BookSectionOrnament } from "./BookSectionOrnament";
 import { BookCoverBackground } from "./BookCoverBackground";
 import { planReadingCallouts } from "../learning/readingCallouts";
+import { learningNodeText } from "../learning/readingPages";
 import { splitInlineReference, type LearningEndnote } from "../learning/readingEndnotes";
 import { extractPassageMeta, type LearningPassageActionItem } from "../learning/readingPassages";
 import { learningT } from "../i18n/learning";
 import { formatNumerals } from "../formatting";
 import type { AppLanguage } from "../types";
+import { IslamicContentCard } from "./IslamicContentCard";
 import reviewStyles from "./umrah-learning.css?inline";
 
 function normalizeSearchChar(ch: string): string {
@@ -136,7 +138,7 @@ export function LearningContent({
       </button>
     ) : null;
   };
-  const render = (node: LearningNode, key: number | string, topLevelPassage = false): ReactNode => {
+  const render = (node: LearningNode, key: number | string, topLevelPassage = false, listItem = false): ReactNode => {
     if (typeof node === "string") {
       const parts = splitInlineReference(node);
       const q = searchQuery?.trim() || "";
@@ -153,9 +155,9 @@ export function LearningContent({
         node
       );
     }
-    const children = (
+    const renderChildren = (parts = node.children) => (
       <>
-        {renderGroup(node.children)}
+        {renderGroup(parts)}
         {embedsMarker(node) && renderMarker(node)}
       </>
     );
@@ -171,7 +173,7 @@ export function LearningContent({
           description={node.alt!}
           language={node.lang}
         >
-          {children}
+          {renderChildren()}
         </LearningDiagram>
       );
     if (node.tag === "illustration") return <UmrahStageArtwork key={key} stage={node.artwork!} />;
@@ -194,10 +196,10 @@ export function LearningContent({
             onNavigate(node.target!);
           }}
         >
-          {children}
+          {renderChildren()}
         </a>
       ) : (
-        <span key={key}>{children}</span>
+        <span key={key}>{renderChildren()}</span>
       );
     const passageMeta =
       topLevelPassage &&
@@ -276,19 +278,36 @@ export function LearningContent({
         </div>
       ) : null;
 
-    const element = createElement(
-      node.tag,
-      {
-        key,
-        className,
-        lang: node.lang,
-        dir: node.dir,
-        scope: node.scope,
-        hidden: repeatedItemLabels?.has(node) || undefined,
-        "data-item-number": itemNumber || undefined,
-        ...(node.tag === "aside" ? { role: "note" } : {}),
-        ...(node.tag === "ol" && node.className === "steps" ? { role: "list" } : {}),
-      },
+    const last = node.children.findLast((child) => typeof child !== "string" || child.trim());
+    const compactSource =
+      actionBar &&
+      node.className === "panel" &&
+      node.tag === "div" &&
+      typeof last === "object" &&
+      last.className === "meta" &&
+      ["div", "p", "span"].includes(last.tag) &&
+      learningNodeText(last).trim().length <= 40
+        ? last
+        : undefined;
+    const children = renderChildren(compactSource ? node.children.filter((part) => part !== compactSource) : undefined);
+    const isContentCard =
+      !coverBookId &&
+      topLevelPassage &&
+      node.className === "panel" &&
+      ["article", "blockquote", "div", "figure", "section"].includes(node.tag);
+    const elementProps = {
+      key,
+      className,
+      lang: node.lang,
+      dir: node.dir,
+      scope: node.scope,
+      hidden: repeatedItemLabels?.has(node) || undefined,
+      "data-item-number": itemNumber || undefined,
+      ...(listItem ? { role: "listitem" } : {}),
+      ...(node.tag === "aside" ? { role: "note" } : {}),
+      ...(node.tag === "ol" && node.className === "steps" ? { role: "list" } : {}),
+    };
+    const elementContent =
       node.tag === "br" ? undefined : node.tag === "h2" ? (
         <>
           <BookSectionOrnament />
@@ -297,31 +316,125 @@ export function LearningContent({
       ) : actionBar ? (
         <>
           {children}
-          {node.tag === "dl" ? <dd className="learn-passage-actions-item">{actionBar}</dd> : actionBar}
+          {compactSource ? (
+            <div className="learn-passage-footer">
+              {renderGroup([compactSource])}
+              {actionBar}
+            </div>
+          ) : node.tag === "dl" ? (
+            <dd className="learn-passage-actions-item">{actionBar}</dd>
+          ) : (
+            actionBar
+          )}
         </>
       ) : (
         children
-      ),
+      );
+    const element = isContentCard ? (
+      <IslamicContentCard
+        {...elementProps}
+        as={node.tag as "article" | "blockquote" | "div" | "figure" | "section"}
+        variant="compact"
+      >
+        {elementContent}
+      </IslamicContentCard>
+    ) : (
+      createElement(node.tag, elementProps, elementContent)
     );
     return element;
   };
-  const renderGroup = (group: LearningNode[], topLevel = false): ReactNode[] =>
-    group.flatMap((node, key) => {
-      if (endnotes?.omitted.has(node) || (typeof node !== "string" && moved.has(node))) return [];
-      const adjacent = callouts.filter(({ anchor }) => anchor === node);
-      const isStructuralWrapper =
-        typeof node !== "string" && node.tag === "div" && (!node.className || node.className === "text");
-      return [
-        ...adjacent.filter(({ before }) => before).map(({ note }, index) => render(note, `before-${key}-${index}`)),
-        isStructuralWrapper ? (
-          <Fragment key={key}>{renderGroup(node.children, topLevel)}</Fragment>
-        ) : (
-          render(node, key, topLevel)
-        ),
-        ...(!embedsMarker(node) ? [renderMarker(node, `endnote-${key}`)] : []),
-        ...adjacent.filter(({ before }) => !before).map(({ note }, index) => render(note, `after-${key}-${index}`)),
-      ];
+  const renderGroupNode = (node: LearningNode, key: number, topLevel: boolean): ReactNode[] => {
+    if (endnotes?.omitted.has(node) || (typeof node !== "string" && moved.has(node))) return [];
+    const adjacent = callouts.filter(({ anchor }) => anchor === node);
+    const isStructuralWrapper =
+      typeof node !== "string" && node.tag === "div" && (!node.className || node.className === "text");
+    return [
+      ...adjacent.filter(({ before }) => before).map(({ note }, index) => render(note, `before-${key}-${index}`)),
+      isStructuralWrapper ? (
+        <Fragment key={key}>{renderGroup(node.children, topLevel)}</Fragment>
+      ) : (
+        render(node, key, topLevel)
+      ),
+      ...(!embedsMarker(node) ? [renderMarker(node, `endnote-${key}`)] : []),
+      ...adjacent.filter(({ before }) => !before).map(({ note }, index) => render(note, `after-${key}-${index}`)),
+    ];
+  };
+  const isNumberedPanel = (node: LearningNode) =>
+    typeof node !== "string" &&
+    node.tag === "div" &&
+    node.className === "panel" &&
+    node.children.some(
+      (child) =>
+        typeof child !== "string" &&
+        child.className === "metadata" &&
+        /^(?:Item\s+)?[0-9٠-٩]+$/u.test(learningNodeText(child).trim()),
+    );
+  const isNumberedSourceRow = (node: LearningNode) =>
+    typeof node !== "string" &&
+    node.tag === "div" &&
+    node.children.some(
+      (child) =>
+        typeof child !== "string" &&
+        child.tag === "span" &&
+        child.className === "number" &&
+        /^[0-9٠-٩]+$/u.test(learningNodeText(child).trim()),
+    );
+  const renderGroup = (group: LearningNode[], topLevel = false): ReactNode[] => {
+    if (!topLevel) {
+      const output: ReactNode[] = [];
+      let numbered: { row: LearningNode; key: number }[] = [];
+      const flushNumbered = () => {
+        if (numbered.length >= 2) {
+          output.push(
+            <ol key={`numbered-source-${numbered[0]!.key}`} className="learn-numbered-source-list">
+              {numbered.map(({ row, key }) => (
+                <li key={key}>{typeof row !== "string" ? renderGroup(row.children) : null}</li>
+              ))}
+            </ol>,
+          );
+        } else {
+          numbered.forEach(({ row, key }) => output.push(...renderGroupNode(row, key, false)));
+        }
+        numbered = [];
+      };
+      group.forEach((node, key) => {
+        if (isNumberedSourceRow(node) && !callouts.some(({ anchor }) => anchor === node)) {
+          numbered.push({ row: node, key });
+        } else if (typeof node === "string" && !node.trim() && numbered.length) {
+          // Source whitespace separates rows but has no spoken or visual meaning.
+        } else {
+          flushNumbered();
+          output.push(...renderGroupNode(node, key, false));
+        }
+      });
+      flushNumbered();
+      return output;
+    }
+    const output: ReactNode[] = [];
+    let numbered: LearningNode[] = [];
+    const flushNumbered = () => {
+      if (!numbered.length) return;
+      const items = numbered;
+      numbered = [];
+      output.push(
+        <div key={`numbered-list-${output.length}`} className="learn-card-list" role="list">
+          {items.map((node, index) => render(node, `numbered-${index}`, true, true))}
+        </div>,
+      );
+    };
+    group.forEach((node, key) => {
+      const eligible =
+        (isNumberedPanel(node) && typeof node !== "string" && !callouts.some(({ anchor }) => anchor === node)) ||
+        (numbered.length > 0 && typeof node === "string" && !node.trim());
+      if (eligible) numbered.push(node);
+      else {
+        flushNumbered();
+        output.push(...renderGroupNode(node, key, topLevel));
+      }
     });
+    flushNumbered();
+    return output;
+  };
   return (
     <>
       {includeStyles && <style>{reviewStyles}</style>}

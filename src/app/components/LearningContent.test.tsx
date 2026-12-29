@@ -58,6 +58,71 @@ describe("book chapter presentation", () => {
     expect(container.querySelector(".learn-panel")?.textContent).toBe("٤٨Exact Arabic reading.");
     expect(screen.getByText("[Source reference]")).not.toHaveAttribute("data-item-number");
   });
+  it("exposes consecutive numbered passages as one semantic list", () => {
+    render(
+      <LearningContent
+        nodes={[
+          {
+            tag: "div",
+            className: "panel",
+            children: [
+              { tag: "div", className: "metadata", children: ["١"] },
+              { tag: "p", children: ["First exact passage"] },
+            ],
+          },
+          {
+            tag: "div",
+            className: "panel",
+            children: [
+              { tag: "div", className: "metadata", children: ["٢"] },
+              { tag: "p", children: ["Second exact passage"] },
+            ],
+          },
+        ]}
+        images={{}}
+        linkFor={(id) => id}
+        onNavigate={() => {}}
+      />,
+    );
+    const list = screen.getByRole("list");
+    expect(list).toHaveClass("learn-card-list");
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+  });
+  it("keeps source numbered rows as a readable list without rewriting their labels or text", () => {
+    const { container } = render(
+      <LearningContent
+        nodes={[
+          {
+            tag: "div",
+            className: "panel",
+            children: [
+              { tag: "h3", children: ["Exact source heading"] },
+              ...["١", "٢", "٣"].map((number) => ({
+                tag: "div" as const,
+                children: [
+                  { tag: "span" as const, className: "number", children: [number] },
+                  " ",
+                  { tag: "span" as const, className: "text", children: [`Exact source row ${number}`] },
+                ],
+              })),
+              { tag: "div", className: "meta", children: ["Exact source reference"] },
+            ],
+          },
+        ]}
+        images={{}}
+        linkFor={(id) => id}
+        onNavigate={() => {}}
+      />,
+    );
+    const list = screen.getByRole("list");
+    expect(list.tagName).toBe("OL");
+    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+    expect(list).toHaveTextContent("١ Exact source row ١");
+    expect(list).toHaveTextContent("٣ Exact source row ٣");
+    expect(container.querySelector(".learn-panel > h3")).toHaveTextContent("Exact source heading");
+    expect(container.querySelector(".learn-panel > .learn-meta")).toHaveTextContent("Exact source reference");
+    expect(container.querySelector('[role="listitem"]:not(li)')).toBeNull();
+  });
   it("retains Umrah source geometry and reading styles in an ordinary production build", () => {
     vi.stubEnv("DEV", false);
     vi.stubGlobal("__LEARNING_REVIEW__", false);

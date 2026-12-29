@@ -169,7 +169,9 @@ const WorshipGuideScreen = retryableScreen(() =>
     import("./screens/WorshipGuideScreen"),
   ]).then(([, module]) => ({ default: module.WorshipGuideScreen })),
 );
-const NawawiScreen = retryableScreen(() => import("./screens/NawawiScreen"));
+const NawawiScreen = retryableScreen(() =>
+  import("./screens/NawawiScreen").then(({ loadNawawiScreen }) => loadNawawiScreen()),
+);
 const LearningReaderScreen = retryableScreen(() =>
   import("./screens/LearningReaderScreen").then((module) => ({ default: module.LearningReaderScreen })),
 );
@@ -2337,6 +2339,7 @@ function AppContent({
                   onOpenMore={() => push("more")}
                   onOpenQibla={showQiblaShortcut ? utilityNavigation.onOpenQibla : undefined}
                   onOpenMasbaha={utilityNavigation.onOpenMasbaha}
+                  onOpenDailyHadith={() => push("daily_hadith")}
                   onOpenLearn={() => push("learn")}
                   onOpenLearningResource={navigateLearningResource}
                   prayerTracking={prayerTracking}
@@ -2370,16 +2373,18 @@ function AppContent({
                   direction={layoutDirection}
                   onBack={() => push("more")}
                   onOpenNawawi={() => push("nawawi")}
-                  onOpenDailyHadith={() => {
-                    window.history.pushState({ view: "daily_hadith" }, "", "#/learn/daily-hadith");
-                    setView("daily_hadith");
-                  }}
+                  onOpenDailyHadith={() => push("daily_hadith")}
                   onOpenResource={navigateLearningResource}
                   onOpenGuide={navigateWorshipGuide}
                 />
               )}
               {view === "daily_hadith" && (
-                <DailyHadithScreen language={selectedLang} direction={layoutDirection} onBack={() => push("learn")} />
+                <DailyHadithScreen
+                  textSize={textSize}
+                  language={selectedLang}
+                  direction={layoutDirection}
+                  onBack={backLearningResource}
+                />
               )}
               {view === "nawawi" && (
                 <NawawiScreen
