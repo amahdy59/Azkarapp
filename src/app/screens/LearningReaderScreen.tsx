@@ -1125,7 +1125,13 @@ function AvailableLearningReader({
                       )}
                     </button>
                     <div className="learn-source-notes-slot">
-                      <LearningSourceNotes key={activePageUnitIds.join(",")} notes={activeNotes} language={language}>
+                      <LearningSourceNotes
+                        key={activePageUnitIds.join(",")}
+                        notes={activeNotes}
+                        language={language}
+                        sourceUnits={activePageUnitIds}
+                        sourcePage={activeSourcePage}
+                      >
                         {resource.id === "dalil-al-mutamir-full" ? (
                           <UmrahReaderReferences
                             page={visibleUnit?.sourcePage || activeSourcePage}

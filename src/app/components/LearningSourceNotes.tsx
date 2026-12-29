@@ -10,10 +10,14 @@ import type { AppLanguage } from "../types";
 export function LearningSourceNotes({
   notes,
   language,
+  sourceUnits,
+  sourcePage,
   children,
 }: {
   notes: readonly LearningSourceNote[];
   language: AppLanguage;
+  sourceUnits?: readonly string[];
+  sourcePage?: number;
   children?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -25,6 +29,8 @@ export function LearningSourceNotes({
         size="icon"
         aria-label={learningT(language, "sourceNotes")}
         aria-haspopup="dialog"
+        data-source-units={sourceUnits?.join(",")}
+        data-source-page={sourcePage !== undefined ? String(sourcePage) : undefined}
         onClick={() => setOpen(true)}
       >
         <Info aria-hidden="true" />
@@ -47,6 +53,8 @@ export function LearningSourceNotes({
         <aside
           role="note"
           className="learn-source-notes"
+          data-source-units={sourceUnits?.join(",")}
+          data-source-page={sourcePage !== undefined ? String(sourcePage) : undefined}
           lang={language}
           dir={language === "ar" ? "rtl" : "ltr"}
           aria-label={learningT(language, "sourceNotes")}

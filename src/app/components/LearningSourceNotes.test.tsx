@@ -5,7 +5,11 @@ import data from "../learning/sourceNotes.json";
 
 it("shows the sourced correction and links with accessible bilingual context", () => {
   const note = data.find((entry) => entry.id === "wird-distress-greatness")!;
-  const { rerender } = render(<LearningSourceNotes notes={[note]} language="ar" />);
+  const { rerender } = render(
+    <LearningSourceNotes notes={[note]} language="ar" sourceUnits={["p-16", "p-17"]} sourcePage={16} />,
+  );
+  expect(screen.getByRole("button", { name: "توضيح النص والمصدر" })).toHaveAttribute("data-source-units", "p-16,p-17");
+  expect(screen.getByRole("button", { name: "توضيح النص والمصدر" })).toHaveAttribute("data-source-page", "16");
   expect(screen.queryByRole("note")).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "توضيح النص والمصدر" }));
   const aside = screen.getByRole("note", { name: "توضيح النص والمصدر" });
