@@ -2,11 +2,14 @@ import bindings from "./readingBoundaryBindings.json";
 import type { LearningNode, LearningPack } from "./types";
 
 const text = (node: LearningNode): string => (typeof node === "string" ? node : node.children.map(text).join(""));
+const bindingByKey = new Map(bindings.map((binding) => [`${binding.language}:${binding.unitId}`, binding] as const));
+
+const bindingFor = (language: "ar" | "en", unitId: string) => bindingByKey.get(`${language}:${unitId}`);
 
 /** Exact source-compared introduction boundaries. Changed anchors keep the original layout. */
 export function reviewedPanelGroups(pack: LearningPack, unitId: string, panel: Exclude<LearningNode, string>) {
   if (pack.resourceId !== "al-wird-an-nabawi" || pack.language !== "ar") return undefined;
-  const binding = bindings.find((entry) => entry.unitId === unitId && entry.language === "ar");
+  const binding = bindingFor("ar", unitId);
   if (!binding) return undefined;
   const body = panel.children.find(
     (node): node is Exclude<LearningNode, string> => typeof node !== "string" && node.className === "text",
@@ -31,7 +34,7 @@ export function reviewedPanelGroups(pack: LearningPack, unitId: string, panel: E
 /** English source sections keep their original Arabic/translation pairs and references intact. */
 export function reviewedUnitBoundary(pack: LearningPack, unitId: string) {
   if (pack.resourceId !== "al-wird-an-nabawi" || pack.language !== "en") return undefined;
-  const binding = bindings.find((entry) => entry.unitId === unitId && entry.language === "en");
+  const binding = bindingFor("en", unitId);
   const nodes = pack.units.find((unit) => unit.id === unitId)?.nodes;
   if (
     !binding ||
