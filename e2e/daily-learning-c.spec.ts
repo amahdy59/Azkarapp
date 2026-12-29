@@ -40,6 +40,12 @@ for (const variant of [
     const dialog = page.getByRole("dialog", { name: variant.language === "ar" ? "حديث اليوم" : "Today’s hadith" });
     const reading = dialog.getByTestId("daily-hadith-reading");
     await expect(reading).toBeVisible();
+    if (variant.enlarged) {
+      const titleSize = await reading.locator(".daily-reading-title").evaluate((element) =>
+        Number.parseFloat(getComputedStyle(element).fontSize),
+      );
+      expect(titleSize).toBeLessThanOrEqual(30);
+    }
     await expect(
       reading.getByRole("region", { name: variant.language === "ar" ? "نص الحديث بالعربية" : "Arabic narration" }),
     ).toHaveText(pack.items[0]!.ar.hadeeth);

@@ -55,7 +55,12 @@ export function DailyHadithReading({ language, target }: { language: AppLanguage
           <p className="daily-reading-eyebrow">
             {copy(language, item.collection)} · <bdi>{item.number}</bdi>
           </p>
-          <h3 id={`${id}-title`} className="text-lg font-bold" lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
+          <h3
+            id={`${id}-title`}
+            className="daily-reading-title text-lg font-bold"
+            lang={language}
+            dir={language === "ar" ? "rtl" : "ltr"}
+          >
             {item[language].title}
           </h3>
         </div>
