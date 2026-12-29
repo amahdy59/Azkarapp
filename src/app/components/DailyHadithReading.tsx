@@ -60,7 +60,10 @@ export function DailyHadithReading({ language, target }: { language: AppLanguage
           </h3>
         </div>
       </header>
-      <p className="daily-reading-badge">{item[language].grade}</p>
+      <div className="daily-reading-assessment" data-grade-authority={item.gradeAuthority}>
+        <p className="daily-reading-badge">{item[language].grade}</p>
+        <span className="daily-reading-assessment-source">{copy(language, "assessment")}</span>
+      </div>
       <section className="daily-reading-quotation" aria-label={copy(language, "original")}>
         <p className="zikr-text whitespace-pre-line leading-relaxed" lang="ar" dir="rtl">
           {item.ar.hadeeth}
