@@ -204,6 +204,7 @@ export function HomeScreen({
   onOpenQibla,
   onOpenMasbaha,
   onOpenLearn,
+  onOpenDailyHadith,
   onOpenLearningResource,
   onContinueKhatmah,
   quranReadingPosition,
@@ -256,6 +257,7 @@ export function HomeScreen({
   onOpenQibla?: () => void;
   onOpenMasbaha?: () => void;
   onOpenLearn?: () => void;
+  onOpenDailyHadith?: () => void;
   onOpenLearningResource?: (id: LearningResourceId, unitId?: string, contentLanguage?: LearningLanguage) => void;
   prayerTracking?: readonly PrayerTrackingRecord[];
   /* Widened to PrayerTrackingWrite because the prayer panel records where a
@@ -1039,7 +1041,7 @@ export function HomeScreen({
                   {onOpenQuizAyah && (
                     <div className="min-w-0 md:col-span-2">
                       <Suspense fallback={null}>
-                        <DailyLearningSection language={language} />
+                        <DailyLearningSection language={language} onOpenPage={onOpenDailyHadith} />
                       </Suspense>
                       <Suspense fallback={null}>
                         <HomeQuranWordQuiz

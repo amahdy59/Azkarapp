@@ -160,13 +160,18 @@ const MoreScreen = retryableScreen(() =>
 const LearnScreen = retryableScreen(() =>
   import("./screens/LearnScreen").then((module) => ({ default: module.LearnScreen })),
 );
+const DailyHadithScreen = retryableScreen(() =>
+  import("./screens/DailyHadithScreen").then((module) => ({ default: module.DailyHadithScreen })),
+);
 const WorshipGuideScreen = retryableScreen(() =>
   Promise.all([
     import("./learning/worshipRuntimeData").then((module) => module.loadWorshipRuntimeData()),
     import("./screens/WorshipGuideScreen"),
   ]).then(([, module]) => ({ default: module.WorshipGuideScreen })),
 );
-const NawawiScreen = retryableScreen(() => import("./screens/NawawiScreen"));
+const NawawiScreen = retryableScreen(() =>
+  import("./screens/NawawiScreen").then(({ loadNawawiScreen }) => loadNawawiScreen()),
+);
 const LearningReaderScreen = retryableScreen(() =>
   import("./screens/LearningReaderScreen").then((module) => ({ default: module.LearningReaderScreen })),
 );
@@ -2334,6 +2339,7 @@ function AppContent({
                   onOpenMore={() => push("more")}
                   onOpenQibla={showQiblaShortcut ? utilityNavigation.onOpenQibla : undefined}
                   onOpenMasbaha={utilityNavigation.onOpenMasbaha}
+                  onOpenDailyHadith={() => push("daily_hadith")}
                   onOpenLearn={() => push("learn")}
                   onOpenLearningResource={navigateLearningResource}
                   prayerTracking={prayerTracking}
@@ -2367,8 +2373,17 @@ function AppContent({
                   direction={layoutDirection}
                   onBack={() => push("more")}
                   onOpenNawawi={() => push("nawawi")}
+                  onOpenDailyHadith={() => push("daily_hadith")}
                   onOpenResource={navigateLearningResource}
                   onOpenGuide={navigateWorshipGuide}
+                />
+              )}
+              {view === "daily_hadith" && (
+                <DailyHadithScreen
+                  textSize={textSize}
+                  language={selectedLang}
+                  direction={layoutDirection}
+                  onBack={backLearningResource}
                 />
               )}
               {view === "nawawi" && (

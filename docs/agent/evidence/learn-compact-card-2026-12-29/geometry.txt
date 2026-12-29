@@ -1,0 +1,7 @@
+Live preview: http://127.0.0.1:5187/
+
+Manual Playwright smoke against the isolated Vite worktree:
+book: data-content-card=compact, border-radius=14px, overflow=visible
+hadith: data-content-card=reading, border-radius=14px, overflow=visible
+wudu: data-content-card=media, border-radius=14px, overflow=hidden
+salat: data-content-card=media, border-radius=14px, overflow=hidden

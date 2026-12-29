@@ -58,6 +58,9 @@ describe("reader enhancements and interactive components", () => {
         onCountPassage={onCount}
       />,
     );
+    const actions = screen.getByRole("group", { name: /Al-Mukhtar/u });
+    expect(actions).toHaveAttribute("data-source-unit", "p-16");
+    expect(actions).toHaveAttribute("data-source-page", "16");
     const savedButton = screen.getByRole("button", { name: "Saved" });
     expect(savedButton).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(savedButton);
@@ -75,6 +78,30 @@ describe("reader enhancements and interactive components", () => {
     expect(countButton).toHaveTextContent("(100)");
     fireEvent.click(countButton);
     expect(onCount).toHaveBeenCalledWith(expect.objectContaining({ suggestedCount: 100 }));
+  });
+
+  it("does not offer counting for a passage without an explicit source count", () => {
+    render(
+      <LearningContent
+        nodes={[
+          {
+            tag: "div",
+            className: "panel",
+            children: [{ tag: "p", children: ["General guidance without a repetition count."] }],
+          },
+        ]}
+        images={{}}
+        linkFor={(id) => `#${id}`}
+        onNavigate={vi.fn()}
+        bookTitle="Al-Mukhtar"
+        unitId="p-5"
+        sourcePage={5}
+        bookLanguage="ar"
+        uiLanguage="en"
+        onCountPassage={vi.fn()}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: "Count" })).not.toBeInTheDocument();
   });
 
   it("supports saved passage bookmarks and search match stepping inside LearningContents", () => {
@@ -168,6 +195,9 @@ describe("reader enhancements and interactive components", () => {
         onOpenMasbaha={onOpenMasbaha}
       />,
     );
+    const counterSheet = document.querySelector(".learn-passage-counter-sheet");
+    expect(counterSheet).toHaveAttribute("data-source-unit", "p-16");
+    expect(counterSheet).toHaveAttribute("data-source-page", "16");
     const pad = screen.getByRole("button", { name: /0 \/ 3/ });
     fireEvent.click(pad);
     fireEvent.click(pad);
@@ -237,6 +267,10 @@ describe("reader enhancements and interactive components", () => {
     const slider = screen.getByRole("slider", { name: "Jump to section or page" });
     fireEvent.change(slider, { target: { value: "1" } });
     expect(screen.getByText(/pp\. 16–17/)).toBeInTheDocument();
+    const scrubber = document.querySelector(".learn-scrubber-sheet");
+    expect(scrubber).toHaveAttribute("data-source-units", "p-16,p-17");
+    expect(scrubber).toHaveAttribute("data-source-page-start", "16");
+    expect(scrubber).toHaveAttribute("data-source-page-end", "17");
     fireEvent.click(screen.getAllByRole("button", { name: "Go" })[0]!);
     expect(onSelectPageIndex).toHaveBeenCalledWith(1);
     expect(onClose).toHaveBeenCalled();

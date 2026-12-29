@@ -340,6 +340,7 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
       }
       const singleLineSource = Boolean(input.single && section.key === "source" && section.lines.length === 1);
       const centered =
+        input.contentAlignment === "center" ||
         singleLineSource ||
         section.key === "translation" ||
         (section.key === "arabic" && section.direction === "ltr") ||

@@ -31,12 +31,38 @@ for (const config of [
     }, config);
     const scroll = () =>
       page
-        .locator("[data-worship-scroll], .curriculum-screen:not(.worship-lesson-shell)")
+        .locator(".worship-lesson-shell, .curriculum-screen:not(.worship-lesson-shell)")
         .evaluate((el) => ({ pane: el.scrollTop, document: document.scrollingElement?.scrollTop ?? 0 }));
     for (const guide of ["wudu", "prayer"]) {
       await page.goto(`/#/learn/guides/${guide}/lesson-${guide === "wudu" ? "W-00" : "P-00"}`);
       const lesson = page.locator(".worship-curriculum[data-lesson]");
       await expect(lesson).toBeVisible();
+      const lessonSurface = await lesson.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          radius: Number.parseFloat(style.borderTopLeftRadius),
+          background: style.backgroundColor,
+          border: style.borderTopWidth,
+        };
+      });
+      expect(lessonSurface.radius).toBeGreaterThanOrEqual(16);
+      expect(lessonSurface.border).toBe("1px");
+      expect(lessonSurface.background).not.toBe("rgba(0, 0, 0, 0)");
+      const chromeGeometry = await page.evaluate(() => {
+        const nav = document.querySelector<HTMLElement>(".worship-navigation");
+        const controls = document.querySelector<HTMLElement>(".worship-step-controls");
+        const frame = document.querySelector<HTMLElement>(".worship-image-frame");
+        const image = document.querySelector<HTMLImageElement>(".worship-image-frame img");
+        return {
+          navRadius: nav ? Number.parseFloat(getComputedStyle(nav).borderTopLeftRadius) : 0,
+          controlsRadius: controls ? Number.parseFloat(getComputedStyle(controls).borderTopLeftRadius) : 0,
+          mediaDelta:
+            frame && image ? Math.abs(frame.getBoundingClientRect().height - image.getBoundingClientRect().height) : 0,
+        };
+      });
+      expect(chromeGeometry.navRadius).toBeGreaterThanOrEqual(12);
+      expect(chromeGeometry.controlsRadius).toBeGreaterThanOrEqual(12);
+      expect(chromeGeometry.mediaDelta).toBeLessThanOrEqual(2);
       await page.evaluate((scale) => {
         document.documentElement.style.fontSize = scale;
       }, config.scale);
@@ -47,9 +73,27 @@ for (const config of [
       }
       await page.evaluate(() => document.fonts.ready);
       const pane = page.locator("[data-worship-scroll]");
+      const shell = page.locator(".worship-lesson-shell");
+      await expect(pane).toHaveCSS("overflow-y", "visible");
+      await expect(shell).toHaveCSS("overflow-y", "auto");
       const nav = page.locator(".worship-navigation");
+      await shell.evaluate((element) => (element.scrollTop = element.scrollHeight));
+      await expect(nav).toBeInViewport({ ratio: 1 });
+      await expect(page.locator(".worship-step-controls")).toBeInViewport({ ratio: 1 });
+      await shell.evaluate((element) => (element.scrollTop = 0));
+      if (config.width >= 1024) {
+        const frameBounds = await page.locator(".worship-lesson-viewport").boundingBox();
+        const navBounds = await nav.boundingBox();
+        const controlsBounds = await page.locator(".worship-step-controls").boundingBox();
+        expect(Math.abs(navBounds!.x - frameBounds!.x)).toBeLessThanOrEqual(1);
+        expect(Math.abs(controlsBounds!.x - frameBounds!.x)).toBeLessThanOrEqual(1);
+        expect(Math.abs(navBounds!.width - controlsBounds!.width)).toBeLessThanOrEqual(1);
+      }
       const heading = page.locator("#curriculum-step-heading");
       const title = nav.locator(".worship-navigation-title-text");
+      await expect(page.locator(".curriculum-step-progress")).toHaveText(
+        ar ? /الخطوة (?:[١-٩٠-٩]+|\d+) من (?:[١-٩٠-٩]+|\d+)/u : /Step \d+ of \d+/u,
+      );
       const titleBounds = await title.evaluate((el) => ({
         width: el.closest("h1")!.getBoundingClientRect().width,
         overflow: el.scrollWidth > el.clientWidth + 1,
@@ -68,6 +112,7 @@ for (const config of [
       if (config.width <= 768) {
         await expect(page.locator(".curriculum-step-header")).toBeHidden();
         await expect(page.locator(".curriculum-inline-step")).toBeVisible();
+        await expect(page.locator(".curriculum-step-progress")).toBeHidden();
         const gap = (await heading.boundingBox())!.y - (await nav.boundingBox())!.y - (await nav.boundingBox())!.height;
         expect(gap).toBeGreaterThanOrEqual(0);
         expect(gap).toBeLessThan((20 * parseFloat(config.scale)) / 100);
@@ -117,7 +162,7 @@ for (const config of [
         expect(Math.abs((await scroll()).pane - beforeDialog.pane)).toBeLessThanOrEqual(1);
       }
 
-      await pane.evaluate((el) => {
+      await shell.evaluate((el) => {
         el.scrollTop = 0;
       });
       if (info.project.name === "desktop-chromium")

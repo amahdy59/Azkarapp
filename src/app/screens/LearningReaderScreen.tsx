@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/no-noninteractive-tabindex -- The named reading scroll region must be keyboard reachable. */
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowPrevious, ChevronNext, ChevronPrevious, Download, Undo, X } from "../components/icons";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { progressFillStyle } from "../components/progressFillStyle";
@@ -10,10 +10,11 @@ import { LearningReaderOptionsContent } from "../components/LearningReaderOption
 import { LearningPassageCounterSheet } from "../components/LearningPassageCounterSheet";
 import { LearningPageScrubberModal } from "../components/LearningPageScrubberModal";
 import { useSwipeGestures } from "../hooks/useSwipeGestures";
+import { LearningReadingContext } from "../components/LearningReadingContext";
 import { LearningContent } from "../components/LearningContent";
 import { LearningEndnotes } from "../components/LearningEndnotes";
 import { planLearningEndnotes } from "../learning/readingEndnotes";
-import { UmrahReaderGuide, UmrahReaderDiagram, UmrahReaderReferences } from "../components/UmrahReaderGuide";
+import { UmrahReaderDiagram, UmrahReaderReferences } from "../components/UmrahReaderGuide";
 import { LearningSourceNotes } from "../components/LearningSourceNotes";
 import { learningSourceNotes } from "../learning/sourceNotes";
 import { applyLearningReadingCorrections } from "../learning/readingCorrections";
@@ -51,11 +52,16 @@ import {
 } from "../learning/readingNavigation";
 import { learningTargetPage } from "../learning/learningTargetPage";
 import { findReadingPageIndex, planLearningPages } from "../learning/readingPages";
+import { passageShareItem } from "../learning/passageShare";
 import type { LearningPassageActionItem } from "../learning/readingPassages";
 import { routeToHash } from "../routing";
 import type { AppLanguage, TextSizeOption, ThemeMode } from "../types";
 import type { LearningNode, LearningPack, LearningResource, LearningResourceId, PdfEdition } from "../learning/types";
 import "./learn.css";
+
+const PassageShareStudio = lazy(() =>
+  import("../components/CollectionShareModal").then((module) => ({ default: module.CollectionShareModal })),
+);
 
 const emptyBookmarks: string[] = [];
 const emptyPassageBookmarks: LearningPassageBookmark[] = [];
@@ -671,20 +677,8 @@ function AvailableLearningReader({
     [language, showToast],
   );
 
-  const handleSharePassage = useCallback(
-    async (passage: LearningPassageActionItem) => {
-      if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-        try {
-          await navigator.share({ title: passage.title, text: passage.copyText });
-          return;
-        } catch (err) {
-          if (err instanceof DOMException && err.name === "AbortError") return;
-        }
-      }
-      await handleCopyPassage(passage);
-    },
-    [handleCopyPassage],
-  );
+  const [sharePassage, setSharePassage] = useState<LearningPassageActionItem | null>(null);
+  const handleSharePassage = useCallback((passage: LearningPassageActionItem) => setSharePassage(passage), []);
 
   const updatePrefs = (patch: Partial<LearningReaderPreferences>) => {
     setReadingTarget(null);
@@ -795,17 +789,6 @@ function AvailableLearningReader({
 
       <div className="learn-reading-layout">
         <div className="learn-reading-main" ref={canvas}>
-          {unit && resource.id === "dalil-al-mutamir-full" && (
-            <div className="learn-reading-context">
-              <UmrahReaderGuide
-                page={activeSourcePage}
-                language={resource.language}
-                linkFor={linkFor}
-                onNavigate={go}
-              />
-            </div>
-          )}
-
           {!pack && (
             <div className="space-y-4 overflow-y-auto p-6" role={error ? "alert" : "status"}>
               <p>{learningT(language, error ? "loadError" : "loading")}</p>
@@ -895,6 +878,12 @@ function AvailableLearningReader({
                     data-text-size={textSize}
                     data-reading-mode="paged"
                     data-reading-page={activePage.id}
+                    data-reading-context={activePage.contextTitle || activePage.title}
+                    data-reading-context-kind={activePage.contextKind || "source-page"}
+                    data-reading-source-units={activePage.unitIds.join(",")}
+                    data-source-page-start={String(activePage.sourcePage)}
+                    data-source-page-end={String(activePage.endSourcePage)}
+                    aria-label={activePage.contextTitle || activePage.title}
                     data-turn-dir={!shouldReduceMotion(reduceMotion) ? turnDirection || undefined : undefined}
                     lang={resource.language}
                     dir={resource.language === "ar" ? "rtl" : "ltr"}
@@ -911,6 +900,16 @@ function AvailableLearningReader({
                         lang={resource.language}
                         dir={resource.language === "ar" ? "rtl" : "ltr"}
                       >
+                        {segmentIndex === 0 &&
+                          !activePage.isCover &&
+                          !activePage.isContents &&
+                          activePage.contextKind === "unit-title" && (
+                            <LearningReadingContext
+                              title={activePage.contextTitle || activePage.title}
+                              language={language}
+                              contentLanguage={resource.language}
+                            />
+                          )}
                         <h2 className="learn-page-boundary" dir={direction}>
                           <span>
                             {segment.unitIds.length > 1
@@ -964,6 +963,10 @@ function AvailableLearningReader({
                         className="learn-prose learn-continuous-unit"
                         data-learning-unit={fragment.id}
                         data-source-continuation={continuations.has(fragment.id) || undefined}
+                        data-reading-context={fragment.title}
+                        data-source-unit-title={fragment.title}
+                        data-source-page-start={String(fragment.sourcePage)}
+                        data-source-page-end={String(fragment.sourcePage)}
                         data-book={resource.id}
                         data-book-page={fragment.sourcePage === 1 ? "cover" : undefined}
                         data-text-size={textSize}
@@ -972,7 +975,11 @@ function AvailableLearningReader({
                         data-testid={fragment.id === unit.id ? "learning-content" : undefined}
                       >
                         {fragmentIndex > 0 && (
-                          <h2 className="learn-page-boundary" dir={direction}>
+                          <h2
+                            id={`learning-continuous-heading-${fragment.id.replace(/[^a-zA-Z0-9_-]/gu, "-")}`}
+                            className="learn-page-boundary"
+                            dir={direction}
+                          >
                             <span>
                               {learningT(language, "pageShort", {
                                 page: formatNumerals(fragment.sourcePage, language),
@@ -1108,7 +1115,13 @@ function AvailableLearningReader({
                       )}
                     </button>
                     <div className="learn-source-notes-slot">
-                      <LearningSourceNotes key={activePageUnitIds.join(",")} notes={activeNotes} language={language}>
+                      <LearningSourceNotes
+                        key={activePageUnitIds.join(",")}
+                        notes={activeNotes}
+                        language={language}
+                        sourceUnits={activePageUnitIds}
+                        sourcePage={continuous ? visibleUnit?.sourcePage : activeSourcePage}
+                      >
                         {resource.id === "dalil-al-mutamir-full" ? (
                           <UmrahReaderReferences
                             page={visibleUnit?.sourcePage || activeSourcePage}
@@ -1183,7 +1196,7 @@ function AvailableLearningReader({
             ? learningT(language, "readingPositionStatus", {
                 current: formatNumerals(visiblePageIndex + 1, language),
                 total: formatNumerals(totalLogicalPages, language),
-                title: activePage.title,
+                title: activePage.contextTitle || activePage.title,
               })
             : ""}
       </p>
@@ -1313,6 +1326,22 @@ function AvailableLearningReader({
         onClose={() => setCounterPassage(null)}
         onOpenMasbaha={onOpenMasbaha}
       />
+      {sharePassage && (
+        <Suspense fallback={null}>
+          <PassageShareStudio
+            open
+            onClose={() => setSharePassage(null)}
+            collectionTitle={resource.title}
+            language={language}
+            themeMode={themeMode}
+            items={[]}
+            single
+            contentAlignment="center"
+            shareItems={[passageShareItem(sharePassage, resource.language)]}
+            shareUrl={new URL(linkFor(sharePassage.unitId), window.location.href).href}
+          />
+        </Suspense>
+      )}
     </ScreenContainer>
   );
 }

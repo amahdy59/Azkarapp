@@ -4,7 +4,7 @@ import pack from "../src/app/content/dailyLearning/hadithC.data.json" with { typ
 
 for (const variant of [
   { language: "ar", width: 320, height: 900, enlarged: true, themeMode: "light", appMaterial: "solid" },
-  { language: "ar", width: 390, height: 844, enlarged: false, themeMode: "navy", appMaterial: "glass" },
+  { language: "ar", width: 390, height: 844, enlarged: false, themeMode: "midnight", appMaterial: "glass" },
   { language: "en", width: 768, height: 1024, enlarged: false, themeMode: "dark", appMaterial: "solid" },
   { language: "en", width: 1280, height: 900, enlarged: false, themeMode: "light", appMaterial: "glass" },
 ] as const) {
@@ -24,6 +24,7 @@ for (const variant of [
       if (/hadeethenc\.com|sunnah\.com/.test(request.url())) providerRequests.push(request.url());
     });
     await page.goto("/#/learn");
+    await expect(page.locator("html")).toHaveClass(new RegExp(`\\btheme-${variant.themeMode}\\b`));
     const section = page.getByTestId("daily-learning");
     await expect(section).toBeVisible();
     if (variant.enlarged)
@@ -37,9 +38,18 @@ for (const variant of [
     });
     await open.focus();
     await page.keyboard.press("Enter");
-    const dialog = page.getByRole("dialog", { name: variant.language === "ar" ? "حديث اليوم" : "Today’s hadith" });
+    const dialog = page.locator(".daily-hadith-page");
+    await expect(page).toHaveURL(/#\/learn\/daily-hadith$/);
     const reading = dialog.getByTestId("daily-hadith-reading");
     await expect(reading).toBeVisible();
+    if (variant.enlarged) {
+      const titleSize = await reading
+        .locator(".daily-reading-title")
+        .evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize));
+      expect(titleSize).toBeGreaterThanOrEqual(32);
+      const quotation = await reading.locator(".daily-reading-quotation").first().boundingBox();
+      expect(quotation!.y).toBeLessThan(variant.height - 100);
+    }
     await expect(
       reading.getByRole("region", { name: variant.language === "ar" ? "نص الحديث بالعربية" : "Arabic narration" }),
     ).toHaveText(pack.items[0]!.ar.hadeeth);
@@ -47,12 +57,19 @@ for (const variant of [
       await expect(reading.getByRole("region", { name: "English translation" })).toHaveText(pack.items[0]!.en.hadeeth);
     await expect(reading.locator(".daily-reading-emblem")).toHaveCount(0);
     await expect(reading.locator(".daily-reading-badge")).toContainText(pack.items[0]![variant.language].grade);
+    await expect(reading.locator(".daily-reading-meta")).toBeVisible();
+    expect(await reading.locator(".daily-reading-meta > *").count()).toBe(2);
     await expect(
       reading.getByRole("heading", { name: variant.language === "ar" ? "الشرح" : "Explanation" }),
     ).toBeVisible();
     await expect(reading.locator(".daily-reading-insight")).not.toContainText("HadeethEnc.com");
+    expect(
+      await reading
+        .locator(".daily-reading-insight")
+        .evaluate((element) => getComputedStyle(element).borderInlineStartWidth),
+    ).toBe("3px");
     const close = dialog.getByRole("button", {
-      name: variant.language === "ar" ? "العودة إلى التعلّم" : "Back to Learn",
+      name: variant.language === "ar" ? "رجوع" : "Back",
     });
     const closeBox = (await close.boundingBox())!;
     expect(closeBox.width).toBeGreaterThanOrEqual(44);
@@ -70,15 +87,61 @@ for (const variant of [
       }),
     ).toBeVisible();
     await expect(reading.locator('a[href="https://sunnah.com/muslim:8a"]')).toBeVisible();
+    const header = dialog.getByTestId("shared-screen-header");
+    for (const fraction of [0, 0.5, 1]) {
+      await dialog.evaluate((pane, position) => {
+        pane.scrollTop = (pane.scrollHeight - pane.clientHeight) * position;
+      }, fraction);
+      expect(Math.abs((await header.boundingBox())!.y - (await dialog.boundingBox())!.y)).toBeLessThan(1);
+      await expect(close).toBeInViewport({ ratio: 1 });
+      expect(
+        await close.evaluate((button) => {
+          const box = button.getBoundingClientRect();
+          return button.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+        }),
+      ).toBe(true);
+    }
+    const settings = header.getByRole("button", {
+      name: variant.language === "ar" ? "خيارات القراءة" : "Reading options",
+    });
+    const narration = reading.locator('.daily-reading-quotation p[lang="ar"]');
+    const before = await narration.evaluate((node) => parseFloat(getComputedStyle(node).lineHeight));
+    await settings.click();
+    const panel = page.getByRole("dialog");
+    const relaxed = panel.locator('input[name="learn-line-spacing"]').last();
+    await relaxed.check();
+    await expect(relaxed).toBeChecked();
+    expect(await narration.evaluate((node) => parseFloat(getComputedStyle(node).lineHeight))).toBeGreaterThan(before);
+    await panel.locator('input[name="learn-reader-theme"]').nth(2).check();
+    await expect(dialog).toHaveAttribute("data-reader-theme", "paper");
+    await page.keyboard.press("Escape");
+    await expect(settings).toBeFocused();
     await source.scrollIntoViewIfNeeded();
     await page.screenshot({ path: testInfo.outputPath("hadith-source.png") });
+    await expect(
+      reading.getByRole("button", { name: variant.language === "ar" ? "نسخ" : "Copy", exact: true }),
+    ).toBeVisible();
+    const share = reading.getByRole("button", { name: variant.language === "ar" ? "مشاركة" : "Share", exact: true });
+    await expect(share).toBeVisible();
+    if (variant.width === 1280 && testInfo.project.name === "desktop-chromium") {
+      await share.click();
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await expect(page.getByTestId("sharing-preview")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(share).toBeFocused();
+    }
+
     expect(
-      (await new AxeBuilder({ page }).include('[role="dialog"]').withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze())
-        .violations,
+      (
+        await new AxeBuilder({ page })
+          .include(".daily-hadith-page")
+          .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+          .analyze()
+      ).violations,
     ).toEqual([]);
-    await page.keyboard.press("Escape");
+    await page.goBack();
     await expect(dialog).not.toBeVisible();
-    await expect(open).toBeFocused();
+    await expect(section).toBeVisible();
     await expect(
       section.getByRole("button", { name: variant.language === "ar" ? "قراءة آية اليوم" : "Read today’s ayah" }),
     ).toHaveCount(0);
@@ -92,7 +155,7 @@ for (const variant of [
     await page.keyboard.press("Enter");
     await expect(page.getByTestId("daily-hadith-reading")).toBeVisible();
     expect(providerRequests).toEqual([]);
-    await page.keyboard.press("Escape");
+    await page.goBack();
     await page.context().setOffline(false);
     // Native sheet Back dismissal keeps the Learn route; no alternative router or completion state.
     await expect(page).toHaveURL(/#\/learn$/);
@@ -115,7 +178,7 @@ test("Hadith stays on its opened item through midnight; the next opening uses th
   await expect(reading).toContainText(pack.items[0]!.en.hadeeth);
   await page.clock.fastForward(120_000);
   await expect(reading).toContainText(pack.items[0]!.en.hadeeth);
-  await page.keyboard.press("Escape");
+  await page.goBack();
   await open.click();
   await expect(page.getByTestId("daily-hadith-reading")).toContainText(pack.items[1]!.en.hadeeth);
 });
@@ -138,7 +201,7 @@ test("installed app opens the deferred Hadith pack for the first time after goin
   await page.getByRole("button", { name: "Explore books & guides", exact: true }).click();
   await page.getByTestId("daily-learning").getByRole("button", { name: "Read today’s hadith" }).click();
   await expect(page.getByTestId("daily-hadith-reading")).toContainText(pack.items[0]!.en.hadeeth);
-  await page.keyboard.press("Escape");
+  await page.goBack();
   await page.reload();
   await page.getByTestId("daily-learning").getByRole("button", { name: "Read today’s hadith" }).click();
   await expect(page.getByTestId("daily-hadith-reading")).toContainText(pack.items[0]!.ar.hadeeth);

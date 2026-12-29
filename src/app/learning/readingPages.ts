@@ -1,3 +1,4 @@
+import { reviewedPanelGroups, reviewedUnitBoundary } from "./readingBoundaryBindings";
 import type { LearningEndnote } from "./readingEndnotes";
 import type { LearningNode, LearningPack, LearningUnit } from "./types";
 
@@ -20,6 +21,9 @@ export interface LearningReadingPage {
   sourcePage: number;
   endSourcePage: number;
   title: string;
+  /** Existing source-derived context used by reader semantics and audit tooling. */
+  contextTitle?: string;
+  contextKind?: "heading" | "unit-title" | "source-page";
   isCover: boolean;
   isContents: boolean;
   segments: LearningPageSegment[];
@@ -43,6 +47,10 @@ interface RawBlock {
   sourcePage: number;
   unitTitle: string;
   node: LearningNode;
+  continuesFrom?: string | null;
+  startsGroup?: boolean;
+  reviewedBoundary?: boolean;
+  contextTitle?: string;
 }
 
 const clean = (value: string) =>
@@ -228,7 +236,7 @@ function splitDenseTextPanelIfSafe(panel: ElementNode, omitted?: Set<LearningNod
   }));
 }
 
-function unwrapUnitBlocks(unit: LearningUnit, omitted?: Set<LearningNode>): RawBlock[] {
+function unwrapUnitBlocks(unit: LearningUnit, omitted?: Set<LearningNode>, pack?: LearningPack): RawBlock[] {
   const blocks: RawBlock[] = [];
   const pushNode = (node: LearningNode) => {
     if (typeof node === "string") {
@@ -248,13 +256,22 @@ function unwrapUnitBlocks(unit: LearningUnit, omitted?: Set<LearningNode>): RawB
       return;
     }
     if (hasClass(node, "panel") && !hasNewItemBadge(node)) {
-      for (const piece of splitDenseTextPanelIfSafe(node, omitted)) {
+      const reviewed = pack ? reviewedPanelGroups(pack, unit.id, node) : undefined;
+      for (const piece of reviewed ??
+        splitDenseTextPanelIfSafe(node, omitted).map((node) => ({
+          node,
+          continuesFrom: undefined,
+          startsGroup: false,
+        }))) {
         blocks.push({
           originUnitId: unit.id,
           unitIds: [unit.id],
           sourcePage: unit.sourcePage,
           unitTitle: unit.title,
-          node: piece,
+          node: piece.node,
+          continuesFrom: piece.continuesFrom,
+          startsGroup: piece.startsGroup,
+          reviewedBoundary: Boolean(reviewed),
         });
       }
       return;
@@ -454,7 +471,27 @@ export function planLearningPages(
 
   const rawBlocks: RawBlock[] = [];
   for (const unit of pack.units) {
-    rawBlocks.push(...unwrapUnitBlocks(unit, omitted));
+    const unitBlocks = unwrapUnitBlocks(unit, omitted, pack);
+    const boundary = reviewedUnitBoundary(pack, unit.id);
+    if (boundary)
+      unitBlocks.forEach((block, index) => {
+        block.reviewedBoundary = true;
+        if (index === 0) block.continuesFrom = boundary.continuesFrom;
+        if (boundary.cuts.includes(index)) block.startsGroup = true;
+      });
+    rawBlocks.push(...unitBlocks);
+  }
+
+  let currentContext: string | undefined;
+  const openingHeading = (node: LearningNode): string | undefined => {
+    if (typeof node === "string") return undefined;
+    if (isHeading(node)) return clean(learningNodeText(node));
+    const first = node.children.find((child) => typeof child !== "string" || child.trim());
+    return first ? openingHeading(first) : undefined;
+  };
+  for (const block of rawBlocks) {
+    currentContext = openingHeading(block.node) || currentContext;
+    block.contextTitle = currentContext;
   }
 
   // Merge split blocks across source-page seams (never across cover p-1 or TOC pages).
@@ -485,7 +522,13 @@ export function planLearningPages(
       !hasNewItemBadge(block.node) &&
       (open || incomplete);
 
-    if (open || explicitCont || unbadgedPanelContinuation || (!currStartsFresh && incomplete)) {
+    if (
+      (block.reviewedBoundary && prev.reviewedBoundary && block.continuesFrom === prev.originUnitId) ||
+      open ||
+      explicitCont ||
+      unbadgedPanelContinuation ||
+      (!currStartsFresh && incomplete)
+    ) {
       completeBlocks[completeBlocks.length - 1] = mergeTwoBlocks(prev, block, clonedAfter);
     } else {
       completeBlocks.push(block);
@@ -520,6 +563,16 @@ export function planLearningPages(
     const endSourcePage = unitNumbers.length ? Math.max(...unitNumbers) : sourcePage;
     const headingNode = bucket.map((item) => item.node).find(isHeading);
     const firstNonOriginalTitle = bucket.find((item) => !item.unitTitle.startsWith("Original page"))?.unitTitle;
+    const firstUnitIndex = pack.units.findIndex((unit) => unit.id === bucket[0]!.originUnitId);
+    let chapterTitle: string | undefined;
+    for (const unit of pack.units.slice(0, firstUnitIndex + 1)) {
+      const entry = pack.contents.find((entry) => entry.unitId === unit.id && entry.title.trim());
+      if (entry) chapterTitle = entry.title;
+    }
+    const firstBlockHasHeading = (node: LearningNode): boolean =>
+      typeof node !== "string" && (isHeading(node) || node.children.some(firstBlockHasHeading));
+    const contextTitle = bucket[0]!.contextTitle || chapterTitle || firstNonOriginalTitle;
+    const contextKind = firstBlockHasHeading(bucket[0]!.node) ? "heading" : contextTitle ? "unit-title" : "source-page";
     const title =
       (headingNode ? clean(learningNodeText(headingNode)) : undefined) || firstNonOriginalTitle || bucket[0]!.unitTitle;
 
@@ -532,6 +585,8 @@ export function planLearningPages(
       sourcePage,
       endSourcePage,
       title,
+      contextTitle: contextTitle || title,
+      contextKind,
       isCover: sourcePage === 1 && pages.length === 0,
       isContents: bucket.some((b) => containsContentsLinks(b.node)),
       segments,
@@ -608,7 +663,7 @@ export function planLearningPages(
     const sizeBreak =
       !sameOrigin && !blockIsHeading && bucketHasNonHeading && bucketChars > 0 && bucketChars + neededChars > sizeLimit;
 
-    if (sourceUnitChange || headingBreak || sizeBreak) {
+    if ((block.startsGroup && bucketHasNonHeading) || sourceUnitChange || headingBreak || sizeBreak) {
       flushBucket();
     }
 

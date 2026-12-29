@@ -1,27 +1,17 @@
-import { SelectField } from "./SelectField";
-import { useState, type ReactNode } from "react";
+import { BookSetting, LearningDisplaySettings } from "./LearningDisplaySettings";
+import { useState } from "react";
 import { ChevronDown, Download } from "./icons";
 import { LearningLanguageChoices } from "./LearningLanguageChoices";
 import { LearningOfflineActions } from "./LearningOfflineActions";
 import { TabList, tabPanelProps } from "./Tabs";
 import { Button } from "./ui/button";
-import { formatNumerals } from "../formatting";
 import { learningT } from "../i18n/learning";
 import { learningEditionNotice } from "../learning/catalogue";
 import type { LearningOfflineStatus } from "../learning/learningAssets";
 import type { LearningDownload } from "../learning/learningDownloads";
-import type { LearningLineSpacing, LearningReaderPreferences, LearningReaderTheme } from "../learning/learningState";
+import type { LearningReaderPreferences } from "../learning/learningState";
 import type { LearningLanguage, LearningPack, LearningResource, PdfEdition } from "../learning/types";
 import type { AppLanguage, TextSizeOption } from "../types";
-
-function BookSetting({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <fieldset className="learn-reader-setting">
-      <legend>{title}</legend>
-      {children}
-    </fieldset>
-  );
-}
 
 export function LearningReaderOptionsContent({
   idPrefix,
@@ -88,92 +78,14 @@ export function LearningReaderOptionsContent({
       {tab === "display" && (
         <div {...tabPanelProps(`${idPrefix}-opts`, "display")} className="learn-reader-options-body">
           <p className="learn-reader-settings-help">{learningT(language, "readerFollowAppHelp")}</p>
-          <BookSetting title={learningT(language, "readerTextSize")}>
-            <SelectField
-              hideLabel
-              label={learningT(language, "readerTextSize")}
-              direction={direction}
-              value={String(prefs.readerTextStep)}
-              onChange={(value) => onUpdatePrefs({ readerTextStep: Number(value) })}
-              options={Array.from({ length: 7 }, (_, step) => ({
-                value: String(step),
-                label: step
-                  ? formatNumerals(90 + step * 10, language) + (language === "ar" ? "\u066A" : "%")
-                  : learningT(language, "readerSizeFollowApp"),
-              }))}
-            />
-            {prefs.readerTextStep === 0 && (
-              <details className="learn-app-text-setting">
-                <summary className="learn-options-summary">
-                  <span>{learningT(language, "textSize")}</span>
-                  <ChevronDown className="learn-disclosure-chevron" aria-hidden="true" />
-                </summary>
-                <div className="flex flex-wrap gap-2">
-                  {(["small", "medium", "large"] as const).map((size) => (
-                    <label key={size} className="learn-radio">
-                      <input
-                        type="radio"
-                        name="learn-text-size"
-                        checked={textSize === size}
-                        onChange={() => onTextSizeChange(size)}
-                      />
-                      {learningT(language, size)}
-                    </label>
-                  ))}
-                </div>
-                <p className="text-sm text-muted-foreground">{learningT(language, "sizeHelp")}</p>
-              </details>
-            )}
-          </BookSetting>
-
-          <BookSetting title={learningT(language, "lineSpacing")}>
-            <div className="flex flex-wrap gap-2">
-              {(
-                [
-                  ["compact", "spacingCompact"],
-                  ["comfortable", "spacingComfortable"],
-                  ["relaxed", "spacingRelaxed"],
-                ] as const
-              ).map(([value, key]) => (
-                <label key={value} className="learn-radio">
-                  <input
-                    type="radio"
-                    name="learn-line-spacing"
-                    checked={prefs.lineSpacing === value}
-                    onChange={() => onUpdatePrefs({ lineSpacing: value as LearningLineSpacing })}
-                  />
-                  {learningT(language, key)}
-                </label>
-              ))}
-            </div>
-          </BookSetting>
-
-          <BookSetting title={learningT(language, "readingTheme")}>
-            <div className="learn-reader-themes">
-              {(
-                [
-                  ["app", "themeFollowApp"],
-                  ["light", "themeLight"],
-                  ["paper", "themePaper"],
-                  ["dark", "themeDark"],
-                  ["navy", "themeNavy"],
-                ] as const
-              ).map(([value, key]) => (
-                <label key={value} className={`learn-radio${value === "app" ? " learn-radio-full" : ""}`}>
-                  <input
-                    type="radio"
-                    name="learn-reader-theme"
-                    aria-label={learningT(language, key)}
-                    checked={prefs.readerTheme === value}
-                    onChange={() => onUpdatePrefs({ readerTheme: value as LearningReaderTheme })}
-                  />
-                  <span className="learn-theme-swatch" data-swatch={value} aria-hidden="true" />
-                  <span className="learn-radio-label">{learningT(language, key)}</span>
-                </label>
-              ))}
-            </div>
-          </BookSetting>
-
+          <LearningDisplaySettings
+            language={language}
+            direction={direction}
+            prefs={prefs}
+            onUpdatePrefs={onUpdatePrefs}
+            textSize={textSize}
+            onTextSizeChange={onTextSizeChange}
+          />
           <BookSetting title={learningT(language, "readingMode")}>
             <div className="flex flex-wrap gap-2">
               {(["paged", "continuous"] as const).map((mode) => (

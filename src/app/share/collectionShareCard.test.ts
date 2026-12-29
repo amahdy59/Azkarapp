@@ -247,6 +247,35 @@ describe("collectionShareCard", () => {
       }
     });
   }
+  it("centers the complete learning text horizontally and vertically when requested", () => {
+    const { canvas, context } = createMockCanvas();
+    const original = document.createElement.bind(document);
+    vi.spyOn(document, "createElement").mockImplementation(((tag: string) =>
+      tag === "canvas" ? canvas : original(tag)) as typeof document.createElement);
+    const text = "نص تعليمي للمراجعة";
+    const painted: Array<{ text: string; x: number; y: number; align: CanvasTextAlign }> = [];
+    vi.mocked(context.fillText).mockImplementation((value, x, y) => {
+      painted.push({ text: value, x, y, align: context.textAlign });
+    });
+    const input = {
+      ...SAMPLE_PAGE,
+      single: true,
+      totalPages: 1,
+      pageNumber: 1,
+      format: "square" as const,
+      items: [{ id: "learning", arabicText: text, compactText: true, hideRepetition: true }],
+    };
+    renderCollectionStoryPage({ ...input, contentAlignment: "start" });
+    const start = painted.find((item) => item.text === text)!;
+    painted.length = 0;
+    renderCollectionStoryPage({ ...input, contentAlignment: "center" });
+    const centered = painted.find((item) => item.text === text)!;
+    expect(start.align).toBe("right");
+    expect(centered.align).toBe("center");
+    expect(centered.x).toBe(540);
+    expect(centered.y).toBeGreaterThan(start.y + 100);
+  });
+
   it("balances short edge-to-edge readings without changing text or footer", () => {
     const { canvas, context } = createMockCanvas();
     const originalCreateElement = document.createElement.bind(document);

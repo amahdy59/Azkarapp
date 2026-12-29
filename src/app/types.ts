@@ -96,6 +96,7 @@ export type View =
   | "qibla"
   | "library"
   | "learn"
+  | "daily_hadith"
   | "learning_reader"
   | "learning_guide"
   | "nawawi"

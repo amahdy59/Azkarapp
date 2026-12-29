@@ -43,11 +43,13 @@ export function LearnScreen({
   onOpenResource,
   onOpenGuide,
   onOpenNawawi,
+  onOpenDailyHadith,
 }: {
   language: AppLanguage;
   direction: "ltr" | "rtl";
   onBack: () => void;
   onOpenNawawi?: () => void;
+  onOpenDailyHadith: () => void;
   onOpenDailyAyah?: (page: number, verseKey: string) => void;
   onOpenResource: (id: LearningResourceId, unitId?: string, contentLanguage?: LearningLanguage) => void;
   onOpenGuide: (id: WorshipGuideId, stageId?: string) => void;
@@ -84,12 +86,12 @@ export function LearnScreen({
       <div className="learn-library-body mx-auto w-full max-w-7xl px-page">
         <Header
           title={learningT(language, "title")}
-          subtitle={learningT(language, "subtitle")}
           language={language}
           onBack={onBack}
-          elevateOnScroll={false}
-          style={{ position: "static", paddingInline: 0 }}
+          elevateOnScroll
+          pageGutters={false}
         />
+        <p className="learn-library-subtitle">{learningT(language, "subtitle")}</p>
         <nav className="learn-destinations" aria-label={learningT(language, "exploreLearn")}>
           <Button
             variant="outline"
@@ -126,7 +128,7 @@ export function LearnScreen({
           </Button>
         </nav>
         <LearnWordReview language={language} />
-        <DailyLearningSection language={language} />
+        <DailyLearningSection language={language} onOpenPage={onOpenDailyHadith} />
         <section aria-labelledby="learn-books-title" className="space-y-4 py-4">
           <div>
             <h2 ref={booksHeading} tabIndex={-1} id="learn-books-title" className="text-title font-bold">

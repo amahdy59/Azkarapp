@@ -9,6 +9,7 @@ import { worshipArtworkUrl } from "../learning/worshipArtwork";
 import { readerArtworks, stageArtworkIds, type ReaderArtwork } from "../learning/readerArtwork";
 import { useReaderImage } from "../hooks/useReaderImage";
 import { readerArtworkLabel } from "../learning/readerArtworkLabels";
+import { IslamicContentCard } from "./IslamicContentCard";
 import "./worship-scene.css";
 import type { WorshipGuideId } from "../learning/worshipIdentity";
 import type { AppLanguage } from "../types";
@@ -93,8 +94,18 @@ function SceneViews({
   const inlineMedia = useMediaKeyTarget(handleMediaKey);
   const expandedMedia = useMediaKeyTarget(handleMediaKey);
   return (
-    <div className="worship-scene" data-views={ids.length}>
-      <figure
+    <div
+      className="worship-scene"
+      data-views={ids.length}
+      style={
+        artwork && artwork.height > artwork.width
+          ? { maxInlineSize: `min(100%, max(14rem, ${(60 * artwork.width) / artwork.height}svh))` }
+          : undefined
+      }
+    >
+      <IslamicContentCard
+        as="figure"
+        variant="media"
         className="worship-visual"
         data-still={reduceMotion || undefined}
         data-lesson-media
@@ -145,7 +156,7 @@ function SceneViews({
             {artwork && <p>{artwork.detail[language]}</p>}
           </figcaption>
         )}
-      </figure>
+      </IslamicContentCard>
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {ids.length > 1
           ? `${worshipT(language, "imageNumber", { current: selected + 1, total: ids.length })}: ${currentLabel}`
@@ -244,12 +255,6 @@ function ViewControls({
               options={ids.map((value) => ({ value, label: label(value) }))}
               onChange={(value) => onSelect(ids.indexOf(value))}
             />
-            <span className="worship-view-count">
-              {worshipT(language, "imageNumber", {
-                current: format.format(selected + 1),
-                total: format.format(ids.length),
-              })}
-            </span>
           </>
         ) : (
           <span className="worship-view-label">{label(ids[0]!)}</span>
@@ -291,6 +296,14 @@ function ViewControls({
         >
           <Maximize aria-hidden="true" />
         </Button>
+      )}
+      {ids.length > 1 && (
+        <span className="worship-view-count">
+          {worshipT(language, "imageNumber", {
+            current: format.format(selected + 1),
+            total: format.format(ids.length),
+          })}
+        </span>
       )}
     </div>
   );

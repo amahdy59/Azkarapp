@@ -8,6 +8,8 @@ export interface LearningPassageActionItem {
   title: string;
   preview: string;
   copyText: string;
+  shareText?: string;
+  sourceReference?: string;
   suggestedCount?: number;
 }
 
@@ -32,7 +34,7 @@ export function extractExplicitRepeatCount(text: string): number | undefined {
   if (/\b(?:33)\s*(?:مرة|مرات|times?)\b/iu.test(plain) || /ثلاث\s*وثلاثين|ثلاثا\s*وثلاثين/u.test(plain)) return 33;
   if (/\b(?:7|سبع)\s*(?:مرة|مرات|times?)\b/iu.test(plain) || /سبع\s*مرات/u.test(plain)) return 7;
   if (/\b(?:4|أربع)\s*(?:مرة|مرات|times?)\b/iu.test(plain) || /أربع\s*مرات/u.test(plain)) return 4;
-  if (/\b(?:3|ثلاث|ثلاثا)\s*(?:مرة|مرات|times?)\b/iu.test(plain) || /ثلاث\s*مرات|ثلاثا/u.test(plain)) return 3;
+  if (/\b(?:3|ثلاث|ثلاثا)\s*(?:مرة|مرات|times?)\b/iu.test(plain) || /ثلاث\s*مرات/u.test(plain)) return 3;
   return undefined;
 }
 
@@ -65,6 +67,20 @@ export function extractPassageMeta(
   const title = titleFromNode || `${context.bookTitle} · ${pageTag}`;
   const preview = text.length > 96 ? `${text.slice(0, 93).trimEnd()}…` : text;
   const copyText = `${text}\n— ${context.bookTitle} (${pageTag})`;
+  // Render source metadata separately in the image studio. Ordinal badges are
+  // navigation labels, never the opening words of a narration.
+  const references: string[] = [];
+  const shareBody = (child: LearningNode): string => {
+    if (typeof child === "string") return child;
+    if (hasClass(child, "metadata") || hasClass(child, "number") || hasClass(child, "recitation-label")) return "";
+    if (hasClass(child, "meta") || hasClass(child, "recitation-reference") || child.tag === "figcaption") {
+      references.push(clean(learningNodeText(child)));
+      return "";
+    }
+    return child.children.map(shareBody).join(/^(p|div|section|figure|blockquote)$/u.test(child.tag) ? "\n" : "");
+  };
+  const shareText = node.children.map(shareBody).map(clean).filter(Boolean).join("\n");
+  const sourceReference = [...references.filter(Boolean), `${context.bookTitle} (${pageTag})`].join("\n");
   const suggestedCount = extractExplicitRepeatCount(text);
 
   return {
@@ -74,6 +90,8 @@ export function extractPassageMeta(
     title,
     preview,
     copyText,
+    shareText,
+    sourceReference,
     ...(suggestedCount ? { suggestedCount } : {}),
   };
 }

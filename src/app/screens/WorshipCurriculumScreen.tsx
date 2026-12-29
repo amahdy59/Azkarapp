@@ -37,6 +37,7 @@ import { lessonStageId, type WorshipLessonId } from "../learning/worshipCurricul
 import { curriculumT } from "../i18n/worshipCurriculum";
 import { worshipT } from "../i18n/worship";
 import { instructionArtworkIds } from "../learning/readerArtwork";
+import { formatNumerals } from "../formatting";
 import type { WorshipGuideProps } from "./WorshipGuideScreen";
 import "../components/worship-curriculum.css";
 
@@ -378,6 +379,12 @@ function CurriculumLesson({
                   >
                     {currentStepMeta.title[language]}
                   </h2>
+                  <span className="curriculum-step-progress" aria-hidden="true">
+                    {curriculumT(language, "stepProgress", {
+                      current: formatNumerals(step + 1, language),
+                      total: formatNumerals(lesson.steps.length, language),
+                    })}
+                  </span>
                   <div className="curriculum-inline-step">
                     <WorshipStepPicker
                       steps={stepperItems.map((item) => item.title)}

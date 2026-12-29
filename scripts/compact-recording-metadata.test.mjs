@@ -80,7 +80,6 @@ it("restores every worship, artwork and source field through the production tran
     "src/app/content/quranWordQuiz.data.json",
     "src/app/learning/weeklyStories.review.json",
     "src/app/learning/nawawi.review.json",
-    "src/app/learning/nawawi-benefits.review.json",
     "src/app/learning/nawawi-commentary.review.json",
     "src/app/learning/nawawi-glossary.review.json",
     "src/app/learning/nawawi-vocabulary.review.json",

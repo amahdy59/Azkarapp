@@ -1,0 +1,36 @@
+/* Shared learning roles; rem values keep browser/app text enlargement available. */
+:root {
+  --learning-frame: 48rem;
+  --learning-chrome-radius: 1rem;
+  --learning-reading-ar: 1.25rem;
+  --learning-reading-en: 1.125rem;
+  --learning-body-ar: 1.125rem;
+  --learning-body-en: 1rem;
+  --learning-recitation: 1.25rem;
+  --learning-heading: 1.25rem;
+  --learning-support: 0.875rem;
+}
+@media (min-width: 48rem) {
+  :root {
+    --learning-reading-ar: 1.5rem;
+  }
+}
+
+:is(.daily-hadith-page-shell, .learn-library-body) > .shared-screen-header {
+  padding-block: 6px;
+  padding-inline: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--learning-chrome-radius);
+  background: var(--card);
+}
+:is(.daily-hadith-page-shell, .learn-library-body) > .shared-screen-header h1 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+.learn-library-body > .shared-screen-header::before {
+  content: "";
+  flex: 0 0 44px;
+  order: 1;
+}

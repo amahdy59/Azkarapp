@@ -21,6 +21,11 @@ describe("routeToHash", () => {
       vi.unstubAllGlobals();
     }
   });
+  it("round-trips the dedicated Daily Hadith reading page", () => {
+    const route = { view: "daily_hadith" as const };
+    expect(routeToHash(route)).toBe("#/learn/daily-hadith");
+    expect(parseHash("#/learn/daily-hadith")).toEqual(route);
+  });
   it("round-trips all complete English source routes in ordinary production and rejects unknown languages", () => {
     vi.stubEnv("DEV", false);
     vi.stubGlobal("__LEARNING_REVIEW__", false);

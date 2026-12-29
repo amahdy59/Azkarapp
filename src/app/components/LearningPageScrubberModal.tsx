@@ -69,7 +69,12 @@ export function LearningPageScrubberModal({
         language={language}
         direction={direction}
       />
-      <div className="learn-scrubber-sheet">
+      <div
+        className="learn-scrubber-sheet"
+        data-source-units={previewPage.unitIds.join(",")}
+        data-source-page-start={String(previewPage.sourcePage)}
+        data-source-page-end={String(previewPage.endSourcePage)}
+      >
         <div className="learn-scrubber-preview">
           <strong>{previewPage.title}</strong>
           <p className="text-sm text-muted-foreground">

@@ -76,6 +76,7 @@ const VIEW_PATHS = {
   home: "/home",
   more: "/more",
   learn: "/learn",
+  daily_hadith: "/learn/daily-hadith",
   nawawi: "/learn/nawawi",
   qibla: "/qibla",
   library: "/azkar",
@@ -180,6 +181,7 @@ function parseHashBase(hash: string): RouteState | null {
   const segments = path.split("/").filter(Boolean);
 
   if (path === "/learn/nawawi") return { view: "nawawi" };
+  if (path === "/learn/daily-hadith") return { view: "daily_hadith" };
   if (segments[0] === "learn" && segments[1] === "guides") {
     const guideId = segments[2];
     if (!isWorshipGuide(guideId) || segments.length > 4 || (segments[3] && !isWorshipStage(guideId, segments[3])))
