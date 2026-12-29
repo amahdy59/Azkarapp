@@ -135,3 +135,9 @@ This report extends the previous local acceptance notes. The bilingual captures 
 ### Production verification, remaining risks and next step
 
 pnpm test:e2e:serve on port 5248 and pnpm test:e2e on daily-learning-c, nawawi-review, worship-ux-refinement and book-reader-toolbar passed all 24 selected checks in 2.9 minutes across desktop Chromium, desktop Firefox and mobile WebKit. Chromium verified first offline Daily Hadith access and offline Nawawi reopening. Keyboard, layout and automated accessibility checks cannot establish full WCAG compliance. Physical touch, VoiceOver and TalkBack testing remain the next acceptance step. Full repository and release gates were outside this local scope. No commit, push or deployment.
+
+## Daily Hadith hierarchy and references refinement
+
+Owner requested heading-first layout, one quiet source line, fewer decorative separators and structured references before deployment. DailyHadithReading now preserves assessment attribution in a labeled reference row. Edition versions, review date, terms and publisher notices remain in a secondary disclosure. Padding is 16px on phones, 24px on tablets and 32px on desktop. Empty feedback remains accessible without reserving layout space. Commentary is visually secondary to narration.
+
+Arabic and English desktop (1280px) and mobile (390px) screenshots, including expanded references, were shown before resuming final checks. Files are in /home/ahmed-mahdy/.cache/wa-zaker-learning-review/hadith-refined/. Four Chromium Daily Hadith browser cases passed, including 320px enlarged text. Five targeted DailyLearningSection tests passed and targeted ESLint passed. Reviewed source text was preserved. Full release checks and production verification remain pending.

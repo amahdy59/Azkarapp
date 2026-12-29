@@ -70,24 +70,7 @@ export function DailyHadithReading({
         data-testid="daily-hadith-reading"
       >
         <header className="daily-reading-hero">
-          <div className="daily-reading-mark" aria-hidden="true">
-            <BookOpen size={22} />
-          </div>
           <div className="min-w-0 flex-1">
-            <div className="daily-reading-meta">
-              <p className="daily-reading-eyebrow">
-                {copy(language, item.collection)} · <bdi>{item.number}</bdi>
-              </p>
-              <div
-                className="daily-reading-assessment"
-                data-grade-authority={item.gradeAuthority}
-                role="group"
-                aria-label={`${item[language].grade} · ${copy(language, "assessment")}`}
-              >
-                <p className="daily-reading-badge">{item[language].grade}</p>
-                <span className="daily-reading-assessment-source">{copy(language, "assessment")}</span>
-              </div>
-            </div>
             <h2
               id={`${id}-title`}
               className="daily-reading-title text-lg font-bold"
@@ -96,13 +79,12 @@ export function DailyHadithReading({
             >
               {item[language].title}
             </h2>
+            <p className="daily-reading-source-line">
+              {copy(language, item.collection)} · <bdi>{item.number}</bdi>
+            </p>
           </div>
         </header>
-        <section
-          className="daily-reading-quotation"
-          aria-label={copy(language, "original")}
-          data-section-label={copy(language, "original")}
-        >
+        <section className="daily-reading-quotation" aria-label={copy(language, "original")}>
           <p data-text-size={textSize} className="learn-prose whitespace-pre-line" lang="ar" dir="rtl">
             {item.ar.hadeeth}
           </p>
@@ -143,7 +125,7 @@ export function DailyHadithReading({
             {learningT(language, "sharePassage")}
           </Button>
         </div>
-        <p role="status" className="text-sm text-muted-foreground">
+        <p role="status" className={copyStatus ? "daily-copy-feedback" : "sr-only"}>
           {copyStatus}
         </p>
         <section aria-labelledby={`${id}-explanation`} className="daily-reading-insight space-y-3">
@@ -165,28 +147,28 @@ export function DailyHadithReading({
             {copy(language, "source")}
             <ChevronDown aria-hidden="true" size={20} />
           </summary>
-          <div className="space-y-4 pt-3 text-sm">
-            <p lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
-              {item[language].title}
-            </p>
-            <p lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
-              {item[language].attribution}
-            </p>
-            <p>
-              {copy(language, item.collection)} <bdi>{item.number}</bdi>
-            </p>
-            <p lang="ar" dir="rtl" className="whitespace-pre-line">
-              {item.reference}
-            </p>
-            <p>{copy(language, "snapshot", { date: state.pack.reviewedOn })}</p>
-            {(["ar", "en"] as const).map((locale) => (
-              <p key={locale}>
-                {copy(language, "edition", {
-                  language: copy(language, locale === "ar" ? "arabic" : "english"),
-                  version: state.pack!.publisherVersions[locale].version,
-                })}
-              </p>
-            ))}
+          <div className="daily-reference-body">
+            <dl className="daily-reference-rows">
+              <div>
+                <dt>{copy(language, "collectionLabel")}</dt>
+                <dd>
+                  {copy(language, item.collection)} · <bdi>{item.number}</bdi>
+                </dd>
+              </div>
+              <div>
+                <dt>{copy(language, "referenceLabel")}</dt>
+                <dd lang="ar" dir="rtl">
+                  {item.reference}
+                </dd>
+              </div>
+              <div>
+                <dt>{copy(language, "authenticityLabel")}</dt>
+                <dd data-grade-authority={item.gradeAuthority}>
+                  {item[language].grade}
+                  <span className="daily-assessment-provider">{copy(language, "assessment")}</span>
+                </dd>
+              </div>
+            </dl>
             <div className="flex flex-wrap gap-2">
               <a className="daily-hadith-source-link" href={item.sourceUrl.replace("/en/", `/${language}/`)}>
                 <ExternalLink size={15} aria-hidden="true" />
@@ -195,14 +177,30 @@ export function DailyHadithReading({
               <a className="daily-hadith-source-link" href={item.collectionUrl}>
                 {copy(language, "referenceLink")}
               </a>
+            </div>
+            <details className="daily-edition-details">
+              <summary className="min-h-11 cursor-pointer rounded-lg py-3 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-ring">
+                {copy(language, "editionAttribution")}
+              </summary>
+              <p lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
+                {item[language].title}
+              </p>
+              <p lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
+                {item[language].attribution}
+              </p>
+              <p>{copy(language, "snapshot", { date: state.pack.reviewedOn })}</p>
+              {(["ar", "en"] as const).map((locale) => (
+                <p key={locale}>
+                  {copy(language, "edition", {
+                    language: copy(language, locale === "ar" ? "arabic" : "english"),
+                    version: state.pack!.publisherVersions[locale].version,
+                  })}
+                </p>
+              ))}
               <a className="daily-hadith-source-link" href={state.pack.termsUrl}>
                 {copy(language, "terms")}
               </a>
-            </div>
-            <details>
-              <summary className="min-h-11 cursor-pointer rounded-lg py-3 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-ring">
-                {copy(language, "notice")}
-              </summary>
+              <h4>{copy(language, "notice")}</h4>
               {(["ar", "en"] as const).map((locale) => (
                 <p key={locale} lang="en" dir="ltr" className="whitespace-pre-line break-words py-3">
                   {state.pack!.publisherVersions[locale].notice}

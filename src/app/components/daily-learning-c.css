@@ -424,3 +424,105 @@ html[data-app-material-resolved="glass"]:not(.high-contrast)
 .daily-hadith-sources[open] > summary svg:last-child {
   transform: rotate(180deg);
 }
+
+/* One reading inset and a quiet, source-first reference hierarchy. */
+.daily-hadith-page-body .daily-hadith-reading {
+  padding: 1rem;
+}
+.daily-hadith-page-body .daily-reading-hero {
+  border: 0;
+  padding: 0;
+}
+.daily-hadith-page-body .daily-reading-title {
+  margin: 0;
+  font-size: var(--learning-heading);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.daily-reading-source-line {
+  margin-block-start: 0.5rem;
+  font-size: var(--learning-support);
+  color: var(--muted-foreground);
+}
+.daily-hadith-page-body .daily-reading-quotation {
+  padding: 0;
+}
+.daily-hadith-page-body .daily-reading-insight {
+  border: 0;
+  padding: 0;
+}
+.daily-hadith-page-body .daily-reading-insight::before {
+  content: none;
+}
+.daily-hadith-page-body .daily-reading-insight > p {
+  max-inline-size: none;
+  font-size: calc(var(--learning-body-en) * var(--learn-reader-scale, 1));
+}
+.daily-hadith-page-body:dir(rtl) .daily-reading-insight > p {
+  font-size: calc(var(--learning-body-ar) * var(--learn-reader-scale, 1));
+}
+.daily-hadith-page-body .daily-reading-insight h3 {
+  font-size: 1.125rem;
+}
+.daily-hadith-page-body .daily-reading-insight,
+.daily-hadith-page-body .daily-hadith-sources {
+  margin-block-start: 1.5rem;
+}
+.daily-hadith-page-body .daily-hadith-sources {
+  padding: 0;
+  border: 0;
+  border-block-start: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+.daily-reference-body {
+  display: grid;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  font-size: var(--learning-support);
+}
+.daily-reference-rows {
+  margin: 0;
+}
+.daily-reference-rows > div {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.3fr) minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  padding-block: 0.75rem;
+  border-block-end: 1px solid var(--border);
+}
+.daily-reference-rows dt {
+  color: var(--muted-foreground);
+}
+.daily-reference-rows dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.daily-assessment-provider {
+  display: block;
+  color: var(--muted-foreground);
+  margin-block-start: 0.25rem;
+}
+.daily-edition-details > :not(summary) {
+  margin-block-start: 0.75rem;
+}
+.daily-copy-feedback {
+  color: var(--muted-foreground);
+  font-size: var(--learning-support);
+}
+@media (min-width: 48rem) {
+  .daily-hadith-page-body .daily-hadith-reading {
+    padding: 1.5rem;
+  }
+}
+@media (min-width: 64rem) {
+  .daily-hadith-page-body .daily-hadith-reading {
+    padding: 2rem;
+  }
+}
+@media (max-width: 24rem) {
+  .daily-reference-rows > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
