@@ -80,6 +80,24 @@ describe("reader enhancements and interactive components", () => {
     expect(onCount).toHaveBeenCalledWith(expect.objectContaining({ suggestedCount: 100 }));
   });
 
+  it("does not offer counting for a passage without an explicit source count", () => {
+    render(
+      <LearningContent
+        nodes={[{ tag: "div", className: "panel", children: [{ tag: "p", children: ["General guidance without a repetition count."] }] }]}
+        images={{}}
+        linkFor={(id) => `#${id}`}
+        onNavigate={vi.fn()}
+        bookTitle="Al-Mukhtar"
+        unitId="p-5"
+        sourcePage={5}
+        bookLanguage="ar"
+        uiLanguage="en"
+        onCountPassage={vi.fn()}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: "Count" })).not.toBeInTheDocument();
+  });
+
   it("supports saved passage bookmarks and search match stepping inside LearningContents", () => {
     const onRemovePassageBookmark = vi.fn();
     const onStepSearchMatch = vi.fn();

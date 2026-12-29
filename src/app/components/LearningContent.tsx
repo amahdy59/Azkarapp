@@ -257,7 +257,7 @@ export function LearningContent({
             <span>{learningT(language, "sharePassage")}</span>
           </button>
         )}
-        {onCountPassage && (
+        {onCountPassage && passageMeta.suggestedCount && (
           <button
             type="button"
             className="learn-passage-action"
