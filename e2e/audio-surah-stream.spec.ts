@@ -203,7 +203,11 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
       await expect(active).toHaveCount(1);
       await expect.poll(async () => (await active.boundingBox())!.width).toBeCloseTo(geometry!.width, 1);
       await expect.poll(async () => (await active.boundingBox())!.height).toBeCloseTo(geometry!.height, 1);
-      await page.keyboard.press("Escape");
+      // A nested reading control can consume Escape before the options panel.
+      // Close the visible panel explicitly before exercising offline collapse.
+      const audioOptions = page.getByRole("dialog", { name: t(language, "audioPlayer.options"), exact: true });
+      await audioOptions.getByRole("button", { name: t(language, "common.close"), exact: true }).click();
+      await expect(audioOptions).toHaveCount(0);
       await page.context().setOffline(true);
       await player.getByRole("button", { name: t(language, "audioPlayer.collapse"), exact: true }).click();
       await player.getByTestId("reader-audio-expand").click();
