@@ -86,7 +86,8 @@ for (const language of ["en", "ar"]) {
           .locator(".learn-panel > [data-item-number], .learn-prose > section > [data-item-number]:not([hidden])")
           .first();
         await expect(number).toBeVisible();
-        expect(await number.evaluate((el) => getComputedStyle(el).cssFloat)).not.toBe("none");
+        expect(await number.evaluate((el) => getComputedStyle(el).cssFloat)).toBe("none");
+        expect(await number.evaluate((el) => getComputedStyle(el).display)).toBe("inline-flex");
       }
       if (info.project.name === "desktop-chromium") {
         mkdirSync("output/playwright/immersive-book-pages", { recursive: true });
