@@ -27,20 +27,9 @@ for (const variant of [
       await page.evaluate(() => document.fonts.ready);
       const chapter = content.locator("h2:not(.learn-page-boundary)").first();
       const ornament = chapter.locator(".book-section-ornament");
-      await expect(ornament).toHaveAttribute("aria-hidden", "true");
-      await expect(ornament).toHaveAttribute("focusable", "false");
-      if (sample.book === "dalil-al-mutamir-full") {
-        // Its source heading already belongs to the full-guide context;
-        // the redundant inline ornament is deliberately suppressed.
-        await expect(ornament).toBeHidden();
-      } else
-        expect(
-          await ornament.evaluate((node) => {
-            const graphic = node.getBoundingClientRect();
-            const heading = node.parentElement!.getBoundingClientRect();
-            return graphic.left >= heading.left - 1 && graphic.right <= heading.right + 1;
-          }),
-        ).toBe(true);
+      // Ordinary reading headings stay text-first; publication decoration is
+      // reserved for covers and is removed from the ordinary reading DOM.
+      if (await ornament.count()) await expect(ornament).toBeHidden();
       expect(await content.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
       const geometry = await page.locator(".learn-reading-scroll").boundingBox();
       expect(geometry!.height).toBeGreaterThan(variant.height * 0.35);
