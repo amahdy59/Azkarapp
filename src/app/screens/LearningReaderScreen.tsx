@@ -230,6 +230,7 @@ function AvailableLearningReader({
     return findReadingPageIndex(pagePlan, activeUnitId);
   }, [pagePlan, unit?.id, unitId, identity, pageSelection, activePackSha256]);
   const activePage = pagePlan?.pages[activePageIndex];
+  const activePageHeadingId = activePage ? `learning-page-heading-${activePage.id.replace(/[^a-zA-Z0-9_-]/gu, "-")}` : undefined;
   const imageUnit = continuous ? undefined : (activePage?.unitIds.join(",") ?? unit?.id);
   const bookmarks = state[identity]?.bookmarks || emptyBookmarks;
   const passageBookmarks = state[identity]?.passageBookmarks || emptyPassageBookmarks;
@@ -900,6 +901,7 @@ function AvailableLearningReader({
                     data-source-units={activePage.unitIds.join(",")}
                     data-source-continuation={activePage.unitIds.length > 1 ? "true" : undefined}
                     aria-label={activePage.contextTitle || activePage.title}
+                    aria-labelledby={activePageHeadingId ? `${activePageHeadingId}-0` : undefined}
                     data-turn-dir={!shouldReduceMotion(reduceMotion) ? turnDirection || undefined : undefined}
                     lang={resource.language}
                     dir={resource.language === "ar" ? "rtl" : "ltr"}
@@ -916,7 +918,7 @@ function AvailableLearningReader({
                         lang={resource.language}
                         dir={resource.language === "ar" ? "rtl" : "ltr"}
                       >
-                        <h2 className="learn-page-boundary" dir={direction}>
+                        <h2 id={`${activePageHeadingId}-${segmentIndex}`} className="learn-page-boundary" dir={direction}>
                           <span>
                             {segment.unitIds.length > 1
                               ? learningT(language, "sourcePageRange", {
