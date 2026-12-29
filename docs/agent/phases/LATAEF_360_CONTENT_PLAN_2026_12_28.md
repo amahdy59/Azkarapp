@@ -1,12 +1,14 @@
 # Proposed 360-day لطائف ورقائق source plan
 
-Status: owner selected a mixture of sourced narratives and clearly labeled reflections. This chooses the editorial model, not approval of any particular entry or release.
+Status: owner selected a mixture of sourced narratives and clearly labeled reflections, then chose to release the verified interface first and publish this collection only after item-level source and bilingual review. No individual entry is approved for publication yet.
 
 ## Source hierarchy
 
 1. Prefer an exact, stable primary hadith or historical account with Arabic and English source links. Sunnah.com has a key-gated API covering a portion of checked records; individual source pages may support manual review.
 2. HadeethEnc offers a public Arabic/English API, explanations, category search and permitted attributed offline storage. It can supply bilingual hadith evidence, but a hadith is not automatically a story. Select narrative records individually.
 3. Dorar's Akhlaq encyclopedia contains sourced moral examples and an English API, but the current API terms prohibit bulk storage, restrict cache lifetime and require a private server token. Use it for research and external verification links, or negotiate separate permission before embedding text in an offline pack. Do not scrape or prefetch 360 Dorar articles.
+
+HadeethEnc's current English category index lists 751 records in Virtues and Manners and 213 in Seerah and History (31 IDs overlap); those counts show a candidate pool, not 360 reviewed stories. Its API terms permit attributed offline use while requiring translation integrity and visible credit. Check each candidate's Arabic and English record, grade, reference and explanation before classification. Do not auto-label a category result as a narrative or turn a source explanation into an editorial reflection without review.
 
 ## Content inventory
 
