@@ -133,8 +133,8 @@
   gap: 0.5rem;
 }
 .daily-reading-title {
-  font-size: clamp(1rem, 8vw, 1.125rem);
-  line-height: 1.35;
+  font-size: 1.125rem;
+  line-height: 1.6;
 }
 .daily-reading-emblem {
   display: grid;
@@ -204,5 +204,28 @@
   .daily-reading-insight,
   .daily-hadith-source-link {
     border-color: CanvasText;
+  }
+}
+
+.daily-hadith-dialog {
+  container-type: inline-size;
+}
+@container (max-width: 20rem) {
+  .daily-reading-title {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .daily-hadith-dialog [data-sheet-icon] {
+    display: none;
+  }
+  .daily-hadith-body {
+    padding: 0.5rem;
+  }
+  .daily-hadith-reading {
+    padding: 0;
   }
 }

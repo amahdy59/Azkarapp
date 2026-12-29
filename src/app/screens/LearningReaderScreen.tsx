@@ -10,6 +10,7 @@ import { LearningReaderOptionsContent } from "../components/LearningReaderOption
 import { LearningPassageCounterSheet } from "../components/LearningPassageCounterSheet";
 import { LearningPageScrubberModal } from "../components/LearningPageScrubberModal";
 import { useSwipeGestures } from "../hooks/useSwipeGestures";
+import { LearningReadingContext } from "../components/LearningReadingContext";
 import { LearningContent } from "../components/LearningContent";
 import { LearningEndnotes } from "../components/LearningEndnotes";
 import { planLearningEndnotes } from "../learning/readingEndnotes";
@@ -230,7 +231,6 @@ function AvailableLearningReader({
     return findReadingPageIndex(pagePlan, activeUnitId);
   }, [pagePlan, unit?.id, unitId, identity, pageSelection, activePackSha256]);
   const activePage = pagePlan?.pages[activePageIndex];
-  const activePageHeadingId = activePage ? `learning-page-heading-${activePage.id.replace(/[^a-zA-Z0-9_-]/gu, "-")}` : undefined;
   const imageUnit = continuous ? undefined : (activePage?.unitIds.join(",") ?? unit?.id);
   const bookmarks = state[identity]?.bookmarks || emptyBookmarks;
   const passageBookmarks = state[identity]?.passageBookmarks || emptyPassageBookmarks;
@@ -898,12 +898,10 @@ function AvailableLearningReader({
                     data-reading-page={activePage.id}
                     data-reading-context={activePage.contextTitle || activePage.title}
                     data-reading-context-kind={activePage.contextKind || "source-page"}
-                    data-source-units={activePage.unitIds.join(",")}
+                    data-reading-source-units={activePage.unitIds.join(",")}
                     data-source-page-start={String(activePage.sourcePage)}
                     data-source-page-end={String(activePage.endSourcePage)}
-                    data-source-continuation={activePage.unitIds.length > 1 ? "true" : undefined}
                     aria-label={activePage.contextTitle || activePage.title}
-                    aria-labelledby={activePageHeadingId ? `${activePageHeadingId}-0` : undefined}
                     data-turn-dir={!shouldReduceMotion(reduceMotion) ? turnDirection || undefined : undefined}
                     lang={resource.language}
                     dir={resource.language === "ar" ? "rtl" : "ltr"}
@@ -920,7 +918,17 @@ function AvailableLearningReader({
                         lang={resource.language}
                         dir={resource.language === "ar" ? "rtl" : "ltr"}
                       >
-                        <h2 id={`${activePageHeadingId}-${segmentIndex}`} className="learn-page-boundary" dir={direction}>
+                        {segmentIndex === 0 &&
+                          !activePage.isCover &&
+                          !activePage.isContents &&
+                          activePage.contextKind === "unit-title" && (
+                            <LearningReadingContext
+                              title={activePage.contextTitle || activePage.title}
+                              language={language}
+                              contentLanguage={resource.language}
+                            />
+                          )}
+                        <h2 className="learn-page-boundary" dir={direction}>
                           <span>
                             {segment.unitIds.length > 1
                               ? learningT(language, "sourcePageRange", {
@@ -1130,7 +1138,7 @@ function AvailableLearningReader({
                         notes={activeNotes}
                         language={language}
                         sourceUnits={activePageUnitIds}
-                        sourcePage={activeSourcePage}
+                        sourcePage={continuous ? visibleUnit?.sourcePage : activeSourcePage}
                       >
                         {resource.id === "dalil-al-mutamir-full" ? (
                           <UmrahReaderReferences

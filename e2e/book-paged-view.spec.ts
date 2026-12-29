@@ -36,9 +36,7 @@ for (const language of ["en", "ar"]) {
       expect(Number(await paged.getAttribute("data-source-page-end"))).toBeGreaterThanOrEqual(
         Number(await paged.getAttribute("data-source-page-start")),
       );
-      const labelledBy = await paged.getAttribute("aria-labelledby");
-      expect(labelledBy).toBeTruthy();
-      await expect(page.locator(`#${labelledBy!}`)).toHaveCount(1);
+      await expect(paged).toHaveAttribute("aria-label", (await paged.getAttribute("data-reading-context"))!);
       await expect(page.locator(".learn-resume-banner")).toHaveCount(0);
       const initialText = await paged.textContent();
       const initialIndex = Number(await page.getByRole("progressbar").getAttribute("aria-valuenow"));
@@ -99,3 +97,29 @@ for (const language of ["en", "ar"]) {
     expect(axe.violations).toEqual([]);
   });
 }
+
+test("source-compared Al-Wird seams remain together and prose retains contextual actions only", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+    localStorage.setItem("azkarapp.state.v1", JSON.stringify({ settings: { language: "en", reduceMotion: true } }));
+  });
+  await page.goto("/#/learn/al-wird-an-nabawi/p-7?lang=ar");
+  const content = page.getByTestId("learning-content");
+  await expect(content).toBeVisible();
+  const ids = (await content.getAttribute("data-reading-source-units"))!.split(",");
+  expect(ids).toEqual(expect.arrayContaining(["p-6", "p-7"]));
+  await expect(content.getByRole("heading", { name: "المقدمة", exact: true })).toBeVisible();
+  await page.goto("/#/learn/al-mukhtar/p-5?lang=en");
+  await expect(content.getByRole("heading", { name: "Introduction", exact: true })).toBeVisible();
+  await expect(content.getByRole("button", { name: "Count", exact: true })).toHaveCount(0);
+  await page.goto("/#/learn/al-wird-an-nabawi/p-34?lang=ar");
+  const count = content.getByRole("button", { name: "Count", exact: true }).first();
+  await expect(count).toBeVisible();
+  await count.click();
+  const counter = page.getByRole("dialog");
+  const pad = counter.locator(".learn-counter-tap-pad");
+  await pad.click();
+  await expect(pad).toContainText("1 /");
+  await page.keyboard.press("Escape");
+  await expect(count).toBeFocused();
+});

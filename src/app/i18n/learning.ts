@@ -130,6 +130,7 @@ const en = {
   englishLanguage: "English",
   englishDraft:
     "English review draft of the 16-page Umrah adaptation. Language and religious-source review are pending. Qur’an retains Arabic with attributed English meanings.",
+  readingContext: "Section context",
   localProgress: "Your reading position and bookmarks stay on this device.",
   read: "Read book",
   continue: "Continue reading",
@@ -381,6 +382,7 @@ const ar: typeof en = {
   englishLanguage: "الإنجليزية",
   englishDraft:
     "مسودة إنجليزية لمراجعة نسخة دليل المعتمر المختصرة ذات ١٦ صفحة مصدر. لم تكتمل المراجعة اللغوية والشرعية. تبقى الآيات بالعربية مع معانيها الإنجليزية المنسوبة إلى مترجمها.",
+  readingContext: "سياق القسم",
   localProgress: "يُحفظ موضع القراءة والعلامات المرجعية على هذا الجهاز.",
   read: "قراءة الكتاب",
   continue: "متابعة القراءة",

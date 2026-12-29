@@ -109,17 +109,8 @@ test.describe("reader experience, themes, non-splitting passages, and interactiv
       "true",
     );
 
-    const countBtn = content.getByRole("button", { name: "Count", exact: true }).first();
-    await countBtn.click();
-    const counterModal = page.getByRole("dialog");
-    await expect(counterModal).toBeVisible();
-    const pad = counterModal.locator(".learn-counter-tap-pad");
-    await pad.click();
-    await expect(pad).toContainText("1 /");
-    await capture(page, info.project.name, "reader-passage-counter-en");
-    await expect((await new AxeBuilder({ page }).include('[role="dialog"]').analyze()).violations).toEqual([]);
-    await page.keyboard.press("Escape");
-    await expect(counterModal).toHaveCount(0);
+    // This selected supplication has no prescribed repetition count.
+    await expect(content.getByRole("button", { name: "Count", exact: true })).toHaveCount(0);
 
     // 4. Contents search highlighting & match stepper
     await page.getByRole("button", { name: "Contents & search", exact: true }).click();

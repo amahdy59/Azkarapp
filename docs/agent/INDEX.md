@@ -1,5 +1,9 @@
 # Agent working index
 
+## Isolated Learning reader completion — 29 December 2026
+
+The [scoped phases 1–4 brief](phases/LEARNING_READER_COMPLETION_2026_12_29.md) finishes source-bound continuation and reader presentation work on an isolated integration branch. See the [phase report](reports/LEARNING_READER_COMPLETION_2026_12_29_REPORT.md), [source inventory](../learning/audit/CONTINUATION_INVENTORY_2026-12-29.md) and [actual screenshot evidence](evidence/learning-reader-completion-2026-12-29/README.md). Main and the concurrent release remain outside this work.
+
 ## Independent phase chats — 27 December 2026
 
 The [coordination registry](PARALLEL_CHAT_COORDINATION_2026_12_27.md) links all four local plans and their required Markdown/reference manifests. It records current commissioning, isolated branches, file ownership and shared integration responsibilities. The broader work follows the consolidated V5 plan below.

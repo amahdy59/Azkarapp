@@ -83,7 +83,13 @@ describe("reader enhancements and interactive components", () => {
   it("does not offer counting for a passage without an explicit source count", () => {
     render(
       <LearningContent
-        nodes={[{ tag: "div", className: "panel", children: [{ tag: "p", children: ["General guidance without a repetition count."] }] }]}
+        nodes={[
+          {
+            tag: "div",
+            className: "panel",
+            children: [{ tag: "p", children: ["General guidance without a repetition count."] }],
+          },
+        ]}
         images={{}}
         linkFor={(id) => `#${id}`}
         onNavigate={vi.fn()}

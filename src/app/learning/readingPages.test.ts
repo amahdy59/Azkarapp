@@ -3,6 +3,8 @@ import path from "node:path";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import catalogue from "./catalogue.json";
+import { allLearningEditions } from "./catalogue";
+import boundaryBindings from "./readingBoundaryBindings.json";
 import { decodeLearningEditorialData } from "./editorialCodec";
 import { applyLearningReadingCorrections } from "./readingCorrections";
 import { planLearningEndnotes } from "./readingEndnotes";
@@ -35,23 +37,23 @@ describe("unsplit learning reading pages and passages", () => {
     const plan = planLearningPages(pack);
 
     for (const page of plan.pages) {
-      expect(page.contextTitle).toBe(page.title);
+      expect(page.contextTitle).toBeTruthy();
       expect(["heading", "unit-title", "source-page"]).toContain(page.contextKind);
     }
 
     const page16 = plan.pages[findReadingPageIndex(plan, "p-16")]!;
     expect(page16.unitIds).toEqual(expect.arrayContaining(["p-16", "p-17"]));
-    expect(page16.contextTitle).toBe(page16.title);
+    expect(page16.contextTitle).toBe("التوكل على الله");
     expect(page16.unitIds.length).toBeGreaterThan(1);
   });
 
   it("provides context metadata for every published learning edition", () => {
-    for (const resource of catalogue as LearningResource[]) {
+    for (const resource of allLearningEditions("ar")) {
       const pack = loadCorrectedPack(resource);
       const plan = planLearningPages(pack);
       expect(plan.pages.length).toBeGreaterThan(2);
       for (const page of plan.pages) {
-        expect(page.contextTitle, `${resource.id}:${resource.language}:${page.id}`).toBe(page.title);
+        expect(page.contextTitle, `${resource.id}:${resource.language}:${page.id}`).toBeTruthy();
         expect(page.contextKind, `${resource.id}:${resource.language}:${page.id}`).toMatch(
           /^(heading|unit-title|source-page)$/u,
         );
@@ -59,16 +61,55 @@ describe("unsplit learning reading pages and passages", () => {
     }
   });
 
-  it("keeps reviewed Al-Wird introduction boundaries separate until source review approves a group", () => {
-    const wird = (catalogue as LearningResource[]).find((r) => r.id === "al-wird-an-nabawi" && r.language === "ar")!;
-    const pack = loadCorrectedPack(wird);
+  it("keeps each source-compared Al-Wird quotation seam together without changing words", () => {
+    const resource = (catalogue as LearningResource[]).find(
+      (r) => r.id === "al-wird-an-nabawi" && r.language === "ar",
+    )!;
+    const pack = loadCorrectedPack(resource);
     const plan = planLearningPages(pack);
-
-    for (const id of ["p-6", "p-7", "p-8"] as const) {
-      expect(plan.pages[findReadingPageIndex(plan, id)]!.unitIds).toContain(id);
+    for (let i = 1; i < 4; i++) {
+      const previous = boundaryBindings[i - 1]!;
+      const current = boundaryBindings[i]!;
+      const containing = plan.pages.filter((page) =>
+        page.segments.some((segment) => segment.nodes.some((node) => learningNodeText(node).includes(previous.last))),
+      );
+      expect(containing).toHaveLength(1);
+      expect(
+        containing[0]!.segments
+          .flatMap((segment) => segment.nodes)
+          .map(learningNodeText)
+          .join(" "),
+      ).toContain(current.first);
+      expect(containing[0]!.unitIds).toEqual(expect.arrayContaining([previous.unitId, current.unitId]));
     }
-    expect(plan.pages[findReadingPageIndex(plan, "p-6")]!.unitIds).not.toContain("p-7");
-    expect(plan.pages[findReadingPageIndex(plan, "p-7")]!.unitIds).not.toContain("p-8");
+    const words = (value: string) => value.match(/[\p{L}\p{M}\p{N}]+/gu);
+    const ids = new Set(pack.units.slice(0, 10).map((unit) => unit.id));
+    const planned = plan.pages
+      .flatMap((page) =>
+        page.segments.filter((segment) => ids.has(segment.originUnitId)).flatMap((segment) => segment.nodes),
+      )
+      .map(learningNodeText)
+      .join(" ");
+    // Whitespace and wrappers may reflow. Every source word and its order must survive.
+    expect(words(planned)).toEqual(
+      words(
+        pack.units
+          .filter((unit) => ids.has(unit.id))
+          .flatMap((unit) => unit.nodes)
+          .map(learningNodeText)
+          .join(" "),
+      ),
+    );
+  });
+
+  it("inherits existing chapter context for English continuation pages without changing their IDs", () => {
+    const resource = allLearningEditions("en").find((r) => r.id === "al-mukhtar" && r.language === "en")!;
+    const pack = loadCorrectedPack(resource);
+    const plan = planLearningPages(pack);
+    const page = plan.pages[findReadingPageIndex(plan, "p-5")]!;
+    expect(page.contextTitle).toBe("Introduction");
+    expect(page.contextKind).toBe("unit-title");
+    expect(page.unitIds).toContain("p-5");
   });
 
   it("keeps split hadiths, duas, and Qur'anic verses whole across adjacent source units", () => {
@@ -201,3 +242,48 @@ function page47OrMergedText(page: ReturnType<typeof planLearningPages>["pages"][
     .map((n) => learningNodeText(n))
     .join(" ");
 }
+
+it("falls back to original source structure when a reviewed anchor changes", () => {
+  const resource = (catalogue as LearningResource[]).find((r) => r.id === "al-wird-an-nabawi" && r.language === "ar")!;
+  const pack = loadCorrectedPack(resource);
+  const changed = structuredClone(pack);
+  const unit = changed.units.find((unit) => unit.id === "p-7")!;
+  const replace = (node: import("./types").LearningNode): void => {
+    if (typeof node === "string") return;
+    for (let index = 0; index < node.children.length; index++) {
+      const child = node.children[index];
+      if (typeof child === "string" && child === boundaryBindings[1]!.first)
+        node.children[index] = "Changed review fixture.";
+      else if (typeof child !== "string" && child) replace(child);
+    }
+  };
+  unit.nodes.forEach(replace);
+  const plan = planLearningPages(changed);
+  const page = plan.pages[findReadingPageIndex(plan, "p-6")]!;
+  expect(
+    page.segments
+      .flatMap((segment) => segment.nodes)
+      .map(learningNodeText)
+      .join(" "),
+  ).not.toContain("Changed review fixture.");
+});
+
+it("keeps English Quran/translation sections together across each reviewed source seam", () => {
+  const resource = allLearningEditions("en").find((r) => r.id === "al-wird-an-nabawi" && r.language === "en")!;
+  const pack = loadCorrectedPack(resource);
+  const plan = planLearningPages(pack);
+  const bindings = boundaryBindings.filter((entry) => entry.language === "en");
+  for (let index = 1; index < bindings.length; index++) {
+    const previous = bindings[index - 1]!;
+    const current = bindings[index]!;
+    const text = plan.pages
+      .map((page) =>
+        page.segments
+          .flatMap((segment) => segment.nodes)
+          .map(learningNodeText)
+          .join(" "),
+      )
+      .find((text) => text.includes(previous.last));
+    expect(text).toContain(current.first);
+  }
+});

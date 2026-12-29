@@ -215,64 +215,66 @@ export function LearningContent({
           })
         : null;
     const isSaved = passageMeta ? Boolean(savedPassageIds?.has(passageMeta.id)) : false;
-    const actionBar = passageMeta ? (
-      <div
-        className="learn-passage-actions"
-        role="group"
-        aria-label={passageMeta.title}
-        data-source-unit={passageMeta.unitId}
-        data-source-page={String(passageMeta.sourcePage)}
-      >
-        {onBookmarkPassage && (
-          <button
-            type="button"
-            className="learn-passage-action"
-            aria-pressed={isSaved}
-            aria-label={learningT(language, isSaved ? "unbookmarkPassage" : "bookmarkPassage")}
-            onClick={() => onBookmarkPassage(passageMeta)}
-          >
-            {isSaved ? <BookmarkCheck size={16} aria-hidden="true" /> : <BookmarkAdd size={16} aria-hidden="true" />}
-            <span>{learningT(language, isSaved ? "unbookmarkPassage" : "bookmarkPassage")}</span>
-          </button>
-        )}
-        {onCopyPassage && (
-          <button
-            type="button"
-            className="learn-passage-action"
-            aria-label={learningT(language, "copyPassage")}
-            onClick={() => onCopyPassage(passageMeta)}
-          >
-            <Copy size={16} aria-hidden="true" />
-            <span>{learningT(language, "copyPassage")}</span>
-          </button>
-        )}
-        {onSharePassage && (
-          <button
-            type="button"
-            className="learn-passage-action"
-            aria-label={learningT(language, "sharePassage")}
-            onClick={() => onSharePassage(passageMeta)}
-          >
-            <Share2 size={16} aria-hidden="true" />
-            <span>{learningT(language, "sharePassage")}</span>
-          </button>
-        )}
-        {onCountPassage && passageMeta.suggestedCount && (
-          <button
-            type="button"
-            className="learn-passage-action"
-            aria-label={learningT(language, "countPassage")}
-            onClick={() => onCountPassage(passageMeta)}
-          >
-            <Repeat size={16} aria-hidden="true" />
-            <span>
-              {learningT(language, "countPassage")}
-              {passageMeta.suggestedCount ? ` (${formatNumerals(passageMeta.suggestedCount, language)})` : ""}
-            </span>
-          </button>
-        )}
-      </div>
-    ) : null;
+    const actionBar =
+      passageMeta &&
+      (onBookmarkPassage || onCopyPassage || onSharePassage || (onCountPassage && passageMeta.suggestedCount)) ? (
+        <div
+          className="learn-passage-actions"
+          role="group"
+          aria-label={passageMeta.title}
+          data-source-unit={passageMeta.unitId}
+          data-source-page={String(passageMeta.sourcePage)}
+        >
+          {onBookmarkPassage && (
+            <button
+              type="button"
+              className="learn-passage-action"
+              aria-pressed={isSaved}
+              aria-label={learningT(language, isSaved ? "unbookmarkPassage" : "bookmarkPassage")}
+              onClick={() => onBookmarkPassage(passageMeta)}
+            >
+              {isSaved ? <BookmarkCheck size={16} aria-hidden="true" /> : <BookmarkAdd size={16} aria-hidden="true" />}
+              <span>{learningT(language, isSaved ? "unbookmarkPassage" : "bookmarkPassage")}</span>
+            </button>
+          )}
+          {onCopyPassage && (
+            <button
+              type="button"
+              className="learn-passage-action"
+              aria-label={learningT(language, "copyPassage")}
+              onClick={() => onCopyPassage(passageMeta)}
+            >
+              <Copy size={16} aria-hidden="true" />
+              <span>{learningT(language, "copyPassage")}</span>
+            </button>
+          )}
+          {onSharePassage && (
+            <button
+              type="button"
+              className="learn-passage-action"
+              aria-label={learningT(language, "sharePassage")}
+              onClick={() => onSharePassage(passageMeta)}
+            >
+              <Share2 size={16} aria-hidden="true" />
+              <span>{learningT(language, "sharePassage")}</span>
+            </button>
+          )}
+          {onCountPassage && Boolean(passageMeta.suggestedCount) && (
+            <button
+              type="button"
+              className="learn-passage-action"
+              aria-label={learningT(language, "countPassage")}
+              onClick={() => onCountPassage(passageMeta)}
+            >
+              <Repeat size={16} aria-hidden="true" />
+              <span>
+                {learningT(language, "countPassage")}
+                {passageMeta.suggestedCount ? ` (${formatNumerals(passageMeta.suggestedCount, language)})` : ""}
+              </span>
+            </button>
+          )}
+        </div>
+      ) : null;
 
     const element = createElement(
       node.tag,

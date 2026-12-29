@@ -65,7 +65,12 @@ export function DailyHadithReading({ language, target }: { language: AppLanguage
           </h3>
         </div>
       </header>
-      <div className="daily-reading-assessment" data-grade-authority={item.gradeAuthority}>
+      <div
+        className="daily-reading-assessment"
+        data-grade-authority={item.gradeAuthority}
+        role="group"
+        aria-label={`${item[language].grade} · ${copy(language, "assessment")}`}
+      >
         <p className="daily-reading-badge">{item[language].grade}</p>
         <span className="daily-reading-assessment-source">{copy(language, "assessment")}</span>
       </div>
@@ -95,6 +100,9 @@ export function DailyHadithReading({ language, target }: { language: AppLanguage
           {copy(language, "source")}
         </summary>
         <div className="space-y-4 pt-3 text-sm">
+          <p lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
+            {item[language].title}
+          </p>
           <p lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
             {item[language].attribution}
           </p>

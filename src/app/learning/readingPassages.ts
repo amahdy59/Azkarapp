@@ -32,7 +32,7 @@ export function extractExplicitRepeatCount(text: string): number | undefined {
   if (/\b(?:33)\s*(?:مرة|مرات|times?)\b/iu.test(plain) || /ثلاث\s*وثلاثين|ثلاثا\s*وثلاثين/u.test(plain)) return 33;
   if (/\b(?:7|سبع)\s*(?:مرة|مرات|times?)\b/iu.test(plain) || /سبع\s*مرات/u.test(plain)) return 7;
   if (/\b(?:4|أربع)\s*(?:مرة|مرات|times?)\b/iu.test(plain) || /أربع\s*مرات/u.test(plain)) return 4;
-  if (/\b(?:3|ثلاث|ثلاثا)\s*(?:مرة|مرات|times?)\b/iu.test(plain) || /ثلاث\s*مرات|ثلاثا/u.test(plain)) return 3;
+  if (/\b(?:3|ثلاث|ثلاثا)\s*(?:مرة|مرات|times?)\b/iu.test(plain) || /ثلاث\s*مرات/u.test(plain)) return 3;
   return undefined;
 }
 

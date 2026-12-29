@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "scope": "Source-structure comparison only. Existing religious wording and all immutable sources preserved.",
+  "originals": [
+    {
+      "id": "al-mukhtar",
+      "title": "المختار من صحيح الأدعية",
+      "pages": 64,
+      "sha256": "bad86e98b231009379cf29c3b19d2cfba04ff6145af5d32fd47b5cebed0e9e51",
+      "path": "docs/learning/assets/bad86e98b231009379cf29c3b19d2cfba04ff6145af5d32fd47b5cebed0e9e51.pdf",
+      "bytes": 1678864,
+      "mime": "application/pdf"
+    },
+    {
+      "id": "al-wird-an-nabawi",
+      "title": "الورد النبوي الصغير",
+      "pages": 137,
+      "sha256": "8b8d8482ed0c7f1a8a9c3714414a0c1c4488bfd87567c644837f0979c06d5816",
+      "path": "docs/learning/assets/8b8d8482ed0c7f1a8a9c3714414a0c1c4488bfd87567c644837f0979c06d5816.pdf",
+      "bytes": 2556068,
+      "mime": "application/pdf"
+    }
+  ],
+  "scans": [
+    {
+      "file": "output/learning-review/source-scans/mukhtar-04.png",
+      "sha256": "011d39836431e03aac29634c701390c34bcf28313c1843f3b71945cae5dfd5ed",
+      "review": "Opened and visually compared the original page boundary, not independently authenticated every statement."
+    },
+    {
+      "file": "output/learning-review/source-scans/mukhtar-05.png",
+      "sha256": "ed32fc3fc644cc22497b11419d217195b6c69eb0450f8d835f44a6c3a62f1975",
+      "review": "Opened and visually compared the original page boundary, not independently authenticated every statement."
+    },
+    {
+      "file": "output/learning-review/source-scans/mukhtar-07.png",
+      "sha256": "4e918a050379ed2aa203387734db51663fb667246365501eb3b2b8823210792e",
+      "review": "Opened and visually compared the original page boundary, not independently authenticated every statement."
+    },
+    {
+      "file": "output/learning-review/source-scans/mukhtar-10.png",
+      "sha256": "05694a1da0f16942685176564fc44dba345ce7144059721db84215c4fae37ce7",
+      "review": "Opened and visually compared the original page boundary, not independently authenticated every statement."
+    },
+    {
+      "file": "output/learning-review/source-scans/mukhtar-11.png",
+      "sha256": "89b44c8d624b1c3339d9aa8cb2ee655f28000281c4b70826bad675d789a95139",
+      "review": "Opened and visually compared the original page boundary, not independently authenticated every statement."
+    },
+    {
+      "file": "output/learning-review/source-scans/mukhtar-13.png",
+      "sha256": "bcff9bbed878e53c3f07c913592adff41bc87cb3495d2083442b1a6b452312cd",
+      "review": "Opened and visually compared the original page boundary, not independently authenticated every statement."
+    },
+    {
+      "file": "output/learning-review/source-scans/wird-006.png",
+      "sha256": "13f1209e241f9300ce4f70cc5febfea5a8f963594819892d813f15d0ae92aa61",
+      "review": "Opened and visually compared the original page boundary, not independently authenticated every statement."
+    },
+    {
+      "file": "output/learning-review/source-scans/wird-007.png",
+      "sha256": "2f206d9b674b99ef5e319bde6ab66ea93cc328ea34afe53ab65b24fdd31e88c5",
+      "review": "Opened and visually compared the original page boundary, not independently authenticated every statement."
+    },
+    {
+      "file": "output/learning-review/source-scans/wird-008.png",
+      "sha256": "f8605e241abf13cf0d7dc001d6fe687ff7cf42931e23f57f015b5e6e0713a885",
+      "review": "Opened and visually compared the original page boundary, not independently authenticated every statement."
+    },
+    {
+      "file": "output/learning-review/source-scans/wird-009.png",
+      "sha256": "2ba8b95aa620c0422003faa5df8aad02c9cfb9e594c212fc975e08f293431a8d",
+      "review": "Opened and visually compared the original page boundary, not independently authenticated every statement."
+    }
+  ],
+  "runtimeBindings": {
+    "file": "src/app/learning/readingBoundaryBindings.json",
+    "sha256": "bd37a5f6b188a017e283f59104c43ab2dec176aa26a3ef75f38df50dff34d185"
+  },
+  "affectedUnits": [
+    {
+      "resourceId": "al-wird-an-nabawi",
+      "language": "ar",
+      "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+      "units": [
+        {
+          "unitId": "p-6",
+          "sourcePage": 6,
+          "nodesSha256": "0c9a013d9498c3d6f5dddcccaaae2be01763745676af949a68ed12c873aa1064"
+        },
+        {
+          "unitId": "p-7",
+          "sourcePage": 7,
+          "nodesSha256": "d27bc460293625107563a83305080158a4097947ea156c8aa41299089252fcd7"
+        },
+        {
+          "unitId": "p-8",
+          "sourcePage": 8,
+          "nodesSha256": "0e94d7d16294047ef6c2b96bc273321a402466a3855611ead6826b1584c182a6"
+        },
+        {
+          "unitId": "p-9",
+          "sourcePage": 9,
+          "nodesSha256": "f05dda7d38f1c38bb08973c7e64720355fb3dcb3b543d796992a3c5267adff56"
+        }
+      ]
+    },
+    {
+      "resourceId": "al-wird-an-nabawi",
+      "language": "en",
+      "packSha256": "8ad0505230629614c2e654b176ece9c28b0891c6bb54d437dc21fb96cddaaa5c",
+      "units": [
+        {
+          "unitId": "p-6",
+          "sourcePage": 6,
+          "nodesSha256": "38c66f60cf817de11bc398405000b06074dea98e9e9ca32f77f9c1bad3a6e177"
+        },
+        {
+          "unitId": "p-7",
+          "sourcePage": 7,
+          "nodesSha256": "a35f7cfa8bdeedc7c5d85501845e1f9f5e80466fba07d8ecce0a003d7a2aa1ed"
+        },
+        {
+          "unitId": "p-8",
+          "sourcePage": 8,
+          "nodesSha256": "95f62502864f5496e5a72b513b3f2f7dea50f3f74a247a0b03971b299fd197ff"
+        },
+        {
+          "unitId": "p-9",
+          "sourcePage": 9,
+          "nodesSha256": "a2b4b6e935cec67e71577dd9dab2d666c591f1f2c5d9442111b11a2f98ee23f2"
+        }
+      ]
+    }
+  ]
+}

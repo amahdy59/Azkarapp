@@ -69,6 +69,7 @@ it("announces loading failure and retries without fabricating content", async ()
   fireEvent.click(screen.getByRole("button", { name: "إعادة المحاولة" }));
   expect(await screen.findByTestId("daily-hadith-reading")).toHaveTextContent(pack.items[0]!.ar.hadeeth);
   expect(screen.getByText("الحكم · HadeethEnc.com")).toBeInTheDocument();
+  expect(screen.getByRole("group", { name: "صحيح · الحكم · HadeethEnc.com" })).toBeInTheDocument();
   expect(load).toHaveBeenCalledTimes(2);
 });
 

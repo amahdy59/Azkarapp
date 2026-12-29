@@ -4,7 +4,7 @@ import pack from "../src/app/content/dailyLearning/hadithC.data.json" with { typ
 
 for (const variant of [
   { language: "ar", width: 320, height: 900, enlarged: true, themeMode: "light", appMaterial: "solid" },
-  { language: "ar", width: 390, height: 844, enlarged: false, themeMode: "navy", appMaterial: "glass" },
+  { language: "ar", width: 390, height: 844, enlarged: false, themeMode: "midnight", appMaterial: "glass" },
   { language: "en", width: 768, height: 1024, enlarged: false, themeMode: "dark", appMaterial: "solid" },
   { language: "en", width: 1280, height: 900, enlarged: false, themeMode: "light", appMaterial: "glass" },
 ] as const) {
@@ -24,6 +24,7 @@ for (const variant of [
       if (/hadeethenc\.com|sunnah\.com/.test(request.url())) providerRequests.push(request.url());
     });
     await page.goto("/#/learn");
+    await expect(page.locator("html")).toHaveClass(new RegExp(`\\btheme-${variant.themeMode}\\b`));
     const section = page.getByTestId("daily-learning");
     await expect(section).toBeVisible();
     if (variant.enlarged)
@@ -41,10 +42,12 @@ for (const variant of [
     const reading = dialog.getByTestId("daily-hadith-reading");
     await expect(reading).toBeVisible();
     if (variant.enlarged) {
-      const titleSize = await reading.locator(".daily-reading-title").evaluate((element) =>
-        Number.parseFloat(getComputedStyle(element).fontSize),
-      );
-      expect(titleSize).toBeLessThanOrEqual(30);
+      const titleSize = await reading
+        .locator(".daily-reading-title")
+        .evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize));
+      expect(titleSize).toBeGreaterThanOrEqual(32);
+      const quotation = await reading.locator(".daily-reading-quotation").first().boundingBox();
+      expect(quotation!.y).toBeLessThan(variant.height - 100);
     }
     await expect(
       reading.getByRole("region", { name: variant.language === "ar" ? "نص الحديث بالعربية" : "Arabic narration" }),
