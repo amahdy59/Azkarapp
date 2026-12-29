@@ -261,6 +261,10 @@ describe("reader enhancements and interactive components", () => {
     const slider = screen.getByRole("slider", { name: "Jump to section or page" });
     fireEvent.change(slider, { target: { value: "1" } });
     expect(screen.getByText(/pp\. 16–17/)).toBeInTheDocument();
+    const scrubber = document.querySelector(".learn-scrubber-sheet");
+    expect(scrubber).toHaveAttribute("data-source-units", "p-16,p-17");
+    expect(scrubber).toHaveAttribute("data-source-page-start", "16");
+    expect(scrubber).toHaveAttribute("data-source-page-end", "17");
     fireEvent.click(screen.getAllByRole("button", { name: "Go" })[0]!);
     expect(onSelectPageIndex).toHaveBeenCalledWith(1);
     expect(onClose).toHaveBeenCalled();
