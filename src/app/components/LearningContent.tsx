@@ -216,7 +216,13 @@ export function LearningContent({
         : null;
     const isSaved = passageMeta ? Boolean(savedPassageIds?.has(passageMeta.id)) : false;
     const actionBar = passageMeta ? (
-      <div className="learn-passage-actions" role="group" aria-label={passageMeta.title}>
+      <div
+        className="learn-passage-actions"
+        role="group"
+        aria-label={passageMeta.title}
+        data-source-unit={passageMeta.unitId}
+        data-source-page={String(passageMeta.sourcePage)}
+      >
         {onBookmarkPassage && (
           <button
             type="button"

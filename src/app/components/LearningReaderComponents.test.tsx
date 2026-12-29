@@ -58,6 +58,9 @@ describe("reader enhancements and interactive components", () => {
         onCountPassage={onCount}
       />,
     );
+    const actions = screen.getByRole("group", { name: /Al-Mukhtar/u });
+    expect(actions).toHaveAttribute("data-source-unit", "p-16");
+    expect(actions).toHaveAttribute("data-source-page", "16");
     const savedButton = screen.getByRole("button", { name: "Saved" });
     expect(savedButton).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(savedButton);
