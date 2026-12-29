@@ -32,6 +32,10 @@ for (const language of ["en", "ar"]) {
       const bookTitle = page.locator(".learn-reader-title h1");
       expect(await bookTitle.evaluate((heading) => heading.scrollWidth <= heading.clientWidth + 1)).toBe(true);
       const initialPage = await paged.getAttribute("data-reading-page");
+      expect(Number(await paged.getAttribute("data-source-page-start"))).toBeGreaterThan(0);
+      expect(Number(await paged.getAttribute("data-source-page-end"))).toBeGreaterThanOrEqual(
+        Number(await paged.getAttribute("data-source-page-start")),
+      );
       const labelledBy = await paged.getAttribute("aria-labelledby");
       expect(labelledBy).toBeTruthy();
       await expect(page.locator(`#${labelledBy!}`)).toHaveCount(1);

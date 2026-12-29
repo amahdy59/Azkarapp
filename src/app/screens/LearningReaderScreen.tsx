@@ -899,6 +899,8 @@ function AvailableLearningReader({
                     data-reading-context={activePage.contextTitle || activePage.title}
                     data-reading-context-kind={activePage.contextKind || "source-page"}
                     data-source-units={activePage.unitIds.join(",")}
+                    data-source-page-start={String(activePage.sourcePage)}
+                    data-source-page-end={String(activePage.endSourcePage)}
                     data-source-continuation={activePage.unitIds.length > 1 ? "true" : undefined}
                     aria-label={activePage.contextTitle || activePage.title}
                     aria-labelledby={activePageHeadingId ? `${activePageHeadingId}-0` : undefined}
@@ -973,6 +975,8 @@ function AvailableLearningReader({
                         data-source-continuation={continuations.has(fragment.id) || undefined}
                         data-reading-context={fragment.title}
                         data-source-unit-title={fragment.title}
+                        data-source-page-start={String(fragment.sourcePage)}
+                        data-source-page-end={String(fragment.sourcePage)}
                         data-book={resource.id}
                         data-book-page={fragment.sourcePage === 1 ? "cover" : undefined}
                         data-text-size={textSize}
