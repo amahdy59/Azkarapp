@@ -971,6 +971,8 @@ function AvailableLearningReader({
                         className="learn-prose learn-continuous-unit"
                         data-learning-unit={fragment.id}
                         data-source-continuation={continuations.has(fragment.id) || undefined}
+                        data-reading-context={fragment.title}
+                        data-source-unit-title={fragment.title}
                         data-book={resource.id}
                         data-book-page={fragment.sourcePage === 1 ? "cover" : undefined}
                         data-text-size={textSize}
@@ -979,7 +981,11 @@ function AvailableLearningReader({
                         data-testid={fragment.id === unit.id ? "learning-content" : undefined}
                       >
                         {fragmentIndex > 0 && (
-                          <h2 className="learn-page-boundary" dir={direction}>
+                          <h2
+                            id={`learning-continuous-heading-${fragment.id.replace(/[^a-zA-Z0-9_-]/gu, "-")}`}
+                            className="learn-page-boundary"
+                            dir={direction}
+                          >
                             <span>
                               {learningT(language, "pageShort", {
                                 page: formatNumerals(fragment.sourcePage, language),

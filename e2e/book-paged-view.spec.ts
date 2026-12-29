@@ -64,6 +64,7 @@ for (const language of ["en", "ar"]) {
       await page.getByRole("radio", { name: ar ? "تمرير متواصل" : "Continuous scrolling", exact: true }).check();
       await page.keyboard.press("Escape");
       await expect.poll(() => region.locator("[data-learning-unit]").count()).toBeGreaterThan(10);
+      await expect(region.locator("[data-reading-context]").first()).toHaveAttribute("data-source-unit-title", /.+/u);
       await expect(region.locator(".learn-page-boundary").first()).toBeVisible();
       await page.reload();
       await expect.poll(() => region.locator("[data-learning-unit]").count()).toBeGreaterThan(10);
