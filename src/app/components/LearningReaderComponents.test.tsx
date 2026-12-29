@@ -189,6 +189,9 @@ describe("reader enhancements and interactive components", () => {
         onOpenMasbaha={onOpenMasbaha}
       />,
     );
+    const counterSheet = document.querySelector(".learn-passage-counter-sheet");
+    expect(counterSheet).toHaveAttribute("data-source-unit", "p-16");
+    expect(counterSheet).toHaveAttribute("data-source-page", "16");
     const pad = screen.getByRole("button", { name: /0 \/ 3/ });
     fireEvent.click(pad);
     fireEvent.click(pad);

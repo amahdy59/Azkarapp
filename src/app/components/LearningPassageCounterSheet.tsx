@@ -54,7 +54,11 @@ export function LearningPassageCounterSheet({
       title={passage.title}
     >
       <SheetHeader title={passage.title} onClose={onClose} language={language} direction={direction} />
-      <div className="learn-passage-counter-sheet">
+      <div
+        className="learn-passage-counter-sheet"
+        data-source-unit={passage.unitId}
+        data-source-page={String(passage.sourcePage)}
+      >
         <p className="learn-counter-passage-preview" lang={bookLanguage} dir={bookLanguage === "ar" ? "rtl" : "ltr"}>
           {passage.preview}
         </p>
