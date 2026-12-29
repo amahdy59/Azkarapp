@@ -1032,9 +1032,19 @@ html.reduce-motion .learn-counter-tap-pad {
 }
 .learn-prose .learn-panel > [data-item-number],
 .learn-prose > section > [data-item-number]:not([hidden]) {
-  float: inline-start;
-  margin-block: 0.625rem 0;
+  float: none;
+  display: inline-flex;
+  vertical-align: text-top;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.25rem;
+  min-block-size: 2.25rem;
+  margin-block: 0.125rem 0;
   margin-inline: 0 0.625rem;
+  padding-inline: 0.375rem;
+  border: 1px solid var(--border-control);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 55%, transparent);
 }
 .learn-prose [data-item-number] .learn-number {
   margin: 0;
@@ -1117,6 +1127,10 @@ html.reduce-motion .learn-counter-tap-pad {
   stroke: currentColor;
   stroke-width: 1;
   pointer-events: none;
+}
+.learning-reader .learn-prose > h2:not(.learn-title) > .book-section-ornament,
+.learning-reader .learn-prose > h3 > .book-section-ornament {
+  display: none;
 }
 .learn-prose[data-book="dalil-al-mutamir-full"] > style + h2 > .book-section-ornament,
 .learn-prose[data-book="dalil-al-mutamir-full"] > style + div > h2:first-child > .book-section-ornament {
@@ -2359,8 +2373,9 @@ details[open] > summary .learn-disclosure-chevron {
 /* Book presentation, without editing or suppressing any source heading. */
 .learning-reader .learn-prose > h2:not(.learn-page-boundary) {
   text-align: center;
-  font-size: 1.5em;
-  margin-block: 1rem 1.25rem;
+  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem);
+  line-height: 1.45;
+  margin-block: 0.75rem 1rem;
 }
 .learning-reader .learn-prose > .learn-page-boundary {
   font-size: 0.75rem;
@@ -2479,4 +2494,16 @@ details[open] > summary .learn-disclosure-chevron {
   font-size: 1.125rem;
   line-height: 1.6;
   margin: 0;
+}
+
+/* Ordinary reading pages use quiet hierarchy; covers retain their publication treatment. */
+.learning-reader .learn-prose:not([data-book-page="cover"]) h2:not(.learn-page-boundary) {
+  text-align: start;
+  border-block-end: 1px solid var(--border);
+  padding-block-end: 0.5rem;
+}
+.learning-reader .learn-prose:not([data-book-page="cover"]) .learn-panel {
+  margin-block: 0.875rem;
+  border-color: color-mix(in srgb, var(--border) 72%, transparent);
+  border-radius: 0.75rem;
 }

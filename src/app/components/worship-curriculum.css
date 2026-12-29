@@ -34,7 +34,7 @@
   gap: 0.5rem;
 }
 .worship-curriculum h1 {
-  font-size: 1.5rem;
+  font-size: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
   font-weight: 600;
   line-height: 1.45;
 }
@@ -217,6 +217,10 @@
   gap: 0.875rem;
   min-inline-size: 0;
 }
+.curriculum-stage-visual {
+  align-self: start;
+  min-inline-size: 0;
+}
 .curriculum-step-header {
   gap: 0;
 }
@@ -243,7 +247,7 @@
 .worship-curriculum .curriculum-step-title {
   position: relative;
   margin: 0;
-  font-size: var(--worship-step-heading-size, 1.25rem);
+  font-size: var(--worship-step-heading-size, clamp(1.125rem, 1rem + 0.35vw, 1.25rem));
   font-weight: 600;
   line-height: 1.6;
   color: var(--foreground);
@@ -258,7 +262,7 @@
 }
 .curriculum-step-body {
   display: grid;
-  gap: 1.5rem;
+  gap: clamp(1rem, 2vw, 1.5rem);
   align-items: start;
   min-inline-size: 0;
 }
@@ -277,6 +281,7 @@
 @container worship-course (min-width: 44rem) {
   .curriculum-step-body:has(.curriculum-stage-visual) {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: clamp(1.25rem, 3vw, 2.5rem);
   }
   .curriculum-stage-visual {
     inline-size: 100%;
@@ -304,11 +309,20 @@
   outline: none;
 }
 .curriculum-instruction-text {
-  font-size: var(--worship-instruction-size, 1.125rem);
+  font-size: var(--worship-instruction-size, 1rem);
   font-weight: 400;
   line-height: 1.65;
   white-space: pre-line;
   color: var(--foreground);
+}
+
+@container worship-course (min-width: 48rem) {
+  .curriculum-instruction-text {
+    font-size: var(--worship-instruction-size, 1rem);
+  }
+  .worship-curriculum .curriculum-step-title {
+    font-size: var(--worship-step-heading-size, 1.1875rem);
+  }
 }
 .curriculum-action-groups {
   list-style: none;

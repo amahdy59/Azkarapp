@@ -35,10 +35,7 @@ export function DailyLearningSection({ language }: { language: AppLanguage }) {
       <div className="mt-4">
         <section className="daily-learning-choice">
           <div>
-            <h3 className="flex items-center gap-2 text-lg font-bold">
-              <BookOpen aria-hidden="true" />
-              {copy(language, "hadith")}
-            </h3>
+            <h3>{copy(language, "hadith")}</h3>
             <p className="text-sm text-muted-foreground">{copy(language, "description")}</p>
           </div>
           <Button
