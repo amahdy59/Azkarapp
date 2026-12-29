@@ -124,6 +124,8 @@ export function LearningContents({
     <li key={`${entry.unitId}-${index}`}>
       <a
         href={linkFor(entry.unitId)}
+        data-source-unit={entry.unitId}
+        data-source-page={String(pack.units.find((unit) => unit.id === entry.unitId)?.sourcePage ?? 1)}
         lang={pack.language}
         dir={pack.language === "ar" ? "rtl" : "ltr"}
         aria-current={

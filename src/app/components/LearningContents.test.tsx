@@ -51,6 +51,13 @@ it("does not claim a chapter for an unknown page or a cover before the first hea
   expect(screen.queryByRole("link", { current: "location" })).not.toBeInTheDocument();
 });
 
+it("binds contents links to their existing source unit and page", () => {
+  render(<LearningContents {...props} unitId="p-8" />);
+  const link = screen.getByRole("link", { name: /Introduction/ });
+  expect(link).toHaveAttribute("data-source-unit", "p-4");
+  expect(link).toHaveAttribute("data-source-page", "4");
+});
+
 it("highlights the exact unit in saved and search results without marking unrelated results", () => {
   render(<LearningContents {...props} unitId="p-8" />);
   fireEvent.click(screen.getByRole("tab", { name: "Bookmarks" }));
