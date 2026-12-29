@@ -44,6 +44,20 @@ describe("unsplit learning reading pages and passages", () => {
     expect(page16.contextTitle).toBe(page16.title);
   });
 
+  it("provides context metadata for every published learning edition", () => {
+    for (const resource of catalogue as LearningResource[]) {
+      const pack = loadCorrectedPack(resource);
+      const plan = planLearningPages(pack);
+      expect(plan.pages.length).toBeGreaterThan(2);
+      for (const page of plan.pages) {
+        expect(page.contextTitle, `${resource.id}:${resource.language}:${page.id}`).toBe(page.title);
+        expect(page.contextKind, `${resource.id}:${resource.language}:${page.id}`).toMatch(
+          /^(heading|unit-title|source-page)$/u,
+        );
+      }
+    }
+  });
+
   it("keeps reviewed Al-Wird introduction boundaries separate until source review approves a group", () => {
     const wird = (catalogue as LearningResource[]).find((r) => r.id === "al-wird-an-nabawi" && r.language === "ar")!;
     const pack = loadCorrectedPack(wird);
