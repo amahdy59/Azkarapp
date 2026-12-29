@@ -57,7 +57,7 @@ echo "Verifying the pinned Node and pnpm toolchain..."
 "$PNPM" run verify:toolchain
 
 echo "Verifying the frozen dependency graph and seven-day package quarantine..."
-"$PNPM" install --frozen-lockfile
+"$PNPM" --config.confirmModulesPurge=false install --frozen-lockfile
 echo "Checking production dependencies for known security advisories..."
 "$PNPM" audit --prod
 
