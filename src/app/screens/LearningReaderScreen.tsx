@@ -897,6 +897,8 @@ function AvailableLearningReader({
                     data-reading-page={activePage.id}
                     data-reading-context={activePage.contextTitle || activePage.title}
                     data-reading-context-kind={activePage.contextKind || "source-page"}
+                    data-source-units={activePage.unitIds.join(",")}
+                    data-source-continuation={activePage.unitIds.length > 1 ? "true" : undefined}
                     aria-label={activePage.contextTitle || activePage.title}
                     data-turn-dir={!shouldReduceMotion(reduceMotion) ? turnDirection || undefined : undefined}
                     lang={resource.language}

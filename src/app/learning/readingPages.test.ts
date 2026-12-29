@@ -42,6 +42,7 @@ describe("unsplit learning reading pages and passages", () => {
     const page16 = plan.pages[findReadingPageIndex(plan, "p-16")]!;
     expect(page16.unitIds).toEqual(expect.arrayContaining(["p-16", "p-17"]));
     expect(page16.contextTitle).toBe(page16.title);
+    expect(page16.unitIds.length).toBeGreaterThan(1);
   });
 
   it("provides context metadata for every published learning edition", () => {
