@@ -9,6 +9,25 @@
   background: linear-gradient(145deg, var(--card), color-mix(in srgb, var(--card) 88%, var(--primary)));
 }
 
+.daily-hadith-page {
+  overflow-y: auto;
+}
+.daily-hadith-page-shell {
+  inline-size: min(100%, 76rem);
+  min-block-size: 100%;
+  margin-inline: auto;
+  padding-block-end: max(2rem, var(--chrome-safe-bottom, 0px));
+}
+.daily-hadith-page-body {
+  inline-size: min(100%, 64rem);
+  margin-inline: auto;
+  padding: 0 1rem 2rem;
+}
+.daily-hadith-page-body .daily-hadith-reading {
+  max-width: 60rem;
+  padding-inline: clamp(0.25rem, 2vw, 1.5rem);
+}
+
 .daily-learning-card {
   background: linear-gradient(145deg, color-mix(in srgb, var(--card) 96%, var(--primary)), var(--card));
 }

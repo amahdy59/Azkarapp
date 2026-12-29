@@ -43,11 +43,13 @@ export function LearnScreen({
   onOpenResource,
   onOpenGuide,
   onOpenNawawi,
+  onOpenDailyHadith,
 }: {
   language: AppLanguage;
   direction: "ltr" | "rtl";
   onBack: () => void;
   onOpenNawawi?: () => void;
+  onOpenDailyHadith: () => void;
   onOpenDailyAyah?: (page: number, verseKey: string) => void;
   onOpenResource: (id: LearningResourceId, unitId?: string, contentLanguage?: LearningLanguage) => void;
   onOpenGuide: (id: WorshipGuideId, stageId?: string) => void;
@@ -126,7 +128,7 @@ export function LearnScreen({
           </Button>
         </nav>
         <LearnWordReview language={language} />
-        <DailyLearningSection language={language} />
+        <DailyLearningSection language={language} onOpenPage={onOpenDailyHadith} />
         <section aria-labelledby="learn-books-title" className="space-y-4 py-4">
           <div>
             <h2 ref={booksHeading} tabIndex={-1} id="learn-books-title" className="text-title font-bold">

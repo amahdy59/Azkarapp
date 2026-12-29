@@ -160,6 +160,9 @@ const MoreScreen = retryableScreen(() =>
 const LearnScreen = retryableScreen(() =>
   import("./screens/LearnScreen").then((module) => ({ default: module.LearnScreen })),
 );
+const DailyHadithScreen = retryableScreen(() =>
+  import("./screens/DailyHadithScreen").then((module) => ({ default: module.DailyHadithScreen })),
+);
 const WorshipGuideScreen = retryableScreen(() =>
   Promise.all([
     import("./learning/worshipRuntimeData").then((module) => module.loadWorshipRuntimeData()),
@@ -2367,9 +2370,16 @@ function AppContent({
                   direction={layoutDirection}
                   onBack={() => push("more")}
                   onOpenNawawi={() => push("nawawi")}
+                  onOpenDailyHadith={() => {
+                    window.history.pushState({ view: "daily_hadith" }, "", "#/learn/daily-hadith");
+                    setView("daily_hadith");
+                  }}
                   onOpenResource={navigateLearningResource}
                   onOpenGuide={navigateWorshipGuide}
                 />
+              )}
+              {view === "daily_hadith" && (
+                <DailyHadithScreen language={selectedLang} direction={layoutDirection} onBack={() => push("learn")} />
               )}
               {view === "nawawi" && (
                 <NawawiScreen

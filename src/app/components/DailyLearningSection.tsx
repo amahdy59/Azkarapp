@@ -10,7 +10,7 @@ import { Modal, SheetHeader } from "./ResponsiveSheet";
 import { DailyHadithReading } from "./DailyHadithReading";
 import "./daily-learning-c.css";
 
-export function DailyLearningSection({ language }: { language: AppLanguage }) {
+export function DailyLearningSection({ language, onOpenPage }: { language: AppLanguage; onOpenPage?: () => void }) {
   const id = useId();
   const now = useNow();
   const current = dailyHadithTarget(now);
@@ -48,6 +48,11 @@ export function DailyLearningSection({ language }: { language: AppLanguage }) {
           >
             {copy(language, "read")}
           </Button>
+          {onOpenPage && (
+            <Button className="daily-learning-page-link" variant="ghost" onClick={onOpenPage}>
+              {copy(language, "openFullPage")}
+            </Button>
+          )}
         </section>
       </div>
       <Modal
