@@ -377,7 +377,8 @@ for (const profile of profiles) {
       }
       const resource = page.getByTestId("mushaf-study-resource");
       await resource.click();
-      const menu = page.locator("[data-dropdown-surface]:visible").last();
+      const menu = page.getByRole("menu");
+      await expect(menu).toHaveAttribute("data-dropdown-surface", "");
       await expect(menu).toBeVisible();
       expect(await menu.evaluate((node) => getComputedStyle(node).opacity)).toBe("1");
       expect(
@@ -387,6 +388,7 @@ for (const profile of profiles) {
         }),
       ).toBe(true);
       await page.keyboard.press("Escape");
+      await expect(menu).toBeHidden();
       await expect(resource).toBeFocused();
       await page.screenshot({ path: info.outputPath("study-reading.png") });
 

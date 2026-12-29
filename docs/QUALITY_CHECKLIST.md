@@ -856,6 +856,8 @@ Compare before/after timing-card dimensions and icon/name/time relative geometry
 
 Theme follow-up: measure normal and selected toolbar text contrast in all four reading palettes, Glass variants and high contrast; assert protected tooltip paper/ink, opacity, focus/hover/dismiss behaviour and at most one visible tooltip. Verify filled bookmark and small dots never overlap labels/glyphs. Check Tafsir verse context in existing header subtitle, unchanged header height, localized Close/options help, both panel modes, and 320px/200% recovery.
 
+In Mushaf study, alternate between Reading resource and Study options with header help visible. Check that the menu receives pointer input at its center. Press Escape once per opening and verify that focus returns to the button that opened it and the study text stays available. Repeat in the split view and the study sheet.
+
 ## Study menu separation — local 8 December 2026
 
 Check that Study options exposes only text-size radios and linked-ayah state, while a separately named selected-ayah menu exposes Copy, Bookmark and Details only after selection. Translation uses direct Share without a duplicate menu Share; Tafsir retains Share in the ayah menu. The selected reference remains read-only and is not repeated as a menu heading. Compare header height before/after selection, action bounds and hit testing at desktop, phone and 320px/200% in both languages and reader hosts. Verify opaque palette surfaces, 44px targets, Escape focus return, keyboard activation and unchanged source/offline behavior.

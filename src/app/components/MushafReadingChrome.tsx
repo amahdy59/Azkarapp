@@ -23,7 +23,7 @@ export const MushafChromeButton = forwardRef<
   { appearance = "pill", className = "", children, type = "button", tooltip, tooltipSide, tooltipDirection, ...props },
   ref,
 ) {
-  const helpLabel = tooltip || props.title || props["aria-label"] || "";
+  const helpLabel = tooltip ?? (props.title || props["aria-label"] || "");
   const renderButton = (help: ComponentPropsWithoutRef<"button"> = {}) => (
     <button
       {...props}

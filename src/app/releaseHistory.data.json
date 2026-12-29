@@ -1,5 +1,20 @@
 [
   {
+    "release": "2026-12-30",
+    "ar": [
+      "افتح قائمة موارد دراسة المصحف أو خياراتها، ثم اضغط مفتاح Escape للعودة إلى الزر ومتابعة القراءة.",
+      "احفظ إجابتك عن السؤال القرآني اليومي وتابع تدريبك حتى دون اتصال بالإنترنت.",
+      "اقرأ حديث اليوم وشرحه في نافذة واحدة، وافتح المصدر متى احتجت إليه.",
+      "كبّر صفحة المصحف على الهاتف لقراءة النص بمساحة أوسع."
+    ],
+    "en": [
+      "Open the Mushaf study resources or options menu and press Escape to return to its button.",
+      "Save your answer to the daily Qur’an question and continue practicing offline.",
+      "Read today’s hadith and its explanation together, and open the source when you need it.",
+      "Enlarge a Mushaf page on your phone to give the text more room."
+    ]
+  },
+  {
     "release": "2026-12-29-01",
     "ar": [
       "تابع مواقيت الصلاة في بطاقات متناسقة، وابدأ شاشة التقدّم بملخص واضح.",
