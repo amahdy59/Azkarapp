@@ -1,3 +1,4 @@
+import { expectLessonDock } from "./lessonDock";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -27,21 +28,16 @@ for (const config of [
       await page.evaluate((scale) => (document.documentElement.style.fontSize = `${scale}%`), config.scale);
       await page.evaluate(() => document.fonts.ready);
       const controls = page.locator(".worship-step-controls");
-      const measure = () =>
-        controls.getByRole("button").evaluateAll((nodes) =>
-          nodes.map((el) => {
-            const r = el.getBoundingClientRect();
-            return { x: r.x, y: r.y, width: r.width, height: r.height };
-          }),
-        );
-      const initial = await measure();
+      const initial = await expectLessonDock(controls);
       if (config.width === 1440) {
         const viewport = (await page.locator(".worship-lesson-viewport").boundingBox())!;
         expect(viewport.width).toBe(1088);
         const title = (await page.locator(".worship-navigation h1").boundingBox())!;
+        expect(Math.abs(title.x + title.width / 2 - viewport.x - viewport.width / 2)).toBeLessThanOrEqual(1);
         const reading = (await heading.boundingBox())!;
+        const prose = (await page.locator(".curriculum-instruction-text").first().boundingBox())!;
         expect(
-          Math.abs(ar ? title.x + title.width - reading.x - reading.width : title.x - reading.x),
+          Math.abs(ar ? prose.x + prose.width - reading.x - reading.width : prose.x - reading.x),
         ).toBeLessThanOrEqual(1);
       }
       const media = page.locator("[data-lesson-media]");
@@ -87,7 +83,7 @@ for (const config of [
       const finalStep = guide === "wudu" ? 5 : 8;
       await expect(heading).toHaveAttribute("aria-label", new RegExp(ar ? `الخطوة ${finalStep}` : `Step ${finalStep}`));
       await expect(controls.getByRole("button").last()).toContainText(ar ? "الدرس التالي" : "Next lesson");
-      expect(await measure()).toEqual(initial);
+      expect(await expectLessonDock(controls)).toEqual(initial);
       if (guide === "prayer" && ar) {
         await expect(page.locator(".curriculum-note-icon")).toHaveCount(1);
         await expect(page.locator('[data-clause-kind="caution"]')).toHaveCount(2);

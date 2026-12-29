@@ -2,6 +2,7 @@
 
 .worship-scene {
   container: worship-scene / inline-size;
+  max-inline-size: var(--scene-mobile-width, 100%);
   inline-size: 100%;
   min-inline-size: 0;
   margin-inline: auto;
@@ -33,6 +34,16 @@ html[data-app-material-resolved="glass"]:not(.high-contrast)
 .worship-image-frame .worship-image-wrap {
   border: 0;
   border-radius: 0;
+}
+@media (min-width: 64rem) {
+  .worship-scene {
+    max-inline-size: max(202px, 10rem, 34svh * var(--scene-ratio) + 2px);
+  }
+  .worship-image-frame .worship-image-wrap {
+    max-block-size: 34svh;
+    max-inline-size: 100%;
+    justify-self: center;
+  }
 }
 .worship-scene .worship-image-caption {
   justify-content: flex-start;

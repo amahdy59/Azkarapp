@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+import { expectLessonDock } from "./lessonDock";
+
 for (const language of ["ar", "en"])
   for (const guide of ["wudu", "prayer"]) {
     test(`@cross-browser basic ${guide} ${language} shares fixed navigation and keyboard ownership`, async ({
@@ -20,22 +22,12 @@ for (const language of ["ar", "en"])
       const controls = page.locator(".worship-step-controls");
       await expect(title).toBeVisible();
       await expect(controls.getByRole("button").first()).toBeDisabled();
-      const initial = await controls.getByRole("button").evaluateAll((nodes) =>
-        nodes.map((n) => {
-          const r = n.getBoundingClientRect();
-          return { x: r.x, y: r.y, width: r.width, height: r.height };
-        }),
-      );
+      const initial = await expectLessonDock(controls);
       await pane.focus();
       await page.keyboard.press(ar ? "ArrowLeft" : "ArrowRight");
       await expect(page).toHaveURL(new RegExp(`${prefix}01$`));
       await expect(title).toBeFocused();
-      const current = await controls.getByRole("button").evaluateAll((nodes) =>
-        nodes.map((n) => {
-          const r = n.getBoundingClientRect();
-          return { x: r.x, y: r.y, width: r.width, height: r.height };
-        }),
-      );
+      const current = await expectLessonDock(controls);
       expect(current).toEqual(initial);
       await page.keyboard.press(ar ? "ArrowRight" : "ArrowLeft");
       await expect(page).toHaveURL(new RegExp(`${prefix}00$`));
@@ -96,39 +88,8 @@ for (const config of [
       const next = controls.getByRole("button").last();
       await expect(previous).toBeDisabled();
       await expect(controls.getByRole("button")).toHaveCount(2);
-      const measure = () =>
-        controls.evaluate((el) =>
-          [...el.querySelectorAll("button")].map((button) => {
-            const r = button.getBoundingClientRect();
-            const face = button.querySelector(".worship-step-control-face")!.getBoundingClientRect();
-            return {
-              x: r.x,
-              y: r.y,
-              width: r.width,
-              height: r.height,
-              faceX: face.x,
-              faceY: face.y,
-              faceHeight: face.height,
-            };
-          }),
-        );
-      const initial = await measure();
-      const desktop = config.width / (config.scale / 100) >= 1024 && config.height > 480;
-      expect(await controls.evaluate((el) => getComputedStyle(el).position)).toBe(desktop ? "absolute" : "static");
-      for (const bounds of initial) {
-        expect(bounds.width).toBeGreaterThanOrEqual(44);
-        expect(bounds.height).toBeGreaterThanOrEqual(44);
-      }
-      if (desktop) {
-        const viewport = (await page.locator(".worship-lesson-viewport").boundingBox())!;
-        expect(
-          Math.abs(initial[0]!.faceY + initial[0]!.faceHeight / 2 - viewport.y - viewport.height * 0.4),
-        ).toBeLessThanOrEqual(1);
-        expect(ar ? initial[1]!.x < initial[0]!.x : initial[1]!.x > initial[0]!.x).toBe(true);
-        const reading = (await pane.boundingBox())!;
-        for (const b of initial)
-          expect(b.x + b.width <= reading.x + 1 || b.x >= reading.x + reading.width - 1).toBe(true);
-      }
+      const initial = await expectLessonDock(controls);
+      expect(ar ? initial[1]!.x < initial[0]!.x : initial[1]!.x > initial[0]!.x).toBe(true);
       if (info.project.name === "desktop-chromium")
         await page.screenshot({
           path: info.outputPath(`${guide}-first-${config.language}-${config.width}-${config.scale}.png`),
@@ -140,11 +101,11 @@ for (const config of [
         const picker = media.getByRole("combobox");
         const first = (await picker.getAttribute("data-selected-value"))!;
         await media.focus();
-        const before = await pane.evaluate((el) => el.scrollTop);
+        const before = await shell.evaluate((el) => el.scrollTop);
         await page.keyboard.press(nextKey);
         await expect(picker).not.toHaveAttribute("data-selected-value", first);
         await expect(heading).toHaveAccessibleName(/(?:Step 1|الخطوة 1)/);
-        expect(Math.abs((await pane.evaluate((el) => el.scrollTop)) - before)).toBeLessThanOrEqual(1);
+        expect(Math.abs((await shell.evaluate((el) => el.scrollTop)) - before)).toBeLessThanOrEqual(1);
         await page.keyboard.press(previousKey);
         await expect(picker).toHaveAttribute("data-selected-value", first);
         const enlarge = media.getByRole("button", { name: ar ? "تكبير الصورة" : "Enlarge image", exact: true });
@@ -174,15 +135,7 @@ for (const config of [
         else await next.press("Enter");
         await expect(heading).toHaveAccessibleName(new RegExp(ar ? `الخطوة ${step}` : `Step ${step}`));
         await expect(heading).toBeFocused();
-        if (config.height > 480) {
-          const current = await measure();
-          for (let i = 0; i < 2; i++)
-            for (const key of ["x", "y", "width", "height", "faceX", "faceY"] as const)
-              expect(
-                Math.abs(current[i]![key] - initial[i]![key]),
-                JSON.stringify({ step, i, key, initial: initial[i], current: current[i] }),
-              ).toBeLessThanOrEqual(1);
-        }
+        expect(await expectLessonDock(controls)).toEqual(initial);
       }
       await expect(next).toHaveAccessibleName(ar ? /^الدرس التالي:/ : /^Next lesson:/);
       await expect(page.locator(".worship-supplication-section summary")).toHaveCount(0);

@@ -33,9 +33,7 @@ for (const config of [
         document.documentElement.style.fontSize = scale;
       }, config.scale);
       const framed = stage !== "lessons";
-      const viewport = framed
-        ? page.locator("[data-worship-scroll]")
-        : page.locator(".app-screen-surface").filter({ has: nav });
+      const viewport = page.locator(".app-screen-surface").filter({ has: nav });
       await viewport.evaluate((el) => {
         el.scrollTop = 0;
       });
@@ -50,9 +48,12 @@ for (const config of [
         await expect(nav).toHaveAttribute("data-scrolled", "true");
         await expect(nav.locator(".worship-navigation-title")).toBeVisible();
       } else await expect(nav).not.toHaveAttribute("data-scrolled");
-      const metrics = await nav.evaluate((el) => {
+      const metrics = await nav.evaluate((el, framed) => {
         const r = el.getBoundingClientRect();
-        const parent = el.closest(".app-screen-surface")!.getBoundingClientRect();
+        const shell = el.closest(".app-screen-surface")!;
+        const parent = shell
+          .querySelector(framed ? ".worship-lesson-viewport" : ".worship-curriculum")!
+          .getBoundingClientRect();
         const buttons = [...el.querySelectorAll("button")].map((button) => {
           const b = button.getBoundingClientRect();
           return {
@@ -63,7 +64,7 @@ for (const config of [
         });
         return {
           top: r.top,
-          parentTop: parent.top,
+          parentTop: shell.getBoundingClientRect().top,
           left: r.left,
           right: r.right,
           parentLeft: parent.left,
@@ -73,7 +74,7 @@ for (const config of [
           color: getComputedStyle(el).backgroundColor,
           buttons,
         };
-      });
+      }, framed);
       expect(Math.abs(metrics.top - metrics.parentTop)).toBeLessThan(2);
       expect(Math.abs(metrics.left - metrics.parentLeft)).toBeLessThan(2);
       expect(Math.abs(metrics.right - metrics.parentRight)).toBeLessThan(2);

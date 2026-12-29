@@ -1,5 +1,5 @@
 import { SelectField } from "./SelectField";
-import { useCallback, useId, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { lessonArrowDelta } from "./lessonKeyboard";
 import { ChevronNext, ChevronPrevious, Maximize } from "./icons";
 import { Button } from "./ui/button";
@@ -98,8 +98,12 @@ function SceneViews({
       className="worship-scene"
       data-views={ids.length}
       style={
-        artwork && artwork.height > artwork.width
-          ? { maxInlineSize: `min(100%, max(14rem, ${(60 * artwork.width) / artwork.height}svh))` }
+        artwork
+          ? ({
+              "--scene-ratio": artwork.width / artwork.height,
+              "--scene-mobile-width":
+                artwork.height > artwork.width ? "max(14rem, 60svh * var(--scene-ratio))" : "100%",
+            } as CSSProperties)
           : undefined
       }
     >

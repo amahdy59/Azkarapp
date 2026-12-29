@@ -30,7 +30,7 @@ for (const config of [
     }, config);
     for (const guide of ["wudu", "prayer"]) {
       await page.goto(`/#/learn/guides/${guide}/lesson-${guide === "wudu" ? "W-00" : "P-00"}`);
-      const pane = page.locator("[data-worship-scroll]");
+      const pane = page.locator(".worship-lesson-shell");
       const progress = page.locator(".curriculum-step-header");
       const heading = page.locator("#curriculum-step-heading");
       await expect(heading).toBeVisible();
@@ -100,11 +100,11 @@ for (const config of [
         };
       });
       expect(style.prose.size).toBeCloseTo((ar ? 18 : 16) * factor, 1);
-      expect(style.heading.size).toBeCloseTo((ar ? 20 : 18) * factor, 1);
+      expect(style.heading.size).toBeCloseTo(20 * factor, 1);
       expect(style.sacred.size).toBeCloseTo(24 * factor, 1);
       for (const role of [style.heading, style.title, style.sacred, style.next])
         expect(role.family).toBe(style.prose.family);
-      expect(style.heading.weight).toBe("600");
+      expect(style.heading.weight).toBe("700");
       expect(style.sacred.weight).toBe("400");
       expect(style.eyebrow.size).toBeCloseTo(14 * factor, 1);
       expect(
@@ -114,7 +114,7 @@ for (const config of [
             : style.heading.x - style.clause.x,
         ),
       ).toBeLessThanOrEqual(1);
-      expect(style.resourcesAlignment).toBe("flex-start");
+      expect(style.resourcesAlignment).toBe("center");
       await expect(page.locator(".worship-stepper-status")).toHaveCount(0);
       if (config.scale === "100%") expect(style.progress.height).toBeLessThanOrEqual(60);
       const next = page.getByRole("button", { name: ar ? "الخطوة التالية" : "Next step", exact: true });
@@ -247,7 +247,7 @@ for (const language of ["en", "ar"]) {
         }, scale);
         await page.locator(".curriculum-step-header button").nth(config.index).click();
         await expect(page.locator(".worship-curriculum")).toHaveAttribute("data-single-column", "true");
-        const pane = page.locator("[data-worship-scroll]");
+        const pane = page.locator(".worship-lesson-shell");
         expect(await pane.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
         expect(await page.evaluate(() => document.scrollingElement?.scrollTop ?? 0)).toBe(0);
         if (info.project.name === "desktop-chromium")
