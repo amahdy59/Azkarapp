@@ -2495,6 +2495,21 @@ details[open] > summary .learn-disclosure-chevron {
   border-block-end: 0;
   padding-block-end: 0;
 }
+.learning-reader .learn-prose:is([data-book="al-mukhtar"], [data-book="al-wird-an-nabawi"]) h2:not(.learn-title) {
+  border-block-end: 0;
+  padding-block-end: 0;
+}
+.learning-reader .learn-page-boundary {
+  margin-block: 0.75rem;
+}
+.learning-reader .learn-page-boundary > span {
+  border: 0;
+  background: transparent;
+  padding-inline: 0.5rem;
+}
+.learning-reader .learn-reading-section-context {
+  border-block-end: 0;
+}
 .learning-reader .learn-prose:not([data-book-page="cover"]) .learn-panel {
   margin-block: 0.875rem;
   border-color: color-mix(in srgb, var(--border) 72%, transparent);
