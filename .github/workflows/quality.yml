@@ -52,6 +52,7 @@ jobs:
     outputs:
       browser_matrix: ${{ steps.partitions.outputs.matrix }}
       browser_build_id: ${{ steps.upload-browser-build.outputs.artifact-id }}
+      browser_build_digest: ${{ steps.upload-browser-build.outputs.artifact-digest }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -105,35 +106,13 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 2
-      - name: Wait for the exact uploaded browser build to become visible
-        timeout-minutes: 2
-        shell: bash
+      - name: Download uploaded browser build for verification
+        timeout-minutes: 5
+        run: bash scripts/download-browser-build.sh output/browser-upload-check
         env:
           GH_TOKEN: ${{ github.token }}
           BROWSER_BUILD_ID: ${{ steps.upload-browser-build.outputs.artifact-id }}
           BROWSER_BUILD_DIGEST: ${{ steps.upload-browser-build.outputs.artifact-digest }}
-        run: |
-          [[ "$BROWSER_BUILD_ID" =~ ^[1-9][0-9]*$ && "$BROWSER_BUILD_DIGEST" =~ ^[0-9a-f]{64}$ ]]
-          # download-artifact discovers artifact IDs through this run's listing.
-          for attempt in {1..12}; do
-            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" |
-              jq -e --argjson id "$BROWSER_BUILD_ID" --arg digest "sha256:$BROWSER_BUILD_DIGEST" \
-                'any(.artifacts[]; .id == $id and .name == "browser-build" and .digest == $digest and .expired == false)' \
-                > /dev/null; then
-              echo "Browser build artifact $BROWSER_BUILD_ID is visible with the expected digest."
-              exit 0
-            fi
-            if (( attempt < 12 )); then sleep 5; fi
-          done
-          echo "::error::Browser build artifact $BROWSER_BUILD_ID with the expected digest is unavailable in run $GITHUB_RUN_ID"
-          exit 1
-      - name: Download uploaded browser build for verification
-        uses: actions/download-artifact@v8
-        with:
-          name: browser-build
-          github-token: ${{ github.token }}
-          digest-mismatch: error
-          path: output/browser-upload-check
       - name: Verify uploaded browser build before scheduling shards
         run: node scripts/verify-browser-upload.mjs output/browser-upload-check
         env:
@@ -166,12 +145,12 @@ jobs:
           name: browser-inventory
           path: output
       - name: Download exact-commit browser build
-        uses: actions/download-artifact@v8
-        with:
-          name: browser-build
-          github-token: ${{ github.token }}
-          digest-mismatch: error
-          path: output/browser-build
+        timeout-minutes: 5
+        run: bash scripts/download-browser-build.sh output/browser-build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BROWSER_BUILD_ID: ${{ needs.prepare-browser.outputs.browser_build_id }}
+          BROWSER_BUILD_DIGEST: ${{ needs.prepare-browser.outputs.browser_build_digest }}
       - name: Setup and test complete browser shard
         uses: ./.github/actions/setup-and-test
         with:

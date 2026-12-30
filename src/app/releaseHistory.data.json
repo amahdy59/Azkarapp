@@ -1,5 +1,20 @@
 [
   {
+    "release": "2026-12-30-04",
+    "ar": [
+      "اقرأ حديث اليوم وشرحه ومراجعه في صفحة مستقلة.",
+      "كبّر نص الكتب وحديث اليوم واضبط تباعده مع بقاء أدوات القراءة ظاهرة.",
+      "شارك المقاطع مع روابطها، وتابع دروس الوضوء والصلاة بصور أوضح.",
+      "تدرّب على مفردات القرآن دون اتصال وتنقّل في أدوات المصحف بلوحة المفاتيح."
+    ],
+    "en": [
+      "Read today’s hadith, explanation, and references on one page.",
+      "Resize and space text in books and Daily Hadith with reading controls in view.",
+      "Share passages with their links and follow clearer Wudu and prayer illustrations.",
+      "Practice Qur’an vocabulary offline and navigate Mushaf tools with the keyboard."
+    ]
+  },
+  {
     "release": "2026-12-30-03",
     "ar": [
       "اقرأ حديث اليوم وشرحه في صفحة مستقلة، وافتح المراجع وبيانات الإصدار عند الحاجة.",

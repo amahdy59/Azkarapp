@@ -6507,3 +6507,7 @@ The owner requests compact, attractive word/definition pills below the supportin
 ## 2026-12-29 — Release interface now; review the 360-day collection separately
 
 The owner approves a mix of sourced stories and clearly labeled reflections for a future 360-day لطائف ورقائق collection. This approves the format, not individual Arabic or English wording. The owner subsequently chooses to release the verified interface now and publish the collection after item-level source and bilingual review. Keep the four draft retellings and the 360-day entry out of the published navigation until that review is complete. The current interface release includes the quiz and other approved refinements; it must not claim a 360-day collection is available. See `phases/LATAEF_360_CONTENT_PLAN_2026_12_28.md`.
+
+## 2026-12-30 — Exact dependency quarantine exceptions for the release audit
+
+The owner approves exact exceptions for `tar@8.2.2`, `minimatch@11.0.25`, and the latter’s required transitive dependency `@isaacs/nonrecursive-glob-match@1.1.13`. These build dependency changes resolve the advisories found by Security on `d7061f6e`. The owner approved replacing the initial `tar@8.2.1` exception after the updated audit reported GHSA-h4px-73qx-fmc4. The seven-day policy continues to apply to all other versions. These three versions remain pinned and the full Security audit remains required.

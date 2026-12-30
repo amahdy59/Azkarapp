@@ -1,15 +1,15 @@
 {
-  "release": "2026-12-30-03",
+  "release": "2026-12-30-04",
   "ar": [
-    "اقرأ حديث اليوم وشرحه في صفحة مستقلة، وافتح المراجع وبيانات الإصدار عند الحاجة.",
-    "اضبط حجم النص وتباعد السطور في الكتب وحديث اليوم، وتنقّل بين الصفحات مع بقاء أدوات القراءة ظاهرة.",
-    "شارك مقطعًا من الكتاب مع مرجعه ورابط الصفحة، وتابع دروس الوضوء والصلاة بصور متناسقة وأزرار سهلة الوصول.",
-    "تابع تدريب مفردات القرآن دون اتصال، واستعد التركيز على زر القائمة بعد إغلاق موارد دراسة المصحف."
+    "اقرأ حديث اليوم وشرحه ومراجعه في صفحة مستقلة.",
+    "كبّر نص الكتب وحديث اليوم واضبط تباعده مع بقاء أدوات القراءة ظاهرة.",
+    "شارك المقاطع مع روابطها، وتابع دروس الوضوء والصلاة بصور أوضح.",
+    "تدرّب على مفردات القرآن دون اتصال وتنقّل في أدوات المصحف بلوحة المفاتيح."
   ],
   "en": [
-    "Read today’s hadith and explanation on a dedicated page, with references and edition details available when you need them.",
-    "Adjust text size and line spacing for books and today’s hadith, and keep reading controls in view as you turn pages.",
-    "Share a book passage with its reference and page link, and follow Wudu and prayer lessons with clearer images and reachable controls.",
-    "Practice Qur’an vocabulary offline and return focus to the menu button after closing Mushaf study resources."
+    "Read today’s hadith, explanation, and references on one page.",
+    "Resize and space text in books and Daily Hadith with reading controls in view.",
+    "Share passages with their links and follow clearer Wudu and prayer illustrations.",
+    "Practice Qur’an vocabulary offline and navigate Mushaf tools with the keyboard."
   ]
 }

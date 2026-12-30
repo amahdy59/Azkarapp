@@ -40,13 +40,11 @@ test("shards use a verified shared build and preserve original failure traces wi
   expect(quality).toContain("run: node scripts/verify-browser-upload.mjs output/browser-upload-check");
   expect(quality).toMatch(/name: browser-build\s+path: output\/browser-build\/\s+include-hidden-files: true/);
   expect(quality).toContain("browser_build_id: ${{ steps.upload-browser-build.outputs.artifact-id }}");
-  expect(
-    quality.match(/name: browser-build\s+github-token: \$\{\{ github\.token \}\}\s+digest-mismatch: error/g),
-  ).toHaveLength(2);
-  expect(quality).toContain('gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100"');
-  expect(quality).toContain("BROWSER_BUILD_DIGEST: ${{ steps.upload-browser-build.outputs.artifact-digest }}");
-  expect(quality).toContain('.id == $id and .name == "browser-build" and .digest == $digest and .expired == false');
-  expect(quality.match(/digest-mismatch: error/g)).toHaveLength(2);
+  expect(quality).toContain("browser_build_digest: ${{ steps.upload-browser-build.outputs.artifact-digest }}");
+  expect(quality).toContain("run: bash scripts/download-browser-build.sh output/browser-upload-check");
+  expect(quality).toContain("run: bash scripts/download-browser-build.sh output/browser-build");
+  expect(quality).toContain("BROWSER_BUILD_ID: ${{ needs.prepare-browser.outputs.browser_build_id }}");
+  expect(quality).toContain("BROWSER_BUILD_DIGEST: ${{ needs.prepare-browser.outputs.browser_build_digest }}");
   expect(quality).toContain("E2E_PREBUILT_DIR: output/browser-build");
   expect(quality).toContain("test-results/**/error-context.md");
   expect(quality).toContain("test-results/**/test-failed-*.png");
