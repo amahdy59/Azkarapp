@@ -320,7 +320,7 @@ test("mobile touch scrolling reaches the course groups and the lesson footer", a
     await page.getByRole("button", { name: "Start learning", exact: true }).click();
     await swipe();
     await expect
-      .poll(() => page.locator(".curriculum-screen [data-worship-scroll]").evaluate((el) => el.scrollTop))
+      .poll(() => page.locator(".curriculum-screen.worship-lesson-shell").evaluate((el) => el.scrollTop))
       .toBeGreaterThan(100);
     for (let i = 0; i < 7; i++) await page.getByRole("button", { name: "Next step", exact: true }).click();
     const nextLesson = page.getByRole("button", { name: /^Next lesson:/ });

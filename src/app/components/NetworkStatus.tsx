@@ -58,7 +58,7 @@ export function NetworkStatus({ language = "en" }: { language?: AppLanguage }) {
         type="button"
         aria-expanded={isExpanded}
         onClick={() => setIsExpanded((value) => !value)}
-        className={`min-h-11 rounded-full px-3 font-semibold focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${isExpanded ? "" : "bg-destructive/10 text-foreground"}`}
+        className={`min-h-11 rounded-full px-3 font-semibold focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${isExpanded ? "" : "border border-border bg-card text-card-foreground"}`}
       >
         {isExpanded ? t(language, "syncStatus.offlineNotice") : t(language, "syncStatus.offlineCompact")}
       </button>

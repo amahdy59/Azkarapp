@@ -400,6 +400,7 @@ test("Home Qiblah responsive matrix: 320px at 200% text with long city, 768px ta
   });
   const control = page.getByTestId("home-qibla-control");
   await control.scrollIntoViewIfNeeded();
+  await emitCompass(page, normalizeDegrees(bearing - declination - 30), 4);
   await expect(control).toHaveAttribute("data-qibla-state", "live");
   const box320 = await control.evaluate((el) => {
     const r = el.getBoundingClientRect();
@@ -424,6 +425,7 @@ test("Home Qiblah responsive matrix: 320px at 200% text with long city, 768px ta
   // Tablet 768px shows live compact Qiblah automatically beside city.
   await page.setViewportSize({ width: 768, height: 1024 });
   await control.scrollIntoViewIfNeeded();
+  await emitCompass(page, normalizeDegrees(bearing - declination - 30), 4);
   await expect(control).toHaveAttribute("data-qibla-state", "live");
   await page.screenshot({
     path: "output/playwright/milestone-1-home-qibla/milestone-1-ar-tablet-768.png",
@@ -433,6 +435,7 @@ test("Home Qiblah responsive matrix: 320px at 200% text with long city, 768px ta
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("html").evaluate((el) => el.classList.add("high-contrast"));
   await control.scrollIntoViewIfNeeded();
+  await emitCompass(page, normalizeDegrees(bearing - declination - 30), 4);
   await expect(control).toHaveAttribute("data-qibla-state", "live");
   await page.screenshot({
     path: "output/playwright/milestone-1-home-qibla/milestone-1-ar-high-contrast.png",

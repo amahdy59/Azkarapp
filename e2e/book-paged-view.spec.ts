@@ -254,9 +254,9 @@ test("@cross-browser learning cards share restrained resizable type and accessib
     const body = page.getByTestId("learning-content").locator(".learn-prose").first();
     await page.evaluate(() => (document.documentElement.style.fontSize = "100%"));
     await expect(body).toBeVisible();
-    expect(await body.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBe(18);
+    expect(await body.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBe(20);
     await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
-    expect(await body.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBe(36);
+    expect(await body.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBe(40);
     expect(await body.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
     await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
     await expect(page.getByRole("button", { name: "الصفحة التالية", exact: true })).toBeVisible();

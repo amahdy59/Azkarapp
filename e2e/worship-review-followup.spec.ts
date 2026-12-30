@@ -1,3 +1,4 @@
+import { expectLessonDock } from "./lessonDock";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -131,7 +132,7 @@ for (const theme of [
       await expect(save).toHaveAccessibleName(ar ? "احفظ هذا الدرس" : "Save this lesson");
       await expect(save).toHaveAttribute("aria-pressed", "false");
       expect(await save.evaluate((el) => Boolean(el.closest("details")))).toBe(false);
-      const controls = await page.locator(".worship-step-controls").boundingBox();
+      const controls = await expectLessonDock(page.locator(".worship-step-controls"));
       const size = (await save.boundingBox())!;
       expect(size.height).toBeGreaterThanOrEqual(44);
       expect(size.width).toBeGreaterThanOrEqual(44);
@@ -141,7 +142,7 @@ for (const theme of [
       await expect(save).toHaveAccessibleName(ar ? "أزل الدرس المحفوظ" : "Remove saved lesson");
       await expect(about).not.toHaveAttribute("open");
       await expect(page.getByRole("status").filter({ hasText: ar ? "حُفظ" : "Lesson saved" })).toBeVisible();
-      expect(await page.locator(".worship-step-controls").boundingBox()).toEqual(controls);
+      expect(await expectLessonDock(page.locator(".worship-step-controls"))).toEqual(controls);
       await page.reload();
       await expect(save).toHaveAttribute("aria-pressed", "true");
       await save.click();

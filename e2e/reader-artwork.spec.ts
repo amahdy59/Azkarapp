@@ -171,7 +171,7 @@ test("@cross-browser new prayer details use exact assets and preserve saved inst
 test("@cross-browser basic-guide sitting details retain native scrolling and source focus", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 700 });
   await enter(page, "guides/prayer/p11", "en", "dark");
-  const pane = page.getByRole("region", { name: "Prayer", exact: true }).locator("[data-worship-scroll]");
+  const pane = page.getByRole("region", { name: "Prayer", exact: true });
   await pane.focus();
   await page.keyboard.press("End");
   await expect.poll(() => pane.evaluate((el) => el.scrollTop)).toBeGreaterThan(100);

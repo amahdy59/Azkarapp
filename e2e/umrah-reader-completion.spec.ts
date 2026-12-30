@@ -58,13 +58,15 @@ for (const lang of ["ar", "en"] as const) {
         await page.goto(`/#/learn/dalil-al-mutamir-full/p-${number}?lang=${lang}`);
         await expect(content).toHaveAttribute("lang", lang);
         await expect(content).not.toBeEmpty();
-        await page.locator(".learn-source-notes-slot button").click();
+        const source = page.locator(".learn-source-notes-slot button");
+        await source.click();
         await expect(page.locator(`[data-umrah-references="${number}"] > a`)).toHaveAttribute(
           "href",
           expect.stringContaining(`#page=${number}`),
         );
         await page.keyboard.press("Escape");
-        await expect(page.locator(".learn-umrah-guide summary")).toBeVisible();
+        await expect(source).toBeFocused();
+        await expect(page.locator(".learn-umrah-guide")).toHaveCount(0);
       }
     });
   }
@@ -84,7 +86,6 @@ for (const lang of ["ar", "en"] as const) {
       await page.evaluate((zoom) => {
         document.documentElement.style.fontSize = zoom ? "200%" : "100%";
       }, sample.zoom);
-      await page.locator(".learn-umrah-guide summary").click();
       expect(
         await page.locator(".learn-reading-measure").evaluate((e) => e.scrollWidth - e.clientWidth),
       ).toBeLessThanOrEqual(1);
@@ -122,8 +123,12 @@ for (const lang of ["ar", "en"] as const) {
         waitUntil: "domcontentloaded",
       });
       await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", lang);
-      await page.locator(".learn-umrah-guide summary").click();
-      await page.locator('.learn-umrah-guide a[href*="/p-43"]').click();
+      await page.getByRole("button", { name: "Contents & search", exact: true }).click();
+      await page
+        .getByRole("dialog")
+        .getByRole("searchbox")
+        .fill(lang === "ar" ? "الصفا" : "Safa");
+      await page.getByRole("dialog").locator('a[href*="/p-43"]').first().click();
       await expect(page).toHaveURL(/\/p-43/u);
       await page.getByRole("button", { name: "Bookmark this section", exact: true }).click();
       await page.getByRole("button", { name: "Contents & search", exact: true }).click();

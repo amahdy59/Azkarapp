@@ -85,6 +85,10 @@ for (const language of ["ar", "en"]) {
           }
         }
       }
+      // Bring lesson tools fully into view before measuring their touch targets.
+      await page.locator(".worship-lesson-shell").evaluate((shell) => {
+        shell.scrollTop = shell.scrollHeight;
+      });
       const axe = await new AxeBuilder({ page })
         .include(".worship-curriculum")
         .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])

@@ -507,10 +507,10 @@ test("Learn and publication layouts reflow across themes and reading widths", as
   await page.evaluate(() => {
     document.documentElement.style.fontSize = "200%";
   });
-  const card = page.getByRole("article").first();
-  await card.scrollIntoViewIfNeeded();
+  const card = page.locator(".learn-catalogue").getByRole("article").first();
+  await card.getByRole("heading").evaluate((heading) => heading.scrollIntoView({ block: "start" }));
   const headingBox = await page.getByTestId("shared-screen-header").boundingBox();
-  const cardBox = await card.boundingBox();
+  const cardBox = await card.getByRole("heading").boundingBox();
   expect(headingBox!.y + headingBox!.height).toBeLessThanOrEqual(cardBox!.y + 1);
   expect((await card.getByRole("heading").boundingBox())!.width).toBeGreaterThan(100);
   expect(await card.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
@@ -629,8 +629,10 @@ test("Learn and publication layouts reflow across themes and reading widths", as
       const artwork = page.locator(".learn-stage-art");
       await expect(artwork).toHaveCount(6);
       await expect(page.locator(".learn-steps > li > a.learn-panel")).toHaveCount(6);
-      const size = await artwork.first().boundingBox();
+      const stageLink = page.locator(".learn-steps > li > a.learn-panel").first();
+      const size = await stageLink.boundingBox();
       expect(size!.width).toBeGreaterThanOrEqual(44);
+      expect(size!.height).toBeGreaterThanOrEqual(44);
       await artwork.first().scrollIntoViewIfNeeded();
       await page.screenshot({ path: testInfo.outputPath("umrah-stage-cards.png"), fullPage: true });
     }

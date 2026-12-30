@@ -52,6 +52,7 @@ for (const group of ["introduction", "morning-opening", "morning-continuation", 
       await page.addInitScript((settings) => {
         localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
         localStorage.setItem("azkarapp.state.v1", JSON.stringify({ settings: { ...settings, appMaterial: "glass" } }));
+        localStorage.setItem("azkarapp.learning-reader-prefs.v1", JSON.stringify({ readingMode: "continuous" }));
       }, variant);
       for (const sample of samples.filter((sample) => {
         if (group === "introduction") return sample.page <= 16;
@@ -60,7 +61,7 @@ for (const group of ["introduction", "morning-opening", "morning-continuation", 
         return sample.page >= 35;
       })) {
         await page.goto(`/#/learn/al-wird-an-nabawi/p-${sample.page}`);
-        const content = page.getByTestId("learning-content");
+        const content = page.locator(`[data-testid="learning-content"][data-learning-unit="p-${sample.page}"]`);
         await expect(content).toHaveAttribute("lang", "ar");
         if (variant.enlarged) await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
         await page.evaluate(() => document.fonts.ready);
@@ -73,7 +74,9 @@ for (const group of ["introduction", "morning-opening", "morning-continuation", 
         expect(wording).toContain(sample.expected);
         expect(await content.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
         if ([8, 12, 19, 23, 29, 31, 35, 39, 41, 43].includes(sample.page)) {
-          const results = await new AxeBuilder({ page }).include('[data-testid="learning-content"]').analyze();
+          const results = await new AxeBuilder({ page })
+            .include(`[data-testid="learning-content"][data-learning-unit="p-${sample.page}"]`)
+            .analyze();
           expect(results.violations).toEqual([]);
           await page.locator(".learn-reading-scroll").evaluate((element) => (element.scrollTop = 0));
           await page.screenshot({

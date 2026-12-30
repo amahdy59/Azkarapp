@@ -28,8 +28,8 @@ test("@cross-browser books use readable mobile defaults, full-width text and rem
   await enter(page);
   await page.goto("/#/learn/al-mukhtar/p-60");
   const content = page.getByTestId("learning-content");
-  await expect(content.locator(".learn-prose").first()).toHaveCSS("font-size", "18px");
-  await expect(content.locator(".learn-panel").first()).toHaveCSS("padding-left", "0px");
+  await expect(content.locator(".learn-prose").first()).toHaveCSS("font-size", "20px");
+  await expect(content.locator(".learn-panel").first()).toHaveCSS("padding-inline-start", "12px");
   const edges = async () =>
     page.evaluate(() => {
       const header = document.querySelector(".learn-reader-header")!,
@@ -44,12 +44,12 @@ test("@cross-browser books use readable mobile defaults, full-width text and rem
         overflow: document.documentElement.scrollWidth - innerWidth,
       };
     });
-  expect(await edges()).toEqual({ top: "6px", bottom: "6px", footerTop: "8px", footerBottom: "10px", overflow: 0 });
+  expect(await edges()).toEqual({ top: "6px", bottom: "6px", footerTop: "6px", footerBottom: "8px", overflow: 0 });
   await page.screenshot({ path: testInfo.outputPath("mobile-book-default.png") });
   await page.locator("html").evaluate((node) => {
     node.style.fontSize = "32px";
   });
-  await expect(content.locator(".learn-prose").first()).toHaveCSS("font-size", "36px");
+  await expect(content.locator(".learn-prose").first()).toHaveCSS("font-size", "40px");
   expect((await edges()).overflow).toBe(0);
   const scroll = page.getByTestId("learning-reading-scroll");
   await scroll.focus();

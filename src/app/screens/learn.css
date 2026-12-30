@@ -1,7 +1,7 @@
 @import "../components/learning-card.css";
 @import "../components/learning-type.css";
 .learn-library {
-  scroll-padding-block: 1rem;
+  scroll-padding-block: max(4.5rem, 64px) 1rem;
   padding-block-end: max(1.5rem, var(--chrome-safe-bottom), var(--floating-audio-clearance, 0px));
 }
 .learn-library-body {
