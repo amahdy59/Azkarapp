@@ -1,4 +1,14 @@
-import { lazy, Suspense, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import {
+  lazy,
+  Suspense,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+} from "react";
 import { createPortal } from "react-dom";
 import { MushafStudyHeaderContext } from "./mushafStudyHeaderContext";
 import type { AppLanguage, MushafPageTheme, TextSizeOption } from "../types";
@@ -71,6 +81,14 @@ export function MushafStudyPanel(props: MushafStudyPanelProps) {
   const headerTarget = useContext(MushafStudyHeaderContext);
   const titleId = useId();
   const [source, setSource] = useState<TafsirSource | null>(null);
+  const [menu, setMenu] = useState<"resource" | "options" | null>(null);
+  const dismissMenu = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Escape" || event.defaultPrevented) return;
+    // The focused menu can receive Escape before the portal's dismissal layer is ready.
+    event.preventDefault();
+    event.stopPropagation();
+    setMenu(null);
+  };
   const direction = language === "ar" ? "rtl" : "ltr";
   useEffect(() => {
     const nodes = [panelRef.current, headerRef.current];
@@ -127,7 +145,7 @@ export function MushafStudyPanel(props: MushafStudyPanelProps) {
     >
       <MushafChromeButton
         appearance="icon"
-        tooltip={`${t(language, "common.close")} — ${st(language, mode)}`}
+        tooltip={menu ? "" : `${t(language, "common.close")} — ${st(language, mode)}`}
         tooltipDirection={direction}
         className="mushaf-study-close"
         type="button"
@@ -141,14 +159,18 @@ export function MushafStudyPanel(props: MushafStudyPanelProps) {
           {st(language, mode)}
         </h2>
         <div className="mushaf-location-group mushaf-study-capsule" dir="rtl">
-          <DropdownMenu dir={direction}>
+          <DropdownMenu
+            dir={direction}
+            open={menu === "resource"}
+            onOpenChange={(open) => setMenu(open ? "resource" : null)}
+          >
             <DropdownMenuTrigger asChild>
               <MushafChromeButton
                 className="mushaf-study-resource"
                 data-testid="mushaf-study-resource"
                 dir={direction}
                 aria-label={`${st(language, "resource")} — ${resourceTitle}`}
-                tooltip={`${st(language, "resource")} — ${resourceTitle}`}
+                tooltip={menu ? "" : `${st(language, "resource")} — ${resourceTitle}`}
                 tooltipDirection={direction}
               >
                 <span className="mushaf-study-resource-label">{resourceTitle}</span>
@@ -156,6 +178,7 @@ export function MushafStudyPanel(props: MushafStudyPanelProps) {
               </MushafChromeButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent
+              onKeyDown={dismissMenu}
               className={`mushaf-study-menu${props.theme ? ` theme-${props.theme}` : ""}`}
               align="center"
               aria-label={st(language, "resource")}
@@ -215,12 +238,16 @@ export function MushafStudyPanel(props: MushafStudyPanelProps) {
         </div>
       </div>
       <div className="mushaf-study-header-context">
-        <DropdownMenu dir={direction}>
+        <DropdownMenu
+          dir={direction}
+          open={menu === "options"}
+          onOpenChange={(open) => setMenu(open ? "options" : null)}
+        >
           <DropdownMenuTrigger asChild>
             <MushafChromeButton
               appearance="icon"
               tooltipDirection={direction}
-              tooltip={`${st(language, "options")} — ${st(language, mode)}`}
+              tooltip={menu ? "" : `${st(language, "options")} — ${st(language, mode)}`}
               className="mushaf-study-more"
               type="button"
               aria-label={st(language, "options")}
@@ -229,6 +256,7 @@ export function MushafStudyPanel(props: MushafStudyPanelProps) {
             </MushafChromeButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
+            onKeyDown={dismissMenu}
             className={`mushaf-study-menu${props.theme ? ` theme-${props.theme}` : ""}`}
             align="end"
             aria-label={st(language, "options")}

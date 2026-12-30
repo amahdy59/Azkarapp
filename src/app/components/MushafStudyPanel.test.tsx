@@ -72,6 +72,25 @@ describe("Mushaf study reading presentation", () => {
     expect(screen.queryByText(/Scrolling pauses/)).not.toBeInTheDocument();
     expect(screen.getByRole("menuitemcheckbox", { name: "Link ayahs" })).toHaveAttribute("aria-checked", "true");
   });
+  it("gives the open menu priority over header help and returns focus after one Escape", async () => {
+    const user = userEvent.setup();
+    const p = props();
+    render(<MushafStudyPanel {...p} />);
+    await screen.findByText("Exact translation fixture");
+    const resource = screen.getByTestId("mushaf-study-resource");
+    const options = screen.getByRole("button", { name: "Study options" });
+    for (const trigger of [options, resource, options]) {
+      await user.hover(trigger);
+      await screen.findByRole("tooltip");
+      await user.click(trigger);
+      expect(screen.getByRole("menu")).toBeVisible();
+      expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+      await user.keyboard("{Escape}");
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+      expect(trigger).toHaveFocus();
+    }
+    expect(p.onClose).not.toHaveBeenCalled();
+  });
   it("groups study preferences and selected ayah commands in one menu", async () => {
     const user = userEvent.setup();
     render(
