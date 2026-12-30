@@ -38,17 +38,23 @@ test.describe("Mushaf tooltip presentation", () => {
       });
       const indexName = profile.language === "ar" ? "فهرس المصحف الشريف" : "Holy Quran Index";
       test("pointed help stays close and legible @cross-browser", async ({ page }, info) => {
-        const triggers = [
-          page.locator(".mushaf-play-action:visible").first(),
-          page.getByRole("button", {
-            name: indexName,
-            exact: true,
-          }),
-        ];
-        if (profile.width >= 1440) {
-          triggers.push(page.getByTestId("mushaf-tools-toggle"), page.getByTestId("mushaf-tools-dock"));
+        const play = page.locator(".mushaf-play-action:visible").first();
+        const indexControl = page.getByRole("button", { name: indexName, exact: true });
+        const desktop = profile.width >= 1440;
+        const toggle = page.getByTestId("mushaf-tools-toggle");
+        const dock = page.getByTestId("mushaf-tools-dock");
+        if (desktop) {
+          await expect(play).toBeEnabled();
+          await expect(play.locator(".mushaf-play-label")).toBeVisible();
+          await expect(play).toHaveAccessibleName(/.+/u);
         }
+        const triggers = desktop ? [indexControl, toggle, dock, play] : [play, indexControl];
         for (const [index, trigger] of triggers.entries()) {
+          if (desktop && trigger === play) {
+            await toggle.click();
+            await expect(toggle).toHaveAttribute("aria-expanded", "false");
+            await expect(play.locator(".mushaf-play-label")).toBeHidden();
+          }
           await trigger.hover();
           const tooltip = page.getByRole("tooltip");
           await expect(tooltip).toBeVisible();

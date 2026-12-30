@@ -171,3 +171,7 @@ The Chromium rerun of 93 failures from the previous local candidate produced 85 
 | `pnpm run check:release-notes`                                                                 | Passed                                      |
 
 The clean candidate goes through the tracked pre-push hook, exact-commit GitHub Quality and the Cloudflare HTTP and browser smoke checks. Physical touch and spoken assistive-technology review remain open.
+
+### Pre-push follow-up
+
+The local gate on `4ad05909` passed `pnpm check` in 693.2 seconds and all 28 core smoke tests. The affected Chromium run passed 2,430 cases and reported three failures in 1.6 hours, so it did not push. The same build passed the enlarged Arabic Worship case in isolation after a Chromium crash during the larger run. The two desktop Mushaf tests reproduced when they expected a tooltip on the expanded, labeled Play button. `e2e/mushaf-app-appearance.spec.ts` now checks the visible Play label in the expanded rail and the existing hover, contrast, arrow spacing, keyboard focus and Escape assertions on the collapsed Play icon. All nine tooltip cases passed across Chromium, Firefox and WebKit in 1.3 minutes. The change affects the test only. The next push uses three workers for the required local browser run to reduce contention.
