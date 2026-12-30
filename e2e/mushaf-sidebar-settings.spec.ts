@@ -183,11 +183,22 @@ for (const scenario of [
     await expect(page.getByRole("tooltip")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("tooltip")).toHaveCount(0);
+    const settingsName = scenario.language === "ar" ? "خيارات القراءة" : "Reading options";
+    await expect(settings).toHaveAccessibleName(settingsName);
+    const caption = settings.locator(".mushaf-rail-label");
+    if (scenario.scale === 1) await expect(caption).toBeVisible();
+    else await expect(caption).toBeHidden();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await page.mouse.move(0, 0);
+    // Move through the collapsed rail using keyboard modality.
+    await page.keyboard.press("Tab");
     await settings.focus();
-    await expect(page.getByRole("tooltip")).toHaveText(
-      scenario.language === "ar" ? "خيارات القراءة" : "Reading options",
-    );
+    await expect(page.getByRole("tooltip")).toHaveText(settingsName);
     await page.keyboard.press("Escape");
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await dock.hover();
     const help = page.getByRole("tooltip");
     await expect(help).toBeVisible();

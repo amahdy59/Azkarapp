@@ -23,50 +23,37 @@ for (const language of ["ar", "en"] as const)
       }
       await page.evaluate(() => document.fonts.ready);
       if (enlarged) await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
-      const guide = page.locator(".learn-umrah-guide"),
-        summary = guide.locator("summary"),
-        details = guide.locator("details");
-      const geometry = await summary.evaluate((element) => {
-        const r = element.getBoundingClientRect(),
-          label = element.querySelector("b")!,
-          s = label.getBoundingClientRect();
-        return {
-          height: r.height,
-          overflow: element.scrollWidth - element.clientWidth,
-          labelWidth: s.width,
-          labelHeight: s.height,
-          labelLine: parseFloat(getComputedStyle(label).lineHeight),
-        };
+      await expect(page.locator(".learn-umrah-guide")).toHaveCount(0);
+      const contents = page.getByRole("button", {
+        name: language === "ar" ? "الفهرس والبحث" : "Contents & search",
+        exact: true,
       });
-      expect(geometry.height).toBeGreaterThanOrEqual(44);
-      expect(geometry.height).toBeLessThanOrEqual(enlarged ? 128 : 64);
-      expect(geometry.overflow).toBeLessThanOrEqual(1);
-      expect(geometry.labelWidth).toBeGreaterThan(enlarged ? 130 : 180);
-      expect(geometry.labelHeight).toBeLessThanOrEqual(geometry.labelLine * 2 + 1);
-      expect(await guide.locator("small").isVisible()).toBe(false);
-      if (enlarged && language === "en") {
-        const lines = await page.locator(".learn-turn-previous > span").evaluate((element) => {
-          const range = document.createRange();
-          range.selectNodeContents(element);
-          return [...range.getClientRects()].filter((rect) => rect.width > 0).length;
-        });
-        expect(lines).toBe(1);
-      }
-      await summary.focus();
-      await page.keyboard.press("Enter");
-      await expect(details).toHaveAttribute("open", "");
-      const nav = guide.locator("nav");
-      expect((await nav.boundingBox())!.height).toBeLessThanOrEqual(844 * 0.4 + 1);
-      await expect(nav.getByRole("link")).toHaveCount(9);
-      await expect(nav.locator('[aria-current="location"]')).toHaveAttribute("href", expect.stringContaining("/p-70"));
-      expect((await new AxeBuilder({ page }).include(".learn-umrah-guide").analyze()).violations).toEqual([]);
-      await page.screenshot({ path: info.outputPath("guide-open.png") });
-      await summary.focus();
-      await page.keyboard.press("Enter");
-      await expect(details).not.toHaveAttribute("open");
-      await page.screenshot({ path: info.outputPath("guide-compact.png") });
-      await summary.click();
-      await nav.locator('a[href*="/p-118"]').click();
+      const bounds = (await contents.boundingBox())!;
+      expect(bounds.height).toBeGreaterThanOrEqual(44);
+      expect(bounds.width).toBeGreaterThanOrEqual(44);
+      await expect(contents).toBeInViewport();
+      await page.screenshot({ path: info.outputPath("umrah-reading.png") });
+
+      await contents.focus();
+      await contents.press("Enter");
+      const dialog = page.getByRole("dialog");
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByRole("searchbox")).toBeVisible();
+      const list = dialog.locator(".learn-contents-list");
+      expect(await list.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
+      await expect(list.getByRole("link").first()).toBeVisible();
+      expect((await new AxeBuilder({ page }).include('[role="dialog"]').analyze()).violations).toEqual([]);
+      await page.screenshot({ path: info.outputPath("umrah-contents.png") });
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+      await expect(contents).toBeFocused();
+
+      await contents.press("Enter");
+      const jump = dialog.locator(".learn-page-jump");
+      await jump.locator("summary").press("Enter");
+      const number = jump.getByRole("textbox");
+      await number.fill(language === "ar" ? "١١٨" : "118");
+      await number.press("Enter");
       await expect(page).toHaveURL(/\/p-118/u);
       await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", language);
     });

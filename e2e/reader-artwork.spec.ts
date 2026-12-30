@@ -252,9 +252,9 @@ test("@cross-browser corrupt bytes are rejected; retry and alternate views retai
   await expect(page.locator(".worship-instruction")).toBeVisible();
   await page.unroute(`**/__learning-assets__/${path}`);
   await page.getByRole("button", { name: "Reload illustration" }).click();
-  await expect
-    .poll(() => page.getByTestId("worship-artwork").evaluate((node: HTMLImageElement) => node.naturalWidth))
-    .toBe(1376);
+  const reloaded = page.getByTestId("worship-artwork");
+  await expect(reloaded).toBeVisible();
+  await expect.poll(() => reloaded.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(1376);
   await chooseLearnOption(page.locator(".worship-view-choices [role='combobox']:visible"), {
     label: "Fingers and wrist",
   });

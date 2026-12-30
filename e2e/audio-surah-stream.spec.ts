@@ -1,19 +1,70 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { listeningCases, listeningTiming, openListeningPage } from "./helpers/quran-listening";
 import { t } from "../src/app/i18n";
 import { getAzkarForMode } from "../src/app/content/azkar";
 import { FRIDAY_KAHF } from "../src/app/content/fridayKahf";
 import { revealAudioReadingOptions } from "./helpers/audio-reading-options";
 
+async function browseListeningPage(
+  page: Page,
+  player: Locator,
+  language: "ar" | "en",
+  pageIndex: number,
+  pageCount: number,
+) {
+  await player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
+  await revealAudioReadingOptions(page);
+  const picker = page.getByRole("combobox", { name: t(language, "quranListening.browsePage"), exact: true });
+  await picker.click();
+  const options = page.getByRole("listbox").getByRole("option");
+  await expect(options).toHaveCount(pageCount);
+  await options.nth(pageIndex).click();
+  await page.keyboard.press("Escape");
+}
+
 for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
+  const zikr =
+    item.id === "friday-kahf"
+      ? FRIDAY_KAHF[0]!
+      : getAzkarForMode(item.category, "complete").find((zikr) => zikr.id === item.id)!;
+  const pages = zikr.mushafPages!;
+
+  test(`paged listening English translation ${item.id} @cross-browser`, async ({ page }) => {
+    const player = await openListeningPage(page, item, "en");
+    await player.getByRole("button", { name: t("en", "audioPlayer.options"), exact: true }).click();
+    await revealAudioReadingOptions(page);
+    const readingView = page.getByRole("button", { name: t("en", "quranListening.readingView"), exact: true });
+    await readingView.click();
+    await page.getByRole("menuitemradio", { name: t("en", "quranListening.englishPage"), exact: true }).click();
+    await page.keyboard.press("Escape");
+
+    const translation = player.getByTestId("quran-page-translation");
+    const meaningKeys = new Set<string>();
+    for (let index = 0; index < pages.length; index++) {
+      if (index > 0) await browseListeningPage(page, player, "en", index, pages.length);
+      const mushafPage = player.locator(`[data-mushaf-page="${pages[index]!.page}"]`);
+      await expect(mushafPage).toHaveCount(1);
+      await expect(translation).toBeVisible();
+      for (const key of await translation
+        .locator("[data-translation-verse]")
+        .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-translation-verse")!)))
+        meaningKeys.add(key);
+    }
+    expect(meaningKeys.size).toBe(zikr.verseCount!);
+
+    await player.getByRole("button", { name: t("en", "audioPlayer.options"), exact: true }).click();
+    await revealAudioReadingOptions(page);
+    await readingView.click();
+    await page.getByRole("menuitemradio", { name: t("en", "quranListening.arabicPage"), exact: true }).click();
+    await page.keyboard.press("Escape");
+    await expect(player.locator(`[data-mushaf-page="${pages.at(-1)!.page}"]`)).toBeVisible();
+    await expect(translation).toBeHidden();
+  });
+
   for (const language of ["ar", "en"] as const) {
     test(`paged listening ${item.id} ${language} @cross-browser`, async ({ page }, testInfo) => {
       const player = await openListeningPage(page, item, language);
-      const zikr =
-        item.id === "friday-kahf"
-          ? FRIDAY_KAHF[0]!
-          : getAzkarForMode(item.category, "complete").find((zikr) => zikr.id === item.id)!;
       const passages = player.locator(".audio-listening-page");
       await expect(passages).toHaveCount(1);
       await expect(player.locator("[data-mushaf-page]")).toHaveCount(1);
@@ -21,48 +72,17 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
       await expect(player.locator("[data-listening-controls]")).toHaveCount(0);
       await expect(player.locator(".audio-listening-page")).toBeVisible();
       if (item.id === "friday-kahf") await expect(player.locator('[data-mushaf-surah-number="18"]')).toBeVisible();
-      // Traverse every original page: all surah verses remain reachable, while
-      // adjacent surahs stay excluded and translation follows the selected page.
+      // Check every printed page and the surah boundary with Arabic visible.
       const keys = new Set<string>();
-      const meaningKeys = new Set<string>();
       const translation = player.getByTestId("quran-page-translation");
-      for (let index = 0; index < zikr.mushafPages!.length; index++) {
-        await expect(player.locator(`[data-mushaf-page="${zikr.mushafPages![index]!.page}"]`)).toBeVisible();
+      for (let index = 0; index < pages.length; index++) {
+        if (index > 0) await browseListeningPage(page, player, language, index, pages.length);
+        await expect(player.locator(`[data-mushaf-page="${pages[index]!.page}"]`)).toBeVisible();
         for (const key of await player
           .locator("[data-listening-verse]")
           .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-listening-verse")!)))
           keys.add(key);
-        if (language === "en") {
-          await player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
-          await revealAudioReadingOptions(page);
-          await page.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
-          await page
-            .getByRole("menuitemradio", { name: t(language, "quranListening.englishPage"), exact: true })
-            .click();
-          await page.keyboard.press("Escape");
-          await expect(translation).toBeVisible();
-          for (const key of await translation
-            .locator("[data-translation-verse]")
-            .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-translation-verse")!)))
-            meaningKeys.add(key);
-          await player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
-          await revealAudioReadingOptions(page);
-          await page.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
-          await page
-            .getByRole("menuitemradio", { name: t(language, "quranListening.arabicPage"), exact: true })
-            .click();
-          await page.keyboard.press("Escape");
-        } else await expect(translation).toHaveCount(0);
-        if (index < zikr.mushafPages!.length - 1) {
-          await player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
-          await revealAudioReadingOptions(page);
-          const picker = page.getByRole("combobox", { name: t(language, "quranListening.browsePage"), exact: true });
-          await picker.click();
-          const options = page.getByRole("listbox").getByRole("option");
-          await expect(options).toHaveCount(zikr.mushafPages!.length);
-          await options.nth(index + 1).click();
-          await page.keyboard.press("Escape");
-        }
+        if (language === "ar") await expect(translation).toHaveCount(0);
       }
       expect(keys.size).toBe(zikr.verseCount!);
       expect(
@@ -70,7 +90,6 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
           key.startsWith(`${item.id === "friday-kahf" ? 18 : item.id === "s-hm-110a" ? 32 : 67}:`),
         ),
       ).toBe(true);
-      if (language === "en") expect(meaningKeys.size).toBe(zikr.verseCount!);
       await player.getByRole("button", { name: t(language, "quranListening.returnToVerse"), exact: true }).click();
       const viewport = player.locator(".audio-expanded-text");
       const surface = await player.boundingBox();

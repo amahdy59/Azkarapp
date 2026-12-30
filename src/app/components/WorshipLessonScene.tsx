@@ -334,7 +334,7 @@ function SingleScene({
       className={`worship-image-wrap${!artwork ? " is-text" : ""}`}
       data-phase={!artwork ? "text" : failed ? "failed" : phase}
       data-portrait={portrait || undefined}
-      style={artwork ? { aspectRatio: `${artwork.width} / ${artwork.height}` } : undefined}
+      style={artwork && !failed ? { aspectRatio: `${artwork.width} / ${artwork.height}` } : undefined}
     >
       {artwork && src && !failed && (
         <img

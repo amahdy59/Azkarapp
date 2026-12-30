@@ -45,6 +45,15 @@ html[data-app-material-resolved="glass"]:not(.high-contrast)
     justify-self: center;
   }
 }
+.worship-scene .worship-image-wrap[data-phase="failed"],
+.worship-lightbox-body .worship-image-wrap[data-phase="failed"] {
+  inline-size: 100%;
+  max-block-size: none;
+  aspect-ratio: auto;
+}
+.worship-image-wrap[data-phase="failed"] .worship-image-recovery {
+  position: relative;
+}
 .worship-scene .worship-image-caption {
   justify-content: flex-start;
   text-align: start;

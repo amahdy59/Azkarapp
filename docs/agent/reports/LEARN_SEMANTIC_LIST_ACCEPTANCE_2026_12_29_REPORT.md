@@ -141,3 +141,33 @@ pnpm test:e2e:serve on port 5248 and pnpm test:e2e on daily-learning-c, nawawi-r
 Owner requested heading-first layout, one quiet source line, fewer decorative separators and structured references before deployment. DailyHadithReading now preserves assessment attribution in a labeled reference row. Edition versions, review date, terms and publisher notices remain in a secondary disclosure. Padding is 16px on phones, 24px on tablets and 32px on desktop. Empty feedback remains accessible without reserving layout space. Commentary is visually secondary to narration.
 
 Arabic and English desktop (1280px) and mobile (390px) screenshots, including expanded references, were shown before resuming final checks. Files are in /home/ahmed-mahdy/.cache/wa-zaker-learning-review/hadith-refined/. Four Chromium Daily Hadith browser cases passed, including 320px enlarged text. Five targeted DailyLearningSection tests passed and targeted ESLint passed. Reviewed source text was preserved. Full release checks and production verification remain pending.
+
+## Consolidated release browser follow-up
+
+### Objective and scope
+
+Integrate the locally approved Learning changes with the current main candidate and resolve release-browser failures. The current release request authorizes pushing the verified, consolidated candidate to main and verifying Cloudflare production.
+
+### Files and user-visible changes
+
+- `learn.css` reserves space for the sticky Library header when a keyboard action scrolls a control into view. Contents group titles wrap within the dialog at 320px and 200% text size.
+- `NetworkStatus.tsx` gives the offline badge a stable theme surface so its text remains readable above the reader background.
+- `WorshipLessonScene.tsx` and `worship-scene.css` let an illustration error panel grow to fit the message and Reload button. A pointer can reach the button while the lesson text and alternate images remain available.
+- `public/release-notes.json` and its monthly archive record the bilingual changes since the last deployed release.
+
+### Accessibility and regression coverage
+
+The existing browser suites cover keyboard recovery after closing contents and settings, the Umrah contents dialog at 320px and 200% text in both languages, and actual pointer activation after a failed or corrupt image response. Book, Worship, Mushaf, Qiblah and offline assertions follow the current accessible controls and continue to check the original source text. Reviewed religious material is unchanged.
+
+### Verification and deployment
+
+The Chromium rerun of 93 failures from the previous local candidate produced 85 passes and eight reproducible failures. The focused follow-up passed all 25 Learning and Mushaf scenarios across Chromium, Firefox and WebKit. It also reproduced the existing WebKit Friday Al-Kahf timeout. Separating the existing Arabic-page and English-translation traversals retained page-by-page and complete verse coverage. All 27 listening checks then passed across the three engines.
+
+| Command and scope                                                                              | Result                                      |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `pnpm test:e2e` focused Learning, Mushaf and audio regressions                                 | 27 passed, one audio timeout in 3.4 minutes |
+| `pnpm test:e2e e2e/audio-surah-stream.spec.ts` paged listening in Chromium, Firefox and WebKit | 27 passed in 3.7 minutes                    |
+| Targeted Prettier and ESLint                                                                   | Passed                                      |
+| `pnpm run check:release-notes`                                                                 | Passed                                      |
+
+The clean candidate goes through the tracked pre-push hook, exact-commit GitHub Quality and the Cloudflare HTTP and browser smoke checks. Physical touch and spoken assistive-technology review remain open.

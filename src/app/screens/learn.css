@@ -2200,6 +2200,10 @@ details[open] > summary .learn-disclosure-chevron {
   cursor: pointer;
   list-style: none;
 }
+.learn-contents-group > summary > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
 .learn-contents-group > summary::-webkit-details-marker {
   display: none;
 }
