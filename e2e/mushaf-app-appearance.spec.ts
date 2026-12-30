@@ -86,7 +86,8 @@ test.describe("Mushaf tooltip presentation", () => {
           expect(gap).toBeLessThanOrEqual(clearance + 6);
           await expect(trigger).toHaveAccessibleDescription((await tooltip.innerText()).trim());
           await page.screenshot({ path: info.outputPath(`tooltip-${index}.png`) });
-          await page.mouse.move(0, 999);
+          const viewport = page.viewportSize()!;
+          await page.mouse.move(viewport.width / 2, viewport.height / 2);
           await expect(tooltip).not.toBeVisible();
           await trigger.evaluate((node) => node.focus({ preventScroll: true }));
           await expect(tooltip).toBeVisible();

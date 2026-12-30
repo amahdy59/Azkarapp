@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
+import { packReleaseHistory } from "./release-history-format.mjs";
 
 /**
  * `public/release-notes.json` is what the update prompt shows a reader when a
@@ -168,7 +169,10 @@ function run() {
 
   const lastNotesCommit = git(["log", "-1", "--format=%H", "--", MANIFEST]).trim();
   const history = JSON.parse(readFileSync("src/app/releaseHistory.data.json", "utf8"));
-  if (gunzipSync(readFileSync("src/app/release-history.bin")).toString("utf8") !== JSON.stringify(history))
+  if (
+    gunzipSync(readFileSync("src/app/release-history.bin")).toString("utf8") !==
+    JSON.stringify(packReleaseHistory(history))
+  )
     problems.push("The offline release archive is stale. Run pnpm archive:release-notes.");
   problems.push(...validateReleaseHistory(history, current, lastNotesCommit ? readManifestAt(lastNotesCommit) : null));
   if (lastNotesCommit) {

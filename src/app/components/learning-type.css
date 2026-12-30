@@ -29,6 +29,9 @@
   line-height: 1.5;
   text-align: center;
 }
+.learn-library-body > .shared-screen-header {
+  background: var(--background);
+}
 .learn-library-body > .shared-screen-header::before {
   content: "";
   flex: 0 0 44px;

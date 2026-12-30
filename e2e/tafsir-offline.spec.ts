@@ -9,7 +9,7 @@ import { startOutageOrigin } from "./helpers/outage-origin";
 test.use({ isMobile: false, hasTouch: false, deviceScaleFactor: 1 });
 async function seed(page: Page, language: "ar" | "en" = "en", storage?: "denied" | "quota") {
   await page.addInitScript(
-    ({ language, storage }) => {
+    ({ language, storage, database }) => {
       if (storage === "denied")
         Object.defineProperty(window, "indexedDB", {
           get() {
@@ -18,10 +18,16 @@ async function seed(page: Page, language: "ar" | "en" = "en", storage?: "denied"
         });
       if (storage === "quota") {
         const put = IDBObjectStore.prototype.put;
+        const failing = new WeakSet<IDBTransaction>();
         IDBObjectStore.prototype.put = function (...args) {
-          if (this.transaction.db.name === "azkar-tafsir-resources-v1")
-            throw new DOMException("Quota", "QuotaExceededError");
-          return put.apply(this, args);
+          const transaction = this.transaction;
+          const request = put.apply(this, args);
+          if (transaction.db.name === database && !failing.has(transaction)) {
+            // A failed storage write aborts the real transaction before any records commit.
+            failing.add(transaction);
+            request.addEventListener("success", () => transaction.abort(), { once: true });
+          }
+          return request;
         };
       }
       localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
@@ -35,7 +41,7 @@ async function seed(page: Page, language: "ar" | "en" = "en", storage?: "denied"
           }),
         );
     },
-    { language, storage },
+    { language, storage, database: TAFSIR_DATABASE },
   );
 }
 async function open(page: Page, navigate = true) {

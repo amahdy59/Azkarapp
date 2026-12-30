@@ -66,6 +66,8 @@ function SceneViews({
   const [selected, setSelected] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const scene = useRef<HTMLDivElement>(null);
+  const readingPosition = useRef<{ pane: HTMLElement; top: number } | null>(null);
   const captionId = useId();
   const currentId = ids[selected] ?? "";
   const artwork = readerArtworks[currentId];
@@ -73,11 +75,21 @@ function SceneViews({
   const selectView = useCallback(
     (index: number) => {
       const nextIndex = Math.max(0, Math.min(ids.length - 1, index));
+      if (nextIndex === selected) return;
+      const pane = scene.current?.closest<HTMLElement>(".worship-lesson-shell");
+      if (pane) readingPosition.current = { pane, top: pane.scrollTop };
       setSelected(nextIndex);
       onViewChange?.(ids[nextIndex]!);
     },
-    [ids, onViewChange],
+    [ids, onViewChange, selected],
   );
+  useLayoutEffect(() => {
+    const position = readingPosition.current;
+    if (!position) return;
+    readingPosition.current = null;
+    // WebKit may re-anchor the pane when the focused illustration's caption changes height.
+    if (position.pane.scrollTop !== position.top) position.pane.scrollTop = position.top;
+  }, [selected]);
   const handleMediaKey = useCallback(
     (event: globalThis.KeyboardEvent) => {
       const node = event.currentTarget as HTMLElement;
@@ -95,6 +107,7 @@ function SceneViews({
   const expandedMedia = useMediaKeyTarget(handleMediaKey);
   return (
     <div
+      ref={scene}
       className="worship-scene"
       data-views={ids.length}
       style={

@@ -221,7 +221,7 @@ for (const voice of voices) {
       gunzipSync(readFileSync(`docs/audio/timing-assets/${evidence.annotationSha256}.bin`)).toString("utf8"),
     ).annotation;
     const word = annotation.wordOccurrences.find((item: { verseKey: string }) => item.verseKey === "112:2");
-    await page.setViewportSize({ width: 390, height: 844 });
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.addInitScript(
       ({ voice, duration }) => {
         localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
@@ -270,10 +270,11 @@ for (const voice of voices) {
       },
       { voice: voice.id, duration: variant.durationMs / 1000 },
     );
-    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/#/quran/604");
     await page.getByRole("button", { name: "فهرس المصحف الشريف", exact: true }).click();
     await page.locator(".mushaf-index-surah").filter({ hasText: "الإخلاص" }).click();
+    await expect(page.getByTestId("mushaf-index-modal")).toBeHidden();
+    await expect(page.locator(".mushaf-location-name:visible").first()).toContainText("الإخلاص");
     await page.getByTestId("mushaf-rail-listen").click();
     const player = page.getByRole("region", { name: t("ar", "audioPlayer.region"), exact: true });
     await player.getByTestId("reader-audio-expand").click();

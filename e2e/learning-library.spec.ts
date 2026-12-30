@@ -249,7 +249,8 @@ test("@cross-browser English offline reopening and removal preserve the saved Ar
   try {
     await enter(page, "#/settings/downloads", "en", origin.url);
     const books = page.locator("details").filter({ has: page.locator("summary").filter({ hasText: /^Books$/ }) });
-    await books.locator("summary").click();
+    await books.locator(":scope > summary").press("Enter");
+    await expect(books).toHaveAttribute("open", "");
     const arabic = books.getByRole("region", { name: "دليل المعتمر — المختصر", exact: true });
     const english = books.getByRole("region", { name: "The Umrah Guide", exact: true });
     await arabic.getByRole("button", { name: "Save offline", exact: true }).click();
@@ -273,7 +274,8 @@ test("@cross-browser English offline reopening and removal preserve the saved Ar
     await expect(page.getByRole("button", { name: "Remove this bookmark", exact: true })).toBeVisible();
     await expect(page.locator('[data-diagram="tawaf"]')).toBeVisible();
     await page.goto(`${origin.url}/#/settings/downloads`);
-    await books.locator("summary").click();
+    await books.locator(":scope > summary").press("Enter");
+    await expect(books).toHaveAttribute("open", "");
     await english.getByRole("button", { name: "Remove saved book", exact: true }).click();
     await expect(books.getByRole("button", { name: "Check saved files", exact: true })).toBeEnabled();
     await testInfo.attach("remaining-language-cache", {

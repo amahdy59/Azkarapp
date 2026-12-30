@@ -141,6 +141,8 @@ for (const language of ["ar", "en"] as const) {
   }) => {
     await seedProgress(page, language);
     await page.goto("/#/progress/month");
+    // Wait for the initial screen before changing the hash within this document.
+    await expect(page.getByTestId("progress-overview")).toBeVisible();
     const menu = await openProgressExport(page, language);
     await menu.getByLabel(dashboardText(language, "start"), { exact: true }).fill("2026-10-01");
     await menu.getByLabel(dashboardText(language, "end"), { exact: true }).fill("2026-10-17");

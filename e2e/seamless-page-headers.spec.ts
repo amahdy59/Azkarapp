@@ -198,7 +198,7 @@ for (const language of ["ar", "en"] as const) {
         const style = getComputedStyle(node);
         return { header: style.backgroundColor, canvas: background, image: style.backgroundImage };
       });
-      expect(["rgba(0, 0, 0, 0)", paint.canvas]).toContain(paint.header);
+      expect(["rgba(0, 0, 0, 0)", paint.canvas], path).toContain(paint.header);
       expect(paint.image).not.toContain("gradient");
       if (info.project.name === "desktop-chromium") {
         await page.screenshot({

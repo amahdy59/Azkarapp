@@ -82,8 +82,11 @@ for (const scenario of [
     await expect(settings).toContainText(scenario.language === "ar" ? "خيارات" : "Options");
     await settings.focus();
     await settings.press("Enter");
-    await expect(page.getByTestId("mushaf-settings-sheet")).toBeVisible();
+    const options = page.getByTestId("mushaf-settings-sheet");
+    await expect(options).toBeVisible();
+    await expect.poll(() => options.evaluate((node) => node.contains(document.activeElement))).toBe(true);
     await page.keyboard.press("Escape");
+    await expect(options).toBeHidden();
     await expect(settings).toBeFocused();
     await expect(page).not.toHaveURL(/settings/u);
     expect(

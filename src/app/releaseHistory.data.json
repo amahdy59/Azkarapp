@@ -1,5 +1,20 @@
 [
   {
+    "release": "2026-12-30-05",
+    "ar": [
+      "تجد شرح حديث اليوم ومراجعه بجوار نص الحديث في صفحة القراءة.",
+      "اضبط حجم نص الكتب وتباعده، وشارك المقطع برابط يعيد القارئ إلى موضعه.",
+      "بدّل صور دروس الوضوء والصلاة دون فقدان موضع القراءة.",
+      "راجع مفردات القرآن دون اتصال، وتصفّح إنجازاتك على الشاشات الصغيرة حتى مع تكبير النص."
+    ],
+    "en": [
+      "Find today’s hadith, its explanation, and its references on a dedicated reading page.",
+      "Adjust book text size and spacing, and share links to individual passages.",
+      "Switch illustrations in Wudu and prayer lessons while keeping your place.",
+      "Review Qur’an words offline and browse Progress milestones on small screens with enlarged text."
+    ]
+  },
+  {
     "release": "2026-12-30-04",
     "ar": [
       "اقرأ حديث اليوم وشرحه ومراجعه في صفحة مستقلة.",

@@ -157,10 +157,11 @@ for (const language of ["ar", "en"] as const) {
         node.style.fontSize = `${scale}%`;
       }, viewport.scale);
       const customize = page.getByRole("button", { name: t(language, "notifications.customize"), exact: true });
-      await customize.scrollIntoViewIfNeeded();
-      await page.screenshot({ path: info.outputPath(`overview-${viewport.width}-${viewport.scale}.png`) });
       await customize.focus();
-      await page.keyboard.press("Enter");
+      await expect(customize).toBeFocused();
+      await expect(customize).toBeInViewport();
+      await page.screenshot({ path: info.outputPath(`overview-${viewport.width}-${viewport.scale}.png`) });
+      await customize.press("Enter");
       const prayers = panel.locator(".notification-prayer-options");
       await expect(prayers.getByRole("checkbox", { checked: true })).toHaveCount(5);
       expect(await prayers.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);

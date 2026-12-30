@@ -328,7 +328,8 @@ for (const language of ["ar", "en"] as const) {
       await row.locator("summary").click();
       await row.getByRole("button", { name: language === "ar" ? "عرض التفاصيل" : "View details" }).click();
       await expect(page).toHaveURL(new RegExp(`#/progress/week/${family}$`));
-      await page.reload();
+      // A browser reload keeps the history entry; Firefox's automation reload can append one.
+      await Promise.all([page.waitForEvent("domcontentloaded"), page.evaluate(() => window.location.reload())]);
       await expect(row).toHaveAttribute("open", "");
       await row.screenshot({ path: info.outputPath(`detail-${family}-route-${language}.png`) });
       await page.goBack();

@@ -96,6 +96,7 @@ test("warm Mushaf spread returns with both ready faces from its first commit, in
       location.hash = "#/";
     });
     await expect(page.locator(".mushaf-page-canvas")).toHaveCount(0);
+    await expect(page.getByTestId("home-hero")).toBeVisible();
     await recordEntry(page);
     await page.context().setOffline(offline);
     await page.evaluate(() => {
