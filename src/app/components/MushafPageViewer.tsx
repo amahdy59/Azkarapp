@@ -1206,7 +1206,7 @@ function MushafPageCanvas({
       explanationLanguage: tajweed.explanationLanguage,
       focusedRules: tajweed.focusedRules,
       onHighlightSimilar: tajweed.onHighlightSimilar,
-      canPlayAudio: tajweed.canPlayWordAudio(activeWord.verseKey),
+      canPlayAudio: tajweed.canPlayWordAudio(activeWord.verseKey, activeWord.wordPosition),
       onPlayAudio: tajweed.onPlayWordAudio,
     };
   }, [activeWord, activeWordKey, lines, tajweed, theme]);

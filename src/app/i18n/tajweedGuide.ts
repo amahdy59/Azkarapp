@@ -49,7 +49,7 @@ const RAW_COPY =
   "popoverTajweedTab|Tajweed|التجويد;;" +
   "popoverMeaningsTab|Meanings|المعاني;;" +
   "popoverHighlightSimilar|Highlight similar|تمييز المشابه;;" +
-  "popoverPlayAyah|Listen|استمع;;" +
+  "popoverPlayWord|Listen to this word|استمع إلى هذه الكلمة;;" +
   "popoverNoStudyDetail|Mushaf colour group rule|حكم ضمن ألوان المصحف;;" +
   "popoverClose|Close|إغلاق;;" +
   "popoverHeaderLabel|Tajweed|التجويد";
@@ -102,7 +102,7 @@ export type TajweedGuideCopyKey =
   | "popoverTajweedTab"
   | "popoverMeaningsTab"
   | "popoverHighlightSimilar"
-  | "popoverPlayAyah"
+  | "popoverPlayWord"
   | "popoverNoStudyDetail"
   | "popoverClose"
   | "popoverHeaderLabel";

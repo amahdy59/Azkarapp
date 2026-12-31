@@ -101,7 +101,22 @@
   padding-inline: 0.5rem;
 }
 .home-prayer-identity {
+  display: flex;
+  align-items: center;
   justify-content: center;
+  gap: 0.375rem;
+  min-inline-size: 0;
+}
+.home-prayer-identity h3 {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.home-prayer-timing {
+  min-inline-size: 0;
+}
+.home-prayer-summary-button {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
 }
 .home-prayer-remaining {
   flex-direction: column;
@@ -312,6 +327,9 @@
     padding-inline: 0.25rem;
   }
   .home-prayer-identity {
+    gap: 0.25rem;
+  }
+  .home-prayer-summary-button {
     gap: 0.25rem;
   }
   .home-prayer-summary-icon {

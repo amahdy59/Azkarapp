@@ -28,9 +28,25 @@ describe("HomeQiblaControl", () => {
         onOpenFullQibla={vi.fn()}
       />,
     );
-    expect(screen.getByTestId("home-qibla-mini-dial")).toHaveAttribute("data-dial-state", symbol);
+    if (
+      status === "permissionRequired" ||
+      status === "denied" ||
+      status === "unsupported" ||
+      status === "referenceUnavailable"
+    ) {
+      expect(screen.getByTestId("home-qibla-kaaba-mark")).toBeInTheDocument();
+    } else {
+      expect(screen.getByTestId("home-qibla-mini-dial")).toHaveAttribute("data-dial-state", symbol);
+    }
     expect(screen.queryByTestId("home-qibla-mini-needle")).toBeNull();
-    expect(screen.getByTestId("home-qibla-state-symbol")).toBeInTheDocument();
+    if (
+      status === "permissionRequired" ||
+      status === "denied" ||
+      status === "unsupported" ||
+      status === "referenceUnavailable"
+    )
+      expect(screen.queryByTestId("home-qibla-state-symbol")).toBeNull();
+    else expect(screen.getByTestId("home-qibla-state-symbol")).toBeInTheDocument();
   });
 
   it("keeps the phone compass dial uncluttered in guidance states and surfaces help in its tooltip", () => {

@@ -464,7 +464,7 @@ export function QuranWordPopover({
                   className="mushaf-tajweed-chip"
                 >
                   <Play size={14} aria-hidden="true" />
-                  {tajweedGuideText(language, "popoverPlayAyah")}
+                  {tajweedGuideText(language, "popoverPlayWord")}
                 </button>
               )}
               {focusGroupIds.length > 0 && activeTajweed.onHighlightSimilar && (

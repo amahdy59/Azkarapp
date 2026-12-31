@@ -23,7 +23,7 @@ export interface MushafTajweedViewerConfig {
   activeOccurrenceKey: string | null;
   studyMap: ReadonlyMap<string, ResolvedWordStudy>;
   onHighlightSimilar: (groupIds: TajweedRuleGroupId[], wordKey: string) => void;
-  canPlayWordAudio: (verseKey: string) => boolean;
+  canPlayWordAudio: (verseKey: string, position: number) => boolean;
   onPlayWordAudio: (verseKey: string, position: number) => void;
 }
 
@@ -115,6 +115,9 @@ export function useMushafTajweedSession({
       (findTimingOffset(vk) !== null || (audioController.buildMushafSurahPlan && surah >= 1 && surah <= 114)),
     );
 
+  const canPlayWordAudio = (vk: string, position: number) =>
+    Boolean(audioController && findTimingOffset(vk, position) !== null);
+
   const playVerseOrWord = async (surah: number, vk: string, pos?: number) => {
     if (!audioController) return;
     const offset = findTimingOffset(vk, pos);
@@ -148,7 +151,7 @@ export function useMushafTajweedSession({
       setPendingSelectKey(same ? null : wordKey);
       setPrefs({ ...prefs, enabled: true, focusedRules: same ? [] : [...groupIds].sort((a, b) => a - b) });
     },
-    canPlayWordAudio: (vk) => canPlayVerseAudio(Number(vk.split(":")[0]), vk),
+    canPlayWordAudio,
     onPlayWordAudio: (vk, pos) => void playVerseOrWord(Number(vk.split(":")[0]), vk, pos),
   };
 

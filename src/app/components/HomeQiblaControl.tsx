@@ -287,6 +287,59 @@ function HomeMiniQiblaDial({
   );
 }
 
+function HomeKaabaMark() {
+  return (
+    <svg
+      viewBox="0 0 36 36"
+      className="home-qibla-kaaba-mark size-11"
+      aria-hidden="true"
+      data-testid="home-qibla-kaaba-mark"
+    >
+      <defs>
+        <linearGradient id="home-kaaba-top" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="var(--foreground)" stopOpacity="0.9" />
+          <stop offset="1" stopColor="var(--muted-foreground)" stopOpacity="0.75" />
+        </linearGradient>
+        <linearGradient id="home-kaaba-face" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="var(--background)" />
+          <stop offset="1" stopColor="var(--foreground)" stopOpacity="0.82" />
+        </linearGradient>
+      </defs>
+      <circle
+        cx="18"
+        cy="18"
+        r="16"
+        fill="var(--foreground)"
+        fillOpacity="0.06"
+        stroke="var(--primary)"
+        strokeWidth="1.1"
+      />
+      <path
+        d="m8.2 12.4 10-4.3 9.6 4.1-9.9 4.5Z"
+        fill="url(#home-kaaba-top)"
+        stroke="var(--border)"
+        strokeWidth="0.55"
+      />
+      <path d="m8.2 12.4 9.7 4.3v11.4l-9.7-4.4Z" fill="var(--background)" stroke="var(--border)" strokeWidth="0.55" />
+      <path
+        d="m17.9 16.7 9.9-4.5v11.5l-9.9 4.4Z"
+        fill="url(#home-kaaba-face)"
+        stroke="var(--border)"
+        strokeWidth="0.55"
+      />
+      <path d="m8.5 14.2 9.5 4.2 9.4-4.3v2.1l-9.4 4.2-9.5-4.1Z" fill="var(--primary)" fillOpacity="0.82" />
+      <path d="m17.1 21.1 2.1-1v5.1l-2.1 1Z" fill="var(--primary)" />
+      <path
+        d="m18 8.4 9.2 3.9-9.3 4.2-9.1-4Z"
+        fill="none"
+        stroke="var(--primary)"
+        strokeOpacity="0.65"
+        strokeWidth="0.45"
+      />
+    </svg>
+  );
+}
+
 /**
  * Home Qiblah entry point; the compact strip keeps the full state in its accessible name.
  */
@@ -366,7 +419,9 @@ export function HomeQiblaControl({
     >
       {showGlyph && (
         <span className="home-qibla-glyph" aria-hidden="true">
-          {inline || showDial ? (
+          {derived.visualState === "permissionRequired" || derived.visualState === "unavailable" ? (
+            <HomeKaabaMark />
+          ) : inline || showDial ? (
             <HomeMiniQiblaDial visualState={derived.visualState} turn={turn} status={status} />
           ) : derived.visualState === "uncertain" ? (
             <AlertTriangle size={18} />
