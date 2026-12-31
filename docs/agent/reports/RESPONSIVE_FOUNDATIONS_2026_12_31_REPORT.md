@@ -1,12 +1,20 @@
-# Phase Report — Responsive foundations and desktop prayer row
+# Phase Report — Phase 2 responsive foundations
 
 ## Objective
 
-Complete Phase 2 shared card and scroll foundations. Apply the owner's corrected desktop strip with a single prayer name, adjacent scheduled time and inline countdown. Use a 20px decorative prayer glyph inside a 32px circle at default text size.
+Phase 2 implementation and local automated verification are complete. The owner holds pushes and deployments until all roadmap phases and phase-level tests are complete.
 
 ## Scope completed
 
-Classic is the phone default and Refined remains a saved device-local option. Desktop uses the existing dated prayer timeline and minute clock. Benefits uses three equal tabs and a header sharing action. Shared source pills preserve verified references. Native book, reference, Benefits and sharing scrollports gain small conditional edge gradients. Daily Hadith uses one heading and one primary action.
+- Classic phone default with a reversible, device-local Refined preference.
+- Desktop prayer icon, one prayer name, adjacent scheduled time, minute duration and disclosure on one row, with enlarged-text reflow.
+- A 20px desktop prayer glyph inside a 32px decorative frame at default text size.
+- Shared responsive Card and HomeCard shrink boundaries.
+- Three equal Benefits tabs, header sharing, intact Arabic words and 44px controls at enlarged text.
+- Shared compact wrapping source pills with exact references and accessible new-tab descriptions.
+- Conditional noninteractive edge decoration on existing book, reference, Benefits and sharing scroll owners.
+- A simpler Daily Hadith entry with one title and one primary action.
+- A narrow ws dependency repair required by the production audit.
 
 ## Files changed
 
@@ -16,10 +24,16 @@ Classic is the phone default and Refined remains a saved device-local option. De
 - docs/agent/INDEX.md
 - docs/agent/phases/MASTER_UX_TAJWEED_RELEASE_PLAN_2026_12_31.md
 - docs/agent/phases/RESPONSIVE_FOUNDATIONS_2026_12_31.md
+- docs/agent/reports/RESPONSIVE_FOUNDATIONS_2026_12_31_REPORT.md
+- docs/agent/reports/TEST_EFFICIENCY_BASELINE_2026_12_31.md
+- e2e/book-source-notes.spec.ts
+- e2e/home-date-rail.spec.ts
 - e2e/home-prayer-overview.spec.ts
 - e2e/prayer-seconds.spec.ts
 - e2e/prayer-strip-variants.spec.ts
 - e2e/sharing-benefits-home.spec.ts
+- pnpm-lock.yaml
+- pnpm-workspace.yaml
 - public/release-notes.json
 - scripts/run-affected-browser-tests.mjs
 - src/app/App.tsx
@@ -45,6 +59,7 @@ Classic is the phone default and Refined remains a saved device-local option. De
 - src/app/components/sharing-steps.css
 - src/app/i18n/ar.ts
 - src/app/i18n/en.ts
+- src/app/learning/readingEndnotes.test.tsx
 - src/app/release-history.bin
 - src/app/releaseHistory.data.json
 - src/app/screens/BenefitsScreen.tsx
@@ -65,92 +80,66 @@ Classic is the phone default and Refined remains a saved device-local option. De
 
 ## Components added or modified
 
-HomePrayerSummary, Card, HomeCard, ScrollEdgeViewport, SourcePill, ReferenceCard, ReaderReferenceSheet, BenefitsScreen, LearningContent, LearningSourceNotes, LearningReaderScreen, CollectionShareModal and DailyLearningSection.
+Card, HomeCard, HomePrayerSummary, ScrollEdgeViewport, SourcePill, ReferenceCard, ReaderReferenceSheet, BenefitsScreen, LearningContent, LearningSourceNotes, LearningReaderScreen, CollectionShareModal and DailyLearningSection. Existing settings, i18n, normalization and remote-snapshot boundaries own the preference.
 
 ## User-visible changes
 
-The desktop row shows the prayer icon, name, scheduled time, remaining duration and disclosure on one line at ordinary text size. The smaller icon supports the prayer text hierarchy. Arabic and English durations use localized units. Enlarged text can wrap. Phone layout selection persists on the device. Sources use compact wrapping pills and verified links open in a separate tab. Scrolling retains native momentum and keyboard control.
+The desktop strip presents its information on one line at ordinary text size. Phones default to Classic and can select Refined in Appearance & language. Benefits keeps three selectable sections together. Sources use compact pills and established links open in a separate tab. Native scroll regions gain subtle conditional edges. Daily Hadith has a simpler entry.
 
 ## Accessibility work
 
-The timer has a complete localized accessible name. Disclosure and other ordinary actions retain 44px targets and keyboard behavior. Tabs reuse the existing roving focus and RTL order. Linked source pills expose a new-tab description. Edge decoration is pointer-transparent. App and OS Reduce Motion disable edge transitions. Reduced transparency, high contrast and forced colors use a solid boundary. The sharing sheet retains its short-height whole-sheet recovery.
+Full localized timer context, keyboard disclosure, roving RTL-aware tabs, new-tab link descriptions, 44px ordinary targets and enlarged-text recovery are retained. Edge decoration does not intercept input. App and OS Reduce Motion remove edge transitions. Reduced transparency, high contrast and forced colors use solid boundaries. Sharing keeps short-height whole-sheet recovery.
 
 ## Tests added or updated
 
-Existing prayer variants, prayer overview, minute countdown and sharing/Benefits browser suites cover the new behavior. Unit coverage includes scroll endpoints, references, duration formatting, Daily Hadith hierarchy, settings persistence and the remote synchronization boundary. Exact results are recorded below as the candidate completes verification.
+Prayer row geometry, icon size, countdown updates, responsive disclosure, layout preference persistence, source citations, remote preference exclusion, scroll endpoints, Benefits reflow, source-note identity and date-rail behavior are covered. Reviewed source data is retained.
 
 ## Commands run
 
-Verification is in progress. The current complete results include 207 passing focused tests across 11 files, passing application and browser test type checks, and seven passing desktop prayer browser cases before the final icon-size change. The production-configured Pages build passed with 586,448 gzip bytes for Home startup before final verification. The broader feature run was interrupted after individual passing cases and is excluded from complete-suite totals.
+| Verification                                       | Exact result                                                                                                                      |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Focused unit suite before final visual corrections | 207 passed across 11 files                                                                                                        |
+| Desktop prayer checks                              | Seven passed, followed by two final icon checks                                                                                   |
+| Corrected Benefits development checks              | 12 passed across Chromium, Firefox and WebKit                                                                                     |
+| Production feature suite                           | 46 passed                                                                                                                         |
+| Corrected source/endnote units                     | Four passed                                                                                                                       |
+| Complete pnpm check on b88e5b25                    | Passed in 654.5 seconds, including coverage, formatting, lint, types, content checks, motion rules, CSS checks and bundle budgets |
+| Production dependency audit                        | No known vulnerabilities after ws 8.23.4 repair                                                                                   |
+| Browser core smoke                                 | 28 passed                                                                                                                         |
+| Affected browser inventory                         | 1,571 unique cases exercised through 221 preserved cases and 1,350 continuation cases                                             |
+| Continuation result                                | 1,340 passed and 10 failed on the original collected assertions                                                                   |
+| Corrected source-note browser suite                | All 13 passed, covering eight failed cases                                                                                        |
+| Corrected date-rail browser suite                  | All four passed, covering one failed case                                                                                         |
+| Repeated Benefits endpoint checks                  | All 24 passed across three engines, covering one failed case                                                                      |
+| Final edited browser-test formatting               | Passed                                                                                                                            |
+| Final browser-test type check                      | Passed                                                                                                                            |
+
+A machine-readable comparison confirms every failed case has a matching passing corrected rerun by file, test title and browser project. There are zero unresolved cases in this inventory. The original failures and traces are retained. This assembled evidence is distinct from a fresh single-run result on the latest commit. Final integrated checks will run after all phases.
 
 ## Visual/manual evidence
 
-Actual browser captures are stored in the isolated worktree's output/foundations-icon and output/foundations-final-cross directories. The final selected captures and exact release logs will be linked below.
+The local preview is http://localhost:5199/#/home. Benefits is available at /#/benefits, and the layout preference is in /#/settings under Appearance & language.
+
+Selected actual screenshots are preserved in /home/ahmed-mahdy/.cache/wa-zaker-foundations-release/screenshots. Browser reports and traces remain in the worktree's output directory. Verification summary, inventories and complete logs are in /home/ahmed-mahdy/.cache/wa-zaker-foundations-release. The verification-summary.json file records 1,571 exercised cases and zero unresolved cases.
 
 ## Documentation updated
 
-The master plan, active phase brief, decision log, prayer-time contract, design system, agent index and bilingual release notes describe the accepted behavior.
+The master plan, phase brief, decision log, design system, prayer contract, agent index, bilingual release notes, current-progress record and test-efficiency baseline describe the implemented behavior and current publication hold.
 
 ## Decisions recorded
 
-The owner selected Classic on phones, requested a single desktop row and requested a smaller decorative prayer icon. The implementation uses 20px for the glyph and 32px for its frame at the default text size.
+Classic is the phone default. The desktop name appears once with its scheduled time beside it. The prayer glyph is 20px in a 32px frame. The owner holds publication until the roadmap is complete.
 
 ## Known limitations or remaining risks
 
-Physical-device and independent screen-reader verification remains pending. Browser keyboard and automated accessibility evidence does not establish full WCAG compliance. The initial temporary worktree and logs disappeared during the interrupted turn. This persistent worktree restores the candidate and uses fresh verification results.
+Physical-device and independent screen-reader acceptance remain pending. Automated checks do not establish complete accessibility compliance. Full quality passed before the final test-only assertion corrections and documentation updates. Those edits passed targeted browser reruns, formatting and browser type checking. Complete exact-candidate integration and production verification are deferred to Phase 9. Production main remains at 19b2ea47.
+
+The initial temporary worktree disappeared after an interrupted turn. This persistent worktree restored the candidate and its verification. A prior progress message gave an incorrect date-rail commit ID. The correction is recorded at 81c2e295.
 
 ## Out-of-scope findings
 
-The master plan retains separate phases for Masbaha, immersive Quran playback, book chrome, Tajweed analysis, learning content and test-efficiency improvements.
+The test-efficiency baseline identifies 28 current core/affected duplicate cases and the ten prior release flakes, nine in WebKit. The later Masbaha, immersive player, book chrome, Tajweed and reviewed-content work remains open.
 
 ## Recommended next step
 
-Complete the required release gates for this phase, then continue the next owner-approved phase from the master plan.
-
-## Current completion and remaining work
-
-| Step                                          | Status      | Evidence                                                      |
-| --------------------------------------------- | ----------- | ------------------------------------------------------------- |
-| Reversible scaffold and Classic phone default | Complete    | Settings, normalization and sync-boundary tests               |
-| Single desktop row and smaller prayer icon    | Complete    | Seven earlier desktop checks and two final icon checks passed |
-| Shared cards, source pills and scroll edges   | Implemented | 207 focused tests passed before final visual corrections      |
-| Benefits enlarged-text recovery               | Complete    | 12 development-browser checks passed across three engines     |
-| Production-build feature verification         | Pending     | Earlier interrupted runs excluded from suite totals           |
-| Full quality and pre-push gates               | Pending     | Earlier full check interrupted, no full-pass claim            |
-| Commit, CI, deployment and production smoke   | Pending     | Current production remains 19b2ea47                           |
-
-The 12 Benefits checks verify equal tab rows, 44px targets, unbroken words, tab keyboard behavior, source descriptions, native scroll endpoints and pointer-transparent edge decoration at 320/200%, 390, 768 and 1440px. A prior WebKit failure exposed a test keyboard shortcut assumption and was corrected to use the native End key. The production fixture will rerun these assertions.
-
-Progress reports must identify the current step, completed work, remaining work and whether results apply to the current revision or an earlier revision.
-
-### Production feature verification completed
-
-All 46 cases in the selected production-build feature suite passed. The run covers book layout in both languages, book scroll stability, Daily Hadith offline and midnight behavior, reader references, sharing and Benefits reflow. The complete quality run found an unused lint suppression in ReaderReferenceSheet, which has been removed. The complete quality result and release steps remain pending.
-
-### Full-gate findings
-
-The complete suite ran 4,654 tests, with 4,653 passing and one presentation assertion expecting the former bracketed small element. The assertion now checks the exact citation in the source pill and verifies that the original pack remains intact. A separate complete lint rerun passed with zero warnings after removing the obsolete suppression. Formatting, build, type checks, content validators, motion checks, CSS checks and bundle budgets passed. A fresh complete gate is required before release.
-
-### Release audit repair
-
-The first push attempt stopped before quality checks on two high-severity advisories in ws 8.23.0, reached through Supabase Realtime. A narrow override selects ws 8.23.4, released on 18 December 2026 and outside the seven-day quarantine. Frozen installation succeeded and pnpm audit:prod reported no known vulnerabilities. The interface commit remains local until the tracked gates and exact-commit CI succeed.
-
-### Owner hold and current verification status
-
-The owner holds publication until all phases are implemented and tested. The push process was terminated and remote main was confirmed at 19b2ea47. The complete quality gate passed in 654.5 seconds and all 28 smoke cases passed. The broader affected suite had already completed roughly 200 cases. Exact completed and remaining inventories preserve that evidence while the remaining cases continue locally. Release steps remain held through Phase 9.
-
-### Local continuation inventory and source-link correction
-
-The interrupted suite preserved 221 completed cases. Playwright verified the remaining list contains exactly 1,350 cases, completing the original 1,571-case inventory. The continuation runs locally with no push parent. Source-note browser cases exposed an outdated accessible-name expectation. Updated assertions retain exact source-name and URL checks and additionally verify target, relationship attributes and the accessible new-tab description. These corrected cases require a targeted rerun before closing Phase 2.
-
-### Source-reference verification completed
-
-All 13 corrected book-source-notes browser cases passed in 6.6 minutes. They verify exact source-page corrections, source identities, destinations, external-link attributes, accessible new-tab descriptions, responsive layouts and offline behavior. The eight failures in the interrupted-snapshot continuation retain their original traces and are resolved by this complete targeted rerun. The broader local affected suite continues; publication remains held.
-
-### Desktop date-rail verification completed
-
-The continuation exposed an old desktop HH:MM:SS accessible-name assertion. The approved desktop row uses localized minute units and a prayer-context label. The desktop assertion now checks the exact fixed-time duration and Jumu‘ah identity while the phone and tablet assertions retain their existing formats. All four date-rail cases passed in 2.5 minutes, including 320px enlarged text, phone, tablet and desktop. The broad local continuation remains active, and publication remains held.
-
-### Benefits endpoint verification completed
-
-The broad continuation exposed an intermittent 1440px endpoint expectation after keyboard PageDown/End. The failed capture retained the final card and count but had remaining scroll clearance. The test still proves native keyboard scrolling, then resolves the endpoint against the current extent while content settles. It verifies the actual bottom position, absence of the after-edge and pointer-transparent hit testing. All 24 repeated checks passed across Chromium, Firefox and WebKit in four minutes. The broad continuation retains the original failure trace. No application behavior or assertions were weakened.
+Continue Phase 1 test efficiency and workspace hygiene locally, then complete the remaining design and content phases. Keep the final integrated release held until Phase 9 and the owner's release direction.

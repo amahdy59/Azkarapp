@@ -1,3 +1,5 @@
+Phase 2 is locally verified. Publication remains held until all roadmap phases and tests are complete. See the [Phase 2 report](reports/RESPONSIVE_FOUNDATIONS_2026_12_31_REPORT.md) and [phase ledger](phases/MASTER_UX_TAJWEED_RELEASE_PLAN_2026_12_31.md).
+
 [Active responsive foundations phase](phases/RESPONSIVE_FOUNDATIONS_2026_12_31.md) · [Consolidated master plan](phases/MASTER_UX_TAJWEED_RELEASE_PLAN_2026_12_31.md)
 
 # Agent working index
