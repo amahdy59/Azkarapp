@@ -49,6 +49,10 @@ describe("app state persistence", () => {
       "classic",
     );
   });
+  it("defaults the five prayer cards to visible and preserves the visibility preference", () => {
+    expect(normalizeAppState({}).settings.showPrayerCards).toBe(true);
+    expect(normalizeAppState({ settings: { showPrayerCards: false } }).settings.showPrayerCards).toBe(false);
+  });
   it("normalizes and remembers the local paper texture choice across reload and foreign merges", () => {
     expect(normalizeAppState({}).settings.paperTexture).toBe(true);
     expect(normalizeAppState({ settings: { paperTexture: "false" } }).settings.paperTexture).toBe(true);

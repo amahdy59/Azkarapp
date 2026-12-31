@@ -463,6 +463,7 @@ function AppContent({
   }, [audioController?.state.plan]);
   const [wirdProgressStyle, setWirdProgressStyle] = useState(initialState.settings.wirdProgressStyle ?? "ring");
   const [prayerStripVariant, setPrayerStripVariant] = useState(initialState.settings.prayerStripVariant ?? "classic");
+  const [showPrayerCards, setShowPrayerCards] = useState(initialState.settings.showPrayerCards !== false);
   const [hapticFeedback, setHapticFeedback] = useState(initialState.settings.hapticFeedback);
   const [forceRtl, setForceRtl] = useState(initialState.settings.forceRtl);
   const [colorBlindSupport, setColorBlindSupport] = useState<ColorBlindSupport>(
@@ -874,6 +875,7 @@ function AppContent({
         categoryImages,
         wirdProgressStyle,
         prayerStripVariant,
+        showPrayerCards,
         appMaterial,
         homeMaterial,
         hapticFeedback,
@@ -937,6 +939,7 @@ function AppContent({
       categoryImages,
       wirdProgressStyle,
       prayerStripVariant,
+      showPrayerCards,
       paperTexture,
       masbahaAppearance,
       appMaterial,
@@ -1352,6 +1355,7 @@ function AppContent({
     setCategoryImages(state.settings.categoryImages ?? false);
     setWirdProgressStyle(state.settings.wirdProgressStyle ?? "ring");
     setPrayerStripVariant(state.settings.prayerStripVariant ?? "classic");
+    setShowPrayerCards(state.settings.showPrayerCards !== false);
     setPaperTexture(state.settings.paperTexture ?? true);
     setMasbahaAppearance(state.settings.masbahaAppearance ?? "beads");
     setHapticFeedback(state.settings.hapticFeedback);
@@ -2285,6 +2289,7 @@ function AppContent({
                   homeWirdImages={homeWirdImages}
                   wirdProgressStyle={wirdProgressStyle}
                   prayerStripVariant={prayerStripVariant}
+                  showPrayerCards={showPrayerCards}
                   progressDayStartHour={progressDayStartHour}
                   locationSettings={locationSettings}
                   quranReadingPosition={quranReadingPosition}
@@ -2992,6 +2997,8 @@ function AppContent({
                   onWirdProgressStyleChange={setWirdProgressStyle}
                   prayerStripVariant={prayerStripVariant}
                   onPrayerStripVariantChange={setPrayerStripVariant}
+                  showPrayerCards={showPrayerCards}
+                  onShowPrayerCardsChange={setShowPrayerCards}
                   paperTexture={paperTexture}
                   onPaperTextureChange={setPaperTexture}
                   masbahaAppearance={masbahaAppearance}

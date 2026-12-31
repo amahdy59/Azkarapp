@@ -315,6 +315,8 @@ export interface UserSettingsState {
   wirdProgressStyle?: WirdProgressStyle;
   /** Reversible Home prayer presentation. Classic remains the rollout default. */
   prayerStripVariant?: PrayerStripVariant;
+  /** Device-local visibility of the five timetable cards; the next-prayer summary stays visible. */
+  showPrayerCards?: boolean;
   hapticFeedback: boolean;
   forceRtl: boolean;
   colorBlindSupport: ColorBlindSupport;

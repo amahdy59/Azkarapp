@@ -180,6 +180,7 @@ export function HomeScreen({
   homeWirdImages = false,
   wirdProgressStyle = "ring",
   prayerStripVariant = "classic",
+  showPrayerCards = true,
   homeMaterial = "system",
   reduceMotion = false,
   hapticFeedback = false,
@@ -233,6 +234,7 @@ export function HomeScreen({
   homeWirdImages?: boolean;
   wirdProgressStyle?: WirdProgressStyle;
   prayerStripVariant?: PrayerStripVariant;
+  showPrayerCards?: boolean;
   homeMaterial?: "inherit" | "system" | "glass" | "solid";
   reduceMotion?: boolean;
   hapticFeedback?: boolean;
@@ -927,6 +929,7 @@ export function HomeScreen({
                     selectedPrayer={selectedPrayer}
                     records={prayerTracking}
                     morningSchedule={morningPrayerSchedule}
+                    showPrayerCards={showPrayerCards}
                   />
                   <div className="mt-2 flex justify-end px-1">
                     <button

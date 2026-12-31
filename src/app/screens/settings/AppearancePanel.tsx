@@ -26,6 +26,8 @@ export interface AppearancePanelProps {
   onWirdProgressStyleChange?: (value: WirdProgressStyle) => void;
   prayerStripVariant?: PrayerStripVariant;
   onPrayerStripVariantChange?: (value: PrayerStripVariant) => void;
+  showPrayerCards?: boolean;
+  onShowPrayerCardsChange?: (value: boolean) => void;
   paperTexture?: boolean;
   onPaperTextureChange?: (value: boolean) => void;
   masbahaAppearance?: MasbahaAppearance;
@@ -58,6 +60,8 @@ export function AppearancePanel({
   onWirdProgressStyleChange,
   prayerStripVariant = "classic",
   onPrayerStripVariantChange,
+  showPrayerCards = true,
+  onShowPrayerCardsChange,
   paperTexture = true,
   onPaperTextureChange,
   masbahaAppearance = "beads",
@@ -373,6 +377,20 @@ export function AppearancePanel({
                     },
                   ] as const
                 }
+              />
+            </div>
+          </SettingsSection>
+        )}
+        {onShowPrayerCardsChange && (
+          <SettingsSection label={t(language, "settings.prayerCardsSection")} className="mt-3">
+            <div className="p-4">
+              <SettingsToggleRow
+                icon={<Smartphone size={20} className="text-primary" />}
+                iconBg={iconBackground}
+                label={t(language, "settings.showPrayerCards")}
+                description={t(language, "settings.showPrayerCardsHint")}
+                checked={showPrayerCards}
+                onChange={() => onShowPrayerCardsChange(!showPrayerCards)}
               />
             </div>
           </SettingsSection>

@@ -246,6 +246,7 @@ export function HomePrayerOverview({
   location,
   records = [],
   morningSchedule,
+  showPrayerCards = true,
 }: {
   models: readonly PrayerCardModel[];
   language: AppLanguage;
@@ -256,9 +257,11 @@ export function HomePrayerOverview({
   location?: ReactNode;
   records?: readonly PrayerTrackingRecord[];
   morningSchedule?: { fajr: string; sunrise: string; duha: string } | null;
+  showPrayerCards?: boolean;
 }) {
   const individualCards = useMediaQuery("(min-width: 768px)");
   const glassClass = onGlass ? "hero-glass home-glass-surface" : "";
+  const showCards = showPrayerCards !== false;
   return (
     <div
       className="home-prayer-overview-v2"
@@ -266,99 +269,101 @@ export function HomePrayerOverview({
       data-on-glass={onGlass || undefined}
       data-testid="prayer-tracker-cards"
     >
-      <div className={`home-prayer-grid ${individualCards ? "" : glassClass}`} data-testid="home-all-prayers-row">
-        {models.map((model) => {
-          const name = prayerDisplayName(model.prayer, language, dayKey);
-          const Icon = PRAYER_ICON[model.prayer];
-          const selected = selectedPrayer === model.prayer;
-          const time = formatPrayerTimeLabel(model.time, language === "ar");
-          const periodAt = time.lastIndexOf(" ");
-          const unavailable = `home-prayer-unavailable-${model.prayer}`;
-          const record = records.find((item) => item.dayKey === dayKey && item.prayer === model.prayer);
-          const recorded = Boolean(trackedLocation(record));
-          const statusId = `home-prayer-status-${model.prayer}`;
-          const temporalLabel =
-            model.state === "current"
-              ? t(language, "prayerTracking.nowPill")
-              : model.state === "next"
-                ? t(language, "prayerTracking.nextShort")
-                : model.state === "upcoming"
-                  ? t(language, "prayerTracking.upcoming")
-                  : "";
-          const recordingLabel = recorded
-            ? t(language, "home.prayerRecorded")
-            : model.isRecordable
-              ? t(language, "prayerTracking.notRecorded")
-              : "";
-          const statusLabel = [temporalLabel, recordingLabel].filter(Boolean).join(". ");
-          return (
-            <article
-              key={model.prayer}
-              data-testid={`prayer-card-${model.prayer}`}
-              data-prayer={model.prayer}
-              data-prayer-state={model.state}
-              data-density="summary"
-              data-selected={selected || undefined}
-              data-recorded={recorded || undefined}
-              className={`home-prayer-tile ${individualCards ? glassClass : ""}`}
-              aria-labelledby={`home-prayer-name-${model.prayer}`}
-              aria-current={model.state === "current" ? "step" : undefined}
-            >
-              <button
-                type="button"
-                data-prayer-trigger={model.prayer}
-                disabled={!model.isOpenable}
-                aria-haspopup="dialog"
-                aria-label={t(language, "prayerTracking.openPrayer", { prayer: name })}
-                title={[name, time, statusLabel].filter(Boolean).join(" · ")}
-                aria-describedby={[
-                  `prayer-summary-time-${model.prayer}`,
-                  statusId,
-                  !model.isOpenable && unavailable,
-                  model.state === "next" && "home-prayer-countdown",
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
-                onClick={(event) => {
-                  event.currentTarget.focus({ preventScroll: true });
-                  onOpen(model.prayer);
-                }}
+      {showCards && (
+        <div className={`home-prayer-grid ${individualCards ? "" : glassClass}`} data-testid="home-all-prayers-row">
+          {models.map((model) => {
+            const name = prayerDisplayName(model.prayer, language, dayKey);
+            const Icon = PRAYER_ICON[model.prayer];
+            const selected = selectedPrayer === model.prayer;
+            const time = formatPrayerTimeLabel(model.time, language === "ar");
+            const periodAt = time.lastIndexOf(" ");
+            const unavailable = `home-prayer-unavailable-${model.prayer}`;
+            const record = records.find((item) => item.dayKey === dayKey && item.prayer === model.prayer);
+            const recorded = Boolean(trackedLocation(record));
+            const statusId = `home-prayer-status-${model.prayer}`;
+            const temporalLabel =
+              model.state === "current"
+                ? t(language, "prayerTracking.nowPill")
+                : model.state === "next"
+                  ? t(language, "prayerTracking.nextShort")
+                  : model.state === "upcoming"
+                    ? t(language, "prayerTracking.upcoming")
+                    : "";
+            const recordingLabel = recorded
+              ? t(language, "home.prayerRecorded")
+              : model.isRecordable
+                ? t(language, "prayerTracking.notRecorded")
+                : "";
+            const statusLabel = [temporalLabel, recordingLabel].filter(Boolean).join(". ");
+            return (
+              <article
+                key={model.prayer}
+                data-testid={`prayer-card-${model.prayer}`}
+                data-prayer={model.prayer}
+                data-prayer-state={model.state}
+                data-density="summary"
+                data-selected={selected || undefined}
+                data-recorded={recorded || undefined}
+                className={`home-prayer-tile ${individualCards ? glassClass : ""}`}
+                aria-labelledby={`home-prayer-name-${model.prayer}`}
+                aria-current={model.state === "current" ? "step" : undefined}
               >
-                <Icon size={20} data-prayer-icon aria-hidden="true" />
-                <h3 id={`home-prayer-name-${model.prayer}`}>{name}</h3>
-                <bdi data-prayer-time id={`prayer-summary-time-${model.prayer}`}>
-                  <span data-prayer-time-digits>{periodAt > 0 ? time.slice(0, periodAt) : time}</span>
-                  {periodAt > 0 && (
-                    <>
-                      {" "}
-                      <span className="home-prayer-period">{time.slice(periodAt + 1)}</span>
-                    </>
-                  )}
-                </bdi>
-                {recorded && (
-                  <span
-                    className="home-prayer-status-badge"
-                    data-status={recorded ? "recorded" : "next"}
-                    aria-hidden="true"
-                  >
-                    <span className="home-prayer-recorded" data-testid={`prayer-recorded-${model.prayer}`}>
-                      <CheckCircle2 size={16} aria-hidden="true" />
+                <button
+                  type="button"
+                  data-prayer-trigger={model.prayer}
+                  disabled={!model.isOpenable}
+                  aria-haspopup="dialog"
+                  aria-label={t(language, "prayerTracking.openPrayer", { prayer: name })}
+                  title={[name, time, statusLabel].filter(Boolean).join(" · ")}
+                  aria-describedby={[
+                    `prayer-summary-time-${model.prayer}`,
+                    statusId,
+                    !model.isOpenable && unavailable,
+                    model.state === "next" && "home-prayer-countdown",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
+                  onClick={(event) => {
+                    event.currentTarget.focus({ preventScroll: true });
+                    onOpen(model.prayer);
+                  }}
+                >
+                  <Icon size={20} data-prayer-icon aria-hidden="true" />
+                  <h3 id={`home-prayer-name-${model.prayer}`}>{name}</h3>
+                  <bdi data-prayer-time id={`prayer-summary-time-${model.prayer}`}>
+                    <span data-prayer-time-digits>{periodAt > 0 ? time.slice(0, periodAt) : time}</span>
+                    {periodAt > 0 && (
+                      <>
+                        {" "}
+                        <span className="home-prayer-period">{time.slice(periodAt + 1)}</span>
+                      </>
+                    )}
+                  </bdi>
+                  {recorded && (
+                    <span
+                      className="home-prayer-status-badge"
+                      data-status={recorded ? "recorded" : "next"}
+                      aria-hidden="true"
+                    >
+                      <span className="home-prayer-recorded" data-testid={`prayer-recorded-${model.prayer}`}>
+                        <CheckCircle2 size={16} aria-hidden="true" />
+                      </span>
                     </span>
+                  )}
+                  <span className="sr-only" id={statusId}>
+                    {statusLabel}
+                  </span>
+                </button>
+                {!model.isOpenable && (
+                  <span id={unavailable} className="sr-only">
+                    {t(language, "home.prayerUnavailable")}
                   </span>
                 )}
-                <span className="sr-only" id={statusId}>
-                  {statusLabel}
-                </span>
-              </button>
-              {!model.isOpenable && (
-                <span id={unavailable} className="sr-only">
-                  {t(language, "home.prayerUnavailable")}
-                </span>
-              )}
-            </article>
-          );
-        })}
-      </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
       {morningSchedule && (
         <div
           className={`home-morning-times ${glassClass}`}

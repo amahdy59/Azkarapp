@@ -117,5 +117,18 @@ for (const language of ["ar", "en"] as const) {
     await page.getByTestId("prayer-strip-classic").click();
     await page.goto("/#/home");
     await expect(strip).toHaveAttribute("data-prayer-strip-variant", "classic");
+    await page.goto("/#/settings");
+    await page.getByTestId("settings-sub-appearance").click();
+    const cardsToggle = page.getByRole("switch", {
+      name: language === "ar" ? "إظهار بطاقات الصلوات الخمس" : "Show the five prayer cards",
+    });
+    await expect(cardsToggle).toBeChecked();
+    await cardsToggle.click();
+    await expect(cardsToggle).not.toBeChecked();
+    await page.goto("/#/home");
+    await expect(page.getByTestId("home-prayer-interval")).toBeVisible();
+    await expect(page.getByTestId("home-all-prayers-row")).toHaveCount(0);
+    await page.reload();
+    await expect(page.getByTestId("home-all-prayers-row")).toHaveCount(0);
   });
 }

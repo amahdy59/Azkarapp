@@ -28,6 +28,12 @@ describe("Home prayer overview", () => {
     expect(container.querySelector("input")).toBeNull();
   });
 
+  it("can hide the five timetable cards while keeping the surrounding overview available", () => {
+    render(<HomePrayerOverview {...props} onOpen={vi.fn()} showPrayerCards={false} />);
+    expect(screen.queryByTestId("home-all-prayers-row")).toBeNull();
+    expect(screen.getByTestId("prayer-tracker-cards")).toBeInTheDocument();
+  });
+
   it("keeps selection and temporal state independent", () => {
     render(<HomePrayerOverview {...props} selectedPrayer="dhuhr" onOpen={vi.fn()} />);
     expect(screen.getByTestId("prayer-card-dhuhr")).toHaveAttribute("data-selected", "true");

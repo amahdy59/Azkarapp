@@ -49,6 +49,8 @@ export interface SettingsScreenProps {
   onWirdProgressStyleChange?: (value: WirdProgressStyle) => void;
   prayerStripVariant?: PrayerStripVariant;
   onPrayerStripVariantChange?: (value: PrayerStripVariant) => void;
+  showPrayerCards?: boolean;
+  onShowPrayerCardsChange?: (value: boolean) => void;
   paperTexture?: boolean;
   onPaperTextureChange?: (value: boolean) => void;
   masbahaAppearance?: MasbahaAppearance;
