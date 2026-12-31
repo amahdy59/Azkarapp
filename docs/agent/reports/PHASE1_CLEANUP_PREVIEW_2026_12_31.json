@@ -1,85 +1,25 @@
 {
   "release_cache_top": [
-    [
-      4687297970,
-      "cleanup-2026-12-30"
-    ],
-    [
-      279560503,
-      "browsers"
-    ],
-    [
-      251837495,
-      "ci-blobs"
-    ],
-    [
-      40526010,
-      "ci-evidence"
-    ],
-    [
-      26071726,
-      "19b2ea47"
-    ],
-    [
-      2669075,
-      "webkit-libs"
-    ],
-    [
-      196732,
-      "release.log"
-    ],
-    [
-      81450,
-      "release-launcher.log"
-    ],
-    [
-      81130,
-      "pre-push.log"
-    ],
-    [
-      71668,
-      "initial-browser.log"
-    ],
-    [
-      29395,
-      "affected-final.log"
-    ],
-    [
-      28471,
-      "affected-selection.log"
-    ],
-    [
-      18418,
-      "cross-browser.log"
-    ],
-    [
-      11238,
-      "__pycache__"
-    ],
-    [
-      7189,
-      "archive-browser.log"
-    ],
-    [
-      6611,
-      "watch-release.py"
-    ],
-    [
-      6062,
-      "diagnose-baseline.log"
-    ],
-    [
-      5136,
-      "worship-candidate.log"
-    ],
-    [
-      4391,
-      "trace-causes.log"
-    ],
-    [
-      4340,
-      "final-focused-browser.log"
-    ]
+    [4687297970, "cleanup-2026-12-30"],
+    [279560503, "browsers"],
+    [251837495, "ci-blobs"],
+    [40526010, "ci-evidence"],
+    [26071726, "19b2ea47"],
+    [2669075, "webkit-libs"],
+    [196732, "release.log"],
+    [81450, "release-launcher.log"],
+    [81130, "pre-push.log"],
+    [71668, "initial-browser.log"],
+    [29395, "affected-final.log"],
+    [28471, "affected-selection.log"],
+    [18418, "cross-browser.log"],
+    [11238, "__pycache__"],
+    [7189, "archive-browser.log"],
+    [6611, "watch-release.py"],
+    [6062, "diagnose-baseline.log"],
+    [5136, "worship-candidate.log"],
+    [4391, "trace-causes.log"],
+    [4340, "final-focused-browser.log"]
   ],
   "worktrees": [
     "worktree /home/ahmed-mahdy/Documents/wa-zaker",
