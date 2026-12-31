@@ -350,3 +350,7 @@ The focused books and references suite passed 160/160 cases in 20.3 minutes acro
 ### Phase 6 compact book chrome implementation update
 
 The single index opener now lives in the header toolbar. The footer retains navigation and progress with reduced vertical padding. The focused post-change rerun passed 48/48 cases in 20.6 minutes across Chromium, Firefox and WebKit. Remaining Phase 6 review covers shared book typography and repeated heading inventory.
+
+### Phase 6 typography and heading audit update
+
+The compact header now contains the single Contents & search opener. The footer contains navigation and progress only. The reader heading audit found no safe duplicate heading to remove. Existing user-scaled learning typography remains the owner of book text sizing. The post-change suite passed 48/48, final lint passed and browser test types passed.
