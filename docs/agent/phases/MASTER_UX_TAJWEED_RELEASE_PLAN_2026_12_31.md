@@ -342,3 +342,7 @@ The focused Masbaha suite passed 76 cases across Chromium, Firefox and WebKit. C
 ### Phase 5 local baseline audit update
 
 The focused audio and Mushaf suite passed 139 cases across Chromium, Firefox and WebKit. Existing page geometry, playback continuity, overlay hiding, focus, controller placement and enlarged-text behavior remain stable. The immersive controller redesign remains a separate implementation step with its own measured geometry and tests.
+
+### Phase 6 books and references audit update
+
+The focused books and references suite passed 160/160 cases in 20.3 minutes across Chromium, Firefox and WebKit. It covered responsive reflow, index geometry, scroll stability, exact source pages, source-pill URLs and new-tab descriptions, offline source reading, Reader Benefits, Benefits tabs and sharing. The compact flush-edge book-chrome redesign, toolbar index move, consistent book type scale and duplicate-heading review remain separate implementation work.
