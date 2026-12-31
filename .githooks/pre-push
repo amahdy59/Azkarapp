@@ -66,7 +66,7 @@ if ! node scripts/quality-receipt.mjs; then
   "$PNPM" check
 fi
 "$PNPM" test:e2e:fast
-printf '%s\n' "$push_updates" | node scripts/run-affected-browser-tests.mjs --pre-push
+printf '%s\n' "$push_updates" | E2E_SKIP_CORE=1 node scripts/run-affected-browser-tests.mjs --pre-push
 "$PNPM" build:pages
 printf '%s\n' "$push_updates" | node scripts/run-affected-browser-tests.mjs --verify-main-push
 

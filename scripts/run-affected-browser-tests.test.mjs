@@ -4,6 +4,7 @@ import {
   mainPushRange,
   pullRequestDiff,
   pullRequestFilters,
+  withoutCoreSmoke,
   verifyMainPushCheckout,
 } from "./run-affected-browser-tests.mjs";
 
@@ -44,6 +45,19 @@ test("deduplicates exact changed specs and reuses the existing feature suites", 
   expect(selects(selection, "e2e/worship-mobile-guide.spec.ts")).toBe(true);
   expect(selects(selection, "e2e/home-prayer-overview.spec.ts")).toBe(false);
   expect(selects(selection, "e2e/baseline-capture.spec.ts")).toBe(false);
+});
+
+test("removes core smoke suites from the second local run", () => {
+  const selection = affectedBrowserSelection(["src/app/App.tsx"]);
+  const deduplicated = withoutCoreSmoke(selection);
+  for (const spec of [
+    "e2e/settings-experience.spec.ts",
+    "e2e/navigation.spec.ts",
+    "e2e/legal-pages.spec.ts",
+    "e2e/offline-core.spec.ts",
+  ])
+    expect(selects(deduplicated, spec)).toBe(false);
+  expect(selects(deduplicated, "e2e/accessibility.spec.ts")).toBe(true);
 });
 
 test("falls back to a removed spec's owning feature and covers shared changes with representative smoke", () => {

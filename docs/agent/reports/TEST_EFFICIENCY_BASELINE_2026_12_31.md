@@ -27,3 +27,7 @@ The saved release timing report is at /home/ahmed-mahdy/.cache/wa-zaker-browser-
 ## Step 1A completed
 
 The quality runner now executes the bundle budget and CSS utility checks as soon as the successful build worker finishes. The runner-owned test suite passed 11 tests, lint passed and formatting passed. Failed builds still skip dependent budget checks while independent stages continue. The remaining Phase 1 work covers inventory overlap, build reuse, flake diagnosis, shard timing and cleanup previews.
+
+## Step 1B completed
+
+The current inventory showed 28 overlaps between the 28-case core smoke run and the affected local run. The affected runner now exports `withoutCoreSmoke`, and the pre-push affected invocation enables `E2E_SKIP_CORE=1`. The core run remains unchanged. Selection tests passed 12 tests, lint passed and formatting passed. CI and pull-request selection behavior remains unchanged.

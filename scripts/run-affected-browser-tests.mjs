@@ -49,6 +49,13 @@ const SHARED_SPECS = [
   "e2e/runtime-reliability.spec.ts",
 ];
 
+export const CORE_SMOKE_SPECS = [
+  "e2e/settings-experience.spec.ts",
+  "e2e/navigation.spec.ts",
+  "e2e/legal-pages.spec.ts",
+  "e2e/offline-core.spec.ts",
+];
+
 const exactSpec = (file) => `${RegExp.escape(file)}$`;
 const normalSpec = /^e2e\/(?!\.)(?:[^/]+\/)*[^/]+\.spec\.ts$/;
 const ignoredSpec =
@@ -90,6 +97,15 @@ export function affectedBrowserSelection(files, specExists = existsSync) {
     for (const pattern of featureBrowserArguments(feature).slice(1)) filters.add(pattern);
   }
   return { filters: [...filters], features: [...features].sort(), shared: [...shared].sort() };
+}
+
+/** Remove cases already executed by the local core smoke command. */
+export function withoutCoreSmoke(selection) {
+  const core = new Set(CORE_SMOKE_SPECS);
+  return {
+    ...selection,
+    filters: selection.filters.filter((filter) => ![...core].some((file) => new RegExp(filter).test(file))),
+  };
 }
 
 // Unknown and shared inputs keep the complete default schedule.
@@ -170,7 +186,8 @@ function run(args) {
     "--",
   ]);
   const untracked = push ? "" : git(["ls-files", "--others", "--exclude-standard", "-z"]);
-  const selection = affectedBrowserSelection(new Set((changed + untracked).split("\0").filter(Boolean)));
+  const selected = affectedBrowserSelection(new Set((changed + untracked).split("\0").filter(Boolean)));
+  const selection = process.env.E2E_SKIP_CORE === "1" ? withoutCoreSmoke(selected) : selected;
   if (!selection.filters.length) {
     console.log("No affected local browser suites selected.");
     return 0;
