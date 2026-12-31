@@ -5,15 +5,14 @@ import { QuranWordQuizChoices, quranWordChoiceLabel } from "../components/QuranW
 import { QuranWordQuizContext } from "../components/QuranWordQuizContext";
 import { BookOpen } from "../components/icons";
 import { QURAN_WORD_MEANING_SOURCE } from "../content/quranWordMeanings";
-import { getDailyQuranWordQuestion, QURAN_WORD_QUIZ_DECK } from "../content/quranWordQuiz";
+import { getDailyQuranWordQuestions, QURAN_WORD_DAILY_QUESTION_COUNT } from "../content/quranWordQuiz";
 import { getSurahDisplayName } from "../content/surahInfo";
 import { formatNumerals } from "../formatting";
 import { t } from "../i18n";
 import {
-  getQuranWordAnswerSnapshot,
-  readQuranWordAnswer,
+  getQuranWordQuizSessionSnapshot,
+  readQuranWordAnswers,
   subscribeQuranWordAnswers,
-  type QuranWordAnswer,
   submitQuranWordAnswer,
 } from "../learning/quranWordQuizStore";
 import type { AppLanguage } from "../types";
@@ -32,7 +31,7 @@ export function HomeQuranWordQuiz({
 }) {
   const id = useId();
   const [selected, setSelected] = useState<number>();
-  const [questionOffset, setQuestionOffset] = useState(0);
+  const [questionIndex, setQuestionIndex] = useState(0);
   const [showNextQuestion, setShowNextQuestion] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [pending, setPending] = useState(false);
@@ -41,18 +40,15 @@ export function HomeQuranWordQuiz({
   const focusResult = useRef(false);
   const snapshot = useSyncExternalStore(
     subscribeQuranWordAnswers,
-    () => getQuranWordAnswerSnapshot(day),
+    () => getQuranWordQuizSessionSnapshot(day),
     () => "",
   );
-  const answer = useMemo(() => (snapshot ? (JSON.parse(snapshot) as QuranWordAnswer) : undefined), [snapshot]);
-  const daily = getDailyQuranWordQuestion(day);
-  const activeAnswer = showNextQuestion ? undefined : answer;
-  const question =
-    QURAN_WORD_QUIZ_DECK.find(({ verseKey }) => verseKey === activeAnswer?.verseKey) ??
-    QURAN_WORD_QUIZ_DECK[
-      (QURAN_WORD_QUIZ_DECK.indexOf(daily.question) + questionOffset) % QURAN_WORD_QUIZ_DECK.length
-    ]!;
-  const choices = [0, 1, 2].map((choice) => (choice + questionOffset) % 3);
+  const session = useMemo(() => (snapshot ? JSON.parse(snapshot) : undefined), [snapshot]);
+  const answers = session?.answers ?? [];
+  const daily = getDailyQuranWordQuestions(day)[questionIndex]!;
+  const question = daily.question;
+  const choices = daily.choices;
+  const answer = answers[questionIndex];
   const [surah, ayah] = question.verseKey.split(":");
   const [promptStart, promptEnd] = t(language, "wordQuiz.prompt", { word: "{word}" }).split("{word}");
   const reference = t(language, "wordQuiz.reference", {
@@ -73,8 +69,8 @@ export function HomeQuranWordQuiz({
     focusResult.current = true;
     setExpanded(true);
     try {
-      await submitQuranWordAnswer(day, question.verseKey, selected, showNextQuestion);
-      if (!readQuranWordAnswer(day)) {
+      await submitQuranWordAnswer(day, question.verseKey, selected, showNextQuestion, questionIndex);
+      if (!readQuranWordAnswers(day)[questionIndex]) {
         focusResult.current = false;
         setShowSaveError(true);
       } else if (selected === 0) {
@@ -105,6 +101,12 @@ export function HomeQuranWordQuiz({
           </span>
           {t(language, "wordQuiz.title")}
         </h2>
+        <p className="text-xs text-muted-foreground" aria-live="polite">
+          {t(language, "wordQuiz.progress", {
+            current: formatNumerals(questionIndex + 1, language),
+            total: formatNumerals(QURAN_WORD_DAILY_QUESTION_COUNT, language),
+          })}
+        </p>
         {!answer && (
           <p id={`${id}-reference`} className="text-xs leading-relaxed">
             {reference}
@@ -173,7 +175,8 @@ export function HomeQuranWordQuiz({
               disabled={pending}
               onClick={() => {
                 setSelected(undefined);
-                setQuestionOffset((value) => (value + 1) % QURAN_WORD_QUIZ_DECK.length);
+                setQuestionIndex((value) => Math.min(value + 1, QURAN_WORD_DAILY_QUESTION_COUNT - 1));
+                setShowNextQuestion(true);
               }}
               aria-label={t(language, "wordQuiz.refresh")}
             >
@@ -243,8 +246,10 @@ export function HomeQuranWordQuiz({
               onClick={() => {
                 setSelected(undefined);
                 setExpanded(false);
-                setShowNextQuestion(true);
-                setQuestionOffset((value) => (value + 1) % QURAN_WORD_QUIZ_DECK.length);
+                if (questionIndex < QURAN_WORD_DAILY_QUESTION_COUNT - 1) {
+                  setQuestionIndex((value) => value + 1);
+                  setShowNextQuestion(true);
+                }
               }}
             >
               {t(language, "wordQuiz.nextQuestion")}

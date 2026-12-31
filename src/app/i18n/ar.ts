@@ -17,6 +17,7 @@ const ar = {
     questionChanged: "تغيّر سؤال اليوم. حاول مرة أخرى.",
     refresh: "عرض سؤال آخر",
     nextQuestion: "جرّب سؤالًا آخر",
+    progress: "السؤال {current} من {total}",
   },
   mushafDestinations: {
     juzAmma: "جزء عمّ",

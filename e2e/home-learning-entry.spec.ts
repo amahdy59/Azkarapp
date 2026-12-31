@@ -225,6 +225,29 @@ test("Home word quiz fits enlarged Arabic text and explains a correct answer off
   await expect(quiz.getByTestId("word-quiz-question")).not.toHaveText("ما معنى غَاسِقٍ في هذه الآية؟");
 });
 
+test("Home word quiz advances through seven reviewed questions and persists the session", async ({ page }) => {
+  await setupHomeBooks(page, "en", { width: 390, scale: 1, material: "solid", saved: false });
+  await page.clock.setFixedTime(new Date("2026-12-27T12:00:00Z"));
+  await page.goto("/#/home");
+  const quiz = page.getByTestId("home-quran-word-quiz");
+  await quiz.scrollIntoViewIfNeeded();
+  await expect(quiz.getByText("Question 1 of 7")).toBeVisible();
+  for (const index of [0, 1]) {
+    await quiz.getByRole("radio").first().check();
+    await quiz.getByRole("button", { name: "Check my answer" }).click();
+    await expect(quiz.getByRole("button", { name: "Hide answer" })).toBeVisible();
+    await expect(quiz.getByText(`Question ${index + 1} of 7`)).toBeVisible();
+    if (index === 0) {
+      await quiz.getByRole("button", { name: "Try another question" }).click();
+      await expect(quiz.getByRole("radio")).toHaveCount(3);
+    }
+  }
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("azkarapp.quran-word-quiz.v1:2026-12-27")!));
+  expect(stored.version).toBe(2);
+  expect(stored.answers).toHaveLength(2);
+  expect(new Set(stored.answers.map((answer: { verseKey: string }) => answer.verseKey)).size).toBe(2);
+});
+
 async function expectQuizPromptFits(page: Page) {
   for (const id of ["word-quiz-question", "word-quiz-ayah-context"]) {
     await expect
