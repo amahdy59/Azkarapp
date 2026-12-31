@@ -25,4 +25,8 @@ Verify the locally assembled responsive, prayer, books, references, Tajweed and 
 
 ## Remaining release work
 
-The code and documentation remain local on `codex/local-test-efficiency`. No push, deployment, production smoke run or release-note rewrite occurred. Manual physical-device and assistive-technology acceptance remains required for final release evidence. The seven-question quiz expansion and any Tajweed visual refinement remain bounded implementation phases rather than silently changing content or persistence during this gate.
+The code and documentation remain local on `codex/local-test-efficiency`. No push, deployment, production smoke run or release-note rewrite occurred. Manual physical-device and assistive-technology acceptance remains required for final release evidence. The seven-question quiz expansion and Tajweed visual refinement are implemented locally, with the remaining publication blocker recorded below.
+
+## Post-implementation gate note
+
+After the seven-question and Tajweed changes, a fresh `pnpm check` passed every stage except the fixed default-build total-output budget. The current feature tree measured 13,894,801 bytes against the 13,893,632-byte ceiling. The pre-feature local commit `f9debe3c` measured 13,894,720 bytes against the same ceiling, so the overage predates this feature and grew by 81 bytes. No ceiling or baseline was raised. The Pages-mode build still passed its bundle budget, and production audit reported no known vulnerabilities.
