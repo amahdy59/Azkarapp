@@ -327,9 +327,9 @@ The owner requires completing all phases and testing after each phase before rel
 | 6 — Books and source hierarchy       | Compact chrome and heading audit complete            | Final manual acceptance of compact reader chrome                                                 |
 | 7 — Tajweed                          | Audit complete, 108 browser and 35 unit tests passed | Keep any visual refinement separate from the verified source, offline and accessibility baseline |
 | 8 — Learning questions and benefits  | Audit complete, 91 browser and 55 unit tests passed  | Seven-question implementation needs a versioned answer contract and content-review decision      |
-| 9 — Integrated release               | Held until preceding phases complete                 | Final full gates, owner release direction, CI, deployment and production smoke                   |
+| 9 — Integrated release               | Local gate complete, publication held                | Manual acceptance, owner release direction, CI, deployment and production smoke                  |
 
-Current candidate local commits include the phase-scoped audit and compact-chrome commits through `4f3c5c14`. The complete non-browser quality gate and 28 browser smoke tests passed. The remote baseline remains 19b2ea47.
+Current candidate local commits include the phase-scoped audit and compact-chrome commits through `15200218`. The complete non-browser quality gate and 28 browser smoke tests passed. The remote baseline remains 19b2ea47.
 
 ### Phase 3 local audit update
 
