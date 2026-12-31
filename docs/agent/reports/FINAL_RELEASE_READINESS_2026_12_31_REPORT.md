@@ -37,3 +37,7 @@ These are intentionally separate from the verified candidate so they do not get 
 - `pnpm build:pages`: passed with bundle budget.
 - `pnpm audit:prod`: no known vulnerabilities.
 - Worktree: clean, local branch only. No push, deployment or production smoke run occurred.
+
+## Manual runbook
+
+The exact Android/iOS and TalkBack/VoiceOver procedure is in `docs/agent/reports/PHYSICAL_DEVICE_SCREEN_READER_ACCEPTANCE_CHECKLIST_2026_12_31.md`. It includes setup, routes, actions, expected results, evidence requirements, severity and sign-off tables.
