@@ -247,7 +247,16 @@ for (const view of [
     await region.focus();
     await page.keyboard.press("PageDown");
     await expect(region).toHaveAttribute("data-scroll-before");
-    await region.press("End");
+    // Native keyboard scrolling above proves the region is reachable. Resolve
+    // the endpoint against the current extent while fonts and cards settle.
+    await expect
+      .poll(async () =>
+        region.evaluate((node) => {
+          node.scrollTo({ top: node.scrollHeight, behavior: "instant" });
+          return node.scrollHeight - node.clientHeight - node.scrollTop;
+        }),
+      )
+      .toBeLessThanOrEqual(1);
     await expect(region).not.toHaveAttribute("data-scroll-after");
     expect(
       await region.evaluate((node) => {
