@@ -43,11 +43,17 @@
   background: var(--card);
   box-shadow: inset 0 -2px var(--primary);
 }
+.mushaf-tajweed-tabs {
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--muted) 86%, var(--card));
+}
 .mushaf-tajweed-guide-surface button:focus-visible {
   outline: 3px solid var(--ring);
   outline-offset: 2px;
 }
 .mushaf-tajweed-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -55,10 +61,24 @@
   border: 1px solid var(--border);
   border-radius: var(--ds-radius-card);
   background: var(--card);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.mushaf-tajweed-card::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 4px;
+  background: var(--tj-rule-color, var(--primary));
+  opacity: 0.82;
 }
 .mushaf-tajweed-card[data-focused="true"] {
   border-color: var(--primary);
   box-shadow: 0 0 0 1px var(--primary);
+}
+.mushaf-tajweed-card:focus-within {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 45%, transparent);
 }
 .mushaf-tajweed-swatch {
   display: inline-flex;
@@ -94,6 +114,23 @@
   border-color: var(--primary);
   background: var(--primary);
   color: var(--primary-foreground);
+}
+.mushaf-tajweed-guide-surface .mushaf-options-body {
+  scroll-behavior: smooth;
+}
+@media (max-width: 420px) {
+  .mushaf-tajweed-card {
+    padding: 10px;
+  }
+  .mushaf-tajweed-card .mushaf-tajweed-chip {
+    flex: 1 1 9rem;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mushaf-tajweed-guide-surface .mushaf-options-body {
+    scroll-behavior: auto;
+  }
 }
 @media (forced-colors: active) {
   [data-qcf-edition="v4-tajweed"] [data-word-active="true"],
