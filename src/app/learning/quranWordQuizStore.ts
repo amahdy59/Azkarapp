@@ -19,7 +19,6 @@ export interface QuranWordQuizSession {
   answers: Array<QuranWordAnswer | null>;
 }
 
-const transientAnswers = new Map<string, QuranWordAnswer>();
 const transientSessions = new Map<string, QuranWordQuizSession>();
 let privacyGeneration = 0;
 
@@ -69,15 +68,10 @@ function parseSession(raw: string | null): QuranWordQuizSession | undefined {
 function readQuizSession(day: string): QuranWordQuizSession | undefined {
   try {
     return (
-      parseSession(window.localStorage.getItem(QURAN_WORD_QUIZ_STORAGE_PREFIX + day)) ??
-      transientSessions.get(day) ??
-      (transientAnswers.has(day) ? { version: 2, answers: [transientAnswers.get(day)!] } : undefined)
+      parseSession(window.localStorage.getItem(QURAN_WORD_QUIZ_STORAGE_PREFIX + day)) ?? transientSessions.get(day)
     );
   } catch {
-    return (
-      transientSessions.get(day) ??
-      (transientAnswers.has(day) ? { version: 2, answers: [transientAnswers.get(day)!] } : undefined)
-    );
+    return transientSessions.get(day);
   }
 }
 
@@ -101,7 +95,6 @@ export function readQuranWordReviewExposures() {
     if (wordId) exposures.set(`${day}:${answer.verseKey}`, { wordId, day, answeredAt: answer.answeredAt });
   }
 
-  for (const [day, answer] of transientAnswers) add(day, answer);
   for (const [day, session] of transientSessions) for (const answer of session.answers) add(day, answer ?? undefined);
   try {
     for (let index = 0; index < window.localStorage.length; index += 1) {
@@ -154,7 +147,6 @@ export function subscribeQuranWordAnswers(listener: () => void) {
 if (typeof window !== "undefined") {
   window.addEventListener("azkar-private-data-cleared", () => {
     privacyGeneration += 1;
-    transientAnswers.clear();
     transientSessions.clear();
     queueMicrotask(() => window.dispatchEvent(new Event(CHANGE_EVENT)));
   });
@@ -192,11 +184,9 @@ export async function submitQuranWordAnswer(
         key,
         questionIndex === 0 && answers.length === 1 ? JSON.stringify(answer) : JSON.stringify(session),
       );
-      transientAnswers.delete(day);
       transientSessions.delete(day);
     } catch {
-      if (questionIndex === 0 && answers.length === 1) transientAnswers.set(day, answer);
-      else transientSessions.set(day, session);
+      transientSessions.set(day, session);
     }
     window.dispatchEvent(new Event(CHANGE_EVENT));
   };
