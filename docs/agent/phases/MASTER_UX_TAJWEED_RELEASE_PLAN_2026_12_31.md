@@ -338,3 +338,7 @@ The focused Qiblah audit passed 95 cases across Chromium, Firefox and WebKit. Th
 ### Phase 4 local baseline audit update
 
 The focused Masbaha suite passed 76 cases across Chromium, Firefox and WebKit. Current counting, appearance, settings, focus, touch, enlarged text and accessibility fallback behavior remain stable. The composition redesign remains a separate implementation step with its own tests.
+
+### Phase 5 local baseline audit update
+
+The focused audio and Mushaf suite passed 139 cases across Chromium, Firefox and WebKit. Existing page geometry, playback continuity, overlay hiding, focus, controller placement and enlarged-text behavior remain stable. The immersive controller redesign remains a separate implementation step with its own measured geometry and tests.
