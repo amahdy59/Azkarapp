@@ -146,3 +146,7 @@ The interrupted suite preserved 221 completed cases. Playwright verified the rem
 ### Source-reference verification completed
 
 All 13 corrected book-source-notes browser cases passed in 6.6 minutes. They verify exact source-page corrections, source identities, destinations, external-link attributes, accessible new-tab descriptions, responsive layouts and offline behavior. The eight failures in the interrupted-snapshot continuation retain their original traces and are resolved by this complete targeted rerun. The broader local affected suite continues; publication remains held.
+
+### Desktop date-rail verification completed
+
+The continuation exposed an old desktop HH:MM:SS accessible-name assertion. The approved desktop row uses localized minute units and a prayer-context label. The desktop assertion now checks the exact fixed-time duration and Jumu‘ah identity while the phone and tablet assertions retain their existing formats. All four date-rail cases passed in 2.5 minutes, including 320px enlarged text, phone, tablet and desktop. The broad local continuation remains active, and publication remains held.
