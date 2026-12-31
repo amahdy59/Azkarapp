@@ -62,7 +62,7 @@ for (const variant of variants) {
       "aria-pressed",
       "true",
     );
-    const contents = reader.locator("footer .learn-contents-toggle");
+    const contents = reader.locator("header .learn-contents-toggle");
     const before = await region.evaluate((element) => element.scrollTop);
     await contents.click();
     const dialog = page.getByRole("dialog");
@@ -186,7 +186,7 @@ for (const language of ["ar", "en"] as const) {
     await page.evaluate(() => {
       document.documentElement.style.fontSize = "200%";
     });
-    const opener = page.locator("footer .learn-contents-toggle");
+    const opener = page.locator("header .learn-contents-toggle");
     await opener.focus();
     await page.keyboard.press("Enter");
     const panel = page.getByRole("dialog");

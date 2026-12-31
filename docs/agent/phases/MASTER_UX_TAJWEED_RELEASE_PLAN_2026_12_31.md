@@ -346,3 +346,7 @@ The focused audio and Mushaf suite passed 139 cases across Chromium, Firefox and
 ### Phase 6 books and references audit update
 
 The focused books and references suite passed 160/160 cases in 20.3 minutes across Chromium, Firefox and WebKit. It covered responsive reflow, index geometry, scroll stability, exact source pages, source-pill URLs and new-tab descriptions, offline source reading, Reader Benefits, Benefits tabs and sharing. The compact flush-edge book-chrome redesign, toolbar index move, consistent book type scale and duplicate-heading review remain separate implementation work.
+
+### Phase 6 compact book chrome implementation update
+
+The single index opener now lives in the header toolbar. The footer retains navigation and progress with reduced vertical padding. The focused post-change rerun passed 48/48 cases in 20.6 minutes across Chromium, Firefox and WebKit. Remaining Phase 6 review covers shared book typography and repeated heading inventory.

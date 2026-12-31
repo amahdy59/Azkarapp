@@ -785,6 +785,10 @@ function AvailableLearningReader({
         onBack={onBack}
         onBookmark={bookmark}
         onOptions={(opener) => openPanel("options", opener)}
+        contentsReady={Boolean(pack)}
+        contentsExpanded={panel === "contents"}
+        contentsButtonRef={contentsOpener}
+        onContentsToggle={(opener) => openPanel("contents", opener)}
       />
 
       <div className="learn-reading-layout">
@@ -1075,13 +1079,6 @@ function AvailableLearningReader({
 
           {unit && pack && pagePlan && (
             <footer className="learn-reader-footer">
-              <LearningContentsToggle
-                language={language}
-                ready={Boolean(pack)}
-                expanded={panel === "contents"}
-                buttonRef={contentsOpener}
-                onToggle={(opener) => openPanel("contents", opener)}
-              />
               <nav aria-label={learningT(language, "title")} className="learn-reader-navigation">
                 <Button
                   variant="outline"

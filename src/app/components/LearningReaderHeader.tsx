@@ -4,6 +4,8 @@ import { Button } from "./ui/button";
 import { learningT } from "../i18n/learning";
 import type { AppLanguage } from "../types";
 import type { LearningLanguage } from "../learning/types";
+import type { Ref } from "react";
+import { LearningContentsToggle } from "./LearningContentsToggle";
 
 export function LearningReaderHeader({
   language,
@@ -14,6 +16,10 @@ export function LearningReaderHeader({
   onBack,
   onBookmark,
   onOptions,
+  contentsReady,
+  contentsExpanded,
+  contentsButtonRef,
+  onContentsToggle,
 }: {
   language: AppLanguage;
   bookLanguage: LearningLanguage;
@@ -23,6 +29,10 @@ export function LearningReaderHeader({
   onBack: () => void;
   onBookmark: () => void;
   onOptions: (opener: HTMLButtonElement) => void;
+  contentsReady?: boolean;
+  contentsExpanded?: boolean;
+  contentsButtonRef?: Ref<HTMLButtonElement>;
+  onContentsToggle?: (opener: HTMLButtonElement) => void;
 }) {
   return (
     <ReadingHeaderSurface className="learn-reader-chrome-surface">
@@ -36,6 +46,15 @@ export function LearningReaderHeader({
           </h1>
         </div>
         <div className="learn-reader-header-tools">
+          {onContentsToggle && (
+            <LearningContentsToggle
+              language={language}
+              ready={contentsReady ?? false}
+              expanded={contentsExpanded}
+              buttonRef={contentsButtonRef}
+              onToggle={onContentsToggle}
+            />
+          )}
           <Button
             variant="ghost"
             size="icon"

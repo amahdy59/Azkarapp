@@ -576,7 +576,7 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
-  padding: 6px max(12px, var(--app-safe-area-right)) max(8px, var(--chrome-safe-bottom))
+  padding: 2px max(12px, var(--app-safe-area-right)) max(4px, var(--chrome-safe-bottom))
     max(12px, var(--app-safe-area-left));
   background: var(--reading-canvas);
 }
@@ -2027,6 +2027,22 @@ mark[data-active-match="true"] {
   flex: 0 0 45px;
   border-radius: 0.875rem;
 }
+.learn-reader-header-tools .learn-contents-toggle {
+  flex: 0 0 45px;
+  min-inline-size: 45px;
+  min-block-size: 45px;
+  padding: 0;
+  border-radius: 0.875rem;
+  overflow: hidden;
+}
+.learn-reader-header-tools .learn-contents-toggle > span {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .learn-reader-dock-center {
   min-inline-size: 0;
   inline-size: min(100%, 30rem);
@@ -2037,17 +2053,6 @@ mark[data-active-match="true"] {
 }
 .learn-reader-dock-center .learn-reader-progress-track {
   block-size: 4px;
-}
-.learn-reader-footer > .learn-contents-toggle {
-  min-block-size: 45px;
-  block-size: auto;
-  gap: 10px;
-  padding: 6px 16px;
-  border: 1px solid var(--border-control);
-  border-radius: 100vmax;
-  background: var(--card);
-  color: var(--foreground);
-  white-space: normal;
 }
 .learn-contents-toggle svg {
   inline-size: 18px;
@@ -2597,14 +2602,6 @@ details[open] > summary .learn-disclosure-chevron {
   block-size: auto;
   min-block-size: 44px;
   overflow-wrap: anywhere;
-}
-.learn-reader-footer > .learn-contents-toggle {
-  background: transparent;
-  border-color: transparent;
-  font-size: var(--learning-support);
-}
-.learn-reader-footer > .learn-contents-toggle:hover {
-  background: var(--muted);
 }
 .learn-reading-section-context + .learn-prose > .learn-page-boundary {
   margin-block: 0 0.5rem;
