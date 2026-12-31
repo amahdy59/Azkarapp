@@ -134,3 +134,11 @@ The complete suite ran 4,654 tests, with 4,653 passing and one presentation asse
 ### Release audit repair
 
 The first push attempt stopped before quality checks on two high-severity advisories in ws 8.23.0, reached through Supabase Realtime. A narrow override selects ws 8.23.4, released on 18 December 2026 and outside the seven-day quarantine. Frozen installation succeeded and pnpm audit:prod reported no known vulnerabilities. The interface commit remains local until the tracked gates and exact-commit CI succeed.
+
+### Owner hold and current verification status
+
+The owner holds publication until all phases are implemented and tested. The push process was terminated and remote main was confirmed at 19b2ea47. The complete quality gate passed in 654.5 seconds and all 28 smoke cases passed. The broader affected suite had already completed roughly 200 cases. Exact completed and remaining inventories preserve that evidence while the remaining cases continue locally. Release steps remain held through Phase 9.
+
+### Local continuation inventory and source-link correction
+
+The interrupted suite preserved 221 completed cases. Playwright verified the remaining list contains exactly 1,350 cases, completing the original 1,571-case inventory. The continuation runs locally with no push parent. Source-note browser cases exposed an outdated accessible-name expectation. Updated assertions retain exact source-name and URL checks and additionally verify target, relationship attributes and the accessible new-tab description. These corrected cases require a targeted rerun before closing Phase 2.

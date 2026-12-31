@@ -6515,3 +6515,7 @@ The owner approves exact exceptions for `tar@8.2.2`, `minimatch@11.0.25`, and th
 ## 2026-12-31 — Classic phone default and a single desktop prayer row
 
 The owner reviewed Phase 0 and selected Classic as the phone default. Refined remains a saved device-local option. The latest desktop instruction places the prayer icon, prayer name, scheduled time, remaining duration and disclosure in one row. Show the name once with its time beside it, and allow recovery at enlarged text. The follow-up reduces the desktop decorative glyph to 20px inside a 32px frame at default text size. Keep the timer's full localized accessible name. Phase 2 covers shared responsive cards, Benefits tabs, citations and scroll edges. [Approved scope](phases/RESPONSIVE_FOUNDATIONS_2026_12_31.md)
+
+## 2026-12-31 — Complete all phases locally before publication
+
+The owner explicitly holds every push and deployment until all roadmap phases and their individual verification are complete. This supersedes autonomous release timing for this improvement round. Continue local implementation, phase-scoped commits, tests and evidence. Give a short progress report after each completed step. Run integrated release verification at the end, then follow the owner's release direction. The in-progress push was stopped and origin/main was verified at 19b2ea47. Preserve completed browser cases and run the remainder as a local test command without a publishing parent process.

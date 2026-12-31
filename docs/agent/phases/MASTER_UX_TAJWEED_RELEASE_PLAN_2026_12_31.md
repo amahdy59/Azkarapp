@@ -1,6 +1,6 @@
 # Wa-Zaker responsive UX, Tajweed, and release master plan
 
-**Status:** Phase 2 implementation in progress, 31 December 2026  
+**Status:** Phase 2 verification in progress. All-phase local publication hold, 31 December 2026
 **Scope:** Consolidate the owner’s screenshots, pasted prayer proposal, full-screen Qur’an player brief, Tajweed concerns, and release recommendations into one phased delivery plan.  
 **Implementation status:** The owner approved the reversible Phase 0 scaffold and Phase 2 foundations. Classic is the phone default following review. The latest desktop instruction uses one row for icon, prayer name, scheduled time, remaining duration and disclosure.  
 **Release baseline:** `19b2ea47` is reported live on `wa-zaker.com`, with 16 browser shards, Arabic and English production smoke checks, and no CI failures. Preserve that commit as the comparison baseline while planning the next candidate.
@@ -311,3 +311,22 @@ Every implementation phase should use the repository phase-report template and r
 - Recommended next phase
 
 The plan deliberately keeps visual concepts separate from production screenshots. Generated concepts communicate layout direction. Only candidate-build screenshots and measured behavior can close an acceptance gate.
+
+## Current phase ledger and publication gate
+
+The owner requires completing all phases and testing after each phase before releasing this round. Pushes and deployments are held. Local commits may preserve coherent steps. Report completed work, current work, tests and remaining phases after each small phase.
+
+| Phase                                | Current status                                  | Remaining work                                                                                              |
+| ------------------------------------ | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 0 — Baseline and reversible scaffold | Implemented and focused checks passed           | Preserve comparison evidence                                                                                |
+| 1 — Test efficiency and hygiene      | Pending                                         | Inspect current CI and historical timing, improve feedback and deduplicate local inventory, preview cleanup |
+| 2 — Responsive cards and scrolling   | Implemented, verification in progress           | Complete affected browser inventory and resolve failures                                                    |
+| 3 — Prayer and Qiblah                | Desktop row and Classic default implemented     | Complete calm unavailable-state audit and responsive acceptance                                             |
+| 4 — Masbaha                          | Pending                                         | Stable ring composition and tests                                                                           |
+| 5 — Full-screen Quran audio          | Pending                                         | Overlays, measured unobstructed reading area and tests                                                      |
+| 6 — Books and source hierarchy       | Source pills and Daily Hadith entry implemented | Compact chrome, index, duplicate-heading audit and typography tests                                         |
+| 7 — Tajweed                          | Pending                                         | Source, interaction, visual, accessibility, offline and performance analysis                                |
+| 8 — Learning questions and benefits  | Pending                                         | Seven-question completion decision, source review and tests                                                 |
+| 9 — Integrated release               | Held until preceding phases complete            | Final full gates, owner release direction, CI, deployment and production smoke                              |
+
+Current candidate local commits are 8ef7c90f and b88e5b25. The complete non-browser quality gate and 28 browser smoke tests passed. The interrupted affected suite is recorded by exact completed and remaining case lists in the local release evidence. The remote baseline remains 19b2ea47.

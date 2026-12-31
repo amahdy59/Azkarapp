@@ -25,6 +25,10 @@ Masbaha composition, immersive audio, broader book chrome, Tajweed and religious
 
 Phase 2 implementation is complete and verification is in progress. The desktop icon refinement is complete. The Benefits enlarged-text correction is complete and passed 12 development-browser checks across Chromium, Firefox and WebKit. The corrected browser test uses native End scrolling for WebKit and checks that Arabic words stay intact.
 
-The 46-case production-build feature suite passed. Remaining acceptance work includes the complete quality gate, the tracked pre-push gate, exact-commit CI, Cloudflare deployment and production smoke verification. Interrupted runs are recorded separately and never count as successful full suites.
+The 46-case production-build feature suite passed. The complete quality gate and 28 smoke cases passed. Remaining Phase 2 acceptance work covers the affected browser suite and any resulting corrections. Integrated release gates, CI, deployment and production smoke belong to Phase 9 under the owner’s publication hold. Interrupted runs are recorded separately and never count as successful full suites.
 
 [Current phase report](../reports/RESPONSIVE_FOUNDATIONS_2026_12_31_REPORT.md)
+
+## Owner publication hold
+
+All pushes and deployments are held until the roadmap phases and phase-level tests are complete. Current work is local verification. The complete quality gate and 28 browser smoke cases passed. The attached push was cancelled to enforce the hold. Remaining affected cases run locally with preserved completed-case evidence. Phase 2 completion leads to the next local roadmap phase, with integrated release deferred to Phase 9.
