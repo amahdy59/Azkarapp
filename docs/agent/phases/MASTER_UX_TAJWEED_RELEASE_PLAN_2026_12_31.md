@@ -316,20 +316,20 @@ The plan deliberately keeps visual concepts separate from production screenshots
 
 The owner requires completing all phases and testing after each phase before releasing this round. Pushes and deployments are held. Local commits may preserve coherent steps. Report completed work, current work, tests and remaining phases after each small phase.
 
-| Phase                                | Current status                                                       | Remaining work                                                                  |
-| ------------------------------------ | -------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 0 — Baseline and reversible scaffold | Implemented and focused checks passed                                | Preserve comparison evidence                                                    |
-| 1 — Test efficiency and hygiene      | Local analysis and tooling complete                                  | Apply cleanup only with an explicit owner-approved destructive step             |
-| 2 — Responsive cards and scrolling   | Local verification complete                                          | Retain evidence and carry the shared foundation into final review               |
-| 3 — Prayer and Qiblah                | Audit complete                                                       | Preserve the classic/refined decision and final manual acceptance               |
-| 4 — Masbaha                          | Audit complete                                                       | Keep composition redesign separate from the verified baseline                   |
-| 5 — Full-screen Quran audio          | Audit complete                                                       | Keep immersive controller redesign separate from the verified baseline          |
-| 6 — Books and source hierarchy       | Compact chrome and heading audit complete                            | Final manual acceptance of compact reader chrome                                |
-| 7 — Tajweed                          | Visual refinement complete, 93 browser and 20 component tests passed | Preserve source-bound palette and manual acceptance evidence                    |
-| 8 — Learning questions and benefits  | Seven-question flow implemented, focused tests passed                | Optional completion-summary design and final integrated rerun                   |
-| 9 — Integrated release               | Local gate complete, publication held                                | Manual acceptance, owner release direction, CI, deployment and production smoke |
+| Phase                                | Current status                                                       | Remaining work                                                                 |
+| ------------------------------------ | -------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| 0 — Baseline and reversible scaffold | Implemented and focused checks passed                                | Preserve comparison evidence                                                   |
+| 1 — Test efficiency and hygiene      | Local analysis and tooling complete                                  | Apply cleanup only with an explicit owner-approved destructive step            |
+| 2 — Responsive cards and scrolling   | Local verification complete                                          | Retain evidence and carry the shared foundation into final review              |
+| 3 — Prayer and Qiblah                | Audit complete                                                       | Preserve the classic/refined decision and final manual acceptance              |
+| 4 — Masbaha                          | Audit complete                                                       | Keep composition redesign separate from the verified baseline                  |
+| 5 — Full-screen Quran audio          | Audit complete                                                       | Keep immersive controller redesign separate from the verified baseline         |
+| 6 — Books and source hierarchy       | Compact chrome and heading audit complete                            | Final manual acceptance of compact reader chrome                               |
+| 7 — Tajweed                          | Visual refinement complete, 93 browser and 20 component tests passed | Preserve source-bound palette and manual acceptance evidence                   |
+| 8 — Learning questions and benefits  | Seven-question flow implemented, focused tests passed                | Optional completion-summary design and final integrated rerun                  |
+| 9 — Integrated release               | Automated gate complete, manual acceptance held                      | Physical device/AT evidence, owner release direction, then CI/deployment/smoke |
 
-Current candidate local commits include the phase-scoped audit and compact-chrome commits through `15200218`. The complete non-browser quality gate and 28 browser smoke tests passed. The remote baseline remains 19b2ea47.
+Current candidate local commits include the phase-scoped audit, quiz, Tajweed, bundle remediation and accessibility records through `7e810e4a`. The complete non-browser quality gate, 28 browser smoke tests and 31-case accessibility proxy suite passed. The remote baseline remains 19b2ea47.
 
 ### Phase 3 local audit update
 
