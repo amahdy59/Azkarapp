@@ -1,6 +1,12 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { getDailyQuranWordQuestion, getQuranWordQuizContexts, QURAN_WORD_QUIZ_DECK } from "./quranWordQuiz";
+import {
+  getDailyQuranWordQuestion,
+  getDailyQuranWordQuestions,
+  getQuranWordQuizContexts,
+  QURAN_WORD_DAILY_QUESTION_COUNT,
+  QURAN_WORD_QUIZ_DECK,
+} from "./quranWordQuiz";
 import { quranWordQuizDay } from "./quranWordQuizDay";
 import { dateFromProgressDayKey, shiftProgressDayKey } from "../progress";
 import type { MushafVerseData } from "./qcfMushaf";
@@ -54,4 +60,13 @@ it("uses civil midnight and rotates through all words with balanced answer posit
   expect(getDailyQuranWordQuestion(shiftProgressDayKey(first, -1)).question).toBe(QURAN_WORD_QUIZ_DECK.at(-1));
   expect(quranWordQuizDay(new Date(2026, 11, 27, 23, 59))).toBe(first);
   expect(quranWordQuizDay(new Date(2026, 11, 28, 0, 1))).toBe("2026-12-28");
+});
+
+it("selects seven unique reviewed questions with deterministic choice rotation", () => {
+  const first = getDailyQuranWordQuestions("2026-12-27");
+  const second = getDailyQuranWordQuestions("2026-12-27");
+  expect(first).toHaveLength(QURAN_WORD_DAILY_QUESTION_COUNT);
+  expect(first.map(({ question }) => question.verseKey)).toEqual(second.map(({ question }) => question.verseKey));
+  expect(new Set(first.map(({ question }) => question.verseKey)).size).toBe(QURAN_WORD_DAILY_QUESTION_COUNT);
+  for (const { choices } of first) expect(new Set(choices)).toEqual(new Set([0, 1, 2]));
 });

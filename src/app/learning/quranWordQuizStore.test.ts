@@ -2,7 +2,9 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { clearPrivateStoredAppData } from "../state";
 import {
   getQuranWordAnswerSnapshot,
+  getQuranWordQuizSessionSnapshot,
   QURAN_WORD_QUIZ_STORAGE_PREFIX,
+  readQuranWordAnswers,
   readQuranWordAnswer,
   readQuranWordReviewExposures,
   subscribeQuranWordAnswers,
@@ -73,4 +75,27 @@ it("ignores unrelated storage events and clears durable answers on private data 
   expect(localStorage.getItem(key)).toBeNull();
   expect(readQuranWordAnswer(day)).toBeUndefined();
   unsubscribe();
+});
+
+it("migrates the first answer and stores seven indexed answers without duplicates", async () => {
+  await submitQuranWordAnswer(day, verse, 2);
+  await submitQuranWordAnswer(day, "78:7", 1, false, 1);
+  await submitQuranWordAnswer(day, "78:9", 0, false, 2);
+  expect(readQuranWordAnswers(day)).toHaveLength(3);
+  expect(new Set(readQuranWordAnswers(day).map((answer) => answer.verseKey)).size).toBe(3);
+  expect(JSON.parse(localStorage.getItem(key)!)).toMatchObject({ version: 2, answers: expect.any(Array) });
+  expect(JSON.parse(getQuranWordQuizSessionSnapshot(day)).answers).toHaveLength(3);
+  await submitQuranWordAnswer(day, "78:7", 0, false, 1);
+  expect(readQuranWordAnswers(day)[1]?.choice).toBe(1);
+});
+
+it("keeps all indexed answers available when local storage is blocked", async () => {
+  vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+    throw new Error("Storage blocked");
+  });
+  await submitQuranWordAnswer(day, verse, 1);
+  await submitQuranWordAnswer(day, "78:7", 2, false, 1);
+  expect(readQuranWordAnswers(day).map((answer) => answer.choice)).toEqual([1, 2]);
+  clearPrivateStoredAppData();
+  expect(readQuranWordAnswers(day)).toEqual([]);
 });
