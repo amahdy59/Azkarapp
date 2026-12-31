@@ -316,20 +316,20 @@ The plan deliberately keeps visual concepts separate from production screenshots
 
 The owner requires completing all phases and testing after each phase before releasing this round. Pushes and deployments are held. Local commits may preserve coherent steps. Report completed work, current work, tests and remaining phases after each small phase.
 
-| Phase                                | Current status                                       | Remaining work                                                                                              |
-| ------------------------------------ | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 0 — Baseline and reversible scaffold | Implemented and focused checks passed                | Preserve comparison evidence                                                                                |
-| 1 — Test efficiency and hygiene      | Pending                                              | Inspect current CI and historical timing, improve feedback and deduplicate local inventory, preview cleanup |
-| 2 — Responsive cards and scrolling   | Implemented, verification in progress                | Complete affected browser inventory and resolve failures                                                    |
-| 3 — Prayer and Qiblah                | Desktop row and Classic default implemented          | Complete calm unavailable-state audit and responsive acceptance                                             |
-| 4 — Masbaha                          | Pending                                              | Stable ring composition and tests                                                                           |
-| 5 — Full-screen Quran audio          | Pending                                              | Overlays, measured unobstructed reading area and tests                                                      |
-| 6 — Books and source hierarchy       | Source pills and Daily Hadith entry implemented      | Compact chrome, index, duplicate-heading audit and typography tests                                         |
-| 7 — Tajweed                          | Audit complete, 108 browser and 35 unit tests passed | Keep any visual refinement separate from the verified source, offline and accessibility baseline            |
-| 8 — Learning questions and benefits  | Audit complete, 91 browser and 55 unit tests passed  | Seven-question implementation needs a versioned answer contract and content-review decision                 |
-| 9 — Integrated release               | Held until preceding phases complete                 | Final full gates, owner release direction, CI, deployment and production smoke                              |
+| Phase                                | Current status                                       | Remaining work                                                                                   |
+| ------------------------------------ | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 0 — Baseline and reversible scaffold | Implemented and focused checks passed                | Preserve comparison evidence                                                                     |
+| 1 — Test efficiency and hygiene      | Local analysis and tooling complete                  | Apply cleanup only with an explicit owner-approved destructive step                              |
+| 2 — Responsive cards and scrolling   | Local verification complete                          | Retain evidence and carry the shared foundation into final review                                |
+| 3 — Prayer and Qiblah                | Audit complete                                       | Preserve the classic/refined decision and final manual acceptance                                |
+| 4 — Masbaha                          | Audit complete                                       | Keep composition redesign separate from the verified baseline                                    |
+| 5 — Full-screen Quran audio          | Audit complete                                       | Keep immersive controller redesign separate from the verified baseline                           |
+| 6 — Books and source hierarchy       | Compact chrome and heading audit complete            | Final manual acceptance of compact reader chrome                                                 |
+| 7 — Tajweed                          | Audit complete, 108 browser and 35 unit tests passed | Keep any visual refinement separate from the verified source, offline and accessibility baseline |
+| 8 — Learning questions and benefits  | Audit complete, 91 browser and 55 unit tests passed  | Seven-question implementation needs a versioned answer contract and content-review decision      |
+| 9 — Integrated release               | Held until preceding phases complete                 | Final full gates, owner release direction, CI, deployment and production smoke                   |
 
-Current candidate local commits are 8ef7c90f and b88e5b25. The complete non-browser quality gate and 28 browser smoke tests passed. The interrupted affected suite is recorded by exact completed and remaining case lists in the local release evidence. The remote baseline remains 19b2ea47.
+Current candidate local commits include the phase-scoped audit and compact-chrome commits through `4f3c5c14`. The complete non-browser quality gate and 28 browser smoke tests passed. The remote baseline remains 19b2ea47.
 
 ### Phase 3 local audit update
 
@@ -362,3 +362,7 @@ The focused Tajweed inventory passed 108/108 across Chromium, Firefox smoke and 
 ### Phase 8 learning questions and benefits audit update
 
 The focused learning inventory passed 91/91 browser cases and 55/55 unit tests. The current reviewed Quran word deck contains 30 unique entries and stores one answer per civil day. Seven daily questions are feasible from existing reviewed entries, but require a versioned multi-answer record, migration of existing `v1` answers, explicit completion semantics, unique daily selection and additional responsive/offline coverage. Existing safe learning formats remain canonical word meaning, exact ayah/reference matching, reviewed Tajweed study and reviewed hadith/source recognition. No benefit or religious claim was rewritten in this audit.
+
+### Phase 9 integrated local gate update
+
+The assembled local tree passed `pnpm check` in 655.9 seconds, `pnpm test:e2e:fast` at 28/28, `pnpm build:pages` with the bundle budget, and `pnpm audit:prod` with no known vulnerabilities. No push, deployment, production smoke run or release-note rewrite occurred. Physical-device and assistive-technology acceptance remain release evidence requirements. Seven-question quiz expansion and Tajweed visual refinement remain explicit follow-on implementation steps with their own data, source and test gates.
