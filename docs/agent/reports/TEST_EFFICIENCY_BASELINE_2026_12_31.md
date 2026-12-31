@@ -1,0 +1,25 @@
+# Phase 1 testing baseline
+
+This is a read-only preparation record while Phase 2 local verification continues. All pushes and deployments are held until the roadmap and phase testing are complete.
+
+## Current observations
+
+The exact affected inventory contains 1,571 Chromium cases. All 28 core smoke cases also appear in the affected inventory. The earlier 13-case duplication estimate describes a previous selection. Use the current inventory when implementing a combined local runner.
+
+The saved production-release timing report for 19b2ea47 contains 8,573 test records and 10 flakes. Nine flakes belong to mobile-webkit-smoke. Files include learning-library, audio-compact-dock, audio-track-sync, home-wird-rings, quran-translation-layout, app-motion-audit-devotional and masbaha-appearance. The one Chromium flake belongs to audio-compact-dock.
+
+The quality runner currently waits for the entire concurrent pool before its bundle and CSS checks. The latest Phase 2 build passed the bundle budget at 586,406 gzip bytes for Home startup. The future tooling change should report this result immediately after build completion while preserving coverage and all other gates.
+
+## Implementation still required
+
+- Schedule dependent budget checks immediately after a successful build.
+- Build and verify a combined exact local browser inventory, executing every selected case once.
+- Bind shared local build reuse to exact input and environment identity through the existing verification architecture.
+- Investigate the named flakes using preserved traces and timing evidence.
+- Measure current shard imbalance before changing scheduling weights.
+- Preview artifact, branch, worktree and cache cleanup. Preserve unpublished commits, dirty worktrees and release evidence.
+- Test the runner's success, failure, cancellation, inventory and build-integrity behavior.
+
+## Evidence
+
+The saved release timing report is at /home/ahmed-mahdy/.cache/wa-zaker-browser-release/19b2ea47/browser-timings/e2e-results.json. Current inventory and overlap lists are in /home/ahmed-mahdy/.cache/wa-zaker-foundations-release/affected-inventory.txt and core-affected-overlap.txt. Phase 1 implementation and acceptance remain pending.

@@ -142,3 +142,7 @@ The owner holds publication until all phases are implemented and tested. The pus
 ### Local continuation inventory and source-link correction
 
 The interrupted suite preserved 221 completed cases. Playwright verified the remaining list contains exactly 1,350 cases, completing the original 1,571-case inventory. The continuation runs locally with no push parent. Source-note browser cases exposed an outdated accessible-name expectation. Updated assertions retain exact source-name and URL checks and additionally verify target, relationship attributes and the accessible new-tab description. These corrected cases require a targeted rerun before closing Phase 2.
+
+### Source-reference verification completed
+
+All 13 corrected book-source-notes browser cases passed in 6.6 minutes. They verify exact source-page corrections, source identities, destinations, external-link attributes, accessible new-tab descriptions, responsive layouts and offline behavior. The eight failures in the interrupted-snapshot continuation retain their original traces and are resolved by this complete targeted rerun. The broader local affected suite continues; publication remains held.
