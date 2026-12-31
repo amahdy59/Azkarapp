@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { CheckCircle2, ChevronDown, Sunrise, Sun } from "./icons";
+import { CheckCircle2, ChevronDown, Moon, Sunrise, Sun } from "./icons";
 import { PRAYER_ICON, type PrayerCardModel } from "./PrayerTrackerCards";
 import { formatPrayerTimeLabel } from "../content/prayerTimes";
 import { prayerDisplayName } from "../prayerPresentation";
@@ -8,6 +8,7 @@ import { useMediaQuery } from "../hooks/useMediaQuery";
 import { t } from "../i18n";
 import { formatNumerals } from "../formatting";
 import type { AppLanguage, PrayerName, PrayerStripVariant, PrayerTrackingRecord } from "../types";
+import type { PrayerCountdownTarget } from "../prayerTimeline";
 import { ProgressBar } from "./ProgressBar";
 import "./home-prayer-overview.css";
 
@@ -26,6 +27,7 @@ interface SummaryProps {
   compactMobile?: boolean;
   location?: ReactNode;
   prayerStripVariant?: PrayerStripVariant;
+  countdownTarget?: PrayerCountdownTarget;
 }
 
 /** Persistent context; scroll and clock updates never change the reader's choice. */
@@ -44,6 +46,7 @@ export function HomePrayerSummary({
   compactMobile = false,
   location,
   prayerStripVariant = "classic",
+  countdownTarget,
 }: SummaryProps) {
   const refinedPhone = compactMobile && prayerStripVariant === "refined";
   const desktopSummary = !compactMobile && desktopMinutes !== undefined;
@@ -51,8 +54,29 @@ export function HomePrayerSummary({
   const Icon = next ? PRAYER_ICON[next.prayer] : null;
   const elapsed = Number.isFinite(elapsedPercent) ? Math.max(0, Math.min(100, elapsedPercent)) : 0;
   const nextName = next ? prayerDisplayName(next.prayer, language, dayKey) : "";
-  const desktopDuration = desktopSummary ? formatDesktopPrayerDuration(desktopMinutes, language) : undefined;
-  const countdown = next && (
+  const targetName = countdownTarget
+    ? countdownTarget.kind === "prayer" && countdownTarget.prayer
+      ? prayerDisplayName(countdownTarget.prayer, language, dayKey)
+      : t(
+          language,
+          countdownTarget.kind === "shrouk"
+            ? "notifications.shrouk"
+            : countdownTarget.kind === "dhuha"
+              ? "home.duhaStarts"
+              : "home.lastThirdStart",
+        )
+    : nextName;
+  const targetTime = countdownTarget?.time ?? next?.time;
+  const TargetIcon = countdownTarget?.kind === "shrouk" ? Sunrise : countdownTarget?.kind === "dhuha" ? Sun : Moon;
+  const desktopDuration = desktopSummary
+    ? formatDesktopPrayerDuration(
+        countdownTarget?.at !== undefined && nextPrayerAt !== undefined
+          ? Math.max(0, Math.floor((countdownTarget.at - Date.now()) / 60_000))
+          : desktopMinutes,
+        language,
+      )
+    : undefined;
+  const countdown = next && targetName && (
     <span
       className="home-prayer-summary-stat home-prayer-remaining"
       data-prayer-countdown-line
@@ -60,7 +84,7 @@ export function HomePrayerSummary({
     >
       <span className="home-prayer-summary-label">
         {t(language, compactMobile ? "home.remainingForNextPrayer" : "prayerTracking.remainingLabel", {
-          prayer: nextName,
+          prayer: targetName,
         })}
       </span>
       {desktopDuration !== undefined ? (
@@ -69,7 +93,7 @@ export function HomePrayerSummary({
           className="home-prayer-summary-countdown"
           role="timer"
           aria-label={t(language, "prayerTracking.desktopCountdownDescription", {
-            prayer: nextName,
+            prayer: targetName,
             duration: desktopDuration,
           })}
         >
@@ -86,7 +110,7 @@ export function HomePrayerSummary({
           {next.countdownCompact ?? next.countdown}
         </bdi>
       ) : (
-        <LivePrayerCountdown deadline={nextPrayerAt} language={language} prayer={nextName} />
+        <LivePrayerCountdown deadline={countdownTarget?.at ?? nextPrayerAt} language={language} prayer={targetName} />
       )}
     </span>
   );
@@ -139,7 +163,11 @@ export function HomePrayerSummary({
           {next && !compactMobile && (
             <>
               <div className="home-prayer-summary-stat home-prayer-identity" data-prayer-summary-state="next">
-                {Icon && (
+                {countdownTarget && countdownTarget.kind !== "prayer" ? (
+                  <span className="home-prayer-summary-icon-frame" aria-hidden="true">
+                    <TargetIcon size={26} className="home-prayer-summary-icon" aria-hidden="true" />
+                  </span>
+                ) : Icon ? (
                   <span className="home-prayer-summary-icon-frame" aria-hidden="true">
                     <Icon
                       size={26}
@@ -148,11 +176,13 @@ export function HomePrayerSummary({
                       data-summary-prayer-icon={next.prayer}
                     />
                   </span>
-                )}
+                ) : null}
                 <div className="home-prayer-summary-value" data-summary-cell="prayer">
                   <span className="sr-only">{t(language, "prayerTracking.next")}</span>
-                  <strong className="home-prayer-summary-name home-prayer-next-label">{nextName}</strong>
-                  <bdi className="home-prayer-summary-time">{formatPrayerTimeLabel(next.time, language === "ar")}</bdi>
+                  <strong className="home-prayer-summary-name home-prayer-next-label">{targetName}</strong>
+                  <bdi className="home-prayer-summary-time">
+                    {targetTime && formatPrayerTimeLabel(targetTime, language === "ar")}
+                  </bdi>
                 </div>
               </div>
               {countdown}

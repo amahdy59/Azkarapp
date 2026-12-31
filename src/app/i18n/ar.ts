@@ -17,7 +17,11 @@ const ar = {
     questionChanged: "تغيّر سؤال اليوم. حاول مرة أخرى.",
     refresh: "عرض سؤال آخر",
     nextQuestion: "جرّب سؤالًا آخر",
+    nextQuestionShort: "التالي",
     progress: "السؤال {current} من {total}",
+    navigation: "التنقل بين الأسئلة",
+    previousQuestion: "السابق",
+    goToQuestion: "الانتقال إلى السؤال {current}",
   },
   mushafDestinations: {
     juzAmma: "جزء عمّ",

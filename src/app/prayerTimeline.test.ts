@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { getPrayerTimeline } from "./prayerTimeline";
+import { getNextPrayerCountdownTarget, getPrayerTimeline } from "./prayerTimeline";
 import { getEstimatedPrayerTimes } from "./content/prayerTimes";
 import { DEFAULT_LOCATION } from "./content/prayerCalculation";
 import { buildPrayerCardModels } from "./prayerCardModels";
+import { getDailyWorshipTimes } from "./content/worshipTimes";
 
 describe("dated prayer interval", () => {
   it.each([
@@ -130,6 +131,27 @@ describe("dated prayer interval", () => {
   it("recovers invalid timezone input without losing the timing overview", () => {
     expect(() =>
       getPrayerTimeline(new Date("2026-10-14T14:00:00Z"), { ...DEFAULT_LOCATION, timeZone: "invalid/zone" }),
+    ).not.toThrow();
+  });
+
+  it("selects dated supporting worship moments before the next fard prayer", () => {
+    const date = new Date("2026-10-14T12:00:00+03:00");
+    const worship = getDailyWorshipTimes(date, DEFAULT_LOCATION);
+    expect(worship.sunrise).toBeDefined();
+    expect(worship.dhuhaStart).toBeDefined();
+    expect(worship.lastThirdStart).toBeDefined();
+    expect(getNextPrayerCountdownTarget(new Date(worship.sunrise! - 5 * 60_000), DEFAULT_LOCATION).kind).toBe("shrouk");
+    expect(getNextPrayerCountdownTarget(new Date(worship.dhuhaStart! - 5 * 60_000), DEFAULT_LOCATION).kind).toBe(
+      "dhuha",
+    );
+    expect(getNextPrayerCountdownTarget(new Date(worship.lastThirdStart! - 5 * 60_000), DEFAULT_LOCATION).kind).toBe(
+      "lastThird",
+    );
+  });
+
+  it("normalizes an invalid selected timezone for supporting moments", () => {
+    expect(() =>
+      getNextPrayerCountdownTarget(new Date("2026-10-14T14:00:00Z"), { ...DEFAULT_LOCATION, timeZone: "invalid/zone" }),
     ).not.toThrow();
   });
 });

@@ -56,6 +56,15 @@ export function HomeQuranWordQuiz({
     ayah: formatNumerals(Number(ayah), language),
   });
 
+  function goToQuestion(index: number) {
+    const nextIndex = Math.max(0, Math.min(index, QURAN_WORD_DAILY_QUESTION_COUNT - 1));
+    setQuestionIndex(nextIndex);
+    setSelected(undefined);
+    setShowNextQuestion(false);
+    setExpanded(false);
+    setShowSaveError(false);
+  }
+
   useEffect(() => {
     if (!expanded || !answer || !focusResult.current) return;
     focusResult.current = false;
@@ -107,6 +116,59 @@ export function HomeQuranWordQuiz({
             total: formatNumerals(QURAN_WORD_DAILY_QUESTION_COUNT, language),
           })}
         </p>
+        <nav
+          className="order-last flex w-full flex-wrap items-center justify-center gap-1.5"
+          aria-label={t(language, "wordQuiz.navigation")}
+        >
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="min-h-11 max-w-20 whitespace-normal px-2 text-xs"
+            disabled={questionIndex === 0}
+            onClick={() => goToQuestion(questionIndex - 1)}
+          >
+            {t(language, "wordQuiz.previousQuestion")}
+          </Button>
+          <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-1" role="group">
+            {Array.from({ length: QURAN_WORD_DAILY_QUESTION_COUNT }, (_, index) => {
+              const completed = Boolean(answers[index]);
+              return (
+                <button
+                  key={index}
+                  type="button"
+                  aria-label={t(language, "wordQuiz.goToQuestion", {
+                    current: formatNumerals(index + 1, language),
+                  })}
+                  aria-current={index === questionIndex ? "step" : undefined}
+                  data-completed={completed || undefined}
+                  onClick={() => goToQuestion(index)}
+                  className={`flex size-9 shrink-0 items-center justify-center rounded-full border text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
+                    index === questionIndex
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : completed
+                        ? "border-success/50 bg-success/10 text-success"
+                        : onGlass
+                          ? "border-white/25 text-on-media-muted hover:bg-on-media-surface/50"
+                          : "border-border text-muted-foreground hover:bg-muted"
+                  }`}
+                >
+                  {formatNumerals(index + 1, language)}
+                </button>
+              );
+            })}
+          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="min-h-11 max-w-20 whitespace-normal px-2 text-xs"
+            disabled={questionIndex === QURAN_WORD_DAILY_QUESTION_COUNT - 1}
+            onClick={() => goToQuestion(questionIndex + 1)}
+          >
+            {t(language, "wordQuiz.nextQuestionShort")}
+          </Button>
+        </nav>
         {!answer && (
           <p id={`${id}-reference`} className="text-xs leading-relaxed">
             {reference}
@@ -173,11 +235,7 @@ export function HomeQuranWordQuiz({
               variant="outline"
               size="sm"
               disabled={pending}
-              onClick={() => {
-                setSelected(undefined);
-                setQuestionIndex((value) => Math.min(value + 1, QURAN_WORD_DAILY_QUESTION_COUNT - 1));
-                setShowNextQuestion(true);
-              }}
+              onClick={() => goToQuestion(questionIndex + 1)}
               aria-label={t(language, "wordQuiz.refresh")}
             >
               {t(language, "wordQuiz.refresh")}
@@ -243,14 +301,8 @@ export function HomeQuranWordQuiz({
               variant="ghost"
               className="w-full"
               size="sm"
-              onClick={() => {
-                setSelected(undefined);
-                setExpanded(false);
-                if (questionIndex < QURAN_WORD_DAILY_QUESTION_COUNT - 1) {
-                  setQuestionIndex((value) => value + 1);
-                  setShowNextQuestion(true);
-                }
-              }}
+              disabled={questionIndex === QURAN_WORD_DAILY_QUESTION_COUNT - 1}
+              onClick={() => goToQuestion(questionIndex + 1)}
             >
               {t(language, "wordQuiz.nextQuestion")}
             </Button>

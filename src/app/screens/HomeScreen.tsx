@@ -13,7 +13,7 @@ import { quranWordQuizDay } from "../content/quranWordQuizDay";
 import { lazy, Suspense, useState, useEffect, useMemo, useCallback, useRef } from "react";
 import type { LearningLanguage, LearningResourceId } from "../learning/types";
 import { scheduleIdleAfterPaint } from "../startupMaintenance";
-import { ArrowNext, Tasbih, Zap } from "../components/icons";
+import { ArrowNext, Calendar, Tasbih, Zap } from "../components/icons";
 import { getValidCoordinates } from "../qibla";
 import { useQiblaGuidance } from "../hooks/useQiblaGuidance";
 import { HomeQiblaControl } from "../components/HomeQiblaControl";
@@ -33,7 +33,8 @@ import { PrayerTimetableSheet } from "../components/PrayerTimetableSheet";
 import { HomeLocationRow } from "../components/HomeLocationRow";
 import { Modal, SheetHeader } from "../components/ResponsiveSheet";
 import { useHomeLocation } from "../hooks/useHomeLocation";
-import { getPrayerTimeline } from "../prayerTimeline";
+import { getNextPrayerCountdownTarget, getPrayerTimeline } from "../prayerTimeline";
+import type { PrayerCountdownTarget } from "../prayerTimeline";
 import { getReminderPlan, reminderCivilTime } from "../reminderPlan";
 import { TodaysPathSheet } from "../components/TodaysPathSheet";
 import { createDailyPathIndex, getDailyPathStatus } from "../dailyPath";
@@ -277,6 +278,7 @@ export function HomeScreen({
   const [failedBackgroundCategory, setFailedBackgroundCategory] = useState<string | null>(null);
   const isArabic = language === "ar";
   const now = useNow();
+  const nextCountdownTarget: PrayerCountdownTarget = getNextPrayerCountdownTarget(now, locationSettings);
   const locationUpdate = useHomeLocation(language, locationSettings, onLocationChange);
   const locationRefreshTrigger = useRef<HTMLButtonElement | null>(null);
   const alignLocationWithHeader = useMediaQuery("(min-width: 600px)");
@@ -874,6 +876,7 @@ export function HomeScreen({
                     compactTabletQibla ? undefined : Math.floor((prayerTimeline.next.at - now.getTime()) / 60_000)
                   }
                   nextPrayerAt={prayerTimeline.next.at}
+                  countdownTarget={nextCountdownTarget}
                   onGlass={homeVisualEffects}
                   expanded={prayerTimingsExpanded}
                   onToggleExpanded={() => setPrayerTimingsExpanded((value) => !value)}
@@ -934,12 +937,14 @@ export function HomeScreen({
                   <div className="mt-2 flex justify-end px-1">
                     <button
                       type="button"
-                      className="min-h-11 rounded-xl px-3 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+                      className="mx-1 inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold text-primary underline-offset-4 hover:bg-primary/10 hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
                       data-testid="home-prayer-timetable-trigger"
                       aria-haspopup="dialog"
+                      aria-label={t(language, "home.viewPrayerTimetable")}
                       onClick={() => setPrayerTimetableOpen(true)}
                     >
-                      {t(language, "home.viewPrayerTimetable")}
+                      <Calendar size={18} aria-hidden="true" />
+                      <span className="sr-only">{t(language, "home.viewPrayerTimetable")}</span>
                     </button>
                   </div>
                 </section>

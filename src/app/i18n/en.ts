@@ -17,7 +17,11 @@ const en = {
     questionChanged: "Today’s question has changed. Please try again.",
     refresh: "Show another question",
     nextQuestion: "Try another question",
+    nextQuestionShort: "Next",
     progress: "Question {current} of {total}",
+    navigation: "Question navigation",
+    previousQuestion: "Previous",
+    goToQuestion: "Go to question {current}",
   },
   mushafDestinations: {
     juzAmma: "Juz ‘Amma",
