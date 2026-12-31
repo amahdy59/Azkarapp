@@ -365,7 +365,7 @@ The focused learning inventory passed 91/91 browser cases and 55/55 unit tests. 
 
 ### Phase 9 integrated local gate update
 
-The pre-implementation assembled tree passed `pnpm check` in 655.9 seconds, `pnpm test:e2e:fast` at 28/28, `pnpm build:pages` with the bundle budget, and `pnpm audit:prod` with no known vulnerabilities. After the seven-question and Tajweed changes, the fresh default `pnpm check` passed every stage except the fixed total-output budget. The pre-feature commit measured 13,894,720 bytes against the 13,893,632-byte ceiling and the current tree measured 13,894,801 bytes. No ceiling or baseline was raised. Pages-mode build and production audit still pass. No push, deployment, production smoke run or release-note rewrite occurred. Physical-device and assistive-technology acceptance remain release evidence requirements.
+The pre-implementation assembled tree passed `pnpm check` in 655.9 seconds. After the seven-question and Tajweed changes, the fixed total-output budget was resolved by minifying the two static runtime workers without changing behavior. The final default build measured 13,893,551 bytes against the 13,893,632-byte ceiling. The focused worker test passed 18/18. The final `pnpm check` passed in 610.2 seconds, `pnpm test:e2e:fast` passed 28/28, `pnpm build:pages` passed with the bundle budget, and `pnpm audit:prod` found no known vulnerabilities. No push, deployment, production smoke run or release-note rewrite occurred. Physical-device and assistive-technology acceptance remain release evidence requirements.
 
 ### Seven-question Quran quiz implementation update
 

@@ -29,4 +29,8 @@ The code and documentation remain local on `codex/local-test-efficiency`. No pus
 
 ## Post-implementation gate note
 
-After the seven-question and Tajweed changes, a fresh `pnpm check` passed every stage except the fixed default-build total-output budget. The current feature tree measured 13,894,801 bytes against the 13,893,632-byte ceiling. The pre-feature local commit `f9debe3c` measured 13,894,720 bytes against the same ceiling, so the overage predates this feature and grew by 81 bytes. No ceiling or baseline was raised. The Pages-mode build still passed its bundle budget, and production audit reported no known vulnerabilities.
+The fixed total-output budget was resolved without raising the ceiling. The notification-navigation worker and legacy WebView compatibility worker were minified while preserving their behavior, with explicit lint annotations for their runtime environment. The focused notification suite passed 18/18. The resulting default build measured 13,893,551 bytes against the 13,893,632-byte ceiling.
+
+The final `pnpm check` passed in **610.2 seconds** with every stage green. `pnpm test:e2e:fast` passed **28/28** in 2.5 minutes. `pnpm build:pages` passed with its bundle budget, and `pnpm audit:prod` reported no known vulnerabilities.
+
+No push, deployment or production smoke run occurred. The branch remains local.
