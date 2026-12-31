@@ -367,6 +367,10 @@ The focused learning inventory passed 91/91 browser cases and 55/55 unit tests. 
 
 The pre-implementation assembled tree passed `pnpm check` in 655.9 seconds. After the seven-question and Tajweed changes, the fixed total-output budget was resolved by minifying the two static runtime workers without changing behavior. The final default build measured 13,893,551 bytes against the 13,893,632-byte ceiling. The focused worker test passed 18/18. The final `pnpm check` passed in 610.2 seconds, `pnpm test:e2e:fast` passed 28/28, `pnpm build:pages` passed with the bundle budget, and `pnpm audit:prod` found no known vulnerabilities. No push, deployment, production smoke run or release-note rewrite occurred. Physical-device and assistive-technology acceptance remain release evidence requirements.
 
+### Manual accessibility acceptance update
+
+The focused accessibility and responsive proxy inventory passed 31/31 across Chromium, Firefox smoke and WebKit smoke. It covered axe scans, keyboard focus, reduced motion, forced colors, 44px targets, RTL/LTR tab movement, 320px overflow, Arabic large text and overlay geometry. No physical Android/iOS device or live screen-reader browser binding is available in this environment. TalkBack, VoiceOver, NVDA and Orca traversal remain explicitly pending and are documented in `docs/agent/reports/MANUAL_ACCESSIBILITY_ACCEPTANCE_2026_12_31_REPORT.md`.
+
 ### Seven-question Quran quiz implementation update
 
 The reviewed 30-entry deck now supports a deterministic seven-question daily session. Version 2 indexed answers preserve legacy single-answer records, storage-blocked visits and review exposures. The Home card announces progress and advances sequentially. Focused unit tests passed 12/12 and the Home browser suite passed 28/28 across Chromium and Firefox smoke.
