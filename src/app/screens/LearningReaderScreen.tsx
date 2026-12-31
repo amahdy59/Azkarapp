@@ -20,7 +20,6 @@ import { learningSourceNotes } from "../learning/sourceNotes";
 import { applyLearningReadingCorrections } from "../learning/readingCorrections";
 import { loadLearningEditorialData, type LearningEditorialData } from "../learning/editorialData";
 import { LearningContents } from "../components/LearningContents";
-import { LearningContentsToggle } from "../components/LearningContentsToggle";
 import { learningEditions, resolveLearningResource } from "../learning/catalogue";
 import { learningEditionId, type LearningLanguage } from "../learning/types";
 import { fetchLearningAsset, loadLearningPack } from "../learning/learningAssets";
