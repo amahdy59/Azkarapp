@@ -31,3 +31,7 @@ The quality runner now executes the bundle budget and CSS utility checks as soon
 ## Step 1B completed
 
 The current inventory showed 28 overlaps between the 28-case core smoke run and the affected local run. The affected runner now exports `withoutCoreSmoke`, and the pre-push affected invocation enables `E2E_SKIP_CORE=1`. The core run remains unchanged. Selection tests passed 12 tests, lint passed and formatting passed. CI and pull-request selection behavior remains unchanged.
+
+## Step 1C completed
+
+The historical release report was analyzed without changing test behavior. It contains 8,573 records, 10 flakes and 9 WebKit flakes. The slowest executions are concentrated in WebKit sharing-polished-concepts and audio-track-sync. The exact flake list, per-project totals, durations and slowest cases are preserved in [the Phase 1 flake report](PHASE1_FLAKE_SHARD_ANALYSIS_2026_12_31.md) and its JSON companion. Cleanup and shard rebalancing remain pending preview steps.
