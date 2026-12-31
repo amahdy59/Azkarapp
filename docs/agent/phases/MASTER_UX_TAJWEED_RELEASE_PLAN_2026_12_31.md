@@ -330,3 +330,7 @@ The owner requires completing all phases and testing after each phase before rel
 | 9 — Integrated release               | Held until preceding phases complete            | Final full gates, owner release direction, CI, deployment and production smoke                              |
 
 Current candidate local commits are 8ef7c90f and b88e5b25. The complete non-browser quality gate and 28 browser smoke tests passed. The interrupted affected suite is recorded by exact completed and remaining case lists in the local release evidence. The remote baseline remains 19b2ea47.
+
+### Phase 3 local audit update
+
+The focused Qiblah audit passed 95 cases across Chromium, Firefox and WebKit. The unavailable state already uses calm compass language and a static-bearing recovery path. No additional warning treatment was introduced. Phase 3 audit work is locally complete. Broader prayer and Qiblah changes remain bounded by the recorded Classic phone decision and final publication hold.
