@@ -28,6 +28,20 @@ for (const variant of [
     ).toHaveCount(0);
     await page.goto("/#/home");
     await expect(page.getByTestId("home-quran-word-quiz")).toBeVisible();
+    for (const testId of ["daily-learning", "home-quran-word-quiz"]) {
+      const card = page.getByTestId(testId);
+      await expect
+        .poll(() =>
+          card.evaluate((element) => {
+            const parent = element.parentElement;
+            if (!parent) return false;
+            const cardBox = element.getBoundingClientRect();
+            const parentBox = parent.getBoundingClientRect();
+            return Math.abs(cardBox.width - parentBox.width) <= 1;
+          }),
+        )
+        .toBe(true);
+    }
     await expect(
       page
         .getByTestId("daily-learning")

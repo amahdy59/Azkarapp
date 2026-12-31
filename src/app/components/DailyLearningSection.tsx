@@ -16,7 +16,7 @@ export function DailyLearningSection({ language, onOpenPage }: { language: AppLa
     <HomeCard
       elevation="flat"
       padding="md"
-      className="daily-learning-card my-4 max-w-2xl"
+      className="daily-learning-card my-4 w-full"
       aria-labelledby={id}
       data-testid="daily-learning"
     >
