@@ -462,6 +462,7 @@ function AppContent({
     if (!audioController?.state.plan) setAudioPlayerExpanded(false);
   }, [audioController?.state.plan]);
   const [wirdProgressStyle, setWirdProgressStyle] = useState(initialState.settings.wirdProgressStyle ?? "ring");
+  const [prayerStripVariant, setPrayerStripVariant] = useState(initialState.settings.prayerStripVariant ?? "classic");
   const [hapticFeedback, setHapticFeedback] = useState(initialState.settings.hapticFeedback);
   const [forceRtl, setForceRtl] = useState(initialState.settings.forceRtl);
   const [colorBlindSupport, setColorBlindSupport] = useState<ColorBlindSupport>(
@@ -872,6 +873,7 @@ function AppContent({
         homeWirdImages,
         categoryImages,
         wirdProgressStyle,
+        prayerStripVariant,
         appMaterial,
         homeMaterial,
         hapticFeedback,
@@ -934,6 +936,7 @@ function AppContent({
       homeWirdImages,
       categoryImages,
       wirdProgressStyle,
+      prayerStripVariant,
       paperTexture,
       masbahaAppearance,
       appMaterial,
@@ -1348,6 +1351,7 @@ function AppContent({
     setHomeMaterial(state.settings.homeMaterial ?? "inherit");
     setCategoryImages(state.settings.categoryImages ?? false);
     setWirdProgressStyle(state.settings.wirdProgressStyle ?? "ring");
+    setPrayerStripVariant(state.settings.prayerStripVariant ?? "classic");
     setPaperTexture(state.settings.paperTexture ?? true);
     setMasbahaAppearance(state.settings.masbahaAppearance ?? "beads");
     setHapticFeedback(state.settings.hapticFeedback);
@@ -2280,6 +2284,7 @@ function AppContent({
                   reduceMotion={reduceMotion}
                   homeWirdImages={homeWirdImages}
                   wirdProgressStyle={wirdProgressStyle}
+                  prayerStripVariant={prayerStripVariant}
                   progressDayStartHour={progressDayStartHour}
                   locationSettings={locationSettings}
                   quranReadingPosition={quranReadingPosition}
@@ -2985,6 +2990,8 @@ function AppContent({
                   onHomeWirdImagesChange={setCategoryImages}
                   wirdProgressStyle={wirdProgressStyle}
                   onWirdProgressStyleChange={setWirdProgressStyle}
+                  prayerStripVariant={prayerStripVariant}
+                  onPrayerStripVariantChange={setPrayerStripVariant}
                   paperTexture={paperTexture}
                   onPaperTextureChange={setPaperTexture}
                   masbahaAppearance={masbahaAppearance}

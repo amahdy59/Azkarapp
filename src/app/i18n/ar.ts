@@ -238,6 +238,7 @@ const ar = {
     roundTally: "الجولة {round} • إجمالي الجمعة: {total}",
   },
   common: {
+    opensNewTab: "يفتح في علامة تبويب جديدة",
     juz: "الجزء",
     next: "التالي",
     previous: "السابق",
@@ -607,6 +608,8 @@ const ar = {
     rawatibSummaryShort: "رواتب: {summary}",
     optionalSummaryShort: "مستحبة: {summary}",
     timeLeft: "متبقٍ {time}",
+    desktopCountdownDescription: "متبقٍّ على {prayer} {duration}",
+    desktopDuration: "{hours} و{minutes}",
     remainingLabel: "متبقٍ",
     remainingMinutes: "{minutes}\u00a0د",
     remainingHoursMinutes: "{hours}\u00a0س {minutes}",
@@ -2881,6 +2884,10 @@ const ar = {
   settings: {
     languageCalendar: "اللغة والتقويم",
     homeCardsAppearance: "الرئيسية والبطاقات",
+    prayerStripSection: "تصميم شريط الصلاة",
+    prayerStripHint: "جرّب ترتيب الهاتف المحسّن ويمكنك العودة إلى التصميم الكلاسيكي في أي وقت أثناء المراجعة.",
+    prayerStripClassic: "كلاسيكي",
+    prayerStripRefined: "محسّن",
     accessibilitySummary: "التباين العالي {contrast} · تقليل الحركة {motion}",
     currentSetup: "إعداداتك الحالية",
     opensReading: "يفتح إعدادات القراءة",

@@ -3,7 +3,10 @@ import { recentDayKeys } from "../app/syncMerge";
 import { normalizeZikrHistory } from "../app/zikrHistory";
 
 export type RemoteSyncSnapshot = Omit<AppStateSnapshot, "settings" | "profile"> & {
-  settings: Omit<UserSettingsState, "location" | "readerMeaningOnly" | "masbahaAppearance" | "wirdProgressStyle">;
+  settings: Omit<
+    UserSettingsState,
+    "location" | "readerMeaningOnly" | "masbahaAppearance" | "wirdProgressStyle" | "prayerStripVariant"
+  >;
   profile?: {
     displayName: string;
   };
@@ -20,6 +23,7 @@ export const FORBIDDEN_SYNC_KEYS = new Set([
   "readerMeaningOnly",
   "masbahaAppearance",
   "wirdProgressStyle",
+  "prayerStripVariant",
 ]);
 
 /**

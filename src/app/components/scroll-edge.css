@@ -48,3 +48,67 @@ html[data-app-material-resolved="glass"],
     --scroll-edge-display: none;
   }
 }
+
+/* Edge paint stays outside native scrolling and never intercepts input. */
+.scroll-edge-frame {
+  position: relative;
+  display: flex;
+  min-block-size: 0;
+  min-inline-size: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  --scroll-edge-surface: var(--background);
+}
+[data-scroll-edge-viewport] {
+  min-block-size: 0;
+  min-inline-size: 0;
+  flex: 1 1 auto;
+  overscroll-behavior: contain;
+}
+.scroll-edge-frame::before,
+.scroll-edge-frame::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  block-size: 8px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.scroll-edge-frame::before {
+  inset-block-start: 0;
+  background: linear-gradient(to bottom, var(--scroll-edge-surface), transparent);
+}
+.scroll-edge-frame::after {
+  inset-block-end: 0;
+  background: linear-gradient(to top, var(--scroll-edge-surface), transparent);
+}
+.scroll-edge-frame:has(> [data-scroll-before])::before,
+.scroll-edge-frame:has(> [data-scroll-after])::after {
+  opacity: 1;
+}
+.reduce-motion .scroll-edge-frame::before,
+.reduce-motion .scroll-edge-frame::after {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-edge-frame::before,
+  .scroll-edge-frame::after {
+    transition: none;
+  }
+}
+:is(.high-contrast, .reduce-transparency) .scroll-edge-frame::before,
+:is(.high-contrast, .reduce-transparency) .scroll-edge-frame::after {
+  block-size: 1px;
+  background: var(--border);
+  transition: none;
+}
+@media (forced-colors: active), (prefers-reduced-transparency: reduce) {
+  .scroll-edge-frame::before,
+  .scroll-edge-frame::after {
+    block-size: 1px;
+    background: CanvasText;
+    transition: none;
+  }
+}

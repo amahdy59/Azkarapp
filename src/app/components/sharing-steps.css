@@ -688,3 +688,12 @@
 .sharing-choice input[type="radio"] {
   accent-color: var(--primary);
 }
+
+.sharing-surface[data-scroll-whole] > .sharing-scroll-frame {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+.sharing-surface[data-scroll-whole] > .sharing-scroll-frame::before,
+.sharing-surface[data-scroll-whole] > .sharing-scroll-frame::after {
+  display: none;
+}

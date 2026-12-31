@@ -81,7 +81,7 @@ const HomeCardBase = forwardRef<HTMLElement, HomeCardProps>(function HomeCard(
     return (
       <Component
         ref={ref}
-        className={cn("hero-glass home-glass-surface rounded-3xl", paddingClass, className)}
+        className={cn("min-w-0 hero-glass home-glass-surface rounded-3xl", paddingClass, className)}
         {...rest}
       >
         {children}

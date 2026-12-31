@@ -6511,3 +6511,7 @@ The owner approves a mix of sourced stories and clearly labeled reflections for 
 ## 2026-12-30 — Exact dependency quarantine exceptions for the release audit
 
 The owner approves exact exceptions for `tar@8.2.2`, `minimatch@11.0.25`, and the latter’s required transitive dependency `@isaacs/nonrecursive-glob-match@1.1.13`. These build dependency changes resolve the advisories found by Security on `d7061f6e`. The owner approved replacing the initial `tar@8.2.1` exception after the updated audit reported GHSA-h4px-73qx-fmc4. The seven-day policy continues to apply to all other versions. These three versions remain pinned and the full Security audit remains required.
+
+## 2026-12-31 — Classic phone default and a single desktop prayer row
+
+The owner reviewed Phase 0 and selected Classic as the phone default. Refined remains a saved device-local option. The latest desktop instruction places the prayer icon, prayer name, scheduled time, remaining duration and disclosure in one row. Show the name once with its time beside it, and allow recovery at enlarged text. The follow-up reduces the desktop decorative glyph to 20px inside a 32px frame at default text size. Keep the timer's full localized accessible name. Phase 2 covers shared responsive cards, Benefits tabs, citations and scroll edges. [Approved scope](phases/RESPONSIVE_FOUNDATIONS_2026_12_31.md)

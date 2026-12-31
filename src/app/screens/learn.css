@@ -1202,12 +1202,6 @@ html.reduce-motion .learn-counter-tap-pad {
   margin-block: 0.375rem 0;
   padding-block-start: 0;
 }
-.learn-inline-reference {
-  color: var(--muted-foreground);
-  font-size: max(0.8125rem, 0.78em);
-  line-height: 1.7;
-  white-space: normal;
-}
 .learn-endnote-marker {
   display: inline-flex;
   align-items: center;
@@ -2635,4 +2629,8 @@ details[open] > summary .learn-disclosure-chevron {
     white-space: nowrap;
     text-overflow: ellipsis;
   }
+}
+
+.learn-scroll-frame {
+  --scroll-edge-surface: var(--reading-canvas);
 }

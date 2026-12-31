@@ -158,3 +158,104 @@ for (const language of ["ar", "en"] as const) {
     await expect.poll(quotation).toBe(quote);
   });
 }
+
+for (const view of [
+  { language: "ar" as const, width: 320, theme: "midnight", enlarged: true },
+  { language: "en" as const, width: 390, theme: "light", enlarged: false },
+  { language: "ar" as const, width: 768, theme: "dark", enlarged: false },
+  { language: "en" as const, width: 1440, theme: "midnight", enlarged: false },
+]) {
+  test(`Benefits tabs, sources and native scroll at ${view.width}px in ${view.language} @cross-browser`, async ({
+    page,
+  }, info) => {
+    await page.setViewportSize({ width: view.width, height: 800 });
+    await seed(page, view.language);
+    await page.addInitScript(({ theme }) => {
+      const state = JSON.parse(localStorage.getItem("azkarapp.state.v1")!);
+      state.settings.themeMode = theme;
+      state.settings.reduceTransparency = true;
+      localStorage.setItem("azkarapp.state.v1", JSON.stringify(state));
+    }, view);
+    await page.goto("/#/benefits");
+    if (view.enlarged) await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    await page.evaluate(() => document.fonts.ready);
+    const tabs = page.getByRole("tab");
+    await expect(tabs).toHaveCount(3);
+    const geometry = await tabs.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const rect = node.getBoundingClientRect();
+        return {
+          top: rect.top,
+          left: rect.left,
+          right: rect.right,
+          width: rect.width,
+          height: rect.height,
+          overflow: node.scrollWidth - node.clientWidth,
+        };
+      }),
+    );
+    expect(Math.max(...geometry.map((r) => r.top)) - Math.min(...geometry.map((r) => r.top))).toBeLessThanOrEqual(1);
+    for (const rect of geometry) {
+      expect(rect.height).toBeGreaterThanOrEqual(44);
+      expect(rect.width).toBeGreaterThanOrEqual(44);
+      expect(rect.left).toBeGreaterThanOrEqual(0);
+      expect(rect.right).toBeLessThanOrEqual(view.width);
+      expect(rect.overflow).toBeLessThanOrEqual(1);
+    }
+    expect(
+      await tabs.evaluateAll((nodes) =>
+        nodes.every((node) => {
+          const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+          let textNode: Node | null;
+          while ((textNode = walker.nextNode())) {
+            for (const word of textNode.textContent!.matchAll(/\S+/gu)) {
+              const range = document.createRange();
+              range.setStart(textNode, word.index);
+              range.setEnd(textNode, word.index + word[0].length);
+              const rects = [...range.getClientRects()].filter((rect) => rect.width > 0);
+              if (
+                rects.length &&
+                Math.max(...rects.map((rect) => rect.top)) >= Math.min(...rects.map((rect) => rect.bottom))
+              )
+                return false;
+            }
+          }
+          return true;
+        }),
+      ),
+    ).toBe(true);
+    const share = page.getByTestId("share-benefits-collection-button");
+    if (view.width < 480) {
+      await expect(share).toHaveCSS("width", "44px");
+      await expect(share).toHaveCSS("height", "44px");
+    }
+    await tabs.first().focus();
+    await page.keyboard.press("End");
+    await expect(tabs.last()).toBeFocused();
+    await expect(tabs.last()).toHaveAttribute("aria-selected", "true");
+    await page.keyboard.press("Home");
+    await expect(tabs.first()).toBeFocused();
+    const region = page.getByTestId("benefits-scroll-region");
+    expect((await region.boundingBox())!.height).toBeGreaterThanOrEqual(88);
+    const source = region.getByRole("link").first();
+    await expect(source).toHaveAttribute("target", "_blank");
+    await expect(source).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(source).toHaveAccessibleDescription(t(view.language, "common.opensNewTab"));
+    await expect(region).not.toHaveAttribute("data-scroll-before");
+    await expect(region).toHaveAttribute("data-scroll-after");
+    await page.screenshot({ path: info.outputPath("benefits-start.png"), scale: "css" });
+    await region.focus();
+    await page.keyboard.press("PageDown");
+    await expect(region).toHaveAttribute("data-scroll-before");
+    await region.press("End");
+    await expect(region).not.toHaveAttribute("data-scroll-after");
+    expect(
+      await region.evaluate((node) => {
+        const rect = node.getBoundingClientRect();
+        return node.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.bottom - 2));
+      }),
+    ).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.screenshot({ path: info.outputPath("benefits-scrolled.png"), scale: "css" });
+  });
+}

@@ -1,9 +1,10 @@
+import { SourcePill } from "../components/SourcePill";
+import "./benefits.css";
 import { PEER_TAB_SELECTED } from "../components/ui/controlStyles";
 import { QURAN_TEXT_STYLE } from "../quranTypography";
 import { QuranVerseText } from "../components/QuranVerseText";
-/* The scroll region is intentionally keyboard-focusable so Page Down/arrow
-   scrolling works before a user reaches its first link. */
-/* eslint-disable jsx-a11y/no-noninteractive-tabindex */
+import { Card } from "../components/Card";
+import { ScrollEdgeViewport } from "../components/ScrollEdgeViewport";
 import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { Header } from "../components/LayoutShells";
 import { ScreenContainer } from "../components/ScreenContainer";
@@ -74,7 +75,7 @@ function EvidenceCard({
   const source = benefitEvidenceCitation(item, language);
 
   return (
-    <article className="flex flex-col rounded-3xl border border-border bg-card p-5 text-start shadow-raised sm:p-6">
+    <Card as="article" elevation="raised" padding="md" className="flex flex-col rounded-3xl text-start">
       {item.kind !== "quran" && (
         <h2 className="text-base font-black leading-7 text-foreground" dir="auto">
           {title}
@@ -95,15 +96,9 @@ function EvidenceCard({
         </p>
       )}
       <footer className="mt-auto flex items-center justify-between gap-3 pt-4">
-        <a
-          href={item.sourceUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="min-w-0 rounded text-xs font-bold leading-5 text-muted-foreground underline decoration-primary/45 underline-offset-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
-          dir="auto"
-        >
+        <SourcePill language={language} href={item.sourceUrl}>
           {source}
-        </a>
+        </SourcePill>
         <button
           type="button"
           aria-haspopup="dialog"
@@ -118,7 +113,7 @@ function EvidenceCard({
           <Share2 size={18} aria-hidden="true" />
         </button>
       </footer>
-    </article>
+    </Card>
   );
 }
 
@@ -178,7 +173,7 @@ export function BenefitsScreen({
       <div
         data-reading-chrome
         data-testid={showImages ? "zikr-importance-photo" : undefined}
-        className={showImages ? "reader-photo-header" : "shrink-0"}
+        className={showImages ? "benefits-header reader-photo-header" : "benefits-header shrink-0"}
       >
         {showImages && <CategoryDiscoveryImage category="zikr_importance" themeMode={themeMode} />}
         <Header
@@ -188,25 +183,30 @@ export function BenefitsScreen({
           onBack={onBack}
           language={language}
           elevateOnScroll={false}
+          right={
+            <button
+              type="button"
+              data-testid="share-benefits-collection-button"
+              onClick={(event) => {
+                event.currentTarget.focus({ preventScroll: true });
+                setSharingAllTab(true);
+              }}
+              className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-card text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+              aria-label={t(language, "benefits.shareTabCollectionAria", {
+                tab: t(language, `benefits.${activeSection}Tab`, { count: formatNumerals(total, language) }),
+              })}
+              title={t(language, "benefits.shareTabCollection")}
+            >
+              <Share2 size={16} aria-hidden="true" />
+            </button>
+          }
           backButtonClassName={showImages ? READING_HEADER_ACTION_CLASS : undefined}
         />
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col">
-        {/* The filter sits outside the scroll region, not sticky inside it.
-            Sticky put it in the same scroll box as the cards, which meant its
-            background had to be stretched back over the region's gutters and its
-            top padding to hide them — and both of those bleeds were measured
-            against a 20px gutter the region only has on a phone. From the small
-            tier up the gutter is 24px and the top padding was never covered at
-            all, so cards surfaced in a strip above the filter and down both
-            sides of it. A sibling of the scroll region cannot be scrolled over
-            at any width, and needs no bleed to prove it. */}
-        <div
-          className="w-full shrink-0 px-page pb-3 pt-3 flex flex-wrap sm:flex-nowrap items-center gap-2"
-          data-testid="benefits-filter-bar"
-        >
-          <div className="flex-[1_1_17rem] min-w-0">
+        <div className="benefits-filter w-full shrink-0 px-page pb-3 pt-3" data-testid="benefits-filter-bar">
+          <div className="min-w-0">
             <TabList
               value={activeSection}
               onChange={setActiveSection}
@@ -215,37 +215,21 @@ export function BenefitsScreen({
               idPrefix="benefits"
               aria-label={t(language, "benefits.sectionsLabel")}
               indicatorClassName="bg-primary/10"
-              className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-2 rounded-2xl border border-border bg-card p-1"
+              className="grid grid-cols-3 gap-1 rounded-full border border-border bg-card p-1"
               itemClassName={(selected) =>
-                `min-h-11 rounded-xl px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
+                `min-h-11 min-w-0 rounded-full px-[4px] py-2 text-xs font-semibold [overflow-wrap:normal] [text-wrap:balance] transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
                   selected ? PEER_TAB_SELECTED : "text-muted-foreground hover:bg-muted"
                 }`
               }
             />
           </div>
-          <button
-            type="button"
-            data-testid="share-benefits-collection-button"
-            onClick={(event) => {
-              event.currentTarget.focus({ preventScroll: true });
-              setSharingAllTab(true);
-            }}
-            className="flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-btn border border-border bg-card px-3 text-label font-bold text-foreground shadow-xs transition-[color,background-color,border-color,box-shadow,transform] hover:bg-muted active:scale-95 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
-            aria-label={t(language, "benefits.shareTabCollectionAria", {
-              tab: t(language, `benefits.${activeSection}Tab`, { count: formatNumerals(total, language) }),
-            })}
-            title={t(language, "benefits.shareTabCollection")}
-          >
-            <Share2 size={16} aria-hidden="true" />
-            <span className="hidden sm:inline">{t(language, "benefits.shareTabCollection")}</span>
-          </button>
         </div>
 
-        <div
+        <ScrollEdgeViewport
           role="region"
           aria-label={t(language, "benefits.title")}
           tabIndex={0}
-          className="w-full min-h-0 flex-1 overflow-y-auto px-page pb-8 pt-1 outline-none focus-visible:ring-1 focus-visible:ring-ring/40"
+          className="benefits-scroll w-full overflow-y-auto px-page pb-8 pt-1 outline-none focus-visible:ring-1 focus-visible:ring-ring/40"
           data-testid="benefits-scroll-region"
         >
           <section
@@ -279,7 +263,7 @@ export function BenefitsScreen({
               </button>
             )}
           </section>
-        </div>
+        </ScrollEdgeViewport>
 
         {(sharingEvidence || sharingAllTab) && (
           <Suspense fallback={null}>

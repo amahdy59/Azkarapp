@@ -1,3 +1,4 @@
+import { ScrollEdgeViewport } from "./ScrollEdgeViewport";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Modal } from "./ResponsiveSheet";
@@ -665,7 +666,9 @@ export function CollectionShareModal({
   useEffect(() => {
     const root = surface;
     if (!open || !root || typeof ResizeObserver === "undefined") return;
-    const fixed = Array.from(root.children).filter((child) => !child.hasAttribute("data-sharing-body"));
+    const fixed = Array.from(root.children).filter(
+      (child) => !child.hasAttribute("data-sharing-body") && !child.classList.contains("sharing-scroll-frame"),
+    );
     const observer = new ResizeObserver(() => {
       const fixedHeight = fixed.reduce((sum, child) => sum + (child as HTMLElement).offsetHeight, 0);
       setScrollWhole(fixedHeight + 180 > root.clientHeight);
@@ -884,8 +887,9 @@ export function CollectionShareModal({
             )}
           </div>
         )}
-        <div
-          ref={bodyScrollRef}
+        <ScrollEdgeViewport
+          frameClassName="sharing-scroll-frame"
+          viewportRef={bodyScrollRef}
           data-testid="sharing-scroll"
           data-sharing-body
           className="min-h-0 flex-1 overflow-y-auto scroll-py-4"
@@ -1801,7 +1805,7 @@ export function CollectionShareModal({
               {dialogDescription ?? t(language, "shareStudio.description")}
             </DialogPrimitive.Description>
           </div>
-        </div>
+        </ScrollEdgeViewport>
         <div data-testid="sharing-actions" className="shrink-0 border-t border-border bg-card p-[12px]">
           {view !== "quick" ? (
             <Button variant="default" className="min-h-12 w-full" onClick={() => changeView("quick")}>

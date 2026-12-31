@@ -68,6 +68,8 @@ it("announces loading failure and retries without fabricating content", async ()
 
 it("keeps unapproved stories and the redundant ayah study out of the learning entry", () => {
   render(<DailyLearningSection language="en" />);
+  expect(screen.getAllByRole("heading")).toHaveLength(1);
+  expect(screen.getByRole("heading", { name: "Today’s hadith" })).toBeVisible();
   expect(screen.queryByRole("button", { name: "Read today’s ayah" })).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Read this week’s story" })).not.toBeInTheDocument();
 });

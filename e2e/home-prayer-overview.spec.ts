@@ -167,6 +167,8 @@ async function assertSummary(page: Page, singleLine = false) {
     button.style.removeProperty("display");
     const style = getComputedStyle(node);
     return {
+      desktop: node.hasAttribute("data-desktop-summary"),
+      disclosureCenter: Math.abs(control.top + control.height / 2 - card.top - card.height / 2),
       verticalEdge:
         node.hasAttribute("data-mobile-compact") &&
         node.closest(".home-prayer-status-stack")!.clientWidth <=
@@ -195,12 +197,17 @@ async function assertSummary(page: Page, singleLine = false) {
           : [],
     };
   });
-  expect(corner.verticalEdge).toBeCloseTo(7, 0);
-  expect(corner.side).toBeCloseTo(11, 0);
+  if (corner.desktop) {
+    expect(corner.disclosureCenter).toBeLessThanOrEqual(1);
+    expect(corner.side).toBeGreaterThanOrEqual(11);
+  } else {
+    expect(corner.verticalEdge).toBeCloseTo(7, 0);
+    expect(corner.side).toBeCloseTo(11, 0);
+    expect(corner.symmetry).toBeLessThanOrEqual(1);
+    expect(corner.affectsLayout).toBe(false);
+  }
   expect(corner.width).toBeGreaterThanOrEqual(44);
   expect(corner.height).toBeGreaterThanOrEqual(44);
-  expect(corner.symmetry).toBeLessThanOrEqual(1);
-  expect(corner.affectsLayout).toBe(false);
   expect(corner.verticalPadding).toBeLessThanOrEqual(1);
   expect(corner.hit).toBe(true);
   for (const offset of corner.qiblaCenter) expect(offset).toBeLessThanOrEqual(1);
@@ -360,7 +367,7 @@ for (const language of ["ar", "en"] as const) {
   }
 }
 
-test("Home corner disclosure preserves geometry and transparent hover @cross-browser", async ({ page }, info) => {
+test("Home disclosure preserves responsive placement and transparent hover @cross-browser", async ({ page }, info) => {
   await page.setViewportSize({ width: 390, height: 1000 });
   await openHome(page, "ar", "glass");
   for (const width of [390, 834, 1440, 320]) {

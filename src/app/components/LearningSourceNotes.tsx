@@ -1,3 +1,4 @@
+import { SourcePill } from "./SourcePill";
 import { Children, useState, type ReactNode } from "react";
 import { learningT } from "../i18n/learning";
 import { Modal, SheetHeader } from "./ResponsiveSheet";
@@ -74,10 +75,9 @@ export function LearningSourceNotes({
               <ul className="learn-source-note-links" aria-label={learningT(language, "primaryReferences")}>
                 {note.references.map((reference) => (
                   <li key={`${reference.url}:${reference.collection.en}:${reference.number}`}>
-                    <a href={reference.url} target="_blank" rel="noopener noreferrer">
+                    <SourcePill language={language} href={reference.url}>
                       <span>{reference.collection[language]}</span> <bdi dir="ltr">{reference.number}</bdi>
-                      <span className="sr-only">{learningT(language, "sourceNewTab")}</span>
-                    </a>
+                    </SourcePill>
                   </li>
                 ))}
               </ul>

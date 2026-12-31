@@ -32,17 +32,6 @@
   background: linear-gradient(145deg, color-mix(in srgb, var(--card) 96%, var(--primary)), var(--card));
 }
 
-.daily-learning-choice {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: var(--learning-card-radius);
-  padding: 1rem;
-  background: color-mix(in srgb, var(--muted) 55%, transparent);
-}
-
 .daily-hadith-body {
   min-height: 0;
   overflow-y: auto;

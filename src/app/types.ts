@@ -313,6 +313,8 @@ export interface UserSettingsState {
   categoryImages?: boolean;
   /** Device-only progress presentation on Home's daily zikr/wird cards. */
   wirdProgressStyle?: WirdProgressStyle;
+  /** Reversible Home prayer presentation. Classic remains the rollout default. */
+  prayerStripVariant?: PrayerStripVariant;
   hapticFeedback: boolean;
   forceRtl: boolean;
   colorBlindSupport: ColorBlindSupport;
@@ -408,6 +410,9 @@ export interface PrayerTrackingRecord {
 export type MushafTheme = "follow-app" | ThemeMode | "oled";
 export type MushafPageTheme = ThemeMode | "oled";
 export type MushafLayout = "auto" | "single" | "spread";
+
+/** Home prayer presentation under the reversible Phase 0 rollout. */
+export type PrayerStripVariant = "classic" | "refined";
 
 /**
  * Which edge of a wide reading surface carries the vertical tool rail.

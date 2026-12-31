@@ -62,6 +62,8 @@ export function SettingsScreen({
   homeWirdImages = false,
   wirdProgressStyle = "ring",
   onWirdProgressStyleChange,
+  prayerStripVariant = "classic",
+  onPrayerStripVariantChange,
   paperTexture = true,
   onPaperTextureChange,
   masbahaAppearance,
@@ -303,6 +305,8 @@ export function SettingsScreen({
             homeWirdImages={homeWirdImages}
             wirdProgressStyle={wirdProgressStyle}
             onWirdProgressStyleChange={onWirdProgressStyleChange}
+            prayerStripVariant={prayerStripVariant}
+            onPrayerStripVariantChange={onPrayerStripVariantChange}
             paperTexture={paperTexture}
             onPaperTextureChange={onPaperTextureChange}
             masbahaAppearance={masbahaAppearance}

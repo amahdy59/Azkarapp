@@ -238,6 +238,7 @@
   inset-block-end: 6px;
   justify-content: flex-start;
 }
+
 /* The existing control shares this one surface, not a nested card or frost. */
 .home-prayer-summary-context .home-qibla-slot {
   min-inline-size: 0;
@@ -1298,6 +1299,79 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
     padding-inline: 0.125rem;
   }
 }
+
+/* Keep the refined scaffold's explicit mobile grid after the shared phone
+   rules above. The classic selectors remain untouched. */
+.home-prayer-interval[data-prayer-strip-variant="refined"][data-mobile-compact] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.625rem;
+}
+
+.home-prayer-interval[data-prayer-strip-variant="refined"][data-mobile-compact] > .home-prayer-time-progress {
+  position: relative;
+  inset: auto;
+  grid-row: 1;
+}
+
+.home-prayer-interval[data-prayer-strip-variant="refined"][data-mobile-compact] > .home-prayer-summary-context {
+  grid-row: 2;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "countdown countdown"
+    "qibla location";
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.home-prayer-interval[data-prayer-strip-variant="refined"][data-mobile-compact]
+  .home-prayer-summary-context
+  > .home-prayer-countdown-control {
+  grid-area: countdown;
+  min-block-size: 3.5rem;
+  padding: 0.25rem 0.75rem 0.5rem;
+  border-block-end: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+}
+
+.home-prayer-interval[data-prayer-strip-variant="refined"][data-mobile-compact]
+  .home-prayer-summary-context
+  > .home-qibla-slot {
+  grid-area: qibla;
+  min-inline-size: 0;
+  padding-inline: 0;
+}
+
+.home-prayer-interval[data-prayer-strip-variant="refined"][data-mobile-compact]
+  .home-prayer-summary-context
+  > .home-prayer-location {
+  grid-area: location;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.home-prayer-interval[data-prayer-strip-variant="refined"][data-mobile-compact] > .home-prayer-disclosure {
+  position: relative;
+  inset: auto;
+  grid-row: 3;
+  inline-size: 100%;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--overview-accent) 42%, var(--border));
+  border-radius: var(--radius-lg, 0.75rem);
+  background: color-mix(in srgb, var(--overview-accent) 8%, transparent);
+}
+
+.home-prayer-interval[data-prayer-strip-variant="refined"][data-mobile-compact] .home-prayer-disclosure-label {
+  position: static;
+  inline-size: auto;
+  block-size: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  font-size: var(--text-xs);
+}
 @container prayer-status (max-width: 20rem) {
   .home-prayer-interval[data-mobile-compact] .home-prayer-summary-countdown {
     font-size: var(--text-base);
@@ -1411,4 +1485,48 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
 }
 .home-prayer-overview-v2[data-on-glass] .home-morning-times {
   color: var(--on-media);
+}
+
+/* Wide summaries keep all prayer information and disclosure on one row.
+   Wrapping provides recovery when the reader enlarges text. */
+.home-prayer-interval[data-desktop-summary] {
+  align-items: center;
+}
+.home-prayer-interval[data-desktop-summary] .home-prayer-summary-context {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.375rem 0.875rem;
+}
+.home-prayer-interval[data-desktop-summary] :is(.home-prayer-summary-value, .home-prayer-remaining) {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.125rem 0.5rem;
+}
+.home-prayer-interval[data-desktop-summary] .home-prayer-remaining {
+  padding: 0;
+  padding-inline-start: 0.875rem;
+  border-inline-start: 1px solid var(--border);
+}
+.home-prayer-interval[data-desktop-summary] :is(.home-prayer-summary-label, .home-prayer-summary-time) {
+  font-size: var(--text-sm);
+}
+.home-prayer-interval[data-desktop-summary] .home-prayer-summary-countdown {
+  font-size: var(--text-base);
+}
+.home-prayer-interval[data-desktop-summary] .home-prayer-summary-icon-frame {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+.home-prayer-interval[data-desktop-summary] .home-prayer-summary-icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.home-prayer-interval[data-desktop-summary]:not([data-mobile-compact]) .home-prayer-disclosure {
+  position: relative;
+  inset: auto;
+  align-items: center;
+  justify-content: center;
 }

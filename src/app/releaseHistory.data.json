@@ -1,5 +1,20 @@
 [
   {
+    "release": "2026-12-31",
+    "ar": [
+      "شاهد اسم الصلاة القادمة وموعدها والوقت المتبقي في سطر واحد على الشاشات الواسعة. يبقى التصميم الكلاسيكي افتراضيًا على الهاتف.",
+      "تصفّح أقسام فوائد الذكر الثلاثة من صف واحد، وشارك القسم من أعلى الصفحة.",
+      "تصفّح الكتب والمراجع بحواف تمرير أكثر هدوءًا، وافتح المراجع المرتبطة في علامة تبويب مستقلة.",
+      "افتح حديث اليوم من بطاقة أبسط في قسم التعلّم."
+    ],
+    "en": [
+      "See the next prayer, its scheduled time, and the countdown on one line on wide screens. Phones default to Classic.",
+      "Switch between the three Dhikr Benefits sections in one row and share a section from the header.",
+      "See softer scroll edges in books and reference panels, and open linked citations in a separate tab.",
+      "Open today’s hadith from a simpler card in Learn."
+    ]
+  },
+  {
     "release": "2026-12-30-05",
     "ar": [
       "تجد شرح حديث اليوم ومراجعه بجوار نص الحديث في صفحة القراءة.",

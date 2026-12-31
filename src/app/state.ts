@@ -154,6 +154,7 @@ export const DEFAULT_APP_STATE: AppStateSnapshot = {
     homeWirdImages: false,
     categoryImages: false,
     wirdProgressStyle: "ring",
+    prayerStripVariant: "classic",
     hapticFeedback: true,
     forceRtl: false,
     colorBlindSupport: "none",
@@ -1103,6 +1104,7 @@ export function normalizeAppState(value: unknown, fallbackSavedZikrIds: string[]
       paperTexture: typeof settings?.paperTexture === "boolean" ? settings.paperTexture : true,
       masbahaAppearance: normalizeMasbahaAppearance(settings?.masbahaAppearance),
       wirdProgressStyle: settings?.wirdProgressStyle === "line" ? "line" : "ring",
+      prayerStripVariant: settings?.prayerStripVariant === "refined" ? "refined" : "classic",
       categoryImages: cardImagePreference(settings),
       homeWirdImages: cardImagePreference(settings),
       appMaterial:
@@ -1615,6 +1617,8 @@ export function mergeAppStates(base: AppStateSnapshot, incoming: Partial<AppStat
       paperTexture: safeBase.settings.paperTexture,
       masbahaAppearance: safeBase.settings.masbahaAppearance,
       wirdProgressStyle: safeBase.settings.wirdProgressStyle,
+      // The prayer strip is a device-local rollout choice during review.
+      prayerStripVariant: safeBase.settings.prayerStripVariant ?? "classic",
       readerToolLabels:
         typeof incoming.settings?.readerToolLabels === "boolean"
           ? incoming.settings.readerToolLabels

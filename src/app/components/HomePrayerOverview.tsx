@@ -7,7 +7,7 @@ import { trackedLocation } from "../prayerMoment";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { t } from "../i18n";
 import { formatNumerals } from "../formatting";
-import type { AppLanguage, PrayerName, PrayerTrackingRecord } from "../types";
+import type { AppLanguage, PrayerName, PrayerStripVariant, PrayerTrackingRecord } from "../types";
 import { ProgressBar } from "./ProgressBar";
 import "./home-prayer-overview.css";
 
@@ -17,6 +17,7 @@ interface SummaryProps {
   dayKey: string;
   elapsedPercent: number;
   nextPrayerAt?: number;
+  desktopMinutes?: number;
   onGlass?: boolean;
   expanded: boolean;
   onToggleExpanded: () => void;
@@ -24,6 +25,7 @@ interface SummaryProps {
   qibla?: ReactNode;
   compactMobile?: boolean;
   location?: ReactNode;
+  prayerStripVariant?: PrayerStripVariant;
 }
 
 /** Persistent context; scroll and clock updates never change the reader's choice. */
@@ -33,6 +35,7 @@ export function HomePrayerSummary({
   dayKey,
   elapsedPercent,
   nextPrayerAt,
+  desktopMinutes,
   onGlass = false,
   expanded,
   onToggleExpanded,
@@ -40,11 +43,15 @@ export function HomePrayerSummary({
   qibla,
   compactMobile = false,
   location,
+  prayerStripVariant = "classic",
 }: SummaryProps) {
+  const refinedPhone = compactMobile && prayerStripVariant === "refined";
+  const desktopSummary = !compactMobile && desktopMinutes !== undefined;
   const next = models.find((model) => model.state === "next");
   const Icon = next ? PRAYER_ICON[next.prayer] : null;
   const elapsed = Number.isFinite(elapsedPercent) ? Math.max(0, Math.min(100, elapsedPercent)) : 0;
   const nextName = next ? prayerDisplayName(next.prayer, language, dayKey) : "";
+  const desktopDuration = desktopSummary ? formatDesktopPrayerDuration(desktopMinutes, language) : undefined;
   const countdown = next && (
     <span
       className="home-prayer-summary-stat home-prayer-remaining"
@@ -56,7 +63,19 @@ export function HomePrayerSummary({
           prayer: nextName,
         })}
       </span>
-      {compactMobile || nextPrayerAt === undefined ? (
+      {desktopDuration !== undefined ? (
+        <span
+          id="home-prayer-countdown"
+          className="home-prayer-summary-countdown"
+          role="timer"
+          aria-label={t(language, "prayerTracking.desktopCountdownDescription", {
+            prayer: nextName,
+            duration: desktopDuration,
+          })}
+        >
+          {desktopDuration}
+        </span>
+      ) : compactMobile || nextPrayerAt === undefined ? (
         <bdi
           id="home-prayer-countdown"
           role="timer"
@@ -97,6 +116,8 @@ export function HomePrayerSummary({
         data-testid="home-prayer-interval"
         data-has-qibla={qibla ? "true" : undefined}
         data-mobile-compact={compactMobile || undefined}
+        data-desktop-summary={desktopSummary || undefined}
+        data-prayer-strip-variant={prayerStripVariant}
       >
         {next && (
           <ProgressBar
@@ -112,7 +133,7 @@ export function HomePrayerSummary({
             className="home-prayer-time-progress"
           />
         )}
-        {compactMobile && disclosure}
+        {compactMobile && !refinedPhone && disclosure}
         <div className="home-prayer-summary-context">
           {compactMobile && <div className="home-prayer-countdown-control">{countdown}</div>}
           {next && !compactMobile && (
@@ -140,13 +161,32 @@ export function HomePrayerSummary({
           {qibla}
           {compactMobile && location}
         </div>
-        {!compactMobile && disclosure}
+        {(!compactMobile || refinedPhone) && disclosure}
       </div>
     </div>
   );
 }
 
-/** Only the visible desktop display ticks; the minute clock still owns prayer rollover. */
+function formatDesktopPrayerDuration(minutes: number, language: AppLanguage) {
+  if (minutes <= 0) return t(language, "prayerTracking.remainingUnderMinute");
+  const unit = (value: number, name: "hour" | "minute") =>
+    new Intl.NumberFormat(language, {
+      style: "unit",
+      unit: name,
+      unitDisplay: "long",
+      numberingSystem: language === "ar" ? "arab" : "latn",
+    }).format(value);
+  const hours = Math.floor(minutes / 60);
+  const remainder = minutes % 60;
+  if (!hours) return unit(remainder, "minute");
+  if (!remainder) return unit(hours, "hour");
+  return t(language, "prayerTracking.desktopDuration", {
+    hours: unit(hours, "hour"),
+    minutes: unit(remainder, "minute"),
+  });
+}
+
+/** The tablet timer ticks locally while the Home minute clock owns prayer rollover. */
 function LivePrayerCountdown({
   deadline,
   language,

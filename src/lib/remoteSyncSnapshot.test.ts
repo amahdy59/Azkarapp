@@ -4,6 +4,14 @@ import type { AppStateSnapshot, StoredSession } from "../app/types";
 import { assertNoForbiddenSyncFields, buildRemoteSyncSnapshot, FORBIDDEN_SYNC_KEYS } from "./remoteSyncSnapshot";
 
 describe("remoteSyncSnapshot privacy boundary", () => {
+  it("omits and rejects the device-only prayer strip preference", () => {
+    const snapshot = buildRemoteSyncSnapshot({
+      ...DEFAULT_APP_STATE,
+      settings: { ...DEFAULT_APP_STATE.settings, prayerStripVariant: "refined" },
+    });
+    expect(snapshot.settings).not.toHaveProperty("prayerStripVariant");
+    expect(() => assertNoForbiddenSyncFields({ settings: { prayerStripVariant: "refined" } })).toThrow();
+  });
   it("omits and rejects the device-only wird progress style", () => {
     const snapshot = buildRemoteSyncSnapshot({
       ...DEFAULT_APP_STATE,

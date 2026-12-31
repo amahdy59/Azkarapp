@@ -1,4 +1,4 @@
-/* eslint-disable jsx-a11y/no-noninteractive-tabindex -- The named reading scroll region must be keyboard reachable. */
+import { ScrollEdgeViewport } from "../components/ScrollEdgeViewport";
 import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowPrevious, ChevronNext, ChevronPrevious, Download, Undo, X } from "../components/icons";
 import { ScreenContainer } from "../components/ScreenContainer";
@@ -805,9 +805,11 @@ function AvailableLearningReader({
           )}
 
           {unit && (
-            <section
+            <ScrollEdgeViewport
+              as="section"
+              frameClassName="learn-scroll-frame"
               id="learning-reading-scroll"
-              ref={scroll}
+              viewportRef={scroll}
               tabIndex={0}
               aria-label={resource.title}
               className="learn-reading-scroll"
@@ -1056,7 +1058,7 @@ function AvailableLearningReader({
                   </section>
                 )}
               </div>
-            </section>
+            </ScrollEdgeViewport>
           )}
 
           {toast && (

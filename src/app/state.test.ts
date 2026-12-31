@@ -40,6 +40,15 @@ describe("app state persistence", () => {
       readerToolLabels: true,
     });
   });
+  it("defaults the reversible prayer strip to classic and accepts refined", () => {
+    expect(normalizeAppState({}).settings.prayerStripVariant).toBe("classic");
+    expect(normalizeAppState({ settings: { prayerStripVariant: "refined" } }).settings.prayerStripVariant).toBe(
+      "refined",
+    );
+    expect(normalizeAppState({ settings: { prayerStripVariant: "unknown" } }).settings.prayerStripVariant).toBe(
+      "classic",
+    );
+  });
   it("normalizes and remembers the local paper texture choice across reload and foreign merges", () => {
     expect(normalizeAppState({}).settings.paperTexture).toBe(true);
     expect(normalizeAppState({ settings: { paperTexture: "false" } }).settings.paperTexture).toBe(true);

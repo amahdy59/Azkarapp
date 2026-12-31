@@ -360,3 +360,7 @@ Home disclosure presentation, 9 December 2026: location selection omits its deco
 The 15–20-minute opening approximation is documented by [IslamQA 72828](https://islamqa.info/en/answers/72828); the pre-Dhuhr buffer and mid-morning guidance are documented by [IslamQA 22389](https://islamqa.info/en/answers/22389). [Jordan Iftaa 4298](https://aliftaa.jo/QuestionPrintEn.aspx?QuestionId=4298) also describes an approximate post-sunrise opening. These are scheduling approximations rather than claims that one offset universally measures the observed solar height.
 
 Night midpoint and last-third start divide the actual elapsed interval from today's Maghrib to tomorrow's Fajr, including the IANA timezone's DST transition. This follows the sunset-to-dawn definition described in [IslamQA 9940](https://islamqa.info/en/answers/9940). The API exposes instants so after-midnight events keep their dates. It does not add new rulings about prayer validity, attendance or completion.
+
+## Responsive strip correction — 31 December 2026
+
+Classic is the phone default, with Refined selectable for this device in Appearance & language. At 900 CSS px and above, the status strip presents the prayer icon, name, scheduled time, minute-based remaining duration and disclosure on one row. The name appears once with the time beside it. The timer retains the full prayer context in its accessible name. Enlarged text can wrap the groups. Existing dated calculations, tracking and location owners provide the data.

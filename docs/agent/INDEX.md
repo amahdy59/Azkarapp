@@ -1,3 +1,5 @@
+[Active responsive foundations phase](phases/RESPONSIVE_FOUNDATIONS_2026_12_31.md) · [Consolidated master plan](phases/MASTER_UX_TAJWEED_RELEASE_PLAN_2026_12_31.md)
+
 # Agent working index
 
 ## Isolated Learning reader completion — 29 December 2026

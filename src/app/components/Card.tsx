@@ -36,7 +36,7 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(
       data-material-card
       data-card-action={actionable || undefined}
       data-material-elevation={elevation}
-      className={`surface-card-finish ${actionable ? "card-hover-surface" : ""} ${elevation === "overlay" ? "rounded-3xl" : "rounded-2xl"} border border-border/40 bg-card ${PADDING_CLASS[padding]} ${ELEVATION_CLASS[elevation]} ${className}`.trim()}
+      className={`min-w-0 surface-card-finish ${actionable ? "card-hover-surface" : ""} ${elevation === "overlay" ? "rounded-3xl" : "rounded-2xl"} border border-border/40 bg-card ${PADDING_CLASS[padding]} ${ELEVATION_CLASS[elevation]} ${className}`.trim()}
       {...rest}
     >
       {children}

@@ -5,6 +5,8 @@ import { fileURLToPath, URL } from "node:url";
 import { FEATURE_SPECS, featureBrowserArguments } from "./run-feature-browser-tests.mjs";
 
 const SOURCE_OWNERS = [
+  [/^src\/app\/components\/(?:SourcePill|ScrollEdgeViewport)\.tsx$/, ["reader", "learning", "sharing"]],
+  [/^src\/app\/components\/scroll-edge\.css$/, ["reader", "learning", "sharing"]],
   [/^src\/app\/(?:achievements\/|screens\/quranProgressStats\.ts$)/, ["progress", "quran"]],
   [
     /^src\/app\/(?:notification(?:Copy|EvidenceRoute)\.ts|content\/notificationShortBenefits\.ts|i18n\/prayerNotifications\.ts)$/,

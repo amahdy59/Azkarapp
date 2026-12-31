@@ -60,6 +60,7 @@ import { SituationalShortcuts } from "../components/SituationalShortcuts";
 import type {
   AppLanguage,
   ThemeMode,
+  PrayerStripVariant,
   CategoryId,
   DailyCollectionCompletion,
   LocationSettings,
@@ -178,6 +179,7 @@ export function HomeScreen({
   themeMode = "light",
   homeWirdImages = false,
   wirdProgressStyle = "ring",
+  prayerStripVariant = "classic",
   homeMaterial = "system",
   reduceMotion = false,
   hapticFeedback = false,
@@ -230,6 +232,7 @@ export function HomeScreen({
   themeMode?: ThemeMode;
   homeWirdImages?: boolean;
   wirdProgressStyle?: WirdProgressStyle;
+  prayerStripVariant?: PrayerStripVariant;
   homeMaterial?: "inherit" | "system" | "glass" | "solid";
   reduceMotion?: boolean;
   hapticFeedback?: boolean;
@@ -598,10 +601,7 @@ export function HomeScreen({
     [now, language, locationSettings],
   );
   const morningPrayerSchedule = useMemo(() => getMorningPrayerSchedule(now, locationSettings), [now, locationSettings]);
-  const elapsedPercent = useMemo(
-    () => 100 - getPrayerTimeline(now, locationSettings).remainingPercent,
-    [now, locationSettings],
-  );
+  const prayerTimeline = useMemo(() => getPrayerTimeline(now, locationSettings), [now, locationSettings]);
   useEffect(() => {
     const node = prayerStatusRef.current;
     if (!node) {
@@ -867,19 +867,23 @@ export function HomeScreen({
                   models={prayerCardModels}
                   language={language}
                   dayKey={todayKey}
-                  elapsedPercent={elapsedPercent}
-                  nextPrayerAt={getPrayerTimeline(now, locationSettings).next.at}
+                  elapsedPercent={100 - prayerTimeline.remainingPercent}
+                  desktopMinutes={
+                    compactTabletQibla ? undefined : Math.floor((prayerTimeline.next.at - now.getTime()) / 60_000)
+                  }
+                  nextPrayerAt={prayerTimeline.next.at}
                   onGlass={homeVisualEffects}
                   expanded={prayerTimingsExpanded}
                   onToggleExpanded={() => setPrayerTimingsExpanded((value) => !value)}
                   disclosureDisabled={locationInteractionActive}
                   compactMobile={!alignLocationWithHeader}
+                  prayerStripVariant={prayerStripVariant}
                   location={!alignLocationWithHeader ? locationControl : undefined}
                   qibla={
                     onOpenQibla ? (
                       <HomeQiblaControl
                         compact
-                        inline={compactTabletQibla}
+                        inline={compactTabletQibla && (alignLocationWithHeader || prayerStripVariant === "classic")}
                         language={language}
                         hasCoordinates={Boolean(qiblaGuidance.coordinates)}
                         active={compactQiblaActive}

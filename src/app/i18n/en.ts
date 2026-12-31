@@ -243,6 +243,7 @@ const en = {
     roundTally: "Round {round} • Friday Total: {total}",
   },
   common: {
+    opensNewTab: "Opens in a new tab",
     juz: "Juz",
     next: "Next",
     previous: "Previous",
@@ -613,6 +614,8 @@ const en = {
     rawatibSummaryShort: "Rawatib: {summary}",
     optionalSummaryShort: "Optional: {summary}",
     timeLeft: "{time} remaining",
+    desktopCountdownDescription: "{duration} remaining until {prayer}",
+    desktopDuration: "{hours} and {minutes}",
     remainingLabel: "Remaining",
     remainingMinutes: "{minutes}m",
     remainingHoursMinutes: "{hours}h {minutes}",
@@ -2900,6 +2903,10 @@ const en = {
   settings: {
     languageCalendar: "Language & calendar",
     homeCardsAppearance: "Home & cards",
+    prayerStripSection: "Prayer strip layout",
+    prayerStripHint: "Try the refined mobile arrangement and switch back to Classic at any time during review.",
+    prayerStripClassic: "Classic",
+    prayerStripRefined: "Refined",
     accessibilitySummary: "High contrast {contrast} · Reduce motion {motion}",
     currentSetup: "Your current setup",
     opensReading: "Opens Reading",
