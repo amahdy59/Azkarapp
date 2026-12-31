@@ -326,7 +326,7 @@ The owner requires completing all phases and testing after each phase before rel
 | 5 — Full-screen Quran audio          | Pending                                              | Overlays, measured unobstructed reading area and tests                                                      |
 | 6 — Books and source hierarchy       | Source pills and Daily Hadith entry implemented      | Compact chrome, index, duplicate-heading audit and typography tests                                         |
 | 7 — Tajweed                          | Audit complete, 108 browser and 35 unit tests passed | Keep any visual refinement separate from the verified source, offline and accessibility baseline            |
-| 8 — Learning questions and benefits  | Pending                                              | Seven-question completion decision, source review and tests                                                 |
+| 8 — Learning questions and benefits  | Audit complete, 91 browser and 55 unit tests passed  | Seven-question implementation needs a versioned answer contract and content-review decision                 |
 | 9 — Integrated release               | Held until preceding phases complete                 | Final full gates, owner release direction, CI, deployment and production smoke                              |
 
 Current candidate local commits are 8ef7c90f and b88e5b25. The complete non-browser quality gate and 28 browser smoke tests passed. The interrupted affected suite is recorded by exact completed and remaining case lists in the local release evidence. The remote baseline remains 19b2ea47.
@@ -358,3 +358,7 @@ The compact header now contains the single Contents & search opener. The footer 
 ### Phase 7 Tajweed audit update
 
 The focused Tajweed inventory passed 108/108 across Chromium, Firefox smoke and WebKit smoke, with 35/35 focused unit tests passing. The audit covered signed optional resources, correction and withdrawal, corruption and forgery rejection, revision-guarded IndexedDB storage, offline reload, word-study identity and geometry, themes, forced colors, enlarged text, RTL/LTR, reduced transparency, keyboard recovery and axe checks. The initial WebKit failures were runner-library launch errors and passed after using the verified local browser bundle. No reviewed religious content changed. Tajweed visual refinement remains a separate, evidence-gated implementation step.
+
+### Phase 8 learning questions and benefits audit update
+
+The focused learning inventory passed 91/91 browser cases and 55/55 unit tests. The current reviewed Quran word deck contains 30 unique entries and stores one answer per civil day. Seven daily questions are feasible from existing reviewed entries, but require a versioned multi-answer record, migration of existing `v1` answers, explicit completion semantics, unique daily selection and additional responsive/offline coverage. Existing safe learning formats remain canonical word meaning, exact ayah/reference matching, reviewed Tajweed study and reviewed hadith/source recognition. No benefit or religious claim was rewritten in this audit.
