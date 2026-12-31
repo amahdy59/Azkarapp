@@ -334,3 +334,7 @@ Current candidate local commits are 8ef7c90f and b88e5b25. The complete non-brow
 ### Phase 3 local audit update
 
 The focused Qiblah audit passed 95 cases across Chromium, Firefox and WebKit. The unavailable state already uses calm compass language and a static-bearing recovery path. No additional warning treatment was introduced. Phase 3 audit work is locally complete. Broader prayer and Qiblah changes remain bounded by the recorded Classic phone decision and final publication hold.
+
+### Phase 4 local baseline audit update
+
+The focused Masbaha suite passed 76 cases across Chromium, Firefox and WebKit. Current counting, appearance, settings, focus, touch, enlarged text and accessibility fallback behavior remain stable. The composition redesign remains a separate implementation step with its own tests.
