@@ -130,3 +130,7 @@ All 46 cases in the selected production-build feature suite passed. The run cove
 ### Full-gate findings
 
 The complete suite ran 4,654 tests, with 4,653 passing and one presentation assertion expecting the former bracketed small element. The assertion now checks the exact citation in the source pill and verifies that the original pack remains intact. A separate complete lint rerun passed with zero warnings after removing the obsolete suppression. Formatting, build, type checks, content validators, motion checks, CSS checks and bundle budgets passed. A fresh complete gate is required before release.
+
+### Release audit repair
+
+The first push attempt stopped before quality checks on two high-severity advisories in ws 8.23.0, reached through Supabase Realtime. A narrow override selects ws 8.23.4, released on 18 December 2026 and outside the seven-day quarantine. Frozen installation succeeded and pnpm audit:prod reported no known vulnerabilities. The interface commit remains local until the tracked gates and exact-commit CI succeed.
