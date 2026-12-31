@@ -16,7 +16,7 @@ export interface QuranWordAnswer {
 
 export interface QuranWordQuizSession {
   version: 2;
-  answers: QuranWordAnswer[];
+  answers: Array<QuranWordAnswer | null>;
 }
 
 const transientAnswers = new Map<string, QuranWordAnswer>();
@@ -55,9 +55,9 @@ function parseSession(raw: string | null): QuranWordQuizSession | undefined {
         : undefined;
     if (Array.isArray(answersValue)) {
       const answers = answersValue
-        .map((answer) => parseAnswer(JSON.stringify(answer)))
-        .filter((answer): answer is QuranWordAnswer => Boolean(answer));
-      return answers.length ? { version: 2, answers } : undefined;
+        .map((answer) => (answer === null ? null : parseAnswer(JSON.stringify(answer))))
+        .filter((answer): answer is QuranWordAnswer | null => answer !== undefined);
+      return answers.some(Boolean) ? { version: 2, answers } : undefined;
     }
     const answer = parseAnswer(raw);
     return answer ? { version: 2, answers: [answer] } : undefined;
@@ -81,12 +81,12 @@ function readQuizSession(day: string): QuranWordQuizSession | undefined {
   }
 }
 
-export function readQuranWordAnswers(day: string): QuranWordAnswer[] {
+export function readQuranWordAnswers(day: string): Array<QuranWordAnswer | null> {
   return readQuizSession(day)?.answers ?? [];
 }
 
 export function readQuranWordAnswer(day: string): QuranWordAnswer | undefined {
-  return readQuranWordAnswers(day)[0];
+  return readQuranWordAnswers(day).find((answer): answer is QuranWordAnswer => Boolean(answer));
 }
 
 // Bind records that predate reviewId to the frozen first edition.
@@ -102,7 +102,7 @@ export function readQuranWordReviewExposures() {
   }
 
   for (const [day, answer] of transientAnswers) add(day, answer);
-  for (const [day, session] of transientSessions) for (const answer of session.answers) add(day, answer);
+  for (const [day, session] of transientSessions) for (const answer of session.answers) add(day, answer ?? undefined);
   try {
     for (let index = 0; index < window.localStorage.length; index += 1) {
       const key = window.localStorage.key(index);
@@ -111,7 +111,7 @@ export function readQuranWordReviewExposures() {
         const day = key.slice(QURAN_WORD_QUIZ_STORAGE_PREFIX.length);
         const session = parseSession(window.localStorage.getItem(key));
         if (session) {
-          for (const answer of session.answers) add(day, answer);
+          for (const answer of session.answers) add(day, answer ?? undefined);
           durable.add(day);
         }
       } catch {
@@ -184,8 +184,9 @@ export async function submitQuranWordAnswer(
 
     const answer = { verseKey, choice, answeredAt: Date.now(), reviewId: getQuranWordReviewId(question) };
     const answers = [...(current?.answers ?? [])];
+    while (answers.length <= questionIndex) answers.push(null);
     answers[questionIndex] = answer;
-    const session: QuranWordQuizSession = { version: 2, answers: answers.filter(Boolean) };
+    const session: QuranWordQuizSession = { version: 2, answers };
     try {
       window.localStorage.setItem(
         key,
