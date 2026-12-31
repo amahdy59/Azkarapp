@@ -39,3 +39,7 @@ The historical release report was analyzed without changing test behavior. It co
 ## Step 1D completed
 
 The cleanup preview is read-only. The largest release-cache entry is `cleanup-2026-12-30` at 4.47 GiB, followed by browser runtimes at 266.6 MiB and CI blobs at 240.2 MiB. No files, branches, worktrees or caches were removed. The preview keeps current runtimes, release evidence, traces, dirty worktrees and unpublished branches. Candidate cleanup requires a later explicit review after branch reachability and evidence preservation checks.
+
+## Step 1E completed
+
+Build-reuse review found that CI already prepares one immutable exact-commit browser build, seals its commit and environment identity, uploads it once and verifies it before every shard. Local runs deliberately build isolated snapshots with unique ports and report directories. Phase 1 keeps that boundary. No local cache or unverified build reuse was introduced.
