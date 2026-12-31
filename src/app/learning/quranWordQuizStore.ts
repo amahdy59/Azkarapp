@@ -48,9 +48,13 @@ function parseAnswer(raw: string | null): QuranWordAnswer | undefined {
 function parseSession(raw: string | null): QuranWordQuizSession | undefined {
   if (!raw) return;
   try {
-    const value = JSON.parse(raw) as Partial<QuranWordQuizSession> | QuranWordAnswer | null;
-    if (Array.isArray(value?.answers)) {
-      const answers = value.answers
+    const value = JSON.parse(raw) as unknown;
+    const answersValue =
+      typeof value === "object" && value !== null && "answers" in value
+        ? (value as { answers?: unknown }).answers
+        : undefined;
+    if (Array.isArray(answersValue)) {
+      const answers = answersValue
         .map((answer) => parseAnswer(JSON.stringify(answer)))
         .filter((answer): answer is QuranWordAnswer => Boolean(answer));
       return answers.length ? { version: 2, answers } : undefined;
