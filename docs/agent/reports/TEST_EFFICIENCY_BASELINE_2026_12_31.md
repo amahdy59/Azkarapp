@@ -35,3 +35,7 @@ The current inventory showed 28 overlaps between the 28-case core smoke run and 
 ## Step 1C completed
 
 The historical release report was analyzed without changing test behavior. It contains 8,573 records, 10 flakes and 9 WebKit flakes. The slowest executions are concentrated in WebKit sharing-polished-concepts and audio-track-sync. The exact flake list, per-project totals, durations and slowest cases are preserved in [the Phase 1 flake report](PHASE1_FLAKE_SHARD_ANALYSIS_2026_12_31.md) and its JSON companion. Cleanup and shard rebalancing remain pending preview steps.
+
+## Step 1D completed
+
+The cleanup preview is read-only. The largest release-cache entry is `cleanup-2026-12-30` at 4.47 GiB, followed by browser runtimes at 266.6 MiB and CI blobs at 240.2 MiB. No files, branches, worktrees or caches were removed. The preview keeps current runtimes, release evidence, traces, dirty worktrees and unpublished branches. Candidate cleanup requires a later explicit review after branch reachability and evidence preservation checks.
