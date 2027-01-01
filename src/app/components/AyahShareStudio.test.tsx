@@ -230,10 +230,21 @@ describe("AyahShareStudio", () => {
   });
   it("offers explicit saving via saveFile when native sharing is unsupported", async () => {
     canShareMultipleFiles.mockReturnValue(false);
-    const user = userEvent.setup();
-    render(<AyahShareStudio {...props} />);
-    await waitFor(() => expect(screen.getByRole("button", { name: "Save this card" })).toBeEnabled());
+    vi.useFakeTimers();
+    try {
+      await act(async () => {
+        render(<AyahShareStudio {...props} />);
+      });
+      expect(screen.getByRole("button", { name: "Save this card" })).toBeDisabled();
+      await act(async () => {
+        await vi.runOnlyPendingTimersAsync();
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(screen.getByRole("button", { name: "Save this card" })).toBeEnabled();
     expect(screen.getByRole("status")).toHaveTextContent("Image sharing is unavailable");
+    const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "Save this card" }));
     expect(saveFile).toHaveBeenCalledOnce();
     expect(shareMultipleFiles).not.toHaveBeenCalled();
