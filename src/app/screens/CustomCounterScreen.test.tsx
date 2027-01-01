@@ -82,6 +82,19 @@ describe("CustomCounterScreen", () => {
     expect(screen.queryByTestId("custom-counter-prev-btn")).not.toBeInTheDocument();
     expect(within(screen.getByTestId("masbaha-support-actions")).getAllByRole("button")).toHaveLength(4);
   });
+  it("reveals a clipped utility on focus without moving visible controls", () => {
+    render(<CustomCounterScreen isArabic={false} direction="ltr" onBack={vi.fn()} />);
+    const action = screen.getByTestId("masbaha-reference-direct");
+    const viewport = action.closest(".masbaha-reading")!;
+    vi.spyOn(viewport, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 320, 568));
+    const bounds = vi.spyOn(action, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 524, 52, 52));
+    action.scrollIntoView = vi.fn();
+    fireEvent.focus(action);
+    expect(action.scrollIntoView).toHaveBeenCalledWith({ block: "nearest", inline: "nearest", behavior: "instant" });
+    bounds.mockReturnValue(new DOMRect(0, 500, 52, 52));
+    fireEvent.focus(action);
+    expect(action.scrollIntoView).toHaveBeenCalledOnce();
+  });
   it("keeps unavailable listening explicit without advancing the count", async () => {
     const user = userEvent.setup();
     render(<CustomCounterScreen isArabic={false} direction="ltr" onBack={vi.fn()} />);
