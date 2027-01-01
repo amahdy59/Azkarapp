@@ -30,7 +30,6 @@ import { VisitorCount } from "../components/VisitorCount";
 import { useScrollElevation } from "../hooks/useScrollElevation";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { HomePrayerOverview, HomePrayerSummary } from "../components/HomePrayerOverview";
-import { PrayerTimetableSheet } from "../components/PrayerTimetableSheet";
 import { getNextPrayerCountdownTarget, getPrayerTimeline } from "../prayerTimeline";
 import type { PrayerCountdownTarget } from "../prayerTimeline";
 import { getReminderPlan, reminderCivilTime } from "../reminderPlan";
@@ -74,6 +73,9 @@ import type {
 import { NAVIGATION_FOCUS } from "../components/ui/controlStyles";
 
 const seenCompletions = new Set<string>();
+const PrayerTimetableSheet = lazy(() =>
+  import("../components/PrayerTimetableSheet").then((module) => ({ default: module.PrayerTimetableSheet })),
+);
 const HomeLearningSection = lazy(() =>
   import("./HomeLearningSection").then((module) => ({ default: module.HomeLearningSection })),
 );
@@ -1114,14 +1116,18 @@ export function HomeScreen({
             onGlass={false}
           />
 
-          <PrayerTimetableSheet
-            open={prayerTimetableOpen}
-            onClose={() => setPrayerTimetableOpen(false)}
-            date={now}
-            location={locationSettings}
-            language={language}
-            direction={direction}
-          />
+          {prayerTimetableOpen && (
+            <Suspense fallback={null}>
+              <PrayerTimetableSheet
+                open={prayerTimetableOpen}
+                onClose={() => setPrayerTimetableOpen(false)}
+                date={now}
+                location={locationSettings}
+                language={language}
+                direction={direction}
+              />
+            </Suspense>
+          )}
 
           {fridayInWindow && (
             <div className="px-page mx-auto w-full">
