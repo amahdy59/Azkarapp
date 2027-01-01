@@ -26,26 +26,26 @@ export async function assertPrayerOverview(page: Page) {
     nodes.map((node) => {
       const card = node.getBoundingClientRect();
       const button = node.querySelector("button")!;
-      const icon = node.querySelector("[data-prayer-icon]")!.getBoundingClientRect();
+      const iconElement = node.querySelector("[data-prayer-icon]")!;
+      const icon = iconElement.getClientRects().length ? iconElement.getBoundingClientRect() : null;
       const name = node.querySelector("h3")!.getBoundingClientRect();
       const time = node.querySelector("[data-prayer-time]")!.getBoundingClientRect();
       const badge = node.querySelector(".home-prayer-status-badge");
       const badgeBounds = badge?.getBoundingClientRect();
       const desktop = getComputedStyle(button).textAlign === "start";
-      const separate = icon.right <= name.left || name.right <= icon.left;
+      const separate = !icon || icon.right <= name.left || name.right <= icon.left;
+      const visibleInk = icon ? [icon, name, time] : [name, time];
       return {
         x: card.x,
         top: card.top,
         width: card.width,
         height: card.height,
         fits: button.scrollWidth <= button.clientWidth + 1,
-        iconTop: icon.top,
+        iconTop: icon?.top ?? null,
         nameTop: name.top,
         timeTop: time.top,
-        headerAligned: !desktop || Math.abs(icon.top + icon.height / 2 - name.top - name.height / 2) <= 4,
-        ordered: desktop
-          ? separate && name.bottom <= time.top + 1
-          : icon.bottom <= name.top + 1 && name.bottom <= time.top + 1,
+        headerAligned: !desktop || !icon || Math.abs(icon.top + icon.height / 2 - name.top - name.height / 2) <= 4,
+        ordered: (desktop ? separate : !icon || icon.bottom <= name.top + 1) && name.bottom <= time.top + 1,
         cornerStatus:
           !badgeBounds ||
           (getComputedStyle(badge!).position === "absolute" &&
@@ -53,9 +53,7 @@ export async function assertPrayerOverview(page: Page) {
             badgeBounds.bottom > card.top &&
             badgeBounds.left >= card.left &&
             badgeBounds.right <= card.right),
-        contained:
-          Math.min(icon.left, name.left, time.left) >= card.left &&
-          Math.max(icon.right, name.right, time.right) <= card.right,
+        contained: visibleInk.every((box) => box.left >= card.left && box.right <= card.right),
       };
     }),
   );
@@ -68,9 +66,10 @@ export async function assertPrayerOverview(page: Page) {
     expect(cell.cornerStatus, JSON.stringify(cell)).toBe(true);
     expect(cell.contained, JSON.stringify(cell)).toBe(true);
     const peers = cells.filter((other) => Math.abs(other.top - cell.top) < 1);
+    expect(peers.every((peer) => (peer.iconTop === null) === (cell.iconTop === null))).toBe(true);
     for (const key of ["height", "iconTop", "nameTop", "timeTop"] as const) {
-      const positions = peers.map((peer) => peer[key]);
-      expect(Math.max(...positions) - Math.min(...positions), key).toBeLessThanOrEqual(1);
+      const positions = peers.map((peer) => peer[key]).filter((position): position is number => position !== null);
+      if (positions.length) expect(Math.max(...positions) - Math.min(...positions), key).toBeLessThanOrEqual(1);
     }
   }
   expect(await row.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
