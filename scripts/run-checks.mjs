@@ -15,7 +15,7 @@
 
 import { spawn } from "node:child_process";
 import os from "node:os";
-import { pruneStaleArtifacts } from "./clean-stale-artifacts.mjs";
+import { protectArtifact, pruneStaleArtifacts } from "./clean-stale-artifacts.mjs";
 import { qualityFingerprint, recordQualityPass, invalidateQualityPass } from "./quality-receipt.mjs";
 
 /**
@@ -116,6 +116,7 @@ try {
   }
 
   if (toolchain.code === 0) {
+    if (!process.env.VITEST) await Promise.all([protectArtifact(buildDirectory), protectArtifact(coverageDirectory)]);
     const concurrent = await runPool(CONCURRENT, MAX_CONCURRENT_STAGES);
     results.push(...concurrent);
 

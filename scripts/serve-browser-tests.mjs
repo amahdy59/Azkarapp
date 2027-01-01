@@ -4,7 +4,7 @@ import path from "node:path";
 import { browserTestPort } from "./browser-test-port.mjs";
 import { browserTestEnvironment } from "./browser-test-environment.mjs";
 import { verifyBrowserBuild } from "./browser-build.mjs";
-import { pruneStaleArtifacts } from "./clean-stale-artifacts.mjs";
+import { protectArtifact, pruneStaleArtifacts } from "./clean-stale-artifacts.mjs";
 
 const require = createRequire(import.meta.url);
 const vite = path.join(path.dirname(require.resolve("vite/package.json")), "bin/vite.js");
@@ -45,6 +45,7 @@ try {
     if (!process.env.CI) throw new Error("Shared browser artifacts are CI-only; local runs must build their snapshot.");
     await verifyBrowserBuild(output, port);
   } else {
+    if (!process.env.CI) await protectArtifact(output);
     await run(["build", "--outDir", output]);
   }
   await run(["preview", "--outDir", output, "--host", "127.0.0.1", "--port", String(port), "--strictPort"]);
