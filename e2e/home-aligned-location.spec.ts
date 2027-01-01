@@ -167,8 +167,7 @@ for (const language of ["ar", "en"] as const) {
         await expect(compass.locator(".home-qibla-inline-status")).toHaveCount(0);
         await expect(compass.locator(".home-qibla-copy")).toHaveClass(/sr-only/);
         await expect(compass).toHaveAccessibleName(/Qibla|القبلة/);
-        const dialBox = await compass.locator(".home-qibla-glyph > svg").boundingBox();
-        expect(dialBox?.width).toBe(48);
+        await expect(glyph).toHaveCSS("width", "48px");
         await compass.focus();
         await expect(page.getByRole("tooltip")).toBeVisible();
         await compass.press("Escape");
