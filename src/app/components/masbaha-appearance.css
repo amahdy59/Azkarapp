@@ -6,7 +6,13 @@
   margin: 0 auto;
 }
 .masbaha-screen[data-reading-focus="false"] .masbaha-counter-frame {
-  width: min(100%, 19rem, max(160px, calc(var(--masbaha-reading-height, 100cqh) - 22rem)));
+  width: min(100%, clamp(160px, 64cqw, 252px));
+}
+@media (min-width: 48rem) {
+  .masbaha-screen[data-reading-focus="false"] .masbaha-counter-frame {
+    width: min(100%, 284px);
+    max-width: none;
+  }
 }
 .masbaha-look-beads .masbaha-counter-frame {
   margin-bottom: 44px;
