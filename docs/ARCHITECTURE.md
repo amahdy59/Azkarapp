@@ -6,6 +6,14 @@ Public hosted media resolves through `https://media.wa-zaker.com` (`src/app/cont
 
 Navigation, Alt+2 and Home open the canonical reader directly. An unnumbered Quran/Mushaf route resumes the normalized saved position; explicit numbered routes, including page 1, remain exact. The legacy Quran-wird overview URL remains supported. KhatmahReaderScreen composes MushafReadingPlanPanel inside the existing protected sheet. The panel owns visit-local editing/input state only and reuses the embedded draft editor and existing daily/overall/weekly selectors. App supplies historical daily goals, the last reading event and existing record/undo/plan callbacks. No persistence, merge, source, resource, audio or offline schema changes. [Scope](agent/phases/MUSHAF_DIRECT_ACCESS_2026_12_09.md).
 
+## Mobile Mushaf location and section-based Wird
+
+The compact reader’s location control shows the current surah and Juz. The footer folio shows the page and opens page jump. Selection adds Share to the footer’s existing end group. The daily count continues to open the same progress sheet. At narrow widths the decorative ring yields to the count and the existing progress line. Desktop spread navigation still identifies its pages separately.
+
+A daily plan can carry a section unit, quantity and starting page alongside its page-goal fallback. Older daily plans remain page-based. The shared daily selectors calculate assignments against the bundled Madani page boundaries using pages already recorded in the plan’s earlier days. Today’s page range stays stable while reading, and the next unread page within the range drives continuation. The existing day history, normalization and sync pathways remain authoritative. Progress counts whole printed pages, including for section boundaries within a page. [Local phase report](agent/reports/MUSHAF_MOBILE_HEADER_WIRD_UNITS_LOCAL.md)
+
+The shared Wird editor uses separate plan-type and daily-goal pickers. Daily presets are 4 pages, half a Juz and one Juz. Half a Juz uses the existing one-Hizb plan representation. Custom amount reveals unit and quantity fields, and the draft preview uses the same assignment calculation as the saved plan. In the ordinary desktop reader, the canvas has 4px of space at each block edge. The existing 56px bars, 44px actions and source-page geometry still govern the reader.
+
 ## Reversible Mushaf selection — 9 December 2026
 
 useMushafStudy distinguishes deliberate toggleSelection from explicit select/navigate. Clearing selection records an explicit page-local null so fallback/playback cannot immediately reselect an ayah; changing pages restores ordinary context. Both reader hosts use the toggle for native ayah/reference activation. MushafStudyPanel keeps page-wide Tafsir mounted through deselection and passes selected identity separately from its loading/navigation anchor. No persistence, source, offline or audio ownership changes.

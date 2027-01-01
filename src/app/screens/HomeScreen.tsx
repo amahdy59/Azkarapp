@@ -60,6 +60,7 @@ import { SituationalShortcuts } from "../components/SituationalShortcuts";
 import type {
   AppLanguage,
   ThemeMode,
+  PrayerStripVariant,
   CategoryId,
   DailyCollectionCompletion,
   LocationSettings,
@@ -178,6 +179,7 @@ export function HomeScreen({
   themeMode = "light",
   homeWirdImages = false,
   wirdProgressStyle = "ring",
+  prayerStripVariant = "classic",
   homeMaterial = "system",
   reduceMotion = false,
   hapticFeedback = false,
@@ -229,6 +231,7 @@ export function HomeScreen({
   themeMode?: ThemeMode;
   homeWirdImages?: boolean;
   wirdProgressStyle?: WirdProgressStyle;
+  prayerStripVariant?: PrayerStripVariant;
   homeMaterial?: "inherit" | "system" | "glass" | "solid";
   reduceMotion?: boolean;
   hapticFeedback?: boolean;
@@ -872,12 +875,13 @@ export function HomeScreen({
                   onToggleExpanded={() => setPrayerTimingsExpanded((value) => !value)}
                   disclosureDisabled={locationInteractionActive}
                   compactMobile={!alignLocationWithHeader}
+                  prayerStripVariant={prayerStripVariant}
                   location={!alignLocationWithHeader ? locationControl : undefined}
                   qibla={
                     onOpenQibla ? (
                       <HomeQiblaControl
                         compact
-                        inline={compactTabletQibla}
+                        inline={compactTabletQibla && prayerStripVariant === "classic"}
                         language={language}
                         hasCoordinates={Boolean(qiblaGuidance.coordinates)}
                         active={compactQiblaActive}

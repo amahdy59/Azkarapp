@@ -5,7 +5,7 @@ import { formatNumerals } from "../formatting";
 import { t } from "../i18n";
 import { readingPlanText } from "../i18n/mushafReadingPlan";
 import { readerOptionsText } from "../i18n/mushafReaderOptions";
-import { getQuranWirdDayProgress, getQuranWirdGoal } from "../screens/quranWirdGoal";
+import { getQuranWirdDayProgress, getQuranWirdGoal, getQuranWirdSection } from "../screens/quranWirdGoal";
 import { computeQuranProgressStats } from "../screens/quranProgressStats";
 import { currentSaturdayWeekKeys } from "../screens/quranWirdWeek";
 import { QuranWirdScreen, planLabel } from "../screens/QuranWirdScreen";
@@ -31,6 +31,7 @@ export function MushafReadingPlanPanel({
   finalPages,
   onRecordPages,
   onPlanChange,
+  onResume,
   onClose,
 }: {
   language: AppLanguage;
@@ -48,6 +49,7 @@ export function MushafReadingPlanPanel({
   finalPages?: readonly number[];
   onRecordPages?: (dayKey: string, pages: number[], goal: number) => void;
   onPlanChange?: (plan: QuranWirdPlan) => void;
+  onResume?: (page: number) => void;
   onClose: () => void;
 }) {
   const remainingFinalPages = finalPages?.filter((page) => !history[todayKey]?.includes(page)) ?? [];
@@ -62,6 +64,7 @@ export function MushafReadingPlanPanel({
     readingPlanText(language, key, values);
   const progress = getQuranWirdDayProgress(plan, history, todayKey);
   const goalResult = getQuranWirdGoal(plan, history, todayKey);
+  const section = getQuranWirdSection(plan, history, todayKey);
   const stats = computeQuranProgressStats(plan, history, position);
   const free = plan.kind === "free";
   const repeating = plan.kind === "repeating";
@@ -91,9 +94,6 @@ export function MushafReadingPlanPanel({
   if (editing && onPlanChange)
     return (
       <div className="mushaf-plan-editor" ref={editor}>
-        <Button variant="ghost" onClick={closeEditor}>
-          {text("back")}
-        </Button>
         <QuranWirdScreen
           embeddedPlanEditor
           language={language}
@@ -166,6 +166,11 @@ export function MushafReadingPlanPanel({
             <p className="text-sm text-muted-foreground">
               {free || progress.goal <= 0 ? text("saved") : text("goal", { goal: number(progress.goal) })}
             </p>
+            {section?.nextPage !== undefined && (
+              <p className="text-sm text-muted-foreground">
+                {t(language, "mushaf.todaySectionPages", { start: number(section.start), end: number(section.end) })}
+              </p>
+            )}
             {!free && progress.complete && <Check className="text-primary" size={20} aria-hidden="true" />}
           </div>
         </section>
@@ -174,11 +179,7 @@ export function MushafReadingPlanPanel({
           <div className="mushaf-plan-section-heading">
             <div>
               <p className="text-sm text-muted-foreground">{text("plan")}</p>
-              <h3 className="text-base font-bold">
-                {plan.kind === "daily"
-                  ? t(language, "mushaf.pagesPerDay", { count: number(plan.dailyPages) })
-                  : planLabel(language, plan)}
-              </h3>
+              <h3 className="text-base font-bold">{planLabel(language, plan)}</h3>
             </div>
             {onPlanChange && (
               <Button
@@ -188,7 +189,7 @@ export function MushafReadingPlanPanel({
                   setEditing(true);
                   requestAnimationFrame(() =>
                     editor.current
-                      ?.querySelector<HTMLElement>('[role="radio"][data-state="checked"]')
+                      ?.querySelector<HTMLElement>('[data-slot="select-trigger"]')
                       ?.focus({ preventScroll: true }),
                   );
                 }}
@@ -332,7 +333,14 @@ export function MushafReadingPlanPanel({
         </p>
       </div>
       <div className="mushaf-plan-footer">
-        <Button ref={resumeButton} className="mushaf-plan-resume" onClick={onClose}>
+        <Button
+          ref={resumeButton}
+          className="mushaf-plan-resume"
+          onClick={() => {
+            if (section?.nextPage !== undefined) onResume?.(section.nextPage);
+            onClose();
+          }}
+        >
           <BookOpen size={18} aria-hidden="true" />
           {text("resume")}
         </Button>

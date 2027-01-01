@@ -44,6 +44,14 @@ class GlancePreferencesTest {
         assertFalse(englishAdaptive.minimal)
     }
 
+    @Test fun dateFormatIsIndependentAndBackwardCompatible() {
+        assertEquals("weekday-date", GlancePreferences.decode(null, null, null).dateFormat)
+        assertEquals("weekday-date", GlancePreferences.decode(null, null, null, dateFormat = "invalid").dateFormat)
+        for (format in GlancePreferences.dateFormats) {
+            assertEquals(format, GlancePreferences.decode(null, "ar", "minimal", dateFormat = format).dateFormat)
+        }
+    }
+
     @Test fun invalidSettingsRestoreDefaults() {
         assertEquals(GlancePreferences(), GlancePreferences.decode("glass", "es", "fixed", "huge"))
     }

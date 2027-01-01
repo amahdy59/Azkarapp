@@ -3,6 +3,7 @@ import type { AppLanguage } from "../types";
 import { ReferenceCopyButton } from "./ReferenceCopyButton";
 import { ExternalLink } from "./icons";
 import { t } from "../i18n";
+import { Card } from "./Card";
 
 export interface ReferenceCardProps {
   title?: string;
@@ -47,10 +48,7 @@ export function ReferenceCard({
   const lang = isArabicText ? "ar" : language;
 
   return (
-    <article
-      data-material-card
-      className={`rounded-2xl border border-border/70 bg-card/80 p-4 text-start ${className}`.trim()}
-    >
+    <Card as="article" elevation="flat" padding="md" className={`bg-card/80 text-start ${className}`.trim()}>
       {title ? (
         <>
           <div className="flex items-start justify-between gap-2 mb-2">
@@ -115,6 +113,6 @@ export function ReferenceCard({
           )}
         </div>
       )}
-    </article>
+    </Card>
   );
 }

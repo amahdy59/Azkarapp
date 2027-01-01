@@ -35,19 +35,54 @@ for (const scenario of [
     const word = reader.locator('[data-mushaf-page] span[data-ayah-key]:not([role="button"])').nth(1);
     await expect(word).toBeVisible();
     const key = (await word.getAttribute("data-ayah-key"))!;
-    await word.click();
     if (width === 320) await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    const footer = reader
+      .locator(".mushaf-desktop-footer, .mushaf-control-band--bottom")
+      .filter({ visible: true })
+      .first();
+    const folio = footer.getByTestId(width >= 1024 ? "mushaf-desktop-page-jump" : "mushaf-furniture-page-btn").first();
+    const before = await footer.boundingBox();
+    const folioBefore = await folio.boundingBox();
+    await word.click();
     const row = page.getByTestId("mushaf-ayah-selection");
     const trigger = row.getByRole("button", { name: studyText(language, "shareOptions"), exact: true });
     await expect(row.getByRole("button")).toHaveCount(1);
     const bounds = (await trigger.boundingBox())!;
     expect(bounds.width).toBeGreaterThanOrEqual(44);
     expect(bounds.height).toBeGreaterThanOrEqual(44);
-    const footer = reader
-      .locator(".mushaf-desktop-footer, .mushaf-control-band--bottom")
-      .filter({ visible: true })
-      .first();
-    const before = await footer.boundingBox();
+    expect(await folio.boundingBox()).toEqual(folioBefore);
+    expect(await footer.boundingBox()).toEqual(before);
+    const footerGeometry = await footer.evaluate((node) => {
+      const controls = [...node.querySelectorAll("button")]
+        .filter((button) => {
+          const { width, height } = button.getBoundingClientRect();
+          return width > 1 && height > 1;
+        })
+        .map((button) => {
+          const { left, right, top, bottom, width, height } = button.getBoundingClientRect();
+          return { name: button.getAttribute("aria-label"), left, right, top, bottom, width, height };
+        });
+      return { controls, width: node.clientWidth, scrollWidth: node.scrollWidth };
+    });
+    expect(footerGeometry.scrollWidth, JSON.stringify(footerGeometry)).toBeLessThanOrEqual(footerGeometry.width + 1);
+    for (const [index, box] of footerGeometry.controls.entries()) {
+      expect(box.left, JSON.stringify(box)).toBeGreaterThanOrEqual(-1);
+      expect(box.right, JSON.stringify(box)).toBeLessThanOrEqual(width + 1);
+      expect(box.width, JSON.stringify(box)).toBeGreaterThanOrEqual(44);
+      expect(box.height, JSON.stringify(box)).toBeGreaterThanOrEqual(44);
+      for (const other of footerGeometry.controls.slice(index + 1)) {
+        expect(
+          box.right <= other.left + 1 ||
+            other.right <= box.left + 1 ||
+            box.bottom <= other.top + 1 ||
+            other.bottom <= box.top + 1,
+          JSON.stringify([box, other]),
+        ).toBe(true);
+      }
+    }
+    if (info.project.name === "desktop-chromium") {
+      await page.screenshot({ path: info.outputPath("share-footer.png"), scale: "css" });
+    }
     await trigger.click();
     const menu = page.getByRole("menu");
     await expect(menu).toHaveAttribute("data-dropdown-surface", "");

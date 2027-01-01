@@ -12,6 +12,7 @@ internal data class GlancePreferences(
     val layout: String = "auto",
     val textSize: String = "standard",
     val fontType: String = "ibm",
+    val dateFormat: String = "weekday-date",
     val showSettingsButton: Boolean = true,
 ) {
     fun languageFor(planLanguage: String): String =
@@ -26,6 +27,7 @@ internal data class GlancePreferences(
         val layouts = listOf("auto", "minimal")
         val textSizes = listOf("standard", "large", "xlarge")
         val fontTypes = listOf("system", "ibm", "noto", "cairo", "classic")
+        val dateFormats = listOf("weekday-date", "long", "numeric")
 
         fun decode(
             theme: String?,
@@ -33,6 +35,7 @@ internal data class GlancePreferences(
             layout: String?,
             textSize: String? = null,
             fontType: String? = null,
+            dateFormat: String? = null,
             showSettingsButton: Boolean = true,
         ) = GlancePreferences(
             theme = theme?.takeIf { it in themes } ?: "app",
@@ -40,6 +43,7 @@ internal data class GlancePreferences(
             layout = layout?.takeIf { it in layouts } ?: "auto",
             textSize = textSize?.takeIf { it in textSizes } ?: "standard",
             fontType = fontType?.takeIf { it in fontTypes } ?: "ibm",
+            dateFormat = dateFormat?.takeIf { it in dateFormats } ?: "weekday-date",
             showSettingsButton = showSettingsButton,
         )
     }
@@ -68,6 +72,7 @@ internal object GlanceInstanceSettings {
             layout = values.getString("layout-$id", null),
             textSize = values.getString("text-size-$id", null),
             fontType = values.getString("font-type-$id", null),
+            dateFormat = values.getString("date-format-$id", null),
             showSettingsButton = values.getBoolean("settings-button-$id", true),
         )
     }
@@ -79,6 +84,7 @@ internal object GlanceInstanceSettings {
             .putString("layout-$id", settings.layout)
             .putString("text-size-$id", settings.textSize)
             .putString("font-type-$id", settings.fontType)
+            .putString("date-format-$id", settings.dateFormat)
             .putBoolean("settings-button-$id", settings.showSettingsButton)
             .commit()
 
@@ -89,6 +95,7 @@ internal object GlanceInstanceSettings {
             .remove("layout-$id")
             .remove("text-size-$id")
             .remove("font-type-$id")
+            .remove("date-format-$id")
             .remove("settings-button-$id")
             .apply()
     }

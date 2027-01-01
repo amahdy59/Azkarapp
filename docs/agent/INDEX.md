@@ -1,5 +1,13 @@
 # Agent working index
 
+## Final local UX and widget review — 1 January 2027
+
+The [current local readiness report](reports/FINAL_LOCAL_UX_WIDGET_REVIEW_2027_01_01_REPORT.md) records the working-tree review, reversible prayer strip, dated Glance widget fixes, quality-gate results and outstanding Android/iOS device acceptance. No push or publication is included.
+
+## Owner-requested master plan — 31 December 2026
+
+The [responsive UX, Tajweed, and release master plan](phases/MASTER_UX_TAJWEED_RELEASE_PLAN_2026_12_31.md) consolidates the current screenshots, prayer-strip rollback path, Masbaha and immersive audio proposals, Tajweed audit scope, and release-efficiency recommendations. Its [visual direction boards](evidence/master-plan-visuals-2026-12-31/README.md) are concept references only. [Phase 0 prayer-strip evidence](evidence/prayer-strip-phase0-2026-12-31/README.md) and the [Phase 0 report](reports/PRAYER_STRIP_PHASE0_SCAFFOLD_2026_12_31_REPORT.md) record the preserved classic default and refined scaffold.
+
 ## Independent phase chats — 27 December 2026
 
 The [coordination registry](PARALLEL_CHAT_COORDINATION_2026_12_27.md) links all four local plans and their required Markdown/reference manifests. It records current commissioning, isolated branches, file ownership and shared integration responsibilities. The broader work follows the consolidated V5 plan below.

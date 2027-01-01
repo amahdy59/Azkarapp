@@ -7,7 +7,7 @@ import { trackedLocation } from "../prayerMoment";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { t } from "../i18n";
 import { formatNumerals } from "../formatting";
-import type { AppLanguage, PrayerName, PrayerTrackingRecord } from "../types";
+import type { AppLanguage, PrayerName, PrayerStripVariant, PrayerTrackingRecord } from "../types";
 import { ProgressBar } from "./ProgressBar";
 import "./home-prayer-overview.css";
 
@@ -24,6 +24,7 @@ interface SummaryProps {
   qibla?: ReactNode;
   compactMobile?: boolean;
   location?: ReactNode;
+  prayerStripVariant?: PrayerStripVariant;
 }
 
 /** Persistent context; scroll and clock updates never change the reader's choice. */
@@ -40,6 +41,7 @@ export function HomePrayerSummary({
   qibla,
   compactMobile = false,
   location,
+  prayerStripVariant = "classic",
 }: SummaryProps) {
   const next = models.find((model) => model.state === "next");
   const Icon = next ? PRAYER_ICON[next.prayer] : null;
@@ -97,6 +99,7 @@ export function HomePrayerSummary({
         data-testid="home-prayer-interval"
         data-has-qibla={qibla ? "true" : undefined}
         data-mobile-compact={compactMobile || undefined}
+        data-prayer-strip-variant={prayerStripVariant}
       >
         {next && (
           <ProgressBar
@@ -112,7 +115,7 @@ export function HomePrayerSummary({
             className="home-prayer-time-progress"
           />
         )}
-        {compactMobile && disclosure}
+        {compactMobile && prayerStripVariant === "classic" && disclosure}
         <div className="home-prayer-summary-context">
           {compactMobile && <div className="home-prayer-countdown-control">{countdown}</div>}
           {next && !compactMobile && (
@@ -140,7 +143,7 @@ export function HomePrayerSummary({
           {qibla}
           {compactMobile && location}
         </div>
-        {!compactMobile && disclosure}
+        {(!compactMobile || prayerStripVariant === "refined") && disclosure}
       </div>
     </div>
   );

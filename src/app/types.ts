@@ -312,6 +312,8 @@ export interface UserSettingsState {
   categoryImages?: boolean;
   /** Device-only progress presentation on Home's daily zikr/wird cards. */
   wirdProgressStyle?: WirdProgressStyle;
+  /** Reversible Home prayer presentation. Classic remains the rollout default. */
+  prayerStripVariant?: PrayerStripVariant;
   hapticFeedback: boolean;
   forceRtl: boolean;
   colorBlindSupport: ColorBlindSupport;
@@ -408,6 +410,9 @@ export type MushafTheme = "follow-app" | ThemeMode | "oled";
 export type MushafPageTheme = ThemeMode | "oled";
 export type MushafLayout = "auto" | "single" | "spread";
 
+/** Home prayer presentation under the reversible Phase 0 rollout. */
+export type PrayerStripVariant = "classic" | "refined";
+
 /**
  * Which edge of a wide reading surface carries the vertical tool rail.
  *
@@ -444,6 +449,9 @@ export interface MushafTajweedPreferences {
 export type QuranWirdPlanKind =
   "khatmah30" | "daily" | "custom" | "hijriMonth" | "gregorianMonth" | "free" | "repeating";
 
+/** User-facing unit for a daily wird. Progress remains normalized to pages. */
+export type QuranWirdUnit = "pages" | "quarter" | "hizb" | "juz";
+
 /** The last verified page the reader opened, with enough context for a useful resume label. */
 export interface QuranReadingPosition {
   page: number;
@@ -468,6 +476,10 @@ export interface QuranReadingEvent {
 export interface QuranWirdPlan {
   kind: QuranWirdPlanKind;
   dailyPages: number;
+  /** Optional daily unit added after the original page-based plan contract. */
+  dailyUnit?: QuranWirdUnit;
+  /** Number of selected units per day. `dailyPages` remains the canonical goal. */
+  dailyUnits?: number;
   durationDays?: number;
   startedDayKey?: string;
   startPage?: number;

@@ -1,9 +1,8 @@
 import { PEER_TAB_SELECTED } from "../components/ui/controlStyles";
 import { QURAN_TEXT_STYLE } from "../quranTypography";
 import { QuranVerseText } from "../components/QuranVerseText";
-/* The scroll region is intentionally keyboard-focusable so Page Down/arrow
-   scrolling works before a user reaches its first link. */
-/* eslint-disable jsx-a11y/no-noninteractive-tabindex */
+import { Card } from "../components/Card";
+import { ScrollEdgeViewport } from "../components/ScrollEdgeViewport";
 import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { Header } from "../components/LayoutShells";
 import { ScreenContainer } from "../components/ScreenContainer";
@@ -74,7 +73,7 @@ function EvidenceCard({
   const source = benefitEvidenceCitation(item, language);
 
   return (
-    <article className="flex flex-col rounded-3xl border border-border bg-card p-5 text-start shadow-raised sm:p-6">
+    <Card as="article" elevation="raised" padding="md" className="flex flex-col rounded-3xl text-start">
       {item.kind !== "quran" && (
         <h2 className="text-base font-black leading-7 text-foreground" dir="auto">
           {title}
@@ -118,7 +117,7 @@ function EvidenceCard({
           <Share2 size={18} aria-hidden="true" />
         </button>
       </footer>
-    </article>
+    </Card>
   );
 }
 
@@ -241,11 +240,11 @@ export function BenefitsScreen({
           </button>
         </div>
 
-        <div
+        <ScrollEdgeViewport
           role="region"
           aria-label={t(language, "benefits.title")}
           tabIndex={0}
-          className="w-full min-h-0 flex-1 overflow-y-auto px-page pb-8 pt-1 outline-none focus-visible:ring-1 focus-visible:ring-ring/40"
+          className="w-full overflow-y-auto px-page pb-8 pt-1 outline-none focus-visible:ring-1 focus-visible:ring-ring/40"
           data-testid="benefits-scroll-region"
         >
           <section
@@ -279,7 +278,7 @@ export function BenefitsScreen({
               </button>
             )}
           </section>
-        </div>
+        </ScrollEdgeViewport>
 
         {(sharingEvidence || sharingAllTab) && (
           <Suspense fallback={null}>

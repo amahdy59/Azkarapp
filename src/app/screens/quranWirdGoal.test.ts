@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { effectiveDailyGoal, getQuranWirdGoal, getReadingMonthDuration } from "./quranWirdGoal";
+import {
+  effectiveDailyGoal,
+  getQuranWirdDayProgress,
+  getQuranWirdGoal,
+  getQuranWirdSection,
+  getReadingMonthDuration,
+} from "./quranWirdGoal";
 import type { QuranWirdPlan } from "../types";
 
 const plan: QuranWirdPlan = {
@@ -12,6 +18,53 @@ const plan: QuranWirdPlan = {
 };
 
 describe("Quran Wird goal calculation", () => {
+  it("starts from the saved page, scopes today's count and advances on the following day", () => {
+    const daily: QuranWirdPlan = {
+      kind: "daily",
+      dailyUnit: "juz",
+      dailyUnits: 1,
+      dailyPages: 2,
+      startedDayKey: "2026-08-24",
+      startPage: 40,
+    };
+    const history = { "2026-08-23": [40], "2026-08-24": [1, 40, 40] };
+    expect(getQuranWirdSection(daily, history, "2026-08-24")).toMatchObject({ start: 40, end: 41, nextPage: 41 });
+    expect(getQuranWirdDayProgress(daily, history, "2026-08-24")).toEqual({
+      goal: 2,
+      read: 1,
+      remaining: 1,
+      complete: false,
+    });
+    expect(getQuranWirdSection(daily, history, "2026-08-25")).toMatchObject({ start: 41, end: 41, goal: 1 });
+    expect(getQuranWirdSection(daily, { ...history, "2026-08-24": [40, 41] }, "2026-08-26")).toMatchObject({
+      start: 42,
+      end: 61,
+      goal: 20,
+      nextPage: 42,
+    });
+  });
+
+  it("uses consecutive boundaries and caps an assignment at the end of the Mushaf", () => {
+    const daily: QuranWirdPlan = {
+      kind: "daily",
+      dailyUnit: "quarter",
+      dailyUnits: 2,
+      dailyPages: 6,
+      startedDayKey: "2026-08-24",
+      startPage: 596,
+    };
+    expect(getQuranWirdSection(daily, {}, "2026-08-24")).toMatchObject({ start: 596, end: 604, goal: 9 });
+    expect(
+      getQuranWirdSection(
+        daily,
+        {
+          "2026-08-24": Array.from({ length: 9 }, (_, index) => index + 596),
+        },
+        "2026-08-25",
+      ),
+    ).toMatchObject({ goal: 0, nextPage: undefined });
+  });
+
   it("uses the actual starting range", () => {
     expect(effectiveDailyGoal(plan, {}, "2026-08-24")).toBe(11);
   });

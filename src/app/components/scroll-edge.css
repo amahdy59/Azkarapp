@@ -48,3 +48,70 @@ html[data-app-material-resolved="glass"],
     --scroll-edge-display: none;
   }
 }
+
+/* Shared content-edge treatment for reader sheets and scrolling panels. The
+   fades sit outside the scroll flow so they never change document geometry. */
+.scroll-edge-frame {
+  position: relative;
+  display: flex;
+  min-block-size: 0;
+  min-inline-size: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  --scroll-edge-surface: var(--background);
+}
+
+.scroll-edge-viewport {
+  min-block-size: 0;
+  min-inline-size: 0;
+  flex: 1 1 auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+[data-scroll-edge-fade] {
+  position: absolute;
+  inset-inline: 0;
+  block-size: 1rem;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+[data-scroll-edge-fade="top"] {
+  inset-block-start: 0;
+  background: linear-gradient(to bottom, var(--scroll-edge-surface), transparent);
+}
+
+[data-scroll-edge-fade="bottom"] {
+  inset-block-end: 0;
+  background: linear-gradient(to top, var(--scroll-edge-surface), transparent);
+}
+
+[data-scroll-edge-viewport][data-scroll-edge-overflow="true"][data-scroll-edge-start="false"]
+  ~ [data-scroll-edge-fade="top"],
+[data-scroll-edge-viewport][data-scroll-edge-overflow="true"][data-scroll-edge-end="false"]
+  ~ [data-scroll-edge-fade="bottom"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-edge-fade] {
+    transition: none;
+  }
+}
+
+:is(.high-contrast, .reduce-transparency) [data-scroll-edge-fade] {
+  opacity: 0;
+  background: var(--scroll-edge-surface);
+  transition: none;
+}
+
+@media (forced-colors: active), (prefers-reduced-transparency: reduce) {
+  [data-scroll-edge-fade] {
+    opacity: 0;
+    background: var(--scroll-edge-surface);
+    transition: none;
+  }
+}

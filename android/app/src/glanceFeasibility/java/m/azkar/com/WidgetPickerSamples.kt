@@ -4,6 +4,7 @@ import android.content.Context
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.RemoteViews
 import android.widget.TextView
 import androidx.compose.ui.unit.DpSize
@@ -35,6 +36,8 @@ object WidgetPickerSamples {
 
     private fun hasText(view: View): Boolean =
         (view is TextView && !view.text.isNullOrBlank()) ||
+            (view is ImageView && view.id == R.id.glance_widget_glyphs &&
+                view.drawable != null && !view.contentDescription.isNullOrBlank()) ||
             (view is ViewGroup && (0 until view.childCount).any { hasText(view.getChildAt(it)) })
 
     @JvmStatic fun render(context: Context, index: Int, language: String): RemoteViews = runBlocking(Dispatchers.Default) {
@@ -42,11 +45,12 @@ object WidgetPickerSamples {
         compose(context, kind, language)
     }
 
-    @JvmStatic fun renderMatrixSample(context: Context, index: Int, language: String,
-        theme: String, width: Int, height: Int, minimal: Boolean, scene: String?): RemoteViews =
+    @JvmStatic @JvmOverloads fun renderMatrixSample(context: Context, index: Int, language: String,
+        theme: String, width: Int, height: Int, minimal: Boolean, scene: String?,
+        dateFormat: String = "weekday-date"): RemoteViews =
         runBlocking(Dispatchers.Default) {
             val size = DpSize(width.dp, height.dp)
-            ConfigurationSpecimen(ConfigurableGlance.entries[index], minimal, language, theme, size, scene)
+            ConfigurationSpecimen(ConfigurableGlance.entries[index], minimal, language, theme, size, scene, dateFormat = dateFormat)
                 .compose(context, size = size)
         }
 }

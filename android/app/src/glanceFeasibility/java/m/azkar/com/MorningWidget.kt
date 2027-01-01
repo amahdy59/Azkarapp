@@ -18,7 +18,6 @@ import m.azkar.com.widget.domain.MorningWindows
 import m.azkar.com.widget.ui.DirectionalPair
 import m.azkar.com.widget.ui.GlanceIbmText
 import m.azkar.com.widget.ui.LocalWidgetTextSize
-import m.azkar.com.widget.ui.PrayerIcon
 import m.azkar.com.widget.ui.QuickSettingsButton
 import m.azkar.com.widget.ui.WidgetDimensions
 import m.azkar.com.widget.ui.WidgetTheme
@@ -40,9 +39,10 @@ fun MorningWidget(
     size: DpSize,
     minimal: Boolean = false,
     showSettingsButton: Boolean = true,
+    dateFormat: String = "weekday-date",
 ) {
     val window = MorningWindows.at(GlancePrayerData.timetable(plan, now), now)
-    val day = window?.let { GlancePrayerData.presentation(context, plan, it.day.from)?.day }
+    val day = window?.let { GlancePrayerData.presentation(context, plan, it.day.from, language, dateFormat)?.day }
     val sunrise = day?.sunriseTime
     val duha = day?.duhaTime
     val dhuhr = day?.prayers?.firstOrNull { it.id == "dhuhr" }
@@ -58,6 +58,7 @@ fun MorningWidget(
         MorningStage.TOMORROW -> R.string.glance_next_morning
     })
     val remaining = GlanceCountdown.remaining(context, window.dhuhr.at, now, language)
+    val date = GlancePrayerData.dateLabel(plan, window.day.from, language, dateFormat)
     val summary = context.getString(R.string.glance_morning_summary, title, sunrise, duha, dhuhr.time)
     val osScale = context.resources.configuration.fontScale
     val textSizePref = LocalWidgetTextSize.current
@@ -68,7 +69,7 @@ fun MorningWidget(
     FamilySurface(
         context,
         theme,
-        summary,
+        listOf(date, summary).joinToString(if (language == "ar") "، " else ", "),
         familyAction(context, widgetId, "#/home"),
         mirrored = mirrored,
         inset = space.inset,
@@ -78,9 +79,10 @@ fun MorningWidget(
         if (compact) {
             if (!minimal && space.headingFits) {
                 DirectionalPair(mirrored, {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        PrayerIcon(context, theme, "shorouk")
-                        Spacer(GlanceModifier.width(WidgetDimensions.denseGap))
+                    Column {
+                        if (size.height >= 170.dp && effectiveScale <= 1.15f) {
+                            GlanceIbmText(context, date, theme.text, WidgetTypography.BODY_SP, FontWeight.Bold)
+                        }
                         GlanceIbmText(context, title, theme.goldText, WidgetTypography.BODY_SP, FontWeight.Bold)
                     }
                 }, {
@@ -105,8 +107,9 @@ fun MorningWidget(
                 upcoming = window.stage == MorningStage.AFTER_SUNRISE,
             )
         } else {
+            GlanceIbmText(context, date, theme.text, WidgetTypography.BODY_SP, FontWeight.Bold)
             DirectionalPair(mirrored, {
-                GlanceIbmText(context, title, theme.goldText, WidgetTypography.BODY_SP, FontWeight.Bold)
+                GlanceIbmText(context, title, theme.goldText, WidgetTypography.CAPTION_SP, FontWeight.Bold)
             }, {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     GlanceIbmText(context, remaining, theme.text, WidgetTypography.METRIC_SP, FontWeight.Bold)

@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import userEvent from "@testing-library/user-event";
 import { MushafReadingPlanPanel } from "./MushafReadingPlanPanel";
 import { getProgressDayKey } from "../progress";
 import type { ComponentProps } from "react";
@@ -101,11 +102,13 @@ describe("MushafReadingPlanPanel", () => {
     expect(screen.queryByText("Today's goal is complete")).not.toBeInTheDocument();
   });
 
-  it("cancels draft changes without saving and restores focus to Edit", () => {
+  it("cancels draft changes without saving and restores focus to Edit", async () => {
     vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame"] });
     const props = setup();
     fireEvent.click(screen.getByRole("button", { name: "Edit plan" }));
-    fireEvent.click(screen.getByRole("radio", { name: "Read freely", exact: true }));
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("combobox", { name: "Plan type", exact: true }));
+    await user.click(screen.getByRole("option", { name: "Read freely", exact: true }));
     expect(props.onPlanChange).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Cancel", exact: true }));
     act(() => vi.advanceTimersToNextFrame());
@@ -114,13 +117,17 @@ describe("MushafReadingPlanPanel", () => {
     expect(props.onClose).not.toHaveBeenCalled();
   });
 
-  it("saves through the existing plan boundary and returns to progress", () => {
+  it("saves a half-Juz pace through the existing plan boundary and returns to progress", async () => {
     const props = setup();
     fireEvent.click(screen.getByRole("button", { name: "Edit plan" }));
-    fireEvent.click(screen.getByRole("radio", { name: "Read freely", exact: true }));
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("combobox", { name: "Daily reading goal", exact: true }));
+    await user.click(screen.getByRole("option", { name: "Half a Juz (1 Hizb)", exact: true }));
     const form = screen.getByRole("form", { name: "Reading plan", exact: true });
-    fireEvent.click(within(form).getByRole("button", { name: "Read freely", exact: true }));
-    expect(props.onPlanChange).toHaveBeenCalledWith(expect.objectContaining({ kind: "free", dailyPages: 0 }));
+    fireEvent.click(within(form).getByRole("button", { name: "Save plan", exact: true }));
+    expect(props.onPlanChange).toHaveBeenCalledWith(
+      expect.objectContaining({ kind: "daily", dailyUnit: "hizb", dailyUnits: 1 }),
+    );
     expect(screen.getByTestId("mushaf-plan-overview")).toBeVisible();
     expect(props.onClose).not.toHaveBeenCalled();
   });

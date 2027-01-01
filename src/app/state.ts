@@ -154,6 +154,7 @@ export const DEFAULT_APP_STATE: AppStateSnapshot = {
     homeWirdImages: false,
     categoryImages: false,
     wirdProgressStyle: "ring",
+    prayerStripVariant: "classic",
     hapticFeedback: true,
     forceRtl: false,
     colorBlindSupport: "none",
@@ -586,6 +587,17 @@ function normalizeQuranWirdPlan(value: unknown, fallbackGoal: number): QuranWird
     plan.dailyPages <= 604
       ? plan.dailyPages
       : fallbackGoal;
+  const dailyUnit =
+    plan.dailyUnit === "pages" || plan.dailyUnit === "quarter" || plan.dailyUnit === "hizb" || plan.dailyUnit === "juz"
+      ? plan.dailyUnit
+      : undefined;
+  const dailyUnits =
+    typeof plan.dailyUnits === "number" &&
+    Number.isInteger(plan.dailyUnits) &&
+    plan.dailyUnits >= 1 &&
+    plan.dailyUnits <= 604
+      ? plan.dailyUnits
+      : undefined;
   const durationDays =
     typeof plan.durationDays === "number" &&
     Number.isInteger(plan.durationDays) &&
@@ -612,6 +624,8 @@ function normalizeQuranWirdPlan(value: unknown, fallbackGoal: number): QuranWird
     plan.targetPage >= (startPage ?? 1)
       ? plan.targetPage
       : undefined;
+  const sectionPlan =
+    kind === "daily" && dailyUnit && dailyUnit !== "pages" && dailyUnits && startPage && startedDayKey;
   const timed = kind === "custom" || kind === "khatmah30" || kind === "hijriMonth" || kind === "gregorianMonth";
 
   if (kind === "repeating") {
@@ -654,6 +668,14 @@ function normalizeQuranWirdPlan(value: unknown, fallbackGoal: number): QuranWird
   return {
     kind,
     dailyPages: kind === "free" ? 0 : kind === "khatmah30" ? 21 : dailyPages,
+    ...(sectionPlan
+      ? {
+          dailyUnit,
+          dailyUnits: Math.min(dailyUnits, { quarter: 240, hizb: 60, juz: 30 }[dailyUnit]),
+          startPage,
+          targetPage: 604,
+        }
+      : {}),
     ...(timed && (durationDays || kind === "hijriMonth" || kind === "gregorianMonth")
       ? { durationDays: durationDays ?? 30 }
       : {}),
@@ -1103,6 +1125,7 @@ export function normalizeAppState(value: unknown, fallbackSavedZikrIds: string[]
       paperTexture: typeof settings?.paperTexture === "boolean" ? settings.paperTexture : true,
       masbahaAppearance: normalizeMasbahaAppearance(settings?.masbahaAppearance),
       wirdProgressStyle: settings?.wirdProgressStyle === "line" ? "line" : "ring",
+      prayerStripVariant: settings?.prayerStripVariant === "refined" ? "refined" : "classic",
       categoryImages: cardImagePreference(settings),
       homeWirdImages: cardImagePreference(settings),
       appMaterial:
@@ -1615,6 +1638,8 @@ export function mergeAppStates(base: AppStateSnapshot, incoming: Partial<AppStat
       paperTexture: safeBase.settings.paperTexture,
       masbahaAppearance: safeBase.settings.masbahaAppearance,
       wirdProgressStyle: safeBase.settings.wirdProgressStyle,
+      // The prayer strip is a device-local rollout choice during review.
+      prayerStripVariant: safeBase.settings.prayerStripVariant ?? "classic",
       readerToolLabels:
         typeof incoming.settings?.readerToolLabels === "boolean"
           ? incoming.settings.readerToolLabels

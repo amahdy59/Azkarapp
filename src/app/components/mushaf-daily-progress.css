@@ -104,6 +104,15 @@
   inline-size: 24px;
   block-size: 24px;
 }
+@media (max-width: 374px) {
+  .mushaf-reader-viewer .mushaf-mobile-daily-progress .mushaf-daily-progress-ring {
+    display: none;
+  }
+  .mushaf-reader-viewer .mushaf-mobile-daily-progress .mushaf-daily-progress-action {
+    min-inline-size: 44px;
+    padding-inline: 5px;
+  }
+}
 .mushaf-reader-viewer .mushaf-rail-progress .mushaf-daily-progress-action:hover {
   background: var(--toolbar-hover);
 }

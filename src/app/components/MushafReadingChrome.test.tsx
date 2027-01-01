@@ -122,7 +122,7 @@ describe("Mushaf reading chrome", () => {
     expect(screen.getByRole("switch", { name: "Word meanings" })).toHaveAttribute("aria-checked", "true");
   });
 
-  it("shares localized location context and keeps its disclosure glyph decorative", () => {
+  it("shares localized location context without a disclosure chevron", () => {
     render(
       <MushafChromeButton aria-label="Quran index">
         <MushafLocationLabel language="ar" surahName="الزخرف" juzNumber={25} />
@@ -131,7 +131,7 @@ describe("Mushaf reading chrome", () => {
     const index = screen.getByRole("button", { name: "Quran index" });
     expect(index).toHaveTextContent("الزخرف");
     expect(index).toHaveTextContent("الجزء ٢٥");
-    expect(index.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    expect(index.querySelector(".mushaf-control-chevron")).toBeNull();
   });
 
   it("names each source page separately and seeds its jump without changing source order", () => {
@@ -143,6 +143,7 @@ describe("Mushaf reading chrome", () => {
     expect(pages[1]).toHaveTextContent("٥٥٧");
     for (const page of pages) {
       expect(page).not.toHaveTextContent("٦٠٤");
+      expect(page.querySelector(".mushaf-control-chevron")).toBeNull();
       expect(page.querySelector("bdi")).toHaveAttribute("dir", "ltr");
       expect(page).toHaveAttribute("aria-haspopup", "dialog");
       fireEvent.click(page);
@@ -193,7 +194,9 @@ describe("Mushaf reading chrome", () => {
     fireEvent.click(screen.getByRole("button", { name: "Back" }));
     fireEvent.click(screen.getByRole("button", { name: "Full screen" }));
     fireEvent.click(screen.getByTestId("mushaf-rail-index"));
-    fireEvent.click(screen.getByTestId("mushaf-desktop-juz"));
+    const juz = screen.getByTestId("mushaf-desktop-juz");
+    expect(juz.querySelector(".mushaf-control-chevron")).toBeNull();
+    fireEvent.click(juz);
     expect(screen.queryByRole("button", { name: "Reading Settings" })).not.toBeInTheDocument();
     expect(screen.queryByTestId("mushaf-desktop-search")).not.toBeInTheDocument();
     expect(back).toHaveBeenCalledOnce();

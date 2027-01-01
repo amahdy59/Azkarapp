@@ -155,3 +155,7 @@ Glance widgets render selected font glyphs in the provider process and expose th
 The implementation follows Android's guidance on [responsive widget layouts](https://developer.android.com/develop/ui/views/appwidgets/layouts) and [RemoteViews bitmap limits](<https://developer.android.com/reference/android/appwidget/AppWidgetManager#updateAppWidget(int,%20android.widget.RemoteViews)>). The provider sends a complete update when replacing the image and retains adaptive rendering if the image cannot be allocated within the local budget.
 
 Physical launcher appearance, resize and TalkBack acceptance remain separate from emulator instrumentation.
+
+## Local Glance date and expanded timetable review — 2027-01-01
+
+Adaptive Prayer and Morning configuration expose the normalized per-widget date format and switch to the expanded preview when a date choice changes. The expanded eight-entry timetable is available only at 340dp or wider, 360dp or taller, and ordinary effective text size; other sizes keep the existing recovery layouts. Supporting last-third instants retain their relationship to the following Fajr across civil midnight; the following-day label is relative to the displayed timetable date. These are presentation changes only. The actual new widget layout, APK, picker publication, launcher resize and speech acceptance remain pending in the constrained review environment. See [the local review report](agent/reports/FINAL_LOCAL_UX_WIDGET_REVIEW_2027_01_01_REPORT.md).

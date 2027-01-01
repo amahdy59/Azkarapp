@@ -75,7 +75,11 @@ internal object FeasibilityData {
             days.put(JSONObject().put("from", instant(day, 0, 0)).put("until", instant(day + 1, 0, 0))
                 .put("prayers", prayers).put("sunrise", JSONObject().put("at", instant(day, 6, 42)))
                 .put("dhuha", JSONObject().put("at", instant(day, 7, 7)))
-                .put("supportingTimes", JSONObject().put("dhuhaEnd", instant(day, 11, 55))))
+                .put("supportingTimes", JSONObject()
+                    .put("dhuhaEnd", instant(day, 11, 55))
+                    .put("nextFajr", instant(day + 1, 5, 12))
+                    .put("lastThirdStart", instant(day, 17, 1) +
+                        (instant(day + 1, 5, 12) - instant(day, 17, 1)) * 2 / 3)))
         }
         val routines = JSONArray()
         val routineIds = listOf("morning", "evening", "before_sleep")
@@ -134,7 +138,7 @@ class GlanceFeasibilityWidget : GlanceAppWidget() {
             val settings = remember(revision) { GlanceInstanceSettings.read(context, widgetId) }
             val language = settings.languageFor(plan.optString("language", "en"))
             val local = WidgetAppearance.localized(context, language)
-            val state = GlancePrayerData.presentation(local, plan, now, language)
+            val state = GlancePrayerData.presentation(local, plan, now, language, settings.dateFormat)
             val family = context.getSharedPreferences(FeasibilityData.PREFS, Context.MODE_PRIVATE)
                 .getString("family", null)?.let { name -> GlanceFamily.entries.firstOrNull { it.name == name } }
             val themeMode = GlanceInstanceSettings.theme(context, widgetId, plan, settings)
@@ -147,7 +151,7 @@ class GlanceFeasibilityWidget : GlanceAppWidget() {
                     val mirrored = (language == "ar") != (context.applicationContext.resources.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL)
                     FamilySpecimen(
                         family, local, m.azkar.com.widget.ui.WidgetTheme.forMode(plan.optString("theme", "midnight"), context),
-                        state, plan, now, language, mirrored, widgetId, variant,
+                        state, plan, now, language, mirrored, widgetId, variant, settings.dateFormat,
                     )
                 } else if (state == null) {
                     FamilyUnavailable(local, m.azkar.com.widget.ui.WidgetTheme.forMode(themeMode, context), widgetId)

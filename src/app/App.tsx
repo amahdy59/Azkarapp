@@ -1,3 +1,4 @@
+import { getQuranWirdSection } from "./screens/quranWirdGoal";
 import type { LibraryPosition } from "./screens/AzkarLibraryScreen";
 import { normalizeOccasions } from "./occasions";
 import { completionEntry, readFinishedReading } from "./finishedReading";
@@ -457,6 +458,7 @@ function AppContent({
     if (!audioController?.state.plan) setAudioPlayerExpanded(false);
   }, [audioController?.state.plan]);
   const [wirdProgressStyle, setWirdProgressStyle] = useState(initialState.settings.wirdProgressStyle ?? "ring");
+  const [prayerStripVariant, setPrayerStripVariant] = useState(initialState.settings.prayerStripVariant ?? "classic");
   const [hapticFeedback, setHapticFeedback] = useState(initialState.settings.hapticFeedback);
   const [forceRtl, setForceRtl] = useState(initialState.settings.forceRtl);
   const [colorBlindSupport, setColorBlindSupport] = useState<ColorBlindSupport>(
@@ -867,6 +869,7 @@ function AppContent({
         homeWirdImages,
         categoryImages,
         wirdProgressStyle,
+        prayerStripVariant,
         appMaterial,
         homeMaterial,
         hapticFeedback,
@@ -929,6 +932,7 @@ function AppContent({
       homeWirdImages,
       categoryImages,
       wirdProgressStyle,
+      prayerStripVariant,
       paperTexture,
       masbahaAppearance,
       appMaterial,
@@ -1343,6 +1347,7 @@ function AppContent({
     setHomeMaterial(state.settings.homeMaterial ?? "inherit");
     setCategoryImages(state.settings.categoryImages ?? false);
     setWirdProgressStyle(state.settings.wirdProgressStyle ?? "ring");
+    setPrayerStripVariant(state.settings.prayerStripVariant ?? "classic");
     setPaperTexture(state.settings.paperTexture ?? true);
     setMasbahaAppearance(state.settings.masbahaAppearance ?? "beads");
     setHapticFeedback(state.settings.hapticFeedback);
@@ -2275,6 +2280,7 @@ function AppContent({
                   reduceMotion={reduceMotion}
                   homeWirdImages={homeWirdImages}
                   wirdProgressStyle={wirdProgressStyle}
+                  prayerStripVariant={prayerStripVariant}
                   progressDayStartHour={progressDayStartHour}
                   locationSettings={locationSettings}
                   quranReadingPosition={quranReadingPosition}
@@ -2283,8 +2289,11 @@ function AppContent({
                   quranWirdPlan={quranWirdPlan}
                   wirdHistory={wirdHistory}
                   onContinueKhatmah={() => {
-                    setKhatmahPage(quranReadingPosition.page);
-                    warmMushafReader(quranReadingPosition.page);
+                    const day = getProgressDayKey(new Date(), progressDayStartHour);
+                    const page =
+                      getQuranWirdSection(quranWirdPlan, wirdHistory, day)?.nextPage ?? quranReadingPosition.page;
+                    setKhatmahPage(page);
+                    warmMushafReader(page);
                     push("khatmah");
                   }}
                   onResume={(categoryId) => {
@@ -2970,6 +2979,8 @@ function AppContent({
                   onHomeWirdImagesChange={setCategoryImages}
                   wirdProgressStyle={wirdProgressStyle}
                   onWirdProgressStyleChange={setWirdProgressStyle}
+                  prayerStripVariant={prayerStripVariant}
+                  onPrayerStripVariantChange={setPrayerStripVariant}
                   paperTexture={paperTexture}
                   onPaperTextureChange={setPaperTexture}
                   masbahaAppearance={masbahaAppearance}
@@ -3027,6 +3038,7 @@ function AppContent({
                     if (typeof targetPage === "number" && targetPage !== quranReadingPosition.page) {
                       setQuranReadingPosition((current) => ({ ...current, page: targetPage }));
                     }
+                    setKhatmahPage(page);
                     warmMushafReader(page);
                     push("khatmah");
                   }}

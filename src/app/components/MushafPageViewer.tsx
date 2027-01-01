@@ -38,7 +38,7 @@ import { tajweedGuideText } from "../i18n/tajweedGuide";
 import { getQuranWordMeaningEntry, type QuranWordMeaning } from "../content/quranWordMeanings";
 import { t } from "../i18n";
 import { readerOptionsText } from "../i18n/mushafReaderOptions";
-import { ChevronDown, ChevronLeft, ChevronRight } from "./icons";
+import { ChevronLeft, ChevronRight } from "./icons";
 import {
   Bookmark,
   PanelLeft,
@@ -949,7 +949,6 @@ function PageFurnitureFoot({
         aria-label={t(language, "mushaf.pagePosition", { position: formatNumerals(pageNumber, language) })}
       >
         <bdi className="tabular-nums">{formatNumerals(pageNumber, language)}</bdi>
-        <ChevronDown className="mushaf-control-chevron" size={14} aria-hidden="true" />
       </MushafChromeButton>
     ) : (
       <span className="flex h-11 min-w-11 items-center justify-center px-1" aria-hidden="true">
@@ -1996,7 +1995,7 @@ export function MushafPageViewer({
                   first: formatNumerals(pageNumber, language),
                   second: formatNumerals(facingPage.pageNumber, language),
                 })
-              : t(language, "mushaf.pageLabel", { page: formatNumerals(pageNumber, language) })}
+              : `${surahName} · ${formattedJuz} · ${t(language, "mushaf.pageLabel", { page: formatNumerals(pageNumber, language) })}`}
           </div>
           {!enlarged && !useRail && (
             <nav className="sr-only mushaf-accessible-page-turns" aria-label={t(language, "mushaf.pageNavigation")}>
@@ -2420,7 +2419,7 @@ export function MushafPageViewer({
               <div
                 dir="ltr"
                 data-overlay-edge="bottom"
-                data-selection-actions={Boolean(selectionActions)}
+                data-selection-actions={Boolean(!inlineIndexOpen && selectionActions)}
                 className="mushaf-control-band mushaf-control-band--bottom"
               >
                 {!enlarged && (bottomLeftControl || (!useRail && !focusMode)) && (
@@ -2450,17 +2449,17 @@ export function MushafPageViewer({
                   </div>
                 )}
 
-                {!enlarged && (bottomRightControl || studyControl) && (
+                {!enlarged && (bottomRightControl || studyControl || (!inlineIndexOpen && selectionActions)) && (
                   <div
                     data-testid="mushaf-corner-bottom-right"
-                    className="col-start-3 row-start-1 flex min-w-0 justify-center gap-1.5"
+                    className="mushaf-bottom-actions col-start-3 row-start-1 flex min-w-0"
                   >
+                    {!inlineIndexOpen && selectionActions && (
+                      <div className="mushaf-footer-selection">{selectionActions}</div>
+                    )}
                     {bottomRightControl}
                     {studyControl}
                   </div>
-                )}
-                {!inlineIndexOpen && selectionActions && (
-                  <div className="mushaf-footer-selection">{selectionActions}</div>
                 )}
                 {!footerContent && !(desktopFooter && useRail) && progressContext}
               </div>

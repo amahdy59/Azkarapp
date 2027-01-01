@@ -4,6 +4,7 @@ import { readerOptionsText } from "../src/app/i18n/mushafReaderOptions";
 import { openMushafOptions, openMushafResource } from "./helpers/mushaf-options";
 import { t } from "../src/app/i18n";
 import { readingPlanText } from "../src/app/i18n/mushafReadingPlan";
+import { chooseWirdOption } from "./helpers/wird";
 
 for (const scenario of [
   { language: "ar", width: 1440, height: 900, theme: "dark", material: "solid", read: 2, scale: 1 },
@@ -323,8 +324,9 @@ for (const scenario of [
     const action = progress.getByRole("button", { name: new RegExp(readerOptionsText(scenario.language, "openPlan")) });
     await expect(action).toBeVisible();
     const target = (await action.boundingBox())!;
-    expect(target.height).toBeGreaterThanOrEqual(44);
-    expect(target.width).toBeGreaterThanOrEqual(44);
+    // Firefox can report a fractional offset below the exact 44px CSS target.
+    expect(Math.max(44, target.height)).toBeCloseTo(target.height, 4);
+    expect(Math.max(44, target.width)).toBeCloseTo(target.width, 4);
     await action.click();
     const dialog = page.getByTestId("mushaf-plan-dialog");
     await expect(dialog).toBeVisible();
@@ -371,31 +373,29 @@ for (const scenario of [
     await dialog.getByRole("button", { name: readingPlanText(scenario.language, "edit"), exact: true }).click();
     await expect(dialog.getByTestId("wird-plan-summary")).toBeVisible();
     await expect(dialog.locator('button[type="submit"]').last()).toBeVisible();
-    await expect(dialog.getByRole("radio")).toHaveCount(4);
-    await expect(dialog.getByRole("combobox")).toHaveCount(0);
+    await expect(dialog.getByRole("combobox")).toHaveCount(2);
+    await expect(dialog.getByRole("spinbutton")).toHaveCount(0);
     await expect(dialog).not.toContainText(readerOptionsText(scenario.language, "recordedPages"));
     const state = () => page.evaluate(() => JSON.parse(localStorage.getItem("azkarapp.state.v1")!));
     const before = await state();
-    const free = dialog.getByRole("radio", { name: t(scenario.language, "mushaf.planFreeReading"), exact: true });
-    await free.click();
-    await expect(free).toBeChecked();
+    await chooseWirdOption(page, scenario.language, "plan", "free");
     expect((await state()).quranWirdPlan.kind).toBe("daily");
     await page.keyboard.press("Escape");
     await expect(dialog).not.toBeVisible();
     await expect(action).toBeFocused();
     await action.click();
     await dialog.getByRole("button", { name: readingPlanText(scenario.language, "edit"), exact: true }).click();
-    await free.click();
+    await chooseWirdOption(page, scenario.language, "plan", "free");
     if (scenario.width === 320) await page.addStyleTag({ content: "html { font-size:200% !important; }" });
-    for (const radio of await dialog.getByRole("radio").all()) {
-      await radio.scrollIntoViewIfNeeded();
-      const bounds = (await radio.boundingBox())!;
+    for (const control of await dialog.getByRole("combobox").all()) {
+      await control.scrollIntoViewIfNeeded();
+      const bounds = (await control.boundingBox())!;
       expect(bounds.width).toBeGreaterThanOrEqual(44);
       expect(bounds.height).toBeGreaterThanOrEqual(44);
       expect(bounds.x).toBeGreaterThanOrEqual(0);
       expect(bounds.x + bounds.width).toBeLessThanOrEqual(scenario.width + 1);
       expect(
-        await radio.evaluate((node) => {
+        await control.evaluate((node) => {
           const rect = node.getBoundingClientRect();
           return node.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
         }),
@@ -422,7 +422,7 @@ for (const scenario of [
     await expect(dialog.getByText(t(scenario.language, "mushaf.freeReadingActive"), { exact: true })).toBeVisible();
     await expect(dialog.getByText(readerOptionsText(scenario.language, "addPage"), { exact: true })).toHaveCount(0);
     await dialog.getByRole("button", { name: readingPlanText(scenario.language, "edit"), exact: true }).click();
-    await dialog.getByRole("radio", { name: t(scenario.language, "mushaf.planPagesPerDay"), exact: true }).click();
+    await chooseWirdOption(page, scenario.language, "plan", "daily");
     await page.keyboard.press("Escape");
     await expect(dialog).not.toBeVisible();
     expect((await state()).quranWirdPlan.kind).toBe("free");

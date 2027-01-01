@@ -8,6 +8,10 @@
     <string name="glance_config_en">الإنجليزية</string>
     <string name="glance_config_expanded">موسّع</string>
     <string name="glance_config_language">لغة الأداة</string>
+    <string name="glance_config_date_format">صيغة التاريخ</string>
+    <string name="glance_config_date_weekday">اليوم · التاريخ</string>
+    <string name="glance_config_date_long">تاريخ كامل</string>
+    <string name="glance_config_date_numeric">تاريخ رقمي</string>
     <string name="glance_config_layout">التخطيط</string>
     <string name="glance_config_light">فاتح</string>
     <string name="glance_config_midnight">ليلي</string>
