@@ -90,6 +90,8 @@ for (const language of ["ar", "en"] as const) {
       await page.getByRole("menuitemradio", { name: studyText(language, "openTafsir"), exact: true }).click();
       const tafsirReference = panel.locator("[data-tafsir-verse] button.tafsir-page-reference").first();
       await expect(tafsirReference).toBeVisible();
+      await expect(page.getByTestId("mushaf-study-resource")).toBeFocused();
+      await expect(page.getByRole("tooltip")).toBeHidden();
       const entryCount = await panel.locator("[data-tafsir-verse]").count();
       await tafsirReference.click();
       await expect(tafsirReference).toHaveAttribute("aria-pressed", "true");

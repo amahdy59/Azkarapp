@@ -82,6 +82,18 @@ export function MushafStudyPanel(props: MushafStudyPanelProps) {
   const titleId = useId();
   const [source, setSource] = useState<TafsirSource | null>(null);
   const [menu, setMenu] = useState<"resource" | "options" | null>(null);
+  // Radix restores trigger focus synchronously during close. That focus event
+  // must not reopen help across the first verse of the newly selected resource.
+  const restoringMenuFocus = useRef(false);
+  const markFocusReturn = () => {
+    restoringMenuFocus.current = true;
+    queueMicrotask(() => {
+      restoringMenuFocus.current = false;
+    });
+  };
+  const suppressRestoredHelp = (event: React.FocusEvent<HTMLButtonElement>) => {
+    if (restoringMenuFocus.current) event.preventDefault();
+  };
   const dismissMenu = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.key !== "Escape" || event.defaultPrevented) return;
     // The focused menu can receive Escape before the portal's dismissal layer is ready.
@@ -168,6 +180,7 @@ export function MushafStudyPanel(props: MushafStudyPanelProps) {
               <MushafChromeButton
                 className="mushaf-study-resource"
                 data-testid="mushaf-study-resource"
+                onFocus={suppressRestoredHelp}
                 dir={direction}
                 aria-label={`${st(language, "resource")} — ${resourceTitle}`}
                 tooltip={menu ? "" : `${st(language, "resource")} — ${resourceTitle}`}
@@ -179,6 +192,7 @@ export function MushafStudyPanel(props: MushafStudyPanelProps) {
             </DropdownMenuTrigger>
             <DropdownMenuContent
               onKeyDown={dismissMenu}
+              onCloseAutoFocus={markFocusReturn}
               className={`mushaf-study-menu${props.theme ? ` theme-${props.theme}` : ""}`}
               align="center"
               aria-label={st(language, "resource")}
@@ -249,6 +263,7 @@ export function MushafStudyPanel(props: MushafStudyPanelProps) {
               tooltipDirection={direction}
               tooltip={menu ? "" : `${st(language, "options")} — ${st(language, mode)}`}
               className="mushaf-study-more"
+              onFocus={suppressRestoredHelp}
               type="button"
               aria-label={st(language, "options")}
             >
@@ -257,6 +272,7 @@ export function MushafStudyPanel(props: MushafStudyPanelProps) {
           </DropdownMenuTrigger>
           <DropdownMenuContent
             onKeyDown={dismissMenu}
+            onCloseAutoFocus={markFocusReturn}
             className={`mushaf-study-menu${props.theme ? ` theme-${props.theme}` : ""}`}
             align="end"
             aria-label={st(language, "options")}
