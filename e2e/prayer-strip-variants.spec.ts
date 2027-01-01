@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test.use({ serviceWorkers: "block" });
 
@@ -41,22 +41,26 @@ for (const variant of variants) {
   }
 }
 
+async function seedPrayerSettings(page: Page, language: "ar" | "en") {
+  await page.clock.setFixedTime(new Date("2026-09-05T16:02:00+03:00"));
+  await page.addInitScript((language) => {
+    localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+    if (!localStorage.getItem("azkarapp.state.v1"))
+      localStorage.setItem(
+        "azkarapp.state.v1",
+        JSON.stringify({
+          settings: { language, themeMode: "midnight", reduceMotion: true },
+          profile: { isGuest: true },
+        }),
+      );
+  }, language);
+}
+
 for (const language of ["ar", "en"] as const) {
   test(`desktop uses one prayer row and retains the Classic phone default in ${language} @cross-browser`, async ({
     page,
   }, info) => {
-    await page.clock.setFixedTime(new Date("2026-09-05T16:02:00+03:00"));
-    await page.addInitScript((language) => {
-      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
-      if (!localStorage.getItem("azkarapp.state.v1"))
-        localStorage.setItem(
-          "azkarapp.state.v1",
-          JSON.stringify({
-            settings: { language, themeMode: "midnight", reduceMotion: true },
-            profile: { isGuest: true },
-          }),
-        );
-    }, language);
+    await seedPrayerSettings(page, language);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/#/home");
     const strip = page.getByTestId("home-prayer-interval");
@@ -105,20 +109,69 @@ for (const language of ["ar", "en"] as const) {
     await expect(strip).toHaveAttribute("data-prayer-strip-variant", "classic");
     await expect(strip).not.toHaveAttribute("data-desktop-summary", "true");
     await page.screenshot({ path: info.outputPath(`classic-mobile-${language}.png`), scale: "css" });
-    await page.goto("/#/settings");
-    await page.getByTestId("settings-sub-appearance").click();
+  });
+
+  test(`prayer strip choice survives reload in ${language} @cross-browser`, async ({ page }) => {
+    await seedPrayerSettings(page, language);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const strip = page.getByTestId("home-prayer-interval");
+    await page.goto("/#/settings/appearance");
     await page.getByTestId("prayer-strip-refined").click();
     await page.goto("/#/home");
     await expect(strip).toHaveAttribute("data-prayer-strip-variant", "refined");
     await page.reload();
     await expect(strip).toHaveAttribute("data-prayer-strip-variant", "refined");
-    await page.goto("/#/settings");
-    await page.getByTestId("settings-sub-appearance").click();
+    await page.goto("/#/settings/appearance");
     await page.getByTestId("prayer-strip-classic").click();
     await page.goto("/#/home");
     await expect(strip).toHaveAttribute("data-prayer-strip-variant", "classic");
-    await page.goto("/#/settings");
-    await page.getByTestId("settings-sub-appearance").click();
+  });
+
+  test(`prayer timetable order, card surfaces and visibility in ${language} @cross-browser`, async ({ page }) => {
+    await seedPrayerSettings(page, language);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/#/home");
+    const strip = page.getByTestId("home-prayer-interval");
+    const prayerCards = page.getByTestId("home-all-prayers-row");
+    await expect(prayerCards).toBeVisible();
+    const timetableAbove = () =>
+      prayerCards.evaluate((node) => {
+        const summary = document.querySelector('[data-testid="home-prayer-interval"]')!;
+        return Boolean(node.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING);
+      });
+    expect(await timetableAbove()).toBe(false);
+    await page.goto("/#/settings/appearance");
+    const orderToggle = page.getByRole("switch", {
+      name: language === "ar" ? "إظهار بطاقات الصلاة فوق العد التنازلي" : "Show prayer cards above the countdown",
+    });
+    await expect(orderToggle).not.toBeChecked();
+    await orderToggle.click();
+    await expect(orderToggle).toBeChecked();
+    await page.goto("/#/home");
+    await expect(prayerCards).toBeVisible();
+    expect(await timetableAbove()).toBe(true);
+    for (const width of [390, 670, 834, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(prayerCards).toHaveCSS("border-top-width", "0px");
+      await expect(prayerCards).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      await expect(prayerCards.locator("article")).toHaveCount(5);
+      await expect(prayerCards.locator("article").first()).toHaveCSS("border-top-width", "0px");
+      await expect(prayerCards.locator('[data-prayer-state="next"]')).toHaveCSS("border-top-width", "0px");
+      expect((await prayerCards.boundingBox())!.y).toBeLessThan((await strip.boundingBox())!.y);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+    await expect(prayerCards).toBeVisible();
+    expect(await timetableAbove()).toBe(true);
+    const disclosure = strip.getByTestId("home-prayer-disclosure");
+    await disclosure.focus();
+    await page.keyboard.press("Enter");
+    await expect(disclosure).toHaveAttribute("aria-expanded", "false");
+    await expect(disclosure).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(disclosure).toHaveAttribute("aria-expanded", "true");
+    await page.goto("/#/settings/appearance");
     const cardsToggle = page.getByRole("switch", {
       name: language === "ar" ? "إظهار بطاقات الصلوات الخمس" : "Show the five prayer cards",
     });
@@ -132,3 +185,56 @@ for (const language of ["ar", "en"] as const) {
     await expect(page.getByTestId("home-all-prayers-row")).toHaveCount(0);
   });
 }
+
+test("glass timetable keeps an accent on the next prayer in compact and wide layouts @cross-browser", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date("2026-09-05T16:02:00+03:00"));
+  await page.addInitScript(() => {
+    localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+    localStorage.setItem(
+      "azkarapp.state.v1",
+      JSON.stringify({
+        settings: { language: "ar", themeMode: "midnight", appMaterial: "glass", homeMaterial: "glass" },
+        profile: { isGuest: true },
+      }),
+    );
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#/home");
+  const row = page.getByTestId("home-all-prayers-row");
+  for (const width of [390, 834, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect(row).toHaveCSS("border-top-width", "0px");
+    const next = row.locator('[data-prayer-state="next"]');
+    await expect(next).toHaveClass(/hero-glass/);
+    await expect(next).toHaveCSS("border-top-width", "0px");
+    await expect(row.locator('[data-prayer-state="upcoming"]').first()).toHaveCSS("border-top-width", "0px");
+    const colors = await row.evaluate((node) => {
+      const next = node.querySelector('[data-prayer-state="next"]')!;
+      const ordinary = node.querySelector('[data-prayer-state="upcoming"]')!;
+      return [getComputedStyle(next).backgroundColor, getComputedStyle(ordinary).backgroundColor];
+    });
+    expect(colors[0]).not.toBe(colors[1]);
+  }
+});
+
+test("last-third countdown stays compact and only appears inside the two-hour window @cross-browser", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date("2026-10-14T00:00:00+03:00"));
+  await page.addInitScript(() => {
+    localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+    localStorage.setItem(
+      "azkarapp.state.v1",
+      JSON.stringify({ settings: { language: "ar", themeMode: "midnight" }, profile: { isGuest: true } }),
+    );
+  });
+  await page.setViewportSize({ width: 834, height: 700 });
+  await page.goto("/#/home");
+  const summary = page.getByTestId("home-prayer-interval");
+  await expect(summary).toHaveAttribute("data-supporting-moment", "true");
+  await expect(summary.locator(".home-prayer-summary-name")).toHaveText("الثلث الأخير");
+  await expect(summary.locator(".home-prayer-summary-icon-frame")).toHaveCSS("display", "none");
+  expect(await summary.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
+});

@@ -147,6 +147,9 @@ describe("dated prayer interval", () => {
     expect(getNextPrayerCountdownTarget(new Date(worship.lastThirdStart! - 5 * 60_000), DEFAULT_LOCATION).kind).toBe(
       "lastThird",
     );
+    expect(
+      getNextPrayerCountdownTarget(new Date(worship.lastThirdStart! - 2 * 60 * 60_000 - 1), DEFAULT_LOCATION).kind,
+    ).not.toBe("lastThird");
   });
 
   it("normalizes an invalid selected timezone for supporting moments", () => {

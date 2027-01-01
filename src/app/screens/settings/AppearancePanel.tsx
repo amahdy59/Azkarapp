@@ -28,6 +28,8 @@ export interface AppearancePanelProps {
   onPrayerStripVariantChange?: (value: PrayerStripVariant) => void;
   showPrayerCards?: boolean;
   onShowPrayerCardsChange?: (value: boolean) => void;
+  prayerCardsAboveCountdown?: boolean;
+  onPrayerCardsAboveCountdownChange?: (value: boolean) => void;
   paperTexture?: boolean;
   onPaperTextureChange?: (value: boolean) => void;
   masbahaAppearance?: MasbahaAppearance;
@@ -62,6 +64,8 @@ export function AppearancePanel({
   onPrayerStripVariantChange,
   showPrayerCards = true,
   onShowPrayerCardsChange,
+  prayerCardsAboveCountdown = false,
+  onPrayerCardsAboveCountdownChange,
   paperTexture = true,
   onPaperTextureChange,
   masbahaAppearance = "beads",
@@ -391,7 +395,17 @@ export function AppearancePanel({
                 description={t(language, "settings.showPrayerCardsHint")}
                 checked={showPrayerCards}
                 onChange={() => onShowPrayerCardsChange(!showPrayerCards)}
+                hasDivider={showPrayerCards && Boolean(onPrayerCardsAboveCountdownChange)}
               />
+              {showPrayerCards && onPrayerCardsAboveCountdownChange && (
+                <SettingsToggleRow
+                  icon={<SwitchHorizontal size={20} className="text-primary" />}
+                  iconBg={iconBackground}
+                  label={t(language, "settings.prayerCardsAboveCountdown")}
+                  checked={prayerCardsAboveCountdown}
+                  onChange={() => onPrayerCardsAboveCountdownChange(!prayerCardsAboveCountdown)}
+                />
+              )}
             </div>
           </SettingsSection>
         )}

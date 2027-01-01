@@ -1,4 +1,5 @@
-import { PRAYER_NAMES, timeToMinutes } from "./content/prayerTimes";
+import { PRAYER_NAMES } from "./content/prayerTimes";
+import { getDailyWorshipTimes } from "./content/worshipTimes";
 import { getPrayerTimeline } from "./prayerTimeline";
 import { formatNumerals } from "./formatting";
 import { t } from "./i18n";
@@ -71,20 +72,24 @@ export function buildPrayerCardModels(
   });
 }
 
-/** Today's supplemental morning times, shown only while the Fajr interval is useful. */
-export function getMorningPrayerSchedule(now: Date, location: LocationSettings | undefined) {
-  const timeline = getPrayerTimeline(now, location);
+/** The morning times share the calendar and countdown's dated timing model. */
+export function getMorningPrayerSchedule(
+  now: Date,
+  location: LocationSettings | undefined,
+  timeline = getPrayerTimeline(now, location),
+) {
   const sunrise = timeline.prayerTimes.shrouk;
-  if (
-    timeline.current.prayer !== "fajr" ||
-    timeline.next.prayer !== "dhuhr" ||
-    timeline.next.at - now.getTime() <= 60 * 60_000 ||
-    !sunrise
-  ) {
-    return null;
-  }
-
-  const duhaMinutes = timeToMinutes(sunrise) + 15;
-  const duha = `${String(Math.floor(duhaMinutes / 60)).padStart(2, "0")}:${String(duhaMinutes % 60).padStart(2, "0")}`;
-  return { fajr: timeline.current.time, sunrise, duha };
+  if (timeline.current.prayer !== "fajr" || timeline.next.prayer !== "dhuhr" || !sunrise) return null;
+  const { calendar, timeZone } = timeline;
+  const times = getDailyWorshipTimes(calendar, location && { ...location, timeZone });
+  const duha =
+    times.dhuhaStart === undefined
+      ? undefined
+      : new Intl.DateTimeFormat("en-GB", {
+          timeZone: times.timeZone,
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: "h23",
+        }).format(times.dhuhaStart);
+  return { sunrise, duha };
 }

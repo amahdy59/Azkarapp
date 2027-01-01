@@ -56,12 +56,12 @@ Readers can open Settings → Appearance and turn off “Show the five prayer ca
 
 ## Commands run
 
-| Command | Result |
-| ------- | ------ |
-| `pnpm test:run src/app/components/HomePrayerOverview.test.tsx src/app/state.test.ts src/app/screens/settings/AppearancePanel.test.tsx` | **3 files, 119/119 tests passed** |
-| `pnpm typecheck` | Passed |
-| `pnpm lint` | Passed with zero warnings |
-| `node scripts/run-browser-tests.mjs test e2e/prayer-strip-variants.spec.ts --grep "desktop uses one prayer row" --project=desktop-chromium --project=desktop-firefox-smoke` | **4/4 passed in 2.1 minutes** |
+| Command                                                                                                                                                                     | Result                            |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| `pnpm test:run src/app/components/HomePrayerOverview.test.tsx src/app/state.test.ts src/app/screens/settings/AppearancePanel.test.tsx`                                      | **3 files, 119/119 tests passed** |
+| `pnpm typecheck`                                                                                                                                                            | Passed                            |
+| `pnpm lint`                                                                                                                                                                 | Passed with zero warnings         |
+| `node scripts/run-browser-tests.mjs test e2e/prayer-strip-variants.spec.ts --grep "desktop uses one prayer row" --project=desktop-chromium --project=desktop-firefox-smoke` | **4/4 passed in 2.1 minutes**     |
 
 ## Visual/manual evidence
 

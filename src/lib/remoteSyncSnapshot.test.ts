@@ -20,6 +20,14 @@ describe("remoteSyncSnapshot privacy boundary", () => {
     expect(snapshot.settings).not.toHaveProperty("wirdProgressStyle");
     expect(() => assertNoForbiddenSyncFields({ settings: { wirdProgressStyle: "line" } })).toThrow();
   });
+  it("omits and rejects the device-only prayer timetable order", () => {
+    const snapshot = buildRemoteSyncSnapshot({
+      ...DEFAULT_APP_STATE,
+      settings: { ...DEFAULT_APP_STATE.settings, prayerCardsAboveCountdown: true },
+    });
+    expect(snapshot.settings).not.toHaveProperty("prayerCardsAboveCountdown");
+    expect(() => assertNoForbiddenSyncFields({ settings: { prayerCardsAboveCountdown: true } })).toThrow();
+  });
   it("omits the device-only main reading language", () => {
     const snapshot = buildRemoteSyncSnapshot({
       ...DEFAULT_APP_STATE,

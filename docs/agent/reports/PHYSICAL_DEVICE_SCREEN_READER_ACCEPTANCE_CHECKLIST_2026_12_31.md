@@ -2,7 +2,7 @@
 
 Candidate: local branch `codex/local-test-efficiency`
 
-Local preview: `http://localhost:5199`
+Local preview: `http://localhost:5199` (record the exact candidate port used for each run)
 
 Run this checklist on the exact local candidate before any push or deployment. Record the device, OS, browser, assistive technology, text-size settings, date, tester and evidence path for every section.
 
@@ -58,8 +58,9 @@ Actions on both platforms:
 3. Confirm the next prayer name, scheduled time and countdown remain legible in the intended one-line layout where the viewport allows it.
 4. On narrow phones, confirm the Classic phone presentation remains stable and does not force horizontal scrolling.
 5. Wait through a countdown minute boundary or use the device clock if a controlled test clock is available.
-6. Open the prayer information surface and close it.
-7. Move focus or TalkBack/VoiceOver cursor through the strip and dialog.
+6. Open the calendar and close it. A tablet shows one calendar beside the city. A phone shows its calendar in the expanded timetable section. Open the city and check that location settings still offers device-location refresh.
+7. In Appearance, enable **Show prayer cards above the countdown**. Confirm the cards move above it visually and in swipe or keyboard order. Scroll until the cards leave view and check that the countdown remains accessible. Reload and check that the preference persists, then turn it off and verify the original order.
+8. Between Fajr and Dhuhr, check that Shorouk and Dhuha are both announced distinctly, including the estimated start. The Dhuha time should agree with the calendar. Move focus or the screen-reader cursor through the strip and dialog.
 
 Expected result:
 
@@ -120,9 +121,9 @@ Actions:
 
 1. Confirm the first card announces “Question 1 of 7”.
 2. Select an answer, submit it and listen for the result announcement.
-3. Move to the next question and verify “Question 2 of 7”.
-4. Complete at least two questions.
-5. Reload the page and confirm the answered questions remain associated with the correct question numbers.
+3. Move using Next question, then go back to a saved answer using its question number. Confirm the current and answered states are announced.
+4. Complete all seven with a mix of correct and missed answers. Verify the meaning appears after every submission. Activate See round summary, then View achievements. Confirm the same badge appears once in Progress and a numbered question can reopen its feedback.
+5. Reload and confirm the score, badge and saved answers are still available.
 6. Repeat once offline if the browser supports offline mode on the device.
 
 Expected result:
@@ -184,7 +185,10 @@ Actions:
 4. Focus a rule, expand its details, play an example if available, then close details.
 5. Trigger a mismatch or unavailable-resource state if the test environment supports it.
 6. Retry, disable Tajweed and confirm standard Mushaf reading remains available.
-7. Repeat with enlarged text, high contrast/forced colors and reduced motion.
+7. On a word with reviewed timing, activate **Listen to this word**. Confirm playback starts at that word's beginning and pauses at that word's end without continuing into the next word or ayah.
+8. Open a word without reviewed timing and confirm the word-level listen action is absent. The UI must not start a broader ayah or surah recording as a substitute.
+9. While a word clip is active, switch tracks, pause, seek and close/reopen the word surface. Confirm the old clip timer cannot pause the new track or resume stale audio.
+10. Repeat with enlarged text, high contrast/forced colors and reduced motion.
 
 Expected result:
 
@@ -192,6 +196,7 @@ Expected result:
 - Source color supports recognition but rule names and summaries provide the full meaning.
 - Focus remains visible and returns to the originating control after closing.
 - Mismatch, corruption and unavailable states fail closed to standard reading.
+- Exact-word playback uses the reviewed word interval and stops at its end. Missing timing removes the action instead of broadening playback.
 - Diacritics and Quran text are not clipped or altered.
 
 ## 9. Quran audio player
@@ -236,3 +241,9 @@ Expected result:
 | Quran audio         |                      |                  |                  |               |          |       |
 
 The release remains blocked until every required cell is Pass or has an owner-approved exception. Automated browser evidence supports this checklist but cannot fill physical-device or human screen-reader cells.
+
+## Current local blockers
+
+- **Physical Android and iOS:** Blocked until a real Android phone and iPhone are connected for touch, safe-area, sensor, audio and offline checks.
+- **TalkBack and VoiceOver:** Blocked until those devices are available. Browser accessibility scans and keyboard checks do not fill these cells.
+- **Exact-word audio:** Automated timing tests and TypeScript checks are complete. The physical clip-start, clip-end and stale-timer checks above remain required.

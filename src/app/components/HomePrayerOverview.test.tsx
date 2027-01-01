@@ -186,6 +186,23 @@ describe("Persistent prayer summary", () => {
     const expected = Number.isFinite(elapsedPercent) ? Math.max(0, Math.min(100, elapsedPercent)) : 0;
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", String(expected));
   });
+  it("shows the supporting moment’s own compact deadline and accessible name", () => {
+    render(
+      <HomePrayerSummary
+        {...props}
+        compactMobile
+        elapsedPercent={60}
+        compactMinutes={5}
+        countdownTarget={{ kind: "shrouk", at: 0, time: "06:23" }}
+        expanded
+        onToggleExpanded={vi.fn()}
+      />,
+    );
+    const timer = screen.getByRole("timer");
+    expect(timer).toHaveTextContent("00:05");
+    expect(timer).toHaveAccessibleName("5 minutes remaining until Sunrise");
+    expect(screen.queryByRole("progressbar")).toBeNull();
+  });
   it("mounts compact Qiblah once inside the strip only when the host supplies it", () => {
     const { rerender } = render(
       <HomePrayerSummary

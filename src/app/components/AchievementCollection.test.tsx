@@ -33,6 +33,22 @@ const achievements: ActivityAchievements = {
 };
 
 describe("AchievementCollection", () => {
+  it("uses the shared recognition preference for the Quran Word Explorer badge", () => {
+    const props = {
+      language: "en" as const,
+      direction: "ltr" as const,
+      achievements,
+      vocabularyMilestones: [],
+      completedWordRounds: 2,
+      now: new Date("2026-12-28T12:00:00"),
+    };
+    const { rerender } = render(<AchievementCollection {...props} />);
+    expect(screen.getByRole("heading", { name: "Quran Word Explorer" })).toBeInTheDocument();
+    expect(screen.getByText("Rounds completed: 2")).toBeInTheDocument();
+    rerender(<AchievementCollection {...props} achievementRecognitionEnabled={false} />);
+    expect(screen.queryByTestId("achievement-word-explorer")).not.toBeInTheDocument();
+  });
+
   it("consolidates verified families and vocabulary into one accessible collection", () => {
     render(
       <AchievementCollection

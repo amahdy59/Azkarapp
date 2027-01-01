@@ -3,7 +3,7 @@ import type { CompassStatus } from "../hooks/useQiblaCompass";
 import { t } from "../i18n";
 import type { AppLanguage } from "../types";
 import { ControlTooltip } from "./ControlTooltip";
-import { AlertTriangle, Check, ChevronNext, Compass, ExpandCorners, MapPin } from "./icons";
+import { Check, ChevronNext, Compass, ExpandCorners, MapPin } from "./icons";
 
 export type HomeQiblaVisualState =
   | "initial"
@@ -165,18 +165,10 @@ function resolveControlState({
   };
 }
 
-function HomeMiniQiblaDial({
-  visualState,
-  turn,
-  status,
-}: {
-  visualState: HomeQiblaVisualState;
-  turn: number | null;
-  status: CompassStatus;
-}) {
+function HomeMiniQiblaDial({ visualState, turn }: { visualState: HomeQiblaVisualState; turn: number | null }) {
   const showNeedle = (visualState === "live" || visualState === "aligned") && turn !== null && Number.isFinite(turn);
   const rotation = visualState === "aligned" ? 0 : (turn ?? 0);
-  const symbol = visualState === "uncertain" ? (status === "paused" ? "paused" : "calibrate") : visualState;
+  const symbol = visualState === "uncertain" ? "paused" : visualState;
   return (
     <svg
       viewBox="0 0 36 36"
@@ -243,11 +235,6 @@ function HomeMiniQiblaDial({
               <circle cx="18" cy="18" r="1.4" />
               <circle cx="23.5" cy="18" r="1.4" />
             </g>
-          ) : symbol === "permissionRequired" ? (
-            <>
-              <rect x="12" y="16" width="12" height="9" rx="2.2" />
-              <path d="M14.5 16v-3.5a3.5 3.5 0 0 1 7 0V16" />
-            </>
           ) : symbol === "missingCoordinates" ? (
             <>
               <path d="M18 26.2s6.8-6.4 6.8-11a6.8 6.8 0 0 0-13.6 0c0 4.6 6.8 11 6.8 11Z" />
@@ -255,16 +242,6 @@ function HomeMiniQiblaDial({
             </>
           ) : symbol === "paused" ? (
             <path d="M14.5 11.5v13m7-13v13" />
-          ) : symbol === "calibrate" ? (
-            <>
-              <path d="m18 9.2 8.8 15.6H9.2Z" />
-              <path d="M18 14.8v4.6m0 2.4v.2" />
-            </>
-          ) : symbol === "unavailable" ? (
-            <>
-              <circle cx="18" cy="18" r="7.5" />
-              <path d="m12.7 23.3 10.6-10.6" />
-            </>
           ) : (
             <path d="m14.8 11.4 9.8 6.6-9.8 6.6Z" />
           )}
@@ -377,7 +354,14 @@ export function HomeQiblaControl({
   };
 
   const showDial =
-    derived.visualState === "waiting" || derived.visualState === "live" || derived.visualState === "aligned";
+    derived.visualState === "waiting" ||
+    derived.visualState === "live" ||
+    derived.visualState === "aligned" ||
+    status === "paused";
+  const showKaaba =
+    derived.visualState === "permissionRequired" ||
+    derived.visualState === "unavailable" ||
+    (derived.visualState === "uncertain" && status !== "paused");
   const compactStatus =
     derived.visualState === "waiting"
       ? t(language, "qibla.homeWaitingShort")
@@ -419,12 +403,10 @@ export function HomeQiblaControl({
     >
       {showGlyph && (
         <span className="home-qibla-glyph" aria-hidden="true">
-          {derived.visualState === "permissionRequired" || derived.visualState === "unavailable" ? (
+          {showKaaba ? (
             <HomeKaabaMark />
           ) : inline || showDial ? (
-            <HomeMiniQiblaDial visualState={derived.visualState} turn={turn} status={status} />
-          ) : derived.visualState === "uncertain" ? (
-            <AlertTriangle size={18} />
+            <HomeMiniQiblaDial visualState={derived.visualState} turn={turn} />
           ) : derived.visualState === "missingCoordinates" ? (
             <MapPin size={18} />
           ) : (

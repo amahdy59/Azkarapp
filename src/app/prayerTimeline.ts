@@ -49,6 +49,8 @@ export function getPrayerTimeline(now: Date, location?: LocationSettings) {
     current,
     next,
     prayerTimes,
+    calendar,
+    timeZone: zone,
     remainingMinutes: Math.ceil(remainingMs / 60_000),
     remainingPercent: Math.max(0, Math.min(100, (remainingMs / intervalMs) * 100)),
   };
@@ -61,13 +63,7 @@ export function getPrayerTimeline(now: Date, location?: LocationSettings) {
  */
 export function getNextPrayerCountdownTarget(now: Date, location?: LocationSettings): PrayerCountdownTarget {
   const timeline = getPrayerTimeline(now, location);
-  let zone = location?.timeZone || DEFAULT_LOCATION.timeZone || "UTC";
-  try {
-    new Intl.DateTimeFormat("en", { timeZone: zone }).format(now);
-  } catch {
-    zone = DEFAULT_LOCATION.timeZone || "UTC";
-  }
-  const calendar = locationCalendarDate(now, zone);
+  const { calendar, timeZone: zone } = timeline;
   const selectedLocation = location ? { ...location, timeZone: zone } : undefined;
   const candidates: PrayerCountdownTarget[] = [
     { kind: "prayer", prayer: timeline.next.prayer, time: timeline.next.time, at: timeline.next.at },
@@ -100,7 +96,13 @@ export function getNextPrayerCountdownTarget(now: Date, location?: LocationSetti
         at: worship.dhuhaStart,
       });
     }
-    if (worship.lastThirdStart !== undefined) {
+    const lastThirdWindowOpensAt =
+      worship.lastThirdStart === undefined ? undefined : worship.lastThirdStart - 2 * 60 * 60_000;
+    if (
+      worship.lastThirdStart !== undefined &&
+      lastThirdWindowOpensAt !== undefined &&
+      now.getTime() >= lastThirdWindowOpensAt
+    ) {
       candidates.push({
         kind: "lastThird",
         time: new Intl.DateTimeFormat("en-GB", {

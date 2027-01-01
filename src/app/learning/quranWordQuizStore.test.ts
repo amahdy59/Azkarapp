@@ -1,8 +1,10 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { clearPrivateStoredAppData } from "../state";
+import { getDailyQuranWordQuestions } from "../content/quranWordQuiz";
 import {
   getQuranWordAnswerSnapshot,
   getQuranWordQuizSessionSnapshot,
+  hasSavedQuranWordRound,
   QURAN_WORD_QUIZ_STORAGE_PREFIX,
   readQuranWordAnswers,
   readQuranWordAnswer,
@@ -96,6 +98,18 @@ it("keeps all indexed answers available when local storage is blocked", async ()
   await submitQuranWordAnswer(day, verse, 1);
   await submitQuranWordAnswer(day, "78:7", 2, false, 1);
   expect(readQuranWordAnswers(day).map((answer) => answer.choice)).toEqual([1, 2]);
+  expect(hasSavedQuranWordRound(day)).toBe(false);
   clearPrivateStoredAppData();
   expect(readQuranWordAnswers(day)).toEqual([]);
+});
+
+it("recognizes a full saved round regardless of score, until the reader erases it", async () => {
+  expect(hasSavedQuranWordRound(day)).toBe(false);
+  const questions = getDailyQuranWordQuestions(day);
+  for (const [index, { question }] of questions.entries()) {
+    await submitQuranWordAnswer(day, question.verseKey, 1, false, index);
+  }
+  expect(hasSavedQuranWordRound(day)).toBe(true);
+  clearPrivateStoredAppData();
+  expect(hasSavedQuranWordRound(day)).toBe(false);
 });

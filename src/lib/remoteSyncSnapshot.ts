@@ -5,7 +5,12 @@ import { normalizeZikrHistory } from "../app/zikrHistory";
 export type RemoteSyncSnapshot = Omit<AppStateSnapshot, "settings" | "profile"> & {
   settings: Omit<
     UserSettingsState,
-    "location" | "readerMeaningOnly" | "masbahaAppearance" | "wirdProgressStyle" | "prayerStripVariant"
+    | "location"
+    | "readerMeaningOnly"
+    | "masbahaAppearance"
+    | "wirdProgressStyle"
+    | "prayerStripVariant"
+    | "prayerCardsAboveCountdown"
   >;
   profile?: {
     displayName: string;
@@ -24,6 +29,7 @@ export const FORBIDDEN_SYNC_KEYS = new Set([
   "masbahaAppearance",
   "wirdProgressStyle",
   "prayerStripVariant",
+  "prayerCardsAboveCountdown",
 ]);
 
 /**

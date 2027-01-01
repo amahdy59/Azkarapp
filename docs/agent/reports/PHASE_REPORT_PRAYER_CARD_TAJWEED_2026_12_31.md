@@ -10,6 +10,7 @@ Resolve the collapsed prayer summary layout without forcing icon/text spacing, m
 - Added explicit flex alignment and minimum inline-size constraints so the icon, prayer name, time, and countdown can shrink together instead of competing for fixed max-content space.
 - Kept the existing stacked fallback below the established 16rem container threshold.
 - Changed Tajweed word audio availability to require an exact word timing annotation. When a word timing is unavailable, the word popover does not offer a control that would start broader ayah/surah audio.
+- Added a bounded word clip. It seeks to the reviewed word start and pauses at the reviewed word end, including after a surah plan is loaded for a different current track.
 - Renamed the popover copy to “Listen to this word” / “استمع إلى هذه الكلمة”.
 - Retained the lightweight 3D Kaaba vector for permission-required and unavailable Qiblah states; calibration/uncertain state continues to use its caution guidance icon.
 
@@ -30,6 +31,7 @@ The preceding width-track fix for the daily learning and Quran quiz cards was co
 
 - `HomeQiblaControl`: added a reusable, theme-token-based Kaaba SVG mark.
 - `useMushafTajweedSession`: split exact-word availability from broader verse/example availability.
+- `src/app/audio/quranTimings.ts`: added the exact word interval resolver used by the action and tests.
 - `MushafPageViewer`: passes the selected word position into exact-word audio availability.
 - `QuranWordPopover`: uses word-specific listen copy.
 - `home-prayer-overview.css`: added fluid summary grid/flex constraints.
@@ -55,13 +57,13 @@ The preceding width-track fix for the daily learning and Quran quiz cards was co
 
 ## Commands run
 
-| Command | Result |
-| ------- | ------ |
-| `pnpm exec prettier --write <affected files>` | Passed; all affected files unchanged after formatting |
-| `pnpm test:run src/app/components/HomeQiblaControl.test.tsx src/app/components/MushafTajweedLearning.test.tsx` | **2 files, 26/26 tests passed** |
-| `pnpm typecheck` | Passed |
-| `pnpm lint` | Passed with zero warnings |
-| `node scripts/run-browser-tests.mjs test e2e/compact-prayer-status.spec.ts e2e/compact-prayer.spec.ts e2e/home-qibla-compact.spec.ts e2e/qibla-clarity.spec.ts e2e/tajweed-pages.spec.ts e2e/tajweed-study.spec.ts --project=desktop-chromium --project=desktop-firefox-smoke` | **240/240 passed in 16.5 minutes** |
+| Command                                                                                                                                                                                                                                                                        | Result                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| `pnpm exec prettier --write <affected files>`                                                                                                                                                                                                                                  | Passed; all affected files unchanged after formatting |
+| `pnpm test:run src/app/components/HomeQiblaControl.test.tsx src/app/components/MushafTajweedLearning.test.tsx`                                                                                                                                                                 | **2 files, 26/26 tests passed**                       |
+| `pnpm typecheck`                                                                                                                                                                                                                                                               | Passed                                                |
+| `pnpm lint`                                                                                                                                                                                                                                                                    | Passed with zero warnings                             |
+| `node scripts/run-browser-tests.mjs test e2e/compact-prayer-status.spec.ts e2e/compact-prayer.spec.ts e2e/home-qibla-compact.spec.ts e2e/qibla-clarity.spec.ts e2e/tajweed-pages.spec.ts e2e/tajweed-study.spec.ts --project=desktop-chromium --project=desktop-firefox-smoke` | **240/240 passed in 16.5 minutes**                    |
 
 ## Visual/manual evidence
 
@@ -80,7 +82,8 @@ This report records the implementation, exact command results, design choice, an
 
 ## Known limitations or remaining risks
 
-- The exact-word audio control is intentionally hidden when timing data is missing; it does not synthesize a word clip from an ayah/surah file.
+- The exact-word audio control is intentionally hidden when timing data is missing. It does not synthesize a word clip from an ayah/surah file.
+- Physical device verification of clip start, clip end and stale timer cleanup remains open.
 - Physical-device and screen-reader checks remain manual release work documented in `docs/agent/reports/PHYSICAL_DEVICE_SCREEN_READER_ACCEPTANCE_CHECKLIST_2026_12_31.md`.
 - The five-card visibility preference and expanded countdown targets are not implemented in this phase.
 
@@ -92,4 +95,4 @@ This report records the implementation, exact command results, design choice, an
 
 ## Recommended next step
 
-Implement the separate prayer presentation preference and shared `PrayerMoment` countdown model behind a reversible setting, then add focused responsive and screen-reader tests before considering it for the release candidate.
+Run the exact-word clip acceptance steps on Android and iOS, then complete the separate prayer presentation preference and shared `PrayerMoment` countdown model behind a reversible setting before considering it for the release candidate.

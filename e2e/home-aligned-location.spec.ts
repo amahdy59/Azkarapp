@@ -46,10 +46,10 @@ for (const language of ["ar", "en"] as const) {
       await openHome(page, language, language === "ar" ? "glass" : "solid");
       await expect(page.getByTestId("home-location")).toHaveCount(1);
       if (width >= 600) {
-        await expect(page.locator(".home-location-label")).toBeVisible();
+        await expect(page.locator(".home-location-label")).toHaveCount(0);
         if (language === "ar") {
           const surfaces = await page
-            .locator(".home-prayer-interval, .home-location-change, .home-location-detect")
+            .locator(".home-prayer-interval, .home-location-change, .home-location-times")
             .evaluateAll((nodes) =>
               nodes.map((node) => {
                 const style = getComputedStyle(node);
@@ -68,7 +68,7 @@ for (const language of ["ar", "en"] as const) {
         }
         const controls = await page.locator(".home-location-row").evaluate((node) => {
           const change = node.querySelector(".home-location-change")!.getBoundingClientRect();
-          const detect = node.querySelector(".home-location-detect")!.getBoundingClientRect();
+          const detect = node.querySelector(".home-location-times")!.getBoundingClientRect();
           return {
             gap: Math.max(change.left, detect.left) - Math.min(change.right, detect.right),
             detectWidth: detect.width,
@@ -85,13 +85,16 @@ for (const language of ["ar", "en"] as const) {
         expect(controls.topDifference).toBeLessThanOrEqual(1);
         expect(controls.overflow).toBeLessThanOrEqual(1);
         const iconSizes = await page
-          .locator(".home-location-pin, .home-location-detect > svg")
+          .locator(".home-location-pin, .home-location-times > svg")
           .evaluateAll((icons) => icons.map((icon) => icon.getBoundingClientRect().width));
         expect(iconSizes).toEqual(width >= 900 ? [28, 24] : [24, 22]);
-        await page.locator(".home-location-detect").focus();
-        await expect(page.getByRole("tooltip")).toBeVisible();
-        await page.locator(".home-location-detect").press("Escape");
-        await expect(page.getByRole("tooltip")).toHaveCount(0);
+        const calendar = page.getByTestId("home-prayer-timetable-top-trigger");
+        await expect(page.getByTestId("home-prayer-timetable-trigger")).toHaveCount(0);
+        await calendar.focus();
+        await calendar.press("Enter");
+        await expect(page.getByTestId("prayer-timetable-sheet")).toBeVisible();
+        await page.keyboard.press("Escape");
+        await expect(calendar).toBeFocused();
       } else {
         await expect(page.locator(".home-location-label")).toBeHidden();
       }
@@ -152,7 +155,15 @@ for (const language of ["ar", "en"] as const) {
       if (width === 834) {
         const compass = page.getByTestId("home-qibla-control");
         await expect(compass).toHaveAttribute("data-inline", "true");
-        await expect(compass.getByTestId("home-qibla-mini-dial")).toBeVisible();
+        const glyph = compass.locator(".home-qibla-glyph > svg");
+        await expect(glyph).toBeVisible();
+        const state = await compass.getAttribute("data-qibla-state");
+        if (state === "unavailable" || state === "permissionRequired" || state === "uncertain") {
+          await expect(compass.getByTestId("home-qibla-kaaba-mark")).toBeVisible();
+          await expect(compass.getByTestId("home-qibla-mini-needle")).toHaveCount(0);
+        } else {
+          await expect(compass.getByTestId("home-qibla-mini-dial")).toBeVisible();
+        }
         await expect(compass.locator(".home-qibla-inline-status")).toHaveCount(0);
         await expect(compass.locator(".home-qibla-copy")).toHaveClass(/sr-only/);
         await expect(compass).toHaveAccessibleName(/Qibla|القبلة/);
@@ -186,7 +197,7 @@ for (const language of ["ar", "en"] as const) {
         else expect(badge.centerOffset).toBeGreaterThan(1);
       }
       const frame = page.locator(".home-prayer-summary-icon-frame");
-      if (width < 600) await expect(frame).toBeHidden();
+      if (width <= 600) await expect(frame).toBeHidden();
       else {
         await expect(frame).toBeVisible();
         expect(
@@ -295,7 +306,7 @@ for (const language of ["ar", "en"] as const) {
       scale: "css",
     });
     await page.setViewportSize({ width: 1440, height: 1100 });
-    await expect(page.locator(".home-location-label")).toBeVisible();
+    await expect(page.locator(".home-location-label")).toHaveCount(0);
     const desktop = await page.locator(".home-location-row").evaluate((node) => ({
       overflow: node.scrollWidth - node.clientWidth,
       textOverflow:

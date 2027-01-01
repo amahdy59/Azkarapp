@@ -66,6 +66,8 @@ export function SettingsScreen({
   onPrayerStripVariantChange,
   showPrayerCards = true,
   onShowPrayerCardsChange,
+  prayerCardsAboveCountdown,
+  onPrayerCardsAboveCountdownChange,
   paperTexture = true,
   onPaperTextureChange,
   masbahaAppearance,
@@ -311,6 +313,8 @@ export function SettingsScreen({
             onPrayerStripVariantChange={onPrayerStripVariantChange}
             showPrayerCards={showPrayerCards}
             onShowPrayerCardsChange={onShowPrayerCardsChange}
+            prayerCardsAboveCountdown={prayerCardsAboveCountdown}
+            onPrayerCardsAboveCountdownChange={onPrayerCardsAboveCountdownChange}
             paperTexture={paperTexture}
             onPaperTextureChange={onPaperTextureChange}
             masbahaAppearance={masbahaAppearance}

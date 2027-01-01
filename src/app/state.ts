@@ -156,6 +156,7 @@ export const DEFAULT_APP_STATE: AppStateSnapshot = {
     wirdProgressStyle: "ring",
     prayerStripVariant: "classic",
     showPrayerCards: true,
+    prayerCardsAboveCountdown: false,
     hapticFeedback: true,
     forceRtl: false,
     colorBlindSupport: "none",
@@ -1110,6 +1111,7 @@ export function normalizeAppState(value: unknown, fallbackSavedZikrIds: string[]
         typeof settings?.showPrayerCards === "boolean"
           ? settings.showPrayerCards
           : DEFAULT_APP_STATE.settings.showPrayerCards,
+      prayerCardsAboveCountdown: settings?.prayerCardsAboveCountdown === true,
       categoryImages: cardImagePreference(settings),
       homeWirdImages: cardImagePreference(settings),
       appMaterial:
@@ -1625,6 +1627,7 @@ export function mergeAppStates(base: AppStateSnapshot, incoming: Partial<AppStat
       // The prayer strip is a device-local rollout choice during review.
       prayerStripVariant: safeBase.settings.prayerStripVariant ?? "classic",
       showPrayerCards: safeBase.settings.showPrayerCards !== false,
+      prayerCardsAboveCountdown: safeBase.settings.prayerCardsAboveCountdown === true,
       readerToolLabels:
         typeof incoming.settings?.readerToolLabels === "boolean"
           ? incoming.settings.readerToolLabels

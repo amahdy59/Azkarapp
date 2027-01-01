@@ -317,6 +317,8 @@ export interface UserSettingsState {
   prayerStripVariant?: PrayerStripVariant;
   /** Device-local visibility of the five timetable cards; the next-prayer summary stays visible. */
   showPrayerCards?: boolean;
+  /** Device-local ordering of the Home timetable and countdown. */
+  prayerCardsAboveCountdown?: boolean;
   hapticFeedback: boolean;
   forceRtl: boolean;
   colorBlindSupport: ColorBlindSupport;

@@ -1,6 +1,6 @@
 # Wa-Zaker responsive UX, Tajweed, and release master plan
 
-**Status:** Phase 2 locally verified. All-phase publication hold, 31 December 2026
+**Status:** Home follow-up for Phases 3 and 8. Integrated release remains local, 31 December 2026
 **Scope:** Consolidate the owner’s screenshots, pasted prayer proposal, full-screen Qur’an player brief, Tajweed concerns, and release recommendations into one phased delivery plan.  
 **Implementation status:** The owner approved the reversible Phase 0 scaffold and Phase 2 foundations. Classic is the phone default following review. The latest desktop instruction uses one row for icon, prayer name, scheduled time, remaining duration and disclosure.  
 **Release baseline:** `19b2ea47` is reported live on `wa-zaker.com`, with 16 browser shards, Arabic and English production smoke checks, and no CI failures. Preserve that commit as the comparison baseline while planning the next candidate.
@@ -316,18 +316,18 @@ The plan deliberately keeps visual concepts separate from production screenshots
 
 The owner requires completing all phases and testing after each phase before releasing this round. Pushes and deployments are held. Local commits may preserve coherent steps. Report completed work, current work, tests and remaining phases after each small phase.
 
-| Phase                                | Current status                                                       | Remaining work                                                                 |
-| ------------------------------------ | -------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| 0 — Baseline and reversible scaffold | Implemented and focused checks passed                                | Preserve comparison evidence                                                   |
-| 1 — Test efficiency and hygiene      | Local analysis and tooling complete                                  | Apply cleanup only with an explicit owner-approved destructive step            |
-| 2 — Responsive cards and scrolling   | Local verification complete                                          | Retain evidence and carry the shared foundation into final review              |
-| 3 — Prayer and Qiblah                | Audit complete                                                       | Preserve the classic/refined decision and final manual acceptance              |
-| 4 — Masbaha                          | Audit complete                                                       | Keep composition redesign separate from the verified baseline                  |
-| 5 — Full-screen Quran audio          | Audit complete                                                       | Keep immersive controller redesign separate from the verified baseline         |
-| 6 — Books and source hierarchy       | Compact chrome and heading audit complete                            | Final manual acceptance of compact reader chrome                               |
-| 7 — Tajweed                          | Visual refinement complete, 93 browser and 20 component tests passed | Preserve source-bound palette and manual acceptance evidence                   |
-| 8 — Learning questions and benefits  | Seven-question flow implemented, focused tests passed                | Optional completion-summary design and final integrated rerun                  |
-| 9 — Integrated release               | Automated gate complete, manual acceptance held                      | Physical device/AT evidence, owner release direction, then CI/deployment/smoke |
+| Phase                                | Current status                                                          | Remaining work                                                                 |
+| ------------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| 0 — Baseline and reversible scaffold | Implemented and focused checks passed                                   | Preserve comparison evidence                                                   |
+| 1 — Test efficiency and hygiene      | Local analysis and tooling complete                                     | Apply cleanup only with an explicit owner-approved destructive step            |
+| 2 — Responsive cards and scrolling   | Local verification complete                                             | Retain evidence and carry the shared foundation into final review              |
+| 3 — Prayer and Qiblah                | Home card surfaces, order preference and Qiblah fallback implemented    | Final manual acceptance and exact-candidate checks                             |
+| 4 — Masbaha                          | Audit complete                                                          | Keep composition redesign separate from the verified baseline                  |
+| 5 — Full-screen Quran audio          | Audit complete                                                          | Keep immersive controller redesign separate from the verified baseline         |
+| 6 — Books and source hierarchy       | Compact chrome and heading audit complete                               | Final manual acceptance of compact reader chrome                               |
+| 7 — Tajweed                          | Visual refinement complete, 93 browser and 20 component tests passed    | Preserve source-bound palette and manual acceptance evidence                   |
+| 8 — Learning questions and benefits  | Seven-question progress, per-answer feedback and completion implemented | Final manual acceptance and exact-candidate checks                             |
+| 9 — Integrated release               | Automated gate complete, manual acceptance held                         | Physical device/AT evidence, owner release direction, then CI/deployment/smoke |
 
 Current candidate local commits include the phase-scoped audit, quiz, Tajweed, bundle remediation and accessibility records through `7e810e4a`. The complete non-browser quality gate, 28 browser smoke tests and 31-case accessibility proxy suite passed. The remote baseline remains 19b2ea47.
 
@@ -378,3 +378,7 @@ The reviewed 30-entry deck now supports a deterministic seven-question daily ses
 ### Tajweed visual refinement update
 
 The Color Guide now has source-color edge anchors, clearer keyboard focus, selected-tab treatment, narrow-screen action reflow and reduced-motion-aware smooth scrolling. The focused component inventory passed 20/20 and Tajweed browser specs passed 93/93 across Chromium, Firefox smoke and WebKit smoke. Reviewed source and Tajweed content remained unchanged.
+
+### Home prayer and learning follow-up
+
+The timetable uses borderless individual card surfaces across sizes and defaults to below the countdown. Readers can place it above the countdown in Appearance on this device. Existing Classic and Refined phone choices remain available. The city stays in the header with one desktop and tablet calendar. Home now shows Shorouk and approximate Dhuha from Fajr until Dhuhr using the shared timetable, with tighter mobile calendar spacing. The primary quiz action advances the round and the saved seven-answer badge also appears in Progress. Home quiz feedback, source labels and sharing checks are covered in the [local phase report](../reports/HOME_QUIZ_PRAYER_ACCEPTANCE_FOLLOWUP.md). Exact-word Tajweed now has a bounded reviewed interval, while physical-device and screen-reader checks remain pending.

@@ -51,6 +51,8 @@ export interface SettingsScreenProps {
   onPrayerStripVariantChange?: (value: PrayerStripVariant) => void;
   showPrayerCards?: boolean;
   onShowPrayerCardsChange?: (value: boolean) => void;
+  prayerCardsAboveCountdown?: boolean;
+  onPrayerCardsAboveCountdownChange?: (value: boolean) => void;
   paperTexture?: boolean;
   onPaperTextureChange?: (value: boolean) => void;
   masbahaAppearance?: MasbahaAppearance;

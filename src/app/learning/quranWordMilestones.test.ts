@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { deriveQuranWordMilestones, PRACTICE_TIERS, RECALL_TIERS } from "./quranWordMilestones";
+import {
+  countCompletedQuranWordRounds,
+  deriveQuranWordMilestones,
+  PRACTICE_TIERS,
+  RECALL_TIERS,
+} from "./quranWordMilestones";
 import { shiftProgressDayKey } from "../progress";
 
 const exposure = (wordId: string, day: string) => ({ wordId, day, answeredAt: new Date(`${day}T12:00:00`).getTime() });
@@ -16,6 +21,19 @@ const derive = (practice = [first], attempts = [answer()]) =>
   deriveQuranWordMilestones(practice, [first], attempts, now);
 
 describe("private vocabulary milestones", () => {
+  it("counts only complete rounds of distinct saved words once per day", () => {
+    const completed = Array.from({ length: 7 }, (_, index) => exposure(String(index), "2026-12-28"));
+    expect(countCompletedQuranWordRounds(completed, now)).toBe(1);
+    expect(countCompletedQuranWordRounds([...completed.slice(1), completed[1]!], now)).toBe(0);
+    expect(countCompletedQuranWordRounds([...completed, ...completed], now)).toBe(1);
+    expect(
+      countCompletedQuranWordRounds(
+        completed.map((answer) => ({ ...answer, day: "2026-12-29" })),
+        now,
+      ),
+    ).toBe(0);
+  });
+
   it("starts at the first reachable thresholds without awarding empty history", () => {
     expect(deriveQuranWordMilestones([], [], [], now)).toEqual([
       { id: "practice", current: 0, best: 0, target: 3, earned: [] },

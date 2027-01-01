@@ -170,20 +170,19 @@ test("Home word quiz keeps the first answer across reload and opens the exact Mu
   await expect(quiz.getByText("You chose: A cold wind")).toBeVisible();
   await expect(quiz.getByText("A very dark night")).toBeVisible();
   await expect(quiz.getByTestId("word-quiz-ikhlas")).toHaveCount(0);
-  await expect(quiz.getByRole("button", { name: "Try another question" })).toBeVisible();
+  await expect(quiz.getByRole("button", { name: "Next question" })).toBeVisible();
   await quiz.screenshot({ path: info.outputPath("word-quiz-en-feedback.png"), animations: "disabled" });
 
   await page.reload();
   await expect(quiz.getByRole("radio")).toHaveCount(0);
-  await quiz.getByRole("button", { name: "See answer" }).click();
   await expect(quiz.getByText("You chose: A cold wind")).toBeVisible();
-  await quiz.getByRole("button", { name: "Read the verse in the Mushaf" }).click();
+  await quiz.getByRole("button", { name: /Read the verse in the Mushaf/ }).click();
   await expect(page).toHaveURL(/#\/quran\/604$/);
   await expect(
     page.locator('[data-playback-verse="113:3"], [data-ayah-key="113:3"][data-current-ayah-marker="true"]').first(),
   ).toBeVisible();
   await page.goBack();
-  await expect(quiz.getByRole("button", { name: "See answer" })).toBeVisible();
+  await expect(quiz.getByText("You chose: A cold wind")).toBeVisible();
 });
 
 test("Home word quiz fits enlarged Arabic text and explains a correct answer offline", async ({ page }, info) => {
@@ -220,32 +219,60 @@ test("Home word quiz fits enlarged Arabic text and explains a correct answer off
   await quiz.getByRole("button", { name: "تحقّق من إجابتي" }).click();
   await expect(quiz.locator('[tabindex="-1"]').first()).toBeFocused();
   await expect(quiz.getByTestId("word-quiz-ikhlas")).toHaveCount(0);
-  await quiz.getByRole("button", { name: "جرّب سؤالًا آخر" }).click();
+  await quiz.getByRole("button", { name: "السؤال التالي" }).click();
   await expect(quiz.getByRole("radio")).toHaveCount(3);
   await expect(quiz.getByTestId("word-quiz-question")).not.toHaveText("ما معنى غَاسِقٍ في هذه الآية؟");
 });
 
-test("Home word quiz advances through seven reviewed questions and persists the session", async ({ page }) => {
+test("Home word quiz advances through seven reviewed questions and persists the session @cross-browser", async ({
+  page,
+}) => {
   await setupHomeBooks(page, "en", { width: 390, scale: 1, material: "solid", saved: false });
   await page.clock.setFixedTime(new Date("2026-12-27T12:00:00Z"));
   await page.goto("/#/home");
   const quiz = page.getByTestId("home-quran-word-quiz");
   await quiz.scrollIntoViewIfNeeded();
   await expect(quiz.getByText("Question 1 of 7")).toBeVisible();
-  for (const index of [0, 1]) {
+  const nav = quiz.getByRole("group", { name: "Question navigation" });
+  const start = nav.getByRole("button", { name: "Go to question 1" });
+  const next = quiz.getByRole("button", { name: "Next question" });
+  await expect(next).toHaveCount(0);
+  for (const index of [0, 1, 2, 3, 4, 5, 6]) {
+    await expect(nav.getByText(`Question ${index + 1} of 7`)).toBeVisible();
+    await expect(nav.locator('[aria-current="step"]')).toHaveText(String(index + 1));
     await quiz.getByRole("radio").first().check();
     await quiz.getByRole("button", { name: "Check my answer" }).click();
-    await expect(quiz.getByRole("button", { name: "Hide answer" })).toBeVisible();
-    await expect(quiz.getByText(`Question ${index + 1} of 7`)).toBeVisible();
-    if (index === 0) {
-      await quiz.getByRole("button", { name: "Try another question" }).click();
-      await expect(quiz.getByRole("radio")).toHaveCount(3);
+    await expect(quiz.getByText("Meaning in this verse", { exact: true })).toBeVisible();
+    await expect(quiz.getByRole("button", { name: /Try another question|Show another question/ })).toHaveCount(0);
+    if (index < 6) {
+      await expect(quiz.getByTestId("word-quiz-round-summary")).toHaveCount(0);
+      await next.click();
     }
   }
+  await quiz.getByRole("button", { name: "See round summary" }).click();
+  await expect(quiz.getByRole("heading", { name: "Quran Word Explorer" })).toBeFocused();
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("azkarapp.quran-word-quiz.v1:2026-12-27")!));
   expect(stored.version).toBe(2);
-  expect(stored.answers).toHaveLength(2);
-  expect(new Set(stored.answers.map((answer: { verseKey: string }) => answer.verseKey)).size).toBe(2);
+  expect(stored.answers).toHaveLength(7);
+  expect(new Set(stored.answers.map((answer: { verseKey: string }) => answer.verseKey)).size).toBe(7);
+  const score = stored.answers.filter((answer: { choice: number }) => answer.choice === 0).length;
+  await expect(quiz.getByTestId("word-quiz-round-summary")).toContainText(`${score} of 7`);
+  await expect(quiz.getByRole("heading", { name: "Quran Word Explorer" })).toBeVisible();
+  await expect(next).toHaveCount(0);
+  await start.click();
+  await expect(nav.getByText("Question 1 of 7")).toBeVisible();
+  await expect(start).toHaveAttribute("data-completed", "true");
+  await expect(quiz.getByText("Meaning in this verse", { exact: true })).toBeVisible();
+  const source = quiz.getByRole("link", { name: /Al-Muyassar/ });
+  await expect(source).toHaveAttribute("target", "_blank");
+  await page.reload();
+  await expect(quiz.getByTestId("word-quiz-round-summary")).toContainText(`${score} of 7`);
+  await quiz.getByRole("button", { name: "View achievements" }).click();
+  const badge = page.getByTestId("achievement-word-explorer");
+  await expect(badge).toContainText("Quran Word Explorer");
+  await expect(badge).toContainText("Rounds completed: 1");
+  await page.reload();
+  await expect(badge).toContainText("Rounds completed: 1");
 });
 
 async function expectQuizPromptFits(page: Page) {

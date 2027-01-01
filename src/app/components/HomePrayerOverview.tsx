@@ -19,6 +19,7 @@ interface SummaryProps {
   elapsedPercent: number;
   nextPrayerAt?: number;
   desktopMinutes?: number;
+  compactMinutes?: number;
   onGlass?: boolean;
   expanded: boolean;
   onToggleExpanded: () => void;
@@ -38,6 +39,7 @@ export function HomePrayerSummary({
   elapsedPercent,
   nextPrayerAt,
   desktopMinutes,
+  compactMinutes,
   onGlass = false,
   expanded,
   onToggleExpanded,
@@ -52,6 +54,7 @@ export function HomePrayerSummary({
   const desktopSummary = !compactMobile && desktopMinutes !== undefined;
   const next = models.find((model) => model.state === "next");
   const Icon = next ? PRAYER_ICON[next.prayer] : null;
+  const supportingMoment = countdownTarget && countdownTarget.kind !== "prayer";
   const elapsed = Number.isFinite(elapsedPercent) ? Math.max(0, Math.min(100, elapsedPercent)) : 0;
   const nextName = next ? prayerDisplayName(next.prayer, language, dayKey) : "";
   const targetName = countdownTarget
@@ -66,16 +69,19 @@ export function HomePrayerSummary({
               : "home.lastThirdStart",
         )
     : nextName;
+  const targetShortName = countdownTarget?.kind === "lastThird" ? t(language, "home.lastThirdShort") : targetName;
   const targetTime = countdownTarget?.time ?? next?.time;
   const TargetIcon = countdownTarget?.kind === "shrouk" ? Sunrise : countdownTarget?.kind === "dhuha" ? Sun : Moon;
-  const desktopDuration = desktopSummary
-    ? formatDesktopPrayerDuration(
-        countdownTarget?.at !== undefined && nextPrayerAt !== undefined
-          ? Math.max(0, Math.floor((countdownTarget.at - Date.now()) / 60_000))
-          : desktopMinutes,
-        language,
-      )
-    : undefined;
+  const desktopDuration = desktopSummary ? formatDesktopPrayerDuration(desktopMinutes, language) : undefined;
+  const compactDuration =
+    supportingMoment && compactMinutes !== undefined
+      ? compactMinutes <= 0
+        ? t(language, "prayerTracking.remainingUnderMinute")
+        : formatNumerals(
+            `${String(Math.floor(compactMinutes / 60)).padStart(2, "0")}:${String(compactMinutes % 60).padStart(2, "0")}`,
+            language,
+          )
+      : (next?.countdownCompact ?? next?.countdown);
   const countdown = next && targetName && (
     <span
       className="home-prayer-summary-stat home-prayer-remaining"
@@ -105,9 +111,16 @@ export function HomePrayerSummary({
           role="timer"
           dir="ltr"
           className="home-prayer-summary-countdown"
-          aria-label={next.countdown}
+          aria-label={
+            supportingMoment && compactMinutes !== undefined
+              ? t(language, "prayerTracking.desktopCountdownDescription", {
+                  prayer: targetName,
+                  duration: formatDesktopPrayerDuration(compactMinutes, language),
+                })
+              : next.countdown
+          }
         >
-          {next.countdownCompact ?? next.countdown}
+          {compactDuration}
         </bdi>
       ) : (
         <LivePrayerCountdown deadline={countdownTarget?.at ?? nextPrayerAt} language={language} prayer={targetName} />
@@ -141,9 +154,10 @@ export function HomePrayerSummary({
         data-has-qibla={qibla ? "true" : undefined}
         data-mobile-compact={compactMobile || undefined}
         data-desktop-summary={desktopSummary || undefined}
+        data-supporting-moment={supportingMoment || undefined}
         data-prayer-strip-variant={prayerStripVariant}
       >
-        {next && (
+        {next && !supportingMoment && (
           <ProgressBar
             value={elapsed}
             max={100}
@@ -178,8 +192,14 @@ export function HomePrayerSummary({
                   </span>
                 ) : null}
                 <div className="home-prayer-summary-value" data-summary-cell="prayer">
-                  <span className="sr-only">{t(language, "prayerTracking.next")}</span>
-                  <strong className="home-prayer-summary-name home-prayer-next-label">{targetName}</strong>
+                  {!supportingMoment && <span className="sr-only">{t(language, "prayerTracking.next")}</span>}
+                  <strong
+                    className="home-prayer-summary-name home-prayer-next-label"
+                    aria-hidden={supportingMoment || undefined}
+                  >
+                    {targetShortName}
+                  </strong>
+                  {supportingMoment && <span className="sr-only">{targetName}</span>}
                   <bdi className="home-prayer-summary-time">
                     {targetTime && formatPrayerTimeLabel(targetTime, language === "ar")}
                   </bdi>
@@ -277,6 +297,7 @@ export function HomePrayerOverview({
   records = [],
   morningSchedule,
   showPrayerCards = true,
+  countdownMatchesPrayer = true,
 }: {
   models: readonly PrayerCardModel[];
   language: AppLanguage;
@@ -286,8 +307,9 @@ export function HomePrayerOverview({
   onGlass?: boolean;
   location?: ReactNode;
   records?: readonly PrayerTrackingRecord[];
-  morningSchedule?: { fajr: string; sunrise: string; duha: string } | null;
+  morningSchedule?: { sunrise: string; duha?: string } | null;
   showPrayerCards?: boolean;
+  countdownMatchesPrayer?: boolean;
 }) {
   const individualCards = useMediaQuery("(min-width: 768px)");
   const glassClass = onGlass ? "hero-glass home-glass-surface" : "";
@@ -300,7 +322,7 @@ export function HomePrayerOverview({
       data-testid="prayer-tracker-cards"
     >
       {showCards && (
-        <div className={`home-prayer-grid ${individualCards ? "" : glassClass}`} data-testid="home-all-prayers-row">
+        <div className="home-prayer-grid" data-testid="home-all-prayers-row">
           {models.map((model) => {
             const name = prayerDisplayName(model.prayer, language, dayKey);
             const Icon = PRAYER_ICON[model.prayer];
@@ -334,7 +356,7 @@ export function HomePrayerOverview({
                 data-density="summary"
                 data-selected={selected || undefined}
                 data-recorded={recorded || undefined}
-                className={`home-prayer-tile ${individualCards ? glassClass : ""}`}
+                className={`home-prayer-tile ${glassClass}`}
                 aria-labelledby={`home-prayer-name-${model.prayer}`}
                 aria-current={model.state === "current" ? "step" : undefined}
               >
@@ -349,7 +371,7 @@ export function HomePrayerOverview({
                     `prayer-summary-time-${model.prayer}`,
                     statusId,
                     !model.isOpenable && unavailable,
-                    model.state === "next" && "home-prayer-countdown",
+                    model.state === "next" && countdownMatchesPrayer && "home-prayer-countdown",
                   ]
                     .filter(Boolean)
                     .join(" ")}
@@ -397,6 +419,7 @@ export function HomePrayerOverview({
       {morningSchedule && (
         <div
           className={`home-morning-times ${glassClass}`}
+          data-single-moment={morningSchedule.duha === undefined || undefined}
           data-testid="home-morning-times"
           role="group"
           aria-label={t(language, "home.morningTimes")}
@@ -408,14 +431,16 @@ export function HomePrayerOverview({
             </span>
             <bdi>{formatPrayerTimeLabel(morningSchedule.sunrise, language === "ar")}</bdi>
           </span>
-          <span title={t(language, "home.duhaEstimateHint")}>
-            <span className="home-morning-times-label">
-              <Sun size={17} aria-hidden="true" />
-              {t(language, "home.duhaStarts")}
+          {morningSchedule.duha && (
+            <span title={t(language, "home.duhaEstimateHint")}>
+              <span className="home-morning-times-label">
+                <Sun size={17} aria-hidden="true" />
+                {t(language, "home.duhaStarts")}
+              </span>
+              <bdi>{formatPrayerTimeLabel(morningSchedule.duha, language === "ar")}</bdi>
+              <span className="sr-only">{t(language, "home.duhaEstimateHint")}</span>
             </span>
-            <bdi>{formatPrayerTimeLabel(morningSchedule.duha, language === "ar")}</bdi>
-            <span className="sr-only">{t(language, "home.duhaEstimateHint")}</span>
-          </span>
+          )}
         </div>
       )}
       {location && (

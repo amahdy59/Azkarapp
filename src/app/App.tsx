@@ -464,6 +464,9 @@ function AppContent({
   const [wirdProgressStyle, setWirdProgressStyle] = useState(initialState.settings.wirdProgressStyle ?? "ring");
   const [prayerStripVariant, setPrayerStripVariant] = useState(initialState.settings.prayerStripVariant ?? "classic");
   const [showPrayerCards, setShowPrayerCards] = useState(initialState.settings.showPrayerCards !== false);
+  const [prayerCardsAboveCountdown, setPrayerCardsAboveCountdown] = useState(
+    initialState.settings.prayerCardsAboveCountdown === true,
+  );
   const [hapticFeedback, setHapticFeedback] = useState(initialState.settings.hapticFeedback);
   const [forceRtl, setForceRtl] = useState(initialState.settings.forceRtl);
   const [colorBlindSupport, setColorBlindSupport] = useState<ColorBlindSupport>(
@@ -876,6 +879,7 @@ function AppContent({
         wirdProgressStyle,
         prayerStripVariant,
         showPrayerCards,
+        prayerCardsAboveCountdown,
         appMaterial,
         homeMaterial,
         hapticFeedback,
@@ -940,6 +944,7 @@ function AppContent({
       wirdProgressStyle,
       prayerStripVariant,
       showPrayerCards,
+      prayerCardsAboveCountdown,
       paperTexture,
       masbahaAppearance,
       appMaterial,
@@ -1356,6 +1361,7 @@ function AppContent({
     setWirdProgressStyle(state.settings.wirdProgressStyle ?? "ring");
     setPrayerStripVariant(state.settings.prayerStripVariant ?? "classic");
     setShowPrayerCards(state.settings.showPrayerCards !== false);
+    setPrayerCardsAboveCountdown(state.settings.prayerCardsAboveCountdown === true);
     setPaperTexture(state.settings.paperTexture ?? true);
     setMasbahaAppearance(state.settings.masbahaAppearance ?? "beads");
     setHapticFeedback(state.settings.hapticFeedback);
@@ -2290,10 +2296,10 @@ function AppContent({
                   wirdProgressStyle={wirdProgressStyle}
                   prayerStripVariant={prayerStripVariant}
                   showPrayerCards={showPrayerCards}
+                  prayerCardsAboveCountdown={prayerCardsAboveCountdown}
                   progressDayStartHour={progressDayStartHour}
                   locationSettings={locationSettings}
                   quranReadingPosition={quranReadingPosition}
-                  onLocationChange={handleLocationChange}
                   onOpenLocation={() => navigateSettingsPanel("location")}
                   quranWirdPlan={quranWirdPlan}
                   wirdHistory={wirdHistory}
@@ -2346,6 +2352,7 @@ function AppContent({
                     push("khatmah");
                   }}
                   onOpenProgress={() => handleNavigationTab("progress")}
+                  achievementRecognitionEnabled={achievementRecognitionEnabled}
                   onOpenMore={() => push("more")}
                   onOpenQibla={showQiblaShortcut ? utilityNavigation.onOpenQibla : undefined}
                   onOpenMasbaha={utilityNavigation.onOpenMasbaha}
@@ -2999,6 +3006,8 @@ function AppContent({
                   onPrayerStripVariantChange={setPrayerStripVariant}
                   showPrayerCards={showPrayerCards}
                   onShowPrayerCardsChange={setShowPrayerCards}
+                  prayerCardsAboveCountdown={prayerCardsAboveCountdown}
+                  onPrayerCardsAboveCountdownChange={setPrayerCardsAboveCountdown}
                   paperTexture={paperTexture}
                   onPaperTextureChange={setPaperTexture}
                   masbahaAppearance={masbahaAppearance}

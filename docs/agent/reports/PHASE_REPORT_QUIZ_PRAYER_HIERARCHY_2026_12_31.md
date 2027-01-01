@@ -54,11 +54,11 @@ Prayer cards keep one stable compact anatomy. At narrow grouped widths, decorati
 
 ## Commands run
 
-| Command | Result |
-| ------- | ------ |
-| `pnpm typecheck` | Passed |
-| `pnpm lint` | Passed with zero warnings |
-| `pnpm test:run src/app/prayerTimeline.test.ts src/app/components/HomePrayerOverview.test.tsx src/app/content/quranWordQuiz.test.ts` | **3 files, 48/48 tests passed** |
+| Command                                                                                                                                                               | Result                          |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| `pnpm typecheck`                                                                                                                                                      | Passed                          |
+| `pnpm lint`                                                                                                                                                           | Passed with zero warnings       |
+| `pnpm test:run src/app/prayerTimeline.test.ts src/app/components/HomePrayerOverview.test.tsx src/app/content/quranWordQuiz.test.ts`                                   | **3 files, 48/48 tests passed** |
 | `node scripts/run-browser-tests.mjs test e2e/home-learning-entry.spec.ts e2e/home-prayer-overview.spec.ts --project=desktop-chromium --project=desktop-firefox-smoke` | **70/70 passed in 4.1 minutes** |
 
 The first browser pass after adding the navigator found 19 expected failures: an axe role violation, duplicate “Try another question” names, and the resulting geometry assertions. Those issues were corrected before the final 70/70 rerun; no failures were suppressed.

@@ -1,4 +1,4 @@
-import { QURAN_WORD_QUIZ_DECK } from "../content/quranWordQuiz";
+import { QURAN_WORD_DAILY_QUESTION_COUNT, QURAN_WORD_QUIZ_DECK } from "../content/quranWordQuiz";
 import { quranWordQuizDay } from "../content/quranWordQuizDay";
 import initialDeck from "../content/quranWordQuiz.data.json";
 import { isProgressDayKey } from "../progress";
@@ -77,6 +77,16 @@ function readQuizSession(day: string): QuranWordQuizSession | undefined {
 
 export function readQuranWordAnswers(day: string): Array<QuranWordAnswer | null> {
   return readQuizSession(day)?.answers ?? [];
+}
+
+export function hasSavedQuranWordRound(day: string): boolean {
+  try {
+    const session = parseSession(window.localStorage.getItem(QURAN_WORD_QUIZ_STORAGE_PREFIX + day));
+    const words = new Set(session?.answers.flatMap((answer) => (answer ? [answer.verseKey] : [])));
+    return words.size === QURAN_WORD_DAILY_QUESTION_COUNT;
+  } catch {
+    return false;
+  }
 }
 
 export function readQuranWordAnswer(day: string): QuranWordAnswer | undefined {

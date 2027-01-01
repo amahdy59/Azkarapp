@@ -355,7 +355,7 @@ Home disclosure presentation, 9 December 2026: location selection omits its deco
 
 ## Supporting worship timings — widget continuation
 
-`getDailyWorshipTimes` extends the existing offline engine with dated selected-location instants. Dhuha is a window: the display uses an **approximate** opening at calculated sunrise +20 minutes and an end at Dhuhr -10 minutes; a mid-morning suggestion is separately returned. The five obligatory prayer calculations and adjustments are unchanged. Supporting times are never prayer tracking identities. If the derived window is invalid, omit it.
+`getDailyWorshipTimes` extends the existing offline engine with dated selected-location instants. Dhuha is a window: the display uses an **approximate** opening at calculated sunrise +20 minutes and an end at Dhuhr -10 minutes; a mid-morning suggestion is separately returned. The five obligatory prayer calculations and adjustments are unchanged. Supporting times are never prayer tracking identities. If the derived window is invalid, omit it. Home uses these same instants in the countdown and displays the morning pair from Fajr until Dhuhr. The five prayer cards remain the only tracked entries in the Home row.
 
 The 15–20-minute opening approximation is documented by [IslamQA 72828](https://islamqa.info/en/answers/72828); the pre-Dhuhr buffer and mid-morning guidance are documented by [IslamQA 22389](https://islamqa.info/en/answers/22389). [Jordan Iftaa 4298](https://aliftaa.jo/QuestionPrintEn.aspx?QuestionId=4298) also describes an approximate post-sunrise opening. These are scheduling approximations rather than claims that one offset universally measures the observed solar height.
 

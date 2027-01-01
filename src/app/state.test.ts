@@ -53,6 +53,17 @@ describe("app state persistence", () => {
     expect(normalizeAppState({}).settings.showPrayerCards).toBe(true);
     expect(normalizeAppState({ settings: { showPrayerCards: false } }).settings.showPrayerCards).toBe(false);
   });
+  it("keeps the timetable order on the device across reload and foreign merges", () => {
+    expect(normalizeAppState({}).settings.prayerCardsAboveCountdown).toBe(false);
+    expect(
+      normalizeAppState({ settings: { prayerCardsAboveCountdown: "true" } }).settings.prayerCardsAboveCountdown,
+    ).toBe(false);
+    const local = normalizeAppState({ settings: { prayerCardsAboveCountdown: true } });
+    expect(saveAppState(local)).toBe(true);
+    expect(loadAppState().settings.prayerCardsAboveCountdown).toBe(true);
+    expect(mergeAppStates(local, DEFAULT_APP_STATE).settings.prayerCardsAboveCountdown).toBe(true);
+    expect(mergeAppStates(DEFAULT_APP_STATE, local).settings.prayerCardsAboveCountdown).toBe(false);
+  });
   it("normalizes and remembers the local paper texture choice across reload and foreign merges", () => {
     expect(normalizeAppState({}).settings.paperTexture).toBe(true);
     expect(normalizeAppState({ settings: { paperTexture: "false" } }).settings.paperTexture).toBe(true);
