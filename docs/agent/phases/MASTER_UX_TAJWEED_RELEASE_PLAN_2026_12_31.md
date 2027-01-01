@@ -382,3 +382,7 @@ The Color Guide now has source-color edge anchors, clearer keyboard focus, selec
 ### Home prayer and learning follow-up
 
 The timetable uses borderless individual card surfaces across sizes and defaults to below the countdown. Readers can place it above the countdown in Appearance on this device. Existing Classic and Refined phone choices remain available. The city stays in the header with one desktop and tablet calendar. Home now shows Shorouk and approximate Dhuha from Fajr until Dhuhr using the shared timetable, with tighter mobile calendar spacing. The primary quiz action advances the round and the saved seven-answer badge also appears in Progress. Home quiz feedback, source labels and sharing checks are covered in the [local phase report](../reports/HOME_QUIZ_PRAYER_ACCEPTANCE_FOLLOWUP.md). Exact-word Tajweed now has a bounded reviewed interval, while physical-device and screen-reader checks remain pending.
+
+### Consolidated local checkout
+
+The [integrated UX report](../reports/INTEGRATED_UX_LOCAL_REPORT.md) records the assembled worktree, completed Masbaha and standalone player implementation, sharing refinements, and combined verification. The [physical-device checklist](../DEVICE_ACCEPTANCE.md) records release acceptance that requires Android and iOS hardware. Publication remains on hold.
