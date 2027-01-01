@@ -45,7 +45,7 @@ test("aligns the reading cards and makes plan editing visible", async ({ page })
   await page.setViewportSize({ width: 320, height: 700 });
   await expect(edit).toBeVisible();
   await edit.click();
-  await expect(page.getByRole("radiogroup", { name: "خطة القراءة", exact: true })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "نوع الخطة", exact: true })).toBeVisible();
 });
 
 test("keeps progress in the Wird overview and turns one semantic page by swipe, key, or button", async ({ page }) => {
@@ -235,18 +235,19 @@ test("offers clear RTL reading choices and free reading without progress trackin
   await page.goto("/#/quran-wird");
   await page.getByTestId("wird-edit-plan").click();
 
-  const choices = page.getByRole("radiogroup", { name: "خطة القراءة", exact: true });
-  const radios = choices.getByRole("radio");
-  await expect(radios).toHaveCount(4);
-  await expect(choices.getByRole("radio", { name: "صفحات كل يوم", exact: true })).toBeChecked();
-  for (const radio of await radios.all()) {
-    await expect(radio).toBeVisible();
-    expect((await radio.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-    await expect(radio).toHaveCSS("direction", "rtl");
-  }
+  const plan = page.getByRole("combobox", { name: "نوع الخطة", exact: true });
+  await expect(plan).toHaveText("كمية يومية");
+  expect((await plan.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await expect(plan).toHaveCSS("direction", "rtl");
   await chooseWirdOption(page, "ar", "plan", "free");
-  await page.keyboard.press("ArrowLeft");
-  await expect(choices.getByRole("radio", { name: "صفحات كل يوم", exact: true })).toBeChecked();
+  await page.keyboard.press("Enter");
+  const options = page.getByRole("listbox");
+  await expect(options.getByRole("option")).toHaveCount(4);
+  await expect(options.getByRole("option", { name: "قراءة حرة", exact: true })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(options.getByRole("option", { name: "كمية يومية", exact: true })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(plan).toHaveText("كمية يومية");
 
   const accessibility = await new AxeBuilder({ page })
     .include('[data-testid="quran-wird-content"]')

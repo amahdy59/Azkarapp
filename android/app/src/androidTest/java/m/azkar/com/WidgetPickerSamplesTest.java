@@ -16,6 +16,7 @@ import android.os.Process;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.RemoteViews;
 import android.widget.TextView;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -91,6 +92,9 @@ public class WidgetPickerSamplesTest {
 
     private static void collectText(View view, StringBuilder text) {
         if (view instanceof TextView) text.append(((TextView) view).getText()).append(' ');
+        if (view instanceof ImageView && view.getId() == R.id.glance_widget_glyphs
+            && ((ImageView) view).getDrawable() != null && view.getContentDescription() != null)
+            text.append(view.getContentDescription()).append(' ');
         if (view instanceof ViewGroup) {
             ViewGroup group = (ViewGroup) view;
             for (int i = 0; i < group.getChildCount(); i++) collectText(group.getChildAt(i), text);

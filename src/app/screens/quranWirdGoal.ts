@@ -1,6 +1,53 @@
-import type { QuranWirdPlan } from "../types";
+import { JUZS, RUB_START_PAGES } from "../content/surahInfo";
+import type { QuranWirdPlan, QuranWirdUnit } from "../types";
 
 export const TOTAL_MUSHAF_PAGES = 604;
+
+const unitStarts = {
+  quarter: RUB_START_PAGES,
+  hizb: RUB_START_PAGES.filter((_, index) => index % 4 === 0),
+  juz: JUZS.map(({ startPage }) => startPage),
+};
+
+export type QuranSectionUnit = Exclude<QuranWirdUnit, "pages">;
+
+export function getQuranSectionSpan(unit: QuranSectionUnit, start: number, quantity: number) {
+  const starts = unitStarts[unit];
+  const next = starts.findIndex((page) => page > start);
+  const remainingUnits = next < 0 ? 1 : starts.length - next + 1;
+  const end = next < 0 ? TOTAL_MUSHAF_PAGES : (starts[next + quantity - 1] ?? TOTAL_MUSHAF_PAGES + 1) - 1;
+  return { start, end, remainingUnits };
+}
+
+/** A day keeps its assigned range as the reader records pages. Earlier days move the next assignment forward. */
+export function getQuranWirdSection(plan: QuranWirdPlan, history: Record<string, number[]>, dayKey: string) {
+  const { dailyUnit, dailyUnits, startedDayKey, startPage } = plan;
+  if (plan.kind !== "daily" || !dailyUnit || dailyUnit === "pages" || !dailyUnits || !startedDayKey || !startPage)
+    return null;
+  const earlier = new Set<number>();
+  if (dayKey >= startedDayKey) {
+    for (const key in history) {
+      if (key >= startedDayKey && key < dayKey) for (const page of history[key] ?? []) earlier.add(page);
+    }
+  }
+  let cursor = startPage;
+  while (earlier.has(cursor)) cursor += 1;
+  if (cursor > TOTAL_MUSHAF_PAGES || dayKey < startedDayKey) {
+    return { start: startPage, end: startPage, goal: 0, read: 0, nextPage: undefined, remainingUnits: 0 };
+  }
+  const { start, end, remainingUnits } = getQuranSectionSpan(dailyUnit, cursor, dailyUnits);
+  const today = new Set(history[dayKey]);
+  let goal = 0;
+  let read = 0;
+  let nextPage: number | undefined;
+  for (let page = start; page <= end; page += 1) {
+    if (earlier.has(page)) continue;
+    goal += 1;
+    if (today.has(page)) read += 1;
+    else nextPage ??= page;
+  }
+  return { start, end, goal, read, nextPage, remainingUnits };
+}
 
 export interface QuranWirdGoalResult {
   dailyGoal: number;
@@ -82,6 +129,8 @@ export function getQuranWirdGoal(
       remainingPages,
     };
   }
+  const section = getQuranWirdSection(plan, history, activeDayKey);
+  if (section) return { dailyGoal: section.goal, expired: false, remainingPages: section.goal - section.read };
   if (plan.kind === "daily" || !plan.durationDays || !plan.startedDayKey) {
     return { dailyGoal: plan.dailyPages, expired: false, remainingPages: TOTAL_MUSHAF_PAGES };
   }
@@ -152,6 +201,14 @@ export function getQuranWirdDayProgress(
     };
   }
 
+  const section = getQuranWirdSection(plan, history, activeDayKey);
+  if (section)
+    return {
+      goal: section.goal,
+      read: section.read,
+      remaining: section.goal - section.read,
+      complete: section.goal > 0 && section.read === section.goal,
+    };
   const goal = getQuranWirdGoal(plan, history, activeDayKey).dailyGoal;
   const read = new Set(history[activeDayKey] ?? []).size;
   const remaining = Math.max(0, goal - read);

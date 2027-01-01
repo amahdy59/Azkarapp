@@ -589,6 +589,17 @@ function normalizeQuranWirdPlan(value: unknown, fallbackGoal: number): QuranWird
     plan.dailyPages <= 604
       ? plan.dailyPages
       : fallbackGoal;
+  const dailyUnit =
+    plan.dailyUnit === "pages" || plan.dailyUnit === "quarter" || plan.dailyUnit === "hizb" || plan.dailyUnit === "juz"
+      ? plan.dailyUnit
+      : undefined;
+  const dailyUnits =
+    typeof plan.dailyUnits === "number" &&
+    Number.isInteger(plan.dailyUnits) &&
+    plan.dailyUnits >= 1 &&
+    plan.dailyUnits <= 604
+      ? plan.dailyUnits
+      : undefined;
   const durationDays =
     typeof plan.durationDays === "number" &&
     Number.isInteger(plan.durationDays) &&
@@ -615,6 +626,8 @@ function normalizeQuranWirdPlan(value: unknown, fallbackGoal: number): QuranWird
     plan.targetPage >= (startPage ?? 1)
       ? plan.targetPage
       : undefined;
+  const sectionPlan =
+    kind === "daily" && dailyUnit && dailyUnit !== "pages" && dailyUnits && startPage && startedDayKey;
   const timed = kind === "custom" || kind === "khatmah30" || kind === "hijriMonth" || kind === "gregorianMonth";
 
   if (kind === "repeating") {
@@ -657,6 +670,14 @@ function normalizeQuranWirdPlan(value: unknown, fallbackGoal: number): QuranWird
   return {
     kind,
     dailyPages: kind === "free" ? 0 : kind === "khatmah30" ? 21 : dailyPages,
+    ...(sectionPlan
+      ? {
+          dailyUnit,
+          dailyUnits: Math.min(dailyUnits, { quarter: 240, hizb: 60, juz: 30 }[dailyUnit]),
+          startPage,
+          targetPage: 604,
+        }
+      : {}),
     ...(timed && (durationDays || kind === "hijriMonth" || kind === "gregorianMonth")
       ? { durationDays: durationDays ?? 30 }
       : {}),

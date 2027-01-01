@@ -84,4 +84,5 @@
     <string name="glance_ring_progress">Next prayer interval: %1$s percent elapsed</string>
     <string name="glance_wird_ring_progress">Daily wird progress: %1$s of %2$s complete</string>
     <string name="glance_wird_tile_done">✓ Done</string>
+    <string name="glance_last_third_next_day">Last third ≈ · +1 day</string>
 </resources>

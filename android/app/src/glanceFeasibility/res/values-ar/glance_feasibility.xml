@@ -65,4 +65,5 @@
     <string name="glance_ring_progress">تقدم وقت الصلاة: مضى %1$s بالمئة</string>
     <string name="glance_wird_ring_progress">تقدم الورد اليومي: %1$s من %2$s مكتمل</string>
     <string name="glance_wird_tile_done">✓ مكتمل</string>
+    <string name="glance_last_third_next_day">الثلث الأخير ≈ · +١ يوم</string>
 </resources>

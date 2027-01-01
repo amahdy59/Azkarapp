@@ -283,7 +283,7 @@ describe("KhatmahReaderScreen wird progress", () => {
     const dialog = screen.getByRole("dialog", { name: "Reading progress" });
     expect(within(dialog).getByText("Free reading is on")).toBeInTheDocument();
     await user.click(within(dialog).getByRole("button", { name: "Edit plan" }));
-    expect(within(dialog).getByRole("radio", { name: "Read freely" })).toBeChecked();
+    expect(within(dialog).getByRole("combobox", { name: "Plan type" })).toHaveTextContent("Read freely");
     expect(within(dialog).queryByText("Add a page read today")).not.toBeInTheDocument();
   });
 
@@ -422,9 +422,10 @@ describe("KhatmahReaderScreen wird progress", () => {
     await user.click(await screen.findByRole("button", { name: /View reading plan/ }));
     const dialog = screen.getByRole("dialog", { name: "Reading progress" });
     await user.click(within(dialog).getByRole("button", { name: "Edit plan" }));
-    expect(within(dialog).getByRole("radiogroup", { name: "Reading plan" })).toBeInTheDocument();
-    await user.click(within(dialog).getByRole("button", { name: "Increase" }));
-    await user.click(within(dialog).getByRole("button", { name: "Increase" }));
+    expect(within(dialog).getByRole("combobox", { name: "Plan type" })).toBeInTheDocument();
+    await user.click(within(dialog).getByRole("combobox", { name: "Daily reading goal" }));
+    await user.click(screen.getByRole("option", { name: "Custom amount" }));
+    fireEvent.change(within(dialog).getByRole("spinbutton", { name: "Pages per day" }), { target: { value: "6" } });
     await user.click(within(dialog).getByRole("button", { name: "Save plan" }));
     expect(onPlanChange).toHaveBeenCalledWith(expect.objectContaining({ kind: "daily", dailyPages: 6 }));
   });

@@ -176,6 +176,23 @@
   }
 }
 
+/* Wide summaries read as one natural phrase, for example
+   "متبقي على العصر ٢٥ دقيقة". The phone and narrow-tablet composition keeps
+   its existing stacked treatment. */
+@media (min-width: 56.25rem) {
+  .home-prayer-interval:not([data-mobile-compact]) .home-prayer-remaining {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5rem;
+    white-space: normal;
+  }
+
+  .home-prayer-interval:not([data-mobile-compact]) .home-prayer-summary-label {
+    inline-size: auto;
+    max-inline-size: none;
+  }
+}
+
 @media (max-width: 599px) {
   .home-prayer-timetable-frame:has(.home-prayer-timings[data-expanded="true"]) + [data-testid="home-content-grid"] {
     margin-block-start: 0.5rem;

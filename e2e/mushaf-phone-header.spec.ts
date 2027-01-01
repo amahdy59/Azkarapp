@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 for (const language of ["ar", "en"] as const) {
   for (const width of [320, 390, 599, 600]) {
-    test(`surah-only phone header ${language}-${width} @cross-browser`, async ({ page }, info) => {
+    test(`phone surah and Juz header ${language}-${width} @cross-browser`, async ({ page }, info) => {
       await page.setViewportSize({ width, height: 844 });
       await page.addInitScript((language) => {
         localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
@@ -23,6 +23,9 @@ for (const language of ["ar", "en"] as const) {
       await page.evaluate(() => document.fonts.ready);
       const header = reader.locator(".mushaf-control-band--top");
       const selector = header.getByTestId("mushaf-top-center-index");
+      await expect(selector.locator(".mushaf-control-chevron")).toHaveCount(0);
+      const folio = reader.getByTestId("mushaf-furniture-page-btn");
+      await expect(folio.locator(".mushaf-control-chevron")).toHaveCount(0);
       const progressSummary = header.locator(".mushaf-daily-progress-summary");
       await expect(progressSummary).toHaveCSS("min-height", "40px");
       const visibleHeights = await header.evaluate((node) => {
@@ -38,7 +41,7 @@ for (const language of ["ar", "en"] as const) {
           trackRight: frame.right - track.getBoundingClientRect().right,
         };
       });
-      expect(Math.abs(visibleHeights.selector - visibleHeights.progress)).toBeLessThanOrEqual(1);
+      expect(visibleHeights.selector).toBeGreaterThanOrEqual(visibleHeights.progress - 1);
       expect(Math.abs(visibleHeights.trackToEdge)).toBeLessThanOrEqual(1);
       expect(Math.abs(visibleHeights.trackLeft - 16)).toBeLessThanOrEqual(1);
       expect(Math.abs(visibleHeights.trackRight - 16)).toBeLessThanOrEqual(1);
@@ -64,14 +67,24 @@ for (const language of ["ar", "en"] as const) {
       expect(progressFace.background).toBe(progressFace.expected);
       expect(progressFace.radius).toBe(selectorFill.radius);
       await expect(selector.locator(".mushaf-location-name")).toBeVisible();
-      if (width < 600) {
-        await expect(selector.locator(".mushaf-location-juz")).toBeHidden();
-        await expect(selector.locator(".mushaf-location-separator")).toBeHidden();
-        expect((await header.boundingBox())!.height).toBeLessThanOrEqual(70);
-        const selectorBox = (await selector.boundingBox())!;
-        const progressBox = (await header.getByTestId("mushaf-daily-progress").getByRole("button").boundingBox())!;
-        expect(Math.abs(selectorBox.y - progressBox.y)).toBeLessThanOrEqual(1);
-      } else await expect(selector.locator(".mushaf-location-juz")).toBeVisible();
+      await expect(selector.locator(".mushaf-location-juz")).toHaveText(language === "ar" ? "الجزء ٣" : "Juz 3");
+      await expect(selector).not.toContainText(language === "ar" ? "صفحة" : "Page");
+      await expect(folio).toHaveText(language === "ar" ? "٥٠" : "50");
+      for (const id of [
+        "mushaf-top-left-back",
+        "mushaf-more-actions",
+        "mushaf-page-bookmark",
+        "mushaf-furniture-page-btn",
+        "mushaf-rail-listen",
+        "mushaf-study-trigger",
+        "mushaf-difficult-words-switch",
+      ])
+        await expect(reader.getByTestId(id)).toBeVisible();
+      await expect(reader.locator(".quran-zoom-trigger")).toBeVisible();
+      for (const label of await selector.locator(".mushaf-location-juz").all()) {
+        expect(await label.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+      }
+      if (width < 600) expect((await header.boundingBox())!.height).toBeLessThanOrEqual(80);
 
       const targets = await header.locator("button").evaluateAll((nodes) =>
         nodes.map((node) => {

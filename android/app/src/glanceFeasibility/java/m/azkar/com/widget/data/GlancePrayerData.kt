@@ -53,25 +53,47 @@ internal object GlancePrayerData {
         else -> R.string.widget_preview_isha
     })
 
+    fun dateLabel(plan: JSONObject, dayFrom: Long, language: String, format: String = "weekday-date"): String {
+        val zone = TimeZone.getTimeZone(plan.optString("timeZone", TimeZone.getDefault().id))
+        val pattern = when (format) {
+            "long" -> "EEEE, d MMMM yyyy"
+            "numeric" -> "dd/MM/yyyy"
+            else -> "EEE, d MMM"
+        }
+        val formatter = SimpleDateFormat(pattern, Locale.forLanguageTag(language)).apply { timeZone = zone }
+        return WidgetNumerals.text(formatter.format(Date(dayFrom + 12 * 60 * 60_000L)), language)
+    }
+
+    fun formatInstant(context: Context, plan: JSONObject, at: Long, language: String): String {
+        val zone = TimeZone.getTimeZone(plan.getString("timeZone"))
+        val clock = Calendar.getInstance(zone, Locale.ROOT).apply { timeInMillis = at }
+        val hour = clock.get(Calendar.HOUR).let { if (it == 0) 12 else it }
+        val period = if (clock.get(Calendar.AM_PM) == Calendar.AM) context.getString(R.string.glance_time_am)
+            else context.getString(R.string.glance_time_pm)
+        return WidgetNumerals.text("%d:%02d %s".format(Locale.ROOT, hour, clock.get(Calendar.MINUTE), period), language)
+    }
+
     fun presentation(context: Context, plan: JSONObject, now: Long,
-        language: String = plan.optString("language", "en")): PrayerDisplayState? {
+        language: String = plan.optString("language", "en"), dateFormat: String = "weekday-date"): PrayerDisplayState? {
         val timetable = timetable(plan, now) ?: return null
         val state = PrayerTimeline.stateAt(timetable, now) ?: return null
         val local = WidgetAppearance.localized(context, language)
-        val zone = TimeZone.getTimeZone(plan.getString("timeZone"))
-        fun time(at: Long): String {
-            val clock = Calendar.getInstance(zone, Locale.ROOT).apply { timeInMillis = at }
-            val hour = clock.get(Calendar.HOUR).let { if (it == 0) 12 else it }
-            val period = if (clock.get(Calendar.AM_PM) == Calendar.AM) local.getString(R.string.glance_time_am)
-                else local.getString(R.string.glance_time_pm)
-            return WidgetNumerals.text("%d:%02d %s".format(Locale.ROOT, hour, clock.get(Calendar.MINUTE), period), language)
-        }
+        fun time(at: Long): String = formatInstant(local, plan, at, language)
         fun point(p: PrayerPoint) = PrayerDisplayPoint(p.id, label(local, p.id), time(p.at), p.at)
         val day = state.displayDay
-        val date = SimpleDateFormat("EEE, d MMM", Locale.forLanguageTag(language)).apply { timeZone = zone }
+        val dayObject = plan.optJSONArray("prayerDays")?.let { days ->
+            (0 until days.length()).asSequence().map { days.optJSONObject(it) }
+                .firstOrNull { it?.optLong("from", Long.MIN_VALUE) == day.from }
+        }
+        val supporting = dayObject?.optJSONObject("supportingTimes")
+        val nextFajr = timetable.days.firstOrNull { it.from == day.until }
+            ?.prayers?.firstOrNull { it.id == "fajr" }?.at
+            ?: supporting?.optLong("nextFajr", 0L)
+        val lastThird = projectedLastThird(day, supporting?.optLong("lastThirdStart", 0L), nextFajr)
         val display = PrayerDisplayDay(day.prayers.map(::point),
             day.sunrise?.let(::time), day.duha?.let(::time),
-            WidgetNumerals.text(date.format(Date(day.from + (day.until - day.from) / 2)), language))
+            lastThird?.let(::time), dateLabel(plan, day.from, language, dateFormat),
+            lastThird != null && lastThird >= day.until)
         return PrayerDisplayState(display, state.previous?.let(::point), point(state.next), state.minutes, state.progress,
             state.urgency, state.morning, state.tomorrow)
     }

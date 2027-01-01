@@ -1,3 +1,4 @@
+import { getQuranWirdSection } from "./screens/quranWirdGoal";
 import type { LibraryPosition } from "./screens/AzkarLibraryScreen";
 import { normalizeOccasions } from "./occasions";
 import { completionEntry, readFinishedReading } from "./finishedReading";
@@ -2304,8 +2305,11 @@ function AppContent({
                   quranWirdPlan={quranWirdPlan}
                   wirdHistory={wirdHistory}
                   onContinueKhatmah={() => {
-                    setKhatmahPage(quranReadingPosition.page);
-                    warmMushafReader(quranReadingPosition.page);
+                    const day = getProgressDayKey(new Date(), progressDayStartHour);
+                    const page =
+                      getQuranWirdSection(quranWirdPlan, wirdHistory, day)?.nextPage ?? quranReadingPosition.page;
+                    setKhatmahPage(page);
+                    warmMushafReader(page);
                     push("khatmah");
                   }}
                   onResume={(categoryId) => {
@@ -3065,6 +3069,7 @@ function AppContent({
                     if (typeof targetPage === "number" && targetPage !== quranReadingPosition.page) {
                       setQuranReadingPosition((current) => ({ ...current, page: targetPage }));
                     }
+                    setKhatmahPage(page);
                     warmMushafReader(page);
                     push("khatmah");
                   }}

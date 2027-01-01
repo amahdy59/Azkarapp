@@ -142,7 +142,6 @@ export function MushafLocationLabel({
           {t(language, "mushaf.juzLabel", { juz: formatNumerals(juzNumber, language) })}
         </span>
       </span>
-      <ChevronDown className="mushaf-control-chevron" size={14} aria-hidden="true" />
     </>
   );
 }
@@ -236,7 +235,6 @@ export function MushafDesktopHeader({
             <span className="mushaf-location-label">
               {t(language, "mushaf.juzLabel", { juz: formatNumerals(juzNumber, language) })}
             </span>
-            <ChevronDown className="mushaf-control-chevron" size={14} aria-hidden="true" />
           </MushafChromeButton>
         </div>
       </div>
@@ -319,7 +317,6 @@ export function MushafDesktopFooter({
               <bdi dir="ltr" className="tabular-nums">
                 {formatNumerals(page, language)}
               </bdi>
-              <ChevronDown className="mushaf-control-chevron" size={14} aria-hidden="true" />
             </MushafChromeButton>
           </div>
         ))}

@@ -451,6 +451,28 @@ describe("app state persistence", () => {
     expect("quranReadingBookmark" in state).toBe(false);
   });
 
+  it("keeps a valid daily section plan and reads old daily plans without new fields", () => {
+    const section = {
+      kind: "daily",
+      dailyPages: 20,
+      dailyUnit: "juz",
+      dailyUnits: 1,
+      startedDayKey: "2026-08-24",
+      startPage: 42,
+      targetPage: 604,
+    };
+    expect(normalizeAppState({ quranWirdPlan: section }).quranWirdPlan).toEqual(section);
+    expect(normalizeAppState({ quranWirdPlan: { ...section, dailyUnits: -1 } }).quranWirdPlan).toEqual({
+      kind: "daily",
+      dailyPages: 20,
+      startedDayKey: "2026-08-24",
+    });
+    expect(normalizeAppState({ quranWirdPlan: { kind: "daily", dailyPages: 4 } }).quranWirdPlan).toEqual({
+      kind: "daily",
+      dailyPages: 4,
+    });
+  });
+
   it("normalizes calendar-month and free-reading plans", () => {
     expect(
       normalizeAppState({

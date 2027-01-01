@@ -2,7 +2,7 @@ import { Modal, SheetHeader } from "../components/ResponsiveSheet";
 import "./quran-wird-screen.css";
 import "../components/surface-panel.css";
 import { Button } from "../components/ui/button";
-import { ReadingPlanChoices } from "../components/ReadingPlanChoices";
+import { SelectField } from "../components/SelectField";
 import { useMemo, useRef, useState } from "react";
 import { Header } from "../components/LayoutShells";
 import { ProgressBar } from "../components/ProgressBar";
@@ -13,6 +13,8 @@ import { AccessibleCombobox, type ComboboxOption } from "../components/Accessibl
 import {
   effectiveDailyGoal,
   getQuranWirdGoal,
+  getQuranWirdSection,
+  getQuranSectionSpan,
   getQuranWirdDayProgress,
   getReadingMonthDuration,
   TOTAL_MUSHAF_PAGES,
@@ -22,7 +24,7 @@ import { formatNumerals } from "../formatting";
 import { t } from "../i18n";
 import { getProgressDayKey } from "../progress";
 import { useNow } from "../hooks/useNow";
-import type { AppLanguage, QuranReadingEvent, QuranReadingPosition, QuranWirdPlan } from "../types";
+import type { AppLanguage, QuranReadingEvent, QuranReadingPosition, QuranWirdPlan, QuranWirdUnit } from "../types";
 import { currentSaturdayWeekKeys } from "./quranWirdWeek";
 
 function getSurahPageRange(surahNum: number): { startPage: number; endPage: number } {
@@ -33,7 +35,30 @@ function getSurahPageRange(surahNum: number): { startPage: number; endPage: numb
   return { startPage: surah.startPage, endPage: Math.max(surah.startPage, endPage) };
 }
 
+const dailyUnitLabels = {
+  pages: "mushaf.dailyUnit_pages",
+  quarter: "mushaf.dailyUnit_quarter",
+  hizb: "mushaf.dailyUnit_hizb",
+  juz: "mushaf.dailyUnit_juz",
+} as const;
+
+const dailyPresets = [
+  { value: "fourPages", unit: "pages", amount: 4, label: "mushaf.dailyPaceFourPages" },
+  { value: "halfJuz", unit: "hizb", amount: 1, label: "mushaf.dailyPaceHalfJuz" },
+  { value: "oneJuz", unit: "juz", amount: 1, label: "mushaf.dailyPaceOneJuz" },
+] as const;
+
 export function planLabel(language: AppLanguage, plan: QuranWirdPlan) {
+  if (plan.kind === "daily") {
+    const unit = plan.dailyUnit ?? "pages";
+    if (unit === "hizb" && (plan.dailyUnits ?? 1) === 1) return t(language, "mushaf.halfJuzPerDay");
+    return unit === "pages"
+      ? t(language, "mushaf.pagesPerDay", { count: formatNumerals(plan.dailyPages, language) })
+      : t(language, "mushaf.planUnitPerDay", {
+          count: formatNumerals(plan.dailyUnits ?? 1, language),
+          unit: t(language, dailyUnitLabels[unit]),
+        });
+  }
   if (plan.kind === "repeating") {
     if (plan.repeatScope === "juz" && plan.repeatNumber) {
       const juzMeta = JUZS.find((j) => j.number === plan.repeatNumber);
@@ -93,6 +118,8 @@ function createPlan(
     return {
       kind,
       dailyPages: current?.kind === "daily" ? current.dailyPages : 4,
+      dailyUnit: current?.kind === "daily" ? (current.dailyUnit ?? "pages") : "pages",
+      dailyUnits: current?.kind === "daily" ? (current.dailyUnits ?? current.dailyPages) : 4,
       startedDayKey: todayKey,
     };
   }
@@ -216,8 +243,11 @@ export function QuranWirdScreen({
       if (!completedPages.includes(page)) targetPages.push(page);
     }
   }
-  const targetStartPage = isRepeating ? (targetPages[0] ?? repeatStart) : (targetPages[0] ?? position.page);
-  const targetEndPage = isRepeating ? repeatEnd : (targetPages.at(-1) ?? position.page);
+  const section = getQuranWirdSection(plan, wirdHistory, todayKey);
+  const nextSectionPage = section?.nextPage;
+  const targetStartPage =
+    section?.nextPage ?? (isRepeating ? (targetPages[0] ?? repeatStart) : (targetPages[0] ?? position.page));
+  const targetEndPage = section?.end ?? (isRepeating ? repeatEnd : (targetPages.at(-1) ?? position.page));
 
   let repeatingContext = "";
   if (isRepeating) {
@@ -252,6 +282,7 @@ export function QuranWirdScreen({
   const currentPlanMonth = planCalendar ? monthLabel(monthStartedAt, planCalendar, language) : "";
   const week = useMemo(() => currentSaturdayWeekKeys(now, progressDayStartHour), [now, progressDayStartHour]);
   const [isDrafting, setIsDrafting] = useState(false);
+  const [customPace, setCustomPace] = useState(false);
   const editButton = useRef<HTMLButtonElement>(null);
   const planForm = useRef<HTMLFormElement>(null);
   const closeDraft = () => {
@@ -298,7 +329,13 @@ export function QuranWirdScreen({
     draftPlan.kind === "gregorianMonth";
   const normalizedDraft: QuranWirdPlan = {
     ...draftPlan,
-    startedDayKey: todayKey,
+    startedDayKey: draftPlan.startedDayKey ?? todayKey,
+    ...(draftPlan.kind === "daily"
+      ? {
+          dailyUnit: draftPlan.dailyUnit ?? "pages",
+          dailyUnits: draftPlan.dailyUnits ?? draftPlan.dailyPages,
+        }
+      : {}),
     ...(draftPlan.kind === "repeating"
       ? {
           repeatStartPage: draftPlan.repeatStartPage ?? 1,
@@ -310,13 +347,16 @@ export function QuranWirdScreen({
         : {}),
   };
   const draftGoal = effectiveDailyGoal(normalizedDraft, wirdHistory, todayKey);
+  const draftSection = getQuranWirdSection(normalizedDraft, wirdHistory, todayKey);
   const draftDays =
     normalizedDraft.kind === "free"
       ? null
       : normalizedDraft.kind === "repeating"
         ? null
         : normalizedDraft.kind === "daily"
-          ? Math.max(1, Math.ceil((TOTAL_MUSHAF_PAGES - position.page + 1) / normalizedDraft.dailyPages))
+          ? draftSection
+            ? Math.ceil(draftSection.remainingUnits / (normalizedDraft.dailyUnits ?? 1))
+            : Math.max(1, Math.ceil((TOTAL_MUSHAF_PAGES - position.page + 1) / normalizedDraft.dailyPages))
           : (normalizedDraft.durationDays ?? 30);
   const draftCompletionDate =
     draftDays === null
@@ -336,14 +376,40 @@ export function QuranWirdScreen({
         : "daily";
   const draftHint =
     draftMode === "daily"
-      ? t(language, "mushaf.planPagesPerDayHint")
+      ? t(language, "mushaf.dailyUnitHint")
       : draftMode === "repeating"
         ? t(language, "mushaf.repeatingSummary")
         : undefined;
   const canUndo = lastReadingEvent?.dayKey === todayKey && lastReadingEvent.pages.length > 0;
   const showResumeAsTitle = !isRepeating && (remaining === 0 || targetStartPage === targetEndPage);
-  const resumePageLabel = t(language, "mushaf.continueFromPage", { page: formatNumerals(position.page, language) });
+  const resumePageLabel = t(language, "mushaf.continueFromPage", {
+    page: formatNumerals(nextSectionPage ?? position.page, language),
+  });
   const textAlignment = direction === "rtl" ? "text-right" : "text-left";
+  const dailyUnit = draftPlan.dailyUnit ?? "pages";
+  const dailyUnits = draftPlan.dailyUnits ?? draftPlan.dailyPages;
+  const dailyPreset = dailyPresets.find(({ unit, amount }) => unit === dailyUnit && amount === dailyUnits);
+  const showCustomPace = customPace || dailyPreset === undefined;
+  const dailyAmountLabel =
+    dailyUnit === "pages"
+      ? t(language, "mushaf.planPagesPerDay")
+      : t(language, "mushaf.dailyAmountLabel", { unit: t(language, dailyUnitLabels[dailyUnit]) });
+  const anchor = draftPlan.startPage ?? position.page;
+  const dailyMaximum =
+    dailyUnit === "pages" ? TOTAL_MUSHAF_PAGES : getQuranSectionSpan(dailyUnit, anchor, 1).remainingUnits;
+  const setDailyAmount = (unit: QuranWirdUnit, amount: number) => {
+    const start = unit === dailyUnit ? anchor : position.page;
+    const span = unit === "pages" ? null : getQuranSectionSpan(unit, start, 1);
+    const quantity = Math.max(1, Math.min(span?.remainingUnits ?? TOTAL_MUSHAF_PAGES, Math.round(amount)));
+    setDraftPlan({
+      kind: "daily",
+      dailyUnit: unit,
+      dailyUnits: quantity,
+      dailyPages: unit === "pages" ? quantity : getQuranSectionSpan(unit, start, quantity).end - start + 1,
+      startedDayKey: unit === dailyUnit ? (draftPlan.startedDayKey ?? todayKey) : todayKey,
+      ...(span ? { startPage: start, targetPage: TOTAL_MUSHAF_PAGES } : {}),
+    });
+  };
 
   const planEditor = (
     <form
@@ -356,14 +422,14 @@ export function QuranWirdScreen({
         closeDraft();
       }}
     >
-      <ReadingPlanChoices
-        label={t(language, "mushaf.readingPlanLabel")}
+      <SelectField
+        label={t(language, "mushaf.planType")}
         hint={draftHint}
         value={draftMode}
         direction={direction}
         options={[
           { value: "free", label: t(language, "mushaf.planFreeReading") },
-          { value: "daily", label: t(language, "mushaf.planPagesPerDay") },
+          { value: "daily", label: t(language, "mushaf.planDailyAmount") },
           { value: "repeating", label: t(language, "mushaf.planRepeatChoice") },
           { value: "scheduled", label: t(language, "mushaf.planScheduledChoice") },
         ]}
@@ -380,7 +446,7 @@ export function QuranWirdScreen({
         }
       />
       {draftMode === "scheduled" && (
-        <ReadingPlanChoices
+        <SelectField
           label={t(language, "mushaf.completionSchedule")}
           hint={t(
             language,
@@ -403,7 +469,7 @@ export function QuranWirdScreen({
 
       {draftPlan.kind === "repeating" && (
         <div className="flex min-w-0 flex-col gap-3">
-          <ReadingPlanChoices
+          <SelectField
             label={t(language, "mushaf.sectionType")}
             value={draftPlan.repeatScope ?? "juz"}
             direction={direction}
@@ -569,62 +635,56 @@ export function QuranWirdScreen({
         </div>
       )}
 
-      {draftPlan.kind === "daily" ? (
-        <div className="flex flex-col gap-2">
-          <label htmlFor="quran-wird-daily-pages" className="text-sm font-bold text-foreground">
-            {t(language, "mushaf.planPagesPerDay")}
-          </label>
-          <div className="quran-wird-number-stepper flex items-stretch gap-2">
-            <button
-              type="button"
-              onClick={() =>
-                setDraftPlan({
-                  ...draftPlan,
-                  dailyPages: Math.max(1, draftPlan.dailyPages - 1),
-                  startedDayKey: todayKey,
-                })
-              }
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
-              aria-label={t(language, "common.decrease")}
-              disabled={draftPlan.dailyPages <= 1}
-            >
-              <Minus size={20} />
-            </button>
-            <input
-              id="quran-wird-daily-pages"
-              type="number"
-              min={1}
-              max={604}
-              value={draftPlan.dailyPages}
-              onChange={(event) =>
-                setDraftPlan({
-                  ...draftPlan,
-                  dailyPages: Math.min(604, Math.max(1, Number(event.target.value) || 1)),
-                  startedDayKey: todayKey,
-                })
-              }
-              inputMode="numeric"
-              onWheel={(event) => event.currentTarget.blur()}
-              className="h-12 w-full rounded-xl border border-border bg-background px-3 text-center text-lg font-bold text-foreground focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
-            />
-            <button
-              type="button"
-              onClick={() =>
-                setDraftPlan({
-                  ...draftPlan,
-                  dailyPages: Math.min(604, draftPlan.dailyPages + 1),
-                  startedDayKey: todayKey,
-                })
-              }
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
-              aria-label={t(language, "common.increase")}
-              disabled={draftPlan.dailyPages >= 604}
-            >
-              <Plus size={20} />
-            </button>
-          </div>
-        </div>
-      ) : null}
+      {draftPlan.kind === "daily" && (
+        <>
+          <SelectField
+            label={t(language, "mushaf.dailyPaceLabel")}
+            value={showCustomPace ? "custom" : dailyPreset.value}
+            direction={direction}
+            options={[
+              ...dailyPresets.map(({ value, label }) => ({ value, label: t(language, label) })),
+              { value: "custom", label: t(language, "mushaf.dailyPaceCustom") },
+            ]}
+            onChange={(value) => {
+              const preset = dailyPresets.find((item) => item.value === value);
+              setCustomPace(!preset);
+              if (preset) setDailyAmount(preset.unit, preset.amount);
+            }}
+          />
+          {showCustomPace && (
+            <div className="quran-wird-page-fields grid items-end gap-3">
+              <SelectField
+                label={t(language, "mushaf.dailyUnitLabel")}
+                value={dailyUnit}
+                direction={direction}
+                options={[
+                  { value: "pages", label: t(language, "mushaf.dailyUnit_pages") },
+                  { value: "quarter", label: t(language, "mushaf.dailyUnit_quarter") },
+                  { value: "hizb", label: t(language, "mushaf.dailyUnit_hizb") },
+                  { value: "juz", label: t(language, "mushaf.dailyUnit_juz") },
+                ]}
+                onChange={(unit) => setDailyAmount(unit, unit === "pages" ? draftPlan.dailyPages : 1)}
+              />
+              <div className="min-w-0 space-y-1.5">
+                <label htmlFor="quran-wird-daily-units" className="block text-sm font-bold text-foreground">
+                  {dailyAmountLabel}
+                </label>
+                <input
+                  id="quran-wird-daily-units"
+                  type="number"
+                  min={1}
+                  max={dailyMaximum}
+                  value={dailyUnits}
+                  onChange={(event) => setDailyAmount(dailyUnit, Number(event.target.value) || 1)}
+                  inputMode="numeric"
+                  onWheel={(event) => event.currentTarget.blur()}
+                  className="h-12 w-full rounded-xl border border-border-control bg-background px-3 text-start text-base font-bold text-foreground focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+                />
+              </div>
+            </div>
+          )}
+        </>
+      )}
 
       {draftPlan.kind === "custom" ? (
         <div className="flex min-w-0 flex-col gap-3">
@@ -803,12 +863,29 @@ export function QuranWirdScreen({
               count: formatNumerals(draftPlan.dailyPages, language),
             })}
           </p>
+        ) : draftSection ? (
+          <div className="grid gap-1">
+            <p>
+              {draftSection.goal > 0
+                ? t(language, "mushaf.todaySectionPages", {
+                    start: formatNumerals(draftSection.start, language),
+                    end: formatNumerals(draftSection.end, language),
+                  })
+                : t(language, "mushaf.wirdCompleteShort")}
+            </p>
+            {draftSection.goal > 0 && draftCompletionDate && (
+              <p className="text-xs text-muted-foreground">
+                {t(language, "mushaf.estimatedCompletion", { date: draftCompletionDate })}
+              </p>
+            )}
+          </div>
         ) : (
-          <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span>{t(language, "mushaf.aroundPagesPerDay", { count: formatNumerals(draftGoal, language) })}</span>
-            <span aria-hidden="true">·</span>
-            <span>{t(language, "mushaf.estimatedCompletion", { date: draftCompletionDate ?? "" })}</span>
-          </p>
+          <div className="grid gap-1">
+            <p>{t(language, "mushaf.aroundPagesPerDay", { count: formatNumerals(draftGoal, language) })}</p>
+            <p className="text-xs text-muted-foreground">
+              {t(language, "mushaf.estimatedCompletion", { date: draftCompletionDate ?? "" })}
+            </p>
+          </div>
         )}
       </div>
 
@@ -898,7 +975,7 @@ export function QuranWirdScreen({
                   <p className="mt-1 text-sm font-medium text-muted-foreground">{resumePageLabel}</p>
                   <button
                     type="button"
-                    onClick={() => onContinue()}
+                    onClick={nextSectionPage === undefined ? () => onContinue() : () => onContinue(nextSectionPage)}
                     className="surface-control-finish mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-btn bg-primary px-4 text-sm font-extrabold text-primary-foreground transition-[background-color,transform] hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
                   >
                     <BookOpen size={18} aria-hidden="true" />
@@ -973,7 +1050,7 @@ export function QuranWirdScreen({
 
                   <button
                     type="button"
-                    onClick={() => onContinue()}
+                    onClick={nextSectionPage === undefined ? () => onContinue() : () => onContinue(nextSectionPage)}
                     className="surface-control-finish mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-btn bg-primary px-4 text-sm font-extrabold text-primary-foreground transition-[background-color,transform] hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
                   >
                     <BookOpen size={18} aria-hidden="true" />
@@ -1013,11 +1090,7 @@ export function QuranWirdScreen({
                 {
                   <>
                     {isMonthPlan && <p className="mt-1 text-lg font-extrabold text-foreground">{currentPlanMonth}</p>}
-                    <p className="quran-plan-value mt-1 font-bold text-foreground">
-                      {plan.kind === "daily"
-                        ? t(language, "mushaf.pagesPerDay", { count: formatNumerals(plan.dailyPages, language) })
-                        : planLabel(language, plan)}
-                    </p>
+                    <p className="quran-plan-value mt-1 font-bold text-foreground">{planLabel(language, plan)}</p>
                   </>
                 }
               </div>
@@ -1030,6 +1103,7 @@ export function QuranWirdScreen({
                   data-testid="wird-edit-plan"
                   onClick={() => {
                     setDraftPlan(plan.kind === "khatmah30" ? createPlan("hijriMonth", now, todayKey, position) : plan);
+                    setCustomPace(false);
                     setIsDrafting(true);
                   }}
                 >
@@ -1124,7 +1198,7 @@ export function QuranWirdScreen({
             onOpenAutoFocus={(event) => {
               event.preventDefault();
               planForm.current
-                ?.querySelector<HTMLElement>('[role="radio"][data-state="checked"]')
+                ?.querySelector<HTMLElement>('[data-slot="select-trigger"]')
                 ?.focus({ preventScroll: true });
             }}
             onCloseAutoFocus={(event) => {

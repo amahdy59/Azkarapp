@@ -23,7 +23,7 @@ allowBuilds:
 
 # Narrow build-tool security repairs; retain parent APIs and test the PWA build.
 overrides:
-  "ws@8.23.0": "8.23.4"
+  "@supabase/realtime-js@2.15.1>ws": "8.23.4"
   "semver@6.3.1": "6.3.2"
   # Axe's Page API must come from the same browser runtime as the test runner.
   "@axe-core/playwright@4.12.1>playwright-core": "1.61.1"

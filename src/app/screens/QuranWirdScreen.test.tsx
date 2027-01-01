@@ -8,12 +8,8 @@ import { currentSaturdayWeekKeys } from "./quranWirdWeek";
 
 async function chooseField(label: string, option: string) {
   const user = userEvent.setup();
-  await user.click(
-    within(screen.getByRole("radiogroup", { name: label, exact: true })).getByRole("radio", {
-      name: option,
-      exact: true,
-    }),
-  );
+  await user.click(screen.getByRole("combobox", { name: label, exact: true }));
+  await user.click(screen.getByRole("option", { name: option, exact: true }));
 }
 
 function renderScreen() {
@@ -70,12 +66,12 @@ describe("QuranWirdScreen", () => {
     expect(edit).toHaveAttribute("data-variant", "outline");
     expect(edit.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
     fireEvent.click(edit);
-    expect(screen.getByRole("spinbutton", { name: "Pages per day" })).toBeInTheDocument();
-    expect(screen.getByRole("radio", { name: "Pages per day" })).toBeChecked();
-    expect(screen.getAllByRole("radio")).toHaveLength(4);
-    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Plan type" })).toHaveTextContent("Daily amount");
+    expect(screen.getByRole("combobox", { name: "Daily reading goal" })).toHaveTextContent("4 pages");
+    expect(screen.getAllByRole("combobox")).toHaveLength(2);
+    expect(screen.queryByRole("spinbutton")).not.toBeInTheDocument();
 
-    await chooseField("Reading plan", "Finish on a schedule");
+    await chooseField("Plan type", "Finish on a schedule");
     await chooseField("Completion schedule", "End of this Gregorian month");
     fireEvent.click(screen.getByRole("button", { name: "Save plan" }));
 
@@ -92,7 +88,7 @@ describe("QuranWirdScreen", () => {
   it("offers free reading without goals or history summaries", async () => {
     const props = renderScreen();
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
-    await chooseField("Reading plan", "Read freely");
+    await chooseField("Plan type", "Read freely");
     fireEvent.click(screen.getByRole("button", { name: "Read freely" }));
 
     expect(props.onPlanChange).toHaveBeenCalledWith(expect.objectContaining({ kind: "free", dailyPages: 0 }));
@@ -195,11 +191,11 @@ describe("QuranWirdScreen", () => {
     );
 
     fireEvent.click(screen.getByRole("button", { name: "تعديل" }));
-    const readingPlan = screen.getByRole("radiogroup", { name: "خطة القراءة" });
+    const readingPlan = screen.getByRole("combobox", { name: "نوع الخطة" });
     expect(readingPlan.closest("[dir]")).toHaveAttribute("dir", "rtl");
-    expect(readingPlan).toHaveTextContent("صفحات كل يوم");
-    await chooseField("خطة القراءة", "الإتمام في موعد");
-    expect(screen.getByRole("radio", { name: "نهاية الشهر الهجري الحالي" })).toBeChecked();
+    expect(readingPlan).toHaveTextContent("كمية يومية");
+    await chooseField("نوع الخطة", "الإتمام في موعد");
+    expect(screen.getByRole("combobox", { name: "موعد الإتمام" })).toHaveTextContent("نهاية الشهر الهجري الحالي");
   });
 
   it("configures a repeating wird plan for juz, surah, or custom page range", async () => {
@@ -209,7 +205,7 @@ describe("QuranWirdScreen", () => {
     render(<QuranWirdScreen {...props} onPlanChange={onPlanChange} />);
 
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
-    await chooseField("Reading plan", "Repeat a fixed section");
+    await chooseField("Plan type", "Repeat a fixed section");
 
     // Juz scope defaults to the reader's current position (Juz 2: pages 22-41)
     const juzSelect = screen.getByRole("combobox", { name: /Juz/i });
@@ -235,7 +231,7 @@ describe("QuranWirdScreen", () => {
 
     // Now test custom scope
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
-    await chooseField("Reading plan", "Repeat a fixed section");
+    await chooseField("Plan type", "Repeat a fixed section");
     await chooseField("Section type", "Custom range");
     const startInput = screen.getByLabelText("From page");
     const endInput = screen.getByLabelText("To page");
@@ -331,7 +327,7 @@ describe("QuranWirdScreen", () => {
     render(<QuranWirdScreen {...props} onPlanChange={onPlanChange} />);
 
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
-    await chooseField("Reading plan", "Finish on a schedule");
+    await chooseField("Plan type", "Finish on a schedule");
     await chooseField("Completion schedule", "Custom duration");
 
     const startInput = screen.getByLabelText("From page");
@@ -378,7 +374,7 @@ describe("QuranWirdScreen", () => {
     expect(screen.getByText("1 / 30")).toBeInTheDocument();
   });
   it.each([
-    ["daily", "Pages per day", undefined],
+    ["daily", "Daily amount", undefined],
     ["repeating", "Repeat a fixed section", undefined],
     ["hijriMonth", "Finish on a schedule", "End of this Hijri month"],
     ["gregorianMonth", "Finish on a schedule", "End of this Gregorian month"],
@@ -398,8 +394,8 @@ describe("QuranWirdScreen", () => {
     };
     render(<QuranWirdScreen {...props} plan={plan} />);
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
-    expect(screen.getByRole("radio", { name: mode, exact: true })).toBeChecked();
-    if (schedule) expect(screen.getByRole("radio", { name: schedule, exact: true })).toBeChecked();
+    expect(screen.getByRole("combobox", { name: "Plan type" })).toHaveTextContent(mode);
+    if (schedule) expect(screen.getByRole("combobox", { name: "Completion schedule" })).toHaveTextContent(schedule);
     fireEvent.click(screen.getByRole("button", { name: kind === "free" ? "Read freely" : "Save plan" }));
     expect(props.onPlanChange).toHaveBeenCalledWith(expect.objectContaining(plan));
   });
@@ -407,28 +403,28 @@ describe("QuranWirdScreen", () => {
   it("keeps choices draft-only, cancels edits and hides irrelevant fields", async () => {
     const props = renderScreen();
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
-    const plan = screen.getByRole("radiogroup", { name: "Reading plan" });
-    expect(plan).toHaveAccessibleDescription("Choose a fixed number of pages for each day.");
-    await chooseField("Reading plan", "Finish on a schedule");
+    const plan = screen.getByRole("combobox", { name: "Plan type" });
+    expect(plan).toHaveAccessibleDescription("Start from your saved page in the Mushaf.");
+    await chooseField("Plan type", "Finish on a schedule");
     await chooseField("Completion schedule", "Custom duration");
     fireEvent.change(screen.getByLabelText("Days to complete"), { target: { value: "60" } });
     expect(screen.getByTestId("wird-plan-summary")).toHaveTextContent("Estimated completion");
-    await chooseField("Reading plan", "Read freely");
+    await chooseField("Plan type", "Read freely");
     expect(screen.queryByRole("spinbutton")).not.toBeInTheDocument();
-    expect(screen.queryByRole("radiogroup", { name: "Completion schedule" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: "Completion schedule" })).not.toBeInTheDocument();
     expect(props.onPlanChange).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
     expect(props.onPlanChange).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
-    expect(screen.getByRole("radio", { name: "Pages per day" })).toBeChecked();
-    expect(screen.getByLabelText("Pages per day")).toHaveValue(4);
+    expect(screen.getByRole("combobox", { name: "Plan type" })).toHaveTextContent("Daily amount");
+    expect(screen.getByRole("combobox", { name: "Daily reading goal" })).toHaveTextContent("4 pages");
   });
 
   it("selects a searchable Surah and saves its exact repeating range", async () => {
     const props = renderScreen();
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
-    await chooseField("Reading plan", "Repeat a fixed section");
+    await chooseField("Plan type", "Repeat a fixed section");
     await chooseField("Section type", "Surah");
     fireEvent.click(screen.getByRole("combobox", { name: /^Select Surah/ }));
     fireEvent.click(within(screen.getByRole("listbox")).getByText("Surah Al-Fatihah"));
@@ -445,28 +441,54 @@ describe("QuranWirdScreen", () => {
     );
   });
 
-  it("disables daily-page steppers at their limits and updates the summary", () => {
+  it("clamps the custom page amount and updates the summary", async () => {
     renderScreen();
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    await chooseField("Daily reading goal", "Custom amount");
     const input = screen.getByRole("spinbutton", { name: "Pages per day" });
-    fireEvent.change(input, { target: { value: "1" } });
-    expect(screen.getByRole("button", { name: "Decrease" })).toBeDisabled();
-    fireEvent.change(input, { target: { value: "604" } });
-    expect(screen.getByRole("button", { name: "Increase" })).toBeDisabled();
+    fireEvent.change(input, { target: { value: "0" } });
+    expect(input).toHaveValue(1);
+    fireEvent.change(input, { target: { value: "605" } });
+    expect(input).toHaveValue(604);
     expect(screen.getByTestId("wird-plan-summary")).toHaveTextContent("Around 604 pages/day");
+  });
+
+  it("supports a custom daily Quranic unit while preserving the page-based progress goal", async () => {
+    const props = renderScreen();
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    await chooseField("Daily reading goal", "Custom amount");
+    await chooseField("Daily reading unit", "Quarter Hizb");
+    expect(screen.getByRole("spinbutton", { name: "Amount per day · Quarter Hizb" })).toHaveValue(1);
+    fireEvent.click(screen.getByRole("button", { name: "Save plan" }));
+    expect(props.onPlanChange).toHaveBeenCalledWith(
+      expect.objectContaining({ dailyUnit: "quarter", dailyUnits: 1, dailyPages: 2 }),
+    );
+  });
+
+  it("offers half a Juz directly and stores it as one Hizb", async () => {
+    const props = renderScreen();
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    await chooseField("Daily reading goal", "Half a Juz (1 Hizb)");
+    expect(screen.queryByRole("spinbutton")).not.toBeInTheDocument();
+    expect(screen.getByTestId("wird-plan-summary")).toHaveTextContent("Today’s section · pages");
+    expect(props.onPlanChange).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Save plan" }));
+    expect(props.onPlanChange).toHaveBeenCalledWith(
+      expect.objectContaining({ dailyUnit: "hizb", dailyUnits: 1, startPage: 22 }),
+    );
   });
 
   it("navigates visible choices by keyboard and dismisses to Edit without saving", async () => {
     renderScreen();
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
     const user = userEvent.setup();
-    const daily = screen.getByRole("radio", { name: "Pages per day" });
-    await user.click(daily);
-    await user.keyboard("{Home}");
-    expect(screen.getByRole("radio", { name: "Read freely" })).toBeChecked();
-    expect(screen.getByRole("radio", { name: "Read freely" })).toHaveFocus();
+    const plan = screen.getByRole("combobox", { name: "Plan type" });
+    plan.focus();
+    await user.keyboard("{Enter}{Home}{Enter}");
+    expect(plan).toHaveTextContent("Read freely");
+    expect(plan).toHaveFocus();
     await user.keyboard("{Escape}");
     expect(screen.getByRole("button", { name: "Edit" })).toHaveFocus();
-    expect(screen.queryByRole("radiogroup")).not.toBeInTheDocument();
+    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
   });
 });

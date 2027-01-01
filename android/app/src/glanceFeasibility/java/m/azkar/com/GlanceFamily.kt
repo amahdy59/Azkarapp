@@ -74,7 +74,7 @@ abstract class FamilyWidget(private val family: GlanceFamily) : GlanceAppWidget(
             val settings = remember(revision) { GlanceInstanceSettings.read(context, widgetId) }
             val language = settings.languageFor(plan.optString("language", "en"))
             val local = WidgetAppearance.localized(context, language)
-            val state = GlancePrayerData.presentation(local, plan, now, language)
+            val state = GlancePrayerData.presentation(local, plan, now, language, settings.dateFormat)
             val mode = GlanceInstanceSettings.theme(context, widgetId, plan, settings)
             val theme = WidgetTheme.forMode(mode, context)
             val size = LocalSize.current
@@ -86,6 +86,7 @@ abstract class FamilyWidget(private val family: GlanceFamily) : GlanceAppWidget(
                 FamilyContent(
                     family, local, theme, state, plan, now, language, mirrored, widgetId, size,
                     minimal = settings.minimal, showSettingsButton = settings.showSettingsButton,
+                    dateFormat = settings.dateFormat,
                 )
             }
         }
@@ -106,13 +107,14 @@ fun FamilyContent(
     size: DpSize,
     minimal: Boolean = false,
     showSettingsButton: Boolean = true,
+    dateFormat: String = "weekday-date",
 ) {
     when (family) {
         GlanceFamily.STRIP -> if (state == null) FamilyUnavailable(context, theme, widgetId, size) else
             PrayerStripWidget(context, theme, state, mirrored, widgetId, size, minimal, showSettingsButton)
         GlanceFamily.COUNTDOWN -> if (state == null) FamilyUnavailable(context, theme, widgetId, size) else
             CountdownWidget(context, theme, state, now, language, mirrored, widgetId, size, minimal, showSettingsButton)
-        GlanceFamily.MORNING -> MorningWidget(context, theme, plan, now, language, mirrored, widgetId, size, minimal, showSettingsButton)
+        GlanceFamily.MORNING -> MorningWidget(context, theme, plan, now, language, mirrored, widgetId, size, minimal, showSettingsButton, dateFormat)
         GlanceFamily.ADHKAR -> AdhkarWidget(context, theme, plan, now, language, mirrored, widgetId, size, minimal, showSettingsButton)
         GlanceFamily.QURAN -> QuranWirdWidget(context, theme, plan, now, language, mirrored, widgetId, size, minimal, showSettingsButton)
     }
@@ -131,6 +133,7 @@ fun FamilySpecimen(
     mirrored: Boolean,
     widgetId: Int,
     variant: String,
+    dateFormat: String = "weekday-date",
 ) {
     val size = when (family) {
         GlanceFamily.STRIP -> if (variant == "compact") DpSize(300.dp, 92.dp) else DpSize(344.dp, 108.dp)
@@ -145,7 +148,7 @@ fun FamilySpecimen(
     }
     Box(GlanceModifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Box(GlanceModifier.width(size.width).height(size.height)) {
-            FamilyContent(family, context, theme, state, plan, now, language, mirrored, widgetId, size)
+            FamilyContent(family, context, theme, state, plan, now, language, mirrored, widgetId, size, dateFormat = dateFormat)
         }
     }
 }

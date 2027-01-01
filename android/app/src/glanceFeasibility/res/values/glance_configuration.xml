@@ -8,6 +8,10 @@
     <string name="glance_config_en">English</string>
     <string name="glance_config_expanded">Expanded</string>
     <string name="glance_config_language">Widget language</string>
+    <string name="glance_config_date_format">Date format</string>
+    <string name="glance_config_date_weekday">Weekday · date</string>
+    <string name="glance_config_date_long">Full date</string>
+    <string name="glance_config_date_numeric">Numeric date</string>
     <string name="glance_config_layout">Layout</string>
     <string name="glance_config_light">Light</string>
     <string name="glance_config_midnight">Midnight</string>

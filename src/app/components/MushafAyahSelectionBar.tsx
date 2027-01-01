@@ -5,7 +5,7 @@ import { formatNumerals } from "../formatting";
 import { getSurahShortName } from "../content/surahInfo";
 import type { SelectedAyah } from "../hooks/useAyahClipboard";
 import { useRef } from "react";
-import { Bookmark, BookOpen, ChevronDown, Copy, MoreHorizontal, Share2 } from "./icons";
+import { Bookmark, BookOpen, Copy, MoreHorizontal, Share2 } from "./icons";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "./ui/dropdown-menu";
 import { ControlTooltip } from "./ControlTooltip";
 import { MushafChromeButton } from "./MushafReadingChrome";
@@ -159,17 +159,15 @@ export function MushafAyahSelectionBar({
             ) : (
               <DropdownMenu dir={direction}>
                 <DropdownMenuTrigger asChild>
-                  <button
+                  <MushafChromeButton
                     ref={shareMenuRef}
-                    type="button"
+                    appearance="icon"
+                    tooltipDirection={direction}
                     data-testid="mushaf-selection-share"
                     aria-label={studyText(language, "shareOptions")}
-                    title={studyText(language, "shareOptions")}
                   >
                     <Share2 size={20} aria-hidden="true" />
-                    <span>{studyText(language, "share")}</span>
-                    <ChevronDown size={16} aria-hidden="true" />
-                  </button>
+                  </MushafChromeButton>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
                   align="end"
