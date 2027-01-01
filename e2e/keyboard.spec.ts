@@ -167,13 +167,17 @@ test("Saved zikr keyboard removal", async ({ page }) => {
 test("Prayer cards keyboard interaction", async ({ page }) => {
   await enterEnglishGuestMode(page);
 
-  // Prayer times widget on home
-  const expandBtn = page.getByRole("button", { name: /Prayer Times|Expand/i }).first();
-  if (await expandBtn.isVisible()) {
-    await expandBtn.focus();
-    await page.keyboard.press("Enter");
-
-    const collapseBtn = page.getByRole("button", { name: /Collapse/i }).first();
-    await expect(collapseBtn).toBeVisible();
+  const disclosure = page.getByTestId("home-prayer-disclosure");
+  const timings = page.locator("#home-prayer-timings");
+  await expect(disclosure).toBeEnabled();
+  await disclosure.focus();
+  await expect(disclosure).toBeFocused();
+  const wasExpanded = (await disclosure.getAttribute("aria-expanded")) === "true";
+  for (const expanded of [!wasExpanded, wasExpanded]) {
+    await disclosure.press("Enter");
+    await expect(disclosure).toHaveAttribute("aria-expanded", String(expanded));
+    await expect(disclosure).toHaveAccessibleName(expanded ? "Hide timings" : "Show timings");
+    if (expanded) await expect(timings).not.toHaveAttribute("inert");
+    else await expect(timings).toHaveAttribute("inert", "");
   }
 });

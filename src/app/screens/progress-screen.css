@@ -987,7 +987,8 @@ details[open] > .vocabulary-milestone-summary::after {
   padding: 0.35rem 0.7rem;
   font-size: 0.75rem;
   font-weight: 700;
-  white-space: nowrap;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
 
 .achievement-rows {
@@ -1070,6 +1071,7 @@ details[open] > .vocabulary-milestone-summary::after {
 
 .achievement-row-detail {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   border-top: 1px solid var(--border);
   padding: 0.9rem;
@@ -1109,7 +1111,7 @@ details[open] > .vocabulary-milestone-summary::after {
 }
 
 .achievement-day-status span:first-child {
-  min-width: 4.5rem;
+  min-inline-size: min(4.5rem, 45%);
   font-weight: 600;
 }
 

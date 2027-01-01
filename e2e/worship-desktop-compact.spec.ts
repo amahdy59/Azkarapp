@@ -60,7 +60,8 @@ for (const config of [
       await assertProgress();
       const firstImage = page.locator(".worship-image-frame");
       const imageBounds = (await firstImage.boundingBox())!;
-      expect(imageBounds.width).toBeGreaterThanOrEqual(200);
+      // Firefox can report a fractional CSS pixel below the exact 200px track.
+      expect(imageBounds.width + 0.001).toBeGreaterThanOrEqual(200);
       expect(imageBounds.x).toBeGreaterThanOrEqual(0);
       expect(imageBounds.x + imageBounds.width).toBeLessThanOrEqual(config.width);
       expect(imageBounds.height).toBeLessThanOrEqual(config.height * 0.34 + 1);
