@@ -2,11 +2,9 @@
   .benefits-header .shared-screen-header {
     align-items: flex-start;
     gap: 8px;
-    padding-inline: 12px;
   }
   .benefits-header .page-title {
     min-block-size: 44px;
-    font-size: var(--text-lg);
     overflow-wrap: normal;
   }
   .benefits-header .shared-header-back .ui-icon-button {
@@ -26,9 +24,5 @@
   .benefits-filter .choice-pill-option {
     padding-inline: 2px;
     overflow-wrap: normal;
-  }
-  .benefits-filter,
-  .benefits-scroll {
-    padding-inline: 12px;
   }
 }

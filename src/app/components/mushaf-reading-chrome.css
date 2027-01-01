@@ -1295,12 +1295,14 @@ html.high-contrast :is(.mushaf-reader-viewer, .mushaf-protected-overlay, .mushaf
     flex-shrink: 1;
   }
   .mushaf-reader-viewer[data-desktop-chrome="false"] .mushaf-title-control .mushaf-furniture-pill {
-    padding-inline: 8px;
+    padding: 2px 8px;
   }
   .mushaf-reader-viewer[data-desktop-chrome="false"] .mushaf-title-control .mushaf-location-summary {
     display: grid;
     gap: 2px;
-    line-height: 1.25;
+  }
+  .mushaf-control-band[data-phone-bookmark="true"] .mushaf-title-control .mushaf-location-summary > .arabic-ui {
+    line-height: 1.2;
   }
   .mushaf-title-control .mushaf-location-summary > .mushaf-location-juz {
     font-size: var(--text-xs);
