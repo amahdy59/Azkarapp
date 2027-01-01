@@ -1,8 +1,10 @@
 # Wa-Zaker responsive UX, Tajweed, and release master plan
 
 **Status:** Home follow-up for Phases 3 and 8. Integrated release remains local, 31 December 2026
-**Scope:** Consolidate the owner’s screenshots, pasted prayer proposal, full-screen Qur’an player brief, Tajweed concerns, and release recommendations into one phased delivery plan.  
-**Implementation status:** The owner approved the reversible Phase 0 scaffold and Phase 2 foundations. Classic is the phone default following review. The latest desktop instruction uses one row for icon, prayer name, scheduled time, remaining duration and disclosure.  
+**Scope:** Consolidate the owner’s screenshots, pasted prayer proposal, full-screen Qur’an player brief, Tajweed concerns, and release recommendations into one phased delivery plan.
+
+**Implementation status:** The owner approved the reversible Phase 0 scaffold and Phase 2 foundations. Classic is the phone default following review. The latest desktop instruction uses one row for icon, prayer name, scheduled time, remaining duration and disclosure.
+
 **Release baseline:** `19b2ea47` is reported live on `wa-zaker.com`, with 16 browser shards, Arabic and English production smoke checks, and no CI failures. Preserve that commit as the comparison baseline while planning the next candidate.
 
 ## 1. Product decisions that govern the plan
