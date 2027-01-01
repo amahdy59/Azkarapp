@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/glance_timetable_description"
+    android:previewLayout="@layout/glance_picker_timetable"
+    android:previewImage="@drawable/glance_picker_timetable"
+    android:configure="m.azkar.com.GlanceConfigurationActivity"
+    android:widgetFeatures="reconfigurable|configuration_optional"
+    android:initialLayout="@layout/glance_default_loading_layout"
+    android:minWidth="300dp" android:minHeight="256dp"
+    android:targetCellWidth="4" android:targetCellHeight="3"
+    android:minResizeWidth="300dp" android:minResizeHeight="256dp"
+    android:resizeMode="horizontal|vertical" android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

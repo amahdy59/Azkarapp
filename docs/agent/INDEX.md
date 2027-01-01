@@ -40,6 +40,8 @@ The owner-requested [Phase 2B vocabulary slice](phases/VOCABULARY_MILESTONES_202
 
 [Widget visual consistency review](reports/ANDROID_GLANCE_WIDGET_CONSISTENCY_2026_12_28_REPORT.md) records the shared progress-spacing and inset-alignment pass across all six Glance families.
 
+[Standalone prayer timetable and widget sizing](reports/ANDROID_GLANCE_STANDALONE_TIMETABLE_2027_01_01_REPORT.md) records the new picker and Hub entry and the remaining launcher checks.
+
 ## Glance widget picker preview — 21 December 2026
 
 [Phase 8G](phases/GLANCE_PICKER_PREVIEWS_2026_12_21.md) adds localized picker discovery and previews to the six isolated Glance providers. See the [verification report](reports/ANDROID_GLANCE_PICKER_PREVIEWS_2026_12_21_REPORT.md) and [evidence](evidence/glance-8g/README.md). The [master plan](phases/GLANCE_MASTER_PLAN_2026_12_21.md) retains the remaining review gates.

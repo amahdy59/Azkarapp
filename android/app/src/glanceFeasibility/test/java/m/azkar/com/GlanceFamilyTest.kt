@@ -1,5 +1,6 @@
 package m.azkar.com
 
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import m.azkar.com.widget.render.IntervalRing
 import m.azkar.com.widget.ui.WidgetDimensions
@@ -27,6 +28,16 @@ class GlanceFamilyTest {
 
     @Test fun countdownSupportsWidePhonePlacement() {
         assertTrue(FamilySizes.countdown.contains(androidx.compose.ui.unit.DpSize(300.dp, 132.dp)))
+    }
+
+    @Test fun standaloneTimetableKeepsAllRowsOrOffersRecovery() {
+        assertTrue(ConfigurableGlance.TIMETABLE.usesPrayerTimes)
+        assertTrue(TimetableSize.fits(TimetableSize.standard, 1f))
+        assertFalse(TimetableSize.fits(DpSize(300.dp, 230.dp), 1f))
+        assertFalse(TimetableSize.fits(TimetableSize.standard, 1.5f))
+        assertTrue(TimetableSize.fits(DpSize(350.dp, 380.dp), 1.5f))
+        assertFalse(TimetableSize.fits(DpSize(350.dp, 455.dp), 2f))
+        assertTrue(TimetableSize.fits(DpSize(380.dp, 480.dp), 2f))
     }
 
     @Test fun ringGraphicsAreBoundedAndProgressIsClamped() {

@@ -6519,3 +6519,7 @@ The owner reviewed Phase 0 and selected Classic as the phone default. Refined re
 ## 2026-12-31 — Complete all phases locally before publication
 
 The owner explicitly holds every push and deployment until all roadmap phases and their individual verification are complete. This supersedes autonomous release timing for this improvement round. Continue local implementation, phase-scoped commits, tests and evidence. Give a short progress report after each completed step. Run integrated release verification at the end, then follow the owner's release direction. The in-progress push was stopped and origin/main was verified at 19b2ea47. Preserve completed browser cases and run the remainder as a local test command without a publishing parent process.
+
+## 2027-01-01 — Standalone Android prayer timetable
+
+The owner requests the full timetable as a direct widget choice and a compact painted surface for the expanded prayer widgets. Expose a separate Prayer timetable in the launcher picker and Widget Hub and keep the existing Prayer overview provider and per-widget settings. The full table uses the existing five prayer times, sunrise, approximate Duha and last-third time from the shared local projection. Keep the date and location adjacent to the overview content. The launcher owns the allocated home-screen grid cells. When an allocation cannot fit all rows at the chosen text size, offer an accessible route back to the app with resize guidance. Launcher and TalkBack acceptance are pending before publication.

@@ -81,6 +81,10 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_quran_widget" />
         </receiver>
+        <receiver android:name=".GlanceTimetableReceiver" android:exported="true" android:label="@string/widget_prayer_timetable">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_timetable_widget" />
+        </receiver>
         <receiver android:name=".GlancePrayerRefreshReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="m.azkar.com.WIDGET_TIMETABLE_CHANGED" />

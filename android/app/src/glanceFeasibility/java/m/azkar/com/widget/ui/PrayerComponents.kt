@@ -336,11 +336,21 @@ private fun MorningTime(context: Context, theme: WidgetTheme, label: Int, time: 
 }
 
 @Composable
-fun WidgetFooter(context: Context, theme: WidgetTheme, location: String, date: String, mirrored: Boolean) {
+fun WidgetFooter(
+    context: Context,
+    theme: WidgetTheme,
+    location: String,
+    date: String,
+    mirrored: Boolean,
+    contentWidth: Dp,
+) {
+    val columnWidth = (contentWidth - WidgetDimensions.denseGap) / 2
     DirectionalPair(mirrored, {
-        GlanceIbmText(context, location, theme.muted, WidgetTypography.CAPTION_SP, FontWeight.Medium)
+        GlanceIbmText(context, location, theme.muted, WidgetTypography.CAPTION_SP, FontWeight.Medium,
+            maxLines = 2, maxWidth = columnWidth)
     }, {
-        GlanceIbmText(context, date, theme.muted, WidgetTypography.CAPTION_SP, FontWeight.Medium)
+        GlanceIbmText(context, date, theme.muted, WidgetTypography.CAPTION_SP, FontWeight.Medium,
+            maxLines = 2, maxWidth = columnWidth)
     })
 }
 

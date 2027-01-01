@@ -132,7 +132,7 @@ public class WidgetEcosystemIntegrationTest {
             gallery.onActivity(activity -> {
                 View decor = activity.getWindow().getDecorView();
                 assertNotNull(decor);
-                for (String card : new String[]{"prayer", "strip", "countdown", "morning", "adhkar", "quran"}) {
+                for (String card : new String[]{"prayer", "timetable", "strip", "countdown", "morning", "adhkar", "quran"}) {
                     assertNotNull("Expected Glance showcase card: " + card, decor.findViewWithTag("hub-card-" + card));
                 }
                 View light = decor.findViewWithTag("hub-theme-light");

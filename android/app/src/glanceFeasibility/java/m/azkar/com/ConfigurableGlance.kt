@@ -52,7 +52,16 @@ internal enum class ConfigurableGlance(
         GlanceFamily.QURAN,
         DpSize(300.dp, 168.dp),
         DpSize(344.dp, 260.dp),
+    ),
+    TIMETABLE(
+        GlanceTimetableReceiver::class.java,
+        R.string.widget_prayer_timetable,
+        GlanceFamily.TIMETABLE,
+        TimetableSize.standard,
+        TimetableSize.expanded,
     );
+
+    val usesPrayerTimes: Boolean get() = this != ADHKAR && this != QURAN
 
     fun widget(): GlanceAppWidget = when (this) {
         PRAYER -> GlanceFeasibilityWidget()
@@ -61,6 +70,7 @@ internal enum class ConfigurableGlance(
         MORNING -> GlanceMorningWidget()
         ADHKAR -> GlanceAdhkarWidget()
         QURAN -> GlanceQuranWidget()
+        TIMETABLE -> GlanceTimetableWidget()
     }
 
     companion object {

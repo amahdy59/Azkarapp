@@ -294,25 +294,25 @@ class GlanceConfigurationActivity : Activity() {
         controlsContainer.addView(WidgetUiKit.sectionHeading(localContext, localContext.getString(R.string.glance_config_size), shellPalette, ibmFont).apply {
             setPadding(0, 0, 0, WidgetUiKit.px(localContext, 6))
         })
+        val sizeOptions = if (kind == ConfigurableGlance.TIMETABLE) listOf(1, 2) else listOf(0, 1, 2)
+        val sizeLabels = listOf(R.string.glance_config_compact, R.string.glance_config_default, R.string.glance_config_expanded)
+        val sizeTags = listOf("config-size-compact", "config-size-default", "config-size-expanded")
         controlsContainer.addView(WidgetUiKit.segmentedRow(
             localContext,
-            listOf(
-                localContext.getString(R.string.glance_config_compact),
-                localContext.getString(R.string.glance_config_default),
-                localContext.getString(R.string.glance_config_expanded),
-            ),
-            tags = listOf("config-size-compact", "config-size-default", "config-size-expanded"),
-            selectedIndex = previewSizeMode,
+            sizeOptions.map { localContext.getString(sizeLabels[it]) },
+            tags = sizeOptions.map { sizeTags[it] },
+            selectedIndex = sizeOptions.indexOf(previewSizeMode).coerceAtLeast(0),
             palette = shellPalette,
             font = ibmFont,
         ) {
-            previewSizeMode = it
+            previewSizeMode = sizeOptions[it]
             rebuildControls()
             renderPreview()
         })
 
         // Date formats affect only families that render a calendar date.
-        if (!draft.minimal && (kind == ConfigurableGlance.PRAYER || kind == ConfigurableGlance.MORNING)) {
+        if (kind == ConfigurableGlance.TIMETABLE ||
+            (!draft.minimal && (kind == ConfigurableGlance.PRAYER || kind == ConfigurableGlance.MORNING))) {
             controlsContainer.addView(WidgetUiKit.sectionHeading(localContext, localContext.getString(R.string.glance_config_date_format), shellPalette, ibmFont))
             controlsContainer.addView(WidgetUiKit.segmentedRow(
                 localContext,
@@ -428,23 +428,25 @@ class GlanceConfigurationActivity : Activity() {
             renderPreview()
         })
 
-        // Layout
-        controlsContainer.addView(WidgetUiKit.sectionHeading(localContext, localContext.getString(R.string.glance_config_layout), shellPalette, ibmFont))
-        controlsContainer.addView(WidgetUiKit.segmentedRow(
-            localContext,
-            listOf(
-                localContext.getString(R.string.glance_config_auto),
-                localContext.getString(R.string.glance_config_minimal),
-            ),
-            tags = listOf("config-layout-auto", "config-layout-minimal"),
-            selectedIndex = GlancePreferences.layouts.indexOf(draft.layout).coerceAtLeast(0),
-            palette = shellPalette,
-            font = ibmFont,
-        ) {
-            draft = draft.copy(layout = GlancePreferences.layouts[it])
-            rebuildControls()
-            renderPreview()
-        })
+        if (kind != ConfigurableGlance.TIMETABLE) {
+            // Layout
+            controlsContainer.addView(WidgetUiKit.sectionHeading(localContext, localContext.getString(R.string.glance_config_layout), shellPalette, ibmFont))
+            controlsContainer.addView(WidgetUiKit.segmentedRow(
+                localContext,
+                listOf(
+                    localContext.getString(R.string.glance_config_auto),
+                    localContext.getString(R.string.glance_config_minimal),
+                ),
+                tags = listOf("config-layout-auto", "config-layout-minimal"),
+                selectedIndex = GlancePreferences.layouts.indexOf(draft.layout).coerceAtLeast(0),
+                palette = shellPalette,
+                font = ibmFont,
+            ) {
+                draft = draft.copy(layout = GlancePreferences.layouts[it])
+                rebuildControls()
+                renderPreview()
+            })
+        }
 
         // Quick-settings button switch
         val switchRow = LinearLayout(localContext).apply {

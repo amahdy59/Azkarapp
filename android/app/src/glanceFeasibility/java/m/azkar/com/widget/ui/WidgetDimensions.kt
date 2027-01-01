@@ -5,7 +5,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Unified spacing, corner, and breakpoint dimensions shared across all six Glance widgets. */
+/** Unified spacing, corner, and breakpoint dimensions shared across Glance widgets. */
 object WidgetDimensions {
     fun useTextOnlyCompactLayout(fontScale: Float): Boolean = fontScale >= 1.5f
 

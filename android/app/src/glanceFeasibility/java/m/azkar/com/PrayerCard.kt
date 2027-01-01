@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.glance.GlanceModifier
@@ -70,8 +71,12 @@ fun PrayerCard(
     val showGrid = layout == PrayerCardLayout.EXPANDED && size.height >= 360.dp &&
         size.width >= 340.dp && effectiveScale <= 1f
     val remaining = GlanceCountdown.remaining(context, state.next.at, now, language)
-    val bounds = if (specimenSize == null) GlanceModifier.fillMaxSize()
-        else GlanceModifier.width(size.width).height(size.height)
+    val bounds = when {
+        specimenSize != null && layout == PrayerCardLayout.EXPANDED -> GlanceModifier.width(size.width)
+        specimenSize != null -> GlanceModifier.width(size.width).height(size.height)
+        layout == PrayerCardLayout.EXPANDED -> GlanceModifier.fillMaxWidth()
+        else -> GlanceModifier.fillMaxSize()
+    }
     val canShowGear = showSettingsButton && widgetId > 0 && size.height >= 190.dp && size.width >= 260.dp
 
     fun action(id: String) = actionStartActivity(
@@ -85,7 +90,7 @@ fun PrayerCard(
     )
 
     val inset = if (layout == PrayerCardLayout.COMPACT) WidgetDimensions.denseInset else WidgetDimensions.horizontalInset
-    val verticalInset = if (space.short) space.compactPadding else if (dense) 8.dp else if (size.height >= WidgetDimensions.expandedHeight)
+    val verticalInset = if (showGrid) WidgetDimensions.denseInset else if (space.short) space.compactPadding else if (dense) 8.dp else if (size.height >= WidgetDimensions.expandedHeight)
         WidgetDimensions.verticalInset else WidgetDimensions.denseInset
     val surface = bounds.appWidgetBackground().background(theme.color(context, theme.surface))
     val rounded = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
@@ -166,7 +171,7 @@ fun PrayerCard(
                 )
             }
         } else {
-            val gap = if (dense) WidgetDimensions.denseGap else WidgetDimensions.sectionGap
+            val gap = if (dense || showGrid) WidgetDimensions.denseGap else WidgetDimensions.sectionGap
             CountdownHeader(
                 context,
                 theme,
@@ -179,10 +184,10 @@ fun PrayerCard(
                 showSettingsButton = canShowGear,
             )
             Spacer(GlanceModifier.height(if (dense) WidgetDimensions.headerGap else gap))
-            IntervalTrack(context, theme, state.progress, state.urgency, language == "ar", size.width, dense, inset)
+            IntervalTrack(context, theme, state.progress, state.urgency, language == "ar", size.width, dense || showGrid, inset)
             Spacer(GlanceModifier.height(gap))
             if (showGrid) {
-                PrayerTimetableGrid(context, theme, state, mirrored, ::action)
+                PrayerTimetableGrid(context, theme, state, mirrored, size.width, inset, ::action)
             } else {
                 PrayerStrip(context, theme, state, mirrored, ::action, size.width, dense, showIcons = size.height >= 164.dp)
             }
@@ -191,19 +196,21 @@ fun PrayerCard(
                     Spacer(GlanceModifier.height(WidgetDimensions.denseGap))
                     MorningRow(context, theme, state.day, mirrored)
                 }
-                Spacer(GlanceModifier.defaultWeight())
-                WidgetFooter(context, theme, location, state.day.date, mirrored)
+                Spacer(GlanceModifier.height(WidgetDimensions.sectionGap))
+                WidgetFooter(context, theme, location, state.day.date, mirrored, WidgetDimensions.contentWidth(size.width, inset))
             }
         }
     }
 }
 
 @Composable
-private fun PrayerTimetableGrid(
+internal fun PrayerTimetableGrid(
     context: Context,
     theme: WidgetTheme,
     state: PrayerDisplayState,
     mirrored: Boolean,
+    widgetWidth: Dp,
+    inset: Dp,
     action: (String) -> androidx.glance.action.Action,
 ) {
     data class Entry(val id: String, val label: String, val time: String, val prayer: Boolean = false)
@@ -220,15 +227,17 @@ private fun PrayerTimetableGrid(
             if (state.day.lastThirdNextDay) R.string.glance_last_third_next_day else R.string.widget_last_third
         ), state.day.lastThirdTime ?: "—"),
     )
+    val cellTextWidth = WidgetDimensions.contentWidth(widgetWidth, inset) / 2 - WidgetDimensions.denseGap * 2
     Column(GlanceModifier.fillMaxWidth()) {
         entries.chunked(2).forEachIndexed { rowIndex, row ->
             Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 (if (mirrored) row.reversed() else row).forEach { entry ->
-                    val next = entry.prayer && entry.id == state.next.id
+                    val next = entry.prayer && !state.tomorrow && entry.id == state.next.id
                     val current = entry.prayer && state.day.prayers.any { it.id == entry.id && it.at == state.previous?.at }
+                    val cell = GlanceModifier.defaultWeight()
+                        .padding(horizontal = WidgetDimensions.denseGap, vertical = 1.dp)
                     val modifier = if (entry.prayer) {
-                        GlanceModifier.defaultWeight()
-                            .padding(horizontal = WidgetDimensions.denseGap, vertical = WidgetDimensions.denseGap)
+                        cell
                             .semantics {
                                 val label = context.getString(R.string.glance_feasibility_prayer, entry.label, entry.time)
                                 contentDescription = when {
@@ -238,24 +247,23 @@ private fun PrayerTimetableGrid(
                                 }
                             }
                             .clickable(action(entry.id))
-                    } else {
-                        GlanceModifier.defaultWeight().padding(horizontal = 5.dp, vertical = 5.dp)
-                    }
+                    } else cell
                     Column(modifier, horizontalAlignment = if (mirrored) Alignment.End else Alignment.Start) {
                         GlanceIbmText(context, entry.label, if (next) theme.goldText else theme.muted,
-                            WidgetTypography.CAPTION_SP, if (next || current) FontWeight.Bold else FontWeight.Medium)
+                            WidgetTypography.CAPTION_SP, if (next || current) FontWeight.Bold else FontWeight.Medium,
+                            maxLines = 2, maxWidth = cellTextWidth, includeFontPadding = false)
                         GlanceIbmText(
                             context,
                             entry.time,
                             if (next) theme.goldText else theme.text,
                             WidgetTypography.BODY_SP,
                             FontWeight.Bold,
+                            maxWidth = cellTextWidth, includeFontPadding = false,
                         )
                     }
                 }
-                if (row.size == 1) Spacer(GlanceModifier.defaultWeight())
             }
-            if (rowIndex < 3) Spacer(GlanceModifier.height(1.dp))
+            if (rowIndex < entries.size / 2 - 1) Spacer(GlanceModifier.height(1.dp))
         }
     }
 }

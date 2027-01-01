@@ -29,14 +29,15 @@ import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
 public class GlanceVisualMatrixTest {
-    private static final String[] FAMILIES = {"prayer", "strip", "countdown", "morning", "adhkar", "quran"};
+    private static final String[] FAMILIES = {"prayer", "strip", "countdown", "morning", "adhkar", "quran", "timetable"};
     private static final int[][][] SIZES = {
         {{168,84},{300,132},{344,252}},
         {{300,84},{320,108},{344,132}},
         {{168,84},{168,168},{300,300}},
         {{300,132},{320,180},{344,252}},
         {{168,168},{300,168},{344,276}},
-        {{300,180},{344,202},{344,276}}
+        {{300,180},{344,202},{344,276}},
+        {{300,256},{344,360},{380,490}}
     };
     private static final int[] SCALES = {100,115,130,150,180,200};
     private static final String[] THEMES = {"midnight","light","dark","emerald","ivory","graphite","amoled","material"};
@@ -73,7 +74,7 @@ public class GlanceVisualMatrixTest {
                 capture(output, family, language, SIZES[family][2], 100, "material", false, "normal", true);
                 capture(output, family, language, SIZES[family][1], 150, "midnight", true, "normal", false);
                 String[] scenes;
-                if (family <= 2) scenes = new String[]{"expired-prayer", "long-countdown", "rollover"};
+                if (family <= 2 || family == 6) scenes = new String[]{"expired-prayer", "long-countdown", "rollover"};
                 else if (family == 3) scenes = new String[]{"expired-prayer", "before-sunrise", "after-sunrise", "duha", "after-duha", "next-morning"};
                 else if (family == 4) scenes = new String[]{"expired", "complete", "not-started"};
                 else scenes = new String[]{"expired", "complete", "not-started", "long-title"};
@@ -93,6 +94,33 @@ public class GlanceVisualMatrixTest {
             .put("cases", results);
         try (FileOutputStream stream = new FileOutputStream(new File(output, "matrix.json"))) {
             stream.write(report.toString(2).getBytes(StandardCharsets.UTF_8));
+        }
+    }
+
+    @Test public void standaloneTimetableAndPrayerFooterFit() throws Exception {
+        assertTrue(context.getPackageName().endsWith(".widgets.glance.preview"));
+        File output = new File(context.getExternalFilesDir(null), "timetable-fit");
+        assertTrue(output.mkdirs() || output.isDirectory());
+        for (String language : new String[]{"en", "ar"}) {
+            capture(output, 6, language, new int[]{300, 256}, 100, "midnight", false, "rollover", false);
+            capture(output, 6, language, new int[]{300, 256}, 100, "midnight", false, "rollover", false, "long");
+            capture(output, 6, language, new int[]{380, 490}, 200, "light", false, "rollover", false);
+            capture(output, 6, language, new int[]{300, 256}, 200, "midnight", false, "normal", false);
+            capture(output, 0, language, new int[]{344, 360}, 100, "midnight", false, "normal", false, "long");
+        }
+        try (FileOutputStream stream = new FileOutputStream(new File(output, "matrix.json"))) {
+            stream.write(results.toString(2).getBytes(StandardCharsets.UTF_8));
+        }
+        for (int index = 0; index < results.length(); index++) {
+            JSONObject result = results.getJSONObject(index);
+            assertEquals(result.toString(), 0, result.getJSONArray("findings").length());
+            if ("timetable".equals(result.getString("family"))) {
+                boolean fallback = result.getInt("widthDp") == 300 && result.getInt("fontScale") == 200;
+                JSONArray lines = result.getJSONArray("text");
+                assertEquals(result.toString(), fallback ? 1 : 18, lines.length());
+            } else {
+                assertEquals(result.toString(), 21, result.getJSONArray("text").length());
+            }
         }
     }
 
