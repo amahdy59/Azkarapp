@@ -1,3 +1,4 @@
+import { expectPrayerGlass } from "./helpers/prayer-material";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -24,17 +25,12 @@ for (const language of ["ar", "en"] as const) {
           );
         }, language);
         await page.goto("/#/home");
-        // Phone tiles inherit the shared rail; wide tiles own their material.
-        const home = page.getByTestId(width < 768 ? "home-all-prayers-row" : "prayer-card-asr");
-        await expect(home).toHaveClass(/hero-glass.*home-glass-surface/);
+        const row = page.getByTestId("home-all-prayers-row");
+        const home = page.getByTestId("prayer-card-asr");
+        await expect(row).toHaveCSS("backdrop-filter", "none");
         await expect(page.getByTestId("prayer-tracker-cards")).not.toHaveClass(/hero-glass/);
-        if (width < 768) {
-          await expect(home.locator(":scope > article")).toHaveCount(5);
-          for (const tile of await home.locator(":scope > article").all()) {
-            await expect(tile).toHaveCSS("backdrop-filter", "none");
-            await expect(tile).toHaveCSS("background-image", "none");
-          }
-        }
+        await expect(row.locator(":scope > article")).toHaveCount(5);
+        for (const tile of await row.locator(":scope > article").all()) await expectPrayerGlass(tile);
         const filter = await home.evaluate((n) => getComputedStyle(n).backdropFilter);
         const tint = await home.evaluate((n) => getComputedStyle(n).backgroundColor);
         const scene = await page.getByTestId("time-of-day-scene-window").last().locator("img").getAttribute("src");

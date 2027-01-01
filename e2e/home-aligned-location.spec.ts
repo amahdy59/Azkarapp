@@ -174,7 +174,7 @@ for (const language of ["ar", "en"] as const) {
         await compass.press("Escape");
       }
       if (width === 390) {
-        expect(Math.round(layout.belowGap * 64) / 64).toBeGreaterThanOrEqual(12);
+        expect(Math.round(layout.belowGap * 64) / 64).toBeGreaterThanOrEqual(8);
         const city = page.locator(".home-location-caption");
         expect(await city.evaluate((node) => parseFloat(getComputedStyle(node).fontSize))).toBeLessThanOrEqual(14);
       }

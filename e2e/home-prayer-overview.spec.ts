@@ -246,6 +246,13 @@ async function assertSummary(page: Page, singleLine = false) {
     expect(Math.abs(geometry[0]!.center - geometry[1]!.center)).toBeLessThanOrEqual(4);
   }
   const shade = page.getByTestId("home-prayer-status").locator('[data-slot="progress-fill"]');
+  if ((await summary.getAttribute("data-supporting-moment")) === "true") {
+    // Duha and sunrise have their own countdown, outside the prayer interval.
+    await expect(shade).toHaveCount(0);
+    await expect(summary.getByRole("timer")).toBeVisible();
+    return;
+  }
+  await expect(shade).toBeVisible();
   const initial = await shade.getAttribute("style");
   for (const percent of [12, 85]) {
     await shade.evaluate(
@@ -348,6 +355,10 @@ for (const language of ["ar", "en"] as const) {
           await expect(page.locator('article[data-prayer-state="current"] h3')).toHaveText(
             t(language, `notifications.${prayer}`),
           );
+          if (time === "06:30") {
+            await expect(page.getByTestId("home-prayer-interval")).toHaveAttribute("data-supporting-moment", "true");
+            await expect(page.getByRole("timer", { name: /Duha|الضحى/ })).toBeVisible();
+          }
           await assertSummary(page, width >= 390);
         });
       }

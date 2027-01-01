@@ -62,11 +62,12 @@ for (const language of ["ar", "en"] as const) {
         const city = bar.locator(".home-location-change");
         await expect(qibla.locator(".home-qibla-copy")).toHaveClass(/sr-only/);
         // Poor simulated compass accuracy enters the same calibration state
-        // across engines, keeps the dial icon-only inline, and surfaces
-        // the concise guidance in its tooltip on focus.
+        // across engines. The Kaaba stays decorative while the accessible
+        // button and its tooltip retain the concise guidance.
         await expect(qibla).toHaveAttribute("data-qibla-state", "uncertain");
         await expect(qibla.locator(".home-qibla-inline-status")).toHaveCount(0);
-        await expect(qibla.getByTestId("home-qibla-mini-dial")).toBeVisible();
+        await expect(qibla.getByTestId("home-qibla-mini-dial")).toHaveCount(0);
+        await expect(qibla.getByTestId("home-qibla-kaaba-mark")).toBeVisible();
         await expect(bar.locator(".home-prayer-summary-label")).toHaveText(
           language === "ar" ? "متبقٍّ على الفجر" : "Fajr in",
         );

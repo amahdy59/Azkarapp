@@ -98,12 +98,21 @@ for (const language of ["ar", "en"] as const) {
           .locator("h3")
           .evaluate((node) => getComputedStyle(node).color);
         expect(nextInk).not.toBe(upcomingInk);
-        if (width < 768) await expect(next).toHaveCSS("background-color", /^color\(srgb .+ \/ 0\.12\)$/);
+        const expectedTint = await next.evaluate((node) => {
+          const probe = document.createElement("span");
+          const ground = node.classList.contains("hero-glass") ? "--glass-card-tint" : "--card";
+          probe.style.backgroundColor = `color-mix(in srgb, var(--overview-accent) 12%, var(${ground}))`;
+          node.append(probe);
+          const tint = getComputedStyle(probe).backgroundColor;
+          probe.remove();
+          return tint;
+        });
+        await expect(next).toHaveCSS("background-color", expectedTint);
         if (width < 768) await expect(page.getByTestId("prayer-tracker-cards")).toHaveAttribute("data-grouped", "true");
         else await expect(page.getByTestId("prayer-tracker-cards")).not.toHaveAttribute("data-grouped");
-        expect(
-          await page.getByTestId("prayer-card-dhuhr").evaluate((node) => getComputedStyle(node, "::before").height),
-        ).toBe("3px");
+        const current = page.getByTestId("prayer-card-dhuhr");
+        await expect(current.getByRole("heading")).toHaveCSS("font-weight", "800");
+        expect(await current.evaluate((node) => getComputedStyle(node, "::before").content)).toBe("none");
         // Recorded badges float above the card edge and cannot displace name/time ink.
         const badge = page.getByTestId("prayer-card-fajr").locator(".home-prayer-status-badge");
         expect(
@@ -140,7 +149,7 @@ for (const language of ["ar", "en"] as const) {
         const location = page.getByTestId("home-location");
         const dimensions = await location.evaluate((node) => {
           const buttons = [...node.querySelectorAll("button")];
-          const bounds = node.closest(".home-prayer-location")!.getBoundingClientRect();
+          const bounds = node.getBoundingClientRect();
           const cards = document.querySelector('[data-testid="home-all-prayers-row"]')!.getBoundingClientRect();
           return {
             compact: bounds.width < cards.width,
