@@ -3,20 +3,20 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 for (const language of ["ar", "en"] as const) {
-  test(`@cross-browser shared navigation and header frost ${language}`, async ({ page }, testInfo) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.addInitScript((language) => {
-      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
-      localStorage.setItem(
-        "azkarapp.state.v1",
-        JSON.stringify({
-          settings: { language, appMaterial: "glass", homeMaterial: "glass", reduceMotion: true },
-          profile: { isGuest: true },
-        }),
-      );
-    }, language);
-    const sidebar = page.locator(".app-sidebar");
-    for (const route of ["home", "azkar", "progress", "quran-wird"]) {
+  for (const route of ["home", "azkar", "progress", "quran-wird"] as const) {
+    test(`@cross-browser shared navigation and header frost ${language} ${route}`, async ({ page }, testInfo) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.addInitScript((language) => {
+        localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+        localStorage.setItem(
+          "azkarapp.state.v1",
+          JSON.stringify({
+            settings: { language, appMaterial: "glass", homeMaterial: "glass", reduceMotion: true },
+            profile: { isGuest: true },
+          }),
+        );
+      }, language);
+      const sidebar = page.locator(".app-sidebar");
       await page.goto("/#/" + route);
       const header =
         route === "home"
@@ -39,7 +39,8 @@ for (const language of ["ar", "en"] as const) {
       await page.screenshot({
         path: `output/playwright/chrome-parity/${testInfo.project.name}/${language}-${route}.png`,
       });
-    }
-    expect((await new AxeBuilder({ page }).include(".app-sidebar").analyze()).violations).toEqual([]);
-  });
+      if (route === "quran-wird")
+        expect((await new AxeBuilder({ page }).include(".app-sidebar").analyze()).violations).toEqual([]);
+    });
+  }
 }
