@@ -103,12 +103,14 @@ export const QuranTranslationText = memo(function QuranTranslationText({
         <p
           key={verse.verseKey}
           data-translation-verse={verse.verseKey}
+          lang="en"
           aria-current={activeVerseKey === verse.verseKey ? "true" : undefined}
         >
           {onSelectVerse ? (
             <button
               type="button"
               className="tafsir-page-reference"
+              lang={language}
               aria-label={referenceLabel?.(verse.verseKey) ?? verse.verseKey}
               aria-pressed={activeVerseKey === verse.verseKey}
               onClick={() => onSelectVerse(verse.verseKey)}
