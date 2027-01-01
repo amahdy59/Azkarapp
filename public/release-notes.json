@@ -1,15 +1,15 @@
 {
-  "release": "2026-12-31",
+  "release": "2027-01-01",
   "ar": [
-    "شاهد اسم الصلاة القادمة وموعدها والوقت المتبقي في سطر واحد على الشاشات الواسعة. يبقى التصميم الكلاسيكي افتراضيًا على الهاتف.",
-    "تصفّح أقسام فوائد الذكر الثلاثة من صف واحد، وشارك القسم من أعلى الصفحة.",
-    "تصفّح الكتب والمراجع بحواف تمرير أكثر هدوءًا، وافتح المراجع المرتبطة في علامة تبويب مستقلة.",
-    "افتح حديث اليوم من بطاقة أبسط في قسم التعلّم."
+    "اختر إظهار مواقيت الصلوات الخمس أو الاكتفاء بالعدّ التنازلي، وأضف جدول الصلاة كأداة مستقلة على أندرويد.",
+    "شاهد الجزء الحالي في المصحف، وحدّد وردك اليومي بالصفحات أو بأجزاء من الجزء، واقرأ أثناء الاستماع بملء الشاشة.",
+    "أجب عن سبعة أسئلة يومية في معاني كلمات القرآن، وراجع تفسير كل إجابة وملخّص الجولة.",
+    "افتح فهرس الكتاب من شريط القراءة، وتصفّح المراجع وشارك الآيات والأذكار مع معاينة أوضح للصورة."
   ],
   "en": [
-    "See the next prayer, its scheduled time, and the countdown on one line on wide screens. Phones default to Classic.",
-    "Switch between the three Dhikr Benefits sections in one row and share a section from the header.",
-    "See softer scroll edges in books and reference panels, and open linked citations in a separate tab.",
-    "Open today’s hadith from a simpler card in Learn."
+    "Choose whether to show all five prayer times or just the countdown, and add a standalone prayer timetable widget on Android.",
+    "See your current Juz in the Mushaf, set a daily goal in pages or fractions of a Juz, and read while listening in fullscreen.",
+    "Answer seven daily Quran vocabulary questions, see feedback after each answer, and review your round summary.",
+    "Open a book’s index from the reading toolbar, browse references, and preview images before sharing verses or Dhikr."
   ]
 }
