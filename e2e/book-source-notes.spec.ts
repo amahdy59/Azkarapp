@@ -14,8 +14,9 @@ const sourcePages = [
     notes.flatMap((note) => note.bindings).map((binding) => [`${binding.resourceId}:${binding.unitId}`, binding]),
   ).values(),
 ];
-for (let start = 0; start < sourcePages.length; start += 12) {
-  const selectedPages = sourcePages.slice(start, start + 12);
+const sourcePagesPerTest = 4;
+for (let start = 0; start < sourcePages.length; start += sourcePagesPerTest) {
+  const selectedPages = sourcePages.slice(start, start + sourcePagesPerTest);
   test(`@cross-browser all sourced corrections on exact source pages ${start + 1}–${start + selectedPages.length}`, async ({
     page,
   }) => {
