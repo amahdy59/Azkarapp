@@ -3,19 +3,19 @@ import AxeBuilder from "@axe-core/playwright";
 import { mkdirSync } from "node:fs";
 
 for (const language of ["en", "ar"]) {
-  test(`@cross-browser books ${language} default to pages and preserve explicit continuous choice`, async ({
-    page,
-  }, info) => {
-    const ar = language === "ar";
-    await page.setViewportSize({ width: ar ? 320 : 390, height: 900 });
-    await page.addInitScript((language) => {
-      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
-      localStorage.setItem(
-        "azkarapp.state.v1",
-        JSON.stringify({ settings: { language, themeMode: "midnight", appMaterial: "solid" } }),
-      );
-    }, language);
-    for (const book of ["al-mukhtar", "al-wird-an-nabawi", "dalil-al-mutamir", "dalil-al-mutamir-full"]) {
+  for (const book of ["al-mukhtar", "al-wird-an-nabawi", "dalil-al-mutamir", "dalil-al-mutamir-full"]) {
+    test(`@cross-browser ${book} ${language} defaults to pages and preserves explicit continuous choice`, async ({
+      page,
+    }, info) => {
+      const ar = language === "ar";
+      await page.setViewportSize({ width: ar ? 320 : 390, height: 900 });
+      await page.addInitScript((language) => {
+        localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+        localStorage.setItem(
+          "azkarapp.state.v1",
+          JSON.stringify({ settings: { language, themeMode: "midnight", appMaterial: "solid" } }),
+        );
+      }, language);
       const target = book === "dalil-al-mutamir" ? 8 : 16;
       await page.goto(`/#/learn/${book}/p-${target}?lang=${language}`);
       const region = page.getByTestId("learning-reading-scroll");
@@ -97,10 +97,10 @@ for (const language of ["en", "ar"]) {
         mkdirSync("output/playwright/immersive-book-pages", { recursive: true });
         await page.screenshot({ path: `output/playwright/immersive-book-pages/${book}-${language}.png` });
       }
-    }
-    const axe = await new AxeBuilder({ page }).include(".learning-reader").analyze();
-    expect(axe.violations).toEqual([]);
-  });
+      const axe = await new AxeBuilder({ page }).include(".learning-reader").analyze();
+      expect(axe.violations).toEqual([]);
+    });
+  }
 }
 
 test("@cross-browser source-numbered passages in both books are structured lists without orphan items", async ({
