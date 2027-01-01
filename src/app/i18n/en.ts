@@ -1692,6 +1692,8 @@ const en = {
     translationUnavailable: "The English meaning for this page is unavailable.",
   },
   audioPlayer: {
+    showListeningControls: "Show playback controls",
+    hideListeningControls: "Hide playback controls",
     retryListen: "Audio unavailable. Try listening again.",
     durationUnknown: "Recording duration not yet available",
     keepListening: "Keep listening",

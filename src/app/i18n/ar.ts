@@ -1659,6 +1659,8 @@ const ar = {
     translationUnavailable: "المعنى بالإنجليزية غير متاح لهذه الصفحة.",
   },
   audioPlayer: {
+    showListeningControls: "إظهار أدوات التشغيل",
+    hideListeningControls: "إخفاء أدوات التشغيل",
     retryListen: "الصوت غير متاح. حاول الاستماع مرة أخرى.",
     durationUnknown: "مدة التسجيل غير متاحة بعد",
     keepListening: "متابعة الاستماع",
