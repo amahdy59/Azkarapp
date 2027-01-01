@@ -197,7 +197,7 @@ export function MushafNavigationModal({
       ),
     ];
     const currentTarget =
-      root.querySelector<HTMLElement>('[data-current-quarter="true"]') ??
+      root.querySelector<HTMLElement>('[aria-current="page"], [data-current-quarter="true"]') ??
       root.querySelector<HTMLElement>(
         '.mushaf-index-choice[aria-current="true"], .mushaf-index-surah[aria-current="true"]',
       );
@@ -259,6 +259,14 @@ export function MushafNavigationModal({
     );
     if (target) revealIndexTarget(target);
   }, [activeTab, revealIndexTarget]);
+
+  // Opening the quick pages can trigger a switch to whole-index scrolling
+  // when enlarged buttons exceed the space above the footer.
+  useLayoutEffect(() => {
+    if (!isOpen || activeTab !== "jump" || !chromeRecovery) return;
+    const currentPageButton = tabContentRef.current?.querySelector<HTMLElement>('details[open] [aria-current="page"]');
+    if (currentPageButton) revealIndexTarget(currentPageButton);
+  }, [isOpen, activeTab, chromeRecovery, revealIndexTarget]);
 
   const showReadingPosition = () => {
     if (activeTab === "juzs") setPreviewJuz(currentJuz);
