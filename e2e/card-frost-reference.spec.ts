@@ -68,9 +68,13 @@ for (const [language, width] of [
           .map((node) => {
             const style = getComputedStyle(node);
             const probe = document.createElement("span");
-            probe.style.backgroundColor = node.matches('[data-material-card="dense"]')
-              ? "color-mix(in srgb, var(--on-media-surface) 82%, transparent)"
-              : "var(--glass-card-tint)";
+            if (node.matches('.home-prayer-overview-v2 .home-prayer-tile.hero-glass[data-prayer-state="next"]')) {
+              probe.style.backgroundColor = "color-mix(in srgb, var(--overview-accent) 12%, var(--glass-card-tint))";
+            } else if (node.matches('[data-material-card="dense"]')) {
+              probe.style.backgroundColor = "color-mix(in srgb, var(--on-media-surface) 82%, transparent)";
+            } else {
+              probe.style.backgroundColor = "var(--glass-card-tint)";
+            }
             probe.style.backgroundImage = style.getPropertyValue("--paper-grain");
             node.append(probe);
             const expected = getComputedStyle(probe);
@@ -93,7 +97,7 @@ for (const [language, width] of [
       for (const surface of surfaces) {
         expect(surface.frost).toBe(material.frost);
         expect(surface.sheen).toContain(surface.expectedGrain);
-        expect(surface.tint).toBe(route === "home" ? material.tint : surface.expectedTint);
+        expect(surface.tint).toBe(surface.expectedTint);
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       expect((await new AxeBuilder({ page }).include(".app-main").analyze()).violations).toEqual([]);
