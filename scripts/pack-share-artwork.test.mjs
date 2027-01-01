@@ -4,7 +4,7 @@ import { gunzipSync } from "node:zlib";
 import { expect, test } from "vitest";
 import { packedShareArtwork, shareArtworkSourceData, packShareArtworkPlugin } from "./pack-share-artwork.ts";
 
-test("production artwork restores every original SVG byte and excludes unused authoring assets", async () => {
+test("production artwork restores renderer SVGs byte for byte and excludes unused authoring assets", async () => {
   const original = shareArtworkSourceData();
   const packed = packedShareArtwork();
   expect(JSON.parse(gunzipSync(Buffer.from(packed, "base64")).toString("utf8"))).toEqual(original);
@@ -13,7 +13,11 @@ test("production artwork restores every original SVG byte and excludes unused au
     .pipeThrough(new DecompressionStream("gzip"));
   expect(await new Response(stream).json()).toEqual(original);
   for (const sources of Object.values(original)) {
-    expect(sources.pointedArchFrame).toContain("<svg");
+    expect(sources.layeredHills).toContain("<svg");
+    expect(sources.minimalDivider).toContain("<svg");
+    expect(sources.mosqueSilhouette).toContain("<svg");
+    expect(sources.pointedArchFrame).toBeUndefined();
+    expect(sources.geometricCorner).toBeUndefined();
     expect(sources.crescentStar).toBeUndefined();
     expect(sources.ornamentalDivider).toBeUndefined();
     expect(sources.botanicalSprig).toBeUndefined();

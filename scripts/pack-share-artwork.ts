@@ -3,19 +3,22 @@ import { gzipSync } from "node:zlib";
 import path from "node:path";
 import type { Plugin } from "vite";
 
-const reserved = new Set(["crescent-star", "ornamental-content-frame", "ornamental-divider", "botanical-sprig"]);
+// Canvas export consumes the landscape and section divider. The rest of the
+// artwork kit remains available to authoring tools from its source files.
+const exportArtwork = ["layered-hills", "minimal-divider", "mosque-silhouette", "sun-glow"];
 
 /** Build-owned, exact SVG bytes. Authored sources and design geometry stay untouched. */
 export function shareArtworkSourceData(root = process.cwd()) {
   return Object.fromEntries(
     ["ivory", "emerald", "midnight"].map((theme) => {
       const directory = path.join(root, "src/assets/share-card", theme, "svg");
+      const files = new Set(readdirSync(directory));
       return [
         theme,
         Object.fromEntries(
-          readdirSync(directory)
-            .filter((file) => file.endsWith(".svg") && !reserved.has(file.slice(0, -4)))
-            .sort()
+          exportArtwork
+            .map((name) => `${name}.svg`)
+            .filter((file) => files.has(file))
             .map((file) => [
               file.slice(0, -4).replace(/-([a-z])/g, (_match, letter: string) => letter.toUpperCase()),
               readFileSync(path.join(directory, file), "utf8"),

@@ -1,3 +1,4 @@
+import { ScrollEdgeViewport } from "./ScrollEdgeViewport";
 import { getImageCaption } from "../share/shareCaption";
 import {
   ShareAppearancePicker,
@@ -118,6 +119,7 @@ export default function AyahShareStudio({
   const previousPages = useRef(pages);
   useEffect(() => heading.current?.focus(), []);
   useLayoutEffect(() => {
+    if (pointerPressing.current) return;
     const focused = document.activeElement;
     if (focused instanceof HTMLElement && focused !== heading.current && surface.current?.contains(focused)) {
       focused.scrollIntoView?.({ block: "nearest", inline: "nearest" });
@@ -136,6 +138,7 @@ export default function AyahShareStudio({
       setScrollWholeDialog(header.offsetHeight + footer.offsetHeight + 120 > root.clientHeight);
       if (frame !== undefined) cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
+        if (pointerPressing.current) return;
         // Font/content reflow can move a focused control after the initial focus scroll, particularly in WebKit.
         const focused = document.activeElement;
         if (focused instanceof HTMLElement && focused !== heading.current && root.contains(focused)) {
@@ -362,9 +365,6 @@ export default function AyahShareStudio({
       onPointerDownCapture={() => {
         pointerPressing.current = true;
       }}
-      onMouseDownCapture={() => {
-        pointerPressing.current = true;
-      }}
       onPointerUpCapture={() => {
         pointerPressing.current = false;
       }}
@@ -375,10 +375,8 @@ export default function AyahShareStudio({
         pointerPressing.current = false;
       }}
       onFocusCapture={(event) => {
-        const fromPointer = pointerPressing.current;
-        pointerPressing.current = false;
-        // Pointer focus targets an already-clicked control; scrolling mid-press can shift checkboxes before mouseup.
-        if (!fromPointer && event.target !== heading.current) {
+        // Keep the press target stable through pointerup.
+        if (!pointerPressing.current && event.target !== heading.current) {
           event.target.scrollIntoView?.({ block: "nearest", inline: "nearest" });
         }
       }}
@@ -407,7 +405,13 @@ export default function AyahShareStudio({
           <X aria-hidden="true" />
         </Button>
       </header>
-      <div ref={bodyRef} className="ayah-share-body" data-vaul-no-drag>
+      <ScrollEdgeViewport
+        viewportRef={bodyRef}
+        frameClassName="sharing-scroll-frame"
+        className="ayah-share-body"
+        edgeSurface="var(--card)"
+        data-vaul-no-drag
+      >
         <div
           className="ayah-share-preview"
           data-testid="sharing-preview"
@@ -746,7 +750,7 @@ export default function AyahShareStudio({
             </>
           )}
         </div>
-      </div>
+      </ScrollEdgeViewport>
       <footer className="ayah-share-footer">
         {view === "customize" ? (
           <Button variant="default" className="min-h-12 w-full" onClick={() => changeView("quick")}>

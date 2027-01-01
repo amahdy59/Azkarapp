@@ -122,8 +122,9 @@ describe("AyahShareStudio", () => {
     reveal.mockClear();
     act(() => frame(0));
     expect(reveal).toHaveBeenCalledWith({ block: "nearest", inline: "nearest" });
+    expect(root.querySelector(".ayah-share-body")).toHaveAttribute("data-scroll-edge-viewport");
     unmount();
-    expect(disconnect).toHaveBeenCalledOnce();
+    expect(disconnect).toHaveBeenCalledTimes(2);
     expect(cancel).toHaveBeenCalled();
   });
   it("offers an explicit preview expansion without changing the generated card", async () => {
