@@ -363,7 +363,9 @@ for (const language of ["ar", "en"] as const) {
             });
           await expect(page.getByTestId("home-prayer-disclosure")).toHaveAttribute("aria-expanded", "true");
           await expect(tile).toHaveAttribute("data-selected", "true");
-          await expect(tile).toHaveCSS("outline-style", "none");
+          await expect(tile).toHaveCSS("border-top-width", "0px");
+          await expect(tile).toHaveCSS("outline-style", "solid");
+          await expect(tile).toHaveCSS("outline-width", "2px");
           expect(await tile.evaluate((node) => getComputedStyle(node).backgroundColor)).not.toBe("rgba(0, 0, 0, 0)");
           await expect(page.getByTestId("home-prayer-moment")).toHaveAttribute("data-dropdown-surface", "");
           await expect(page.locator(".home-prayer-bridge")).toHaveCount(0);

@@ -23,6 +23,23 @@ const routineModes = {
 } as const;
 
 describe("HomeScreen quick access", () => {
+  it("keeps the classic prayer strip by default and exposes the refined scaffold explicitly", () => {
+    const props = {
+      completed: emptyProgress(),
+      dailyCompletions: [],
+      quietProgressEnabled: false,
+      progressDayStartHour: 4,
+      language: "en" as const,
+      direction: "ltr" as const,
+      onResume: vi.fn(),
+      routineModes,
+    };
+    const view = render(<HomeScreen {...props} />);
+    expect(screen.getByTestId("home-prayer-interval")).toHaveAttribute("data-prayer-strip-variant", "classic");
+    view.rerender(<HomeScreen {...props} prayerStripVariant="refined" />);
+    expect(screen.getByTestId("home-prayer-interval")).toHaveAttribute("data-prayer-strip-variant", "refined");
+  });
+
   it("mounts one location card beside the wide status and recovers its focus across the phone boundary", () => {
     let wide = true;
     vi.spyOn(mediaQuery, "useMediaQuery").mockImplementation((query) => query === "(min-width: 600px)" && wide);

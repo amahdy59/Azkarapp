@@ -4,6 +4,13 @@
   --control-cue-scale: var(--motion-icon-hover-scale);
   --control-cue-ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+/* Every shared Card has a stable responsive shrink boundary. Long localized
+   labels wrap inside the card before the card itself can overflow its grid. */
+:where([data-material-card]) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
 [data-card-action] .control-cue {
   transition: scale var(--motion-duration-fast) var(--control-cue-ease);
 }

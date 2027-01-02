@@ -83,6 +83,7 @@ class GlanceConfigurationActivity : Activity() {
             state.getString("layout"),
             state.getString("textSize"),
             state.getString("fontType"),
+            state.getString("dateFormat"),
             state.getBoolean("showSettingsButton", true),
         )
         previewSizeMode = state?.getInt("previewSizeMode", 1) ?: 1
@@ -293,22 +294,44 @@ class GlanceConfigurationActivity : Activity() {
         controlsContainer.addView(WidgetUiKit.sectionHeading(localContext, localContext.getString(R.string.glance_config_size), shellPalette, ibmFont).apply {
             setPadding(0, 0, 0, WidgetUiKit.px(localContext, 6))
         })
+        val sizeOptions = if (kind == ConfigurableGlance.TIMETABLE) listOf(1, 2) else listOf(0, 1, 2)
+        val sizeLabels = listOf(R.string.glance_config_compact, R.string.glance_config_default, R.string.glance_config_expanded)
+        val sizeTags = listOf("config-size-compact", "config-size-default", "config-size-expanded")
         controlsContainer.addView(WidgetUiKit.segmentedRow(
             localContext,
-            listOf(
-                localContext.getString(R.string.glance_config_compact),
-                localContext.getString(R.string.glance_config_default),
-                localContext.getString(R.string.glance_config_expanded),
-            ),
-            tags = listOf("config-size-compact", "config-size-default", "config-size-expanded"),
-            selectedIndex = previewSizeMode,
+            sizeOptions.map { localContext.getString(sizeLabels[it]) },
+            tags = sizeOptions.map { sizeTags[it] },
+            selectedIndex = sizeOptions.indexOf(previewSizeMode).coerceAtLeast(0),
             palette = shellPalette,
             font = ibmFont,
         ) {
-            previewSizeMode = it
+            previewSizeMode = sizeOptions[it]
             rebuildControls()
             renderPreview()
         })
+
+        // Date formats affect only families that render a calendar date.
+        if (kind == ConfigurableGlance.TIMETABLE ||
+            (!draft.minimal && (kind == ConfigurableGlance.PRAYER || kind == ConfigurableGlance.MORNING))) {
+            controlsContainer.addView(WidgetUiKit.sectionHeading(localContext, localContext.getString(R.string.glance_config_date_format), shellPalette, ibmFont))
+            controlsContainer.addView(WidgetUiKit.segmentedRow(
+                localContext,
+                listOf(
+                    localContext.getString(R.string.glance_config_date_weekday),
+                    localContext.getString(R.string.glance_config_date_long),
+                    localContext.getString(R.string.glance_config_date_numeric),
+                ),
+                tags = listOf("config-date-weekday", "config-date-long", "config-date-numeric"),
+                selectedIndex = GlancePreferences.dateFormats.indexOf(draft.dateFormat).coerceAtLeast(0),
+                palette = shellPalette,
+                font = ibmFont,
+            ) {
+                draft = draft.copy(dateFormat = GlancePreferences.dateFormats[it])
+                previewSizeMode = 2
+                rebuildControls()
+                renderPreview()
+            })
+        }
 
         // Font family
         controlsContainer.addView(WidgetUiKit.sectionHeading(localContext, localContext.getString(R.string.glance_config_font), shellPalette, ibmFont))
@@ -405,23 +428,25 @@ class GlanceConfigurationActivity : Activity() {
             renderPreview()
         })
 
-        // Layout
-        controlsContainer.addView(WidgetUiKit.sectionHeading(localContext, localContext.getString(R.string.glance_config_layout), shellPalette, ibmFont))
-        controlsContainer.addView(WidgetUiKit.segmentedRow(
-            localContext,
-            listOf(
-                localContext.getString(R.string.glance_config_auto),
-                localContext.getString(R.string.glance_config_minimal),
-            ),
-            tags = listOf("config-layout-auto", "config-layout-minimal"),
-            selectedIndex = GlancePreferences.layouts.indexOf(draft.layout).coerceAtLeast(0),
-            palette = shellPalette,
-            font = ibmFont,
-        ) {
-            draft = draft.copy(layout = GlancePreferences.layouts[it])
-            rebuildControls()
-            renderPreview()
-        })
+        if (kind != ConfigurableGlance.TIMETABLE) {
+            // Layout
+            controlsContainer.addView(WidgetUiKit.sectionHeading(localContext, localContext.getString(R.string.glance_config_layout), shellPalette, ibmFont))
+            controlsContainer.addView(WidgetUiKit.segmentedRow(
+                localContext,
+                listOf(
+                    localContext.getString(R.string.glance_config_auto),
+                    localContext.getString(R.string.glance_config_minimal),
+                ),
+                tags = listOf("config-layout-auto", "config-layout-minimal"),
+                selectedIndex = GlancePreferences.layouts.indexOf(draft.layout).coerceAtLeast(0),
+                palette = shellPalette,
+                font = ibmFont,
+            ) {
+                draft = draft.copy(layout = GlancePreferences.layouts[it])
+                rebuildControls()
+                renderPreview()
+            })
+        }
 
         // Quick-settings button switch
         val switchRow = LinearLayout(localContext).apply {
@@ -474,6 +499,7 @@ class GlanceConfigurationActivity : Activity() {
                     evidenceScene,
                     settings.textSize,
                     settings.fontType,
+                    settings.dateFormat,
                 )
                 val views = widget.compose(applicationContext, size = size)
                 val sample = views.apply(this@GlanceConfigurationActivity, previewFrame)
@@ -530,6 +556,7 @@ class GlanceConfigurationActivity : Activity() {
         state.putString("layout", draft.layout)
         state.putString("textSize", draft.textSize)
         state.putString("fontType", draft.fontType)
+        state.putString("dateFormat", draft.dateFormat)
         state.putBoolean("showSettingsButton", draft.showSettingsButton)
         state.putInt("previewSizeMode", previewSizeMode)
         state.putBoolean("darkBackdrop", darkBackdrop)
@@ -555,19 +582,20 @@ internal class ConfigurationSpecimen(
     private val scene: String?,
     private val textSize: String = "standard",
     private val fontType: String = "ibm",
+    private val dateFormat: String = "weekday-date",
 ) : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val (plan, now) = FeasibilityData.sample(context, language, theme, scene = scene)
         val local = WidgetAppearance.localized(context, language)
         val mirrored = (language == "ar") != (context.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL)
-        val state = GlancePrayerData.presentation(local, plan, now, language)
+        val state = GlancePrayerData.presentation(local, plan, now, language, dateFormat)
         provideContent {
             CompositionLocalProvider(
                 LocalWidgetTextSize provides textSize,
                 LocalWidgetFontType provides fontType,
             ) {
                 if (kind.family != null) {
-                    FamilyContent(kind.family, local, WidgetTheme.forMode(theme, context), state, plan, now, language, mirrored, -1, size, minimal, showSettingsButton = false)
+                    FamilyContent(kind.family, local, WidgetTheme.forMode(theme, context), state, plan, now, language, mirrored, -1, size, minimal, showSettingsButton = false, dateFormat = dateFormat)
                 } else if (state != null) {
                     PrayerCard(local, -1, language, theme, state, now, plan.optString("location"), size, minimal, showSettingsButton = false)
                 } else {

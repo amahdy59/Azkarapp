@@ -148,6 +148,8 @@ for (const scenario of scenarios) {
         const volumePopover = page.getByTestId("audio-volume-popover");
         await expect(volumePopover.getByRole("slider")).toBeVisible();
         await page.keyboard.press("Escape");
+        await expect(volumePopover).toBeHidden();
+        await expect(volume).toHaveAttribute("aria-expanded", "false");
         await expect(volume).toBeFocused();
       } else {
         await expect(desktopVolume).toBeHidden();

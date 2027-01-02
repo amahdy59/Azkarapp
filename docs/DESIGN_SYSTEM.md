@@ -2330,3 +2330,9 @@ Prayer metadata shares one line, location at physical left/date at right. Upcomi
 The widget catalogue shares responsive typography, the existing theme palette and a 3dp directional progress edge. The five-prayer schedule emphasizes the upcoming prayer and the timetable emphasizes the day's aligned entries. The checked-in widget design tokens and reference captures guide visual review.
 
 Adaptive mode uses native text, bundled font resources and vector or shape drawables. Exact design draws the same measured composition into an image with native action and accessibility targets. The image is sized to the host's reported bounds and falls back to adaptive rendering when the allocation is unsafe. Launcher clipping and sizing remain outside the app's control. Reading content and source attribution stay unchanged.
+
+## Responsive reading foundations — 31 December 2026
+
+Shared cards shrink to their available width. Benefits presents three equal tabs and a header sharing action. Isolated source labels use SourcePill with compact wrapping text and a 44px minimum target for links. External sources announce their new-tab destination through an accessible description.
+
+ScrollEdgeViewport decorates the existing native scroll owner with 8px conditional edge paint. Passive scroll observation and ResizeObserver update only endpoint attributes. Caller refs, keyboard focus and scroll position retain their owners. Reduced transparency and high contrast use a solid edge, while app and OS Reduce Motion remove edge transitions. Sharing retains whole-sheet scrolling when its fixed controls exceed available height.

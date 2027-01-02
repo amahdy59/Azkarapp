@@ -219,46 +219,22 @@ for (const homeMaterial of ["solid", "glass"] as const) {
     await page.goto("/#/home");
     const asset = new RegExp(`paper-grain-${homeMaterial === "solid" ? "light" : "dark"}`);
     const overview = page.getByTestId("prayer-tracker-cards");
-    // Assert every filled owner in both responsive anatomies, and never paint
-    // the structural desktop wrapper or add nested Glass filters on phones.
+    // Each prayer card owns its grain and the wrappers provide layout only.
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
-      const owners = page.locator(
-        width < 600
-          ? ".home-prayer-overview-v2 .home-prayer-grid, .home-prayer-interval"
-          : width < 768
-            ? ".home-prayer-overview-v2 .home-prayer-grid, .home-prayer-location, .home-prayer-interval"
-            : ".home-prayer-overview-v2 .home-prayer-tile, .home-prayer-interval",
-      );
-      await expect(owners).toHaveCount(width < 600 ? 2 : width < 768 ? 3 : 6);
+      const owners = page.locator(".home-prayer-overview-v2 .home-prayer-tile, .home-prayer-interval");
+      await expect(owners).toHaveCount(6);
       await expect(overview).toHaveCSS("background-image", "none");
+      const row = page.getByTestId("home-all-prayers-row");
+      await expect(row).toHaveCSS("background-image", "none");
+      await expect(row).toHaveCSS("backdrop-filter", "none");
       if (width < 768) {
-        // Qiblah is integrated into the summary's material, not another card.
         const qibla = page.getByTestId("home-qibla-control");
         await expect(qibla).toHaveCSS("background-image", "none");
         await expect(qibla).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
         await expect(qibla).toHaveCSS("backdrop-filter", "none");
-        // The visible grain belongs to the one filled rail, never another
-        // layer on its transparent items or a nested backdrop filter.
-        const tiles = page.getByTestId("home-all-prayers-row").locator(":scope > article");
-        await expect(tiles).toHaveCount(5);
-        for (const tile of await tiles.all()) {
-          await expect(tile).toHaveCSS("background-image", "none");
-          await expect(tile).toHaveCSS("backdrop-filter", "none");
-        }
       }
       for (const owner of await owners.all()) {
-        if (width >= 768 && (await owner.evaluate((node) => node.classList.contains("home-prayer-tile")))) {
-          if (
-            homeMaterial === "solid" &&
-            (await owner.evaluate(
-              (node) => node.hasAttribute("data-selected") || node.getAttribute("data-prayer-state") === "next",
-            ))
-          ) {
-            await expect(owner).toHaveCSS("background-image", "none");
-            continue;
-          }
-        }
         await expect(owner).toHaveCSS("background-image", asset);
         for (const fallback of ["high-contrast", "reduce-transparency"]) {
           await page.locator("html").evaluate((node, name) => node.classList.add(name), fallback);

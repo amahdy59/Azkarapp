@@ -286,3 +286,21 @@ for (const language of ["ar", "en"] as const) {
     }
   }
 }
+
+test("short wide Masbaha keeps its ring diameter and moves the controls beside it @cross-browser", async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 900 });
+  await open(page, "ar");
+  const ring = page.locator(".masbaha-ring");
+  const controls = page.getByTestId("masbaha-support-actions");
+  const tall = (await ring.boundingBox())!;
+  await page.setViewportSize({ width: 1000, height: 495 });
+  await expect.poll(async () => Math.abs((await ring.boundingBox())!.width - tall.width)).toBeLessThanOrEqual(1);
+  const short = (await ring.boundingBox())!;
+  const tools = (await controls.boundingBox())!;
+  expect(tools.x + tools.width <= short.x || short.x + short.width <= tools.x).toBe(true);
+  await expect
+    .poll(() => page.locator(".masbaha-reading").evaluate((node) => node.scrollHeight - node.clientHeight))
+    .toBeLessThanOrEqual(1);
+  await page.getByTestId("custom-counter-surface").click();
+  await expect(page.locator(".counter-number")).toHaveText(formatNumerals(31, "ar"));
+});

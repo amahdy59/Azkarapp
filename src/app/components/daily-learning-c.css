@@ -32,17 +32,6 @@
   background: linear-gradient(145deg, color-mix(in srgb, var(--card) 96%, var(--primary)), var(--card));
 }
 
-.daily-learning-choice {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: var(--learning-card-radius);
-  padding: 1rem;
-  background: color-mix(in srgb, var(--muted) 55%, transparent);
-}
-
 .daily-hadith-body {
   min-height: 0;
   overflow-y: auto;
@@ -87,6 +76,22 @@
 
 .home-quran-word-quiz-fieldset {
   margin: 0;
+}
+
+.home-quran-word-quiz-fieldset > legend {
+  font-size: clamp(0.72rem, 3.6vw, 1.125rem);
+}
+
+@media (width < 40rem) {
+  .home-quran-word-quiz {
+    padding-inline: clamp(12px, 4vw, 16px);
+  }
+}
+
+@media (width < 359px) {
+  .home-quran-word-quiz-steps {
+    max-inline-size: 176px;
+  }
 }
 
 .home-quran-word-quiz-context [data-testid="word-quiz-ayah-context"] {

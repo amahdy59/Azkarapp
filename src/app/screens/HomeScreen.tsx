@@ -8,15 +8,16 @@ export {
   isFridayDaytime,
   isFridayMorning,
 } from "../homeTime";
-import { displayLocationName } from "../content/prayerLocations";
 import { quranWordQuizDay } from "../content/quranWordQuizDay";
+import { displayLocationName } from "../content/prayerLocations";
 import { lazy, Suspense, useState, useEffect, useMemo, useCallback, useRef } from "react";
 import type { LearningLanguage, LearningResourceId } from "../learning/types";
 import { scheduleIdleAfterPaint } from "../startupMaintenance";
-import { ArrowNext, Tasbih, Zap } from "../components/icons";
+import { ArrowNext, Calendar, Tasbih, Zap } from "../components/icons";
 import { getValidCoordinates } from "../qibla";
 import { useQiblaGuidance } from "../hooks/useQiblaGuidance";
 import { HomeQiblaControl } from "../components/HomeQiblaControl";
+import { HomeLocationRow } from "../components/HomeLocationRow";
 import { PalmTreeMark } from "../components/GardenMarks";
 import { HomeWirdSection } from "../components/HomeWirdSection";
 import { HomeAppShareSection } from "./HomeAppShareSection";
@@ -29,11 +30,8 @@ import { VisitorCount } from "../components/VisitorCount";
 import { useScrollElevation } from "../hooks/useScrollElevation";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { HomePrayerOverview, HomePrayerSummary } from "../components/HomePrayerOverview";
-import { PrayerTimetableSheet } from "../components/PrayerTimetableSheet";
-import { HomeLocationRow } from "../components/HomeLocationRow";
-import { Modal, SheetHeader } from "../components/ResponsiveSheet";
-import { useHomeLocation } from "../hooks/useHomeLocation";
-import { getPrayerTimeline } from "../prayerTimeline";
+import { getNextPrayerCountdownTarget, getPrayerTimeline } from "../prayerTimeline";
+import type { PrayerCountdownTarget } from "../prayerTimeline";
 import { getReminderPlan, reminderCivilTime } from "../reminderPlan";
 import { TodaysPathSheet } from "../components/TodaysPathSheet";
 import { createDailyPathIndex, getDailyPathStatus } from "../dailyPath";
@@ -60,6 +58,7 @@ import { SituationalShortcuts } from "../components/SituationalShortcuts";
 import type {
   AppLanguage,
   ThemeMode,
+  PrayerStripVariant,
   CategoryId,
   DailyCollectionCompletion,
   LocationSettings,
@@ -74,6 +73,9 @@ import type {
 import { NAVIGATION_FOCUS } from "../components/ui/controlStyles";
 
 const seenCompletions = new Set<string>();
+const PrayerTimetableSheet = lazy(() =>
+  import("../components/PrayerTimetableSheet").then((module) => ({ default: module.PrayerTimetableSheet })),
+);
 const HomeLearningSection = lazy(() =>
   import("./HomeLearningSection").then((module) => ({ default: module.HomeLearningSection })),
 );
@@ -178,6 +180,9 @@ export function HomeScreen({
   themeMode = "light",
   homeWirdImages = false,
   wirdProgressStyle = "ring",
+  prayerStripVariant = "classic",
+  showPrayerCards = true,
+  prayerCardsAboveCountdown = false,
   homeMaterial = "system",
   reduceMotion = false,
   hapticFeedback = false,
@@ -187,9 +192,8 @@ export function HomeScreen({
   calendarType = "hijri",
   hijriDateOffset = 0,
   locationSettings,
-  onLocationChange,
-  onOpenLocation,
   onResume,
+  onOpenLocation,
   onOpenPrayerAdhkar,
   mosquePrayerGoal,
   dailyPathStartDayKey,
@@ -200,6 +204,7 @@ export function HomeScreen({
   onOpenKhatmah,
   onOpenQuizAyah,
   onOpenProgress,
+  achievementRecognitionEnabled = true,
   onOpenMore,
   onOpenQibla,
   onOpenMasbaha,
@@ -230,6 +235,9 @@ export function HomeScreen({
   themeMode?: ThemeMode;
   homeWirdImages?: boolean;
   wirdProgressStyle?: WirdProgressStyle;
+  prayerStripVariant?: PrayerStripVariant;
+  showPrayerCards?: boolean;
+  prayerCardsAboveCountdown?: boolean;
   homeMaterial?: "inherit" | "system" | "glass" | "solid";
   reduceMotion?: boolean;
   hapticFeedback?: boolean;
@@ -237,7 +245,6 @@ export function HomeScreen({
   calendarType?: "hijri" | "gregorian";
   hijriDateOffset?: number;
   locationSettings?: LocationSettings;
-  onLocationChange?: (location: LocationSettings) => void;
   onOpenLocation?: () => void;
   onResume: (category: CategoryId) => void;
   /** Opens that prayer's own adhkar, as the prayer screen's card does. */
@@ -253,6 +260,7 @@ export function HomeScreen({
   onOpenKhatmah?: () => void;
   onOpenQuizAyah?: (page: number, verseKey: string) => void;
   onOpenProgress?: () => void;
+  achievementRecognitionEnabled?: boolean;
   onOpenMore?: () => void;
   onOpenQibla?: () => void;
   onOpenMasbaha?: () => void;
@@ -272,37 +280,29 @@ export function HomeScreen({
   const [failedBackgroundCategory, setFailedBackgroundCategory] = useState<string | null>(null);
   const isArabic = language === "ar";
   const now = useNow();
-  const locationUpdate = useHomeLocation(language, locationSettings, onLocationChange);
-  const locationRefreshTrigger = useRef<HTMLButtonElement | null>(null);
+  const nextCountdownTarget: PrayerCountdownTarget = useMemo(
+    () => getNextPrayerCountdownTarget(now, locationSettings),
+    [now, locationSettings],
+  );
+  const countdownMinutes = Math.floor((nextCountdownTarget.at - now.getTime()) / 60_000);
   const alignLocationWithHeader = useMediaQuery("(min-width: 600px)");
   const compactTabletQibla = useMediaQuery("(max-width: 899px)");
-  const locationHostRef = useRef<HTMLDivElement | null>(null);
-  const locationFocusRecovery = useRef<"change" | "refresh" | null>(null);
+  const locationHost = useRef<HTMLDivElement | null>(null);
+  const restoreCityFocus = useRef(false);
   const attachLocationHost = useCallback((node: HTMLDivElement | null) => {
-    const previous = locationHostRef.current;
-    if (!node && previous?.contains(document.activeElement)) {
-      locationFocusRecovery.current = document.activeElement?.hasAttribute("data-home-location-refresh")
-        ? "refresh"
-        : "change";
+    if (!node && locationHost.current?.querySelector(".home-location-change") === document.activeElement) {
+      restoreCityFocus.current = true;
     }
-    locationHostRef.current = node;
-    if (!node) return;
-    locationRefreshTrigger.current = node.querySelector<HTMLButtonElement>("[data-home-location-refresh]");
-    if (locationFocusRecovery.current) {
-      const selector =
-        locationFocusRecovery.current === "refresh"
-          ? "[data-home-location-refresh]:not(:disabled)"
-          : ".home-location-change:not(:disabled)";
-      (
-        node.querySelector<HTMLButtonElement>(selector) ??
-        node.querySelector<HTMLButtonElement>("button:not(:disabled)")
-      )?.focus({ preventScroll: true });
-      locationFocusRecovery.current = null;
+    locationHost.current = node;
+    if (node && restoreCityFocus.current) {
+      node.querySelector<HTMLButtonElement>(".home-location-change")?.focus({ preventScroll: true });
+      restoreCityFocus.current = false;
     }
   }, []);
   const [fridayKahfStarted] = useState(hasStartedFridayKahf);
   const [selectedPrayer, setSelectedPrayer] = useState<PrayerName | null>(null);
   const [prayerTimingsExpanded, setPrayerTimingsExpanded] = useState(true);
+  const timetableAboveCountdown = showPrayerCards && prayerCardsAboveCountdown;
   const [prayerStatusVisible, setPrayerStatusVisible] = useState(true);
   const prayerStatusRef = useRef<HTMLDivElement>(null);
   const validLocationCoordinates = useMemo(() => getValidCoordinates(locationSettings), [locationSettings]);
@@ -597,10 +597,10 @@ export function HomeScreen({
     () => buildPrayerCardModels(now, language, locationSettings),
     [now, language, locationSettings],
   );
-  const morningPrayerSchedule = useMemo(() => getMorningPrayerSchedule(now, locationSettings), [now, locationSettings]);
-  const elapsedPercent = useMemo(
-    () => 100 - getPrayerTimeline(now, locationSettings).remainingPercent,
-    [now, locationSettings],
+  const prayerTimeline = useMemo(() => getPrayerTimeline(now, locationSettings), [now, locationSettings]);
+  const morningPrayerSchedule = useMemo(
+    () => getMorningPrayerSchedule(now, locationSettings, prayerTimeline),
+    [now, locationSettings, prayerTimeline],
   );
   useEffect(() => {
     const node = prayerStatusRef.current;
@@ -630,24 +630,28 @@ export function HomeScreen({
     const scroll = homeScrollRef.current;
     const sticky = homeStickyRef.current;
     if (!scroll || !sticky) return;
-    // Keep native focus/scroll-into-view recovery below the persistent summary,
-    // including when text size, viewport width or safe-area insets change.
+    const summary = prayerStatusRef.current;
+    // When the timetable comes first, it scrolls away and the countdown still sticks.
     const measure = () => {
       const height = sticky.getBoundingClientRect().height;
-      const fits = height + 44 < scroll.clientHeight;
-      scroll.style.scrollPaddingTop = `${fits ? height + 8 : 8}px`;
+      const stickyHeight = timetableAboveCountdown && summary ? summary.getBoundingClientRect().height : height;
+      const fits = stickyHeight + 44 < scroll.clientHeight;
+      scroll.style.scrollPaddingTop = `${fits ? stickyHeight + 8 : 8}px`;
       sticky.style.position = fits ? "" : "relative";
+      sticky.style.insetBlockStart = fits && timetableAboveCountdown ? `${stickyHeight - height}px` : "";
     };
     const observer = new ResizeObserver(measure);
     observer.observe(sticky);
     observer.observe(scroll);
+    if (timetableAboveCountdown && summary) observer.observe(summary);
     measure();
     return () => {
       observer.disconnect();
       scroll.style.removeProperty("scroll-padding-top");
       sticky.style.removeProperty("position");
+      sticky.style.removeProperty("inset-block-start");
     };
-  }, []);
+  }, [showHeroContent, timetableAboveCountdown]);
 
   const actionKind: "start" | "continue" | "again" = doneCount === 0 ? "start" : isComplete ? "again" : "continue";
 
@@ -683,7 +687,6 @@ export function HomeScreen({
     (quranReadingPosition?.page ?? 1) > 1 ||
     Object.values(wirdHistory ?? {}).some((pages) => pages.length > 0);
 
-  const locationInteractionActive = locationUpdate.locating || Boolean(locationUpdate.message);
   const locationControl = (
     <div
       ref={attachLocationHost}
@@ -699,21 +702,59 @@ export function HomeScreen({
           compactName={displayLocationName(locationSettings, language, true)}
           compact={!alignLocationWithHeader}
           deviceLocation={Boolean(locationSettings?.autoDetect)}
-          locating={locationUpdate.locating}
           onSelect={onOpenLocation}
-          onRefresh={
-            onLocationChange
-              ? (trigger) => {
-                  locationRefreshTrigger.current = trigger;
-                  void locationUpdate.refresh();
-                }
-              : undefined
-          }
+          onOpenPrayerTimes={() => setPrayerTimetableOpen(true)}
         />
       </div>
     </div>
   );
+
   const handlePrayerOpen = (prayer: PrayerName) => setSelectedPrayer(prayer);
+  const prayerTimetable = showHeroContent && (
+    <div className="home-prayer-timetable-frame home-layout-frame pointer-events-auto mx-auto w-full max-w-7xl px-page">
+      <div
+        id="home-prayer-timings"
+        className="home-prayer-timings"
+        data-home-motion={reduceMotion ? "reduced" : undefined}
+        data-expanded={prayerTimingsExpanded}
+        aria-hidden={!prayerTimingsExpanded}
+        {...(!prayerTimingsExpanded ? { inert: "" } : {})}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <section data-testid="home-prayer-strip" aria-label={t(language, "prayerMoment.dayTitle")}>
+            <h2 className="sr-only">{t(language, "prayerMoment.dayTitle")}</h2>
+            <HomePrayerOverview
+              models={prayerCardModels}
+              language={language}
+              dayKey={todayKey}
+              onOpen={handlePrayerOpen}
+              onGlass={homeVisualEffects}
+              selectedPrayer={selectedPrayer}
+              records={prayerTracking}
+              morningSchedule={morningPrayerSchedule}
+              showPrayerCards={showPrayerCards}
+              countdownMatchesPrayer={nextCountdownTarget.kind === "prayer"}
+            />
+            {!alignLocationWithHeader && (
+              <div className="flex justify-end px-1">
+                <button
+                  type="button"
+                  className="mx-1 inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold text-primary underline-offset-4 hover:bg-primary/10 hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+                  data-testid="home-prayer-timetable-trigger"
+                  aria-haspopup="dialog"
+                  aria-label={t(language, "home.viewPrayerTimetable")}
+                  onClick={() => setPrayerTimetableOpen(true)}
+                >
+                  <Calendar size={18} aria-hidden="true" />
+                  <span className="sr-only">{t(language, "home.viewPrayerTimetable")}</span>
+                </button>
+              </div>
+            )}
+          </section>
+        </div>
+      </div>
+    </div>
+  );
   const hasPrimaryContext = showCompletionCard || showRoutineCard;
   const hasContextCompanion = Boolean(dailyEvidence) || !readingCatalogue;
   const hasContextStackContent = Boolean(hasPrimaryContext || dailyEvidence);
@@ -853,6 +894,7 @@ export function HomeScreen({
               </div>
             </div>
           </header>
+          {timetableAboveCountdown && prayerTimetable}
           {showHeroContent && (
             <div
               ref={prayerStatusRef}
@@ -867,19 +909,22 @@ export function HomeScreen({
                   models={prayerCardModels}
                   language={language}
                   dayKey={todayKey}
-                  elapsedPercent={elapsedPercent}
-                  nextPrayerAt={getPrayerTimeline(now, locationSettings).next.at}
+                  elapsedPercent={100 - prayerTimeline.remainingPercent}
+                  desktopMinutes={compactTabletQibla ? undefined : countdownMinutes}
+                  compactMinutes={!alignLocationWithHeader ? countdownMinutes : undefined}
+                  nextPrayerAt={prayerTimeline.next.at}
+                  countdownTarget={nextCountdownTarget}
                   onGlass={homeVisualEffects}
                   expanded={prayerTimingsExpanded}
                   onToggleExpanded={() => setPrayerTimingsExpanded((value) => !value)}
-                  disclosureDisabled={locationInteractionActive}
                   compactMobile={!alignLocationWithHeader}
+                  prayerStripVariant={prayerStripVariant}
                   location={!alignLocationWithHeader ? locationControl : undefined}
                   qibla={
                     onOpenQibla ? (
                       <HomeQiblaControl
                         compact
-                        inline={compactTabletQibla}
+                        inline={compactTabletQibla && (alignLocationWithHeader || prayerStripVariant === "classic")}
                         language={language}
                         hasCoordinates={Boolean(qiblaGuidance.coordinates)}
                         active={compactQiblaActive}
@@ -901,45 +946,7 @@ export function HomeScreen({
             </div>
           )}
         </div>
-        {showHeroContent && (
-          <div className="home-layout-frame mx-auto w-full max-w-7xl px-page">
-            <div
-              id="home-prayer-timings"
-              className="home-prayer-timings"
-              data-home-motion={reduceMotion ? "reduced" : undefined}
-              data-expanded={prayerTimingsExpanded}
-              aria-hidden={!prayerTimingsExpanded}
-              {...(!prayerTimingsExpanded ? { inert: "" } : {})}
-            >
-              <div className="min-h-0 overflow-hidden">
-                <section data-testid="home-prayer-strip" aria-label={t(language, "prayerMoment.dayTitle")}>
-                  <h2 className="sr-only">{t(language, "prayerMoment.dayTitle")}</h2>
-                  <HomePrayerOverview
-                    models={prayerCardModels}
-                    language={language}
-                    dayKey={todayKey}
-                    onOpen={handlePrayerOpen}
-                    onGlass={homeVisualEffects}
-                    selectedPrayer={selectedPrayer}
-                    records={prayerTracking}
-                    morningSchedule={morningPrayerSchedule}
-                  />
-                  <div className="mt-2 flex justify-end px-1">
-                    <button
-                      type="button"
-                      className="min-h-11 rounded-xl px-3 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
-                      data-testid="home-prayer-timetable-trigger"
-                      aria-haspopup="dialog"
-                      onClick={() => setPrayerTimetableOpen(true)}
-                    >
-                      {t(language, "home.viewPrayerTimetable")}
-                    </button>
-                  </div>
-                </section>
-              </div>
-            </div>
-          </div>
-        )}
+        {!timetableAboveCountdown && prayerTimetable}
         <div
           data-testid="home-content-grid"
           className="home-layout-frame mx-auto mt-4 grid w-full max-w-7xl grid-cols-1 gap-4 lg:gap-5"
@@ -1050,6 +1057,8 @@ export function HomeScreen({
                           language={language}
                           onGlass={homeVisualEffects}
                           onOpenAyah={onOpenQuizAyah}
+                          onOpenProgress={onOpenProgress}
+                          recognizeAchievements={achievementRecognitionEnabled}
                         />
                       </Suspense>
                     </div>
@@ -1107,14 +1116,18 @@ export function HomeScreen({
             onGlass={false}
           />
 
-          <PrayerTimetableSheet
-            open={prayerTimetableOpen}
-            onClose={() => setPrayerTimetableOpen(false)}
-            date={now}
-            location={locationSettings}
-            language={language}
-            direction={direction}
-          />
+          {prayerTimetableOpen && (
+            <Suspense fallback={null}>
+              <PrayerTimetableSheet
+                open={prayerTimetableOpen}
+                onClose={() => setPrayerTimetableOpen(false)}
+                date={now}
+                location={locationSettings}
+                language={language}
+                direction={direction}
+              />
+            </Suspense>
+          )}
 
           {fridayInWindow && (
             <div className="px-page mx-auto w-full">
@@ -1228,33 +1241,6 @@ export function HomeScreen({
             else onResume("after_prayer");
           }}
         />
-      )}
-      {locationUpdate.message && (
-        <Modal
-          open
-          protectedSurface
-          showCloseButton={false}
-          title={t(language, "home.locationResult")}
-          onClose={locationUpdate.dismiss}
-          language={language}
-          direction={direction}
-          testId="home-location-result"
-          onCloseAutoFocus={(event) => {
-            event.preventDefault();
-            locationRefreshTrigger.current?.focus({ preventScroll: true });
-          }}
-          maxWidthClassName="max-w-md"
-        >
-          <SheetHeader
-            title={t(language, "home.locationResult")}
-            onClose={locationUpdate.dismiss}
-            language={language}
-            direction={direction}
-          />
-          <p role="status" className="min-h-0 overflow-y-auto p-5 text-base leading-relaxed">
-            {locationUpdate.message}
-          </p>
-        </Modal>
       )}
     </ScreenContainer>
   );

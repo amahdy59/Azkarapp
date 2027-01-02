@@ -45,7 +45,9 @@ for (const { width, language, owner } of [
     if (width === 390) {
       await expect(top).toHaveCSS("height", "60px");
       await expect(bottom).toHaveCSS("height", "60px");
-      await expect(bottom.locator(".mushaf-control-label")).toHaveText(t(language, "mushaf.railMeanings"));
+      await expect(
+        bottom.getByRole("switch", { name: t(language, "mushaf.difficultWordsInvite"), exact: true }),
+      ).toBeVisible();
     }
     for (const control of await reader.locator(".mushaf-control-band button:visible").all()) {
       expect(
@@ -100,9 +102,15 @@ for (const { width, language, owner } of [
     await expect(more).toBeFocused();
     const help = page.getByRole("tooltip");
     await expect(help).toBeVisible();
-    expect((await help.boundingBox())!.y).toBeGreaterThanOrEqual(
-      (await top.boundingBox())!.y + (await top.boundingBox())!.height + 7,
-    );
+    // Measure both edges in one frame before the transient tooltip closes.
+    await expect
+      .poll(() =>
+        help.evaluate((tooltip) => {
+          const band = document.querySelector(".mushaf-control-band--top")!;
+          return tooltip.getBoundingClientRect().top - band.getBoundingClientRect().bottom;
+        }),
+      )
+      .toBeGreaterThanOrEqual(7);
     await opener.click();
     const index = reader.getByTestId("mushaf-index-inline");
     await expect(index).toBeVisible();

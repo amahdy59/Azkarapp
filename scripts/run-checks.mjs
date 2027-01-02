@@ -15,7 +15,7 @@
 
 import { spawn } from "node:child_process";
 import os from "node:os";
-import { pruneStaleArtifacts } from "./clean-stale-artifacts.mjs";
+import { protectArtifact, pruneStaleArtifacts } from "./clean-stale-artifacts.mjs";
 import { qualityFingerprint, recordQualityPass, invalidateQualityPass } from "./quality-receipt.mjs";
 
 /**
@@ -102,6 +102,13 @@ try {
         const result = await run(stage);
         report(result);
         collected.push(result);
+        if (stage.name === "build" && result.code === 0) {
+          for (const dependent of AFTER_BUILD) {
+            const checked = await run(dependent);
+            report(checked);
+            collected.push(checked);
+          }
+        }
       }
     });
     await Promise.all(workers);
@@ -109,17 +116,12 @@ try {
   }
 
   if (toolchain.code === 0) {
+    if (!process.env.VITEST) await Promise.all([protectArtifact(buildDirectory), protectArtifact(coverageDirectory)]);
     const concurrent = await runPool(CONCURRENT, MAX_CONCURRENT_STAGES);
     results.push(...concurrent);
 
     const build = concurrent.find((result) => result.name === "build");
-    if (build?.code === 0) {
-      for (const stage of AFTER_BUILD) {
-        const result = await run(stage);
-        report(result);
-        results.push(result);
-      }
-    } else {
+    if (build?.code !== 0) {
       console.log("\n──── SKIP  bundle budget, css utilities  (the build did not produce dist/)\n");
       results.push({ name: "bundle budget", code: 1, output: "", seconds: "0.0" });
     }

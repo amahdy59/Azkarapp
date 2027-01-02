@@ -12,7 +12,7 @@ import { useTransientThemeNotice } from "../hooks/useTransientThemeNotice";
 import { trimMushafPrefetch } from "../content/mushafScheduler";
 import { progressFillStyle } from "./progressFillStyle";
 import { useCallback, useEffect, useMemo, useRef, useState, startTransition, type CSSProperties } from "react";
-import { CheckCircle2, ChevronDown } from "./icons";
+import { CheckCircle2 } from "./icons";
 import { useSwipeGestures } from "../hooks/useSwipeGestures";
 import { MUSHAF_PHONE_QUERY, PAPER_ASPECT, getNextMushafTheme, spreadStart, useMushafShell } from "./mushafShell";
 import { shouldReduceMotion, vibrateIfEnabled } from "../motionPreferences";
@@ -791,7 +791,6 @@ export function MushafImmersiveReader({
         aria-label={t(language, "mushaf.pagePosition", { position: formatNumerals(displayPage, language) })}
       >
         <bdi className="tabular-nums">{formatNumerals(displayPage, language)}</bdi>
-        <ChevronDown className="mushaf-control-chevron" size={14} aria-hidden="true" />
       </MushafChromeButton>
     ) : undefined;
 
@@ -815,6 +814,7 @@ export function MushafImmersiveReader({
   const mobileBottomRight =
     !shell.rail && !isFocusMode ? (
       <MushafChromeButton
+        appearance="pill"
         dir={direction}
         role="switch"
         aria-checked={showWordMeanings}
@@ -824,21 +824,20 @@ export function MushafImmersiveReader({
         title={t(language, "mushaf.difficultWordsInvite")}
       >
         <Translate size={20} aria-hidden="true" />
-        <span className="mushaf-control-label">{t(language, "mushaf.railMeanings")}</span>
       </MushafChromeButton>
     ) : undefined;
 
   const mobileComplete =
     !shell.rail && !isFocusMode && atEnd && onComplete ? (
       <MushafChromeButton
-        appearance={isPhone ? "icon" : "pill"}
+        appearance="pill"
         className="mushaf-complete-action"
         onClick={onComplete}
         data-testid="mushaf-immersive-return"
         aria-label={t(language, "reader.immersiveComplete")}
       >
         <CheckCircle2 size={20} aria-hidden="true" />
-        {!isPhone && <span>{t(language, "reader.immersiveComplete")}</span>}
+        <span>{t(language, "reader.immersiveComplete")}</span>
       </MushafChromeButton>
     ) : undefined;
 

@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { t } from "../i18n";
 import { achievementText } from "../i18n/achievements";
 import { formatNumerals } from "../formatting";
 import { getProgressDayKey, shiftProgressDayKey } from "../progress";
@@ -24,6 +25,7 @@ type AchievementCollectionProps = {
   direction: "ltr" | "rtl";
   achievements: ActivityAchievements;
   vocabularyMilestones: readonly QuranWordMilestone[];
+  completedWordRounds?: number;
   now: Date;
   onPractice?: () => void;
   onReview?: () => void;
@@ -292,6 +294,7 @@ export function AchievementCollection({
   direction,
   achievements,
   vocabularyMilestones,
+  completedWordRounds = 0,
   now,
   onPractice,
   onReview,
@@ -429,6 +432,19 @@ export function AchievementCollection({
           />
           <span>{achievementText(language, "recognitionPreference")}</span>
         </label>
+      )}
+      {achievementRecognitionEnabled && completedWordRounds > 0 && (
+        <article className="achievement-row" data-testid="achievement-word-explorer">
+          <div className="achievement-row-summary">
+            <img src={vocabularyArt} alt="" width={56} height={56} className="achievement-art" />
+            <div className="achievement-row-content">
+              <h3 className="achievement-row-heading">{t(language, "wordQuiz.roundBadge")}</h3>
+              <p className="achievement-row-count">
+                {t(language, "wordQuiz.roundsCompleted", { count: localizedNumber(language, completedWordRounds) })}
+              </p>
+            </div>
+          </div>
+        </article>
       )}
       {vocabularyRows.some((row) => (row.best ?? 0) > 0) && (
         <div className="achievement-rows" data-testid="quran-word-milestones">

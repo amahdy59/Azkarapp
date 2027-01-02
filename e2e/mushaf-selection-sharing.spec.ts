@@ -160,6 +160,8 @@ for (const scenario of scenarios) {
     await expect(ayahMore).toBeFocused();
     await expect(page.getByTestId("mushaf-ayah-selection")).toHaveCount(0);
     const prose = panel.locator(".quran-meaning-text");
+    await expect(prose.locator("[data-translation-verse]").first()).toHaveAttribute("lang", "en");
+    await expect(prose.locator(".tafsir-page-reference").first()).toHaveAttribute("lang", language);
     const referenceGeometry = await prose.evaluate((node) => {
       const marker = node.querySelector<HTMLElement>(".tafsir-page-reference")!;
       const body = node.querySelector<HTMLElement>(".quran-meaning-verse-text")!;

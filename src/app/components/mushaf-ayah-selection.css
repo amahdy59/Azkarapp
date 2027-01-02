@@ -25,7 +25,7 @@
 .mushaf-ayah-selection-actions {
   margin-inline-start: auto;
 }
-.mushaf-ayah-selection button {
+.mushaf-ayah-selection button:not(.mushaf-chrome-action) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -39,15 +39,15 @@
   background: var(--muted);
   font: inherit;
 }
-.mushaf-ayah-selection button:hover {
+.mushaf-ayah-selection button:not(.mushaf-chrome-action):hover {
   background: var(--accent);
   color: var(--accent-foreground);
 }
-.mushaf-ayah-selection button:focus-visible {
+.mushaf-ayah-selection button:not(.mushaf-chrome-action):focus-visible {
   outline: 3px solid var(--ring);
   outline-offset: -3px;
 }
-.mushaf-ayah-selection button svg {
+.mushaf-ayah-selection button:not(.mushaf-chrome-action) svg {
   flex-shrink: 0;
 }
 .mushaf-ayah-selection .mushaf-ayah-selection-reference {
@@ -66,35 +66,48 @@
   top: 50%;
   transform: translateY(-50%);
 }
-.mushaf-control-band--bottom[data-selection-actions="true"] {
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: space-between;
-  gap: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
+/* The share action joins the existing end group so the folio stays on its grid track. */
+.mushaf-bottom-actions {
+  align-items: center;
+  gap: 6px;
 }
-.mushaf-control-band--bottom[data-selection-actions="true"] > * {
-  flex-shrink: 0;
+.mushaf-bottom-actions .mushaf-footer-selection {
+  flex: none;
 }
-.mushaf-control-band--bottom[data-selection-actions="true"] .mushaf-control-label {
-  display: none;
+.mushaf-reader-viewer .mushaf-footer-selection .mushaf-chrome-action[data-mushaf-control] .mushaf-furniture-pill {
+  background-color: color-mix(in srgb, var(--primary) 11%, var(--mushaf-paper));
 }
-.mushaf-control-band--bottom .mushaf-ayah-selection-actions {
-  gap: 4px;
+@media (max-width: 374px) {
+  .mushaf-reader-viewer[data-phone-controls="true"] .mushaf-control-band--bottom {
+    padding-inline: 4px;
+    column-gap: 0;
+  }
+  .mushaf-bottom-actions {
+    gap: 0;
+  }
 }
-.mushaf-control-band--bottom .mushaf-ayah-selection button {
-  padding-inline: 8px;
-}
-.mushaf-control-band--bottom .mushaf-ayah-selection button[data-testid="mushaf-selection-share"] {
-  gap: 0;
-  font-size: 0;
+@container reader-tools (max-width: 12rem) {
+  /* Reserve the share slot before selection. Keep the 44px target and remove only the side padding. */
+  .mushaf-control-band--bottom [data-testid="mushaf-furniture-page-btn"],
+  .mushaf-control-band--bottom [data-testid="mushaf-furniture-page-btn"] .mushaf-furniture-pill {
+    padding-inline: 0;
+  }
+  .mushaf-reader-viewer[data-phone-controls="true"] .mushaf-control-band--bottom {
+    grid-template-columns: minmax(88px, 1fr) auto minmax(132px, 1fr);
+    column-gap: 0;
+  }
+  .mushaf-bottom-actions {
+    gap: 0;
+  }
 }
 .mushaf-selection-menu [role="menuitem"] {
   min-height: 44px;
   gap: 8px;
 }
 @media (forced-colors: active) {
+  .mushaf-reader-viewer .mushaf-footer-selection .mushaf-chrome-action[data-mushaf-control] .mushaf-furniture-pill {
+    background-color: ButtonFace;
+  }
   .mushaf-ayah-selection {
     color: CanvasText;
     background: Canvas;

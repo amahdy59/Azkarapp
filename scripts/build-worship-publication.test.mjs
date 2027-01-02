@@ -70,37 +70,37 @@ describe("comprehensive worship publication proofs", () => {
       "أَوْ مِنْ عَذَابِ النَّارِ",
     );
   });
-  it.each(["ar", "en"])(
-    "renders complete selectable %s instructions, source links, graphics and embedded artwork",
-    (lang) => {
-      const [m, d] = load();
-      for (const module of ["purification", "prayer"]) {
-        const html = renderWorshipPublication(m, d, lang, module);
-        const doc = new JSDOM(html).window.document;
-        const lessons = m.lessons.filter((l) => l.module === module);
-        expect(doc.documentElement.dir).toBe(lang === "ar" ? "rtl" : "ltr");
-        expect(doc.querySelectorAll("[data-lesson]")).toHaveLength(lessons.length);
-        expect(doc.querySelectorAll("[data-graphic]")).toHaveLength(lessons.length);
-        expect(doc.querySelectorAll("img")).toHaveLength(lessons.length + 1);
-        expect(doc.querySelectorAll("[data-visual-lesson]")).toHaveLength(lessons.length);
-        expect(doc.querySelectorAll(".concept-panel")).toHaveLength(lessons.length * 2);
-        expect(doc.querySelectorAll("[data-concrete-aid]")).toHaveLength(module === "purification" ? 1 : 5);
-        for (const image of doc.querySelectorAll("img")) {
-          expect(image.src).toMatch(/^data:image\/webp;base64,/u);
-          expect(image.alt.length).toBeGreaterThan(10);
-        }
-        expect(doc.querySelector("img").src).toMatch(/^data:image\/webp;base64,/u);
-        expect(doc.querySelector("img").alt.length).toBeGreaterThan(10);
-        expect(doc.body.textContent).not.toMatch(/undefined|\[object Object\]|TODO|placeholder/u);
-        for (const l of lessons)
-          for (const step of l.steps) expect(doc.getElementById(l.id).textContent).toContain(step.text[lang]);
-        for (const card of m.recitationCards.filter((c) => c.module === module))
-          expect(doc.querySelector(`[data-card="${card.id}"] .sacred`).textContent).toBe(card.arabic);
-        for (const link of doc.querySelectorAll('a[href^="#"]'))
-          expect(doc.getElementById(link.hash.slice(1))).not.toBeNull();
-      }
-    },
-  );
+  it.each([
+    ["ar", "purification"],
+    ["ar", "prayer"],
+    ["en", "purification"],
+    ["en", "prayer"],
+  ])("renders complete selectable %s %s instructions, source links, graphics and embedded artwork", (lang, module) => {
+    const [m, d] = load();
+    const html = renderWorshipPublication(m, d, lang, module);
+    const doc = new JSDOM(html).window.document;
+    const lessons = m.lessons.filter((l) => l.module === module);
+    expect(doc.documentElement.dir).toBe(lang === "ar" ? "rtl" : "ltr");
+    expect(doc.querySelectorAll("[data-lesson]")).toHaveLength(lessons.length);
+    expect(doc.querySelectorAll("[data-graphic]")).toHaveLength(lessons.length);
+    expect(doc.querySelectorAll("img")).toHaveLength(lessons.length + 1);
+    expect(doc.querySelectorAll("[data-visual-lesson]")).toHaveLength(lessons.length);
+    expect(doc.querySelectorAll(".concept-panel")).toHaveLength(lessons.length * 2);
+    expect(doc.querySelectorAll("[data-concrete-aid]")).toHaveLength(module === "purification" ? 1 : 5);
+    for (const image of doc.querySelectorAll("img")) {
+      expect(image.getAttribute("src")).toMatch(/^data:image\/webp;base64,/u);
+      expect(image.alt.length).toBeGreaterThan(10);
+    }
+    expect(doc.querySelector("img").getAttribute("src")).toMatch(/^data:image\/webp;base64,/u);
+    expect(doc.querySelector("img").alt.length).toBeGreaterThan(10);
+    expect(doc.body.textContent).not.toMatch(/undefined|\[object Object\]|TODO|placeholder/u);
+    for (const l of lessons)
+      for (const step of l.steps) expect(doc.getElementById(l.id).textContent).toContain(step.text[lang]);
+    for (const card of m.recitationCards.filter((c) => c.module === module))
+      expect(doc.querySelector(`[data-card="${card.id}"] .sacred`).textContent).toBe(card.arabic);
+    for (const link of doc.querySelectorAll('a[href^="#"]'))
+      expect(doc.getElementById(link.hash.slice(1))).not.toBeNull();
+  });
   it("binds each visual explanation to its unchanged lesson and exact instruction sources", () => {
     const [m] = load();
     const v = loadLessonVisuals(m);

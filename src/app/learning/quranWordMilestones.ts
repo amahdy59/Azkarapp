@@ -1,4 +1,5 @@
 import { isProgressDayKey, streaksOverDays } from "../progress";
+import { QURAN_WORD_DAILY_QUESTION_COUNT } from "../content/quranWordQuiz";
 import { quranWordQuizDay } from "../content/quranWordQuizDay";
 import {
   projectQuranWordReviews,
@@ -62,4 +63,24 @@ export function deriveQuranWordMilestones(
     track("practice", streak.current, streak.longest, PRACTICE_TIERS),
     track("recall", recalled, recalled, RECALL_TIERS),
   ];
+}
+
+/** Counts finished rounds from saved vocabulary practice only. Each local day can earn one. */
+export function countCompletedQuranWordRounds(practice: readonly QuranWordReviewExposure[], now: Date) {
+  const today = quranWordQuizDay(now);
+  const days = new Map<string, Set<string>>();
+  for (const { day, wordId, answeredAt } of practice) {
+    if (
+      !isProgressDayKey(day) ||
+      day > today ||
+      !Number.isFinite(answeredAt) ||
+      answeredAt < 0 ||
+      answeredAt > now.getTime()
+    )
+      continue;
+    const words = days.get(day) ?? new Set<string>();
+    words.add(wordId);
+    days.set(day, words);
+  }
+  return [...days.values()].filter((words) => words.size >= QURAN_WORD_DAILY_QUESTION_COUNT).length;
 }

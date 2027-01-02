@@ -88,6 +88,7 @@ describe("Mushaf study reading presentation", () => {
       await user.keyboard("{Escape}");
       expect(screen.queryByRole("menu")).not.toBeInTheDocument();
       expect(trigger).toHaveFocus();
+      expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
     }
     expect(p.onClose).not.toHaveBeenCalled();
   });

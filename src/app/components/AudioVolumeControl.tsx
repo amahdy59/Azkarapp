@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { usePopoverOutsideDismiss } from "../hooks/usePopoverOutsideDismiss";
 import { useSafeAreaCollisionPadding } from "../hooks/useSafeAreaCollisionPadding";
 import * as Popover from "@radix-ui/react-popover";
@@ -23,6 +23,25 @@ export function AudioVolumeControl({
   const trigger = useRef<HTMLButtonElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const recoverFocus = usePopoverOutsideDismiss(open, () => setOpen(false), trigger, content);
+  useLayoutEffect(() => {
+    if (!open) return;
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      const target = event.target;
+      if (
+        event.key !== "Escape" ||
+        !(target instanceof Node) ||
+        (!trigger.current?.contains(target) && !content.current?.contains(target))
+      )
+        return;
+      // Handle Escape as soon as the volume control opens, before the
+      // dismissable layer or a parent audio surface can claim the event.
+      event.preventDefault();
+      event.stopPropagation();
+      setOpen(false);
+    };
+    window.addEventListener("keydown", dismissOnEscape, true);
+    return () => window.removeEventListener("keydown", dismissOnEscape, true);
+  }, [open]);
   const isIOS =
     typeof navigator !== "undefined" &&
     (/iPad|iPhone|iPod/.test(navigator.userAgent) ||

@@ -283,6 +283,7 @@ for (const language of ["ar", "en"] as const) {
     await expect(control).toHaveAttribute("data-qibla-state", "uncertain");
     await expect(control).toContainText(t(language, "qibla.homeCalibrateShort"));
     await expect(control.getByTestId("home-qibla-mini-needle")).toHaveCount(0);
+    await expect(control.getByTestId("home-qibla-kaaba-mark")).toBeVisible();
     await captureMini(page, `${language}-calibrate`);
     await expect(control).toHaveAccessibleName(new RegExp(t(language, "qibla.homeUncertain")));
     if (language === "ar") {
@@ -296,6 +297,7 @@ for (const language of ["ar", "en"] as const) {
     await page.clock.fastForward(5100);
     await expect(control).toHaveAttribute("data-qibla-state", "uncertain");
     await expect(control.getByTestId("home-qibla-mini-needle")).toHaveCount(0);
+    await expect(control.getByTestId("home-qibla-kaaba-mark")).toBeVisible();
     await captureMini(page, `${language}-stale`);
 
     // Document hidden clears guidance cleanly and requires fresh valid reading on resume.

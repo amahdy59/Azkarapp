@@ -195,7 +195,11 @@ for (const language of ["ar", "en"] as const) {
     test(`timetable icons and supporting times reflow ${language}/${width} @cross-browser`, async ({ page }, info) => {
       await page.setViewportSize({ width, height: 900 });
       await openHome(page, language);
-      const opener = page.getByTestId("home-prayer-timetable-trigger");
+      const opener = page
+        .locator(
+          '[data-testid="home-prayer-timetable-top-trigger"]:visible, [data-testid="home-prayer-timetable-trigger"]:visible',
+        )
+        .first();
       await opener.click();
       const dialog = page.getByTestId("prayer-timetable-sheet");
       await expect(dialog).toBeVisible();

@@ -40,8 +40,10 @@ function revealListeningTarget(root: HTMLElement | null, target: HTMLElement | n
   if (!viewport || !target) return;
   const view = viewport.getBoundingClientRect();
   const bounds = target.getBoundingClientRect();
-  const visibleTop = view.top;
-  if (alignOpening || bounds.top < visibleTop || bounds.bottom > view.bottom) {
+  const padding = getComputedStyle(viewport);
+  const visibleTop = view.top + (parseFloat(padding.scrollPaddingTop) || 0);
+  const visibleBottom = view.bottom - (parseFloat(padding.scrollPaddingBottom) || 0);
+  if (alignOpening || bounds.top < visibleTop || bounds.bottom > visibleBottom) {
     viewport.scrollTo?.({
       top: Math.max(0, viewport.scrollTop + bounds.top - visibleTop - 8),
       behavior: "instant",
@@ -55,6 +57,7 @@ export function PagedQuranListeningReader({
   currentTime,
   language,
   playing = false,
+  chromeHidden = false,
   readTime,
   theme = "light",
   textScale = "medium",
@@ -72,6 +75,7 @@ export function PagedQuranListeningReader({
   currentTime: number;
   language: AppLanguage;
   playing?: boolean;
+  chromeHidden?: boolean;
   readTime?: () => number;
   theme?: MushafPageTheme;
   textScale?: MushafTextScale;
@@ -185,6 +189,7 @@ export function PagedQuranListeningReader({
     };
   }, [
     follow,
+    chromeHidden,
     result,
     inCueGap,
     cue.verseKey,

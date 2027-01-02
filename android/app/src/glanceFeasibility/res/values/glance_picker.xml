@@ -12,4 +12,6 @@
     <string name="glance_picker_adhkar_description">See your daily worship progress and continue a routine.</string>
     <string name="glance_picker_quran">Continue Quran</string>
     <string name="glance_picker_quran_description">Return to your saved reading place and daily goal.</string>
+    <string name="glance_timetable_description">See all five prayers, sunrise, Duha and the last third of the night.</string>
+    <string name="glance_timetable_resize">Enlarge for all times, or open the app</string>
 </resources>

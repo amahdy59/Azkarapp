@@ -38,9 +38,7 @@ for (const profile of [
       }, profile);
     });
 
-    test("matching compact Library and Progress controls and structured path @cross-browser", async ({
-      page,
-    }, info) => {
+    test("matching compact Library and Progress controls @cross-browser", async ({ page }, info) => {
       await page.goto("/#/azkar");
       await page.getByTestId("library-section-collections").waitFor();
       await page.locator("html").evaluate((node, scale) => {
@@ -94,7 +92,13 @@ for (const profile of [
       await expect(overview).toHaveAttribute("aria-selected", "true");
       expect((await new AxeBuilder({ page }).include(".progress-screen").analyze()).violations).toEqual([]);
       await page.screenshot({ path: info.outputPath("progress.png") });
+    });
+
+    test("structured daily path and navigation to Progress @cross-browser", async ({ page }, info) => {
       await page.goto("/#/home");
+      await page.locator("html").evaluate((node, scale) => {
+        node.style.fontSize = `${scale * 100}%`;
+      }, profile.scale);
       await page
         .getByTestId(profile.width < 600 ? "home-header-routine-summary-mobile" : "home-header-routine-summary")
         .click();

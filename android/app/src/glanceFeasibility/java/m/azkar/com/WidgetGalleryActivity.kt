@@ -54,6 +54,7 @@ class WidgetGalleryActivity : Activity() {
 
     private val entries = listOf(
         WidgetEntry(ConfigurableGlance.PRAYER, Category.PRAYERS, R.string.glance_picker_prayer, R.string.glance_picker_prayer_description, "4×2"),
+        WidgetEntry(ConfigurableGlance.TIMETABLE, Category.PRAYERS, R.string.widget_prayer_timetable, R.string.glance_timetable_description, "4×3"),
         WidgetEntry(ConfigurableGlance.STRIP, Category.PRAYERS, R.string.glance_picker_strip, R.string.glance_picker_strip_description, "4×1"),
         WidgetEntry(ConfigurableGlance.COUNTDOWN, Category.PRAYERS, R.string.glance_picker_countdown, R.string.glance_picker_countdown_description, "2×2"),
         WidgetEntry(ConfigurableGlance.MORNING, Category.PRAYERS, R.string.glance_picker_morning, R.string.glance_picker_morning_description, "4×2"),

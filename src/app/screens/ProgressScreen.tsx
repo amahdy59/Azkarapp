@@ -32,7 +32,7 @@ import { useNow } from "../hooks/useNow";
 import { FridayProgressStats } from "../components/FridayProgressStats";
 import { readQuranWordReviewExposures } from "../learning/quranWordQuizStore";
 import { readQuranWordReviewHistory, subscribeQuranWordReviews } from "../learning/quranWordReviewStore";
-import { deriveQuranWordMilestones } from "../learning/quranWordMilestones";
+import { countCompletedQuranWordRounds, deriveQuranWordMilestones } from "../learning/quranWordMilestones";
 import { AchievementCollection } from "../components/AchievementCollection";
 import type { ProgressAchievementId } from "../routing";
 import { deriveActivityAchievements } from "../achievements/achievementSelectors";
@@ -126,6 +126,10 @@ export function ProgressScreen({
     refresh();
     return unsubscribe;
   }, []);
+  const completedWordRounds = useMemo(
+    () => countCompletedQuranWordRounds(vocabularyHistory.practice, clock),
+    [vocabularyHistory, clock],
+  );
   const vocabularyMilestones = useMemo(
     () =>
       deriveQuranWordMilestones(
@@ -489,6 +493,7 @@ export function ProgressScreen({
             direction={direction}
             achievements={activityAchievements}
             vocabularyMilestones={vocabularyMilestones}
+            completedWordRounds={completedWordRounds}
             now={now}
             onPractice={onOpenHome}
             onReview={onOpenLearn}

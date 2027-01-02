@@ -76,15 +76,16 @@ describe("ReferenceCard", () => {
     const link = screen.getByRole("link", { name: /Sahih Muslim 408/i });
     expect(link).toHaveAttribute("href", "https://sunnah.com/muslim:408");
     expect(link).toHaveAttribute("target", "_blank");
-    expect(link).toHaveAttribute("rel", "noreferrer");
-    expect(link).toHaveClass("min-h-11", "text-label", "font-black", "text-primary");
+    expect(link).toHaveAccessibleDescription("Opens in a new tab");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(link).toHaveClass("min-h-[44px]", "text-xs", "rounded-full");
   });
 
   it("renders plain source text when no sourceUrl is provided", () => {
     render(
       <ReferenceCard
         body="Text"
-        sourceText="Muslim 4/2088"
+        sourceText="[Muslim 4/2088]"
         sourceTestId="source-plain"
         sourceHeadingId="src-heading"
         language="ar"
@@ -94,7 +95,8 @@ describe("ReferenceCard", () => {
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
     const source = screen.getByTestId("source-plain");
     expect(source).toHaveTextContent("Muslim 4/2088");
-    expect(source).toHaveClass("text-label", "font-black", "text-primary");
+    expect(source.textContent).toBe("Muslim 4/2088");
+    expect(source).toHaveClass("text-xs", "rounded-full");
 
     const srHeading = document.getElementById("src-heading");
     expect(srHeading).toHaveClass("sr-only");

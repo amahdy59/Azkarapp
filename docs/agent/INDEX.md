@@ -1,4 +1,18 @@
+[Integrated local UX and verification report](reports/INTEGRATED_UX_LOCAL_REPORT.md)
+
+Phase 2 is locally verified. Publication remains held until all roadmap phases and tests are complete. See the [Phase 2 report](reports/RESPONSIVE_FOUNDATIONS_2026_12_31_REPORT.md) and [phase ledger](phases/MASTER_UX_TAJWEED_RELEASE_PLAN_2026_12_31.md).
+
+[Active responsive foundations phase](phases/RESPONSIVE_FOUNDATIONS_2026_12_31.md) · [Consolidated master plan](phases/MASTER_UX_TAJWEED_RELEASE_PLAN_2026_12_31.md)
+
 # Agent working index
+
+## Final local UX and widget review — 1 January 2027
+
+The [current local readiness report](reports/FINAL_LOCAL_UX_WIDGET_REVIEW_2027_01_01_REPORT.md) records the working-tree review, reversible prayer strip, dated Glance widget fixes, quality-gate results and outstanding Android/iOS device acceptance. No push or publication is included.
+
+## Owner-requested master plan — 31 December 2026
+
+The [responsive UX, Tajweed, and release master plan](phases/MASTER_UX_TAJWEED_RELEASE_PLAN_2026_12_31.md) consolidates the current screenshots, prayer-strip rollback path, Masbaha and immersive audio proposals, Tajweed audit scope, and release-efficiency recommendations. Its [visual direction boards](evidence/master-plan-visuals-2026-12-31/README.md) are concept references only. [Phase 0 prayer-strip evidence](evidence/prayer-strip-phase0-2026-12-31/README.md) and the [Phase 0 report](reports/PRAYER_STRIP_PHASE0_SCAFFOLD_2026_12_31_REPORT.md) record the preserved classic default and refined scaffold.
 
 ## Isolated Learning reader completion — 29 December 2026
 
@@ -25,6 +39,8 @@ The owner-requested [Phase 2B vocabulary slice](phases/VOCABULARY_MILESTONES_202
 [Phase 8H](phases/GLANCE_VISUAL_REGRESSION_2026_12_21.md) adds a repeatable Android widget screenshot and geometry matrix. See the [phase report](reports/ANDROID_GLANCE_VISUAL_REGRESSION_2026_12_21_REPORT.md) and [gallery](evidence/glance-8h/reference/index.html).
 
 [Widget visual consistency review](reports/ANDROID_GLANCE_WIDGET_CONSISTENCY_2026_12_28_REPORT.md) records the shared progress-spacing and inset-alignment pass across all six Glance families.
+
+[Standalone prayer timetable and widget sizing](reports/ANDROID_GLANCE_STANDALONE_TIMETABLE_2027_01_01_REPORT.md) records the new picker and Hub entry and the remaining launcher checks.
 
 ## Glance widget picker preview — 21 December 2026
 

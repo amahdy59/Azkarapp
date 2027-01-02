@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { AudioController } from "../audio/AudioProvider";
-import type { QuranTimingAnnotation } from "../audio/quranTimings";
+import { findQuranWordTiming, type QuranTimingAnnotation } from "../audio/quranTimings";
 import type { MushafWordToken } from "../components/MushafPageViewer";
 import { findPageRuleOccurrences, type TajweedPageWordInfo } from "../content/tajweedRuleGuide";
 import type {
@@ -23,7 +23,7 @@ export interface MushafTajweedViewerConfig {
   activeOccurrenceKey: string | null;
   studyMap: ReadonlyMap<string, ResolvedWordStudy>;
   onHighlightSimilar: (groupIds: TajweedRuleGroupId[], wordKey: string) => void;
-  canPlayWordAudio: (verseKey: string) => boolean;
+  canPlayWordAudio: (verseKey: string, position: number) => boolean;
   onPlayWordAudio: (verseKey: string, position: number) => void;
 }
 
@@ -62,6 +62,9 @@ export function useMushafTajweedSession({
   const [guideOpen, setGuideOpen] = useState(false);
   const [occurrenceIndex, setOccurrenceIndex] = useState(0);
   const [pendingSelectKey, setPendingSelectKey] = useState<string | null>(null);
+  const [wordClipVersion, setWordClipVersion] = useState(0);
+  const wordClipRef = useRef<{ surah: number; start: number; end: number } | null>(null);
+  const wordClipEntryRef = useRef<string | null>(null);
 
   const occurrences = useMemo(
     () => (tajweedEnabled ? findPageRuleOccurrences(visiblePageWords, prefs.focusedRules) : []),
@@ -101,13 +104,58 @@ export function useMushafTajweedSession({
     const verse = playbackTiming?.verses.find((v) => v.verseKey === verseKey);
     if (!verse) return null;
     if (position !== undefined) {
-      const hit =
-        playbackTiming?.wordOccurrences?.find((w) => w.verseKey === verseKey && w.position === position) ??
-        verse.words?.find((w) => w.position === position);
+      const hit = findQuranWordTiming(playbackTiming, verseKey, position);
       if (hit) return hit.startMs / 1000;
+      return null;
     }
     return verse.startMs / 1000;
   };
+
+  useEffect(() => {
+    const clip = wordClipRef.current;
+    const currentEntry = audioController?.currentEntry;
+    if (!clip || !audioController || !currentEntry) return;
+    if (currentEntry.quranRange?.surah !== clip.surah) {
+      if (wordClipEntryRef.current) {
+        wordClipRef.current = null;
+        wordClipEntryRef.current = null;
+      }
+      return;
+    }
+    if (wordClipEntryRef.current && wordClipEntryRef.current !== currentEntry.entryId) {
+      wordClipRef.current = null;
+      wordClipEntryRef.current = null;
+      return;
+    }
+    if (!wordClipEntryRef.current) {
+      wordClipEntryRef.current = currentEntry.entryId;
+      audioController.seek(clip.start);
+      if (audioController.state.status !== "playing") audioController.play();
+    }
+    const interval = window.setInterval(() => {
+      const activeClip = wordClipRef.current;
+      if (!activeClip || wordClipEntryRef.current !== currentEntry.entryId) return;
+      const currentTime = audioController.getPlaybackTime?.();
+      if (currentTime !== undefined && currentTime >= activeClip.end) {
+        audioController.pause();
+        wordClipRef.current = null;
+        wordClipEntryRef.current = null;
+      }
+    }, 80);
+    return () => window.clearInterval(interval);
+  }, [
+    audioController,
+    audioController?.currentEntry?.entryId,
+    audioController?.currentEntry?.quranRange?.surah,
+    wordClipVersion,
+  ]);
+
+  useEffect(() => {
+    return () => {
+      wordClipRef.current = null;
+      wordClipEntryRef.current = null;
+    };
+  }, []);
 
   const canPlayVerseAudio = (surah: number, vk: string) =>
     Boolean(
@@ -115,8 +163,41 @@ export function useMushafTajweedSession({
       (findTimingOffset(vk) !== null || (audioController.buildMushafSurahPlan && surah >= 1 && surah <= 114)),
     );
 
+  const canPlayWordAudio = (vk: string, position: number) =>
+    Boolean(audioController && findTimingOffset(vk, position) !== null);
+
   const playVerseOrWord = async (surah: number, vk: string, pos?: number) => {
     if (!audioController) return;
+    if (pos !== undefined) {
+      const timing = findQuranWordTiming(playbackTiming, vk, pos);
+      if (!timing) return;
+      wordClipRef.current = {
+        surah,
+        start: timing.startMs / 1000,
+        end: timing.endMs / 1000,
+      };
+      wordClipEntryRef.current = null;
+      setWordClipVersion((version) => version + 1);
+      if (audioController.currentEntry?.quranRange?.surah === surah) {
+        audioController.seek(timing.startMs / 1000);
+        wordClipEntryRef.current = audioController.currentEntry.entryId;
+        if (audioController.state.status !== "playing") audioController.play();
+      } else if (audioController.buildMushafSurahPlan) {
+        try {
+          audioController.startPlan(await audioController.buildMushafSurahPlan(surah), { autoPlay: true });
+        } catch {
+          wordClipRef.current = null;
+          wordClipEntryRef.current = null;
+          /* Offline or unavailable surah audio plan. */
+        }
+      }
+      return;
+    }
+    if (wordClipRef.current || wordClipEntryRef.current) {
+      wordClipRef.current = null;
+      wordClipEntryRef.current = null;
+      setWordClipVersion((version) => version + 1);
+    }
     const offset = findTimingOffset(vk, pos);
     if (audioController.currentEntry?.quranRange?.surah === surah && offset !== null) {
       audioController.seek(offset);
@@ -148,7 +229,7 @@ export function useMushafTajweedSession({
       setPendingSelectKey(same ? null : wordKey);
       setPrefs({ ...prefs, enabled: true, focusedRules: same ? [] : [...groupIds].sort((a, b) => a - b) });
     },
-    canPlayWordAudio: (vk) => canPlayVerseAudio(Number(vk.split(":")[0]), vk),
+    canPlayWordAudio,
     onPlayWordAudio: (vk, pos) => void playVerseOrWord(Number(vk.split(":")[0]), vk, pos),
   };
 

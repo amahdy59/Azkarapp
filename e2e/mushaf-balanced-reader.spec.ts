@@ -56,8 +56,12 @@ for (const scenario of [
     }
     if (scenario.width < 1024 && !("focusMode" in scenario)) {
       const back = reader.getByTestId("mushaf-corner-top-right").getByRole("button");
-      expect((await back.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-      const bounds = (await back.boundingBox())!;
+      // Read sizes directly to avoid Firefox subtracting rounded viewport coordinates.
+      const bounds = await back.evaluate((button) => {
+        const { width, height } = button.getBoundingClientRect();
+        return { width, height };
+      });
+      expect(bounds.height).toBeGreaterThanOrEqual(44);
       expect(bounds.width).toBeGreaterThanOrEqual(44);
       await expect(back).toHaveCSS("border-radius", "14px");
     }

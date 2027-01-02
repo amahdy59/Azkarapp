@@ -27,6 +27,7 @@ import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.fillMaxSize
+import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.width
@@ -42,7 +43,7 @@ import m.azkar.com.widget.ui.WidgetTheme
 import m.azkar.com.widget.ui.WidgetTypography
 import org.json.JSONObject
 
-enum class GlanceFamily { STRIP, COUNTDOWN, MORNING, ADHKAR, QURAN }
+enum class GlanceFamily { STRIP, COUNTDOWN, MORNING, ADHKAR, QURAN, TIMETABLE }
 
 object FamilySizes {
     val strip = setOf(DpSize(300.dp, 92.dp), DpSize(344.dp, 108.dp))
@@ -56,6 +57,7 @@ object FamilySizes {
         GlanceFamily.MORNING -> morning
         GlanceFamily.ADHKAR -> adhkar
         GlanceFamily.QURAN -> quran
+        GlanceFamily.TIMETABLE -> setOf(TimetableSize.standard, TimetableSize.expanded)
     }
 }
 
@@ -74,7 +76,7 @@ abstract class FamilyWidget(private val family: GlanceFamily) : GlanceAppWidget(
             val settings = remember(revision) { GlanceInstanceSettings.read(context, widgetId) }
             val language = settings.languageFor(plan.optString("language", "en"))
             val local = WidgetAppearance.localized(context, language)
-            val state = GlancePrayerData.presentation(local, plan, now, language)
+            val state = GlancePrayerData.presentation(local, plan, now, language, settings.dateFormat)
             val mode = GlanceInstanceSettings.theme(context, widgetId, plan, settings)
             val theme = WidgetTheme.forMode(mode, context)
             val size = LocalSize.current
@@ -86,6 +88,7 @@ abstract class FamilyWidget(private val family: GlanceFamily) : GlanceAppWidget(
                 FamilyContent(
                     family, local, theme, state, plan, now, language, mirrored, widgetId, size,
                     minimal = settings.minimal, showSettingsButton = settings.showSettingsButton,
+                    dateFormat = settings.dateFormat,
                 )
             }
         }
@@ -106,14 +109,17 @@ fun FamilyContent(
     size: DpSize,
     minimal: Boolean = false,
     showSettingsButton: Boolean = true,
+    dateFormat: String = "weekday-date",
 ) {
     when (family) {
         GlanceFamily.STRIP -> if (state == null) FamilyUnavailable(context, theme, widgetId, size) else
             PrayerStripWidget(context, theme, state, mirrored, widgetId, size, minimal, showSettingsButton)
         GlanceFamily.COUNTDOWN -> if (state == null) FamilyUnavailable(context, theme, widgetId, size) else
             CountdownWidget(context, theme, state, now, language, mirrored, widgetId, size, minimal, showSettingsButton)
-        GlanceFamily.MORNING -> MorningWidget(context, theme, plan, now, language, mirrored, widgetId, size, minimal, showSettingsButton)
+        GlanceFamily.MORNING -> MorningWidget(context, theme, plan, now, language, mirrored, widgetId, size, minimal, showSettingsButton, dateFormat)
         GlanceFamily.ADHKAR -> AdhkarWidget(context, theme, plan, now, language, mirrored, widgetId, size, minimal, showSettingsButton)
+        GlanceFamily.TIMETABLE -> if (state == null) FamilyUnavailable(context, theme, widgetId, size, hugContent = true) else
+            TimetableContent(context, theme, state, mirrored, widgetId, size, showSettingsButton)
         GlanceFamily.QURAN -> QuranWirdWidget(context, theme, plan, now, language, mirrored, widgetId, size, minimal, showSettingsButton)
     }
 }
@@ -131,6 +137,7 @@ fun FamilySpecimen(
     mirrored: Boolean,
     widgetId: Int,
     variant: String,
+    dateFormat: String = "weekday-date",
 ) {
     val size = when (family) {
         GlanceFamily.STRIP -> if (variant == "compact") DpSize(300.dp, 92.dp) else DpSize(344.dp, 108.dp)
@@ -141,18 +148,19 @@ fun FamilySpecimen(
             "compact" -> DpSize(168.dp, 168.dp)
             else -> DpSize(300.dp, 168.dp)
         }
+        GlanceFamily.TIMETABLE -> if (variant == "expanded") TimetableSize.expanded else TimetableSize.standard
         GlanceFamily.QURAN -> if (variant == "compact") DpSize(300.dp, 168.dp) else DpSize(344.dp, 202.dp)
     }
     Box(GlanceModifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Box(GlanceModifier.width(size.width).height(size.height)) {
-            FamilyContent(family, context, theme, state, plan, now, language, mirrored, widgetId, size)
+            FamilyContent(family, context, theme, state, plan, now, language, mirrored, widgetId, size, dateFormat = dateFormat)
         }
     }
 }
 
 suspend fun updatePreviewWidgets(context: Context, prayerOnly: Boolean = false) {
     val manager = android.appwidget.AppWidgetManager.getInstance(context)
-    val kinds = if (prayerOnly) ConfigurableGlance.entries.take(4) else ConfigurableGlance.entries
+    val kinds = ConfigurableGlance.entries.filter { !prayerOnly || it.usesPrayerTimes }
     for (kind in kinds) {
         for (id in manager.getAppWidgetIds(android.content.ComponentName(context, kind.receiver))) {
             GlanceInstanceSettings.refresh(context, kind, id)
@@ -227,9 +235,11 @@ fun FamilySurface(
     mirrored: Boolean = false,
     topAligned: Boolean = false,
     centerContent: Boolean = false,
+    hugContent: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val base = GlanceModifier.fillMaxSize().appWidgetBackground().background(theme.color(context, theme.surface))
+    val bounds = if (hugContent) GlanceModifier.fillMaxWidth() else GlanceModifier.fillMaxSize()
+    val base = bounds.appWidgetBackground().background(theme.color(context, theme.surface))
     val rounded = if (android.os.Build.VERSION.SDK_INT >= 31)
         base.cornerRadius(android.R.dimen.system_app_widget_background_radius)
     else base.cornerRadius(WidgetDimensions.cardRadius)
@@ -244,9 +254,16 @@ fun FamilySurface(
 }
 
 @Composable
-fun FamilyUnavailable(context: Context, theme: WidgetTheme, widgetId: Int = 0, size: DpSize = LocalSize.current) {
+fun FamilyUnavailable(
+    context: Context,
+    theme: WidgetTheme,
+    widgetId: Int = 0,
+    size: DpSize = LocalSize.current,
+    hugContent: Boolean = false,
+) {
     val compact = size.width < 200.dp && context.resources.configuration.fontScale >= 1.5f
-    FamilySurface(context, theme, context.getString(R.string.widget_prayer_refresh), familyAction(context, widgetId, "#/home")) {
+    FamilySurface(context, theme, context.getString(R.string.widget_prayer_refresh),
+        familyAction(context, widgetId, "#/home"), hugContent = hugContent) {
         GlanceIbmText(
             context,
             context.getString(if (compact) R.string.glance_prayer_recovery_short else R.string.widget_prayer_refresh),

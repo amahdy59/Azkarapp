@@ -69,7 +69,7 @@ class GlancePrayerRefreshReceiver : BroadcastReceiver() {
             } else emptyList()
             val futureExpiries = expiries.filter { it > now && it - now <= 27 * 3_600_000L }
             val schedule = PrayerRefreshPolicy.next(timetable, now, true, futureExpiries,
-                placed.any { it != ConfigurableGlance.ADHKAR && it != ConfigurableGlance.QURAN })
+                placed.any { it.usesPrayerTimes })
             // Fixture time is virtual. Convert its deadlines to wall clock for the emulator.
             if (schedule.boundary == null) alarms.cancel(boundary)
             else alarms.set(AlarmManager.RTC, realNow + (schedule.boundary - now), boundary)

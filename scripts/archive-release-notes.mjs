@@ -9,7 +9,8 @@ const updated = [current, ...history.filter((entry) => entry.release !== current
 writeFileSync(file, JSON.stringify(updated, null, 2) + "\n");
 writeFileSync(
   "src/app/release-history.bin",
-  gzipSync(JSON.stringify(packReleaseHistory(updated)), { level: 9, memLevel: 9 }),
+  // Seven gives this archive smaller deflate blocks without changing its contents.
+  gzipSync(JSON.stringify(packReleaseHistory(updated)), { level: 9, memLevel: 7 }),
 );
 console.log(
   `Archived release ${current.release}; ${history.length + (history.some((entry) => entry.release === current.release) ? 0 : 1)} releases retained.`,

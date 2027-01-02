@@ -1,3 +1,4 @@
+import { expectPrayerGlass } from "./helpers/prayer-material";
 import { assertPrayerOverview } from "./helpers/home-overview";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
@@ -28,9 +29,9 @@ for (const language of ["ar", "en"] as const) {
       const row = page.getByTestId("home-all-prayers-row");
       const current = row.locator('[data-prayer-state="current"]');
       const next = row.locator('[data-prayer-state="next"]');
-      if (width < 768) await expect(row).toHaveCSS("backdrop-filter", "blur(22px) saturate(1.35)");
+      await expect(row).toHaveCSS("backdrop-filter", "none");
       for (const card of [current, next]) {
-        await expect(card).toHaveCSS("backdrop-filter", width < 768 ? "none" : "blur(22px) saturate(1.35)");
+        await expectPrayerGlass(card);
         await expect
           .poll(() =>
             card.evaluate((n) => {
@@ -56,8 +57,7 @@ for (const language of ["ar", "en"] as const) {
       await page.evaluate(() => document.fonts.ready);
       const sizes = await assertPrayerOverview(page);
       expect(Math.max(...sizes.map((s) => s.height))).toBeLessThanOrEqual(width >= 768 ? 176 : 180);
-      for (const card of await row.locator("article").all())
-        await expect(card).toHaveCSS("backdrop-filter", width < 768 ? "none" : "blur(22px) saturate(1.35)");
+      for (const card of await row.locator("article").all()) await expectPrayerGlass(card);
       if (width === 1440) {
         const grid = (await page.getByTestId("home-context-grid").boundingBox())!;
         const summary = (await row.boundingBox())!;

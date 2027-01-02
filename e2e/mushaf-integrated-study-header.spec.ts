@@ -108,9 +108,16 @@ for (const scenario of scenarios) {
     const menu = page.getByRole("menu");
     await expect(menu).toHaveAttribute("data-dropdown-surface", "");
     await expect(menu).toHaveCSS("background-image", "none");
+    await page.mouse.move(0, 0);
     await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
     await expect(options).toBeFocused();
     const tooltip = page.getByRole("tooltip");
+    // Restoring menu-trigger focus must not cover the selected reading resource.
+    await expect(tooltip).toBeHidden();
+    // Explicit focus still exposes help and preserves its placement contract.
+    await options.evaluate((node) => node.blur());
+    await options.focus();
     await expect(tooltip).toBeVisible();
     expect((await tooltip.boundingBox())!.y).toBeGreaterThanOrEqual(
       (await header.boundingBox())!.y + (await header.boundingBox())!.height,

@@ -4,15 +4,15 @@ import { HomeQiblaControl } from "./HomeQiblaControl";
 
 describe("HomeQiblaControl", () => {
   it.each([
-    ["permissionRequired", "permissionRequired"],
+    ["permissionRequired", "kaaba"],
     ["waiting", "waiting"],
-    ["poor", "calibrate"],
-    ["stale", "calibrate"],
+    ["poor", "kaaba"],
+    ["stale", "kaaba"],
     ["paused", "paused"],
-    ["denied", "unavailable"],
-    ["unsupported", "unavailable"],
-    ["referenceUnavailable", "unavailable"],
-  ] as const)("shows a non-directional dial for %s", (status, symbol) => {
+    ["denied", "kaaba"],
+    ["unsupported", "kaaba"],
+    ["referenceUnavailable", "kaaba"],
+  ] as const)("shows a non-directional symbol for %s", (status, symbol) => {
     render(
       <HomeQiblaControl
         compact
@@ -28,9 +28,14 @@ describe("HomeQiblaControl", () => {
         onOpenFullQibla={vi.fn()}
       />,
     );
-    expect(screen.getByTestId("home-qibla-mini-dial")).toHaveAttribute("data-dial-state", symbol);
+    if (symbol === "kaaba") {
+      expect(screen.getByTestId("home-qibla-kaaba-mark")).toBeInTheDocument();
+      expect(screen.queryByTestId("home-qibla-state-symbol")).toBeNull();
+    } else {
+      expect(screen.getByTestId("home-qibla-mini-dial")).toHaveAttribute("data-dial-state", symbol);
+      expect(screen.getByTestId("home-qibla-state-symbol")).toBeInTheDocument();
+    }
     expect(screen.queryByTestId("home-qibla-mini-needle")).toBeNull();
-    expect(screen.getByTestId("home-qibla-state-symbol")).toBeInTheDocument();
   });
 
   it("keeps the phone compass dial uncluttered in guidance states and surfaces help in its tooltip", () => {

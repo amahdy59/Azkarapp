@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import type { AppLanguage } from "../types";
 import { ReferenceCopyButton } from "./ReferenceCopyButton";
-import { ExternalLink } from "./icons";
+import { SourcePill } from "./SourcePill";
 import { t } from "../i18n";
+import { Card } from "./Card";
 
 export interface ReferenceCardProps {
   title?: string;
@@ -47,10 +48,7 @@ export function ReferenceCard({
   const lang = isArabicText ? "ar" : language;
 
   return (
-    <article
-      data-material-card
-      className={`rounded-2xl border border-border/70 bg-card/80 p-4 text-start ${className}`.trim()}
-    >
+    <Card as="article" elevation="flat" padding="md" className={`text-start ${className}`.trim()}>
       {title ? (
         <>
           <div className="flex items-start justify-between gap-2 mb-2">
@@ -91,30 +89,11 @@ export function ReferenceCard({
               {t(language, "reader.sourceLabel")}
             </h3>
           )}
-          {sourceUrl ? (
-            <a
-              href={sourceUrl}
-              target="_blank"
-              rel="noreferrer"
-              dir={direction ?? "auto"}
-              lang={language}
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl text-label font-black text-primary hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
-            >
-              <span data-testid={sourceTestId}>{sourceText}</span>
-              <ExternalLink size={16} aria-hidden="true" />
-            </a>
-          ) : (
-            <span
-              data-testid={sourceTestId}
-              className="inline-flex min-h-11 items-center text-label font-black text-primary"
-              dir={direction ?? "auto"}
-              lang={language}
-            >
-              {sourceText}
-            </span>
-          )}
+          <SourcePill language={language} href={sourceUrl} dir={direction ?? "auto"} testId={sourceTestId}>
+            {sourceText}
+          </SourcePill>
         </div>
       )}
-    </article>
+    </Card>
   );
 }

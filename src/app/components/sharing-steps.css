@@ -688,3 +688,19 @@
 .sharing-choice input[type="radio"] {
   accent-color: var(--primary);
 }
+
+.sharing-surface[data-scroll-whole] > .sharing-scroll-frame {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+.sharing-surface[data-scroll-whole] > .sharing-scroll-frame::before,
+.sharing-surface[data-scroll-whole] > .sharing-scroll-frame::after {
+  display: none;
+}
+
+/* On the narrowest sheets, give long translated export labels a full row. */
+@container sharing (max-width: 15em) {
+  .sharing-export-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

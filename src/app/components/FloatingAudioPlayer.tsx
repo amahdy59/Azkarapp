@@ -44,6 +44,7 @@ import {
   SkipBack,
   SkipForward,
   SlidersHorizontal,
+  Eye,
   EyeOff,
   Maximize,
   Minimize,
@@ -357,6 +358,41 @@ export function FloatingAudioPlayer({
   const [timingStatusHost, setTimingStatusHost] = useState<HTMLDivElement | null>(null);
   const [quranPreferencesHost, setQuranPreferencesHost] = useState<HTMLDivElement | null>(null);
   const [optionsOpen, setOptionsOpen] = useState(false);
+  const [listeningChromeHidden, setListeningChromeHidden] = useState(false);
+  const [listeningStage, setListeningStage] = useState<HTMLDivElement | null>(null);
+  const listeningTop = useRef<HTMLDivElement>(null);
+  const listeningBottom = useRef<HTMLDivElement>(null);
+  const hasListeningOverlayRoom = useMediaQuery("(min-height: 420px)");
+  const useListeningOverlays = Boolean(
+    currentEntry?.contentKind === "quran" &&
+    currentEntry.quranRange &&
+    currentEntry.mushafPages?.length &&
+    !focusMode &&
+    !dockedInReader &&
+    !isMinimized &&
+    hasListeningOverlayRoom,
+  );
+  const canHideListeningChrome = useListeningOverlays && state.status === "playing" && !optionsOpen && !controlsLocked;
+  const hideListeningChrome = canHideListeningChrome && listeningChromeHidden;
+  useEffect(() => {
+    if (!canHideListeningChrome) setListeningChromeHidden(false);
+  }, [canHideListeningChrome, currentEntry?.entryId]);
+  useLayoutEffect(() => {
+    const stage = listeningStage;
+    const top = listeningTop.current;
+    const bottom = listeningBottom.current;
+    if (!useListeningOverlays || !stage || !top || !bottom) return;
+    const measure = () => {
+      stage.style.setProperty("--listening-overlay-top", `${top.offsetHeight}px`);
+      stage.style.setProperty("--listening-overlay-bottom", `${bottom.offsetHeight}px`);
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(top);
+    observer.observe(bottom);
+    return () => observer.disconnect();
+  }, [listeningStage, useListeningOverlays]);
   const optionsOpenRef = useRef(optionsOpen);
   optionsOpenRef.current = optionsOpen;
   const [compactOptionsOpen, setCompactOptionsOpen] = useState(false);
@@ -1507,12 +1543,22 @@ export function FloatingAudioPlayer({
           transition={shellTransition}
           className="audio-expanded-layout"
         >
-          <div className="audio-expanded-stage">
+          <div
+            ref={setListeningStage}
+            className="audio-expanded-stage"
+            data-listening-overlays={useListeningOverlays || undefined}
+            data-listening-chrome-hidden={hideListeningChrome || undefined}
+          >
             {/* Metadata stays still while the complete reviewed text scrolls independently. */}
             <div className="audio-expanded-reading relative flex min-h-0 flex-col overflow-hidden">
               <div className="flex min-h-0 flex-1 flex-col items-center">
                 {!focusMode && (
-                  <>
+                  <div
+                    ref={listeningTop}
+                    className="audio-listening-overlay-top"
+                    {...(hideListeningChrome ? { inert: "" } : {})}
+                    aria-hidden={hideListeningChrome || undefined}
+                  >
                     {/* Minimize and close retain the same logical edges in both player sizes. */}
                     <div
                       className="audio-expanded-header audio-reading-header relative grid shrink-0 items-center"
@@ -1567,19 +1613,24 @@ export function FloatingAudioPlayer({
                       </div>
                     </div>
                     <div className="audio-narrow-seek">{!wideSeek && expandedTimeline}</div>
-                  </>
+                  </div>
                 )}
-                {/* Full Zikr Text Area: written within the area of the Zikr name */}
+                {/* A native toggle provides keyboard access alongside the blank-space pointer shortcut. */}
+                {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
                 <div
                   ref={bindReadingText}
                   // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Native text region must be keyboard-scrollable.
                   tabIndex={0}
                   role="region"
                   aria-label={t(language, "audioPlayer.nowPlaying")}
+                  onClick={(event) => {
+                    if (canHideListeningChrome && event.target === event.currentTarget)
+                      setListeningChromeHidden((hidden) => !hidden);
+                  }}
                   className="audio-expanded-text mt-2 flex min-h-0 w-full flex-1 flex-col items-center overflow-y-auto overscroll-contain px-4 py-1 sm:px-8 select-text focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
                   style={{
                     scrollbarGutter: "stable both-edges",
-                    paddingBlockStart: canonicalListening ? 0 : undefined,
+                    paddingBlockStart: canonicalListening && !useListeningOverlays ? 0 : undefined,
                   }}
                 >
                   {canonicalListening ? (
@@ -1593,6 +1644,7 @@ export function FloatingAudioPlayer({
                         wordEmphasisControl={wordEmphasisControl}
                         readingSizeControl={readingSizeControl}
                         entry={currentEntry}
+                        chromeHidden={hideListeningChrome}
                         segment={controller.currentSegment}
                         currentTime={state.currentTime}
                         playing={state.status === "playing"}
@@ -1725,7 +1777,30 @@ export function FloatingAudioPlayer({
             </div>
 
             {/* Bottom Transport Controller Area: docked at the bottom where the counter normally sits */}
-            <div className="audio-expanded-controls mx-auto w-full max-w-5xl shrink-0 pt-1">
+            {canHideListeningChrome && (
+              <button
+                type="button"
+                data-testid="audio-listening-chrome-toggle"
+                className={`audio-listening-chrome-toggle ${AUDIO_CHROME_ACTION}`}
+                onClick={() => setListeningChromeHidden(!hideListeningChrome)}
+                aria-label={t(
+                  language,
+                  hideListeningChrome ? "audioPlayer.showListeningControls" : "audioPlayer.hideListeningControls",
+                )}
+                title={t(
+                  language,
+                  hideListeningChrome ? "audioPlayer.showListeningControls" : "audioPlayer.hideListeningControls",
+                )}
+              >
+                {hideListeningChrome ? <Eye size={20} aria-hidden="true" /> : <EyeOff size={20} aria-hidden="true" />}
+              </button>
+            )}
+            <div
+              ref={listeningBottom}
+              className="audio-expanded-controls mx-auto w-full max-w-5xl shrink-0 pt-1"
+              {...(hideListeningChrome ? { inert: "" } : {})}
+              aria-hidden={hideListeningChrome || undefined}
+            >
               <div className="sr-only" ref={setTimingStatusHost} />
               <AudioTrackNotice controller={controller} language={language} />
               {recovery}

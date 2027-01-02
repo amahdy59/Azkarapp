@@ -1,4 +1,3 @@
-/* eslint-disable jsx-a11y/no-noninteractive-tabindex */
 import { Lightbulb } from "./icons";
 import { t } from "../i18n";
 import type { AppLanguage, Zikr } from "../types";
@@ -8,6 +7,7 @@ import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
 import { HadithWeakChainBadge } from "./HadithWeakChainBadge";
 import { ReferenceCard } from "./ReferenceCard";
 import { InlineDifficultWords } from "./InlineDifficultWords";
+import { ScrollEdgeViewport } from "./ScrollEdgeViewport";
 
 function ReferenceContent({
   zikr,
@@ -47,10 +47,10 @@ function ReferenceContent({
         description={t(language, "reader.referenceTitle")}
       />
 
-      <div
+      <ScrollEdgeViewport
         role="region"
         aria-label={t(language, "reader.referencesButton")}
-        className="reference-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 outline-none focus-visible:ring-1 focus-visible:ring-ring/40"
+        className="reference-scroll overflow-y-auto px-5 py-4 outline-none focus-visible:ring-1 focus-visible:ring-ring/40"
         tabIndex={0}
         dir={direction}
       >
@@ -102,7 +102,7 @@ function ReferenceContent({
             </section>
           )}
         </div>
-      </div>
+      </ScrollEdgeViewport>
     </div>
   );
 }

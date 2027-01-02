@@ -7,7 +7,7 @@ import { SegmentedControl } from "../../components/SegmentedControl";
 import { LANGUAGES_LIST } from "../../languageOptions";
 import { formatNumerals } from "../../formatting";
 import { t } from "../../i18n";
-import type { AppLanguage, MasbahaAppearance, ThemeMode, WirdProgressStyle } from "../../types";
+import type { AppLanguage, MasbahaAppearance, PrayerStripVariant, ThemeMode, WirdProgressStyle } from "../../types";
 import { homeWirdText } from "../../i18n/homeWird";
 import { MasbahaAppearanceChoices } from "../../components/MasbahaAppearanceChoices";
 import { SettingsSection, SettingsToggleRow, SubHeader } from "./SettingsPrimitives";
@@ -24,6 +24,12 @@ export interface AppearancePanelProps {
   homeWirdImages?: boolean;
   wirdProgressStyle?: WirdProgressStyle;
   onWirdProgressStyleChange?: (value: WirdProgressStyle) => void;
+  prayerStripVariant?: PrayerStripVariant;
+  onPrayerStripVariantChange?: (value: PrayerStripVariant) => void;
+  showPrayerCards?: boolean;
+  onShowPrayerCardsChange?: (value: boolean) => void;
+  prayerCardsAboveCountdown?: boolean;
+  onPrayerCardsAboveCountdownChange?: (value: boolean) => void;
   paperTexture?: boolean;
   onPaperTextureChange?: (value: boolean) => void;
   masbahaAppearance?: MasbahaAppearance;
@@ -54,6 +60,12 @@ export function AppearancePanel({
   homeWirdImages = false,
   wirdProgressStyle = "ring",
   onWirdProgressStyleChange,
+  prayerStripVariant = "classic",
+  onPrayerStripVariantChange,
+  showPrayerCards = true,
+  onShowPrayerCardsChange,
+  prayerCardsAboveCountdown = false,
+  onPrayerCardsAboveCountdownChange,
   paperTexture = true,
   onPaperTextureChange,
   masbahaAppearance = "beads",
@@ -335,6 +347,66 @@ export function AppearancePanel({
                 onChange={() => onReduceTransparencyChange(!reduceTransparency)}
               />
             )}
+          </SettingsSection>
+        )}
+        {onPrayerStripVariantChange && (
+          <SettingsSection label={t(language, "settings.prayerStripSection")} className="mt-3">
+            <div className="p-4">
+              <p className="mb-3 text-xs leading-5 text-muted-foreground">{t(language, "settings.prayerStripHint")}</p>
+              <SegmentedControl
+                value={prayerStripVariant}
+                onChange={onPrayerStripVariantChange}
+                onReselect={onPrayerStripVariantChange}
+                direction={direction}
+                aria-label={t(language, "settings.prayerStripSection")}
+                className="flex bg-muted/80 p-1 rounded-xl"
+                itemClassName={(selected) =>
+                  `min-h-11 flex-1 rounded-lg py-2.5 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
+                    selected
+                      ? "bg-primary text-primary-foreground font-bold"
+                      : "text-muted-foreground hover:text-foreground font-semibold"
+                  }`
+                }
+                options={
+                  [
+                    {
+                      value: "classic",
+                      label: t(language, "settings.prayerStripClassic"),
+                      testId: "prayer-strip-classic",
+                    },
+                    {
+                      value: "refined",
+                      label: t(language, "settings.prayerStripRefined"),
+                      testId: "prayer-strip-refined",
+                    },
+                  ] as const
+                }
+              />
+            </div>
+          </SettingsSection>
+        )}
+        {onShowPrayerCardsChange && (
+          <SettingsSection label={t(language, "settings.prayerCardsSection")} className="mt-3">
+            <div className="p-4">
+              <SettingsToggleRow
+                icon={<Smartphone size={20} className="text-primary" />}
+                iconBg={iconBackground}
+                label={t(language, "settings.showPrayerCards")}
+                description={t(language, "settings.showPrayerCardsHint")}
+                checked={showPrayerCards}
+                onChange={() => onShowPrayerCardsChange(!showPrayerCards)}
+                hasDivider={showPrayerCards && Boolean(onPrayerCardsAboveCountdownChange)}
+              />
+              {showPrayerCards && onPrayerCardsAboveCountdownChange && (
+                <SettingsToggleRow
+                  icon={<SwitchHorizontal size={20} className="text-primary" />}
+                  iconBg={iconBackground}
+                  label={t(language, "settings.prayerCardsAboveCountdown")}
+                  checked={prayerCardsAboveCountdown}
+                  onChange={() => onPrayerCardsAboveCountdownChange(!prayerCardsAboveCountdown)}
+                />
+              )}
+            </div>
           </SettingsSection>
         )}
         {(onCategoryImagesChange || onHomeWirdImagesChange) && (

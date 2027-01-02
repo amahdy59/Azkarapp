@@ -155,3 +155,15 @@ Glance widgets render selected font glyphs in the provider process and expose th
 The implementation follows Android's guidance on [responsive widget layouts](https://developer.android.com/develop/ui/views/appwidgets/layouts) and [RemoteViews bitmap limits](<https://developer.android.com/reference/android/appwidget/AppWidgetManager#updateAppWidget(int,%20android.widget.RemoteViews)>). The provider sends a complete update when replacing the image and retains adaptive rendering if the image cannot be allocated within the local budget.
 
 Physical launcher appearance, resize and TalkBack acceptance remain separate from emulator instrumentation.
+
+## Local Glance date and expanded timetable review — 2027-01-01
+
+Adaptive Prayer and Morning configuration expose the normalized per-widget date format and switch to the expanded preview when a date choice changes. The expanded eight-entry timetable is available only at 340dp or wider, 360dp or taller, and ordinary effective text size; other sizes keep the existing recovery layouts. Supporting last-third instants retain their relationship to the following Fajr across civil midnight; the following-day label is relative to the displayed timetable date. These are presentation changes only. The actual new widget layout, APK, picker publication, launcher resize and speech acceptance remain pending in the constrained review environment. See [the local review report](agent/reports/FINAL_LOCAL_UX_WIDGET_REVIEW_2027_01_01_REPORT.md).
+
+## Standalone Glance prayer timetable
+
+The Android launcher and in-app Widget Hub offer a **Prayer timetable** entry. It shows the five prayers, sunrise, approximate Duha and the last third of the night using the same local projection as the Prayer overview. The timetable retains the following-day marker when needed. Each of the five prayer entries opens its prayer. The per-instance date format, appearance, language, text size and optional Settings action are available for the timetable.
+
+The overview's date and location follow its content with a fixed gap. The expanded overview and standalone timetable size their painted backgrounds to the content. The launcher still owns the home-screen grid cell allocation. On a host that allocates too little space for the full table at the chosen text size, the standalone widget shows an action to open the app and guidance to enlarge the widget. This keeps the widget from showing a partial timetable.
+
+A new native build is needed to receive the picker entry. Launcher placement, resizing on the target phone and TalkBack require physical acceptance. An installed widget keeps its provider and saved configuration.

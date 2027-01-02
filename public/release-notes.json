@@ -1,15 +1,13 @@
 {
-  "release": "2026-12-30-05",
+  "release": "2027-01-02",
   "ar": [
-    "تجد شرح حديث اليوم ومراجعه بجوار نص الحديث في صفحة القراءة.",
-    "اضبط حجم نص الكتب وتباعده، وشارك المقطع برابط يعيد القارئ إلى موضعه.",
-    "بدّل صور دروس الوضوء والصلاة دون فقدان موضع القراءة.",
-    "راجع مفردات القرآن دون اتصال، وتصفّح إنجازاتك على الشاشات الصغيرة حتى مع تكبير النص."
+    "أصبحت مرشحات قسم الفوائد الثلاثة ظاهرة معًا على شاشات الهواتف الصغيرة.",
+    "تظل تسميات المرشحات مقروءة عند تكبير حجم النص.",
+    "تحافظ المرشحات على مسافات مناسبة دون ضغط محتوى الصفحة."
   ],
   "en": [
-    "Find today’s hadith, its explanation, and its references on a dedicated reading page.",
-    "Adjust book text size and spacing, and share links to individual passages.",
-    "Switch illustrations in Wudu and prayer lessons while keeping your place.",
-    "Review Qur’an words offline and browse Progress milestones on small screens with enlarged text."
+    "All three Benefits filters stay visible together on small phone screens.",
+    "Filter labels remain readable when text is enlarged.",
+    "The filters keep comfortable spacing without squeezing the page content."
   ]
 }

@@ -55,8 +55,8 @@ for (const variant of [
     const before = await page.locator(".learn-reading-scroll").boundingBox();
     expect(before!.height).toBeGreaterThan(variant.height * 0.35);
     await expect(reader.locator("header")).toHaveCount(1);
-    await expect(reader.locator("header button")).toHaveCount(3);
-    await expect(reader.locator("header")).not.toContainText(ar ? "الفهرس" : "Contents");
+    await expect(reader.locator("header button")).toHaveCount(4);
+    await expect(reader.locator("header")).toContainText(ar ? "الفهرس" : "Contents");
     await expect(reader.locator(".learn-sidebar-heading, .learn-section-tools, .learn-reader-toolbar")).toHaveCount(0);
     await expect(reader.locator(".learn-reading-scroll .learn-bookmark-button")).toHaveCount(0);
     if (!variant.enlarged) {
@@ -82,7 +82,7 @@ for (const variant of [
     const footerBefore = await page.locator(".learn-reader-footer").boundingBox();
     if (!variant.enlarged) {
       const dock = await reader.locator(".learn-reader-navigation").boundingBox();
-      const contents = await reader.locator("footer .learn-contents-toggle").boundingBox();
+      const contents = await reader.locator("header .learn-contents-toggle").boundingBox();
       expect(dock!.height).toBeLessThan(75);
       expect(contents!.y + contents!.height).toBeLessThanOrEqual(dock!.y);
     }

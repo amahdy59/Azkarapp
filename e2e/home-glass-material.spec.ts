@@ -1,35 +1,30 @@
+import { expectPrayerGlass } from "./helpers/prayer-material";
 import { fixtureReminderCatalogue } from "./fixtures/reminderCatalogue";
 import { expect, test, type Page } from "@playwright/test";
 
 async function assertPrayerMaterials(page: Page) {
-  const surfaces = page.locator(
-    ".home-prayer-overview-v2 .hero-glass.home-glass-surface, .home-prayer-utility-row .hero-glass.home-glass-surface, .home-prayer-interval.hero-glass",
-  );
+  const row = page.getByTestId("home-all-prayers-row");
+  const tiles = row.locator("article");
+  await expect(tiles).toHaveCount(5);
+  await expect(row).toHaveCSS("backdrop-filter", "none");
+  for (const tile of await tiles.all()) await expectPrayerGlass(tile);
+
+  const interval = page.getByTestId("home-prayer-interval");
+  await expect(interval).toHaveCount(1);
+  await expect(interval).toHaveCSS("backdrop-filter", "blur(22px) saturate(1.35)");
+  await expect(interval).toHaveCSS("background-color", "rgba(15, 23, 42, 0.24)");
   const width = page.viewportSize()!.width;
-  const morningSchedule = await page.getByTestId("home-morning-times").count();
-  expect(morningSchedule).toBeLessThanOrEqual(1);
-  await expect(surfaces).toHaveCount(
-    (width < 768 ? 1 : 5) +
-      (width >= 600 && width < 900 ? 1 : 0) +
-      1 +
-      morningSchedule +
-      (width >= 900 ? 2 : width >= 600 ? 1 : 0),
-  );
-  for (const surface of await surfaces.all()) {
-    await expect(surface).toHaveClass(/hero-glass/);
-    if (await surface.evaluate((node) => node.classList.contains("home-prayer-location"))) {
-      await expect(surface).toHaveCSS("background-color", width < 600 ? "rgba(0, 0, 0, 0)" : "rgba(15, 23, 42, 0.24)");
-      await expect(surface).toHaveCSS("backdrop-filter", "none");
-    } else {
-      if (
-        await surface.evaluate((node) =>
-          node.matches('.home-prayer-tile[data-prayer-state="next"], .home-prayer-tile[data-selected]'),
-        )
-      )
-        await expect(surface).toHaveCSS("background-color", /^color\(srgb .+ \/ 0\.12\)$/);
-      else await expect(surface).toHaveCSS("background-color", "rgba(15, 23, 42, 0.24)");
-      await expect(surface).toHaveCSS("backdrop-filter", "blur(22px) saturate(1.35)");
-    }
+  const timetable = page.getByTestId("home-prayer-timetable-top-trigger");
+  await expect(timetable).toHaveCount(width >= 600 ? 1 : 0);
+  if (width >= 600) {
+    await expect(timetable).toHaveCSS("background-color", "rgba(15, 23, 42, 0.24)");
+    await expect(timetable).toHaveCSS("backdrop-filter", "blur(22px) saturate(1.35)");
+  }
+  const morning = page.getByTestId("home-morning-times");
+  expect(await morning.count()).toBeLessThanOrEqual(1);
+  if (await morning.count()) {
+    await expect(morning).toHaveCSS("background-color", "rgba(15, 23, 42, 0.24)");
+    await expect(morning).toHaveCSS("backdrop-filter", "blur(22px) saturate(1.35)");
   }
 }
 
@@ -116,12 +111,12 @@ for (const width of [390, 1440]) {
           .locator("h3, [data-prayer-time]")
           .evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).color)),
       ).toEqual(originalTextColors);
-      // Phones frost the shared rail once; wide tiles own their surfaces.
+      // Individual prayer tiles own the shared glass material at every width.
       await assertPrayerMaterials(page);
       for (const card of await page.locator('[data-density="summary"]').all()) {
         await expect(card).toHaveCSS("opacity", "1");
         await expect(card).toHaveCSS("filter", "none");
-        await expect(card).toHaveCSS("backdrop-filter", width < 768 ? "none" : "blur(22px) saturate(1.35)");
+        await expect(card).toHaveCSS("backdrop-filter", "blur(22px) saturate(1.35)");
       }
       const a11y = await new AxeBuilder({ page }).include('[data-testid="home-prayer-strip"]').analyze();
       expect(a11y.violations).toEqual([]);
@@ -167,11 +162,7 @@ for (const width of [390, 834, 1440]) {
         .locator('article[data-prayer-state="past"], article[data-prayer-state="upcoming"]')
         .first();
       await assertPrayerMaterials(page);
-      const materialOwner = width < 768 ? page.getByTestId("home-all-prayers-row") : standard;
-      await expect(materialOwner).toHaveCSS("backdrop-filter", "blur(22px) saturate(1.35)");
-      await expect(standard).toHaveCSS("backdrop-filter", width < 768 ? "none" : "blur(22px) saturate(1.35)");
-      const quietBorder = await materialOwner.evaluate((node) => getComputedStyle(node).borderTopColor);
-      expect(quietBorder).not.toBe("rgba(0, 0, 0, 0)");
+      await expectPrayerGlass(standard);
       await expect(standard).not.toHaveAttribute("data-selected");
       // Verify the whole Home material inventory, not just the prayer strip.
       const surfaces = page.locator(".home-photo-canvas .hero-glass.home-glass-surface");
@@ -195,17 +186,11 @@ for (const width of [390, 834, 1440]) {
           const style = getComputedStyle(node);
           return { fill: style.backgroundColor, sheen: style.backgroundImage };
         });
-        if (
-          await surface.evaluate(
-            (node) =>
-              node.classList.contains("home-prayer-tile") &&
-              (node.hasAttribute("data-selected") || node.getAttribute("data-prayer-state") === "next"),
-          )
-        ) {
-          await expect(surface).toHaveCSS("background-color", /^color\(srgb .+ \/ 0\.12\)$/);
-          continue;
+        if (await surface.evaluate((node) => node.matches('.home-prayer-tile[data-prayer-state="next"]'))) {
+          await expectPrayerGlass(surface);
+        } else {
+          expect(material.fill).toMatch(/^rgba\(/);
         }
-        expect(material.fill).toMatch(/^rgba\(/);
         const peak = Number(material.sheen.match(/rgba\([^)]*,\s*([\d.]+)\)/)?.[1]);
         expect(peak).toBeGreaterThanOrEqual(0.035);
         expect(peak).toBeLessThanOrEqual(0.07);
@@ -293,7 +278,7 @@ for (const width of [390, 1440]) {
     }
     await assertPrayerMaterials(page);
     for (const prayer of await page.getByTestId("prayer-tracker-cards").locator("article").all()) {
-      await expect(prayer).toHaveCSS("backdrop-filter", width < 768 ? "none" : "blur(22px) saturate(1.35)");
+      await expect(prayer).toHaveCSS("backdrop-filter", "blur(22px) saturate(1.35)");
     }
     await page.getByTestId("prayer-card-fajr").locator("button").click();
     await expect(page.getByTestId("home-prayer-moment").locator(".hero-glass.home-glass-surface")).toHaveCount(0);
@@ -352,7 +337,9 @@ test("localized prayer accent edges preserve selection at phone and desktop widt
     const selected = page.getByTestId("prayer-card-dhuhr");
 
     await expect(selected).toHaveAttribute("data-selected", "true");
-    await expect(selected).toHaveCSS("outline-style", "none");
+    await expectPrayerGlass(selected);
+    await expect(selected).toHaveCSS("outline-style", "solid");
+    await expect(selected).toHaveCSS("outline-width", "2px");
     expect(await selected.evaluate((node) => getComputedStyle(node).backgroundColor)).not.toBe("rgba(0, 0, 0, 0)");
     const panel = page.getByTestId("home-prayer-moment");
     await expect(panel.locator(".prayer-tracking-body")).toHaveAttribute("data-prayer", "dhuhr");
@@ -415,19 +402,18 @@ for (const themeMode of ["light", "dark", "midnight"]) {
                     document.querySelector(`[data-testid="${id}"].hero-glass.home-glass-surface`),
                   ) &&
                   document.querySelectorAll(
-                    ".home-prayer-interval.hero-glass, .home-prayer-overview-v2 .hero-glass.home-glass-surface, .home-prayer-utility-row .hero-glass.home-glass-surface",
-                  ).length ===
-                    (innerWidth < 768 ? 1 : 5) +
-                      (innerWidth >= 600 && innerWidth < 900 ? 1 : 0) +
-                      2 +
-                      (innerWidth >= 900 ? 2 : innerWidth >= 600 ? 1 : 0),
+                    '[data-testid="home-all-prayers-row"] article.hero-glass.home-glass-surface',
+                  ).length === 5 &&
+                  document.querySelectorAll(".home-prayer-interval.hero-glass").length === 1 &&
+                  document.querySelectorAll(".home-prayer-utility-row .hero-glass.home-glass-surface").length ===
+                    (innerWidth >= 600 ? 2 : 0),
                 filters: [...new Set(styles.map((style) => style.backdropFilter))],
                 nonTranslucent: nodes
                   .filter(
                     (node) =>
                       node.tagName !== "HEADER" &&
                       !node.classList.contains("home-prayer-location") &&
-                      !/^(rgba\(|color\(srgb .+ \/ 0\.12\)$)/.test(getComputedStyle(node).backgroundColor),
+                      !/^(rgba\(|color\(srgb .+ \/ 0\.[0-9]+\)$)/.test(getComputedStyle(node).backgroundColor),
                   )
                   .map((node) => ({
                     surface: node.getAttribute("data-testid") ?? node.className,

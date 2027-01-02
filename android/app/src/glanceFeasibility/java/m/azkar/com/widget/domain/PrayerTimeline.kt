@@ -29,6 +29,15 @@ data class PrayerState(
     val tomorrow: Boolean
 )
 
+/** A projected last-third start belongs to the night following this day's Maghrib,
+ * which can extend beyond civil midnight. Do not derive a new prayer time here. */
+fun projectedLastThird(day: PrayerDay, start: Long?, nextFajr: Long?): Long? {
+    val maghrib = day.prayers.firstOrNull { it.id == "maghrib" }?.at ?: return null
+    if (start == null || nextFajr == null || nextFajr < day.until ||
+        nextFajr - day.until > 26 * 3_600_000L) return null
+    return start.takeIf { it in maghrib until nextFajr }
+}
+
 /** Selection is independent of locale, formatting, storage, and Android scheduling. */
 object PrayerTimeline {
     fun stateAt(timetable: PrayerTimetable, now: Long): PrayerState? {

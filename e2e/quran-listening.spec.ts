@@ -66,9 +66,21 @@ for (const scenario of [
     const regions = await player.evaluate((element) => {
       const header = element.querySelector(".audio-expanded-header")!.getBoundingClientRect();
       const reading = element.querySelector(".audio-expanded-text")!.getBoundingClientRect();
-      return { gap: reading.top - header.bottom, overflow: element.scrollWidth - element.clientWidth };
+      const stage = element.querySelector("[data-listening-overlays]");
+      return {
+        overlay: Boolean(stage),
+        gap: reading.top - header.bottom,
+        inset: parseFloat(getComputedStyle(element.querySelector(".audio-expanded-text")!).scrollPaddingTop),
+        headerHeight: header.height,
+        overflow: element.scrollWidth - element.clientWidth,
+      };
     });
-    expect(regions.gap).toBeGreaterThanOrEqual(-1);
+    if (regions.overlay) {
+      expect(regions.gap).toBeLessThan(0);
+      expect(regions.inset).toBeGreaterThanOrEqual(regions.headerHeight - 1);
+    } else {
+      expect(regions.gap).toBeGreaterThanOrEqual(-1);
+    }
     expect(regions.overflow).toBeLessThanOrEqual(1);
     const targets = await header.getByRole("button").evaluateAll((buttons) =>
       buttons.map((button) => {
@@ -501,3 +513,55 @@ for (const { item, verseKey } of [
     await expect(active).toHaveCount(0);
   });
 }
+
+test("immersive Quran controls reveal without changing page geometry @cross-browser", async ({ page }, info) => {
+  const player = await openListeningPage(page, listeningCases[0], "en");
+  await player.getByRole("button", { name: t("en", "audioPlayer.collapse"), exact: true }).click();
+  await page.evaluate(() => {
+    window.location.hash = "/home";
+  });
+  await expect(page).toHaveURL(/#\/home$/);
+  await player.getByTestId("reader-audio-expand").click();
+  const pageFrame = player.locator("[data-mushaf-page]").first();
+  await expect(pageFrame).toBeVisible();
+  const toggle = player.getByTestId("audio-listening-chrome-toggle");
+  await expect(toggle).toBeVisible();
+  const geometry = () =>
+    pageFrame.evaluate((frame) => {
+      const box = frame.getBoundingClientRect();
+      return { width: box.width, height: box.height };
+    });
+  const viewport = player.locator(".audio-expanded-text");
+  const transport = player.locator(".audio-expanded-controls");
+  const hasRoomForControls = () =>
+    viewport.evaluate((node) => {
+      const top = node.closest(".audio-expanded-stage")?.querySelector(".audio-listening-overlay-top");
+      const bottom = node.closest(".audio-expanded-stage")?.querySelector(".audio-expanded-controls");
+      const toggle = node
+        .closest(".audio-expanded-stage")
+        ?.querySelector("[data-testid=audio-listening-chrome-toggle]");
+      if (!top || !bottom || !toggle) return false;
+      const viewportBounds = node.getBoundingClientRect();
+      const styles = getComputedStyle(node);
+      return (
+        parseFloat(styles.scrollPaddingTop) >= top.getBoundingClientRect().height - 1 &&
+        viewportBounds.bottom >= bottom.getBoundingClientRect().bottom - 1 &&
+        toggle.getBoundingClientRect().bottom <= bottom.getBoundingClientRect().top
+      );
+    });
+  await expect.poll(hasRoomForControls).toBe(true);
+  const before = await geometry();
+  await player.screenshot({ path: info.outputPath("mushaf-controls-visible.png") });
+  await toggle.click();
+  await expect(player.locator(".audio-listening-overlay-top")).toHaveAttribute("inert", "");
+  await expect(transport).toHaveAttribute("inert", "");
+  await expect(toggle).toHaveAccessibleName(t("en", "audioPlayer.showListeningControls"));
+  expect(await geometry()).toEqual(before);
+  await player.screenshot({ path: info.outputPath("mushaf-controls-hidden.png") });
+  await toggle.press("Enter");
+  await expect(player.locator(".audio-listening-overlay-top")).not.toHaveAttribute("inert");
+  expect(await geometry()).toEqual(before);
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await expect.poll(hasRoomForControls).toBe(true);
+  await player.screenshot({ path: info.outputPath("mushaf-controls-desktop.png") });
+});

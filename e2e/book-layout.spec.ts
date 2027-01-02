@@ -135,9 +135,9 @@ test("@cross-browser on-demand index preserves reading geometry and endnotes ret
   await page.getByRole("radio", { name: "Continuous scrolling", exact: true }).check();
   await page.keyboard.press("Escape");
   await expect(page.locator(".learn-sidebar")).toHaveCount(0);
-  const toggle = page.locator("footer .learn-contents-toggle");
+  const toggle = page.locator("header .learn-contents-toggle");
   await expect(toggle).toBeVisible();
-  await expect(page.locator("header .learn-contents-toggle")).toHaveCount(0);
+  await expect(page.locator("header .learn-contents-toggle")).toHaveCount(1);
   const region = page.getByTestId("learning-reading-scroll");
   const before = await region.evaluate((element) => element.scrollTop);
   const geometry = await region.boundingBox();

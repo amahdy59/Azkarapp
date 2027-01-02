@@ -167,6 +167,8 @@ async function assertSummary(page: Page, singleLine = false) {
     button.style.removeProperty("display");
     const style = getComputedStyle(node);
     return {
+      desktop: node.hasAttribute("data-desktop-summary"),
+      disclosureCenter: Math.abs(control.top + control.height / 2 - card.top - card.height / 2),
       verticalEdge:
         node.hasAttribute("data-mobile-compact") &&
         node.closest(".home-prayer-status-stack")!.clientWidth <=
@@ -195,12 +197,17 @@ async function assertSummary(page: Page, singleLine = false) {
           : [],
     };
   });
-  expect(corner.verticalEdge).toBeCloseTo(7, 0);
-  expect(corner.side).toBeCloseTo(11, 0);
+  if (corner.desktop) {
+    expect(corner.disclosureCenter).toBeLessThanOrEqual(1);
+    expect(corner.side).toBeGreaterThanOrEqual(11);
+  } else {
+    expect(corner.verticalEdge).toBeCloseTo(7, 0);
+    expect(corner.side).toBeCloseTo(11, 0);
+    expect(corner.symmetry).toBeLessThanOrEqual(1);
+    expect(corner.affectsLayout).toBe(false);
+  }
   expect(corner.width).toBeGreaterThanOrEqual(44);
   expect(corner.height).toBeGreaterThanOrEqual(44);
-  expect(corner.symmetry).toBeLessThanOrEqual(1);
-  expect(corner.affectsLayout).toBe(false);
   expect(corner.verticalPadding).toBeLessThanOrEqual(1);
   expect(corner.hit).toBe(true);
   for (const offset of corner.qiblaCenter) expect(offset).toBeLessThanOrEqual(1);
@@ -239,6 +246,13 @@ async function assertSummary(page: Page, singleLine = false) {
     expect(Math.abs(geometry[0]!.center - geometry[1]!.center)).toBeLessThanOrEqual(4);
   }
   const shade = page.getByTestId("home-prayer-status").locator('[data-slot="progress-fill"]');
+  if ((await summary.getAttribute("data-supporting-moment")) === "true") {
+    // Duha and sunrise have their own countdown, outside the prayer interval.
+    await expect(shade).toHaveCount(0);
+    await expect(summary.getByRole("timer")).toBeVisible();
+    return;
+  }
+  await expect(shade).toBeVisible();
   const initial = await shade.getAttribute("style");
   for (const percent of [12, 85]) {
     await shade.evaluate(
@@ -299,7 +313,7 @@ async function assertLocationFooter(page: Page) {
   await expect(group.locator("svg")).toHaveCount(2);
   const geometry = await group.evaluate((node) => {
     const a = node.querySelector(".home-location-change")!.getBoundingClientRect();
-    const b = node.querySelector("[data-home-location-refresh]")!.getBoundingClientRect();
+    const b = node.querySelector(".home-location-times")!.getBoundingClientRect();
     const footer = node.closest(".home-prayer-location")!.getBoundingClientRect();
     const row = document.querySelector('[data-testid="home-all-prayers-row"]')!.getBoundingClientRect();
     return {
@@ -341,6 +355,10 @@ for (const language of ["ar", "en"] as const) {
           await expect(page.locator('article[data-prayer-state="current"] h3')).toHaveText(
             t(language, `notifications.${prayer}`),
           );
+          if (time === "06:30") {
+            await expect(page.getByTestId("home-prayer-interval")).toHaveAttribute("data-supporting-moment", "true");
+            await expect(page.getByRole("timer", { name: /Duha|الضحى/ })).toBeVisible();
+          }
           await assertSummary(page, width >= 390);
         });
       }
@@ -360,7 +378,7 @@ for (const language of ["ar", "en"] as const) {
   }
 }
 
-test("Home corner disclosure preserves geometry and transparent hover @cross-browser", async ({ page }, info) => {
+test("Home disclosure preserves responsive placement and transparent hover @cross-browser", async ({ page }, info) => {
   await page.setViewportSize({ width: 390, height: 1000 });
   await openHome(page, "ar", "glass");
   for (const width of [390, 834, 1440, 320]) {
@@ -527,65 +545,19 @@ for (const language of ["ar", "en"] as const) {
   }
 }
 
-test("Home location uses the saved prayer boundary and retains it after denied refresh @cross-browser", async ({
+test("Home location card keeps the calendar action without a duplicate refresh card @cross-browser", async ({
   page,
 }, info) => {
-  // Direct refresh remains on tablet/desktop; phones enter the same location settings through the city.
   await page.setViewportSize({ width: 834, height: 900 });
   await openHome(page, "en", "solid");
-  await page.evaluate(() => {
-    Object.defineProperty(navigator, "geolocation", {
-      configurable: true,
-      value: {
-        getCurrentPosition: (success: PositionCallback) => {
-          (window as unknown as { finishHomeLocation: () => void }).finishHomeLocation = () =>
-            success({
-              coords: { latitude: 51.5, longitude: -0.12, accuracy: 15 },
-              timestamp: Date.now(),
-            } as GeolocationPosition);
-        },
-      },
-    });
-  });
-  const refresh = page
-    .getByTestId("home-location")
-    .getByRole("button", { name: t("en", "qibla.useCurrentLocation"), exact: true });
-  await refresh.click();
-  await expect(page.getByTestId("home-location").getByRole("button", { name: /Finding location/ })).toBeDisabled();
-  await page.locator(".home-content-scroll").evaluate((node) => {
-    node.scrollTop = 180;
-  });
-  await expect(page.getByTestId("home-prayer-disclosure")).toBeDisabled();
-  await page.screenshot({ path: `output/playwright/home-overview/${info.project.name}-location-loading.png` });
-  await page.evaluate(() => (window as unknown as { finishHomeLocation: () => void }).finishHomeLocation());
-  await expect(page.getByTestId("home-location-result").getByRole("status")).toContainText(/updated/i);
-  const result = page.getByTestId("home-location-result");
-  await expect(result).toHaveAttribute("data-dropdown-surface", "");
-  await expect(result.getByTestId("sheet-header-title")).toHaveText(t("en", "home.locationResult"));
-  await page.screenshot({ path: `output/playwright/home-overview/${info.project.name}-location-success.png` });
+  const location = page.getByTestId("home-location");
+  await expect(location.getByTestId("home-location-caption")).toBeVisible();
+  const calendar = location.getByRole("button", { name: t("en", "home.viewPrayerTimetable"), exact: true });
+  await expect(calendar).toBeVisible();
+  await expect(location.locator("[data-home-location-refresh]")).toHaveCount(0);
+  await calendar.click();
+  await expect(page.getByTestId("prayer-timetable-sheet")).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(refresh).toBeFocused();
-  await expect
-    .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("azkarapp.state.v1")!).settings.location?.latitude))
-    .toBe(51.5);
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("azkarapp.state.v1")!).settings.location);
-  expect(saved.cityName).not.toMatch(/Cairo/);
-  await page.evaluate(() =>
-    Object.defineProperty(navigator, "geolocation", {
-      configurable: true,
-      value: {
-        getCurrentPosition: (_success: unknown, error: (value: { code: number }) => void) => error({ code: 1 }),
-      },
-    }),
-  );
-  await refresh.click();
-  await expect(page.getByTestId("home-location-result").getByRole("status")).toContainText(/blocked/i);
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("azkarapp.state.v1")!).settings.location)).toEqual(
-    saved,
-  );
-  await page.screenshot({ path: `output/playwright/home-overview/${info.project.name}-location-denied.png` });
-  await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: new RegExp(t("en", "home.chooseLocation")) }).click();
-  await expect(page).toHaveURL(/settings\/location/);
-  await expect(page.getByTestId("home-location")).toHaveCount(0);
+  await expect(calendar).toBeFocused();
+  await page.screenshot({ path: info.outputPath("location-calendar.png") });
 });

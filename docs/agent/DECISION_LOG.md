@@ -6511,3 +6511,15 @@ The owner approves a mix of sourced stories and clearly labeled reflections for 
 ## 2026-12-30 — Exact dependency quarantine exceptions for the release audit
 
 The owner approves exact exceptions for `tar@8.2.2`, `minimatch@11.0.25`, and the latter’s required transitive dependency `@isaacs/nonrecursive-glob-match@1.1.13`. These build dependency changes resolve the advisories found by Security on `d7061f6e`. The owner approved replacing the initial `tar@8.2.1` exception after the updated audit reported GHSA-h4px-73qx-fmc4. The seven-day policy continues to apply to all other versions. These three versions remain pinned and the full Security audit remains required.
+
+## 2026-12-31 — Classic phone default and a single desktop prayer row
+
+The owner reviewed Phase 0 and selected Classic as the phone default. Refined remains a saved device-local option. The latest desktop instruction places the prayer icon, prayer name, scheduled time, remaining duration and disclosure in one row. Show the name once with its time beside it, and allow recovery at enlarged text. The follow-up reduces the desktop decorative glyph to 20px inside a 32px frame at default text size. Keep the timer's full localized accessible name. Phase 2 covers shared responsive cards, Benefits tabs, citations and scroll edges. [Approved scope](phases/RESPONSIVE_FOUNDATIONS_2026_12_31.md)
+
+## 2026-12-31 — Complete all phases locally before publication
+
+The owner explicitly holds every push and deployment until all roadmap phases and their individual verification are complete. This supersedes autonomous release timing for this improvement round. Continue local implementation, phase-scoped commits, tests and evidence. Give a short progress report after each completed step. Run integrated release verification at the end, then follow the owner's release direction. The in-progress push was stopped and origin/main was verified at 19b2ea47. Preserve completed browser cases and run the remainder as a local test command without a publishing parent process.
+
+## 2027-01-01 — Standalone Android prayer timetable
+
+The owner requests the full timetable as a direct widget choice and a compact painted surface for the expanded prayer widgets. Expose a separate Prayer timetable in the launcher picker and Widget Hub and keep the existing Prayer overview provider and per-widget settings. The full table uses the existing five prayer times, sunrise, approximate Duha and last-third time from the shared local projection. Keep the date and location adjacent to the overview content. The launcher owns the allocated home-screen grid cells. When an allocation cannot fit all rows at the chosen text size, offer an accessible route back to the app with resize guidance. Launcher and TalkBack acceptance are pending before publication.

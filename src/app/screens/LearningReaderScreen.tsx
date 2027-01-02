@@ -1,4 +1,4 @@
-/* eslint-disable jsx-a11y/no-noninteractive-tabindex -- The named reading scroll region must be keyboard reachable. */
+import { ScrollEdgeViewport } from "../components/ScrollEdgeViewport";
 import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowPrevious, ChevronNext, ChevronPrevious, Download, Undo, X } from "../components/icons";
 import { ScreenContainer } from "../components/ScreenContainer";
@@ -20,7 +20,6 @@ import { learningSourceNotes } from "../learning/sourceNotes";
 import { applyLearningReadingCorrections } from "../learning/readingCorrections";
 import { loadLearningEditorialData, type LearningEditorialData } from "../learning/editorialData";
 import { LearningContents } from "../components/LearningContents";
-import { LearningContentsToggle } from "../components/LearningContentsToggle";
 import { learningEditions, resolveLearningResource } from "../learning/catalogue";
 import { learningEditionId, type LearningLanguage } from "../learning/types";
 import { fetchLearningAsset, loadLearningPack } from "../learning/learningAssets";
@@ -785,6 +784,10 @@ function AvailableLearningReader({
         onBack={onBack}
         onBookmark={bookmark}
         onOptions={(opener) => openPanel("options", opener)}
+        contentsReady={Boolean(pack)}
+        contentsExpanded={panel === "contents"}
+        contentsButtonRef={contentsOpener}
+        onContentsToggle={(opener) => openPanel("contents", opener)}
       />
 
       <div className="learn-reading-layout">
@@ -805,9 +808,11 @@ function AvailableLearningReader({
           )}
 
           {unit && (
-            <section
+            <ScrollEdgeViewport
+              as="section"
+              frameClassName="learn-scroll-frame"
               id="learning-reading-scroll"
-              ref={scroll}
+              viewportRef={scroll}
               tabIndex={0}
               aria-label={resource.title}
               className="learn-reading-scroll"
@@ -1056,7 +1061,7 @@ function AvailableLearningReader({
                   </section>
                 )}
               </div>
-            </section>
+            </ScrollEdgeViewport>
           )}
 
           {toast && (
@@ -1073,13 +1078,6 @@ function AvailableLearningReader({
 
           {unit && pack && pagePlan && (
             <footer className="learn-reader-footer">
-              <LearningContentsToggle
-                language={language}
-                ready={Boolean(pack)}
-                expanded={panel === "contents"}
-                buttonRef={contentsOpener}
-                onToggle={(opener) => openPanel("contents", opener)}
-              />
               <nav aria-label={learningT(language, "title")} className="learn-reader-navigation">
                 <Button
                   variant="outline"

@@ -706,7 +706,19 @@ export function CustomCounterScreen({
                 </div>
               </div>
               <div className="masbaha-bottom-controls">
-                <div className="masbaha-utilities" data-prevent-count="true" data-testid="masbaha-support-actions">
+                <div
+                  className="masbaha-utilities"
+                  data-prevent-count="true"
+                  data-testid="masbaha-support-actions"
+                  onFocusCapture={({ target }) => {
+                    // Firefox can leave a partially visible button under the bottom edge at enlarged text.
+                    const viewport = readingScrollRef.current?.getBoundingClientRect();
+                    const bounds = target.getBoundingClientRect();
+                    if (viewport && (bounds.bottom > viewport.bottom || bounds.top < viewport.top)) {
+                      target.scrollIntoView?.({ block: "nearest", inline: "nearest", behavior: "instant" });
+                    }
+                  }}
+                >
                   {!focusMode && (
                     <>
                       <DevotionalAction

@@ -81,7 +81,9 @@ const HomeCardBase = forwardRef<HTMLElement, HomeCardProps>(function HomeCard(
     return (
       <Component
         ref={ref}
-        className={cn("hero-glass home-glass-surface rounded-3xl", paddingClass, className)}
+        data-card-surface="home"
+        data-card-padding={padding}
+        className={cn("min-w-0 w-full hero-glass home-glass-surface rounded-3xl", paddingClass, className)}
         {...rest}
       >
         {children}
@@ -95,7 +97,7 @@ const HomeCardBase = forwardRef<HTMLElement, HomeCardProps>(function HomeCard(
       as={Component}
       elevation={elevation}
       padding="none"
-      className={cn("rounded-3xl", paddingClass, className)}
+      className={cn("w-full rounded-3xl", paddingClass, className)}
       {...rest}
     >
       {children}

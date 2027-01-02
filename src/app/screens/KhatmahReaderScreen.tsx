@@ -49,7 +49,7 @@ import { useMushafMeaningsReady } from "../hooks/useMushafMeaningsReady";
 import { useTajweedPages } from "../hooks/useTajweedPages";
 import { useMushafTajweedSession } from "../hooks/useMushafTajweedSession";
 import { MushafTajweedGuide } from "../components/MushafTajweedGuide";
-import { CheckCircle2, ChevronDown, X, RotateCcw } from "../components/icons";
+import { CheckCircle2, X, RotateCcw } from "../components/icons";
 import {
   MUSHAF_PHONE_QUERY,
   PAPER_ASPECT,
@@ -1024,7 +1024,6 @@ export function KhatmahReaderScreen({
         aria-label={t(language, "mushaf.pagePosition", { position: formatNumerals(currentPage, language) })}
       >
         <bdi className="tabular-nums">{formatNumerals(currentPage, language)}</bdi>
-        <ChevronDown className="mushaf-control-chevron" size={14} aria-hidden="true" />
       </MushafChromeButton>
     ) : undefined;
 
@@ -1063,6 +1062,7 @@ export function KhatmahReaderScreen({
   const mobileBottomRight =
     !useRail && !isFocusMode ? (
       <MushafChromeButton
+        appearance="icon"
         dir={direction}
         role="switch"
         aria-checked={showWordMeanings}
@@ -1077,7 +1077,6 @@ export function KhatmahReaderScreen({
         title={t(language, "mushaf.difficultWordsInvite")}
       >
         <Translate size={20} aria-hidden="true" />
-        <span className="mushaf-control-label">{t(language, "mushaf.railMeanings")}</span>
       </MushafChromeButton>
     ) : undefined;
   /**
@@ -1669,6 +1668,7 @@ export function KhatmahReaderScreen({
               finalPages={visiblePages.includes(LAST_PAGE) ? visiblePages : undefined}
               onRecordPages={onRecordPages}
               onPlanChange={onPlanChange}
+              onResume={selectPage}
               onClose={() => setIsPlanOpen(false)}
             />
           )}

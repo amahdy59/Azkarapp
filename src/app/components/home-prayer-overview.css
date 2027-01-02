@@ -101,7 +101,22 @@
   padding-inline: 0.5rem;
 }
 .home-prayer-identity {
+  display: flex;
+  align-items: center;
   justify-content: center;
+  gap: 0.375rem;
+  min-inline-size: 0;
+}
+.home-prayer-identity h3 {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.home-prayer-timing {
+  min-inline-size: 0;
+}
+.home-prayer-summary-button {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
 }
 .home-prayer-remaining {
   flex-direction: column;
@@ -161,9 +176,26 @@
   }
 }
 
+/* Wide summaries read as one natural phrase, for example
+   "متبقي على العصر ٢٥ دقيقة". The phone and narrow-tablet composition keeps
+   its existing stacked treatment. */
+@media (min-width: 56.25rem) {
+  .home-prayer-interval:not([data-mobile-compact]) .home-prayer-remaining {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5rem;
+    white-space: normal;
+  }
+
+  .home-prayer-interval:not([data-mobile-compact]) .home-prayer-summary-label {
+    inline-size: auto;
+    max-inline-size: none;
+  }
+}
+
 @media (max-width: 599px) {
-  .home-prayer-overview-v2 {
-    margin-block-end: 0.75rem;
+  .home-prayer-timetable-frame:has(.home-prayer-timings[data-expanded="true"]) + [data-testid="home-content-grid"] {
+    margin-block-start: 0.5rem;
   }
 }
 
@@ -238,6 +270,7 @@
   inset-block-end: 6px;
   justify-content: flex-start;
 }
+
 /* The existing control shares this one surface, not a nested card or frost. */
 .home-prayer-summary-context .home-qibla-slot {
   min-inline-size: 0;
@@ -313,6 +346,9 @@
   .home-prayer-identity {
     gap: 0.25rem;
   }
+  .home-prayer-summary-button {
+    gap: 0.25rem;
+  }
   .home-prayer-summary-icon {
     inline-size: 1.5rem;
     block-size: 1.5rem;
@@ -378,9 +414,9 @@
   grid-template-rows: subgrid;
   grid-row: span 3;
   min-inline-size: 0;
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: 0.75rem;
-  background: var(--card);
+  background-color: var(--card);
 }
 .home-prayer-tile button {
   display: grid;
@@ -458,24 +494,14 @@
 .home-prayer-next-icon:dir(rtl) {
   transform: scaleX(-1);
 }
-.home-prayer-tile[data-prayer-state="current"]::before {
-  content: "";
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 30%;
-  block-size: 3px;
-  border-radius: 999px;
-  background: currentColor;
-  pointer-events: none;
+.home-prayer-tile[data-prayer-state="current"] h3 {
+  font-weight: 800;
 }
 .home-prayer-tile:not([data-prayer-state="current"]):not([data-prayer-state="next"]):not([data-selected]) {
   color: var(--muted-foreground);
 }
-.home-prayer-tile[data-prayer-state="upcoming"]:not([data-recorded]):not([data-selected]) {
-  border-color: color-mix(in srgb, var(--border) 75%, transparent);
-}
 .home-prayer-overview-v2 .home-prayer-tile[data-prayer-state="next"] {
-  border-color: var(--overview-accent);
+  background-color: color-mix(in srgb, var(--overview-accent) 12%, var(--card));
 }
 .home-prayer-tile[data-prayer-state="next"] :is(h3, [data-prayer-time], [data-prayer-icon]) {
   color: var(--overview-accent);
@@ -490,21 +516,10 @@
 .home-prayer-tile button:not(:disabled):hover {
   background: color-mix(in srgb, currentColor 6%, transparent);
 }
-/* Phone items share one surface; badges stay outside the content grid. */
+/* Compact cards retain their existing spacing and label placement. */
 .home-prayer-overview-v2[data-grouped] .home-prayer-grid {
   gap: 0.25rem;
   padding: 0.75rem 0.25rem 0.375rem;
-  border: 1px solid var(--border);
-  border-radius: var(--ds-radius-card);
-  background-color: var(--card);
-}
-.home-prayer-overview-v2[data-grouped] .home-prayer-tile {
-  border-color: transparent;
-  background: transparent;
-}
-.home-prayer-overview-v2[data-grouped] .home-prayer-tile[data-prayer-state="next"] {
-  border-color: color-mix(in srgb, var(--overview-accent) 35%, transparent);
-  background: color-mix(in srgb, var(--overview-accent) 12%, transparent);
 }
 .home-prayer-overview-v2[data-grouped] .home-prayer-tile button {
   padding-block: 0.375rem;
@@ -527,7 +542,7 @@
 .home-prayer-overview-v2[data-grouped] .home-prayer-status-badge {
   inset-block-start: -0.5rem;
 }
-.home-prayer-overview-v2[data-grouped][data-on-glass] {
+.home-prayer-overview-v2[data-on-glass] {
   --foreground: var(--on-media);
   --muted-foreground: var(--on-media-muted);
   --border: rgb(255 255 255 / 0.16);
@@ -549,10 +564,11 @@
     border-radius: 1rem;
   }
   .home-prayer-tile button {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: fit-content(calc(100% - 1.5rem)) auto;
+    justify-content: center;
     grid-template-rows: subgrid;
     gap: 0.5rem 0.25rem;
-    justify-items: stretch;
+    justify-items: start;
     padding: 0.75rem 0.625rem;
     min-block-size: 44px;
     text-align: start;
@@ -570,6 +586,7 @@
   .home-prayer-tile [data-prayer-time] {
     grid-column: 1 / -1;
     grid-row: 2;
+    justify-self: center;
     align-self: center;
     font-size: var(--text-display);
     line-height: 1.3;
@@ -586,6 +603,16 @@
   .home-prayer-status-badge svg {
     inline-size: 1rem;
     block-size: 1rem;
+  }
+}
+@container (max-width: 24rem) {
+  .home-prayer-overview-v2[data-grouped] .home-prayer-tile,
+  .home-prayer-overview-v2[data-grouped] .home-prayer-tile button {
+    grid-template-rows: repeat(2, minmax(0, auto));
+    grid-row: span 2;
+  }
+  .home-prayer-overview-v2[data-grouped] .home-prayer-tile [data-prayer-icon] {
+    display: none;
   }
 }
 /* Tablet cards retain the wide anatomy without desktop-sized numerals. */
@@ -669,6 +696,10 @@
 }
 .home-prayer-overview-v2 .hero-glass.home-glass-surface {
   background-color: var(--glass-card-tint);
+}
+.home-prayer-overview-v2 .home-prayer-tile.hero-glass[data-prayer-state="next"] {
+  --home-glass-tint: color-mix(in srgb, var(--overview-accent) 12%, var(--glass-card-tint));
+  background-color: var(--home-glass-tint);
 }
 .home-prayer-location {
   margin-block: 0.5rem 0.75rem;
@@ -843,9 +874,6 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
   min-inline-size: 0;
   text-align: start;
 }
-.home-location-label {
-  display: none;
-}
 @media (min-width: 600px) {
   .home-prayer-header-row .home-prayer-utility-row .home-prayer-location {
     --location-ground: var(--card);
@@ -862,10 +890,7 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
     align-items: stretch;
     gap: 0.5rem;
   }
-  .home-prayer-header-row .home-location-change {
-    align-self: stretch;
-    gap: 0.625rem;
-    padding: 0.625rem 0.875rem;
+  .home-prayer-header-row :is(.home-location-change, .home-location-times) {
     border: 1px solid var(--border);
     border-radius: 1.25rem;
     background-color: var(--location-ground);
@@ -873,6 +898,10 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
     transition:
       border-color var(--motion-duration-fast) var(--motion-ease-standard),
       background-color var(--motion-duration-fast) var(--motion-ease-standard);
+  }
+  .home-prayer-header-row .home-location-change {
+    gap: 0.625rem;
+    padding: 0.625rem 0.875rem;
   }
   .home-prayer-header-row .home-location-text {
     display: grid;
@@ -881,39 +910,24 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
     gap: 0.125rem;
     white-space: normal;
   }
-  .home-prayer-header-row .home-location-label {
-    display: block;
-    color: var(--muted-foreground);
-    font-size: var(--text-xs);
-    font-weight: 500;
-    line-height: 1.4;
-    white-space: normal;
-    overflow-wrap: break-word;
-  }
   .home-prayer-header-row .home-location-caption {
     font-size: var(--text-sm);
     font-weight: 600;
     white-space: normal;
     overflow-wrap: break-word;
   }
-  .home-prayer-header-row .home-location-detect {
+  .home-prayer-header-row .home-location-times {
+    flex: none;
     inline-size: 3.75rem;
     block-size: auto;
     min-block-size: 4.5rem;
-    border: 1px solid var(--border);
-    border-radius: 1.25rem;
-    background-color: var(--location-ground);
-    color: inherit;
-    transition:
-      border-color var(--motion-duration-fast) var(--motion-ease-standard),
-      background-color var(--motion-duration-fast) var(--motion-ease-standard);
   }
   .home-prayer-header-row .home-location-change > .home-location-pin {
     inline-size: 1.5rem;
     block-size: 1.5rem;
     color: var(--overview-accent);
   }
-  .home-prayer-header-row .home-location-detect > svg {
+  .home-prayer-header-row .home-location-times > svg {
     inline-size: 1.375rem;
     block-size: 1.375rem;
   }
@@ -926,14 +940,14 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
   .home-prayer-header-row .home-location-row {
     gap: 0.625rem;
   }
-  .home-prayer-header-row .home-location-detect {
+  .home-prayer-header-row .home-location-times {
     inline-size: 4.5rem;
   }
   .home-prayer-header-row .home-location-change > .home-location-pin {
     inline-size: 1.75rem;
     block-size: 1.75rem;
   }
-  .home-prayer-header-row .home-location-detect > svg {
+  .home-prayer-header-row .home-location-times > svg {
     inline-size: 1.5rem;
     block-size: 1.5rem;
   }
@@ -947,23 +961,6 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
   border-radius: 0;
   border-start-start-radius: inherit;
   border-end-start-radius: inherit;
-}
-.home-location-detect {
-  flex: 0 0 auto;
-  inline-size: 44px;
-  min-inline-size: 44px;
-  block-size: auto;
-  min-block-size: 44px;
-  border-inline-start: 1px solid var(--border);
-  border-radius: 0;
-  border-start-end-radius: inherit;
-  border-end-end-radius: inherit;
-}
-.home-location-detect svg {
-  transition: opacity var(--motion-duration-fast) var(--motion-ease-standard);
-}
-.home-location-detect[aria-busy="true"] svg {
-  opacity: 0.6;
 }
 .home-location {
   font-weight: 500;
@@ -1131,7 +1128,7 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
    The sticky row already contributes 8px above its cards. */
 @media (min-width: 600px) {
   .home-prayer-overview-v2[data-grouped] {
-    margin-block: 0.5rem 1rem;
+    margin-block: 0.5rem 0;
   }
   .home-prayer-overview-v2:not([data-grouped]) .home-prayer-grid {
     gap: 0.75rem;
@@ -1298,6 +1295,79 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
     padding-inline: 0.125rem;
   }
 }
+
+/* Keep the refined scaffold's explicit mobile grid after the shared phone
+   rules above. The classic selectors remain untouched. */
+.home-prayer-interval[data-prayer-strip-variant="refined"][data-mobile-compact] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.625rem;
+}
+
+.home-prayer-interval[data-prayer-strip-variant="refined"][data-mobile-compact] > .home-prayer-time-progress {
+  position: relative;
+  inset: auto;
+  grid-row: 1;
+}
+
+.home-prayer-interval[data-prayer-strip-variant="refined"][data-mobile-compact] > .home-prayer-summary-context {
+  grid-row: 2;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "countdown countdown"
+    "qibla location";
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.home-prayer-interval[data-prayer-strip-variant="refined"][data-mobile-compact]
+  .home-prayer-summary-context
+  > .home-prayer-countdown-control {
+  grid-area: countdown;
+  min-block-size: 3.5rem;
+  padding: 0.25rem 0.75rem 0.5rem;
+  border-block-end: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+}
+
+.home-prayer-interval[data-prayer-strip-variant="refined"][data-mobile-compact]
+  .home-prayer-summary-context
+  > .home-qibla-slot {
+  grid-area: qibla;
+  min-inline-size: 0;
+  padding-inline: 0;
+}
+
+.home-prayer-interval[data-prayer-strip-variant="refined"][data-mobile-compact]
+  .home-prayer-summary-context
+  > .home-prayer-location {
+  grid-area: location;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.home-prayer-interval[data-prayer-strip-variant="refined"][data-mobile-compact] > .home-prayer-disclosure {
+  position: relative;
+  inset: auto;
+  grid-row: 3;
+  inline-size: 100%;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--overview-accent) 42%, var(--border));
+  border-radius: var(--radius-lg, 0.75rem);
+  background: color-mix(in srgb, var(--overview-accent) 8%, transparent);
+}
+
+.home-prayer-interval[data-prayer-strip-variant="refined"][data-mobile-compact] .home-prayer-disclosure-label {
+  position: static;
+  inline-size: auto;
+  block-size: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  font-size: var(--text-xs);
+}
 @container prayer-status (max-width: 20rem) {
   .home-prayer-interval[data-mobile-compact] .home-prayer-summary-countdown {
     font-size: var(--text-base);
@@ -1335,28 +1405,6 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
   }
 }
 
-/* The shared rail carries the surface; individual prayers use quiet selection. */
-.home-prayer-overview-v2 .home-prayer-tile,
-.home-prayer-overview-v2 .home-prayer-tile[data-prayer-state="next"] {
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-}
-.home-prayer-overview-v2 .home-prayer-tile[data-prayer-state="next"],
-.home-prayer-overview-v2 .home-prayer-tile[data-selected] {
-  background: color-mix(in srgb, var(--overview-accent) 12%, transparent);
-}
-.home-prayer-overview-v2 .home-prayer-tile[data-selected] {
-  outline: none;
-}
-.home-prayer-overview-v2[data-grouped] .home-prayer-tile[data-prayer-state="next"] {
-  border: 0;
-}
-.home-prayer-overview-v2 .home-prayer-tile button:focus-visible {
-  outline: 3px solid var(--ring);
-  outline-offset: -3px;
-}
-
 .home-morning-times {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1370,6 +1418,14 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
   color: var(--foreground);
   font-size: var(--text-xs);
   font-weight: 600;
+}
+.home-morning-times[data-single-moment] {
+  grid-template-columns: minmax(0, 1fr);
+}
+@container (min-width: 64rem) {
+  .home-prayer-overview-v2:has(.home-prayer-grid) .home-morning-times {
+    inline-size: calc(40% - 0.45rem);
+  }
 }
 .home-morning-times > span {
   display: flex;
@@ -1411,4 +1467,70 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
 }
 .home-prayer-overview-v2[data-on-glass] .home-morning-times {
   color: var(--on-media);
+}
+
+/* Wide summaries keep all prayer information and disclosure on one row.
+   Wrapping provides recovery when the reader enlarges text. */
+.home-prayer-interval[data-desktop-summary] {
+  align-items: center;
+}
+.home-prayer-interval[data-desktop-summary] .home-prayer-summary-context {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 0.375rem 0.875rem;
+  min-inline-size: 0;
+}
+.home-prayer-interval[data-desktop-summary] :is(.home-prayer-summary-value, .home-prayer-remaining) {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.125rem 0.5rem;
+}
+.home-prayer-interval[data-desktop-summary] .home-prayer-remaining {
+  padding: 0;
+  padding-inline-start: 0.875rem;
+  border-inline-start: 1px solid var(--border);
+}
+.home-prayer-interval[data-desktop-summary] :is(.home-prayer-summary-label, .home-prayer-summary-time) {
+  font-size: var(--text-sm);
+}
+.home-prayer-interval[data-desktop-summary] .home-prayer-summary-countdown {
+  font-size: var(--text-base);
+}
+.home-prayer-interval[data-desktop-summary] .home-prayer-summary-icon-frame {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+.home-prayer-interval[data-desktop-summary] .home-prayer-summary-icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.home-prayer-interval[data-supporting-moment] .home-prayer-summary-icon-frame {
+  display: none;
+}
+.home-prayer-interval[data-supporting-moment] .home-prayer-summary-name {
+  font-size: var(--text-base);
+  white-space: nowrap;
+}
+.home-prayer-interval[data-desktop-summary]:not([data-mobile-compact]) .home-prayer-disclosure {
+  position: relative;
+  inset: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Keep the tablet summary together as its available column narrows. */
+.home-prayer-interval:not([data-mobile-compact]) .home-prayer-summary-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 0.375rem;
+}
+@container prayer-status (max-width: 28rem) {
+  .home-prayer-interval:not([data-mobile-compact]) .home-prayer-summary-icon-frame {
+    display: none;
+  }
 }

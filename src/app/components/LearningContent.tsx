@@ -1,3 +1,4 @@
+import { SourcePill, sourcePillLabel } from "./SourcePill";
 import { createElement, Fragment, type ReactNode } from "react";
 import { BookmarkAdd, BookmarkCheck, Copy, Repeat, Share2 } from "./icons";
 import type { LearningNode } from "../learning/types";
@@ -145,9 +146,9 @@ export function LearningContent({
       return parts.reference ? (
         <span key={key}>
           {q ? renderHighlightedText(parts.text, q) : parts.text}
-          <small className="learn-inline-reference">
-            {q ? renderHighlightedText(parts.reference, q) : parts.reference}
-          </small>
+          <SourcePill language={language}>
+            {q ? renderHighlightedText(sourcePillLabel(parts.reference), q) : parts.reference}
+          </SourcePill>
         </span>
       ) : q ? (
         <Fragment key={key}>{renderHighlightedText(node, q)}</Fragment>

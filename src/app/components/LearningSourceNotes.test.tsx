@@ -24,10 +24,7 @@ it("shows the sourced correction and links with accessible bilingual context", (
   );
   rerender(<LearningSourceNotes notes={[note]} language="en" />);
   expect(screen.getByRole("note", { name: "Text and source notes" })).toHaveAttribute("dir", "ltr");
-  expect(screen.getByRole("link", { name: /Sahih Muslim.*2730a.*opens in a new tab/ })).toHaveAttribute(
-    "rel",
-    "noopener noreferrer",
-  );
+  expect(screen.getByRole("link", { name: /Sahih Muslim.*2730a/ })).toHaveAttribute("rel", "noopener noreferrer");
   expect(screen.getByText(note.reading!)).toHaveAttribute("dir", "rtl");
 });
 

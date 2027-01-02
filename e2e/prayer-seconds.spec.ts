@@ -29,15 +29,27 @@ for (const language of ["ar", "en"] as const) {
       const card = page.locator('[data-density="summary"][data-prayer-state="next"]');
       const countdown = page.locator("#home-prayer-countdown");
       const compactLayout = width < 600;
+      const desktopLayout = width >= 900;
+      const minuteUpdates = compactLayout || desktopLayout;
       const wording = compactLayout
         ? language === "ar"
           ? /متبقٍ.*[٠-٩]+\sد/u
           : /\d+m remaining/u
-        : /[٠-٩\d]{2}:[٠-٩\d]{2}:[٠-٩\d]{2}/u;
-      await expect(countdown).toHaveCSS("font-size", width === 320 ? "16px" : "20px");
+        : desktopLayout
+          ? language === "ar"
+            ? /متبق.*على/u
+            : /remaining until/u
+          : /[٠-٩\d]{2}:[٠-٩\d]{2}:[٠-٩\d]{2}/u;
+      await expect(countdown).toHaveCSS("font-size", width === 320 || desktopLayout ? "16px" : "20px");
       await expect(countdown).toHaveAccessibleName(wording);
       await expect(countdown).toHaveText(
-        compactLayout ? /^[٠-٩\d]{2}:[٠-٩\d]{2}$/u : /^[٠-٩\d]{2}:[٠-٩\d]{2}:[٠-٩\d]{2}$/u,
+        compactLayout
+          ? /^[٠-٩\d]{2}:[٠-٩\d]{2}$/u
+          : desktopLayout
+            ? language === "ar"
+              ? /دقيق/u
+              : /\d+ minutes?/u
+            : /^[٠-٩\d]{2}:[٠-٩\d]{2}:[٠-٩\d]{2}$/u,
       );
       const fits = (node: HTMLElement) => {
         // Firefox exposes scrollWidth but no clientWidth on inline text.
@@ -55,7 +67,7 @@ for (const language of ["ar", "en"] as const) {
       await expect(card.locator(".prayer-countdown-seconds, .prayer-countdown-ring")).toHaveCount(0);
       const before = (await countdown.textContent())!;
       await page.clock.fastForward(2000);
-      if (compactLayout) await expect(countdown).toHaveText(before);
+      if (minuteUpdates) await expect(countdown).toHaveText(before);
       else await expect(countdown).not.toHaveText(before);
       await page.clock.fastForward(60_000);
       await expect(countdown).not.toHaveText(before);

@@ -30,10 +30,17 @@ for (const variant of variants) {
         document.documentElement.style.fontSize = "200%";
       });
     await page.evaluate(() => document.fonts.ready);
-    await expect(reader.locator("header")).toBeVisible();
+    const header = reader.locator("header");
+    await expect(header).toBeVisible();
     await expect(page.locator(".nav-rail, .nav-sidebar, .learn-sidebar")).toHaveCount(0);
-    await expect(reader.locator("header button")).toHaveCount(3);
-    await expect(reader.locator("header .learn-contents-toggle")).toHaveCount(0);
+    await expect(header.getByRole("button")).toHaveCount(4);
+    for (const action of ["back", "contents", "bookmark", "options"] as const) {
+      await expect(header.getByRole("button", { name: label(action), exact: true })).toBeVisible();
+    }
+    const contents = header.locator("button.learn-contents-toggle");
+    await expect(contents).toHaveCount(1);
+    await expect(contents).toHaveAttribute("aria-expanded", "false");
+    await expect(reader.locator("footer .learn-contents-toggle")).toHaveCount(0);
     expect(await reader.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
     const geometry = await region.boundingBox();
     expect(geometry!.height).toBeGreaterThan(variant.height * 0.35);
@@ -62,9 +69,9 @@ for (const variant of variants) {
       "aria-pressed",
       "true",
     );
-    const contents = reader.locator("footer .learn-contents-toggle");
     const before = await region.evaluate((element) => element.scrollTop);
     await contents.click();
+    await expect(contents).toHaveAttribute("aria-expanded", "true");
     const dialog = page.getByRole("dialog");
     await expect(dialog).toHaveAttribute("data-dropdown-surface", "");
     await expect(dialog.locator("a[aria-current=location]")).toHaveCount(1);
@@ -107,6 +114,7 @@ for (const variant of variants) {
     await expect(contentsSearch).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(contents).toBeFocused();
+    await expect(contents).toHaveAttribute("aria-expanded", "false");
     expect(await region.evaluate((element) => element.scrollTop)).toBeCloseTo(before, 0);
     const after = await region.boundingBox();
     expect(after!.height).toBeCloseTo(geometry!.height, 0);
@@ -186,7 +194,7 @@ for (const language of ["ar", "en"] as const) {
     await page.evaluate(() => {
       document.documentElement.style.fontSize = "200%";
     });
-    const opener = page.locator("footer .learn-contents-toggle");
+    const opener = page.locator("header .learn-contents-toggle");
     await opener.focus();
     await page.keyboard.press("Enter");
     const panel = page.getByRole("dialog");

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { learningT } from "../src/app/i18n/learning";
+import { t } from "../src/app/i18n";
 import type { LearningSourceNote } from "../src/app/learning/sourceNotes";
 const corrections = JSON.parse(fs.readFileSync("src/app/learning/readingCorrections.json", "utf8")) as {
   changes: { resourceId: string; unitId: string; after: string }[];
@@ -14,8 +14,9 @@ const sourcePages = [
     notes.flatMap((note) => note.bindings).map((binding) => [`${binding.resourceId}:${binding.unitId}`, binding]),
   ).values(),
 ];
-for (let start = 0; start < sourcePages.length; start += 12) {
-  const selectedPages = sourcePages.slice(start, start + 12);
+const sourcePagesPerTest = 3;
+for (let start = 0; start < sourcePages.length; start += sourcePagesPerTest) {
+  const selectedPages = sourcePages.slice(start, start + sourcePagesPerTest);
   test(`@cross-browser all sourced corrections on exact source pages ${start + 1}–${start + selectedPages.length}`, async ({
     page,
   }) => {
@@ -35,13 +36,16 @@ for (let start = 0; start < sourcePages.length; start += 12) {
         const rendered = page.locator(`[data-source-note="${note.id}"]`);
         await expect(rendered).toBeAttached();
         await expect(rendered.getByRole("link")).toHaveCount(note.references.length);
-        for (const reference of note.references)
-          await expect(
-            rendered.getByRole("link", {
-              name: `${reference.collection.ar} ${reference.number}${learningT("ar", "sourceNewTab")}`,
-              exact: true,
-            }),
-          ).toHaveAttribute("href", reference.url);
+        for (const reference of note.references) {
+          const link = rendered.getByRole("link", {
+            name: `${reference.collection.ar} ${reference.number}`,
+            exact: true,
+          });
+          await expect(link).toHaveAttribute("href", reference.url);
+          await expect(link).toHaveAttribute("target", "_blank");
+          await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+          await expect(link).toHaveAccessibleDescription(t("ar", "common.opensNewTab"));
+        }
         if (note.reading) await expect(rendered.locator("blockquote")).toHaveText(note.reading);
         else await expect(rendered.locator("blockquote")).toHaveCount(0);
       }

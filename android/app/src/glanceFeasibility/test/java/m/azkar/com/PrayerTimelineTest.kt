@@ -21,6 +21,16 @@ class PrayerTimelineTest {
     private val timetable = PrayerTimetable(days, base - 4 * hour)
     private fun state(now: Long) = PrayerTimeline.stateAt(timetable, now)!!
 
+    @Test fun projectedNightTimeCanCrossCivilMidnight() {
+        val today = days.first()
+        val dawn = days[1].prayers.first().at
+        val afterMidnight = today.until + hour
+        assertEquals(afterMidnight, projectedLastThird(today, afterMidnight, dawn))
+        assertNull(projectedLastThird(today, today.from, dawn))
+        assertNull(projectedLastThird(today, dawn, dawn))
+        assertNull(projectedLastThird(today, afterMidnight, null))
+    }
+
     @Test fun everyPrayerBoundaryAndMidnight() {
         val expected = listOf("dhuhr", "asr", "maghrib", "isha", "fajr")
         for ((index, point) in days.first().prayers.withIndex()) {

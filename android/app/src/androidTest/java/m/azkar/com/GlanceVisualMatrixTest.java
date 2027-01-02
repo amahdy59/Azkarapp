@@ -12,6 +12,7 @@ import android.text.Layout;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.RemoteViews;
 import android.widget.TextView;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -28,14 +29,15 @@ import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
 public class GlanceVisualMatrixTest {
-    private static final String[] FAMILIES = {"prayer", "strip", "countdown", "morning", "adhkar", "quran"};
+    private static final String[] FAMILIES = {"prayer", "strip", "countdown", "morning", "adhkar", "quran", "timetable"};
     private static final int[][][] SIZES = {
         {{168,84},{300,132},{344,252}},
         {{300,84},{320,108},{344,132}},
         {{168,84},{168,168},{300,300}},
         {{300,132},{320,180},{344,252}},
         {{168,168},{300,168},{344,276}},
-        {{300,180},{344,202},{344,276}}
+        {{300,180},{344,202},{344,276}},
+        {{300,256},{344,360},{380,490}}
     };
     private static final int[] SCALES = {100,115,130,150,180,200};
     private static final String[] THEMES = {"midnight","light","dark","emerald","ivory","graphite","amoled","material"};
@@ -57,6 +59,13 @@ public class GlanceVisualMatrixTest {
                         capture(output, family, language, size, scale, "midnight", false, "normal", false);
                     }
                 }
+                if (family == 0 || family == 3) {
+                    int[] dateSize = family == 0 ? new int[]{344,360} : SIZES[family][2];
+                    for (String dateFormat : family == 0 ? new String[]{"weekday-date", "long", "numeric"} : new String[]{"long", "numeric"}) {
+                        capture(output, family, language, dateSize, 100, "midnight", false, "normal", false, dateFormat);
+                    }
+                    if (family == 0) capture(output, family, language, dateSize, 200, "midnight", false, "normal", false, "long");
+                }
                 for (String theme : THEMES) {
                     if (!theme.equals("midnight")) {
                         capture(output, family, language, SIZES[family][2], 100, theme, false, "normal", false);
@@ -65,7 +74,7 @@ public class GlanceVisualMatrixTest {
                 capture(output, family, language, SIZES[family][2], 100, "material", false, "normal", true);
                 capture(output, family, language, SIZES[family][1], 150, "midnight", true, "normal", false);
                 String[] scenes;
-                if (family <= 2) scenes = new String[]{"expired-prayer", "long-countdown", "rollover"};
+                if (family <= 2 || family == 6) scenes = new String[]{"expired-prayer", "long-countdown", "rollover"};
                 else if (family == 3) scenes = new String[]{"expired-prayer", "before-sunrise", "after-sunrise", "duha", "after-duha", "next-morning"};
                 else if (family == 4) scenes = new String[]{"expired", "complete", "not-started"};
                 else scenes = new String[]{"expired", "complete", "not-started", "long-title"};
@@ -88,11 +97,43 @@ public class GlanceVisualMatrixTest {
         }
     }
 
+    @Test public void standaloneTimetableAndPrayerFooterFit() throws Exception {
+        assertTrue(context.getPackageName().endsWith(".widgets.glance.preview"));
+        File output = new File(context.getExternalFilesDir(null), "timetable-fit");
+        assertTrue(output.mkdirs() || output.isDirectory());
+        for (String language : new String[]{"en", "ar"}) {
+            capture(output, 6, language, new int[]{300, 256}, 100, "midnight", false, "rollover", false);
+            capture(output, 6, language, new int[]{300, 256}, 100, "midnight", false, "rollover", false, "long");
+            capture(output, 6, language, new int[]{380, 490}, 200, "light", false, "rollover", false);
+            capture(output, 6, language, new int[]{300, 256}, 200, "midnight", false, "normal", false);
+            capture(output, 0, language, new int[]{344, 360}, 100, "midnight", false, "normal", false, "long");
+        }
+        try (FileOutputStream stream = new FileOutputStream(new File(output, "matrix.json"))) {
+            stream.write(results.toString(2).getBytes(StandardCharsets.UTF_8));
+        }
+        for (int index = 0; index < results.length(); index++) {
+            JSONObject result = results.getJSONObject(index);
+            assertEquals(result.toString(), 0, result.getJSONArray("findings").length());
+            if ("timetable".equals(result.getString("family"))) {
+                boolean fallback = result.getInt("widthDp") == 300 && result.getInt("fontScale") == 200;
+                JSONArray lines = result.getJSONArray("text");
+                assertEquals(result.toString(), fallback ? 1 : 18, lines.length());
+            } else {
+                assertEquals(result.toString(), 21, result.getJSONArray("text").length());
+            }
+        }
+    }
+
     private void capture(File output, int family, String language, int[] size, int scale,
                          String theme, boolean minimal, String scene, boolean night) throws Exception {
+        capture(output, family, language, size, scale, theme, minimal, scene, night, "weekday-date");
+    }
+
+    private void capture(File output, int family, String language, int[] size, int scale,
+                         String theme, boolean minimal, String scene, boolean night, String dateFormat) throws Exception {
         String id = FAMILIES[family] + "-" + language + "-" + size[0] + "x" + size[1]
             + "-" + scale + "-" + theme + "-" + (minimal ? "minimal" : "auto") + "-" + scene
-            + (night ? "-night" : "");
+            + (night ? "-night" : "") + ("weekday-date".equals(dateFormat) ? "" : "-" + dateFormat);
         Configuration config = new Configuration(context.getResources().getConfiguration());
         config.fontScale = scale / 100f;
         config.uiMode = (config.uiMode & ~Configuration.UI_MODE_NIGHT_MASK)
@@ -113,7 +154,7 @@ public class GlanceVisualMatrixTest {
                 RemoteViews views;
                 try {
                     views = WidgetPickerSamples.renderMatrixSample(local, family, language,
-                        theme, size[0], size[1], minimal, scene.equals("normal") ? null : scene);
+                        theme, size[0], size[1], minimal, scene.equals("normal") ? null : scene, dateFormat);
                 } catch (java.util.ConcurrentModificationException failure) {
                     if (attempt == 4) throw failure;
                     Thread.sleep(100);
@@ -155,20 +196,20 @@ public class GlanceVisualMatrixTest {
             JSONArray text = new JSONArray();
             for (Line line : lines) text.put(new JSONObject().put("value", line.text)
                 .put("bounds", new JSONArray(new int[]{line.bounds.left, line.bounds.top, line.bounds.right, line.bounds.bottom}))
-                .put("textPx", line.owner.getTextSize()));
+                .put("textPx", line.owner instanceof TextView ? ((TextView) line.owner).getTextSize() : JSONObject.NULL));
             results.put(new JSONObject().put("id", id).put("family", FAMILIES[family]).put("language", language)
                 .put("widthDp", size[0]).put("heightDp", size[1]).put("fontScale", scale).put("theme", theme)
-                .put("scene", scene).put("minimal", minimal).put("night", night)
+                .put("scene", scene).put("minimal", minimal).put("night", night).put("dateFormat", dateFormat)
                 .put("pixelWidth", width).put("pixelHeight", height).put("text", text)
                 .put("summaries", new JSONArray(summaries)).put("findings", new JSONArray(findings)));
         } finally { bitmap.recycle(); }
     }
 
     private static class Line {
-        final TextView owner;
+        final View owner;
         final String text;
         final Rect bounds;
-        Line(TextView owner, String text, Rect bounds) {
+        Line(View owner, String text, Rect bounds) {
             this.owner = owner;
             this.text = text;
             this.bounds = bounds;
@@ -183,6 +224,19 @@ public class GlanceVisualMatrixTest {
         if (!visible.intersect(bounds)) visible.setEmpty();
         if (view.getContentDescription() != null && !view.getContentDescription().toString().isBlank())
             summaries.add(view.getContentDescription().toString());
+        if (view instanceof ImageView && view.getId() == R.id.glance_widget_glyphs) {
+            ImageView glyph = (ImageView) view;
+            CharSequence label = glyph.getContentDescription();
+            if (glyph.getDrawable() == null || label == null || label.toString().isBlank()) {
+                findings.add("Missing glyph or accessibility text");
+            } else {
+                if (visible.isEmpty() || !visible.contains(bounds)) findings.add("Clipped glyph view: " + label);
+                if (glyph.getDrawable().getIntrinsicWidth() > glyph.getWidth() + 2 * density ||
+                    glyph.getDrawable().getIntrinsicHeight() > glyph.getHeight() + 2 * density)
+                    findings.add("Scaled-down glyph: " + label);
+                lines.add(new Line(view, label.toString(), bounds));
+            }
+        }
         if (view instanceof TextView) {
             TextView text = (TextView)view;
             String value = text.getText().toString();

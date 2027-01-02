@@ -62,11 +62,12 @@ for (const language of ["ar", "en"] as const) {
         const city = bar.locator(".home-location-change");
         await expect(qibla.locator(".home-qibla-copy")).toHaveClass(/sr-only/);
         // Poor simulated compass accuracy enters the same calibration state
-        // across engines, keeps the dial icon-only inline, and surfaces
-        // the concise guidance in its tooltip on focus.
+        // across engines. The Kaaba stays decorative while the accessible
+        // button and its tooltip retain the concise guidance.
         await expect(qibla).toHaveAttribute("data-qibla-state", "uncertain");
         await expect(qibla.locator(".home-qibla-inline-status")).toHaveCount(0);
-        await expect(qibla.getByTestId("home-qibla-mini-dial")).toBeVisible();
+        await expect(qibla.getByTestId("home-qibla-mini-dial")).toHaveCount(0);
+        await expect(qibla.getByTestId("home-qibla-kaaba-mark")).toBeVisible();
         await expect(bar.locator(".home-prayer-summary-label")).toHaveText(
           language === "ar" ? "متبقٍّ على الفجر" : "Fajr in",
         );
@@ -207,7 +208,7 @@ test("morning times stay beside the prayer schedule on phone, tablet and desktop
   });
   await page.goto("/#/home");
 
-  for (const width of [390, 900, 1440]) {
+  for (const width of [390, 834, 900, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     const strip = page.getByTestId("home-morning-times");
     await expect(strip).toBeVisible();
@@ -230,6 +231,10 @@ test("morning times stay beside the prayer schedule on phone, tablet and desktop
       .evaluateAll((cards) => cards.map((card) => getComputedStyle(card).borderTopWidth));
     expect(cardBorders).toEqual(["0px", "0px", "0px", "0px", "0px"]);
     if (width === 390) expect((await strip.boundingBox())!.height).toBeLessThanOrEqual(56);
+    const prayerRow = (await page.getByTestId("home-all-prayers-row").boundingBox())!;
+    const morning = (await strip.boundingBox())!;
+    if (width === 1440) expect(morning.width).toBeLessThan(prayerRow.width / 2);
+    else expect(Math.abs(morning.width - prayerRow.width)).toBeLessThanOrEqual(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
     await page.screenshot({ path: info.outputPath(`morning-times-${width}.png`), scale: "css" });
   }

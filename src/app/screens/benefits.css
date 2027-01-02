@@ -1,0 +1,33 @@
+@media (max-width: 479px) {
+  .benefits-header .shared-screen-header {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .benefits-header .page-title {
+    min-block-size: 44px;
+    overflow-wrap: normal;
+  }
+  .benefits-header .shared-header-back .ui-icon-button {
+    inline-size: 44px;
+    block-size: 44px;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+  .benefits-header [data-testid="share-benefits-collection-button"] {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+  /* Keep all three labels intact at 320px and enlarged text; the page
+     gutter must not consume space needed by native, equal-width tabs. */
+  .benefits-filter {
+    padding-inline: min(var(--spacing-page), 16px);
+  }
+  .benefits-filter [role="tablist"] {
+    gap: 2px;
+    padding: 2px;
+  }
+  .benefits-filter .choice-pill-option {
+    padding-inline: 2px;
+    overflow-wrap: normal;
+  }
+}

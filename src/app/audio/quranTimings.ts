@@ -31,6 +31,20 @@ export interface QuranTimingAnnotation extends TimingApproval {
   wordOccurrences?: QuranWordOccurrence[];
 }
 
+/** Resolve a clicked word to its reviewed interval without falling back to the verse interval. */
+export function findQuranWordTiming(
+  annotation: QuranTimingAnnotation | null | undefined,
+  verseKey: string,
+  position: number,
+): QuranWordTiming | null {
+  const occurrence = annotation?.wordOccurrences?.find(
+    (word) => word.verseKey === verseKey && word.position === position,
+  );
+  if (occurrence) return occurrence;
+  const verse = annotation?.verses.find((item) => item.verseKey === verseKey);
+  return verse?.words?.find((word) => word.position === position) ?? null;
+}
+
 /** Authoring and runtime boundary. Approval is independent of structural validation. */
 export function validateQuranTiming(annotation: QuranTimingAnnotation, segment: ResolvedAudioSegment): string[] {
   const issues: string[] = [];

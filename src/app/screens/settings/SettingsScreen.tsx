@@ -62,6 +62,12 @@ export function SettingsScreen({
   homeWirdImages = false,
   wirdProgressStyle = "ring",
   onWirdProgressStyleChange,
+  prayerStripVariant = "classic",
+  onPrayerStripVariantChange,
+  showPrayerCards = true,
+  onShowPrayerCardsChange,
+  prayerCardsAboveCountdown,
+  onPrayerCardsAboveCountdownChange,
   paperTexture = true,
   onPaperTextureChange,
   masbahaAppearance,
@@ -303,6 +309,12 @@ export function SettingsScreen({
             homeWirdImages={homeWirdImages}
             wirdProgressStyle={wirdProgressStyle}
             onWirdProgressStyleChange={onWirdProgressStyleChange}
+            prayerStripVariant={prayerStripVariant}
+            onPrayerStripVariantChange={onPrayerStripVariantChange}
+            showPrayerCards={showPrayerCards}
+            onShowPrayerCardsChange={onShowPrayerCardsChange}
+            prayerCardsAboveCountdown={prayerCardsAboveCountdown}
+            onPrayerCardsAboveCountdownChange={onPrayerCardsAboveCountdownChange}
             paperTexture={paperTexture}
             onPaperTextureChange={onPaperTextureChange}
             masbahaAppearance={masbahaAppearance}

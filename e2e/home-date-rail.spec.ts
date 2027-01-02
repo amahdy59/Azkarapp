@@ -106,9 +106,11 @@ for (const viewport of [
         ? language === "ar"
           ? /متبق.*[٠-٩]+\sد/u
           : /\d+m remaining/u
-        : language === "ar"
-          ? /الوقت المتبقي.*[٠-٩]{2}:[٠-٩]{2}:[٠-٩]{2}/u
-          : /Time remaining.*\d{2}:\d{2}:\d{2}/u,
+        : width >= 900
+          ? /3 hours and 41 minutes remaining until Jumu‘ah/u
+          : language === "ar"
+            ? /الوقت المتبقي.*[٠-٩]{2}:[٠-٩]{2}:[٠-٩]{2}/u
+            : /Time remaining.*\d{2}:\d{2}:\d{2}/u,
     );
     if (material === "glass") {
       await expect(sticky).toHaveCSS("backdrop-filter", "blur(32px) saturate(1.35)");

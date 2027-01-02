@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   getQuranPlaybackCue,
+  findQuranWordTiming,
   resolveQuranTiming,
   validateQuranTiming,
   type QuranTimingAnnotation,
@@ -145,5 +146,26 @@ describe("reviewed Quran timing boundary", () => {
     expect(getQuranPlaybackCue(annotation, 5)).toMatchObject({ verseKey: null, followVerseKey: "67:2" });
     expect(getQuranPlaybackCue(annotation, NaN).verseKey).toBeNull();
     expect(getQuranPlaybackCue(null, 1).verseKey).toBeNull();
+  });
+  it("resolves an exact word interval and never falls back to the enclosing verse", () => {
+    expect(findQuranWordTiming(annotation, "67:1", 2)).toEqual({ position: 2, startMs: 700, endMs: 1800 });
+    expect(
+      findQuranWordTiming(
+        {
+          ...annotation,
+          wordOccurrences: [{ verseKey: "67:1", position: 2, occurrence: 1, startMs: 900, endMs: 1300 }],
+        },
+        "67:1",
+        2,
+      ),
+    ).toEqual({
+      verseKey: "67:1",
+      position: 2,
+      occurrence: 1,
+      startMs: 900,
+      endMs: 1300,
+    });
+    expect(findQuranWordTiming(annotation, "67:1", 9)).toBeNull();
+    expect(findQuranWordTiming(annotation, "67:2", 1)).toBeNull();
   });
 });

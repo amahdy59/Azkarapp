@@ -160,22 +160,27 @@ for (const language of ["ar", "en"] as const) {
   }
 }
 
-test("remaining interval and prayer graphic hand over at the same dated boundary @cross-browser", async ({ page }) => {
+test("countdown hands over to sunrise while Fajr becomes current @cross-browser", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openHome(page, "en", "solid");
   const { next } = getPrayerTimeline(new Date("2026-12-07T04:00:00+02:00"), DEFAULT_LOCATION);
   const progress = page.getByTestId("home-prayer-status").getByRole("progressbar");
   await page.clock.setSystemTime(new Date(next.at - 120_000));
   await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  await expect(progress).toHaveAccessibleName("Prayer interval elapsed");
   const before = Number(await progress.getAttribute("aria-valuenow"));
   await page.clock.runFor(60_100);
   await expect.poll(async () => Number(await progress.getAttribute("aria-valuenow"))).toBeGreaterThan(before);
   await page.clock.setFixedTime(new Date(next.at));
   await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
-  await expect(progress).toHaveAccessibleName("Prayer interval elapsed");
-  await expect(page.getByTestId("prayer-card-dhuhr")).toHaveAttribute("data-prayer-state", "next");
-  await expect(page.getByTestId("prayer-card-dhuhr").locator("[data-prayer-icon]")).toBeVisible();
-  await expect.poll(async () => Number(await progress.getAttribute("aria-valuenow"))).toBeLessThan(1);
+  await expect(progress).toHaveCount(0);
+  await expect(page.getByTestId("home-prayer-interval")).toHaveAttribute("data-supporting-moment", "true");
+  const timer = page.getByRole("timer").and(page.locator("#home-prayer-countdown"));
+  await expect(timer).toHaveAccessibleName(/sunrise/i);
+  const dhuhr = page.getByTestId("prayer-card-dhuhr");
+  await expect(dhuhr).toHaveAttribute("data-prayer-state", "next");
+  await expect(dhuhr.getByRole("button")).toHaveAccessibleName(/Dhuhr/);
+  await expect(dhuhr.locator("[data-prayer-time]")).toBeVisible();
   await expect(page.getByTestId("prayer-card-fajr")).toHaveAttribute("aria-current", "step");
-  expect(await progress.evaluate((node) => Boolean(node.closest("[aria-live]")))).toBe(false);
+  expect(await timer.evaluate((node) => Boolean(node.closest("[aria-live]")))).toBe(false);
 });

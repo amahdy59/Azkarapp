@@ -40,6 +40,30 @@ describe("app state persistence", () => {
       readerToolLabels: true,
     });
   });
+  it("defaults the reversible prayer strip to classic and accepts refined", () => {
+    expect(normalizeAppState({}).settings.prayerStripVariant).toBe("classic");
+    expect(normalizeAppState({ settings: { prayerStripVariant: "refined" } }).settings.prayerStripVariant).toBe(
+      "refined",
+    );
+    expect(normalizeAppState({ settings: { prayerStripVariant: "unknown" } }).settings.prayerStripVariant).toBe(
+      "classic",
+    );
+  });
+  it("defaults the five prayer cards to visible and preserves the visibility preference", () => {
+    expect(normalizeAppState({}).settings.showPrayerCards).toBe(true);
+    expect(normalizeAppState({ settings: { showPrayerCards: false } }).settings.showPrayerCards).toBe(false);
+  });
+  it("keeps the timetable order on the device across reload and foreign merges", () => {
+    expect(normalizeAppState({}).settings.prayerCardsAboveCountdown).toBe(false);
+    expect(
+      normalizeAppState({ settings: { prayerCardsAboveCountdown: "true" } }).settings.prayerCardsAboveCountdown,
+    ).toBe(false);
+    const local = normalizeAppState({ settings: { prayerCardsAboveCountdown: true } });
+    expect(saveAppState(local)).toBe(true);
+    expect(loadAppState().settings.prayerCardsAboveCountdown).toBe(true);
+    expect(mergeAppStates(local, DEFAULT_APP_STATE).settings.prayerCardsAboveCountdown).toBe(true);
+    expect(mergeAppStates(DEFAULT_APP_STATE, local).settings.prayerCardsAboveCountdown).toBe(false);
+  });
   it("normalizes and remembers the local paper texture choice across reload and foreign merges", () => {
     expect(normalizeAppState({}).settings.paperTexture).toBe(true);
     expect(normalizeAppState({ settings: { paperTexture: "false" } }).settings.paperTexture).toBe(true);
@@ -425,6 +449,28 @@ describe("app state persistence", () => {
     // DEC-112 retired the manual reading place: it silently and permanently
     // overrode the automatic position, so a stored one is dropped on load.
     expect("quranReadingBookmark" in state).toBe(false);
+  });
+
+  it("keeps a valid daily section plan and reads old daily plans without new fields", () => {
+    const section = {
+      kind: "daily",
+      dailyPages: 20,
+      dailyUnit: "juz",
+      dailyUnits: 1,
+      startedDayKey: "2026-08-24",
+      startPage: 42,
+      targetPage: 604,
+    };
+    expect(normalizeAppState({ quranWirdPlan: section }).quranWirdPlan).toEqual(section);
+    expect(normalizeAppState({ quranWirdPlan: { ...section, dailyUnits: -1 } }).quranWirdPlan).toEqual({
+      kind: "daily",
+      dailyPages: 20,
+      startedDayKey: "2026-08-24",
+    });
+    expect(normalizeAppState({ quranWirdPlan: { kind: "daily", dailyPages: 4 } }).quranWirdPlan).toEqual({
+      kind: "daily",
+      dailyPages: 4,
+    });
   });
 
   it("normalizes calendar-month and free-reading plans", () => {

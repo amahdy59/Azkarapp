@@ -197,7 +197,7 @@ export function MushafNavigationModal({
       ),
     ];
     const currentTarget =
-      root.querySelector<HTMLElement>('[data-current-quarter="true"]') ??
+      root.querySelector<HTMLElement>('[aria-current="page"], [data-current-quarter="true"]') ??
       root.querySelector<HTMLElement>(
         '.mushaf-index-choice[aria-current="true"], .mushaf-index-surah[aria-current="true"]',
       );
@@ -240,23 +240,33 @@ export function MushafNavigationModal({
     };
   }, [isOpen]);
 
-  const revealCurrent = useCallback(() => {
+  const revealIndexTarget = useCallback((target: HTMLElement) => {
     const container = tabContentRef.current;
     if (!container) return;
     const scrollport = container.closest<HTMLElement>("[data-index-recovery]") ?? container;
-    const target = container.querySelector<HTMLElement>(
+    const bounds = scrollport.getBoundingClientRect();
+    const current = target.getBoundingClientRect();
+    const top = bounds.top + scrollport.clientTop;
+    const bottom = top + scrollport.clientHeight;
+    // Leave one pixel for fractional scroll rounding and the panel border.
+    if (current.top < top + 1) scrollport.scrollTop += current.top - top - 1;
+    else if (current.bottom > bottom - 1) scrollport.scrollTop += current.bottom - bottom + 1;
+  }, []);
+
+  const revealCurrent = useCallback(() => {
+    const target = tabContentRef.current?.querySelector<HTMLElement>(
       activeTab === "juzs" ? '.mushaf-juz-choice[aria-current="true"]' : '[aria-current="true"], [aria-current="page"]',
     );
-    if (target) {
-      const bounds = scrollport.getBoundingClientRect();
-      const current = target.getBoundingClientRect();
-      const top = bounds.top + scrollport.clientTop;
-      const bottom = top + scrollport.clientHeight;
-      // Leave one pixel for fractional scroll rounding and the panel border.
-      if (current.top < top + 1) scrollport.scrollTop += current.top - top - 1;
-      else if (current.bottom > bottom - 1) scrollport.scrollTop += current.bottom - bottom + 1;
-    }
-  }, [activeTab]);
+    if (target) revealIndexTarget(target);
+  }, [activeTab, revealIndexTarget]);
+
+  // Opening the quick pages can trigger a switch to whole-index scrolling
+  // when enlarged buttons exceed the space above the footer.
+  useLayoutEffect(() => {
+    if (!isOpen || activeTab !== "jump" || !chromeRecovery) return;
+    const currentPageButton = tabContentRef.current?.querySelector<HTMLElement>('details[open] [aria-current="page"]');
+    if (currentPageButton) revealIndexTarget(currentPageButton);
+  }, [isOpen, activeTab, chromeRecovery, revealIndexTarget]);
 
   const showReadingPosition = () => {
     if (activeTab === "juzs") setPreviewJuz(currentJuz);
@@ -476,6 +486,9 @@ export function MushafNavigationModal({
       <div
         ref={tabContentRef}
         {...tabPanelProps("mushaf-index", activeTab)}
+        onFocus={({ target }) => {
+          if (target.matches(".mushaf-quarter:focus-visible")) revealIndexTarget(target);
+        }}
         className="mushaf-index-panel min-h-0 flex-1 overflow-y-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
         {/* Surahs Tab - 2 Columns Grid */}

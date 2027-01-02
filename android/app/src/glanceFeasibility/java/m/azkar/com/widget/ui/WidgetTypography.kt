@@ -20,6 +20,7 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.glance.GlanceModifier
 import androidx.glance.appwidget.AndroidRemoteViews
 import androidx.glance.LocalSize
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.glance.layout.size
 import androidx.glance.text.FontWeight
@@ -27,7 +28,7 @@ import androidx.glance.text.TextAlign
 import m.azkar.com.R
 import kotlin.math.ceil
 
-/** Per-widget user-selected typography size applied uniformly across all six Glance widgets. */
+/** Per-widget user-selected typography size applied uniformly across Glance widgets. */
 val LocalWidgetTextSize = compositionLocalOf { "standard" }
 val LocalWidgetFontType = compositionLocalOf { "ibm" }
 
@@ -107,6 +108,8 @@ fun GlanceIbmText(
     maxLines: Int = 1,
     align: TextAlign = TextAlign.Start,
     modifier: GlanceModifier = GlanceModifier,
+    maxWidth: Dp = (LocalSize.current.width.value - 32f).coerceAtLeast(48f).dp,
+    includeFontPadding: Boolean = true,
 ) {
     val textSize = LocalWidgetTextSize.current
     val fontType = LocalWidgetFontType.current
@@ -123,12 +126,12 @@ fun GlanceIbmText(
         color = context.getColor(colorRes)
         textLocale = context.resources.configuration.locales[0]
     }
-    val available = ((LocalSize.current.width.value - 32f).coerceAtLeast(48f) * density).toInt()
+    val available = (maxWidth.value * density).toInt().coerceAtLeast(1)
     val width = ceil(Layout.getDesiredWidth(text, paint).toDouble()).toInt().coerceIn(1, available)
     val layout = StaticLayout.Builder.obtain(text, 0, text.length, paint, width)
         .setAlignment(if (align == TextAlign.Center) Layout.Alignment.ALIGN_CENTER else Layout.Alignment.ALIGN_NORMAL)
         .setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_LTR)
-        .setIncludePad(true)
+        .setIncludePad(includeFontPadding)
         .setMaxLines(maxLines.coerceAtLeast(1))
         .setEllipsize(TextUtils.TruncateAt.END)
         .build()

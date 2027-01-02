@@ -120,6 +120,53 @@ describe("AppearancePanel", () => {
     expect(theme).toHaveBeenCalledWith("dark");
     expect(look).toHaveBeenCalledTimes(1);
   });
+
+  it.each(["ar", "en"] as const)("offers a reversible prayer strip layout choice in %s", (language) => {
+    const change = vi.fn();
+    render(
+      <AppearancePanel
+        language={language}
+        direction={language === "ar" ? "rtl" : "ltr"}
+        themeMode="midnight"
+        highContrast={false}
+        prayerStripVariant="classic"
+        onPrayerStripVariantChange={change}
+        onThemeModeChange={vi.fn()}
+        onDisableHighContrast={vi.fn()}
+        onLanguageChange={vi.fn()}
+        onBack={vi.fn()}
+      />,
+    );
+    const group = screen.getByRole("radiogroup", {
+      name: language === "ar" ? "تصميم شريط الصلاة" : "Prayer strip layout",
+    });
+    expect(within(group).getByRole("radio", { name: language === "ar" ? "كلاسيكي" : "Classic" })).toBeChecked();
+    fireEvent.click(within(group).getByRole("radio", { name: language === "ar" ? "محسّن" : "Refined" }));
+    expect(change).toHaveBeenCalledWith("refined");
+  });
+  it.each(["ar", "en"] as const)("offers a five-card visibility switch in %s", (language) => {
+    const change = vi.fn();
+    render(
+      <AppearancePanel
+        language={language}
+        direction={language === "ar" ? "rtl" : "ltr"}
+        themeMode="midnight"
+        highContrast={false}
+        showPrayerCards
+        onShowPrayerCardsChange={change}
+        onThemeModeChange={vi.fn()}
+        onDisableHighContrast={vi.fn()}
+        onLanguageChange={vi.fn()}
+        onBack={vi.fn()}
+      />,
+    );
+    const toggle = screen.getByRole("switch", {
+      name: language === "ar" ? "إظهار بطاقات الصلوات الخمس" : "Show the five prayer cards",
+    });
+    expect(toggle).toHaveAttribute("aria-checked", "true");
+    fireEvent.click(toggle);
+    expect(change).toHaveBeenCalledWith(false);
+  });
   it("offers the saved paper texture switch with clear accessibility precedence", () => {
     const change = vi.fn();
     const props = {

@@ -1,6 +1,7 @@
 import "./mushaf-reader-options.css";
 import "./mushaf-tajweed.css";
 import { useId, useMemo, useState } from "react";
+import type { CSSProperties } from "react";
 import type { AppLanguage, MushafPageTheme, MushafToolbarSide, TajweedRuleGroupId } from "../types";
 import { tajweedRenderedColor } from "../content/tajweedPagePresentation";
 import {
@@ -155,6 +156,7 @@ export function MushafTajweedGuide({
                 className="mushaf-tajweed-card text-xs"
                 data-focused={focused ? "true" : undefined}
                 data-testid={`tajweed-guide-rule-${e.groupId}`}
+                style={{ "--tj-rule-color": swatch } as CSSProperties}
               >
                 <div className="flex items-start gap-2.5">
                   <TajweedSwatch

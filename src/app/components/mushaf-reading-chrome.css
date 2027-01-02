@@ -377,7 +377,7 @@ html.high-contrast :is(.mushaf-reader-viewer, .mushaf-protected-overlay, .mushaf
 }
 /* Reserve the same space on both sides of the text; a disclosure chevron must
    not shift the surah/juz label off the capsule's midpoint in either direction. */
-:is(.mushaf-location-controls, .mushaf-title-control) .mushaf-furniture-pill {
+.mushaf-location-controls .mushaf-furniture-pill:has(.mushaf-control-chevron) {
   display: grid;
   grid-template-columns: 14px minmax(0, 1fr) 14px;
   text-align: center;
@@ -387,7 +387,7 @@ html.high-contrast :is(.mushaf-reader-viewer, .mushaf-protected-overlay, .mushaf
   min-inline-size: 0;
   text-align: center;
 }
-:is(.mushaf-location-controls, .mushaf-title-control) .mushaf-control-chevron {
+.mushaf-location-controls .mushaf-control-chevron {
   grid-area: 1 / 3;
 }
 .mushaf-location-summary {
@@ -547,6 +547,9 @@ html.high-contrast :is(.mushaf-reader-viewer, .mushaf-protected-overlay, .mushaf
   grid-column: 2;
   grid-row: 2;
   padding-inline: 56px;
+}
+.mushaf-reader-viewer[data-desktop-chrome="true"] > .mushaf-paper:not([data-magnified="true"]) {
+  padding-block: 4px;
 }
 .mushaf-canvas-turns {
   position: relative;
@@ -1276,15 +1279,12 @@ html.high-contrast :is(.mushaf-reader-viewer, .mushaf-protected-overlay, .mushaf
   flex-wrap: wrap;
 }
 
-/* Phone chrome spends its width on the current surah, not repeated metadata.
-   Size corner groups to their actual actions rather than reserving two actions
-   on both sides. Enlarged-text recovery remains owned by reader-tools. */
+/* Keep the reader tools in place and let the location details reflow inside their own control. */
 @media (max-width: 599px) {
   .mushaf-control-band--top[data-phone-bookmark="true"] {
     grid-template-columns: max-content minmax(0, 1fr) max-content;
   }
   .mushaf-control-band--top:has(.mushaf-mobile-daily-progress) [data-testid="mushaf-control-top-center"] {
-    flex-wrap: nowrap;
     align-items: center;
     gap: 2px;
   }
@@ -1295,20 +1295,19 @@ html.high-contrast :is(.mushaf-reader-viewer, .mushaf-protected-overlay, .mushaf
     flex-shrink: 1;
   }
   .mushaf-reader-viewer[data-desktop-chrome="false"] .mushaf-title-control .mushaf-furniture-pill {
-    grid-template-columns: minmax(0, 1fr) 14px;
-    column-gap: 4px;
-    padding-inline: 6px;
+    padding: 2px 8px;
   }
   .mushaf-reader-viewer[data-desktop-chrome="false"] .mushaf-title-control .mushaf-location-summary {
-    grid-column: 1;
-    flex-wrap: nowrap;
+    display: grid;
+    gap: 2px;
   }
-  .mushaf-reader-viewer[data-desktop-chrome="false"] .mushaf-title-control .mushaf-control-chevron {
-    grid-column: 2;
+  .mushaf-control-band[data-phone-bookmark="true"] .mushaf-title-control .mushaf-location-summary > .arabic-ui {
+    line-height: 1.2;
   }
-  .mushaf-reader-viewer[data-desktop-chrome="false"]
-    .mushaf-title-control
-    :is(.mushaf-location-separator, .mushaf-location-juz) {
+  .mushaf-title-control .mushaf-location-summary > .mushaf-location-juz {
+    font-size: var(--text-xs);
+  }
+  .mushaf-title-control .mushaf-location-summary > .mushaf-location-separator {
     display: none;
   }
   .mushaf-mobile-daily-progress .mushaf-daily-progress-summary {

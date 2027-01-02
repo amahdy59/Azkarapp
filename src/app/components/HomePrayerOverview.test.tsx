@@ -28,6 +28,12 @@ describe("Home prayer overview", () => {
     expect(container.querySelector("input")).toBeNull();
   });
 
+  it("can hide the five timetable cards while keeping the surrounding overview available", () => {
+    render(<HomePrayerOverview {...props} onOpen={vi.fn()} showPrayerCards={false} />);
+    expect(screen.queryByTestId("home-all-prayers-row")).toBeNull();
+    expect(screen.getByTestId("prayer-tracker-cards")).toBeInTheDocument();
+  });
+
   it("keeps selection and temporal state independent", () => {
     render(<HomePrayerOverview {...props} selectedPrayer="dhuhr" onOpen={vi.fn()} />);
     expect(screen.getByTestId("prayer-card-dhuhr")).toHaveAttribute("data-selected", "true");
@@ -180,6 +186,23 @@ describe("Persistent prayer summary", () => {
     const expected = Number.isFinite(elapsedPercent) ? Math.max(0, Math.min(100, elapsedPercent)) : 0;
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", String(expected));
   });
+  it("shows the supporting moment’s own compact deadline and accessible name", () => {
+    render(
+      <HomePrayerSummary
+        {...props}
+        compactMobile
+        elapsedPercent={60}
+        compactMinutes={5}
+        countdownTarget={{ kind: "shrouk", at: 0, time: "06:23" }}
+        expanded
+        onToggleExpanded={vi.fn()}
+      />,
+    );
+    const timer = screen.getByRole("timer");
+    expect(timer).toHaveTextContent("00:05");
+    expect(timer).toHaveAccessibleName("5 minutes remaining until Sunrise");
+    expect(screen.queryByRole("progressbar")).toBeNull();
+  });
   it("mounts compact Qiblah once inside the strip only when the host supplies it", () => {
     const { rerender } = render(
       <HomePrayerSummary
@@ -217,4 +240,27 @@ describe("Persistent prayer summary", () => {
     fireEvent.click(button);
     expect(toggle).not.toHaveBeenCalled();
   });
+});
+
+it.each([
+  { language: "en" as const, minutes: 25, duration: "25 minutes" },
+  { language: "ar" as const, minutes: 25, duration: "٢٥ دقيقة" },
+  { language: "en" as const, minutes: 61, duration: "1 hour and 1 minute" },
+  { language: "en" as const, minutes: 120, duration: "2 hours" },
+  { language: "en" as const, minutes: 0, duration: "Under 1 min" },
+])("describes the desktop countdown in $language for $minutes minutes", ({ language, minutes, duration }) => {
+  render(
+    <HomePrayerSummary
+      {...props}
+      language={language}
+      desktopMinutes={minutes}
+      elapsedPercent={20}
+      expanded
+      onToggleExpanded={vi.fn()}
+    />,
+  );
+  const timer = screen.getByRole("timer");
+  expect(timer).toHaveTextContent(duration);
+  expect(timer).toHaveAccessibleName(language === "ar" ? /متبق.*على/u : /remaining until/u);
+  expect(screen.getByTestId("home-prayer-interval")).toHaveAttribute("data-desktop-summary", "true");
 });

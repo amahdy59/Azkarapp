@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, utimes, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, expect, test } from "vitest";
-import { pruneStaleArtifacts } from "./clean-stale-artifacts.mjs";
+import { protectArtifact, pruneStaleArtifacts } from "./clean-stale-artifacts.mjs";
 
 const workspaces = [];
 async function workspace() {
@@ -54,4 +54,24 @@ test("removes owned paths immediately and prunes only stale ephemeral build/cove
   expect(removed).not.toContain(path.join("output", "ci-47541915819"));
   expect(removed).not.toContain(path.join("output", "browser-runs"));
   expect(removed).not.toContain(path.join("coverage", "lcov-report"));
+});
+
+test("preserves old build and coverage directories while their owning runner is alive", async () => {
+  const cwd = await workspace();
+  const now = Date.now();
+  const old = new Date(now - 3 * 60 * 60 * 1000);
+  const browser = path.join("output", "browser-build-4199");
+  const coverage = path.join("coverage", "check-123");
+  for (const dir of [browser, coverage]) {
+    const target = path.join(cwd, dir);
+    await mkdir(target, { recursive: true });
+    await protectArtifact(target);
+    await utimes(target, old, old);
+  }
+
+  expect(await pruneStaleArtifacts({ cwd, now })).toEqual([]);
+  expect(await pruneStaleArtifacts({ cwd, now, include: [browser] })).toEqual([browser]);
+
+  await writeFile(path.join(cwd, `${coverage}.owner`), "invalid");
+  expect(await pruneStaleArtifacts({ cwd, now })).toEqual([coverage]);
 });

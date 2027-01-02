@@ -63,7 +63,8 @@ it("projects every editorial annotation to stable linked endnotes without mutati
   );
   expect(screen.getByText(/Offer two rak‘ahs/)).toBeVisible();
   expect(screen.queryByText("The edited wording follows the identified source.")).not.toBeInTheDocument();
-  expect(view.container.querySelector("small")?.textContent).toBe(" [Sahih al-Bukhari 1166]");
+  expect(screen.getByText("Sahih al-Bukhari 1166", { exact: true })).toHaveClass("rounded-full", "text-xs");
+  expect(JSON.stringify(pack)).toBe(original);
   fireEvent.click(screen.getByRole("button", { name: "Read source note 1, 2" }));
   expect(jump).toHaveBeenCalledWith(1);
   view.unmount();

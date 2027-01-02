@@ -1,0 +1,280 @@
+{
+  "source": "/home/ahmed-mahdy/.cache/wa-zaker-browser-release/19b2ea47/browser-timings/e2e-results.json",
+  "records": 8573,
+  "projects": {
+    "desktop-chromium": {
+      "count": 3185,
+      "durationMs": 24636463,
+      "flaky": 1
+    },
+    "mobile-chromium": {
+      "count": 80,
+      "durationMs": 367100,
+      "flaky": 0
+    },
+    "tablet-chromium": {
+      "count": 80,
+      "durationMs": 385002,
+      "flaky": 0
+    },
+    "desktop-firefox-smoke": {
+      "count": 2614,
+      "durationMs": 21896912,
+      "flaky": 0
+    },
+    "mobile-webkit-smoke": {
+      "count": 2614,
+      "durationMs": 52611376,
+      "flaky": 9
+    }
+  },
+  "flakes": [
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "learning-library.spec.ts",
+      "title": "@cross-browser Arabic search, bookmarks and protected contents work at narrow enlarged text",
+      "durationMs": 48253,
+      "status": "flaky",
+      "retries": 2
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "audio-compact-dock.spec.ts",
+      "title": "compact dock geometry desktop-en-light @cross-browser",
+      "durationMs": 35167,
+      "status": "flaky",
+      "retries": 2
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-compact-dock.spec.ts",
+      "title": "compact dock transport tablet-ar-dark @cross-browser",
+      "durationMs": 128293,
+      "status": "flaky",
+      "retries": 2
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-track-sync.spec.ts",
+      "title": "@cross-browser paused surah queue and centered transport ar-412-1",
+      "durationMs": 130329,
+      "status": "flaky",
+      "retries": 2
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-wird-rings.spec.ts",
+      "title": "Settings progress choice persists and preserves records in ar @cross-browser",
+      "durationMs": 45905,
+      "status": "flaky",
+      "retries": 2
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "quran-translation-layout.spec.ts",
+      "title": "Compact enlarged text and short windows @cross-browser",
+      "durationMs": 58383,
+      "status": "flaky",
+      "retries": 2
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "app-motion-audit-devotional.spec.ts",
+      "title": "page motion endpoints devotional ar default: /benefits @cross-browser",
+      "durationMs": 37375,
+      "status": "flaky",
+      "retries": 2
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "app-motion-audit-devotional.spec.ts",
+      "title": "page motion endpoints devotional ar default: /quran-wird/benefits @cross-browser",
+      "durationMs": 37369,
+      "status": "flaky",
+      "retries": 2
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "app-motion-audit-devotional.spec.ts",
+      "title": "page motion endpoints devotional ar default: /friday @cross-browser",
+      "durationMs": 37400,
+      "status": "flaky",
+      "retries": 2
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "masbaha-appearance.spec.ts",
+      "title": "@cross-browser ar beads appearance preserves counting, drafts, focus and reload",
+      "durationMs": 42837,
+      "status": "flaky",
+      "retries": 2
+    }
+  ],
+  "slowest": [
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "sharing-polished-concepts.spec.ts",
+      "title": "approved polished card family preserves measured exports and responsive controls in en @cross-browser",
+      "durationMs": 133988,
+      "status": "expected",
+      "retries": 1
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "sharing-polished-concepts.spec.ts",
+      "title": "approved polished card family preserves measured exports and responsive controls in ar @cross-browser",
+      "durationMs": 132943,
+      "status": "expected",
+      "retries": 1
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-track-sync.spec.ts",
+      "title": "@cross-browser paused surah queue and centered transport ar-412-1",
+      "durationMs": 130329,
+      "status": "flaky",
+      "retries": 2
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-compact-dock.spec.ts",
+      "title": "compact dock transport tablet-ar-dark @cross-browser",
+      "durationMs": 128293,
+      "status": "flaky",
+      "retries": 2
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "sharing-board-layout.spec.ts",
+      "title": "sharing board layout keeps real previews, optional design and precise feedback in ar @cross-browser",
+      "durationMs": 127606,
+      "status": "expected",
+      "retries": 1
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "sharing-board-layout.spec.ts",
+      "title": "sharing board layout keeps real previews, optional design and precise feedback in en @cross-browser",
+      "durationMs": 118997,
+      "status": "expected",
+      "retries": 1
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "book-layout.spec.ts",
+      "title": "@cross-browser continuous books and library reflow in ar 1440",
+      "durationMs": 93466,
+      "status": "expected",
+      "retries": 1
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "independent-appearance.spec.ts",
+      "title": "four independent appearance combinations en 1440 @cross-browser",
+      "durationMs": 90223,
+      "status": "expected",
+      "retries": 1
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "quran-enlarged-reading.spec.ts",
+      "title": "scrollable Quran zoom has one size header and returns at 100% 1440/1/ar @cross-browser",
+      "durationMs": 90121,
+      "status": "expected",
+      "retries": 1
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "compact-prayer.spec.ts",
+      "title": "fixed prayer disclosure and every checkbox en 1440 maghrib/isha @cross-browser",
+      "durationMs": 89552,
+      "status": "expected",
+      "retries": 1
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "independent-appearance.spec.ts",
+      "title": "four independent appearance combinations ar 1440 @cross-browser",
+      "durationMs": 89030,
+      "status": "expected",
+      "retries": 1
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "book-paged-view.spec.ts",
+      "title": "@cross-browser books ar default to pages and preserve explicit continuous choice",
+      "durationMs": 88247,
+      "status": "expected",
+      "retries": 1
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-options-library.spec.ts",
+      "title": "nested audio controls stay open ar-1440 compact @cross-browser",
+      "durationMs": 86554,
+      "status": "expected",
+      "retries": 1
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-options-library.spec.ts",
+      "title": "nested audio controls stay open en-1440 compact @cross-browser",
+      "durationMs": 82725,
+      "status": "expected",
+      "retries": 1
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "compact-prayer.spec.ts",
+      "title": "fixed prayer disclosure and every checkbox ar 1440 maghrib/isha @cross-browser",
+      "durationMs": 81089,
+      "status": "expected",
+      "retries": 1
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-integrated-study-header.spec.ts",
+      "title": "integrated study header wird-en-1920 @cross-browser",
+      "durationMs": 80173,
+      "status": "expected",
+      "retries": 1
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "book-layout.spec.ts",
+      "title": "@cross-browser continuous books and library reflow in ar 768",
+      "durationMs": 79403,
+      "status": "expected",
+      "retries": 1
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "app-materials.spec.ts",
+      "title": "independent app and Home materials ar 1440 @cross-browser",
+      "durationMs": 78890,
+      "status": "expected",
+      "retries": 1
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "prayer-card-desktop.spec.ts",
+      "title": "prayer card preserves compact recovery and enlarged text ar @cross-browser",
+      "durationMs": 78195,
+      "status": "expected",
+      "retries": 1
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "quran-translation.spec.ts",
+      "title": "Main Mushaf follows audio beside readable English and yields to manual browsing @cross-browser",
+      "durationMs": 76650,
+      "status": "expected",
+      "retries": 1
+    }
+  ],
+  "recommendations": [
+    "Investigate the nine mobile WebKit flakes first across motion, audio, focus, enlarged text and Masbaha appearance.",
+    "Use retained traces and first-attempt/retry timing to distinguish host setup failures from product timing failures.",
+    "Rebalance shards only after timing history is compared with the current schedule."
+  ]
+}

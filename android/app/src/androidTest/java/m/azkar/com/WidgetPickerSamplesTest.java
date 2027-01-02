@@ -16,6 +16,7 @@ import android.os.Process;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.RemoteViews;
 import android.widget.TextView;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -39,15 +40,16 @@ public class WidgetPickerSamplesTest {
         }
         Class<?>[] receivers = {GlanceFeasibilityReceiver.class, GlanceStripReceiver.class,
             GlanceCountdownReceiver.class, GlanceMorningReceiver.class, GlanceAdhkarReceiver.class,
-            GlanceQuranReceiver.class};
+            GlanceQuranReceiver.class, GlanceTimetableReceiver.class};
         int[] names = {R.string.glance_picker_prayer, R.string.glance_picker_strip,
             R.string.glance_picker_countdown, R.string.glance_picker_morning,
-            R.string.glance_picker_adhkar, R.string.glance_picker_quran};
+            R.string.glance_picker_adhkar, R.string.glance_picker_quran, R.string.widget_prayer_timetable};
         int[] descriptions = {R.string.glance_picker_prayer_description, R.string.glance_picker_strip_description,
             R.string.glance_picker_countdown_description, R.string.glance_picker_morning_description,
-            R.string.glance_picker_adhkar_description, R.string.glance_picker_quran_description};
-        int[] defaultWidths = {300, 300, 168, 300, 300, 300};
-        int[] defaultHeights = {168, 92, 168, 132, 168, 168};
+            R.string.glance_picker_adhkar_description, R.string.glance_picker_quran_description,
+            R.string.glance_timetable_description};
+        int[] defaultWidths = {300, 300, 168, 300, 300, 300, 300};
+        int[] defaultHeights = {168, 92, 168, 132, 168, 168, 256};
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         for (int i = 0; i < receivers.length; i++) {
             assertEquals(defaultWidths[i], WidgetPickerSamples.widthDp(i));
@@ -91,6 +93,9 @@ public class WidgetPickerSamplesTest {
 
     private static void collectText(View view, StringBuilder text) {
         if (view instanceof TextView) text.append(((TextView) view).getText()).append(' ');
+        if (view instanceof ImageView && view.getId() == R.id.glance_widget_glyphs
+            && ((ImageView) view).getDrawable() != null && view.getContentDescription() != null)
+            text.append(view.getContentDescription()).append(' ');
         if (view instanceof ViewGroup) {
             ViewGroup group = (ViewGroup) view;
             for (int i = 0; i < group.getChildCount(); i++) collectText(group.getChildAt(i), text);
@@ -105,7 +110,7 @@ public class WidgetPickerSamplesTest {
         assertTrue(output.isDirectory() || output.mkdirs());
         float density = context.getResources().getDisplayMetrics().density;
         for (String language : new String[]{"en", "ar"}) {
-            for (int index = 0; index < 6; index++) {
+            for (int index = 0; index < 7; index++) {
                 int width = Math.round(WidgetPickerSamples.widthDp(index) * density);
                 int height = Math.round(WidgetPickerSamples.heightDp(index) * density);
                 Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
