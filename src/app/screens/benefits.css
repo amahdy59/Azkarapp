@@ -17,6 +17,11 @@
     inline-size: 44px;
     block-size: 44px;
   }
+  /* Keep all three labels intact at 320px and enlarged text; the page
+     gutter must not consume space needed by native, equal-width tabs. */
+  .benefits-filter {
+    padding-inline: min(var(--spacing-page), 16px);
+  }
   .benefits-filter [role="tablist"] {
     gap: 2px;
     padding: 2px;

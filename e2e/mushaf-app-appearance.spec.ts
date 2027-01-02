@@ -196,9 +196,28 @@ for (const themeMode of ["light", "midnight"] as const) {
         () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
       ),
     );
-    const word = reader.locator('[data-ayah-selectable="true"]').first();
-    await expect(word).toBeVisible();
-    const geometry = await word.boundingBox();
+    const firstWord = reader.locator('[data-ayah-selectable="true"][data-word-key]').first();
+    await expect(firstWord).toBeVisible();
+    const wordKey = await firstWord.getAttribute("data-word-key");
+    expect(wordKey).toBeTruthy();
+    const word = reader.locator(`[data-word-key="${wordKey}"][data-ayah-selectable="true"]`);
+    await expect(word).toHaveCount(1);
+    // The shared player mounts asynchronously. Capture a nonempty, stable box
+    // for the same real word before changing cue paint, never a detached node.
+    let geometry: Awaited<ReturnType<Locator["boundingBox"]>> = null;
+    await expect
+      .poll(async () => {
+        const before = await word.boundingBox();
+        if (!before || before.width <= 0 || before.height <= 0) return false;
+        await page.evaluate(
+          () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
+        );
+        const after = await word.boundingBox();
+        if (!after || JSON.stringify(after) !== JSON.stringify(before)) return false;
+        geometry = after;
+        return true;
+      })
+      .toBe(true);
     const palette = await reader.evaluate((node) => {
       const style = getComputedStyle(node);
       return {
