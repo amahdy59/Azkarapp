@@ -1,5 +1,18 @@
 [
   {
+    "release": "2027-01-02",
+    "ar": [
+      "أصبحت مرشحات قسم الفوائد الثلاثة ظاهرة معًا على شاشات الهواتف الصغيرة.",
+      "تظل تسميات المرشحات مقروءة عند تكبير حجم النص.",
+      "تحافظ المرشحات على مسافات مناسبة دون ضغط محتوى الصفحة."
+    ],
+    "en": [
+      "All three Benefits filters stay visible together on small phone screens.",
+      "Filter labels remain readable when text is enlarged.",
+      "The filters keep comfortable spacing without squeezing the page content."
+    ]
+  },
+  {
     "release": "2027-01-01",
     "ar": [
       "اختر إظهار مواقيت الصلوات الخمس أو الاكتفاء بالعدّ التنازلي، وأضف جدول الصلاة كأداة مستقلة على أندرويد.",

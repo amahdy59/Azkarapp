@@ -1,15 +1,13 @@
 {
-  "release": "2027-01-01",
+  "release": "2027-01-02",
   "ar": [
-    "اختر إظهار مواقيت الصلوات الخمس أو الاكتفاء بالعدّ التنازلي، وأضف جدول الصلاة كأداة مستقلة على أندرويد.",
-    "شاهد الجزء الحالي في المصحف، وحدّد وردك بالصفحات أو بأجزاء من الجزء، واقرأ أثناء الاستماع بملء الشاشة. أغلق نافذة مستوى الصوت بمفتاح Escape.",
-    "أجب عن سبعة أسئلة يومية في معاني كلمات القرآن، وراجع تفسير كل إجابة وملخّص الجولة.",
-    "افتح فهرس الكتاب من شريط القراءة، وتصفّح المراجع وشارك الآيات والأذكار مع معاينة أوضح للصورة."
+    "أصبحت مرشحات قسم الفوائد الثلاثة ظاهرة معًا على شاشات الهواتف الصغيرة.",
+    "تظل تسميات المرشحات مقروءة عند تكبير حجم النص.",
+    "تحافظ المرشحات على مسافات مناسبة دون ضغط محتوى الصفحة."
   ],
   "en": [
-    "Choose whether to show all five prayer times or just the countdown, and add a standalone prayer timetable widget on Android.",
-    "See your current Juz in the Mushaf, set a daily reading goal, and read while listening in fullscreen. Press Escape to close the volume control.",
-    "Answer seven daily Quran vocabulary questions, see feedback after each answer, and review your round summary.",
-    "Open a book’s index from the reading toolbar, browse references, and preview images before sharing verses or Dhikr."
+    "All three Benefits filters stay visible together on small phone screens.",
+    "Filter labels remain readable when text is enlarged.",
+    "The filters keep comfortable spacing without squeezing the page content."
   ]
 }
